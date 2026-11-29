@@ -1,6 +1,7 @@
 component output="false" {
     variables.sqlRoot = getDirectoryFromPath(getCurrentTemplatePath()) & "queries/";
     variables.contextSql = fileRead(variables.sqlRoot & "result_import_context.sql", "utf-8");
+    variables.partnerClients = loadPartnerClients();
 
     public struct function scopeParams(required boolean unscoped, required numeric accountId) {
         return {unscoped={value=arguments.unscoped,cfsqltype="cf_sql_bit"},
@@ -27,7 +28,265 @@ component output="false" {
     public query function submission(required string submissionId, required boolean unscoped, required numeric accountId) {
         var params=scopeParams(arguments.unscoped,arguments.accountId);
         params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
-        return queryExecute(variables.contextSql & " SELECT * FROM result_import_context WHERE public_id=CAST(:submission_id AS uuid)",params);
+        return queryExecute(variables.contextSql & " SELECT item.*, " & catalogueDiscoverySql("item")
+            & " AS catalogue_discovery FROM result_import_context item WHERE public_id=CAST(:submission_id AS uuid)",params);
+    }
+
+    private string function catalogueDiscoverySql(required string rowAlias) {
+        // The internal audit, not an external client's idempotency header, is the source of truth.
+        return "EXISTS (SELECT 1 FROM public.tb_log provenance WHERE provenance.log_item='result_import_catalog'
+            AND provenance.site='RH' AND provenance.log_item_id=CAST(" & arguments.rowAlias & ".public_id AS text))";
+    }
+
+    // This method is only called by the internal-admin, CSRF-protected POST handlers.
+    public struct function saveManualLink(required string submissionId, required numeric eventId, required numeric previousEventId, required numeric actorId) {
+        if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)
+            OR arguments.actorId LTE 0 OR arguments.actorId NEQ int(arguments.actorId)) return {status="unavailable"};
+        if (arguments.eventId LTE 0 OR arguments.eventId GT 2147483647 OR arguments.eventId NEQ int(arguments.eventId)
+            OR arguments.previousEventId LT 0 OR arguments.previousEventId GT 2147483647 OR arguments.previousEventId NEQ int(arguments.previousEventId)) {
+            return {status="invalid_event"};
+        }
+        var original=submission(arguments.submissionId,true,0);
+        if (!original.recordcount OR original.queue_status[1] NEQ "pendente" OR compareNoCase(trim(original.cod_timer[1]),"racezone") NEQ 0) {
+            return {status="unavailable"};
+        }
+        var params=scopeParams(true,0);
+        params.event_group={value=original.event_group[1],cfsqltype="cf_sql_varchar"};
+        var eventParam={value=arguments.eventId,cfsqltype="cf_sql_integer"};
+        var outcome={status="unavailable"};
+        transaction isolation="read_committed" {
+            queryExecute("SET LOCAL lock_timeout = '3s'");
+            queryExecute("SELECT pg_advisory_xact_lock(20260914, hashtext(:event_group))", {event_group=params.event_group});
+            queryExecute("SELECT pg_advisory_xact_lock(20260806, :event_id)", {event_id=eventParam});
+            var latest=queryExecute(representativeSql() & " SELECT submission_id, id_resultado_importacao, queue_status, cod_timer, saved_link_event_id
+                FROM representatives WHERE event_group=:event_group",params,{timeout=10});
+            if (latest.recordcount AND compareNoCase(latest.submission_id[1],arguments.submissionId) EQ 0
+                AND latest.queue_status[1] EQ "pendente" AND compareNoCase(trim(latest.cod_timer[1]),"racezone") EQ 0) {
+                var rowParam={value=latest.id_resultado_importacao[1],cfsqltype="cf_sql_bigint"};
+                var pending=queryExecute("SELECT 1 FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=:number
+                    AND status_processamento='pendente' FOR UPDATE",{number=rowParam});
+                var active=queryExecute("SELECT id_evento FROM public.tb_evento_corridas WHERE id_evento=:event_id AND ativo FOR NO KEY UPDATE",{event_id=eventParam});
+                var currentEventId=val(latest.saved_link_event_id[1] ?: "");
+                if (!pending.recordcount) {
+                    outcome.status="unavailable";
+                } else if (!active.recordcount) {
+                    outcome.status="invalid_event";
+                } else if (currentEventId EQ arguments.eventId) {
+                    outcome.status="unchanged";
+                } else if (currentEventId NEQ arguments.previousEventId) {
+                    outcome.status="changed";
+                } else {
+                    queryExecute("INSERT INTO public.tb_resultados_importacoes_vinculos (event_group,id_evento,id_resultado_importacao,vinculado_por)
+                        VALUES (:event_group,:event_id,:submission_number,:actor_id)
+                        ON CONFLICT (event_group) DO UPDATE SET id_evento=excluded.id_evento,
+                            id_resultado_importacao=excluded.id_resultado_importacao,vinculado_por=excluded.vinculado_por,data_vinculo=now()", {
+                        event_group=params.event_group, event_id=eventParam,
+                        submission_number=rowParam,
+                        actor_id={value=arguments.actorId,cfsqltype="cf_sql_bigint"}
+                    });
+                    outcome.status="saved";
+                }
+            }
+        }
+        return outcome;
+    }
+
+    public array function searchManualLinkEvents(required string search) {
+        var term=left(trim(arguments.search),120);
+        var numericSearch=reFind("^[0-9]+$",term) GT 0;
+        if (!len(term) OR (numericSearch AND (len(term) GT 10 OR val(term) LT 1 OR val(term) GT 2147483647))
+            OR (!numericSearch AND len(term) LT 2)) return [];
+        var selected=queryNew("");
+        if (numericSearch) {
+            selected=queryExecute("SELECT id_evento,nome_evento,cidade,estado,data_inicial FROM public.tb_evento_corridas
+                WHERE ativo AND id_evento=:id",{id={value=val(term),cfsqltype="cf_sql_integer"}},{timeout=5});
+        } else {
+            selected=queryExecute("WITH needle AS (SELECT lower(public.unaccent(CAST(:term AS text))) AS name)
+                SELECT e.id_evento,e.nome_evento,e.cidade,e.estado,e.data_inicial
+                FROM public.tb_evento_corridas e CROSS JOIN needle n
+                WHERE e.ativo AND position(n.name IN lower(public.unaccent(e.nome_evento)))>0
+                ORDER BY lower(public.unaccent(e.nome_evento))=n.name DESC, abs(CAST(e.data_inicial AS date)-current_date),e.nome_evento,e.id_evento LIMIT 20",
+                {term={value=term,cfsqltype="cf_sql_varchar"}},{timeout=5});
+        }
+        var choices=[];
+        for (var item in selected) {
+            var location=reReplace(trim((item.cidade ?: "") & "/" & (item.estado ?: "")),"^/|/$","","all");
+            var label=(isDate(item.data_inicial ?: "") ? dateFormat(item.data_inicial,"dd/mm/yyyy") & " · " : "") & item.nome_evento;
+            if (len(location)) label &= " · " & location;
+            arrayAppend(choices,{eventId=item.id_evento,label=label & " · ID " & item.id_evento});
+        }
+        return choices;
+    }
+
+    public array function expressCityChoices(required string uf, required string search) {
+        var state=uCase(trim(arguments.uf));
+        var term=trim(arguments.search);
+        if (!listFind("AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,MG,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SE,SP,TO",state)
+            OR len(term) LT 2 OR len(term) GT 100) return [];
+        var matches=queryExecute("WITH needle AS (
+            SELECT regexp_replace(lower(public.unaccent(CAST(:term AS text))),'[^a-z0-9]','','g') AS search_key
+        ), candidates AS (
+            SELECT DISTINCT cod_cidade,nome_cidade,
+                regexp_replace(lower(public.unaccent(nome_cidade)),'[^a-z0-9]','','g') AS city_key
+            FROM public.tb_cidades WHERE uf=:uf AND cod_cidade>0
+        ), ranked AS MATERIALIZED (
+            SELECT c.cod_cidade,c.nome_cidade,n.search_key,c.city_key,
+                CASE WHEN c.city_key=n.search_key THEN 0 WHEN strpos(c.city_key,n.search_key)=1 THEN 1
+                     WHEN strpos(c.city_key,n.search_key)>1 THEN 2 ELSE 3 END AS rank_order,
+                CASE WHEN length(n.search_key)>=5 AND abs(length(c.city_key)-length(n.search_key))<=2
+                     THEN public.similarity(c.city_key,n.search_key) ELSE 0 END AS similarity_score
+            FROM candidates c CROSS JOIN needle n WHERE length(n.search_key)>=2
+        ) SELECT cod_cidade,nome_cidade FROM ranked
+          WHERE rank_order<3 OR (similarity_score>=0.70 AND NOT EXISTS (SELECT 1 FROM ranked WHERE rank_order<3))
+          ORDER BY rank_order,similarity_score DESC,nome_cidade,cod_cidade LIMIT 20",{
+            uf={value=state,cfsqltype="cf_sql_varchar"},term={value=term,cfsqltype="cf_sql_varchar"}
+        },{timeout=5});
+        var choices=[];
+        for (var item in matches) arrayAppend(choices,{cityId=item.cod_cidade,label=item.nome_cidade & "/" & state});
+        return choices;
+    }
+
+    private any function expressDay(required string value) {
+        if (!reFind("^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",arguments.value)) return "";
+        try {
+            var parsed=createDate(val(left(arguments.value,4)),val(mid(arguments.value,6,2)),val(right(arguments.value,2)));
+            return dateFormat(parsed,"yyyy-mm-dd") EQ arguments.value ? parsed : "";
+        } catch (any invalidDay) { return ""; }
+    }
+
+    // These are catalogue references, not permission to import or publish results.
+    public struct function expressSourceReferences(required string technicalUrl, required string publicUrl,
+            required string externalEventId, required string clientId, required string timerCode) {
+        if (compareNoCase(trim(arguments.timerCode),"racezone") NEQ 0) return {};
+        var source=new services.RaceTagQueueProcessor().automaticSource(arguments.technicalUrl,arguments.externalEventId,
+            arguments.clientId,arguments.timerCode);
+        if (structIsEmpty(source)) return {};
+        var references={technicalUrl=source.eventUrl,publicUrl=""};
+        var candidate=trim(arguments.publicUrl);
+        if (!len(candidate) OR len(candidate) GT 2048 OR reFind("[[:cntrl:]]",candidate)) return references;
+        try {
+            var uri=createObject("java","java.net.URI").init(candidate);
+            var domain=reReplace(uri.getHost() ?: "","\.$","");
+            if (compareNoCase(uri.getScheme() ?: "","https") EQ 0 AND isNull(uri.getUserInfo())
+                AND reFindNoCase("^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$",domain)
+                AND NOT reFindNoCase("(^|\.)(roadrunners|openresults|runnerhub)\.run$",domain)
+                AND NOT reFindNoCase("\.json/?$",uri.getPath() ?: "")) {
+                references.publicUrl=candidate;
+            }
+        } catch (any invalidUrl) {}
+        return references;
+    }
+
+    // Catalog-only creation: the event and verified source link commit together.
+    // There is no provider I/O, result authorization override or queue claim here.
+    public struct function createExpressEvent(required string submissionId, required struct eventData, required numeric actorId, required string remoteAddress) {
+        if (arguments.actorId LTE 0 OR arguments.actorId NEQ int(arguments.actorId)
+            OR !reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)) return {status="unavailable"};
+        var invalid={status="invalid",message="Confira o nome, as datas, o município e a modalidade da prova."};
+        for (var field in ["name","startDate","endDate","cityId","uf","type"]) {
+            if (!structKeyExists(arguments.eventData,field) OR isNull(arguments.eventData[field]) OR !isSimpleValue(arguments.eventData[field])) return invalid;
+        }
+        var title=trim(reReplace(arguments.eventData.name & "","[[:space:]]+"," ","all"));
+        var start=expressDay(trim(arguments.eventData.startDate));
+        var finish=expressDay(trim(arguments.eventData.endDate));
+        var state=uCase(trim(arguments.eventData.uf));
+        var eventType=lCase(trim(arguments.eventData.type));
+        var municipality=trim(arguments.eventData.cityId & "");
+        if (len(title) LT 3 OR len(title) GT 180 OR reFind("[<>[:cntrl:]]",title) OR !isDate(start) OR !isDate(finish)
+            OR dateDiff("d",start,finish) LT 0 OR dateDiff("d",start,finish) GT 14
+            OR !listFind("rua,trail,treino",eventType) OR !reFind("^[1-9][0-9]{0,9}$",municipality) OR val(municipality) GT 2147483647) return invalid;
+        var location={};
+        try {
+            location=new services.EventLocationPolicy().resolve({pais="BR",cidade=municipality,estado=state},{});
+        } catch (BusinessDelegation.Validation invalidLocation) {
+            return {status="invalid",message="Selecione um município válido da UF escolhida."};
+        }
+        var original=submission(arguments.submissionId,true,0);
+        if (!original.recordcount OR original.queue_status[1] NEQ "pendente" OR original.event_active[1]
+            OR val(original.saved_link_event_id[1] ?: 0) GT 0 OR compareNoCase(trim(original.cod_timer[1]),"racezone") NEQ 0) {
+            return {status="unavailable"};
+        }
+        var scopeParamsForLink=scopeParams(true,0);
+        var groupParam={value=original.event_group[1],cfsqltype="cf_sql_varchar"};
+        scopeParamsForLink.event_group=groupParam;
+        var eventParams={
+            title={value=title,cfsqltype="cf_sql_varchar"},city={value=location.cidade,cfsqltype="cf_sql_varchar"},
+            city_id={value=location.cod_cidade,cfsqltype="cf_sql_integer"},uf={value=location.estado,cfsqltype="cf_sql_varchar"},
+            start_day={value=start,cfsqltype="cf_sql_date"},end_day={value=finish,cfsqltype="cf_sql_date"},
+            event_type={value=eventType,cfsqltype="cf_sql_varchar"}
+        };
+        var result={status="unavailable"};
+        transaction isolation="read_committed" {
+            queryExecute("SET LOCAL lock_timeout='3s'");
+            queryExecute("SELECT pg_advisory_xact_lock(20260914,hashtext(:event_group))",{event_group=groupParam});
+            // Serialize duplicate checking for the same municipality across different source groups.
+            queryExecute("SELECT pg_advisory_xact_lock(20261128,:city_id)",{city_id=eventParams.city_id});
+            var latest=queryExecute(representativeSql() & " SELECT submission_id,id_resultado_importacao,queue_status,event_active,saved_link_event_id
+                FROM representatives WHERE event_group=:event_group",scopeParamsForLink,{timeout=10});
+            if (latest.recordcount AND compareNoCase(latest.submission_id[1],arguments.submissionId) EQ 0
+                AND latest.queue_status[1] EQ "pendente" AND !latest.event_active[1] AND val(latest.saved_link_event_id[1] ?: 0) EQ 0) {
+                var numberParam={value=latest.id_resultado_importacao[1],cfsqltype="cf_sql_bigint"};
+                var pending=queryExecute("SELECT url_resultado,url_resultado_publica,external_event_id,client_id,cod_timer
+                    FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=:number
+                    AND status_processamento='pendente' FOR UPDATE",{number=numberParam});
+                if (pending.recordcount) {
+                    var sourceRefs=expressSourceReferences(pending.url_resultado[1],pending.url_resultado_publica[1] ?: "",
+                        pending.external_event_id[1] ?: "",pending.client_id[1],pending.cod_timer[1]);
+                    if (!structIsEmpty(sourceRefs)) {
+                        eventParams.technical_url={value=sourceRefs.technicalUrl,cfsqltype="cf_sql_varchar"};
+                        eventParams.public_url={value=sourceRefs.publicUrl,cfsqltype="cf_sql_varchar",null=!len(sourceRefs.publicUrl)};
+                        result=insertExpressCatalogEvent(eventParams,finish,groupParam,numberParam,arguments.actorId,arguments.remoteAddress);
+                    }
+                }
+            }
+        }
+        return result;
+    }
+
+    private struct function insertExpressCatalogEvent(required struct params, required date finish, required struct groupParam, required struct numberParam,
+        required numeric actorId, required string remoteAddress) {
+        var p=arguments.params;
+        // Also catch exact inactive records, which are hidden from the suggestion matcher.
+        var existing=queryExecute("SELECT id_evento,ativo FROM public.tb_evento_corridas
+            WHERE estado=:uf AND data_inicial<=:end_day AND data_final>=:start_day
+              AND (cod_cidade=:city_id OR regexp_replace(lower(public.unaccent(coalesce(cidade,''))),'[^a-z0-9]','','g')=
+                  regexp_replace(lower(public.unaccent(CAST(:city AS text))),'[^a-z0-9]','','g'))
+              AND regexp_replace(lower(public.unaccent(nome_evento)),'[^a-z0-9]','','g')=
+                  regexp_replace(lower(public.unaccent(CAST(:title AS text))),'[^a-z0-9]','','g')
+            ORDER BY ativo DESC,id_evento LIMIT 1",{uf=p.uf,end_day=p.end_day,start_day=p.start_day,city_id=p.city_id,city=p.city,title=p.title},{timeout=5});
+        if (existing.recordcount AND !existing.ativo[1]) return {status="duplicate",events=[],
+            message="Já existe um cadastro inativo com os mesmos dados (ID " & existing.id_evento[1] & "). Confira no cadastro completo."};
+        var suggestion=new services.RaceTagCatalogMatcher().match(p.title.value,p.city.value,p.uf.value,p.start_day.value,p.end_day.value);
+        if (existing.recordcount OR listFind("probable,review",suggestion.status)) {
+            return {status="duplicate",events=suggestion.events,message="Há uma prova parecida no catálogo. Confira antes de criar outra."};
+        }
+        if (suggestion.status NEQ "no_match") return {status="invalid",message="Informe um nome mais específico para conferir possíveis duplicatas."};
+
+        var slug=queryExecute("SELECT btrim(regexp_replace(lower(public.unaccent(CAST(:title AS text))), '[^a-z0-9]+', '-', 'g'),'-') AS tag",
+            {title=p.title},{timeout=5});
+        var baseTag=year(arguments.finish) & "-" & left(slug.tag[1],180);
+        for (var attempt=1;attempt LTE 8;attempt++) {
+            var suffix=attempt EQ 1 ? "" : "-" & lCase(p.uf.value) & "-" & p.city_id.value & (attempt GT 2 ? "-" & attempt : "");
+            p.tag={value=baseTag & suffix,cfsqltype="cf_sql_varchar"};
+            var created=queryExecute("INSERT INTO public.tb_evento_corridas
+                (nome_evento,cidade,cod_cidade,estado,pais,localizacoes,data_inicial,data_final,tag,tipo_corrida,ativo,url_wiclax,url_resultado)
+                VALUES (:title,:city,:city_id,:uf,'BR',CAST('{}' AS jsonb),:start_day,:end_day,:tag,:event_type,true,:technical_url,:public_url)
+                ON CONFLICT (tag) DO NOTHING RETURNING id_evento",p);
+            if (!created.recordcount) continue;
+            var eventId=created.id_evento[1];
+            queryExecute("INSERT INTO public.tb_resultados_importacoes_vinculos (event_group,id_evento,id_resultado_importacao,vinculado_por)
+                VALUES (:event_group,:event_id,:submission_number,:actor_id)",{
+                event_group=arguments.groupParam,event_id={value=eventId,cfsqltype="cf_sql_integer"},
+                submission_number=arguments.numberParam,actor_id={value=arguments.actorId,cfsqltype="cf_sql_bigint"}
+            });
+            queryExecute("INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
+                VALUES ('criar_evento_expresso',:audit_id,:remote_address,'RH')",{
+                audit_id={value=arguments.actorId & "," & eventId & "," & arguments.numberParam.value,cfsqltype="cf_sql_varchar"},
+                remote_address={value=left(arguments.remoteAddress,128),cfsqltype="cf_sql_varchar"}
+            });
+            return {status="created",eventId=eventId};
+        }
+        return {status="duplicate",events=[],message="Já existem cadastros com esse nome. Confira o catálogo antes de criar."};
     }
 
     // Call inside the successful import transaction. GETs only derive the archive state.
@@ -38,36 +297,398 @@ component output="false" {
         return archived.recordcount;
     }
 
-    public struct function queue(required struct filters, required boolean unscoped, required numeric accountId) {
-        var f=arguments.filters;
+    public numeric function discardSubmissions(required string submissionId, required boolean unscoped, required numeric accountId, boolean grouped=false) {
+        if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)) return 0;
+        var initial=submission(arguments.submissionId,arguments.unscoped,arguments.accountId);
+        if (!initial.recordcount OR !listFind("pendente,falhou",initial.queue_status[1])) return 0;
         var params=scopeParams(arguments.unscoped,arguments.accountId);
+        params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
+        params.event_group={value=initial.event_group[1],cfsqltype="cf_sql_varchar"};
+        params.grouped={value=arguments.grouped,cfsqltype="cf_sql_bit"};
+        var total=0;
+        transaction isolation="read_committed" {
+            queryExecute("SET LOCAL lock_timeout='3s'");
+            queryExecute("SELECT pg_advisory_xact_lock(20260914,hashtext(:event_group))",{event_group=params.event_group});
+            var pending=queryExecute("SELECT 1 FROM public.tb_resultados_importacoes
+                WHERE public_id=CAST(:submission_id AS uuid) AND status_processamento IN ('pendente','falhou') FOR UPDATE",
+                {submission_id=params.submission_id});
+            if (pending.recordcount) {
+                // The selected call is the cutoff. Never include a newer webhook or widen the account scope.
+                var canceled=queryExecute(variables.contextSql & ", cutoff AS (
+                    SELECT public_id,event_group,data_recebimento,id_resultado_importacao
+                    FROM result_import_context
+                    WHERE public_id=CAST(:submission_id AS uuid) AND event_group=:event_group
+                      AND queue_status IN ('pendente','falhou')
+                ) UPDATE public.tb_resultados_importacoes AS target
+                  SET status_processamento='cancelado',data_atualizacao=now()
+                  FROM result_import_context AS candidate JOIN cutoff USING (event_group)
+                  WHERE target.public_id=candidate.public_id AND target.status_processamento IN ('pendente','falhou')
+                    AND candidate.queue_status IN ('pendente','falhou') AND (
+                        candidate.public_id=cutoff.public_id OR (:grouped AND
+                        (candidate.data_recebimento,candidate.id_resultado_importacao) < (cutoff.data_recebimento,cutoff.id_resultado_importacao))
+                    ) RETURNING target.public_id",params,{timeout=10});
+                total=canceled.recordcount;
+            }
+        }
+        return total;
+    }
+
+    private string function representativeSql() {
+        return variables.contextSql & ", representatives AS (
+            SELECT DISTINCT ON (event_group) * FROM result_import_context
+            WHERE queue_status NOT IN ('cancelado','arquivado')
+            ORDER BY event_group, data_recebimento DESC, id_resultado_importacao DESC
+        )";
+    }
+
+    private string function automaticCandidatesCte() {
+        return ", automatic_candidates AS (
+            SELECT r.* FROM representatives r
+            WHERE (r.queue_status='pendente' OR (r.queue_status='falhou' AND r.erro_codigo='ProcedureError'))
+              AND r.event_active AND lower(trim(r.cod_timer))='racezone'
+              AND NOT EXISTS (
+                  SELECT 1 FROM representatives competing
+                  WHERE competing.suggested_event_id=r.suggested_event_id AND competing.event_group<>r.event_group
+                    AND (competing.queue_status IN ('pendente','processando')
+                         OR (r.queue_status='falhou' AND competing.queue_status='falhou' AND competing.erro_codigo='ProcedureError'))
+              )
+              AND NOT " & newerPublicationExists() & "
+        )";
+    }
+
+    private string function newerPublicationExists() {
+        return "EXISTS (SELECT 1 FROM public.tb_resultados_importacoes published
+            WHERE published.id_evento=r.suggested_event_id AND published.status_processamento='processado'
+              AND (published.data_recebimento,published.id_resultado_importacao) > (r.data_recebimento,r.id_resultado_importacao))";
+    }
+
+    public query function processingCandidate(required string submissionId, required boolean unscoped, required numeric accountId, string queueStatus="pendente") {
+        var params=scopeParams(arguments.unscoped,arguments.accountId);
+        params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
+        params.queue_status={value=arguments.queueStatus,cfsqltype="cf_sql_varchar"};
+        return queryExecute(representativeSql() & automaticCandidatesCte() & " SELECT * FROM automatic_candidates
+            WHERE public_id=CAST(:submission_id AS uuid) AND queue_status=:queue_status",params);
+    }
+
+    public array function batchCandidates(required struct filters, required boolean unscoped, required numeric accountId) {
+        var params=scopeParams(arguments.unscoped,arguments.accountId);
+        var filtersSql=queueWhere(arguments.filters,params);
+        bindSourceParams(params);
+        var retry=arguments.filters.status EQ "falhou";
+        var candidatesSql=retry ? automaticCandidatesCte() & retryBatchCte(filtersSql) & " SELECT submission_id FROM batch_ready"
+            : ", filtered_representatives AS (SELECT * FROM representatives" & filtersSql & ")" & reviewCtes()
+                & " SELECT submission_id FROM queue_review WHERE event_active AND manual_review_reason=''";
+        var candidates=queryExecute(representativeSql() & candidatesSql & "
+            ORDER BY CASE WHEN split_part(erro_codigo,':',1)='queue_check_deferred' OR erro_codigo='ProcedureError' THEN data_atualizacao END NULLS FIRST,
+                data_recebimento DESC, id_resultado_importacao DESC LIMIT 10",params,{timeout=10});
+        return listToArray(valueList(candidates.submission_id));
+    }
+
+    public string function automaticSourcePattern(boolean allowPartnerDomains=false) {
+        var host="resultados\.racetag\.com\.br";
+        if (arguments.allowPartnerDomains) {
+            var platformDomains="(?:[a-z0-9-]+\.)*(?:runnerhub\.run|roadrunners\.run|openresults\.run)/";
+            host="(?!" & platformDomains & ")(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?";
+        }
+        // Sole capture is the technical event ID, shared by PostgreSQL and CFML.
+        return "^https://" & host & "/(?:[A-Za-z0-9_-]+/)*data/([A-Za-z0-9_-]{1,128})/event\.json$";
+    }
+
+    public boolean function partnerDomainsAllowed(required string clientId, required string timerCode) {
+        return compareNoCase(trim(arguments.timerCode),"racezone") EQ 0
+            AND arrayFind(variables.partnerClients,lCase(trim(arguments.clientId))) GT 0;
+    }
+
+    private array function loadPartnerClients() {
+        var clients=[];
+        var registry=variables.sqlRoot & "racetag_automatic_origins.json";
+        if (fileExists(registry)) {
+            var config=deserializeJSON(fileRead(registry,"utf-8"));
+            if (isStruct(config) AND structKeyExists(config,"partnerClients") AND isArray(config.partnerClients)) {
+                for (var partnerClient in config.partnerClients) {
+                    if (isSimpleValue(partnerClient) AND reFind("^[a-z0-9_.-]{1,128}$",partnerClient)) arrayAppend(clients,partnerClient);
+                }
+            }
+        }
+        return clients;
+    }
+
+    private void function bindSourceParams(required struct params) {
+        arguments.params.official_pattern={value=automaticSourcePattern(),cfsqltype="cf_sql_varchar"};
+        arguments.params.partner_pattern={value=automaticSourcePattern(true),cfsqltype="cf_sql_varchar"};
+        arguments.params.partner_clients={value=arrayToList(variables.partnerClients),cfsqltype="cf_sql_varchar"};
+    }
+
+    private string function sourceEventIdSql() {
+        return "CASE WHEN length(btrim(url_resultado))<=2048 THEN substring(btrim(url_resultado) from CASE
+            WHEN lower(btrim(client_id))=ANY(string_to_array(:partner_clients,',')) THEN :partner_pattern
+            ELSE :official_pattern END) END";
+    }
+
+    private string function validSourceSql() {
+        return "source_event_id IS NOT NULL AND (nullif(btrim(external_event_id),'') IS NULL
+            OR btrim(external_event_id) COLLATE ""C"" = source_event_id)";
+    }
+
+    private string function deferredReasonSql() {
+        return "CASE WHEN erro_codigo='queue_check_deferred' THEN CASE erro_detalhe
+                WHEN 'O provedor desautorizou o envio dos resultados.' THEN 'authorization_denied'
+                WHEN 'O provedor não confirmou a autorização no arquivo do evento.' THEN 'authorization_unconfirmed'
+                WHEN 'O arquivo do evento não corresponde à fonte ou não contém percursos válidos.' THEN 'invalid_event'
+                WHEN 'A URL pública precisa de conferência no importador detalhado.' THEN 'invalid_public_url'
+                ELSE '' END
+            WHEN split_part(erro_codigo,':',1)='queue_check_deferred' THEN split_part(erro_codigo,':',2)
+            ELSE '' END";
+    }
+
+    private string function deferredCooldownSql() {
+        return "(split_part(erro_codigo,':',1) IS DISTINCT FROM 'queue_check_deferred'
+                 OR data_atualizacao <= now()-interval '1 hour')";
+    }
+
+    private string function retryBatchCte(required string whereSql) {
+        return ", batch_checked AS (
+            SELECT c.*, " & sourceEventIdSql() & " AS source_event_id
+            FROM automatic_candidates c" & arguments.whereSql & " AND queue_status='falhou'
+        ), batch_ready AS (
+            SELECT * FROM batch_checked WHERE " & validSourceSql() & "
+        )";
+    }
+
+    public string function scheduledCandidate() {
+        var params=scopeParams(true,0);
+        bindSourceParams(params);
+        // A cron pass attempts at most one latest, linked submission. The payload's
+        // stored flag is informational; the processor must check live authorization.
+        var candidates=queryExecute(representativeSql() & automaticCandidatesCte() & ", technical_candidates AS (
+            SELECT c.*, " & sourceEventIdSql() & " AS source_event_id
+            FROM automatic_candidates c
+            WHERE queue_status='pendente' AND " & deferredCooldownSql() & "
+        ) SELECT submission_id FROM technical_candidates
+            WHERE " & validSourceSql() & "
+            ORDER BY greatest(data_recebimento,CASE WHEN split_part(erro_codigo,':',1)='queue_check_deferred' THEN data_atualizacao END),
+                data_recebimento,id_resultado_importacao LIMIT 1",params,{timeout=10});
+        return candidates.recordcount ? candidates.submission_id[1] : "";
+    }
+
+    public string function invalidEventMessage() {
+        return "O arquivo do evento não corresponde à fonte ou não contém percursos válidos.";
+    }
+
+    public boolean function failInvalidEvent(required string submissionId, required boolean unscoped,
+            required numeric accountId, required numeric previousAttempts, boolean retryProcedureError=false, string detail="") {
+        if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)) return false;
+        var initial=submission(arguments.submissionId,arguments.unscoped,arguments.accountId);
+        var expectedStatus=arguments.retryProcedureError ? "falhou" : "pendente";
+        if (!initial.recordcount OR initial.queue_status[1] NEQ expectedStatus
+            OR initial.tentativas[1] NEQ arguments.previousAttempts) return false;
+
+        var applied=false;
+        transaction isolation="read_committed" {
+            queryExecute("SET LOCAL lock_timeout='3s'");
+            queryExecute("SELECT pg_advisory_xact_lock(20260914,hashtext(:event_group))",
+                {event_group={value=initial.event_group[1],cfsqltype="cf_sql_varchar"}});
+            // The provider fetch precedes the lock. Recheck scope, newest call,
+            // and attempts so the validation cannot overwrite a concurrent import.
+            var fresh=processingCandidate(arguments.submissionId,arguments.unscoped,arguments.accountId,expectedStatus);
+            if (fresh.recordcount AND fresh.tentativas[1] EQ arguments.previousAttempts
+                AND compare(fresh.event_group[1],initial.event_group[1]) EQ 0) {
+                var changed=queryExecute("UPDATE public.tb_resultados_importacoes
+                    SET status_processamento='falhou', erro_codigo='invalid_event', erro_detalhe=:message,
+                        tentativas=tentativas+1, data_inicio=now(), data_processamento=now(), data_atualizacao=now()
+                    WHERE public_id=CAST(:submission_id AS uuid) AND status_processamento=:expected_status
+                      AND tentativas=:attempts AND (:expected_status='pendente' OR erro_codigo='ProcedureError')
+                    RETURNING id_resultado_importacao",{
+                        message={value=len(trim(arguments.detail)) ? left(trim(arguments.detail),1024) : invalidEventMessage(),cfsqltype="cf_sql_varchar"},
+                        submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"},
+                        expected_status={value=expectedStatus,cfsqltype="cf_sql_varchar"},
+                        attempts={value=arguments.previousAttempts,cfsqltype="cf_sql_integer"}
+                    },{timeout=10});
+                applied=changed.recordcount GT 0;
+            }
+        }
+        return applied;
+    }
+
+    public void function deferProcessing(required string submissionId, required boolean unscoped, required numeric accountId, required string message, boolean retryProcedureError=false, string reason="") {
+        var params=scopeParams(arguments.unscoped,arguments.accountId);
+        params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
+        if (arguments.retryProcedureError) {
+            // Rotate skipped retries without replacing the original failure record.
+            queryExecute(variables.contextSql & " UPDATE public.tb_resultados_importacoes AS target
+                SET data_atualizacao=now() FROM result_import_context AS visible
+                WHERE target.public_id=CAST(:submission_id AS uuid) AND visible.public_id=target.public_id
+                  AND visible.queue_status='falhou' AND target.status_processamento='falhou' AND target.erro_codigo='ProcedureError'",params);
+            return;
+        }
+        params.message={value=left(arguments.message,1024),cfsqltype="cf_sql_varchar"};
+        var code="queue_check_deferred";
+        if (listFind("invalid_source,provider_unavailable,authorization_denied,authorization_unconfirmed,invalid_public_url,results_unavailable,import_error",arguments.reason)) {
+            code &= ":" & arguments.reason;
+        }
+        params.code={value=code,cfsqltype="cf_sql_varchar"};
+        queryExecute(variables.contextSql & " UPDATE public.tb_resultados_importacoes AS target
+            SET erro_codigo=:code, erro_detalhe=:message, data_atualizacao=now()
+            FROM result_import_context AS visible
+            WHERE target.public_id=CAST(:submission_id AS uuid) AND visible.public_id=target.public_id
+              AND visible.queue_status='pendente' AND target.status_processamento='pendente'",params);
+    }
+
+    private string function missingLinkReasonSql() {
+        return "CASE WHEN link_source='ambiguous' THEN 'ambiguous_link'
+            WHEN suggested_event_id IS NULL THEN 'no_link' ELSE 'inactive_event' END";
+    }
+
+    private string function reviewCtes() {
+        // One classification for the pending tabs and the batch plan. Recompute
+        // structural blockers; keep stored checks that require an upstream fetch.
+        // The cron still rechecks authorization after its usual cooldown.
+        return ", competing_pending AS (
+            SELECT suggested_event_id FROM representatives
+            WHERE queue_status IN ('pendente','processando') AND suggested_event_id IS NOT NULL
+            GROUP BY suggested_event_id HAVING count(*)>1
+        ), review_sources AS (
+            SELECT r.*, " & sourceEventIdSql() & " AS source_event_id, " & deferredReasonSql() & " AS check_reason
+            FROM filtered_representatives r WHERE queue_status='pendente'
+        ), queue_review AS (
+            SELECT r.public_id, r.submission_id, r.event_active, r.erro_codigo,
+                   r.data_atualizacao, r.data_recebimento, r.id_resultado_importacao, CASE
+                WHEN NOT event_active THEN " & missingLinkReasonSql() & "
+                WHEN lower(btrim(cod_timer)) IS DISTINCT FROM 'racezone' THEN 'unsupported_timer'
+                WHEN " & newerPublicationExists() & " THEN 'already_updated'
+                WHEN competing_pending.suggested_event_id IS NOT NULL THEN 'source_conflict'
+                WHEN NOT (" & validSourceSql() & ") THEN 'invalid_source'
+                WHEN check_reason IN ('authorization_denied','authorization_unconfirmed','invalid_event','invalid_public_url') THEN check_reason
+                WHEN NOT coalesce(" & deferredCooldownSql() & ",false) THEN 'deferred_check'
+                ELSE '' END AS manual_review_reason
+            FROM review_sources r LEFT JOIN competing_pending USING(suggested_event_id)
+        )";
+    }
+
+    private string function queueWhere(required struct filters, required struct params) {
+        var f=arguments.filters;
+        var bindings=arguments.params;
         var whereSql=" WHERE 1=1";
         var key="";
-        if(f.days>0) { params.days={value=f.days,cfsqltype="cf_sql_integer"}; whereSql &= " AND data_recebimento >= now()-(:days*interval '1 day')"; }
+        if(f.days>0) { bindings.days={value=f.days,cfsqltype="cf_sql_integer"}; whereSql &= " AND data_recebimento >= now()-(:days*interval '1 day')"; }
         for(key in ["status_publicacao","cod_timer","client_id","event_group"]) {
-            if(len(f[key])) { params[key]={value=f[key],cfsqltype="cf_sql_varchar"}; whereSql &= " AND " & key & "=:" & key; }
+            if(len(f[key])) { bindings[key]={value=f[key],cfsqltype="cf_sql_varchar"}; whereSql &= " AND " & key & "=:" & key; }
         }
         if(len(f.search)) {
-            params.search={value=f.search,cfsqltype="cf_sql_varchar"};
+            bindings.search={value=f.search,cfsqltype="cf_sql_varchar"};
             whereSql &= " AND position(lower(:search) IN lower(concat_ws(' ',submission_id,CAST(id_resultado_importacao AS text),CAST(suggested_event_id AS text),CAST(id_evento_informado AS text),tag_evento_informada,external_event_id,external_account_id,url_resultado,url_resultado_publica,nome_evento,event_tag)))>0";
         }
+        return whereSql;
+    }
+
+    private query function filterChoices(required string columnName, required string encodedValues) {
+        var values=queryNew(arguments.columnName,"varchar");
+        for (var entry in deserializeJSON(arguments.encodedValues)) {
+            queryAddRow(values,1);
+            if (!isNull(entry)) querySetCell(values,arguments.columnName,entry);
+        }
+        return values;
+    }
+
+    public struct function queue(required struct filters, required boolean unscoped, required numeric accountId, boolean sortSuggestions=false) {
+        var f=arguments.filters;
+        var params=scopeParams(arguments.unscoped,arguments.accountId);
+        var whereSql=queueWhere(f,params);
+        var history=len(f.event_group)>0 OR listFindNoCase("cancelado,arquivado",f.status)>0;
+        var showRetry=NOT history AND f.status EQ "falhou";
+        var showReview=NOT history AND f.status EQ "pendente";
+        var linkFilter=structKeyExists(f,"link") ? f.link : "";
+        var rankSuggestions=showReview AND linkFilter EQ "sem" AND arguments.unscoped AND arguments.sortSuggestions;
         // Choose the latest globally before filtering. A publication/search filter
         // must never make an older submission look like the newest update.
-        var base=variables.contextSql & ", representatives AS (SELECT DISTINCT ON(event_group) * FROM result_import_context WHERE queue_status NOT IN ('cancelado','arquivado') ORDER BY event_group,data_recebimento DESC,id_resultado_importacao DESC), filtered AS (SELECT * FROM result_import_context" & whereSql & "), filtered_representatives AS (SELECT * FROM representatives" & whereSql & ")";
-        var result={};
-        result.summary=queryExecute(base & " SELECT count(*) AS total, count(*) FILTER(WHERE queue_status='pendente') AS pendentes, count(*) FILTER(WHERE queue_status='pendente' AND data_recebimento<now()-interval '15 minutes') AS pendentes_atrasadas, count(*) FILTER(WHERE queue_status='processando') AS processando, count(*) FILTER(WHERE queue_status='processado') AS processados, count(*) FILTER(WHERE queue_status='falhou') AS falhas, (SELECT count(*) FROM filtered WHERE queue_status='cancelado') AS cancelados, (SELECT count(*) FROM filtered WHERE queue_status='arquivado') AS arquivados, count(*) FILTER(WHERE status_publicacao='extraoficial') AS extraoficiais, count(*) FILTER(WHERE status_publicacao='final') AS finais, count(*) FILTER(WHERE status_publicacao='atualizacao') AS atualizacoes, coalesce(sum(total_resultados) FILTER(WHERE queue_status='processado'),0) AS total_resultados FROM filtered_representatives",params);
-        var history=len(f.event_group)>0 OR listFindNoCase("cancelado,arquivado",f.status)>0;
-        var selection=history ? "SELECT * FROM filtered" : "SELECT * FROM filtered_representatives";
-        base &= ", selected AS (" & selection & ")";
+        var base=representativeSql() & (showRetry ? automaticCandidatesCte() & retryBatchCte(whereSql) : "")
+            & ", filtered AS (SELECT * FROM result_import_context" & whereSql & "), filtered_representatives AS (SELECT * FROM representatives" & whereSql & ")";
+        if (showReview OR showRetry) bindSourceParams(params);
+        // The dropdowns are all-time and account-scoped, independent of this view's filters.
+        // Reuse the already scoped inputs, not the matching/grouping pipeline.
+        var summaryBase=base & (showReview ? reviewCtes() : "") & ", filter_options AS (
+            SELECT coalesce(CAST(jsonb_agg(DISTINCT cod_timer ORDER BY cod_timer) AS text),'[]') AS timer_options,
+                   coalesce(CAST(jsonb_agg(DISTINCT client_id ORDER BY client_id) AS text),'[]') AS client_options
+            FROM scoped_imports
+        )";
         var statusSql="";
         if(len(f.status)) {params.status={value=f.status,cfsqltype="cf_sql_varchar"};statusSql=" WHERE queue_status=:status";}
-        result.total=queryExecute(base & " SELECT count(*) AS total FROM selected" & statusSql,params).total;
+        var visibleCountSql=showReview ? "0" : (history ? "(SELECT count(*) FROM filtered" & statusSql & ")"
+            : (len(f.status) ? "count(*) FILTER(WHERE queue_status=:status)" : "count(*)"));
+        var retryCountSql = showRetry ? "(SELECT count(*) FROM batch_ready)" : "0";
+        var pendingBatchCountSql = showReview ? "(SELECT count(*) FROM queue_review WHERE event_active AND manual_review_reason='')" : "0";
+        var reviewCountSql = showReview ? "(SELECT count(*) FROM queue_review WHERE manual_review_reason<>'')" : "0";
+        var blockedCountSql = showReview ? "(SELECT count(*) FROM queue_review WHERE event_active AND manual_review_reason<>'')" : "0";
+        var includeReviewReasons=showReview AND linkFilter NEQ "sem";
+        var reviewReasonsSql=includeReviewReasons ? ", (SELECT coalesce(CAST(jsonb_object_agg(submission_id,manual_review_reason) AS text),'{}')
+            FROM queue_review) AS review_reasons" : "";
+        var suggestionGroupsSql = rankSuggestions ? ", coalesce(CAST(jsonb_agg(event_group) FILTER(WHERE queue_status='pendente' AND NOT event_active) AS text),'[]') AS suggestion_groups" : "";
+        var result={};
+        result.summary=queryExecute(summaryBase & " SELECT count(*) AS total, count(*) FILTER(WHERE queue_status='pendente') AS pendentes,
+            count(*) FILTER(WHERE queue_status='pendente' AND event_active) AS pendentes_com_vinculo, " & retryCountSql & " AS falhas_reprocessaveis,
+            " & pendingBatchCountSql & " AS pendentes_para_lote, " & reviewCountSql & " AS pendentes_revisao, " & blockedCountSql & " AS pendentes_bloqueados,
+            " & visibleCountSql & " AS visible_total, (SELECT timer_options FROM filter_options) AS timer_options,
+            (SELECT client_options FROM filter_options) AS client_options,
+            count(*) FILTER(WHERE queue_status='pendente' AND data_recebimento<now()-interval '15 minutes') AS pendentes_atrasadas,
+            count(*) FILTER(WHERE queue_status='processando') AS processando, count(*) FILTER(WHERE queue_status='processado') AS processados, count(*) FILTER(WHERE queue_status='falhou') AS falhas, (SELECT count(*) FROM filtered WHERE queue_status='cancelado') AS cancelados, (SELECT count(*) FROM filtered WHERE queue_status='arquivado') AS arquivados, count(*) FILTER(WHERE status_publicacao='extraoficial') AS extraoficiais, count(*) FILTER(WHERE status_publicacao='final') AS finais, count(*) FILTER(WHERE status_publicacao='atualizacao') AS atualizacoes, coalesce(sum(total_resultados) FILTER(WHERE queue_status='processado'),0) AS total_resultados"
+            & suggestionGroupsSql & reviewReasonsSql & " FROM filtered_representatives",params);
+        var selection="SELECT *, CAST('' AS text) AS manual_review_reason FROM " & (history ? "filtered" : "filtered_representatives");
+        if (showReview AND linkFilter EQ "sem") selection="SELECT r.*, " & missingLinkReasonSql() & " AS manual_review_reason,
+            false AS can_batch FROM filtered_representatives r WHERE r.queue_status='pendente' AND NOT r.event_active";
+        else if (includeReviewReasons) {
+            // Use the same decisions as the tab counts, without classifying this page a second time.
+            params.review_reasons={value=result.summary.review_reasons[1],cfsqltype="cf_sql_varchar"};
+            var cachedReason="(CAST(:review_reasons AS jsonb)->>r.submission_id)";
+            selection="SELECT r.*, " & cachedReason & " AS manual_review_reason,
+                r.event_active AND " & cachedReason & "='' AS can_batch
+                FROM filtered_representatives r WHERE r.queue_status='pendente' AND " & cachedReason & " IS NOT NULL";
+        }
+        base &= ", selected AS (" & selection & ")";
+        if (!history AND f.status EQ 'pendente' AND structKeyExists(f, 'link')) {
+            if (f.link EQ 'com') statusSql &= " AND can_batch";
+            if (f.link EQ 'sem') statusSql &= " AND NOT event_active";
+            if (f.link EQ 'revisao') statusSql &= " AND manual_review_reason<>''";
+            if (f.link EQ 'bloqueios') statusSql &= " AND event_active AND NOT can_batch";
+        }
+        if (showReview) {
+            // The pending counters above already applied this page's shared filters.
+            // Reuse them instead of classifying the whole queue again for pagination.
+            switch (linkFilter) {
+                case "com": result.total=result.summary.pendentes_para_lote[1]; break;
+                case "sem": result.total=result.summary.pendentes[1]-result.summary.pendentes_com_vinculo[1]; break;
+                case "revisao": result.total=result.summary.pendentes_revisao[1]; break;
+                case "bloqueios": result.total=result.summary.pendentes_bloqueados[1]; break;
+                default: result.total=result.summary.pendentes[1];
+            }
+        } else {
+            result.total=result.summary.visible_total[1];
+        }
         result.pages=max(1,ceiling(result.total/25));
         result.page=min(max(1,f.page),result.pages);
         params.offset={value=(result.page-1)*25,cfsqltype="cf_sql_integer"};
-        result.rows=queryExecute(base & " SELECT * FROM selected" & statusSql & " ORDER BY data_recebimento DESC,id_resultado_importacao DESC LIMIT 25 OFFSET :offset",params);
-        result.timers=queryExecute(variables.contextSql & " SELECT DISTINCT cod_timer FROM result_import_context ORDER BY cod_timer",scopeParams(arguments.unscoped,arguments.accountId));
-        result.clients=queryExecute(variables.contextSql & " SELECT DISTINCT client_id FROM result_import_context ORDER BY client_id",scopeParams(arguments.unscoped,arguments.accountId));
+        var rankJoin="";
+        var rankOrder="";
+        var rankProjection="";
+        if (rankSuggestions AND result.total GT 0) {
+            var ranks=new services.RaceTagReviewSuggestionService().queuePriorities(deserializeJSON(result.summary.suggestion_groups[1]));
+            if (arrayLen(ranks)) {
+                params.suggestion_ranks={value=serializeJSON(ranks),cfsqltype="cf_sql_varchar"};
+                rankJoin=" LEFT JOIN (SELECT value->>0 AS group_id, CAST(value->>1 AS integer) AS priority
+                    FROM jsonb_array_elements(CAST(:suggestion_ranks AS jsonb))) AS suggestions ON suggestions.group_id=selected.event_group";
+                rankProjection=", coalesce(suggestions.priority,0) AS triage_priority";
+                rankOrder="triage_priority,";
+            }
+        }
+        var sortSql=" ORDER BY " & rankOrder & "data_recebimento DESC,id_resultado_importacao DESC";
+        var retryColumn = showRetry ? "EXISTS (SELECT 1 FROM batch_ready allowed WHERE allowed.public_id=page_rows.public_id)" : "false";
+        result.rows=queryExecute(base & ", page_rows AS MATERIALIZED (SELECT selected.*" & rankProjection & " FROM selected" & rankJoin
+            & statusSql & sortSql & " LIMIT 25 OFFSET :offset)
+            SELECT page_rows.*, CASE WHEN last_processed_at IS NOT NULL THEN true WHEN suggested_event_id IS NULL THEN false
+                ELSE (SELECT 1 FROM public.tb_resultados published WHERE published.id_evento=page_rows.suggested_event_id LIMIT 1) IS NOT NULL
+            END AS has_event_results, " & retryColumn & " AS can_retry_procedure_error, " & catalogueDiscoverySql("page_rows")
+            & " AS catalogue_discovery FROM page_rows" & sortSql,params);
+        result.timers=filterChoices("cod_timer",result.summary.timer_options[1]);
+        result.clients=filterChoices("client_id",result.summary.client_options[1]);
         return result;
     }
 }

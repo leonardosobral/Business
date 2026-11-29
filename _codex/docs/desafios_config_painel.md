@@ -19,9 +19,20 @@ O Foco abre no **Resumo**, com o funil no lugar da faixa de cartões. A aba
 **Atletas** abre em `inscritos` quando não há filtro. Esse padrão vem da
 migração `2026-11-19_desafios_config_painel_periodo_padrao.sql`.
 
+O Business reúne as inscrições da fase inicial (`desafiofoco`) e da retomada
+(`foco`) pelo ID do atleta. Preserva a primeira data de inscrição e prioriza
+o status confirmado. O resumo mostra a presença em cada fase e a lista e a
+exportação trazem uma linha por ID. Strava e cadastro são apurados para as
+duas fases. Os indicadores de atividade e retenção usam a inscrição na
+retomada, e o histórico de pontos inclui os envios registrados na fila da
+integração atual.
+
 O gráfico **Atividades registradas por dia** soma uma atividade por atleta
 por dia. O gráfico de inscrições usa a data de cadastro. Ambos incluem zeros
-nos dias sem registros entre o primeiro e o último dia exibido.
+nos dias sem registros. No Foco, os dois gráficos mostram os últimos
+14 dias, incluindo o dia atual em Brasília. O histórico diário completo
+segue na tabela **Ver dados por dia**. Nos demais desafios, os gráficos
+mostram o intervalo do primeiro ao último dia com registros.
 
 O ranking **Modalidades mais praticadas** usa essa mesma seleção de atividades
 válidas. Cada treino do Strava conta para sua modalidade, inclusive quando um

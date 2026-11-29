@@ -1,0 +1,124 @@
+{
+  "indexes": [
+    {
+      "table": "tb_paginas_badges",
+      "definition": "CREATE UNIQUE INDEX tb_paginas_badges_pk ON public.tb_paginas_badges USING btree (badge, id_pagina)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE UNIQUE INDEX tb_strava_activities_pk ON public.tb_strava_activities USING btree (activity_id)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_activity_date_athlete_id_index ON public.tb_strava_activities USING btree (activity_date, athlete_id)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_id_athlete_donation_activity_date_type_ind ON public.tb_strava_activities USING btree (id_athlete_donation, activity_date, type)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_start_date_athlete_id_type_index ON public.tb_strava_activities USING btree (start_date, athlete_id, type)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_type_start_date_index ON public.tb_strava_activities USING btree (type, start_date)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE UNIQUE INDEX tb_strava_activities_fingerprint_uq ON public.tb_strava_activities USING btree (fingerprint) WHERE (fingerprint IS NOT NULL)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_gorunners_user_id_idx ON public.tb_strava_activities USING btree (gorunners_user_id) WHERE (gorunners_user_id IS NOT NULL)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_pending_idx ON public.tb_strava_activities USING btree (gorunners_user_id, start_date) WHERE (processed_at IS NULL)"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_streams_pending_idx ON public.tb_strava_activities USING btree (start_date, athlete_id) WHERE ((strava_streams_status)::text = ANY ((ARRAY['pending'::character varying, 'retry'::character varying])::text[]))"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_gr_processed_at_desc_idx ON public.tb_strava_activities USING btree (processed_at DESC) WHERE ((gorunners_user_id IS NOT NULL) AND (processed_at IS NOT NULL))"
+    },
+    {
+      "table": "tb_strava_activities",
+      "definition": "CREATE INDEX tb_strava_activities_challenge_runs_idx ON public.tb_strava_activities USING btree (athlete_id, activity_date) INCLUDE (activity_id, start_date, distance, total_elevation_gain) WHERE (((type)::text = ANY ((ARRAY['Run'::character varying, 'VirtualRun'::character varying, 'TrailRun'::character varying])::text[])) AND (distance >= (990)::double precision))"
+    }
+  ],
+  "timezone": "America/Sao_Paulo",
+  "procedure": {
+    "kind": "p",
+    "signature": "atualiza_todosantodia()",
+    "definition": "CREATE OR REPLACE PROCEDURE public.atualiza_todosantodia()\n LANGUAGE plpgsql\nAS $procedure$\r\nDECLARE\r\n\r\nvar_maior_sequencia integer;\r\nvar_sequencia_atual integer;\r\nrec_participantes   record;\r\nrec_atividades      record;\r\ncur_participantes cursor for\r\n\r\nSELECT\r\n    distinct\r\n    usr.id as usuario_id,\r\n    usr.strava_id,\r\n    pag.id_pagina, des.desafio\r\nFROM desafios des\r\ninner join tb_usuarios usr on usr.id = des.id_usuario\r\ninner join tb_paginas pag on pag.id_usuario_cadastro = usr.id\r\nWHERE des.status = 'C' and desafio = 'todosantodia'\r\nORDER BY usr.id;\r\n\r\n\r\nBEGIN\r\n    var_maior_sequencia  := 0;\r\n    var_sequencia_atual  := 0;\r\n\r\n    open cur_participantes;\r\n    loop\r\n        fetch cur_participantes into rec_participantes;\r\n        exit when not found;\r\n\r\n        WITH registros AS (\r\n        select distinct dat_atividade from\r\n            (\r\n                SELECT DISTINCT activity_date::date AS dat_atividade\r\n                FROM tb_strava_activities\r\n                WHERE athlete_id = rec_participantes.strava_id\r\n                    AND type IN ('Run', 'VirtualRun', 'TrailRun')\r\n                    AND distance >= 990\r\n                union all\r\n                SELECT DISTINCT activity_date::date AS dat_atividade\r\n                FROM tb_strava_activities\r\n                WHERE id_athlete_donation = rec_participantes.strava_id\r\n                    AND type IN ('Run', 'VirtualRun', 'TrailRun')\r\n                    AND distance >= 990\r\n            ) as qry_atividades\r\n        ),\r\n        base AS (\r\n        SELECT\r\n            dat_atividade,\r\n            ROW_NUMBER() OVER (ORDER BY dat_atividade) AS rn\r\n        FROM registros\r\n        ),\r\n        grupos AS (\r\n        SELECT\r\n            dat_atividade,\r\n            dat_atividade - rn::int AS grp\r\n        FROM base\r\n        ),\r\n        sequencias AS (\r\n        SELECT\r\n            MIN(dat_atividade) AS dt_inicio,\r\n            MAX(dat_atividade) AS dt_fim,\r\n            COUNT(*)           AS qtd_dias\r\n        FROM grupos\r\n        GROUP BY grp\r\n        ),\r\n        ultima AS (\r\n        SELECT *\r\n        FROM sequencias\r\n        ORDER BY dt_fim DESC\r\n        LIMIT 1\r\n        )\r\n        SELECT distinct\r\n        (SELECT MIN(dt_inicio) FROM sequencias) AS correndo_desde,\r\n        (SELECT MAX(qtd_dias)  FROM sequencias) AS maior_sequencia,\r\n        CASE\r\n            WHEN (SELECT dt_fim FROM ultima) >= current_date - 1\r\n            THEN (SELECT dt_inicio FROM ultima)\r\n            ELSE NULL\r\n        END AS correndo_atualmente,\r\n        CASE\r\n            WHEN (SELECT dt_fim FROM ultima) >= current_date - 1\r\n            THEN (SELECT qtd_dias FROM ultima)\r\n            ELSE NULL\r\n        END AS sequencia_atual\r\n        FROM grupos\r\n        into\r\n        rec_atividades;\r\n\r\nif rec_atividades.maior_sequencia >= 30 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_30', rec_atividades.maior_sequencia, 1, 30 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 100 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_100', rec_atividades.maior_sequencia, 1, 100 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 365 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_365', rec_atividades.maior_sequencia, 1, 365 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 500 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_500', rec_atividades.maior_sequencia, 1, 500 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 750 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_750', rec_atividades.maior_sequencia, 1, 750 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 1000 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_1000', rec_atividades.maior_sequencia, 1, 1000 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 1500 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_1500', rec_atividades.maior_sequencia, 1, 1500 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n        if rec_atividades.maior_sequencia >= 2000 then\r\n        insert into\r\n            tb_paginas_badges\r\n            ( id_pagina, badge, valor, contador, meta )\r\n        values\r\n            ( rec_participantes.id_pagina, 'todosantodia_2000', rec_atividades.maior_sequencia, 1, 2000 )\r\n        ON CONFLICT (id_pagina,badge) DO NOTHING;\r\n        end if;\r\n\r\n    end loop;\r\n\r\n    close cur_participantes;\r\nEND\r\n$procedure$\n",
+    "can_execute": true
+  },
+  "measured_at": "2026-11-28T13:07:24.752589-03:00",
+  "existing_jobs": [
+    {
+      "id": 12,
+      "nome": "Business - Reconciliacao de pagamentos Ads",
+      "active": true,
+      "status": "success",
+      "endpoint": "https://business.roadrunners.run/api/ads/payments/reconcile.cfm",
+      "auth_mode": "bearer",
+      "secret_ref": "business_internal",
+      "interval_minutes": 5
+    },
+    {
+      "id": 15,
+      "nome": "Business - Reescrita de descricoes de eventos",
+      "active": true,
+      "status": "success",
+      "endpoint": "https://business.roadrunners.run/api/event-description-rewrite.cfm",
+      "auth_mode": "hmac_sha256",
+      "secret_ref": "business_internal",
+      "interval_minutes": 10
+    },
+    {
+      "id": 25,
+      "nome": "Business - Geolocaliza\u00e7\u00e3o de eventos",
+      "active": true,
+      "status": "success",
+      "endpoint": "https://business.roadrunners.run/api/eventos/geolocalizar.cfm",
+      "auth_mode": "hmac_sha256",
+      "secret_ref": "business_internal",
+      "interval_minutes": 1
+    },
+    {
+      "id": 9,
+      "nome": "Business - Metricas de publicidade",
+      "active": true,
+      "status": "success",
+      "endpoint": "https://business.roadrunners.run/api/ads/refresh-metrics.cfm",
+      "auth_mode": "bearer",
+      "secret_ref": "business_internal",
+      "interval_minutes": 60
+    },
+    {
+      "id": 24,
+      "nome": "Comparador - Campanhas e ofertas Awin",
+      "active": true,
+      "status": "http_error",
+      "endpoint": "https://business.roadrunners.run/api/comparador/awin-sync.cfm",
+      "auth_mode": "bearer",
+      "secret_ref": "business_internal",
+      "interval_minutes": 30
+    },
+    {
+      "id": 23,
+      "nome": "CRM interno - Compras Todo Santo Dia",
+      "active": true,
+      "status": "success",
+      "endpoint": "https://business.roadrunners.run/api/crm-interno-commerce.cfm",
+      "auth_mode": "hmac_sha256",
+      "secret_ref": "business_ai_mails",
+      "interval_minutes": 5
+    }
+  ],
+  "recent_runner": "2026-11-28T16:07:03.761404",
+  "confirmed_participants": 748
+}

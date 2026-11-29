@@ -15,6 +15,62 @@ continua disponível e é preservada nos links de atualização, paginação e d
 por `status=` explícito. O histórico de um evento não herda o padrão Pendente:
 continua mostrando todas as suas chamadas, inclusive canceladas e arquivadas.
 
+Em **Pendente**, **Com vínculo** mostra só as provas com evento ativo elegíveis
+para o lote. As demais provas vinculadas ficam em **Bloqueios**, com o motivo.
+**Sem vínculo** mostra as provas sem um evento ativo identificado. As contagens
+respeitam o período e os filtros da fila.
+
+Para operadores com acesso ao vínculo, **Sem vínculo** ordena antes de paginar:
+ainda não analisadas, provável vínculo, candidatos para conferir, sem
+correspondência forte, origem indisponível/sem análise automática e dados
+insuficientes. Dentro de cada faixa, aparecem primeiro os envios mais recentes.
+Depois de analisar uma página, **Atualizar ordem** reaplica essa classificação no
+recorte atual. A lista usa apenas as sugestões em cache, sem chamadas ao provedor;
+quando o cache expira, a sugestão volta a aparecer como ainda não analisada.
+
+Com acesso de processamento, use **Processar** ou **Reprocessar** na própria
+lista. A contagem de **Com vínculo** usa os mesmos critérios da seleção em lote,
+antes do limite de dez por rodada. O modal informa quantas chamadas conferiu e o
+resultado por prova. A autorização continua sendo consultada na hora da importação. Bloqueios já
+conhecidos, origens fora do fluxo automático e erros temporários ainda em espera
+não ocupam vagas. O cron mantém a rechecagem normal da autorização e novos envios
+não herdam o bloqueio anterior. Se a conexão cair, recarregue a fila para conferir
+quais execuções chegaram a terminar. A ação rápida aceita as fontes técnicas do
+host `resultados.racetag.com.br` e exige `openResultsEnabled: true` no `event.json`
+atual. Outros hosts e casos que exigem revisão podem ser abertos no importador.
+
+Uma importação só fica **Processada** depois que uma nova execução é finalizada
+e seus resultados estão associados à chave dessa execução. Se o banco gravar
+resultados e rejeitar registros individuais, a fila mostra **Processado com
+avisos** e conta somente os resultados gravados pela execução atual. Falhas de
+gravação preservam os dados anteriores, registram a tentativa e ficam em
+**Falhas**. As chamadas afetadas pela antiga regra `ProcedureError` podem ser
+tentadas novamente em lote na lista **Falhas**, com nova conferência da
+autorização do provedor. Se a autorização não puder ser confirmada, a chamada
+mantém seu estado e as demais têm prioridade na próxima rodada.
+
+Uma **Descoberta no catálogo RaceTag** é um registro interno, identificado pela
+auditoria `result_import_catalog` em `tb_log`, não por um webhook ou pelo
+cabeçalho de idempotência. Ela exige `openResultsEnabled: true` no `event.json`
+atual, inclusive no importador detalhado; a exceção manual de webhooks não se
+aplica a descobertas. O piloto da TR Crono não inclui varredura ou cadastro
+automático de outras provas.
+
+O **Cadastro expresso** grava o `event.json` da submissão em `url_wiclax` e a
+URL pública validada em `url_resultado`, no mesmo commit que salva o vínculo.
+Sem uma URL pública válida, esse campo fica vazio. Salvar referências não
+importa resultados; o cron continua consultando a autorização do provedor.
+
+Se o `event.json` não corresponder à prova de origem ou não tiver percursos,
+a conferência rápida e o cron classificam a chamada como **Falhou**
+(`invalid_event`). Ela sai de **Pendentes** e não é retentada pelo cron ou pelo
+lote de falhas. O detalhe da submissão explica se o ID diverge, se falta o ID
+exigido na origem, se a lista de percursos é inválida ou se ambos os problemas
+ocorreram. Uma nova conferência só descreve o arquivo disponível naquele momento.
+O importador detalhado continua disponível para conferência, e
+um envio novo permanece elegível. Indisponibilidade temporária do provedor e
+autorização ausente ou negada não recebem essa classificação.
+
 ## Acesso
 
 - administradores internos podem consultar todas as submissões;
@@ -29,10 +85,12 @@ continua mostrando todas as suas chamadas, inclusive canceladas e arquivadas.
 - o processamento exige confirmação em uma segunda tela e `POST` com CSRF.
 
 Submissões `pendente` ou `falhou` podem ser descartadas por usuários com
-`result_imports.process`. O descarte usa `POST` com CSRF e repete a validação do
-escopo no `UPDATE`; ele altera o estado para `cancelado`, preservando o registro
-e a chave de idempotência. Canceladas ficam fora da listagem sem filtro, mas
-continuam disponíveis pelo indicador/filtro **Canceladas**.
+`result_imports.process`. Na fila agrupada, a lixeira cancela a chamada selecionada
+e as anteriores elegíveis do mesmo grupo de origem; envios posteriores e chamadas
+em processamento ou já processadas não são alterados. No histórico, a lixeira
+cancela somente a chamada selecionada. O descarte usa `POST` com CSRF e repete a
+validação do escopo no `UPDATE`. Preserva registros e chaves de idempotência;
+as chamadas continuam disponíveis no histórico e no filtro **Canceladas**.
 
 ## Informações exibidas
 

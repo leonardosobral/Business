@@ -178,10 +178,9 @@ function configCheckWriteRecoveryFile(required string fileContent) {
 }
 
 configCheckEnvironment = createObject("java", "java.lang.System").getenv();
+configCheckTransactionalMail = new services.TransactionalMail().configured();
 configCheckExpectedKeys = [
     { label = "Evento API token", key = "eventoApiToken", env = "RR_EVENTO_API_TOKEN", app = "APPLICATION.eventoApiToken" },
-    { label = "Mandrill username", key = "mandrillUsername", env = "RR_MANDRILL_USERNAME", app = "" },
-    { label = "Mandrill password", key = "mandrillPassword", env = "RR_MANDRILL_PASSWORD", app = "" },
     { label = "Push public key", key = "pushPublicKey", env = "RR_PUSH_PUBLIC_KEY", app = "APPLICATION.pwaPush.publicKey" },
     { label = "Push private key", key = "pushPrivateKey", env = "RR_PUSH_PRIVATE_KEY", app = "APPLICATION.pwaPush.privateKey" },
     { label = "Push subject", key = "pushSubject", env = "RR_PUSH_SUBJECT", app = "APPLICATION.pwaPush.subject" },
@@ -743,6 +742,9 @@ for (secretRef in configCheckExpectedSecrets) {
         <div class="card shadow-0 mb-4">
           <div class="card-body">
             <h2 class="h5 mb-3">Valores principais</h2>
+            <p class="small">
+              <strong>API transacional da Brevo</strong> · <cfif configCheckTransactionalMail>Configurada<cfelse>Configuração privada ausente ou inválida</cfif>
+            </p>
             <div class="table-responsive">
               <table class="table table-sm align-middle mb-0">
                 <thead>

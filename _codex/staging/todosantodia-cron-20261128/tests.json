@@ -1,0 +1,77 @@
+{
+  "passed": 8,
+  "checks": [
+    {
+      "label": "method",
+      "http": "405",
+      "passed": true,
+      "response": {
+        "status": "method_not_allowed",
+        "success": false
+      }
+    },
+    {
+      "label": "anonymous",
+      "http": "401",
+      "passed": true,
+      "response": {
+        "status": "unauthorized",
+        "success": false
+      }
+    },
+    {
+      "label": "invalid_json",
+      "http": "400",
+      "passed": true,
+      "response": {
+        "status": "invalid_request",
+        "success": false
+      }
+    },
+    {
+      "label": "array",
+      "http": "400",
+      "passed": true,
+      "response": {
+        "status": "invalid_request",
+        "success": false
+      }
+    },
+    {
+      "label": "unknown_sql",
+      "http": "400",
+      "passed": true,
+      "response": {
+        "status": "invalid_request",
+        "success": false
+      }
+    },
+    {
+      "label": "string_bool",
+      "http": "400",
+      "passed": true,
+      "response": {
+        "status": "invalid_request",
+        "success": false
+      }
+    },
+    {
+      "label": "dry_run",
+      "http": "200",
+      "passed": true,
+      "response": {
+        "status": "dry_run",
+        "success": true,
+        "executed": false,
+        "duration_ms": 2.0
+      }
+    },
+    {
+      "label": "concurrent_execution",
+      "http": "409",
+      "passed": true,
+      "executed": false
+    }
+  ],
+  "candidate_sha256": "4a6d66c3211de7df94ad423d513540de86add38a48f14349cd5a6e0b0ec7c46e"
+}

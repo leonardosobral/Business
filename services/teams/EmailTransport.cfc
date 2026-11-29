@@ -8,11 +8,8 @@ component output=false {
         if(!isValid('email',address)||reFind('[,;<>\r\n]',address))return 'ERRO';
         var safeSubject=left(reReplace(assunto,'[\r\n]',' ','all'),200);
         try {
-            var config=new services.TransactionalMail().attributes();
-            cfmail(attributeCollection=config,to=address,subject=safeSubject,charset='utf-8',type='html',spoolenable=false,timeout=20) {
-                writeOutput(conteudo);
-            }
-            return 'OK';
-        }catch(any failed){writeLog(file='teams-mail',type='error',text='smtp_failed type=' & failed.type);return 'ERRO';}
+            var receipt=new services.TransactionalMail().send({to=address,subject=safeSubject,body=conteudo});
+            return receipt.accepted?'OK':'ERRO';
+        }catch(any failed){writeLog(file='teams-mail',type='error',text='delivery_failed type=' & failed.type);return 'ERRO';}
     }
 }

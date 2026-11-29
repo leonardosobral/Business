@@ -13,7 +13,7 @@
         <div class="col-sm-6"><div class="border rounded p-3"><div class="small text-muted">Caminhos de imagens / ícones</div><strong class="fs-4">#etImages.total#</strong></div></div>
         <div class="col-sm-6"><div class="border rounded p-3"><div class="small text-muted">Ocorrências 404 desses arquivos</div><strong class="fs-4">#etImages.occurrences#</strong></div></div>
       </div>
-      <p class="small text-muted">Desde #etDate(etImages.window.started_at)# (#etHtml(etImages.window.timezone)#), incluindo logs ainda não coletados. Parâmetros da URL são agrupados no mesmo caminho; o log original mantém a URL completa. A lista é histórica: criar um arquivo não apaga suas ocorrências anteriores.</p>
+      <p class="small text-muted">Desde #etDate(etImages.window.started_at)# (#etHtml(etImages.window.timezone)#). A lista consulta os 404 diretamente nos logs e agrupa as URLs pelo caminho do arquivo. O log original mantém a URL completa, e as ocorrências anteriores continuam visíveis quando o arquivo é corrigido.</p>
       <form method="get" action="./" class="row g-3 align-items-end mb-4">
         <input type="hidden" name="aba" value="imagens"/>
         <div class="col-sm-4"><label class="form-label" for="image-site">Site</label><input class="form-control" id="image-site" name="image_site" maxlength="32" placeholder="Todos (ex.: RR)" value="#etHtml(etImageSite)#"/></div>

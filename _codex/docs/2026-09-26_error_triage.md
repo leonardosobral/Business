@@ -4,7 +4,7 @@ Publicado e validado em 26/09/2026 em https://business.roadrunners.run/portal/er
 
 ## Uso
 
-1. Abra Portal → Erros com acesso administrativo e clique em **Processar próximo lote**. Cada ação coleta até 200 logs dos tipos erro/404 ainda não vinculados.
+1. Abra Portal → Erros com acesso administrativo e clique em **Processar próximo lote**. Cada ação coleta até 200 erros de aplicação ainda não vinculados, dos mais recentes para os mais antigos. Os 404 são consultados nas abas Logs, Imagens ausentes e Resumo.
 2. Filtre por status, categoria ou site; abra um problema para registrar responsável, análise, proposta e evidências.
 3. Use Novo → Investigando → Correção pronta → Publicado → Verificado conforme o trabalho real. Publicado exige evidências e horário efetivo; Verificado exige publicação anterior e evidências. Ignorar/reabrir manualmente exige motivo.
 4. Selecione até 20 problemas e clique em **Exportar selecionados para o Codex**. O arquivo `problemas-para-codex.json` contém metadados e conteúdo técnico permitido; não dispara análise ou correção automaticamente.
@@ -84,3 +84,22 @@ Somente depois dessas restaurações o rollback da primeira entrega, descrito ac
 ## Ordenação do acompanhamento
 
 A listagem em Acompanhamento usa última ocorrência decrescente (`last_seen DESC NULLS LAST, id DESC`), independentemente do status. Filtros e paginação permanecem iguais. Backup seletivo: `/var/backups/business-error-triage-order-20260926/baseline`.
+
+## Coleta de erros de aplicação — 28/11/2026
+
+O coletor e o contador de pendências usam `tb_log.log_item='erro'`. A coleta
+ordena por `log_timestamp DESC, id_log DESC` e processa até 200 ocorrências por
+lote. O histórico de 404 já coletado pode ser consultado no filtro de categoria.
+As abas Logs e Imagens ausentes buscam os 404 diretamente na `tb_log`.
+
+Publicados `ErrorTriage.cfc`, `workspace.cfm` e `images.cfm`. Os três hashes e
+as restrições de acesso foram verificados. Seis verificações da consulta real
+com dados sintéticos passaram no Adobe ColdFusion e no PostgreSQL, em modo
+somente leitura. O driver bloqueou a criação de schema para a suíte isolada
+completa. Backup de runtime em
+`/var/backups/business-triage-application-errors-20261128T185537Z-b8a183`.
+
+O processamento em produção contabilizou 4.559 erros em 23 lotes e zero 404.
+A consulta de pendências ao fim dos lotes retornou zero. O ranking do
+Catarinense (47944) e a abertura de canais (48276 e 48277) foram marcados como
+verificados, com referência de publicação, evidência e histórico por problema.

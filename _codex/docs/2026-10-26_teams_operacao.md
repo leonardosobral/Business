@@ -20,9 +20,9 @@ Job 27, endpoint /teams/mail-worker.cfm, intervalo de 5 minutos, referência exi
 
 A revisão automática havia bloqueado a ativação por exigir autorização explícita para futuros envios externos. O comando só foi repetido após essa autorização.
 
-Transporte em services/teams/EmailTransport.cfc: CFMAIL nativo, TLS e mesmas configurações Mandrill existentes. O sender legado foi preservado; o componente script mail não está disponível nesta instalação. Destino único validado, nome de destinatário fixo e subject sem CR/LF. Nenhuma credencial foi criada, alterada ou exibida.
+O transporte em `services/teams/EmailTransport.cfc` usa a API transacional da Brevo via `services/TransactionalMail.cfc`. O transporte continua aceitando um único destinatário e sanitiza quebras de linha no assunto.
 
-Até 10 mensagens por lote, orçamento de 15 segundos para iniciar novos envios e timeout SMTP de 20 segundos. Mensagens não tentadas voltam à fila sem consumir tentativa. Falhas aguardam 15 minutos, até três tentativas. SENDING interrompido permanece ambíguo para inspeção, evitando reenvio automático de entrega cujo resultado externo é desconhecido. Corpo sensível é limpo após confirmação. WhatsApp abre mensagem para o próprio atleta revisar e enviar.
+Até 10 mensagens por lote, orçamento de 15 segundos para iniciar novos envios e timeout de 5 segundos por requisição à API. Mensagens não tentadas voltam à fila sem consumir tentativa. Falhas aguardam 15 minutos, até três tentativas. Um processo interrompido em `SENDING` deixa a mensagem disponível para inspeção. O corpo é limpo após o aceite. WhatsApp abre mensagem para o próprio atleta revisar e enviar.
 
 ## Verificação
 - 12 suítes: instalação, banco, CSRF, identidade, fronteira de conta, métricas, envelope, transporte, render, HTTP, concorrência e compilação dos candidatos exatos.

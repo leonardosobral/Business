@@ -144,11 +144,15 @@ function raceTagHttpSucceeded(required struct response) {
 function raceTagPlace(required string rawPlace) {
     var place = trim(arguments.rawPlace);
     var parsed = { city = place, state = "" };
-    var match = reFindNoCase("^(.*?)[[:space:]]*(?:/|-)[[:space:]]*([A-Z]{2})$", place, 1, true);
+    var suffix = reReplaceNoCase(place, "[[:space:]]*\(([A-Z]{2})\)$", " - \1");
+    var match = reFindNoCase("^(.*?)[[:space:]]*[/,-][[:space:]]*([A-Z]{2})$", suffix, 1, true);
 
     if (arrayLen(match.pos) GTE 3 AND match.pos[2] GT 0 AND match.pos[3] GT 0) {
-        parsed.city = trim(mid(place, match.pos[2], match.len[2]));
-        parsed.state = uCase(trim(mid(place, match.pos[3], match.len[3])));
+        var state = uCase(mid(suffix, match.pos[3], match.len[3]));
+        if (listFind("AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,MG,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SP,SE,TO", state)) {
+            parsed.city = trim(mid(suffix, match.pos[2], match.len[2]));
+            parsed.state = state;
+        }
     }
 
     return parsed;
@@ -159,63 +163,10 @@ function raceTagOpenResultsPolicy(
     boolean payloadEnabled = true,
     boolean hasPersistedPayload = false,
     boolean isInternalAdmin = false,
-    boolean overrideRequested = false
+    boolean overrideRequested = false,
+    boolean requireProviderAuthorization = false
 ) {
-    var state = "missing";
-    var serializedValue = "";
-    var standardAllowed = true;
-    var decisionSource = "legacy";
-    var divergent = false;
-    var overrideAvailable = false;
-    var overrideAccepted = false;
-
-    if (structKeyExists(arguments.eventPayload, "openResultsEnabled")
-        AND NOT isNull(arguments.eventPayload.openResultsEnabled)) {
-        try {
-            serializedValue = lCase(trim(serializeJSON(arguments.eventPayload.openResultsEnabled)));
-        } catch (any invalidOpenResultsValue) {
-            serializedValue = "";
-        }
-
-        if (serializedValue EQ "true") {
-            state = "enabled";
-        } else if (serializedValue EQ "false") {
-            state = "disabled";
-        } else {
-            state = "invalid";
-        }
-    }
-
-    if (state EQ "enabled") {
-        standardAllowed = true;
-        decisionSource = "event_json";
-    } else if (state EQ "disabled" OR state EQ "invalid") {
-        standardAllowed = false;
-        decisionSource = "event_json";
-    } else if (arguments.hasPersistedPayload) {
-        standardAllowed = arguments.payloadEnabled;
-        decisionSource = "payload";
-    }
-
-    divergent = arguments.hasPersistedPayload
-        AND listFindNoCase("enabled,disabled", state)
-        AND ((state EQ "enabled") NEQ arguments.payloadEnabled);
-
-    overrideAvailable = arguments.isInternalAdmin AND NOT standardAllowed;
-    overrideAccepted = overrideAvailable AND arguments.overrideRequested;
-
-    return {
-        state = state,
-        eventState = state,
-        decisionSource = decisionSource,
-        divergent = divergent,
-        payloadEnabled = arguments.payloadEnabled,
-        hasPersistedPayload = arguments.hasPersistedPayload,
-        standardAllowed = standardAllowed,
-        overrideAvailable = overrideAvailable,
-        overrideAccepted = overrideAccepted,
-        processingAllowed = standardAllowed OR overrideAccepted
-    };
+    return VARIABLES.raceTagProcessor.authorization(argumentCollection=arguments);
 }
 
 function raceTagResponseHeaderValue(required any rawValue) {
@@ -239,10 +190,7 @@ function raceTagResponseHeaderValue(required any rawValue) {
 
 <cfset VARIABLES.raceTagAnalyzed = false/>
 <cfset VARIABLES.raceTagCanProcess = false/>
-<cfset VARIABLES.raceTagProcessingAttempted = false/>
-<cfset VARIABLES.raceTagProcessingSucceeded = false/>
-<cfset VARIABLES.raceTagProcessingError = ""/>
-<cfset VARIABLES.raceTagQueueClaimed = false/>
+<cfset VARIABLES.raceTagProcessor = new services.RaceTagQueueProcessor()/>
 <cfset VARIABLES.raceTagSource = raceTagSourceInfo(FORM.url_resultado, FORM.external_event_id)/>
 <cfset VARIABLES.raceTagExternalEvents = []/>
 <cfset VARIABLES.evento = {}/>
@@ -252,13 +200,15 @@ function raceTagResponseHeaderValue(required any rawValue) {
 <cfset VARIABLES.raceTagEventRawBody = ""/>
 <cfset VARIABLES.raceTagEventRawDisplayLimit = 262144/>
 <cfset VARIABLES.raceTagEventJsonLoaded = false/>
+<cfset VARIABLES.raceTagCatalogueDiscovery = VARIABLES.raceTagSubmissionReady AND qRaceTagSubmission.catalogue_discovery[1]/>
 <cfset VARIABLES.raceTagOpenResultsOverrideRequested = compareNoCase(trim(FORM.open_results_override & ""), "1") EQ 0/>
 <cfset VARIABLES.raceTagOpenResultsDecision = raceTagOpenResultsPolicy(
     eventoJSON,
     VARIABLES.raceTagPayloadOpenResultsEnabled,
     VARIABLES.raceTagPayloadIntentAvailable,
     VARIABLES.raceTagUnscopedAccess,
-    VARIABLES.raceTagOpenResultsOverrideRequested
+    VARIABLES.raceTagOpenResultsOverrideRequested,
+    VARIABLES.raceTagCatalogueDiscovery
 )/>
 <cfset VARIABLES.raceTagOverrideActorId = isDefined("qPerfil")
     AND qPerfil.recordcount
@@ -348,7 +298,8 @@ function raceTagResponseHeaderValue(required any rawValue) {
                         VARIABLES.raceTagPayloadOpenResultsEnabled,
                         VARIABLES.raceTagPayloadIntentAvailable,
                         VARIABLES.raceTagUnscopedAccess,
-                        VARIABLES.raceTagOpenResultsOverrideRequested
+                        VARIABLES.raceTagOpenResultsOverrideRequested,
+                        VARIABLES.raceTagCatalogueDiscovery
                     )/>
                 </cfif>
                 <cfif isStruct(eventoJSON)
@@ -376,13 +327,34 @@ function raceTagResponseHeaderValue(required any rawValue) {
 
 <cfif VARIABLES.raceTagAnalyzed>
     <cfset VARIABLES.raceTagEventPlace = raceTagPlace(structKeyExists(VARIABLES.evento, "place") ? VARIABLES.evento.place & "" : "")/>
+    <cfset VARIABLES.raceTagEventName = structKeyExists(VARIABLES.evento, "name") AND isSimpleValue(VARIABLES.evento.name) ? left(trim(VARIABLES.evento.name & ""), 256) : ""/>
     <cfset VARIABLES.raceTagEventStart = structKeyExists(VARIABLES.evento, "startDate") AND isDate(VARIABLES.evento.startDate) ? VARIABLES.evento.startDate : ""/>
     <cfset VARIABLES.raceTagEventEnd = structKeyExists(VARIABLES.evento, "endDate") AND isDate(VARIABLES.evento.endDate) ? VARIABLES.evento.endDate : VARIABLES.raceTagEventStart/>
+    <cfset VARIABLES.raceTagHasNameSuggestion = false/>
+
+    <cfif isDate(VARIABLES.raceTagEventStart) AND len(VARIABLES.raceTagEventPlace.city) AND NOT len(VARIABLES.raceTagEventPlace.state)>
+        <cfquery name="qRaceTagCityState">
+            SELECT min(uf) AS uf
+            FROM public.tb_cidades
+            WHERE regexp_replace(lower(public.unaccent(nome_cidade)), '[^a-z0-9]+', '', 'g') =
+                regexp_replace(lower(public.unaccent(<cfqueryparam cfsqltype="cf_sql_varchar" value="#left(VARIABLES.raceTagEventPlace.city, 256)#"/>)), '[^a-z0-9]+', '', 'g')
+            HAVING count(DISTINCT uf) = 1
+        </cfquery>
+        <cfif qRaceTagCityState.recordCount>
+            <cfset VARIABLES.raceTagEventPlace.state = qRaceTagCityState.uf/>
+        </cfif>
+    </cfif>
 
     <cfif isDate(VARIABLES.raceTagEventStart) OR val(FORM.id_evento) GT 0>
+        <!--- Strip common race words, edition/year numbers and distances before scoring the distinguishing title. --->
+        <cfset VARIABLES.raceTagGenericNameWords = "\m(corridas?|caminhadas?|provas?|pedestre|street|race|run|running|[0-9]+(a|o|km|k)?|km|milhas?|de|da|das|do|dos|e)\M"/>
         <cfquery name="qRaceTagCandidates">
-            SELECT id_evento, nome_evento, tag, cidade, estado, data_inicial, data_final
-            FROM tb_evento_corridas
+            WITH candidates AS (
+            SELECT id_evento, nome_evento, tag, cidade, estado, data_inicial, data_final,
+                   id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#max(0, val(FORM.id_evento))#"/> AS chosen,
+                   regexp_replace(lower(public.unaccent(coalesce(cidade, ''))), '[^a-z0-9]+', '', 'g') =
+                       regexp_replace(lower(public.unaccent(<cfqueryparam cfsqltype="cf_sql_varchar" value="#left(VARIABLES.raceTagEventPlace.city, 256)#"/>)), '[^a-z0-9]+', '', 'g') AS same_city
+            FROM public.tb_evento_corridas
             WHERE ativo = true
               AND (
                 <cfif val(FORM.id_evento) GT 0>
@@ -399,15 +371,30 @@ function raceTagResponseHeaderValue(required any rawValue) {
                     )
                 </cfif>
               )
-            ORDER BY
-                CASE WHEN id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#max(0, val(FORM.id_evento))#"/> THEN 0 ELSE 1 END,
-                <cfif len(VARIABLES.raceTagEventPlace.city)>
-                    CASE WHEN lower(unaccent(trim(cidade))) = lower(unaccent(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagEventPlace.city#"/>)) THEN 0 ELSE 1 END,
-                </cfif>
-                data_inicial DESC,
-                nome_evento
+            ), names AS (
+                SELECT candidates.*, lower(public.unaccent(nome_evento)) AS candidate_name,
+                    lower(public.unaccent(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagEventName#"/>)) AS source_name,
+                    <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagGenericNameWords#"/> AS generic_words
+                FROM candidates
+            ), normalized AS (
+                SELECT names.*,
+                    btrim(regexp_replace(regexp_replace(regexp_replace(candidate_name, '[^a-z0-9]+', ' ', 'g'), generic_words, '', 'g'), ' +', ' ', 'g')) AS candidate_title,
+                    btrim(regexp_replace(regexp_replace(regexp_replace(source_name, '[^a-z0-9]+', ' ', 'g'), generic_words, '', 'g'), ' +', ' ', 'g')) AS source_title
+                FROM names
+            ), scored AS (
+                SELECT normalized.*,
+                    CASE WHEN length(source_title) >= 3 AND length(candidate_title) >= 3
+                        THEN public.similarity(source_title, candidate_title) ELSE 0 END AS name_similarity
+                FROM normalized
+            )
+            SELECT id_evento, nome_evento, tag, cidade, estado, data_inicial, data_final,
+                   CASE WHEN chosen THEN 0 WHEN name_similarity >= 0.42 THEN 1 ELSE 2 END AS match_group
+            FROM scored
+            ORDER BY match_group, CASE WHEN name_similarity >= 0.42 THEN name_similarity ELSE 0 END DESC,
+                same_city DESC, data_inicial DESC, nome_evento, id_evento
             LIMIT 100
         </cfquery>
+        <cfset VARIABLES.raceTagHasNameSuggestion = listFind(valueList(qRaceTagCandidates.match_group), "1") GT 0/>
     </cfif>
 
     <cfif val(FORM.id_evento) GT 0>
@@ -427,11 +414,12 @@ function raceTagResponseHeaderValue(required any rawValue) {
     <div class="alert alert-warning">
         <strong>Selecione uma submissão da sua conta.</strong>
         O processamento externo começa pela fila para preservar o escopo da integração.
-        <a class="alert-link" href="/administracao/importacoes-resultados/">Abrir fila de resultados</a>.
+        <a class="alert-link" href="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagReturnUrl)#</cfoutput>">Abrir fila de resultados</a>.
     </div>
 <cfelse>
 <form id="formRaceTag" action="./" method="post">
     <input type="hidden" name="submission_id" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagSubmissionId)#</cfoutput>"/>
+    <input type="hidden" name="return_url" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagReturnUrl)#</cfoutput>"/>
     <input type="hidden" name="external_event_id" value="<cfoutput>#encodeForHTMLAttribute(FORM.external_event_id)#</cfoutput>"/>
     <input type="hidden" name="result_import_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagCsrf)#</cfoutput>"/>
 
@@ -509,7 +497,12 @@ function raceTagResponseHeaderValue(required any rawValue) {
         <div class="alert alert-danger"><cfoutput>#encodeForHTML(VARIABLES.raceTagError)#</cfoutput></div>
     </cfif>
 
-    <cfif VARIABLES.raceTagPayloadIntentAvailable>
+    <cfif VARIABLES.raceTagCatalogueDiscovery>
+        <div class="alert alert-info border mb-3">
+            <div class="fw-bold">Descoberta no catálogo RaceTag</div>
+            <div class="small mt-1">Esta prova não veio de um webhook. A importação exige <code>openResultsEnabled: true</code> no <code>event.json</code> atual.</div>
+        </div>
+    <cfelseif VARIABLES.raceTagPayloadIntentAvailable>
         <div class="alert alert-<cfif VARIABLES.raceTagPayloadOpenResultsEnabled>success<cfelse>danger</cfif> border mb-3">
             <div class="fw-bold">Intenção recebida pela API</div>
             <code>open_results_enabled: <cfoutput>#VARIABLES.raceTagPayloadOpenResultsEnabled ? "true" : "false"#</cfoutput></code>
@@ -528,7 +521,7 @@ function raceTagResponseHeaderValue(required any rawValue) {
                 <div class="alert alert-danger border border-danger">
                     <div class="fw-bold"><i class="fa-solid fa-circle-xmark me-1"></i>Processamento não autorizado pelo provedor</div>
                     <code>openResultsEnabled: false</code>
-                    <div class="small mt-1">A importação normal está bloqueada. Somente um administrador interno pode executar uma exceção manual.</div>
+                    <div class="small mt-1">A importação está bloqueada.<cfif NOT VARIABLES.raceTagCatalogueDiscovery> Somente um administrador interno pode executar uma exceção manual.</cfif></div>
                 </div>
             <cfelseif VARIABLES.raceTagOpenResultsDecision.state EQ "invalid">
                 <div class="alert alert-danger border border-danger">
@@ -539,7 +532,9 @@ function raceTagResponseHeaderValue(required any rawValue) {
                 <div class="alert alert-<cfif VARIABLES.raceTagOpenResultsDecision.standardAllowed>secondary<cfelse>danger</cfif> border">
                     <div class="fw-bold"><i class="fa-solid fa-circle-question me-1"></i>Autorização não informada</div>
                     <code>openResultsEnabled</code> não existe neste <code>event.json</code>.
-                    <cfif VARIABLES.raceTagOpenResultsDecision.decisionSource EQ "payload">
+                    <cfif VARIABLES.raceTagCatalogueDiscovery>
+                        A descoberta aguarda autorização explícita do provedor.
+                    <cfelseif VARIABLES.raceTagOpenResultsDecision.decisionSource EQ "payload">
                         A decisão usa a intenção persistida da API e
                         <strong><cfif VARIABLES.raceTagOpenResultsDecision.standardAllowed>autoriza<cfelse>bloqueia</cfif></strong> o processamento normal.
                     <cfelse>
@@ -548,7 +543,7 @@ function raceTagResponseHeaderValue(required any rawValue) {
                 </div>
             </cfif>
 
-            <cfif VARIABLES.raceTagOpenResultsDecision.divergent>
+            <cfif NOT VARIABLES.raceTagCatalogueDiscovery AND VARIABLES.raceTagOpenResultsDecision.divergent>
                 <div class="alert alert-warning border border-warning">
                     <div class="fw-bold"><i class="fa-solid fa-code-compare me-1"></i>Intenções divergentes</div>
                     O valor atual do <code>event.json</code> difere do valor recebido pela API. A decisão efetiva usa o <code>event.json</code>.
@@ -612,6 +607,20 @@ function raceTagResponseHeaderValue(required any rawValue) {
                     <cfif structKeyExists(VARIABLES.evento, "place")><div><strong>Local:</strong> #encodeForHTML(VARIABLES.evento.place & "")#</div></cfif>
                     <cfif structKeyExists(VARIABLES.evento, "organizer") AND len(trim(VARIABLES.evento.organizer & ""))><div><strong>Organizador:</strong> #encodeForHTML(VARIABLES.evento.organizer & "")#</div></cfif>
                 </cfoutput>
+                <details class="mt-2">
+                    <summary class="fw-bold">Percursos e distâncias</summary>
+                    <ul class="mb-0 ps-3">
+                        <cfloop array="#eventoJSON.routes#" item="raceTagPreviewRoute">
+                            <cfif isStruct(raceTagPreviewRoute) AND structKeyExists(raceTagPreviewRoute, "n") AND isSimpleValue(raceTagPreviewRoute.n)>
+                                <cfset raceTagPreviewDistance = ""/>
+                                <cfif structKeyExists(raceTagPreviewRoute, "d") AND isSimpleValue(raceTagPreviewRoute.d)>
+                                    <cfset raceTagPreviewDistance = VARIABLES.raceTagProcessor.formatRouteDistance(raceTagPreviewRoute.d & "")/>
+                                </cfif>
+                                <cfoutput><li>#encodeForHTML(raceTagPreviewRoute.n & "")#<cfif len(raceTagPreviewDistance)> · #encodeForHTML(raceTagPreviewDistance)#</cfif></li></cfoutput>
+                            </cfif>
+                        </cfloop>
+                    </ul>
+                </details>
             </div>
         </div>
 
@@ -619,16 +628,56 @@ function raceTagResponseHeaderValue(required any rawValue) {
             <label for="inputRoadRunnersEvent" class="form-label">Vincular ao evento Road Runners</label>
             <select class="form-select" id="inputRoadRunnersEvent" name="id_evento" required>
                 <option value="">Selecione o evento correto</option>
-                <cfoutput query="qRaceTagCandidates">
-                    <option value="#id_evento#" <cfif val(FORM.id_evento) EQ id_evento>selected</cfif>>
-                        #lsDateFormat(data_inicial, "dd/mm/yyyy")# · #encodeForHTML(nome_evento)# · #encodeForHTML(cidade)#/#encodeForHTML(estado)# · ID #id_evento#
-                    </option>
-                </cfoutput>
+                <cfif qRaceTagCandidates.recordCount>
+                    <cfoutput query="qRaceTagCandidates" group="match_group">
+                        <optgroup label="<cfif match_group EQ 0>Evento selecionado<cfelseif match_group EQ 1>Nomes parecidos<cfelse>Outros eventos no período</cfif>">
+                            <cfoutput>
+                                <option value="#id_evento#" <cfif val(FORM.id_evento) EQ id_evento>selected</cfif>>
+                                    #lsDateFormat(data_inicial, "dd/mm/yyyy")# · #encodeForHTML(nome_evento)# · #encodeForHTML(cidade)#/#encodeForHTML(estado)# · ID #id_evento#
+                                </option>
+                            </cfoutput>
+                        </optgroup>
+                    </cfoutput>
+                </cfif>
             </select>
             <div class="form-text">
-                As sugestões incluem o dia anterior e o posterior à prova, na mesma UF, priorizando a cidade. Para provas de vários dias, consideram todo o período. Se não houver candidato, cadastre ou localize o evento antes de processar.
+                <cfif VARIABLES.raceTagHasNameSuggestion>Confira o nome, a data e a cidade antes de confirmar o vínculo.
+                <cfelseif NOT VARIABLES.raceTagCanProcess>Nenhum nome parecido foi encontrado nessa janela de datas.
+                </cfif>
             </div>
         </div>
+
+        <cfif VARIABLES.raceTagSubmissionCanSaveLink AND qRaceTagCandidates.recordCount>
+            <cfset raceTagPreviewSlug = structKeyExists(VARIABLES.evento, "link") AND isSimpleValue(VARIABLES.evento.link) ? VARIABLES.evento.link & "" : ""/>
+            <cfset raceTagPreviewMatchesSubmission = false/>
+            <cftry>
+                <cfset raceTagPreviewMatchesSubmission = VARIABLES.raceTagQueueService.sameSource(
+                    {url_resultado=qRaceTagSubmission.url_resultado, url_resultado_publica=qRaceTagSubmission.url_resultado_publica,
+                     external_event_id=qRaceTagSubmission.external_event_id & ""},
+                    FORM.url_resultado, VARIABLES.evento.id & "", raceTagPreviewSlug)/>
+                <cfcatch type="any"><cfset raceTagPreviewMatchesSubmission = false/></cfcatch>
+            </cftry>
+            <cfif raceTagPreviewMatchesSubmission>
+                <div class="mb-3">
+                    <input type="hidden" name="previous_link_event_id" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagSavedLinkEventId)#</cfoutput>"/>
+                    <input type="hidden" name="preview_event_slug" value="<cfoutput>#encodeForHTMLAttribute(raceTagPreviewSlug)#</cfoutput>"/>
+                    <button class="btn btn-outline-warning" type="submit" name="action" value="salvar_vinculo" aria-describedby="race-tag-save-link-help">
+                        <i class="fa-solid fa-link me-1" aria-hidden="true"></i>Salvar vínculo sem importar
+                    </button>
+                    <div id="race-tag-save-link-help" class="form-text">Salva a prova escolhida na fila. O cron só poderá importar quando o <code>event.json</code> atual confirmar <code>openResultsEnabled: true</code>.</div>
+                </div>
+            </cfif>
+        </cfif>
+
+        <cfif VARIABLES.raceTagUnscopedAccess AND VARIABLES.raceTagSubmissionCanProcess
+            AND NOT VARIABLES.raceTagCanProcess AND NOT VARIABLES.raceTagHasNameSuggestion>
+            <div class="mb-3">
+                <a class="btn btn-outline-warning btn-sm" href="/eventos/?id_evento=0" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Cadastrar novo evento
+                </a>
+                <div class="form-text">Abre em outra aba. Depois de salvar com a data e a cidade da prova, recarregue esta submissão para selecionar o cadastro.</div>
+            </div>
+        </cfif>
 
         <cfif VARIABLES.raceTagCanProcess
             AND VARIABLES.raceTagSubmissionCanProcess
@@ -693,7 +742,7 @@ function raceTagResponseHeaderValue(required any rawValue) {
         AND NOT VARIABLES.raceTagOpenResultsDecision.processingAllowed>
         <div class="alert alert-danger mt-3">
             <strong>Processamento bloqueado.</strong>
-            A fonte externa não autorizou a importação e nenhuma exceção administrativa válida foi confirmada.
+            <cfif VARIABLES.raceTagCatalogueDiscovery>O provedor ainda não autorizou a importação no <code>event.json</code>.<cfelse>A fonte externa não autorizou a importação e nenhuma exceção administrativa válida foi confirmada.</cfif>
         </div>
     </cfif>
 
@@ -702,8 +751,6 @@ function raceTagResponseHeaderValue(required any rawValue) {
         AND VARIABLES.raceTagCanProcess
         AND VARIABLES.raceTagSubmissionCanProcess
         AND VARIABLES.raceTagOpenResultsDecision.processingAllowed>
-        <cfset VARIABLES.raceTagProcessingAttempted = true/>
-
         <cfif compare(FORM.result_import_csrf, VARIABLES.raceTagCsrf) NEQ 0>
             <div class="alert alert-danger mt-3">A sessão de segurança expirou. Recarregue a página e tente novamente.</div>
         <cfelse>
@@ -743,149 +790,34 @@ function raceTagResponseHeaderValue(required any rawValue) {
                     <cfthrow type="RaceTag.ResultsUnavailable" message="O results.json não está disponível ou não contém JSON válido."/>
                 </cfif>
 
-                <cfif VARIABLES.raceTagSubmissionReady>
-                    <cfquery name="qRaceTagClaim">
-                        UPDATE public.tb_resultados_importacoes
-                        SET id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#qRaceTagSelectedEvent.id_evento#"/>,
-                            external_event_id = coalesce(
-                                external_event_id,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.evento.id#"/>
-                            ),
-                            status_processamento = 'processando',
-                            tentativas = tentativas + 1,
-                            data_inicio = now(),
-                            data_processamento = NULL,
-                            data_atualizacao = now(),
-                            erro_codigo = NULL,
-                            erro_detalhe = NULL
-                        WHERE public_id = CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagSubmissionId#"/> AS uuid)
-                          AND lower(trim(cod_timer)) = 'racezone'
-                          AND status_processamento IN ('pendente', 'falhou')
-                        <cfif NOT VARIABLES.raceTagUnscopedAccess>
-                          AND EXISTS (
-                              SELECT 1
-                              FROM public.tb_conta_integracoes_resultados account_integration
-                              WHERE account_integration.id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.raceTagScopeAccountId#"/>
-                                AND account_integration.ativo = true
-                                AND lower(trim(account_integration.client_id)) = lower(trim(tb_resultados_importacoes.client_id))
-                                AND lower(trim(account_integration.cod_timer)) = lower(trim(tb_resultados_importacoes.cod_timer))
-                                AND (
-                                  account_integration.abrange_contas_externas = true
-                                  OR nullif(trim(account_integration.external_account_id), '')
-                                      IS NOT DISTINCT FROM nullif(trim(tb_resultados_importacoes.external_account_id), '')
-                                )
-                          )
-                        </cfif>
-                        RETURNING id_resultado_importacao
-                    </cfquery>
+                <cfset raceTagPublished = VARIABLES.raceTagProcessor.publish(
+                    eventId=val(qRaceTagSelectedEvent.id_evento), eventPayload=eventoJSON,
+                    resultsResponse=raceTagResultsPreflight, sourceEvent=VARIABLES.evento,
+                    eventUrl=VARIABLES.raceTagSource.eventUrl,
+                    publicUrl=len(trim(FORM.url_resultado_publica)) ? FORM.url_resultado_publica : FORM.url_resultado,
+                    submissionId=VARIABLES.raceTagSubmissionReady ? VARIABLES.raceTagSubmissionId : "",
+                    unscoped=VARIABLES.raceTagUnscopedAccess, accountId=VARIABLES.raceTagScopeAccountId,
+                    includeDetails=true
+                )/>
+                <div class="mt-4"><cfoutput>#raceTagPublished.detailsHtml#</cfoutput></div>
 
-                    <cfif NOT qRaceTagClaim.recordcount>
-                        <cfthrow type="RaceTag.QueueConflict" message="A submissão não está pendente nem com falha; atualize a fila antes de tentar novamente."/>
-                    </cfif>
-                    <cfset VARIABLES.raceTagQueueClaimed = true/>
-                </cfif>
-
-                <cfset VARIABLES.raceTagProcessStartedAt = now()/>
-
-                <cftransaction>
-                    <cfif VARIABLES.raceTagSubmissionReady>
-                        <!--- Serialize the external event even if two operators choose different internal IDs. --->
-                        <cfquery>
-                            SELECT pg_advisory_xact_lock(20260914, hashtext(
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#qRaceTagSubmission.event_group#"/>
-                            ))
-                        </cfquery>
-                        <cfset qRaceTagFreshSubmission = VARIABLES.raceTagQueueService.submission(
-                            VARIABLES.raceTagSubmissionId, VARIABLES.raceTagUnscopedAccess, VARIABLES.raceTagScopeAccountId)/>
-                        <cfif NOT qRaceTagFreshSubmission.recordcount>
-                            <cfthrow type="RaceTag.QueueConflict" message="A submissão não está mais no escopo autorizado da conta."/>
-                        </cfif>
-                        <cfif qRaceTagFreshSubmission.is_superseded>
-                            <cfthrow type="RaceTag.Superseded" message="Uma chamada posterior deste evento já foi processada. Esta chamada foi arquivada sem substituir os resultados atuais."/>
-                        </cfif>
-                    </cfif>
-                    <cfquery name="qRaceTagEventLock">
-                        SELECT pg_advisory_xact_lock(
-                            20260806,
-                            <cfqueryparam cfsqltype="cf_sql_integer" value="#qRaceTagSelectedEvent.id_evento#"/>
-                        )
-                    </cfquery>
-
-                    <div class="mt-4">
-                        <cfinclude template="parse.cfm"/>
-                    </div>
-
-                    <cfquery name="qRaceTagCurrentProcessing">
-                        SELECT chave_processamento, chave_verificacao, erro_execucao,
-                               data_processamento_inicial, data_processamento_final
-                        FROM tb_resultados_processa
-                        WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#qRaceTagSelectedEvent.id_evento#"/>
-                          AND data_processamento_inicial >= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#dateAdd('s', -5, VARIABLES.raceTagProcessStartedAt)#"/>
-                        ORDER BY data_processamento_inicial DESC
-                        LIMIT 1
-                    </cfquery>
-
-                    <cfif NOT qRaceTagCurrentProcessing.recordcount>
-                        <cfthrow type="RaceTag.NoProcessingLog" message="A procedure não registrou uma nova execução para esta submissão."/>
-                    </cfif>
-
-                    <cfif NOT isDefined("qPanorama") OR NOT qPanorama.recordcount>
-                        <cfthrow type="RaceTag.EmptyProduction" message="O processamento terminou sem resultados na grade de produção."/>
-                    </cfif>
-
-                    <cfquery>
-                        UPDATE tb_evento_corridas
-                        SET url_wiclax = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagSource.eventUrl#"/>,
-                            url_resultado = <cfqueryparam cfsqltype="cf_sql_varchar" value="#len(trim(FORM.url_resultado_publica)) ? FORM.url_resultado_publica : FORM.url_resultado#"/>
-                        WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#qRaceTagSelectedEvent.id_evento#"/>
-                    </cfquery>
-
-                    <cfif VARIABLES.raceTagSubmissionReady>
-                        <cfquery>
-                            UPDATE public.tb_resultados_importacoes
-                            SET status_processamento = 'processado',
-                                total_resultados = <cfqueryparam cfsqltype="cf_sql_integer" value="#val(qCountTemp.total)#"/>,
-                                data_processamento = now(),
-                                data_atualizacao = now(),
-                                erro_codigo = <cfqueryparam cfsqltype="cf_sql_varchar" value="procedure_warning" null="#NOT qRaceTagCurrentProcessing.erro_execucao#"/>,
-                                erro_detalhe = <cfqueryparam cfsqltype="cf_sql_varchar" value="A procedure concluiu com avisos; consulte o log detalhado." null="#NOT qRaceTagCurrentProcessing.erro_execucao#"/>
-                            WHERE public_id = CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagSubmissionId#"/> AS uuid)
-                        </cfquery>
-                        <cfset VARIABLES.raceTagArchivedCount = VARIABLES.raceTagQueueService.archivePrevious(
-                            VARIABLES.raceTagSubmissionId, VARIABLES.raceTagUnscopedAccess, VARIABLES.raceTagScopeAccountId)/>
-                    </cfif>
-                </cftransaction>
-
-                <cfset VARIABLES.raceTagProcessingSucceeded = true/>
                 <div class="alert alert-success mt-3">
                     <strong>Resultado processado.</strong>
                     <cfif VARIABLES.raceTagSubmissionReady>
                         A fila e as URLs do evento foram atualizadas.
-                        <span class="d-block mt-1"><cfoutput>#VARIABLES.raceTagArchivedCount#</cfoutput> chamada(s) anterior(es) arquivada(s). Chamadas posteriores permanecem na fila.</span>
+                        <span class="d-block mt-1"><cfoutput>#raceTagPublished.archivedCount#</cfoutput> chamada(s) anterior(es) arquivada(s). Chamadas posteriores permanecem na fila.</span>
                     <cfelse>
                         As URLs do evento foram atualizadas.
                     </cfif>
-                    <cfif qRaceTagCurrentProcessing.erro_execucao>
+                    <cfif raceTagPublished.warning>
                         <span class="d-block mt-1 text-warning">A procedure registrou avisos; revise o log exibido acima.</span>
                     </cfif>
                 </div>
 
                 <cfcatch type="any">
-                    <cfset VARIABLES.raceTagProcessingError = cfcatch.message/>
-                    <cfif VARIABLES.raceTagSubmissionReady AND VARIABLES.raceTagQueueClaimed>
-                        <cfquery>
-                            UPDATE public.tb_resultados_importacoes
-                            SET status_processamento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#cfcatch.type EQ 'RaceTag.Superseded' ? 'cancelado' : 'falhou'#"/>,
-                                data_processamento = now(),
-                                data_atualizacao = now(),
-                                erro_codigo = <cfqueryparam cfsqltype="cf_sql_varchar" value="#cfcatch.type EQ 'RaceTag.Superseded' ? 'superseded' : left(listLast(cfcatch.type, '.'), 64)#"/>,
-                                erro_detalhe = <cfqueryparam cfsqltype="cf_sql_varchar" value="#left(cfcatch.message & (len(trim(cfcatch.detail & '')) ? ' ' & cfcatch.detail : ''), 1024)#"/>
-                            WHERE public_id = CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagSubmissionId#"/> AS uuid)
-                        </cfquery>
-                    </cfif>
                     <div class="alert alert-danger mt-3">
                         <strong>Falha no processamento.</strong>
-                        <cfoutput>#encodeForHTML(cfcatch.message)#</cfoutput>
+                        <cfoutput>#encodeForHTML(findNoCase("RaceTag.", cfcatch.type) EQ 1 ? cfcatch.message : "Revise a fonte e tente novamente.")#</cfoutput>
                     </div>
                 </cfcatch>
             </cftry>

@@ -46,6 +46,14 @@ corrige a etapa anterior:
   antes do início e um dia depois do fim informado pela fonte; uma prova de 12/09
   inclui os cadastros de 11, 12 e 13/09. Eventos de vários dias são comparados por
   sobreposição de períodos, sem reduzir a busca apenas à data inicial;
+- quando a fonte envia só o município, consulta o cadastro de cidades para
+  preencher a UF se houver uma única correspondência;
+- mostra as distâncias do provedor no cartão de conferência. Usa metros abaixo
+  de 1.000 m e quilômetros para as demais, com a precisão informada pelo RaceTag;
+- mostra primeiro os títulos semelhantes, desconsiderando termos comuns de
+  corrida, anos, edições e distâncias, e deixa os demais na lista manual. A
+  similaridade por nome exige confirmação. Sem sugestão, administradores podem
+  abrir o formulário oficial de cadastro, salvar o evento e recarregar a submissão;
 - preserva todos os campos do formulário entre as confirmações;
 - exige `POST` com CSRF antes de alterar resultados;
 - reaplica o escopo da conta ao abrir e ao reservar a submissão;
@@ -115,7 +123,9 @@ usando **Processar manualmente mesmo assim**.
 
 ## Limites desta fase
 
-- execução exclusivamente manual;
+- execução iniciada por operador no importador ou na fila, individual ou em
+  rodadas de até dez. O processamento rápido exige a autorização explícita no
+  `event.json` atual e usa o mesmo processador de resultados do importador;
 - o futuro cron deve aplicar a mesma regra de `openResultsEnabled` e nunca usar a
   exceção administrativa automática;
 - contas externas precisam iniciar pela fila; somente administradores internos
@@ -124,5 +134,5 @@ usando **Processar manualmente mesmo assim**.
 - nenhum evento Road Runners é criado automaticamente;
 - o formato antigo com um arquivo `result/{route}.json` por percurso continua no
   processador separado `RunnerHub/api/racezone_legacy` e não foi ativado aqui;
-- o adaptador ativo ainda inclui a transformação consolidada no diretório
-  `_legado`; ela deve ser movida para um serviço próprio antes do cron.
+- `services/RaceTagQueueProcessor.cfc` concentra a política e a transação de
+  gravação. A transformação consolidada permanece no adaptador RaceTag legado.

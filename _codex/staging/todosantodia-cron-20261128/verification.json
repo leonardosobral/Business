@@ -1,0 +1,62 @@
+{
+  "job": {
+    "id": 28,
+    "nome": "Todo Santo Dia - Atualizar conquistas",
+    "ativo": true,
+    "last_status": "success",
+    "interval_minutes": 60,
+    "last_duration_ms": 13456,
+    "last_http_status": "200 OK",
+    "last_run_brasilia": "2026-11-28T13:15:15.738089",
+    "next_run_brasilia": "2026-11-28T14:15:15.738089"
+  },
+  "runs": [
+    {
+      "status": "success",
+      "duration_ms": 13456,
+      "http_status": "200 OK",
+      "trigger_type": "scheduled",
+      "error_message": null,
+      "id_cron_job_run": 443612,
+      "response_preview": "{\"STATUS\":\"ok\",\"SUCCESS\":true,\"EXECUTED\":true,\"DURATION_MS\":13437.0}",
+      "started_brasilia": "2026-11-28T13:15:02.287496",
+      "finished_brasilia": "2026-11-28T13:15:15.73717"
+    }
+  ],
+  "measured_at": "2026-11-28T13:15:53.287528-03:00",
+  "health": {
+    "BusyWorkers": "5",
+    "IdleWorkers": "45",
+    "ConnsTotal": "31",
+    "MemAvailable": 9639264,
+    "SwapTotal": 507900,
+    "SwapFree": 506876,
+    "load1": 0.259765625,
+    "cpus": 2
+  },
+  "sites": [
+    {
+      "host": "business.roadrunners.run",
+      "result": "200 0.038304",
+      "returncode": 0
+    },
+    {
+      "host": "roadrunners.run",
+      "result": "200 0.285566",
+      "returncode": 0
+    },
+    {
+      "host": "runnerhub.run",
+      "result": "200 0.043487",
+      "returncode": 0
+    },
+    {
+      "host": "conteudo.roadrunners.run",
+      "result": "200 0.032788",
+      "returncode": 0
+    }
+  ],
+  "probe_stage_removed": true,
+  "task_probe_directories_remaining": 0,
+  "runtime_sha256": "4a6d66c3211de7df94ad423d513540de86add38a48f14349cd5a6e0b0ec7c46e"
+}

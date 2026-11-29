@@ -16,7 +16,7 @@
     </div>
     <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
       <form method="post" action="./" data-triage-write><input type="hidden" name="csrf" value="#etCsrf#"/><input type="hidden" name="triage_action" value="collect"/><button class="btn btn-warning" type="submit">Processar próximo lote</button></form>
-      <div class="small text-muted">Até 200 logs por lote, dos mais recentes para os mais antigos. <strong>#etQueue.pendingLogs# logs aguardando coleta neste recorte.</strong>
+      <div class="small text-muted">Até 200 erros de aplicação por lote, dos mais recentes para os mais antigos. <strong>#etQueue.pendingLogs# erros aguardando coleta neste recorte.</strong>
       <cfif etQueue.collector.recordCount><br/>Coleta a partir de #etDate(etQueue.collector.started_at)#. Histórico anterior preservado. Horários no fuso #etHtml(etQueue.collector.timezone)#.<cfelse><br/>O primeiro lote começa pelos últimos 7 dias.</cfif></div>
     </div>
     </cfoutput>

@@ -1,0 +1,1092 @@
+<cfscript>
+// Execute from a disposable CommandBox root with a synthetic PostgreSQL fixture.
+// The queue and processor are the real implementation. Only the DB procedures
+// are synthetic so a late failure can prove rollback without publishing anything.
+testPort=createObject("java","java.lang.System").getenv("RACETAG_FIXTURE_PORT");
+if (isNull(testPort) OR !reFind("^[0-9]+$",testPort)) {
+    throw(type="TestFixture",message="RACETAG_FIXTURE_PORT is required");
+}
+testRoot=getDirectoryFromPath(getCurrentTemplatePath());
+testMappings=duplicate(getApplicationSettings().mappings);
+testMappings["/services"]=testRoot & "services";
+application action="update" mappings=testMappings datasource="runner_dba" caches={suggestionFixture={
+    class="lucee.runtime.cache.ram.RamCache",storage=false,default="object",custom={}
+}} datasources={runner_dba={
+    class="org.postgresql.Driver",bundleName="org.postgresql.jdbc",bundleVersion="42.2.20",
+    connectionString="jdbc:postgresql://127.0.0.1:" & testPort & "/postgres?sslmode=disable&prepareThreshold=0",
+    username="postgres",password=""
+}};
+function check(required boolean pass,required string explanation) {
+    if (!arguments.pass) throw(type="TestFixture",message=arguments.explanation);
+}
+
+engine=new services.RaceTagQueueProcessor();
+check(compare(engine.formatRouteDistance("800"),"800 m") EQ 0,"Distances below one kilometer use meters");
+check(compare(engine.formatRouteDistance("999.5"),"999,5 m") EQ 0,"Fractional meters keep their precision below the threshold");
+check(compare(engine.formatRouteDistance("1000"),"1 km") EQ 0,"The kilometer threshold is inclusive");
+check(compare(engine.formatRouteDistance("1001"),"1,001 km") EQ 0,"A kilometer plus one meter retains its precision");
+check(compare(engine.formatRouteDistance("4900"),"4,9 km") EQ 0,"Fractional kilometers are displayed without rounding");
+check(engine.formatRouteDistance("0") EQ "" AND engine.formatRouteDistance("invalid") EQ "","Invalid or zero distances are omitted");
+queue=new services.ResultImportQueueService();
+oldSubmission="00000000-0000-4000-8000-000000000011";
+newSubmission="00000000-0000-4000-8000-000000000012";
+canonical="https://resultados.racetag.com.br/fixture/data/ABC/event.json";
+publicUrl="https://resultados.racetag.com.br/fixture/" & chr(35) & "/corrida-teste";
+approvedAlias="https://chipamazonia.com.br/resultados/data/ABC/event.json";
+partnerAlias="https://partner.timing.example.org/cronometrista/provas/data/ABC/event.json";
+trustedClient="timer-racezone";
+
+source=engine.automaticSource(canonical,"ABC");
+check(structKeyExists(source,"eventId") AND source.eventId EQ "ABC" AND right(source.resultsUrl,12) EQ "results.json","The technical provider URL determines both files and the immutable provider event ID");
+check(!source.approvedAlias,"The official provider does not use the custom-origin path");
+check(structIsEmpty(engine.automaticSource(canonical,"DEF")),"A conflicting provider event ID is rejected");
+check(structIsEmpty(engine.automaticSource(publicUrl)),"Public result URLs require detailed review");
+check(structIsEmpty(engine.automaticSource(partnerAlias)),"An arbitrary technical URL without an authenticated partner identity cannot enter automatic processing");
+check(structIsEmpty(engine.automaticSource(approvedAlias,"ABC","fixture-timer","racezone")),"A timer code alone does not authorize custom RaceTag sources");
+check(structIsEmpty(engine.automaticSource(partnerAlias,"ABC",trustedClient,"other-provider")),"An approved client ID does not authorize other timer adapters");
+customSource=engine.automaticSource(approvedAlias,"ABC",trustedClient,"racezone");
+check(!structIsEmpty(customSource) AND customSource.approvedAlias AND compare(customSource.eventId,"ABC") EQ 0
+    AND compare(customSource.eventUrl,approvedAlias) EQ 0
+    AND customSource.resultsUrl EQ "https://chipamazonia.com.br/resultados/data/ABC/results.json",
+    "An approved alias uses the specified folder, keeps the case-sensitive provider ID and derives a results file on the same origin");
+otherCustomSource=engine.automaticSource(partnerAlias,"ABC",trustedClient,"racezone");
+check(!structIsEmpty(otherCustomSource) AND otherCustomSource.approvedAlias
+    AND compare(otherCustomSource.resultsUrl,"https://partner.timing.example.org/cronometrista/provas/data/ABC/results.json") EQ 0,
+    "The same provider credential can use another partner host and prefix with no domain registration");
+check(structIsEmpty(engine.automaticSource(approvedAlias,"abc",trustedClient,"racezone")),"Custom origins also enforce a case-sensitive submitted event ID");
+for (invalidAlias in [
+    "http://chipamazonia.com.br/resultados/data/ABC/event.json",
+    "https://chipamazonia.com.br/resultados/data/%41BC/event.json",
+    "https://chipamazonia.com.br/resultados/../data/ABC/event.json",
+    "https://chipamazonia.com.br/resultados/data/ABC/results.json",
+    "https://user@chipamazonia.com.br/resultados/data/ABC/event.json",
+    "https://chipamazonia.com.br:443/resultados/data/ABC/event.json",
+    "https://runnerhub.run/resultados/data/ABC/event.json",
+    "https://api.roadrunners.run/resultados/data/ABC/event.json",
+    "https://preview.openresults.run/resultados/data/ABC/event.json",
+    approvedAlias & "?source=other",
+    approvedAlias & chr(35) & "other"
+]) {
+    check(structIsEmpty(engine.automaticSource(invalidAlias,"ABC",trustedClient,"racezone")),
+        "Automatic custom sources still require the strict technical HTTPS path on an external domain");
+}
+
+check(engine.authorization({openResultsEnabled=true},false,true).state EQ "enabled","Literal live true overrides stale persisted false");
+check(engine.authorization({openResultsEnabled=false},true,true).state EQ "disabled","Literal live false overrides stored/default true");
+check(engine.authorization(deserializeJSON('{"openResultsEnabled":"true"}')).state EQ "invalid","A string spelling true is not provider confirmation");
+check(engine.authorization({openResultsEnabled=1}).state EQ "invalid","Numeric one is not provider confirmation");
+check(engine.authorization({},true,true).state EQ "missing","Absent live flag remains distinguishable from affirmative authorisation");
+check(engine.authorization({openResultsEnabled=false},true,true,true,true).overrideAccepted,"Operator manual override remains available to internal admin");
+for (strictProviderPayload in [{},{openResultsEnabled=false},deserializeJSON('{"openResultsEnabled":"true"}'),
+        {openResultsEnabled=1},deserializeJSON('{"openResultsEnabled":null}')]) {
+    strictCatalogueDecision=engine.authorization(strictProviderPayload,true,true,true,true,true);
+    check(!strictCatalogueDecision.standardAllowed AND !strictCatalogueDecision.processingAllowed
+        AND !strictCatalogueDecision.overrideAvailable AND !strictCatalogueDecision.overrideAccepted,
+        "A catalogue discovery does not fall back to saved authorization or permit an administrator override");
+}
+check(engine.authorization({openResultsEnabled=true},false,true,true,true,true).processingAllowed,
+    "Catalogue discoveries are permitted when the current provider payload gives a literal boolean true");
+
+check(queue.processingCandidate(oldSubmission,true,0).recordcount EQ 0,"The old pending call is hidden by a newer submission of the same event");
+check(queue.processingCandidate(newSubmission,false,99).recordcount EQ 0,"The newest submission stays outside an unrelated account");
+check(queue.processingCandidate(newSubmission,false,20).recordcount EQ 1,"The latest call with an active event can be selected by the integrated account");
+check(engine.process(oldSubmission,false,20,123).status EQ "ignorado","The process entry point rejects a stale submission without requesting its source");
+check(engine.process(newSubmission,false,99,123).status EQ "ignorado","The process entry point rejects a foreign submission without requesting its source");
+check(engine.process(newSubmission,true,0,0).message EQ "Submissão indisponível para processamento.","A manual call still requires a real actor");
+check(engine.processScheduled(oldSubmission).status EQ "ignorado","Cron refuses a stale submission before requesting its source");
+check(queue.scheduledCandidate() EQ newSubmission,"Cron selects the latest linked canonical pending item");
+queryExecute("UPDATE tb_resultados_importacoes SET external_event_id='abc' WHERE id_resultado_importacao=12");
+check(queue.scheduledCandidate() EQ "","Cron excludes mismatched source IDs case-sensitively");
+queryExecute("UPDATE tb_resultados_importacoes SET external_event_id=NULL WHERE id_resultado_importacao=12");
+queue.deferProcessing(newSubmission,true,0,"Waiting for the provider");
+check(queue.scheduledCandidate() EQ "","Cron does not hammer a deferred source or process the older pending call");
+queryExecute("UPDATE tb_resultados_importacoes SET data_atualizacao=now()-interval '2 hours' WHERE id_resultado_importacao=12");
+check(queue.scheduledCandidate() EQ newSubmission,"A deferred submission can be picked up once the cooldown expires");
+filters={days=0,search="",status="pendente",status_publicacao="",cod_timer="",client_id="",event_group=""};
+check(arrayToList(queue.batchCandidates(filters,false,20)) EQ newSubmission,"Batch only selects the grouped latest candidate in its scope");
+function setFixtureSource(required string sourceUrl, required numeric submissionNumber) {
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=:technical_url WHERE id_resultado_importacao=:submission",
+        {technical_url={value=arguments.sourceUrl,cfsqltype="cf_sql_varchar"},
+         submission={value=arguments.submissionNumber,cfsqltype="cf_sql_bigint"}});
+}
+setFixtureSource(approvedAlias,11);
+setFixtureSource(approvedAlias,12);
+check(queue.scheduledCandidate() EQ "","Cron excludes an untrusted client's custom URL");
+queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone' WHERE id_resultado_importacao IN (11,12)");
+queryExecute("UPDATE tb_conta_integracoes_resultados SET client_id='timer-racezone' WHERE id_conta=20");
+check(queue.scheduledCandidate() EQ newSubmission,"Cron selects the latest linked pending item for the trusted provider on Chip Amazônia");
+setFixtureSource(partnerAlias,11);
+setFixtureSource(partnerAlias,12);
+check(queue.scheduledCandidate() EQ newSubmission,"Cron also selects another technical origin from that provider without a separate registration");
+check(arrayToList(queue.batchCandidates(filters,false,20)) EQ newSubmission,"Batch includes the partner origin without sending the older item");
+check(arrayLen(queue.batchCandidates(filters,false,99)) EQ 0,"A custom origin does not broaden a batch account's scope");
+transaction {
+    otherSubmission="00000000-0000-4000-8000-000000000021";
+    queryExecute("UPDATE tb_resultados_importacoes SET data_recebimento=now()-interval '6 hours' WHERE id_resultado_importacao=11");
+    queryExecute("UPDATE tb_resultados_importacoes SET data_recebimento=now()-interval '5 hours',
+        data_atualizacao=now()-interval '2 hours' WHERE id_resultado_importacao=12");
+    queryExecute("INSERT INTO tb_evento_corridas (id_evento,nome_evento,tag,data_inicial,data_final)
+        VALUES (621,'Outra Corrida de Teste','outra-corrida-teste','2026-11-28','2026-11-28')");
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        VALUES (21,CAST(:other AS uuid),621,'timer-racezone','https://partner.timing.example.org/outro/data/DEF/event.json',
+            'https://partner.timing.example.org/outro/',now()-interval '3 hours')",
+        {other={value=otherSubmission,cfsqltype="cf_sql_varchar"}});
+    check(queue.scheduledCandidate() EQ otherSubmission,"A deferred source returns to the queue relative to its most recent check");
+    queryExecute("UPDATE tb_resultados_importacoes SET erro_codigo=NULL WHERE id_resultado_importacao=12");
+    check(queue.scheduledCandidate() EQ newSubmission,"An older eligible race is processed ahead of the newer group");
+    transaction action="rollback";
+}
+setFixtureSource(canonical,11);
+check(queue.scheduledCandidate() EQ "" AND arrayLen(queue.batchCandidates(filters,false,20)) EQ 0,
+    "Custom origins do not bypass the competing-source guard for a linked event");
+setFixtureSource("https://admin.openresults.run/resultados/data/ABC/event.json",11);
+setFixtureSource("https://admin.openresults.run/resultados/data/ABC/event.json",12);
+check(queue.scheduledCandidate() EQ "","Cron excludes platform-owned hostnames even for the trusted provider");
+queryExecute("UPDATE tb_resultados_importacoes SET client_id='fixture-timer' WHERE id_resultado_importacao IN (11,12)");
+queryExecute("UPDATE tb_conta_integracoes_resultados SET client_id='fixture-timer' WHERE id_conta=20");
+setFixtureSource(canonical,11);
+setFixtureSource(canonical,12);
+filters.search="not the tracked event";
+check(arrayLen(queue.batchCandidates(filters,false,20)) EQ 0,"Batch respects filters");
+
+transaction {
+    // Simulate a grouped row in the pending queue with older versions, including
+    // records sharing its receive timestamp, and another arrival after display.
+    queryExecute("ALTER TABLE public.tb_resultados_importacoes ADD COLUMN idempotency_key text");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET data_recebimento=timestamp '2026-11-28 16:01',
+        idempotency_key='discard-fixture-' || id_resultado_importacao WHERE id_resultado_importacao IN (11,12)");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET status_processamento='falhou',tentativas=1,
+        erro_codigo='ProcedureError',erro_detalhe='Synthetic failure before discard'
+        WHERE id_resultado_importacao=11");
+    queryExecute("INSERT INTO public.tb_resultados_importacoes
+        (id_resultado_importacao,public_id,id_evento,client_id,external_account_id,url_resultado,url_resultado_publica,
+            data_recebimento,status_processamento,erro_codigo)
+        SELECT sample.number,CAST('00000000-0000-4000-8000-' || lpad(CAST(sample.number AS text),12,'0') AS uuid),
+            original.id_evento,sample.client,sample.account,
+            CASE WHEN sample.number=906 THEN replace(original.url_resultado,'/ABC/','/OTHER/')
+                ELSE original.url_resultado END,
+            original.url_resultado_publica,CAST(sample.received AS timestamp),sample.status,sample.error_code
+        FROM public.tb_resultados_importacoes original CROSS JOIN (VALUES
+            (901,'fixture-timer',NULL,          '2026-11-28 15:30','processado',NULL),
+            (902,'fixture-timer',NULL,          '2026-11-28 15:40','processando',NULL),
+            (903,'fixture-timer',NULL,          '2026-11-28 15:20','pendente',NULL),
+            (904,'fixture-timer',NULL,          '2026-11-28 15:50','pendente',NULL),
+            (906,'fixture-timer',NULL,          '2026-11-28 15:50','pendente',NULL),
+            (907,'fixture-timer','other-tenant','2026-11-28 15:50','pendente',NULL),
+            (908,'different-client',NULL,      '2026-11-28 15:50','pendente',NULL),
+            (909,'fixture-timer',NULL,          '2026-11-28 15:35','cancelado','superseded')
+        ) AS sample(number,client,account,received,status,error_code)
+        WHERE original.id_resultado_importacao=12");
+    discardFilters=duplicate(filters);
+    discardFilters.search=canonical;
+    discardFilters.page=1;
+    activeDiscard=queue.queue(discardFilters,false,20);
+    check(activeDiscard.total EQ 1 AND activeDiscard.rows.submission_id[1] EQ newSubmission,
+        "The grouped list exposes the displayed pending version, not its earlier calls");
+    check(queue.discardSubmissions(newSubmission,false,99,true) EQ 0,
+        "A grouped discard is not available from another Business account");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET status_processamento='processando' WHERE id_resultado_importacao=12");
+    check(queue.discardSubmissions(newSubmission,false,20,true) EQ 0
+        AND queue.submission(oldSubmission,false,20).queue_status[1] EQ "falhou",
+        "If the selected version starts processing, the grouped request leaves its earlier calls alone");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET status_processamento='pendente' WHERE id_resultado_importacao=12");
+
+    nextDiscard="00000000-0000-4000-8000-000000000905";
+    queryExecute("INSERT INTO public.tb_resultados_importacoes
+        (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 905,CAST(:id AS uuid),id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento
+        FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=12",
+        {id={value=nextDiscard,cfsqltype="cf_sql_varchar"}});
+    check(queue.discardSubmissions(newSubmission,false,20,true) EQ 3,
+        "Grouped discard cancels the selected call, earlier pending calls and failures only");
+    discardRows=queryExecute("SELECT string_agg(status_processamento,',' ORDER BY id_resultado_importacao) AS states
+        FROM public.tb_resultados_importacoes");
+    check(discardRows.states[1] EQ
+        "cancelado,cancelado,processado,processando,pendente,cancelado,pendente,pendente,pendente,pendente,cancelado",
+        "The new arrival, processing, published and archived rows, and other sources/tenants remain unchanged");
+    discardAudit=queryExecute("SELECT CAST(public_id AS text) AS submission_id,idempotency_key,erro_codigo,erro_detalhe,tentativas
+        FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=11");
+    check(discardAudit.submission_id[1] EQ oldSubmission AND discardAudit.idempotency_key[1] EQ "discard-fixture-11"
+        AND discardAudit.erro_codigo[1] EQ "ProcedureError" AND discardAudit.erro_detalhe[1] EQ "Synthetic failure before discard"
+        AND discardAudit.tentativas[1] EQ 1,
+        "Discard keeps the submission, idempotency key, diagnostics and attempts");
+    check(queryExecute("SELECT count(*) AS n FROM public.tb_resultados WHERE id_evento=620 AND nome='Resultado anterior'").n[1] EQ 1,
+        "Discard leaves the event's existing published results intact");
+    activeDiscard=queue.queue(discardFilters,false,20);
+    check(activeDiscard.total EQ 1 AND activeDiscard.rows.submission_id[1] EQ nextDiscard
+        AND queue.discardSubmissions(newSubmission,false,20,true) EQ 0,
+        "The next version remains queued, even if the old discard is posted again");
+    discardFilters.status="cancelado";
+    check(queue.queue(discardFilters,false,20).total EQ 3,"Discarded calls remain visible through the canceled filter");
+    discardHistory=duplicate(discardFilters);
+    discardHistory.search="";
+    discardHistory.status="";
+    discardHistory.event_group=activeDiscard.rows.event_group[1];
+    check(queue.queue(discardHistory,false,20).rows.recordCount EQ 8,"Full event history still shows all of the group's calls");
+
+    queryExecute("UPDATE public.tb_resultados_importacoes SET status_processamento='pendente' WHERE id_resultado_importacao=12");
+    check(queue.discardSubmissions(nextDiscard,false,20) EQ 1 AND queue.submission(newSubmission,false,20).queue_status[1] EQ "pendente",
+        "An individual discard from history touches just the selected call");
+    check(queue.discardSubmissions(newSubmission,false,20,true) EQ 1,"Grouped discard removes the remaining pending call");
+    discardFilters.status="pendente";
+    check(queue.queue(discardFilters,false,20).total EQ 0,"No older pending call reappears in the active group after discard");
+    transaction action="rollback";
+}
+
+transaction {
+    invalidFilters=duplicate(filters);
+    invalidFilters.search="";
+    invalidFilters.page=1;
+    queryExecute("UPDATE public.tb_resultados_importacoes SET tentativas=2 WHERE id_resultado_importacao=12");
+    queue.deferProcessing(newSubmission,false,20,"Temporary upstream error",false,"provider_unavailable");
+    transientCheck=queue.submission(newSubmission,false,20);
+    check(transientCheck.queue_status[1] EQ "pendente" AND transientCheck.erro_codigo[1] EQ "queue_check_deferred:provider_unavailable",
+        "A temporary provider error is still pending and eligible after cooldown");
+    check(!queue.failInvalidEvent(oldSubmission,false,20,0)
+        AND !queue.failInvalidEvent(newSubmission,false,99,2)
+        AND !queue.failInvalidEvent(newSubmission,false,20,1),
+        "Invalid event disposition cannot change an older, out-of-scope or concurrently attempted submission");
+    preciseFailure="O event.json não contém percursos no campo routes.";
+    check(queue.failInvalidEvent(newSubmission,false,20,2,false,preciseFailure),
+        "Invalid event disposition records a failure on the latest scoped submission");
+    invalidCheck=queue.submission(newSubmission,false,20);
+    check(invalidCheck.queue_status[1] EQ "falhou" AND invalidCheck.erro_codigo[1] EQ "invalid_event"
+        AND compare(invalidCheck.erro_detalhe[1],preciseFailure) EQ 0 AND invalidCheck.tentativas[1] EQ 3,
+        "The invalid snapshot is stored as a failure with the exact diagnostic and attempt");
+    check(queue.submission(oldSubmission,false,20).queue_status[1] EQ "pendente"
+        AND queue.queue(invalidFilters,false,20).total EQ 0
+        AND queue.scheduledCandidate() EQ ""
+        AND arrayLen(queue.batchCandidates(invalidFilters,false,20)) EQ 0,
+        "The invalid event disappears from pending without promoting its earlier submission or retrying automatically");
+    invalidFilters.status="falhou";
+    failedInvalid=queue.queue(invalidFilters,false,20);
+    check(failedInvalid.total EQ 1 AND failedInvalid.rows.submission_id[1] EQ newSubmission
+        AND !failedInvalid.rows.can_retry_procedure_error[1] AND arrayLen(queue.batchCandidates(invalidFilters,false,20)) EQ 0
+        AND !queue.failInvalidEvent(newSubmission,false,20,3) AND !queue.failInvalidEvent(newSubmission,false,20,3,true),
+        "The invalid event remains visible in failures without another failure attempt or procedure retry");
+    check(queryExecute("SELECT count(*) AS n FROM public.tb_resultados WHERE id_evento=620 AND nome='Resultado anterior'").n[1] EQ 1,
+        "An invalid upstream event does not change published results");
+    correctedSubmission="00000000-0000-4000-8000-000000000913";
+    queryExecute("INSERT INTO public.tb_resultados_importacoes
+        (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 913,CAST(:next_id AS uuid),id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento+interval '1 second'
+        FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=12",
+        {next_id={value=correctedSubmission,cfsqltype="cf_sql_varchar"}});
+    check(queue.scheduledCandidate() EQ correctedSubmission,"A later submission of the same event can still be validated");
+    transaction action="rollback";
+}
+
+// Manual review is a view of latest pending submissions, not a queue state change.
+reviewFilters=duplicate(filters);
+reviewFilters.search="";
+reviewFilters.page=1;
+reviewFilters.link="revisao";
+function expectReview(required string expectedReason) {
+    var view=queue.queue(reviewFilters,true,0);
+    var expectedCount=len(arguments.expectedReason) ? 1 : 0;
+    check(view.rows.recordCount EQ expectedCount AND view.summary.pendentes_revisao[1] EQ expectedCount,
+        "Manual review list and count agree for " & (arguments.expectedReason ?: "no blocker"));
+    if (expectedCount) {
+        check(view.rows.submission_id[1] EQ newSubmission AND view.rows.manual_review_reason[1] EQ arguments.expectedReason,
+            "Only the latest pending submission shows reason " & arguments.expectedReason);
+    }
+}
+transaction {
+    // A saved link resolves the link review, not a separate processing blocker.
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL WHERE id_resultado_importacao IN (11,12)");
+    splitFilters=duplicate(reviewFilters);
+    splitFilters.link="sem";
+    unlinkedTab=queue.queue(splitFilters,true,0);
+    check(unlinkedTab.total EQ 1 AND unlinkedTab.rows.submission_id[1] EQ newSubmission
+        AND unlinkedTab.rows.manual_review_reason[1] EQ "no_link"
+        AND unlinkedTab.summary.pendentes_bloqueados[1] EQ 0,
+        "Only the current unlinked submission appears for linking and does not count as a linked blocker");
+
+    queue.deferProcessing(newSubmission,true,0,"Synthetic denied authorization",false,"authorization_denied");
+    check(queue.saveManualLink(newSubmission,620,0,123).status EQ "saved","The pending source can be linked without importing");
+    unlinkedTab=queue.queue(splitFilters,true,0);
+    check(unlinkedTab.total EQ 0 AND unlinkedTab.rows.recordCount EQ 0,
+        "Saving the link removes the submission from the unlinked tab despite another blocker");
+
+    splitFilters.link="bloqueios";
+    blockedTab=queue.queue(splitFilters,true,0);
+    check(blockedTab.total EQ 1 AND blockedTab.rows.recordCount EQ 1 AND blockedTab.summary.pendentes_bloqueados[1] EQ 1
+        AND blockedTab.rows.submission_id[1] EQ newSubmission AND blockedTab.rows.event_active[1]
+        AND blockedTab.rows.queue_status[1] EQ "pendente" AND blockedTab.rows.manual_review_reason[1] EQ "authorization_denied",
+        "The linked blocker appears in the blockers tab without changing processing state");
+    splitFilters.link="com";
+    linkedTab=queue.queue(splitFilters,true,0);
+    check(linkedTab.total EQ 0 AND linkedTab.rows.recordCount EQ 0
+        AND linkedTab.summary.pendentes_com_vinculo[1] EQ 1 AND linkedTab.summary.pendentes_para_lote[1] EQ 0
+        AND arrayLen(queue.batchCandidates(splitFilters,true,0)) EQ 0,
+        "A denied event remains linked but appears only in Bloqueios instead of the eligible Com vínculo tab");
+
+    queryExecute("UPDATE tb_resultados_importacoes SET data_atualizacao=now()-interval '2 hours' WHERE id_resultado_importacao=12");
+    check(queue.queue(splitFilters,true,0).summary.pendentes_para_lote[1] EQ 0
+        AND arrayLen(queue.batchCandidates(splitFilters,true,0)) EQ 0 AND queue.scheduledCandidate() EQ newSubmission,
+        "An old denial stays out of the operator batch while the cron can recheck live authorization");
+    newestAfterDenial="00000000-0000-4000-8000-000000000914";
+    queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,
+        url_resultado_publica,data_recebimento,open_results_enabled)
+        SELECT 914,CAST(:latest AS uuid),id_evento,client_id,url_resultado,url_resultado_publica,
+            data_recebimento+interval '1 minute',false FROM tb_resultados_importacoes WHERE id_resultado_importacao=12",
+        {latest={value=newestAfterDenial,cfsqltype="cf_sql_varchar"}});
+    linkedTab=queue.queue(splitFilters,false,20);
+    check(linkedTab.total EQ 1 AND linkedTab.rows.submission_id[1] EQ newestAfterDenial
+        AND linkedTab.summary.pendentes_para_lote[1] EQ 1
+        AND arrayToList(queue.batchCandidates(splitFilters,false,20)) EQ newestAfterDenial,
+        "A new delivery for the same source has no old denial and can be checked even if its webhook hint is false");
+    splitFilters.link="bloqueios";
+    blockedTab=queue.queue(splitFilters,false,20);
+    check(blockedTab.total EQ 0 AND blockedTab.rows.recordCount EQ 0,
+        "The new eligible submission replaces its formerly blocked representative in the latest-only tabs");
+    splitFilters.link="com";
+    check(queue.queue(splitFilters,false,99).summary.pendentes_para_lote[1] EQ 0
+        AND !arrayLen(queue.batchCandidates(splitFilters,false,99)),"Batch plan count and rows enforce the same account scope");
+    transaction action="rollback";
+}
+
+transaction {
+    cappedFilters=duplicate(reviewFilters);
+    cappedFilters.link="com";
+    cappedFilters.search="fixture-batch-limit";
+    queryExecute("INSERT INTO tb_evento_corridas (id_evento,nome_evento,tag,data_inicial,data_final)
+        SELECT 740+n,'Fixture batch limit ' || n,'fixture-batch-limit-' || n,'2026-11-28','2026-11-28'
+        FROM generate_series(1,14) AS n");
+    queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,
+        data_recebimento,data_atualizacao,status_publicacao,erro_codigo,erro_detalhe)
+        SELECT 940+n,CAST('00000000-0000-4000-8000-' || lpad(CAST(940+n AS text),12,'0') AS uuid),
+            CASE WHEN n<15 THEN 740+n END,'fixture-timer',
+            CASE WHEN n=12 THEN 'https://not-an-approved.example.org/fixture/data/L12/event.json'
+                 ELSE 'https://resultados.racetag.com.br/fixture/data/L' || n || '/event.json' END,
+            'https://resultados.racetag.com.br/fixture/##/fixture-batch-limit-' || n,
+            now()+n*interval '1 second',CASE WHEN n=14 THEN now()-interval '2 hours' ELSE now() END,
+            CASE WHEN n=1 THEN 'final' ELSE 'atualizacao' END,
+            CASE WHEN n=11 THEN 'queue_check_deferred' WHEN n IN (13,14) THEN 'queue_check_deferred:provider_unavailable' END,
+            CASE WHEN n=11 THEN 'O provedor não confirmou a autorização no arquivo do evento.' END
+        FROM generate_series(1,15) AS n");
+    cappedBatch=queue.batchCandidates(cappedFilters,false,20);
+    cappedView=queue.queue(cappedFilters,false,20);
+    check(cappedView.total EQ 11 AND cappedView.rows.recordCount EQ 11
+        AND cappedView.summary.pendentes_com_vinculo[1] EQ 14 AND cappedView.summary.pendentes_para_lote[1] EQ 11
+        AND arrayLen(cappedBatch) EQ 10,
+        "Com vínculo shows and counts eligible events before applying the round limit");
+    for (selectedId in cappedBatch) {
+        check(listFindNoCase(valueList(cappedView.rows.submission_id),selectedId) GT 0,
+            "Every selected submission appears in the eligible tab");
+    }
+    cappedFilters.link="bloqueios";
+    cappedBlocked=queue.queue(cappedFilters,false,20);
+    check(cappedBlocked.total EQ 3 AND cappedBlocked.rows.recordCount EQ 3 AND cappedBlocked.summary.pendentes_bloqueados[1] EQ 3
+        AND valueList(cappedBlocked.rows.id_resultado_importacao) EQ "953,952,951"
+        AND valueList(cappedBlocked.rows.manual_review_reason) EQ "deferred_check,invalid_source,authorization_unconfirmed",
+        "Bloqueios displays every excluded linked event and its exact cooldown, source or authorization reason");
+    cappedFilters.link="sem";
+    cappedUnlinked=queue.queue(cappedFilters,false,20);
+    check(cappedUnlinked.total EQ 1 AND cappedUnlinked.rows.recordCount EQ 1
+        AND cappedUnlinked.rows.id_resultado_importacao[1] EQ 955 AND cappedUnlinked.rows.manual_review_reason[1] EQ "no_link",
+        "Sem vínculo contains the unlinked submission, not a linked submission outside the batch");
+    cappedFilters.link="";
+    cappedAll=queue.queue(cappedFilters,false,20);
+    check(cappedAll.total EQ 15 AND cappedAll.rows.recordCount EQ 15
+        AND cappedView.total+cappedBlocked.total+cappedUnlinked.total EQ cappedAll.total,
+        "The three tabs partition all pending submissions within the same filters");
+    cappedFilters.link="com";
+    for (excludedNumber in [951,952,953]) {
+        cappedFilters.search="00000000-0000-4000-8000-" & numberFormat(excludedNumber,"000000000000");
+        check(queue.queue(cappedFilters,false,20).summary.pendentes_para_lote[1] EQ 0
+            AND !arrayLen(queue.batchCandidates(cappedFilters,false,20)),"The blocked item does not enter a focused batch: " & excludedNumber);
+    }
+    cappedFilters.search="00000000-0000-4000-8000-000000000954";
+    check(queue.queue(cappedFilters,false,20).summary.pendentes_para_lote[1] EQ 1
+        AND arrayToList(queue.batchCandidates(cappedFilters,false,20)) EQ cappedFilters.search,
+        "A transient failure becomes ready again after the one-hour cooldown");
+    cappedFilters.search="fixture-batch-limit";
+    cappedFilters.status_publicacao="final";
+    check(queue.queue(cappedFilters,false,20).summary.pendentes_para_lote[1] EQ 1
+        AND arrayToList(queue.batchCandidates(cappedFilters,false,20)) EQ "00000000-0000-4000-8000-000000000941",
+        "Publication filters constrain both the displayed batch count and actual selected IDs");
+    transaction action="rollback";
+}
+
+// Use a disposable cache and synthetic timestamps inverted against the ranking:
+// without ordering before the SQL OFFSET, the incomplete cases crowd page one.
+transaction {
+    suggestionFilters=duplicate(reviewFilters);
+    suggestionFilters.link="sem";
+    suggestionFilters.search="fixture-suggestion-rank";
+    queryExecute("INSERT INTO public.tb_resultados_importacoes (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 1200+n,CAST('00000000-0000-4000-8000-' || lpad(CAST(1200+n AS text),12,'0') AS uuid),
+            'fixture-timer','https://resultados.racetag.com.br/fixture-suggestion-rank/data/S' || n || '/event.json',
+            'https://resultados.racetag.com.br/fixture-suggestion-rank/',now()+n*interval '1 second'
+        FROM generate_series(1,32) AS n");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET data_recebimento=(
+        SELECT data_recebimento FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=1226)
+        WHERE id_resultado_importacao=1225");
+    suggestionSeeds=[{number=1224,state="not_checked"},{number=1225,state="probable"},{number=1226,state="probable"},
+        {number=1227,state="review"},{number=1228,state="no_match"},{number=1229,state="unavailable"},
+        {number=1230,state="unsupported"},{number=1231,state="insufficient"},{number=1232,state="insufficient"}];
+    keys=[];
+    prefix="business-racetag-review-v2-" & hash(getApplicationMetadata().name ?: "business","SHA-256") & "-group-v2-";
+    for (seed in suggestionSeeds) {
+        id="00000000-0000-4000-8000-" & numberFormat(seed.number,"000000000000");
+        row=queue.submission(id,true,0);
+        key=prefix & row.event_group[1];
+        arrayAppend(keys,key);
+        seedEntry={status=seed.state,events=[],externalLabel="Synthetic fixture"};
+        if (seed.state EQ "insufficient") seedEntry.metadataRevision="20261129-sp";
+        cachePut(key,seedEntry,createTimeSpan(0,0,5,0));
+    }
+    firstSuggestions=queue.queue(suggestionFilters,true,0,true);
+    check(firstSuggestions.total EQ 32 AND firstSuggestions.pages EQ 2 AND firstSuggestions.rows.recordCount EQ 25
+        AND firstSuggestions.rows.id_resultado_importacao[1] EQ 1224
+        AND firstSuggestions.rows.id_resultado_importacao[24] EQ 1201
+        AND firstSuggestions.rows.id_resultado_importacao[25] EQ 1226,
+        "Global Sem vínculo rank puts unreviewed first and resolves tied probable dates by submission number before pagination");
+    suggestionFilters.page=2;
+    secondQueueInstance=new services.ResultImportQueueService();
+    secondSuggestions=secondQueueInstance.queue(suggestionFilters,true,0,true);
+    check(valueList(secondSuggestions.rows.id_resultado_importacao) EQ "1225,1227,1228,1229,1230,1232,1231",
+        "The next page retains the cached rank across service instances: probable, review, no match, unavailable, unsupported, insufficient");
+
+    // An analysis performed between page loads changes rank without changing the submission itself.
+    cachePut(keys[1],{status="probable",events=[],externalLabel="Synthetic fixture"},createTimeSpan(0,0,5,0));
+    updatedSuggestions=queue.queue(suggestionFilters,true,0,true);
+    check(updatedSuggestions.rows.id_resultado_importacao[1] EQ 1224,
+        "A recently analyzed group is moved to its own tier across pages");
+    suggestionFilters.page=1;
+    check(queue.queue(suggestionFilters,false,20,true).rows.id_resultado_importacao[1] EQ 1232
+        AND queue.queue(suggestionFilters,true,0).rows.id_resultado_importacao[1] EQ 1232,
+        "The chronological view is preserved for scoped accounts and when sorting is not requested");
+    suggestionFilters.link="";
+    check(queue.queue(suggestionFilters,true,0,true).rows.id_resultado_importacao[1] EQ 1232,
+        "Suggestion ranking is limited to the Sem vínculo tab");
+    for (key in keys) cacheRemove(key);
+    transaction action="rollback";
+}
+transaction {
+    // Queue display optimizations must preserve full-scope filter options even
+    // when the visible page is narrowed by time, search, or status.
+    queryExecute("INSERT INTO public.tb_conta_integracoes_resultados
+        VALUES (20,true,'fixture-archive','older-timer','legacy-team',false),
+            (99,true,'fixture-foreign','private-timer',NULL,true),
+            (20,false,'fixture-inactive','inactive-timer',NULL,true)");
+    queryExecute("INSERT INTO public.tb_resultados_importacoes (id_resultado_importacao,public_id,client_id,cod_timer,
+            external_account_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT sample.number,CAST('00000000-0000-4000-8000-' || lpad(CAST(sample.number AS text),12,'0') AS uuid),
+            sample.client_id,sample.cod_timer,sample.external_account_id,
+            'https://fixture.example.org/data/' || sample.number || '/event.json','https://fixture.example.org',now()-interval '120 days'
+        FROM (VALUES (1350,'fixture-archive','older-timer','legacy-team'),
+            (1351,'fixture-archive','older-timer','legacy-team'),
+            (1352,'fixture-foreign','private-timer','other-team'),
+            (1353,'fixture-inactive','inactive-timer',NULL),
+            (1354,'FIXTURE-ARCHIVE','OLDER-TIMER','other-team')) AS sample(number,client_id,cod_timer,external_account_id)");
+    queryExecute("INSERT INTO public.tb_evento_corridas (id_evento,nome_evento,tag,data_inicial,data_final)
+        VALUES (639,'Fixture without results','fixture-without-results','2026-11-28','2026-11-28')");
+    queryExecute("INSERT INTO public.tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,
+            status_processamento,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 1300+n,CAST('00000000-0000-4000-8000-' || lpad(CAST(1300+n AS text),12,'0') AS uuid),
+            CASE WHEN n=29 THEN 639 ELSE 620 END,'fixture-timer',CASE WHEN n=0 THEN 'falhou' ELSE 'processado' END,
+            CASE WHEN n=29 THEN 'https://resultados.racetag.com.br/fixture-perf-history/data/NEW/event.json'
+                ELSE 'https://resultados.racetag.com.br/fixture-perf-history/data/HISTORY/event.json' END,
+            'https://resultados.racetag.com.br/fixture-perf-history/',now()+n*interval '1 second'
+        FROM generate_series(0,29) AS n");
+    perfFilters={days=1,search="fixture-perf-history",status="processado",status_publicacao="",cod_timer="",client_id="",event_group="",page=3};
+    perfGrouped=queue.queue(perfFilters,false,20);
+    check(isQuery(perfGrouped.timers) AND isQuery(perfGrouped.clients)
+        AND valueList(perfGrouped.timers.cod_timer) EQ "older-timer,racezone"
+        AND valueList(perfGrouped.clients.client_id) EQ "fixture-archive,fixture-timer",
+        "Distinct sorted dropdown queries include all-time values in scope, but not foreign or inactive providers");
+    check(perfGrouped.total EQ 2 AND perfGrouped.pages EQ 1 AND perfGrouped.page EQ 1
+        AND valueList(perfGrouped.rows.id_resultado_importacao) EQ "1329,1328"
+        AND !perfGrouped.rows.has_event_results[1] AND perfGrouped.rows.has_event_results[2],
+        "A nonpending grouped list counts representatives, clamps the page and accurately reports existing published results");
+    perfFilters.event_group=perfGrouped.rows.event_group[2];
+    perfProcessed=queue.queue(perfFilters,false,20);
+    check(perfProcessed.total EQ 28 AND perfProcessed.pages EQ 2 AND perfProcessed.page EQ 2
+        AND valueList(perfProcessed.rows.id_resultado_importacao) EQ "1303,1302,1301",
+        "A filtered history counts individual matching calls before pagination");
+    perfFilters.status="";
+    perfHistory=queue.queue(perfFilters,false,20);
+    check(perfHistory.total EQ 29 AND perfHistory.pages EQ 2 AND perfHistory.page EQ 2
+        AND valueList(perfHistory.rows.id_resultado_importacao) EQ "1303,1302,1301,1300"
+        AND perfHistory.rows.queue_status[4] EQ "arquivado",
+        "Unfiltered history includes the archived call, without promoting it to the grouped list");
+    perfFilters.event_group="";
+    perfFilters.status="arquivado";
+    perfArchive=queue.queue(perfFilters,false,20);
+    check(perfArchive.total EQ 1 AND perfArchive.pages EQ 1 AND perfArchive.page EQ 1
+        AND valueList(perfArchive.rows.id_resultado_importacao) EQ "1300",
+        "The global archive filter also counts individual archived calls");
+    transaction action="rollback";
+}
+transaction {
+    // A legacy origin refusal becomes obsolete when the credential and source now
+    // qualify. Neither the old note nor the API payload flag is a live decision.
+    setFixtureSource(approvedAlias,11);
+    setFixtureSource(approvedAlias,12);
+    queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',open_results_enabled=false WHERE id_resultado_importacao IN (11,12)");
+    queryExecute("UPDATE tb_conta_integracoes_resultados SET client_id='timer-racezone' WHERE id_conta=20");
+    queue.deferProcessing(newSubmission,true,0,"A origem precisa de conferência no importador detalhado.");
+    expectReview("deferred_check");
+    queryExecute("UPDATE tb_resultados_importacoes SET data_atualizacao=now()-interval '2 hours' WHERE id_resultado_importacao=12");
+    expectReview("");
+
+    for (reviewCase in [
+        {reason="provider_unavailable",expected="deferred_check"},
+        {reason="authorization_denied",expected="authorization_denied"},
+        {reason="authorization_unconfirmed",expected="authorization_unconfirmed"},
+        {reason="invalid_public_url",expected="invalid_public_url"}
+    ]) {
+        queue.deferProcessing(newSubmission,true,0,"Synthetic provider outcome",false,reviewCase.reason);
+        expectReview(reviewCase.expected);
+        pendingReview=queue.submission(newSubmission,true,0);
+        check(pendingReview.queue_status[1] EQ "pendente" AND pendingReview.tentativas[1] EQ 0,
+            "Deferral classification does not claim or fail a submission");
+        check(queue.scheduledCandidate() EQ "","Typed deferrals keep the cron cooldown");
+        if (reviewCase.reason EQ "provider_unavailable") {
+            queryExecute("UPDATE tb_resultados_importacoes SET data_atualizacao=now()-interval '2 hours' WHERE id_resultado_importacao=12");
+            expectReview("");
+            check(queue.scheduledCandidate() EQ newSubmission,"A transient failure is automatically eligible after the cooldown");
+        }
+    }
+    scopedReview=queue.queue(reviewFilters,false,20);
+    foreignReview=queue.queue(reviewFilters,false,99);
+    check(scopedReview.rows.recordCount EQ 1 AND foreignReview.rows.recordCount EQ 0
+        AND foreignReview.summary.pendentes_revisao[1] EQ 0,"Review diagnostics remain scoped to the integrated account");
+
+    queryExecute("UPDATE tb_resultados_importacoes SET erro_codigo=NULL,erro_detalhe=NULL WHERE id_resultado_importacao=12");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_event_id='abc' WHERE id_resultado_importacao=12");
+    expectReview("invalid_source");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_event_id=NULL WHERE id_resultado_importacao=12");
+    queryExecute("UPDATE tb_evento_corridas SET ativo=false WHERE id_evento=620");
+    expectReview("inactive_event");
+    queryExecute("UPDATE tb_evento_corridas SET ativo=true WHERE id_evento=620");
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL WHERE id_resultado_importacao IN (11,12)");
+    expectReview("no_link");
+
+    aliasBinding={technical_url={value=approvedAlias,cfsqltype="cf_sql_varchar"}};
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:technical_url WHERE id_evento=620",aliasBinding);
+    queryExecute("INSERT INTO tb_evento_corridas (id_evento,nome_evento,tag,data_inicial,data_final,url_wiclax)
+        VALUES (621,'Prova ambígua','prova-ambigua','2026-11-28','2026-11-28',:technical_url)",aliasBinding);
+    expectReview("ambiguous_link");
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=620,cod_timer='other-supplier' WHERE id_resultado_importacao IN (11,12)");
+    expectReview("unsupported_timer");
+
+    queryExecute("UPDATE tb_resultados_importacoes SET cod_timer='racezone' WHERE id_resultado_importacao IN (11,12)");
+    setFixtureSource(canonical,11);
+    conflictReview=queue.queue(reviewFilters,true,0);
+    check(conflictReview.rows.recordCount EQ 2 AND conflictReview.summary.pendentes_revisao[1] EQ 2
+        AND conflictReview.rows.manual_review_reason[1] EQ "source_conflict"
+        AND conflictReview.rows.manual_review_reason[2] EQ "source_conflict","Competing source groups require review before processing");
+    queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='processando' WHERE id_resultado_importacao=11");
+    expectReview("source_conflict");
+    check(queue.scheduledCandidate() EQ "","A currently processing competing source blocks both the batch and cron");
+    queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='processado',data_recebimento=
+        (SELECT data_recebimento + interval '1 minute' FROM tb_resultados_importacoes WHERE id_resultado_importacao=12)
+        WHERE id_resultado_importacao=11");
+    expectReview("already_updated");
+    transaction action="rollback";
+}
+
+eventPayload={
+    id="ABC",
+    openResultsEnabled=true,
+    routes=[{i="R1",n="5 km",d=5000}],
+    categories=[{i="C1",n="Geral"}]
+};
+check(engine.eventMatchesSource(eventPayload,"ABC",true),"An approved alias must provide a nonempty routes array and the exact event ID");
+check(!engine.eventMatchesSource(eventPayload,"abc",true),"Custom-origin payload identity is case-sensitive");
+check(!engine.eventMatchesSource({routes=eventPayload.routes},"ABC",true),"An alias payload must give its ID explicitly");
+check(engine.eventMatchesSource({routes=eventPayload.routes},"ABC"),"Legacy official payloads still support an omitted ID");
+check(!engine.eventMatchesSource({id=["ABC"],routes=eventPayload.routes},"ABC",true),"An alias payload cannot use a non-scalar event ID");
+check(!engine.eventMatchesSource({id="ABC",routes=[]},"ABC",true),"A matching alias ID does not make empty routes importable");
+check(!engine.eventMatchesSource({id="ABC",routes={}},"ABC",true),"An alias payload requires an array of routes");
+check(!engine.eventMatchesSource({id="DEF",routes=eventPayload.routes},"ABC"),"Even the official host cannot import a payload explicitly naming a different event ID");
+validEventCheck=engine.eventValidation(eventPayload,"ABC",true);
+check(validEventCheck.valid AND !validEventCheck.idMismatch AND !validEventCheck.routesMissing,
+    "An exact ID and routes do not produce a failure reason");
+idMismatchCheck=engine.eventValidation(eventPayload,"abc",true);
+check(!idMismatchCheck.valid AND idMismatchCheck.idMismatch AND !idMismatchCheck.idMissing AND !idMismatchCheck.routesMissing,
+    "An ID mismatch is case-sensitive and distinct from missing routes");
+for (routesProblem in [{id="ABC",routes=[]},{id="ABC"},{id="ABC",routes={}}]) {
+    missingRoutesCheck=engine.eventValidation(routesProblem,"ABC",true);
+    check(!missingRoutesCheck.valid AND missingRoutesCheck.routesMissing AND !missingRoutesCheck.idMismatch AND !missingRoutesCheck.idMissing,
+        "Absent, empty and non-array routes are reported independently of a matching ID");
+}
+bothReasons=engine.eventValidation({id="DEF",routes=[]},"ABC",true);
+check(!bothReasons.valid AND bothReasons.idMismatch AND bothReasons.routesMissing,
+    "Both ID mismatch and missing routes are reported for the same invalid event");
+aliasMissingId=engine.eventValidation({routes=eventPayload.routes},"ABC",true);
+canonicalMissingId=engine.eventValidation({routes=eventPayload.routes},"ABC");
+check(!aliasMissingId.valid AND aliasMissingId.idMissing AND !aliasMissingId.idMismatch AND !aliasMissingId.routesMissing AND canonicalMissingId.valid,
+    "Omitted ID is fatal only for an alias, preserving the official-host legacy behavior");
+nonObjectEvent=engine.eventValidation([],"ABC",true);
+check(!nonObjectEvent.valid AND nonObjectEvent.payloadInvalid AND !nonObjectEvent.routesMissing AND !nonObjectEvent.idMismatch,
+    "A non-object JSON root has its own failure reason rather than a missing field");
+sourceEvent={id="ABC",endDate="2026-11-28"};
+resultsResponse={
+    statusCode="200 OK",
+    fileContent=serializeJSON([{n=123,nm="Resultado atualizado",r="R1",c="C1",g="M",tn="00:23:00"}])
+};
+transaction {
+    queryExecute("INSERT INTO public.tb_evento_corridas (id_evento,nome_evento,tag,cidade,estado,data_inicial,data_final,ativo)
+        VALUES (621,'Prova do Vínculo','prova-do-vinculo','Curitiba','PR','2026-11-28','2026-11-28',true),
+               (622,'Prova do Vínculo Inativa','prova-do-vinculo-inativa','Curitiba','PR','2026-11-29','2026-11-29',false),
+               (623,'Outro Evento Ativo','outro-evento-ativo','Curitiba','PR','2026-11-29','2026-11-29',true)");
+    check(arrayLen(queue.searchManualLinkEvents("")) EQ 0 AND arrayLen(queue.searchManualLinkEvents("x")) EQ 0,
+        "Blank and too-short searches do not list the whole catalogue");
+    numericMatch=queue.searchManualLinkEvents("621");
+    nameMatch=queue.searchManualLinkEvents("prova do vinculo");
+    check(arrayLen(numericMatch) EQ 1 AND numericMatch[1].eventId EQ 621 AND find("Curitiba/PR",numericMatch[1].label) GT 0,
+        "An active exact ID has an identifiable date/name/location label");
+    check(arrayLen(nameMatch) EQ 1 AND nameMatch[1].eventId EQ 621 AND arrayLen(queue.searchManualLinkEvents("622")) EQ 0,
+        "Case- and accent-independent name search excludes inactive events");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET id_evento=NULL,open_results_enabled=false
+        WHERE id_resultado_importacao IN (11,12)");
+    check(queue.scheduledCandidate() EQ "","A pending submission with no saved or inferred link is not ready for the scheduler");
+    check(queue.saveManualLink(oldSubmission,621,0,123).status EQ "unavailable","Reject saving to an older submission in the same source group");
+    check(queue.saveManualLink(newSubmission,622,0,123).status EQ "invalid_event","Reject an inactive destination even when the source is the latest pending item");
+    check(queue.saveManualLink(newSubmission,621,0,0).status EQ "unavailable","The link action requires the actual logged-in actor");
+    priorPending=queue.submission(newSubmission,true,0);
+    check(queue.saveManualLink(newSubmission,621,0,123).status EQ "saved","Save a verified link without importing results");
+    linkedPending=queue.submission(newSubmission,true,0);
+    check(linkedPending.link_source[1] EQ "manual" AND linkedPending.suggested_event_id[1] EQ 621
+        AND linkedPending.saved_link_event_id[1] EQ 621,"The stored group relationship is available to the queue and cron");
+    check(linkedPending.queue_status[1] EQ "pendente" AND linkedPending.tentativas[1] EQ priorPending.tentativas[1]
+        AND NOT linkedPending.open_results_enabled[1],"Saving preserves the pending state, attempt count and denied API intent");
+    check(queue.scheduledCandidate() EQ newSubmission,"Saving only makes the submission eligible for the normal live authorization check");
+    check(queue.saveManualLink(newSubmission,621,621,123).status EQ "unchanged","Resubmitting the stored link is a no-op");
+    check(queue.saveManualLink(newSubmission,623,0,123).status EQ "changed","An outdated form cannot overwrite an already-saved link");
+
+    successor="00000000-0000-4000-8000-000000000022";
+    queryExecute("INSERT INTO public.tb_resultados_importacoes
+        (id_resultado_importacao,public_id,id_evento,id_evento_informado,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 22,CAST(:successor AS uuid),620,620,client_id,url_resultado,url_resultado_publica,data_recebimento+interval '1 minute'
+        FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=12",
+        {successor={value=successor,cfsqltype="cf_sql_varchar"}});
+    inherited=queue.submission(successor,true,0);
+    check(inherited.id_evento[1] EQ 620 AND inherited.suggested_event_id[1] EQ 621 AND inherited.link_source[1] EQ "manual",
+        "A newer webhook inherits the reviewed link over its hint without rewriting its original payload");
+    check(queue.scheduledCandidate() EQ successor AND queue.saveManualLink(newSubmission,623,621,123).status EQ "unavailable",
+        "Only the new representative advances after a subsequent webhook");
+
+    deniedAfterLink=false;
+    try {
+        engine.publish(eventId=621,eventPayload={id="ABC",routes=eventPayload.routes,openResultsEnabled=false},resultsResponse=resultsResponse,
+            sourceEvent={id="ABC"},eventUrl=canonical,publicUrl=publicUrl,submissionId=successor,automated=true);
+    } catch (RaceTag.QueueConflict deniedByProvider) { deniedAfterLink=true; }
+    check(deniedAfterLink AND queue.submission(successor,true,0).queue_status[1] EQ "pendente"
+        AND queue.submission(successor,true,0).tentativas[1] EQ 0,"The saved link never bypasses live provider authorization");
+    check(queue.saveManualLink(successor,623,621,123).status EQ "saved"
+        AND queue.submission(successor,true,0).suggested_event_id[1] EQ 623,"A fresh operator can correct the link for the current source group");
+    check(queryExecute("SELECT count(*) AS n FROM public.tb_resultados_processa").n[1] EQ 0
+        AND queryExecute("SELECT nome FROM public.tb_resultados WHERE id_evento=620").nome[1] EQ "Resultado anterior",
+        "No save action touches the results or processing log");
+    transaction action="rollback";
+}
+publishArgs={
+    eventId=620,eventPayload=eventPayload,resultsResponse=resultsResponse,sourceEvent=sourceEvent,
+    eventUrl=canonical,publicUrl=publicUrl,submissionId=newSubmission,unscoped=false,accountId=20,automated=true
+};
+
+transaction {
+    // A sender-controlled key (or an unrelated audit row) must not identify a discovery.
+    queryExecute("ALTER TABLE public.tb_resultados_importacoes ADD COLUMN idempotency_key text");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET idempotency_key='rr-catalog-v1:spoofed'
+        WHERE id_resultado_importacao=12");
+    queryExecute("INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
+        SELECT marker.kind,CAST(imp.public_id AS text),'fixture',marker.site
+        FROM public.tb_resultados_importacoes imp
+        CROSS JOIN (VALUES ('result_import_catalog','CT'),('result_import_other','RH')) marker(kind,site)
+        WHERE imp.id_resultado_importacao=12");
+    catalogueFilters=duplicate(filters);
+    catalogueFilters.search=canonical;
+    catalogueFilters.page=1;
+    catalogueList=queue.queue(catalogueFilters,false,20);
+    check(catalogueList.rows.recordCount EQ 1 AND catalogueList.rows.submission_id[1] EQ newSubmission
+        AND !catalogueList.rows.catalogue_discovery[1] AND !queue.submission(newSubmission,false,20).catalogue_discovery[1],
+        "A catalogue-looking idempotency key, wrong site or unrelated log type does not confer catalogue provenance");
+    queryExecute("INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
+        SELECT 'result_import_catalog',CAST(public_id AS text),'fixture','RH'
+        FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=12");
+    catalogueList=queue.queue(catalogueFilters,false,20);
+    catalogueItem=queue.submission(newSubmission,false,20);
+    check(catalogueList.rows.recordCount EQ 1 AND catalogueList.rows.catalogue_discovery[1]
+        AND catalogueItem.catalogue_discovery[1] AND !queue.submission(oldSubmission,false,20).catalogue_discovery[1]
+        AND queue.submission(newSubmission,false,99).recordCount EQ 0,
+        "Only the exact trusted audit row marks its submission as catalogue discovery without widening its account scope");
+
+    manualCatalogueArgs=duplicate(publishArgs);
+    manualCatalogueArgs.automated=false;
+    manualCatalogueArgs.unscoped=true;
+    manualCatalogueArgs.accountId=0;
+    structDelete(manualCatalogueArgs.eventPayload,"openResultsEnabled");
+    catalogueDenied=false;
+    try { engine.publish(argumentCollection=manualCatalogueArgs); }
+    catch(RaceTag.QueueConflict deniedDiscovery) { catalogueDenied=true; }
+    afterDeniedCatalogue=queue.submission(newSubmission,false,20);
+    check(catalogueDenied AND afterDeniedCatalogue.queue_status[1] EQ "pendente" AND afterDeniedCatalogue.tentativas[1] EQ 0
+        AND queryExecute("SELECT count(*) AS n FROM public.tb_resultados_processa").n[1] EQ 0
+        AND queryExecute("SELECT nome FROM public.tb_resultados WHERE id_evento=620").nome[1] EQ "Resultado anterior"
+        AND queryExecute("SELECT nome FROM public.tb_resultados_temp WHERE id_evento='620'").nome[1] EQ "Resultado anterior",
+        "Even an internal non-automated publish refuses missing provider authorization on a catalogue discovery before any write or attempt");
+    transaction action="rollback";
+}
+
+for (providerPayload in [
+    {},{openResultsEnabled=false},deserializeJSON('{"openResultsEnabled":"true"}'),
+    {openResultsEnabled=1},deserializeJSON('{"openResultsEnabled":null}')
+]) {
+    rejected=false;
+    deniedArgs=duplicate(publishArgs);
+    structDelete(deniedArgs.eventPayload,"openResultsEnabled");
+    structAppend(deniedArgs.eventPayload,providerPayload,true);
+    try { engine.publish(argumentCollection=deniedArgs); } catch(any providerDenied) { rejected=true; }
+    check(rejected,"Automated publish refuses each value other than a live boolean true");
+    deniedSubmission=queue.submission(newSubmission,true,0);
+    check(deniedSubmission.queue_status EQ "pendente" AND deniedSubmission.tentativas EQ 0,"Unauthorised processing never reserves the submission");
+    check(queryExecute("SELECT nome FROM tb_resultados WHERE id_evento=620").nome[1] EQ "Resultado anterior","Unauthorised processing does not replace results");
+}
+
+failureArgs=duplicate(publishArgs);
+failureArgs.resultsResponse.fileContent=serializeJSON([{n=124,nm="Falha induzida",r="R1",c="C1",g="M",tn="00:24:00"}]);
+failed=false;
+failureReason="";
+try {
+    engine.publish(argumentCollection=failureArgs);
+} catch(any lateFailure) {
+    failureReason=lateFailure.message & " " & lateFailure.detail & " " & (lateFailure.sql ?: "");
+    failed=findNoCase("fixture late failure",failureReason) GT 0;
+}
+check(failed,"Expected the fixture's late database failure, got: " & failureReason);
+check(queryExecute("SELECT nome FROM tb_resultados WHERE id_evento=620").nome[1] EQ "Resultado anterior","The transaction restores previously published results");
+check(queryExecute("SELECT nome FROM tb_resultados_temp WHERE id_evento='620'").nome[1] EQ "Resultado anterior","The transaction restores the staging rows");
+check(queryExecute("SELECT count(*) AS n FROM tb_resultados_processa").n[1] EQ 0,"The transaction rolls the log back");
+check(queryExecute("SELECT url_resultado FROM tb_evento_corridas WHERE id_evento=620").url_resultado[1] EQ "https://example.org/resultado-anterior","Failure does not change catalog links");
+check(queue.submission(oldSubmission,true,0).queue_status EQ "pendente","Failure archives no previous submissions");
+check(queue.submission(newSubmission,true,0).queue_status EQ "falhou","A real processing failure is visible in the queue");
+check(queue.processingCandidate(newSubmission,false,20,"falhou").recordcount EQ 0,"Other failure codes require manual review");
+check(queue.scheduledCandidate() EQ "" AND engine.processScheduled(newSubmission).status EQ "ignorado","Cron never retries a failed submission");
+
+for (testCase in [
+    {id=13,athlete="Aviso induzido",error="RaceTag.EmptyProduction"},
+    {id=14,athlete="Sem novos resultados",error="RaceTag.EmptyProduction"}
+]) {
+    failed=false;
+    extraArgs=duplicate(publishArgs);
+    extraArgs.submissionId="00000000-0000-4000-8000-0000000000" & testCase.id;
+    queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT :id,CAST(:submissionId AS uuid),id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento+(:id-12)*interval '1 minute'
+        FROM tb_resultados_importacoes WHERE id_resultado_importacao=12", {
+            id={value=testCase.id,cfsqltype="cf_sql_integer"},
+            submissionId={value=extraArgs.submissionId,cfsqltype="cf_sql_varchar"}
+        });
+    extraArgs.resultsResponse.fileContent=serializeJSON([{n=126,nm=testCase.athlete,r="R1",c="C1",g="M",tn="00:26:00"}]);
+    failureReason="";
+    try { engine.publish(argumentCollection=extraArgs); } catch(any gateError) {
+        failureReason=gateError.type & " " & gateError.message;
+        failed=compareNoCase(gateError.type,testCase.error) EQ 0;
+    }
+    check(failed,"A fresh log with only older results rolls back with or without a row warning: " & failureReason);
+    check(queryExecute("SELECT nome FROM tb_resultados WHERE id_evento=620").nome[1] EQ "Resultado anterior","A misleading procedure result cannot replace baseline");
+    check(queryExecute("SELECT count(*) AS n FROM tb_resultados_processa").n[1] EQ 0,"The rejected procedure's log row is rolled back");
+}
+
+// A corrected submission from the same source supersedes the older calls.
+queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+    SELECT 15,'00000000-0000-4000-8000-000000000015',id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento+interval '1 minute'
+    FROM tb_resultados_importacoes WHERE id_resultado_importacao=14");
+publishArgs.submissionId="00000000-0000-4000-8000-000000000015";
+completed=engine.publish(argumentCollection=publishArgs);
+check(completed.total EQ 1 AND completed.archivedCount EQ 4,"Updating existing results succeeds and archives only superseded calls");
+check(queryExecute("SELECT nome FROM tb_resultados WHERE id_evento=620").nome[1] EQ "Resultado atualizado","The existing event now has the new results");
+check(queryExecute("SELECT count(*) AS n FROM tb_evento_corridas").n[1] EQ 1,"Processing an update does not create a second event");
+check(queryExecute("SELECT url_resultado FROM tb_evento_corridas WHERE id_evento=620").url_resultado[1] EQ publicUrl,"Publication updates the event's source URL");
+check(queue.submission(publishArgs.submissionId,true,0).queue_status EQ "processado","A successful call leaves the pending queue");
+check(queue.submission(oldSubmission,true,0).queue_status EQ "arquivado","The previous call can still be audited in the history");
+check(queue.processingCandidate(publishArgs.submissionId,true,0).recordcount EQ 0,"The completed call cannot be processed a second time");
+
+queryExecute("INSERT INTO tb_resultados (id_evento,num_peito,nome,modalidade,sexo,percurso) VALUES
+    (620,301,'Anterior exato','Curta exata','M',4.9),(620,302,'Anterior legado','Curta legado','M',5)");
+queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+    SELECT 16,'00000000-0000-4000-8000-000000000016',id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento+interval '1 minute'
+    FROM tb_resultados_importacoes WHERE id_resultado_importacao=15");
+distanceArgs=duplicate(publishArgs);
+distanceArgs.submissionId="00000000-0000-4000-8000-000000000016";
+distanceArgs.eventPayload.routes=[
+    {i="R1",n="Curta exata",d=4900},
+    {i="R2",n="Curta legado",d=4900},
+    {i="R3",n="Curta nova",d=4900}
+];
+distanceArgs.resultsResponse.fileContent=serializeJSON([
+    {n=301,nm="Resultado exato",r="R1",c="C1",g="M",tn="00:24:00"},
+    {n=302,nm="Resultado legado",r="R2",c="C1",g="M",tn="00:25:00"},
+    {n=303,nm="Resultado novo",r="R3",c="C1",g="M",tn="00:26:00"}
+]);
+distanceImport=engine.publish(argumentCollection=distanceArgs);
+check(distanceImport.total EQ 3,"All three routes were processed");
+distanceRows=queryExecute("SELECT modalidade,percurso FROM tb_resultados WHERE id_evento=620 ORDER BY modalidade");
+check(distanceRows.recordcount EQ 3,"Distance update produces three current athletes");
+check(distanceRows.modalidade[1] EQ "Curta exata" AND distanceRows.percurso[1] EQ 4.9,"Reprocessing preserves a designated 4.9 km route");
+check(distanceRows.modalidade[2] EQ "Curta legado" AND distanceRows.percurso[2] EQ 5,"Reprocessing preserves a historical rounded route identifier");
+check(distanceRows.modalidade[3] EQ "Curta nova" AND distanceRows.percurso[3] EQ 4.9,"A new route retains fractional kilometers");
+
+// Retry a call previously rejected by the blanket procedure-warning guard.
+warningSubmission="00000000-0000-4000-8000-000000000017";
+queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento,
+    status_processamento,erro_codigo,tentativas)
+    SELECT 17,'00000000-0000-4000-8000-000000000017',id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento+interval '1 minute',
+        'falhou','ProcedureError',1
+    FROM tb_resultados_importacoes WHERE id_resultado_importacao=16");
+check(queue.processingCandidate(warningSubmission,false,99,"falhou").recordcount EQ 0,"A prior warning failure does not grant access to an unrelated account");
+check(queue.processingCandidate(warningSubmission,false,20).recordcount EQ 0,"A prior warning failure must be explicitly selected for retry");
+check(queue.processingCandidate(warningSubmission,false,20,"falhou").recordcount EQ 1,"The integrated account can explicitly retry a prior procedure warning");
+filters.search="";
+filters.status="pendente";
+check(arrayLen(queue.batchCandidates(filters,false,20)) EQ 0,"A prior warning failure is not automatically swept into the pending batch");
+filters.status="falhou";
+check(arrayToList(queue.batchCandidates(filters,false,20)) EQ warningSubmission,"The failure batch includes the latest eligible warning failure");
+transaction {
+    retryFilters=duplicate(filters);
+    retryFilters.search=warningSubmission;
+    retryFilters.page=1;
+    check(queue.queue(retryFilters,false,20).summary.falhas_reprocessaveis[1] EQ 1,
+        "The failure count includes an eligible technical source with ProcedureError");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_event_id='different-source-id' WHERE id_resultado_importacao=17");
+    check(queue.queue(retryFilters,false,20).summary.falhas_reprocessaveis[1] EQ 0
+        AND !arrayLen(queue.batchCandidates(retryFilters,false,20)),
+        "The failure count and selection both exclude an incorrect technical source ID");
+    transaction action="rollback";
+}
+warningArgs=duplicate(distanceArgs);
+warningArgs.submissionId=warningSubmission;
+warningArgs.retryProcedureError=true;
+warningArgs.resultsResponse.fileContent=serializeJSON([
+    {n=301,nm="Aviso induzido",r="R1",c="C1",g="M",tn="00:24:00"},
+    {n=305,nm="Resultado publicável",r="R1",c="C1",g="M",tn="00:25:00"}
+]);
+warningsImport=engine.publish(argumentCollection=warningArgs);
+check(warningsImport.warning AND warningsImport.total EQ 1,"A mixed run commits with a warning and reports only the newly published row");
+warningCall=queue.submission(warningSubmission,false,20);
+check(warningCall.queue_status EQ "processado" AND warningCall.erro_codigo EQ "procedure_warning" AND warningCall.total_resultados EQ 1,
+    "Queue persists the warning and current-run result count on the completed retry");
+check(warningCall.tentativas EQ 2,"The successful retry records exactly one new attempt");
+warningRows=queryExecute("SELECT num_peito,nome FROM tb_resultados WHERE id_evento=620 AND num_peito IN (301,305) ORDER BY num_peito");
+check(warningRows.recordcount EQ 2 AND warningRows.nome[1] EQ "Resultado exato" AND warningRows.nome[2] EQ "Resultado publicável",
+    "The valid row publishes and the rejected row's older result survives");
+
+queryExecute("INSERT INTO tb_resultados_importacoes (id_resultado_importacao,public_id,id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento)
+    SELECT 18,'00000000-0000-4000-8000-000000000018',id_evento,client_id,url_resultado,url_resultado_publica,data_recebimento+interval '1 minute'
+    FROM tb_resultados_importacoes WHERE id_resultado_importacao=17");
+statusArgs=duplicate(publishArgs);
+statusArgs.submissionId="00000000-0000-4000-8000-000000000018";
+statusArgs.resultsResponse.fileContent=serializeJSON([
+    {n=401,nm="Desclassificado",r="R1",c="C1",g="M",s="DSQ"},
+    {n=402,nm="Desclassificado alternativo",r="R1",c="C1",g="M",s="DQ"},
+    {n=403,nm="Não terminou",r="R1",c="C1",g="M",s="DNF"},
+    {n=404,nm="Não largou",r="R1",c="C1",g="M",s="DNS",tn="00:25:00"},
+    {n=405,nm="Tempo após status vazio",r="R1",c="C1",g="M",s=" ",tn="00:23:00"},
+    {n=406,nm="Tempo sem status",r="R1",c="C1",g="M",tn="00:24:00"},
+    {n=407,nm="Sem tempo e sem status",r="R1",c="C1",g="M"}
+]);
+statusImport=engine.publish(argumentCollection=statusArgs);
+check(statusImport.total EQ 7,"Non-finish rows and valid finish times can be processed together");
+statusRows=queryExecute("SELECT tempo_total, tempo_total IS NULL AS no_time FROM tb_resultados_temp WHERE id_evento='620' ORDER BY num_peito");
+check(statusRows.tempo_total[1] EQ "DESCLASSIFICADO" AND statusRows.tempo_total[2] EQ "DESCLASSIFICADO","DSQ and DQ use the database's disqualification marker");
+check(statusRows.tempo_total[3] EQ "NÃO TERMINOU","DNF uses the database's non-finish marker");
+check(statusRows.no_time[4] AND statusRows.no_time[7],"DNS and an absent time are stored as SQL null");
+check(statusRows.tempo_total[5] EQ "00:23:00" AND statusRows.tempo_total[6] EQ "00:24:00","Blank or absent status falls back to the RaceTag finish time");
+
+// Express catalog entry is a different operation from publishing results.
+expressSource="00000000-0000-4000-8000-000000000071";
+staleExpressSource="00000000-0000-4000-8000-000000000070";
+spoofedExpressSource="00000000-0000-4000-8000-000000000072";
+failedLinkSource="00000000-0000-4000-8000-000000000073";
+failedAuditSource="00000000-0000-4000-8000-000000000074";
+unsafePublicSource="00000000-0000-4000-8000-000000000075";
+trustedExpressTechnical="https://resultados.racetag.com.br/fixture/data/EXPRESS/event.json";
+trustedExpressPublic="https://viewer.fixture.example/render/" & chr(35) & "/desafio-neblina";
+queryExecute("INSERT INTO public.tb_resultados_importacoes
+    (id_resultado_importacao,public_id,client_id,external_event_id,url_resultado,url_resultado_publica,data_recebimento,open_results_enabled)
+    SELECT n,CAST(id AS uuid),'fixture-timer',external_id,
+        'https://resultados.racetag.com.br/fixture/data/' || source_id || '/event.json',
+        CASE WHEN n=71 THEN :public_url WHEN n=75 THEN 'https://openresults.run/evento/nao-publicar/'
+            ELSE 'https://resultados.racetag.com.br/fixture/' END, CAST(received AS timestamp),false
+    FROM (VALUES
+        (70,'00000000-0000-4000-8000-000000000070','EXPRESS','EXPRESS','2031-04-08 11:00'),
+        (71,'00000000-0000-4000-8000-000000000071','EXPRESS','EXPRESS','2031-04-08 11:01'),
+        (72,'00000000-0000-4000-8000-000000000072','OTHER','SPOOF','2031-04-08 11:02'),
+        (73,'00000000-0000-4000-8000-000000000073','ROLLBACKLINK','ROLLBACKLINK','2031-04-08 11:03'),
+        (74,'00000000-0000-4000-8000-000000000074','ROLLBACKAUDIT','ROLLBACKAUDIT','2031-04-08 11:04'),
+        (75,'00000000-0000-4000-8000-000000000075','NOPUBLIC','NOPUBLIC','2031-04-08 11:05')
+    ) src(n,id,external_id,source_id,received)",{public_url={value=trustedExpressPublic,cfsqltype="cf_sql_varchar"}});
+safeExpressRefs=queue.expressSourceReferences(trustedExpressTechnical,trustedExpressPublic,"EXPRESS","fixture-timer","racezone");
+check(compare(safeExpressRefs.technicalUrl,trustedExpressTechnical) EQ 0 AND compare(safeExpressRefs.publicUrl,trustedExpressPublic) EQ 0,
+    "Express accepts distinct validated technical and public URLs, preserving the viewer fragment");
+for (invalidExpressPublic in ["","http://viewer.fixture.example/resultado","https://user@viewer.fixture.example/resultado",
+        trustedExpressTechnical,"https://viewer.fixture.example/data/EXPRESS/results.json",
+        "https://openresults.run/evento/nao-publicar/","https://admin.runnerhub.run/resultado","https://roadrunners.run/resultado",
+        "https://openresults.run./evento/nao-publicar/","https://admin.roadrunners.run./resultado","https://127.0.0.1/resultado",
+        "https://[::1]/resultado","https://localhost/resultado"]) {
+    fallbackExpressRefs=queue.expressSourceReferences(trustedExpressTechnical,invalidExpressPublic,"EXPRESS","fixture-timer","racezone");
+    check(compare(fallbackExpressRefs.technicalUrl,trustedExpressTechnical) EQ 0 AND !len(fallbackExpressRefs.publicUrl ?: ""),
+        "An absent, unsafe, technical or platform-owned public URL is not saved as the public result link");
+}
+check(structIsEmpty(queue.expressSourceReferences(trustedExpressTechnical,trustedExpressPublic,"WRONG","fixture-timer","racezone")),
+    "A valid public URL cannot compensate for an invalid technical source identity");
+queryExecute("INSERT INTO public.tb_evento_corridas (id_evento,nome_evento,tag,cidade,cod_cidade,estado,data_inicial,data_final,ativo)
+    VALUES (801,'Trilha Pedra de Rubi','trilha-rubi','Curitiba',4106902,'PR','2031-04-08','2031-04-09',true),
+           (802,'Memorial Pedra de Mármore','pedra-marmore','Curitiba',4106902,'PR','2031-04-08','2031-04-09',false)");
+nearCity=queue.expressCityChoices("sc","florianopolis");
+check(arrayLen(nearCity) EQ 1 AND nearCity[1].cityId EQ 4205407 AND nearCity[1].label EQ "Florianópolis/SC"
+    AND arrayLen(queue.expressCityChoices("pr","florianopolis")) EQ 0,
+    "Express municipality search is accent-insensitive and restricted by chosen UF");
+queryExecute("INSERT INTO public.tb_cidades(cod_cidade,nome_cidade,uf) VALUES
+    (2507507,'João Pessoa','PB'),(2509917,'João Pessoa do Vale','PB'),(2509933,'Aaa','PB'),(3500709,'Agudos','SP')");
+spExpressCities=queue.expressCityChoices("sp","AGUDOS");
+check(arrayLen(spExpressCities) EQ 1 AND spExpressCities[1].cityId EQ 3500709 AND spExpressCities[1].label EQ "Agudos/SP"
+    AND !arrayLen(queue.expressCityChoices("PR","Agudos")),"The express municipality search accepts SP without crossing state boundaries");
+
+// Seed every cache the public draft path uses, so this test cannot contact the provider.
+spPreviewCachePrefix="business-racetag-review-v2-" & hash(getApplicationMetadata().name ?: "business","SHA-256") & "-";
+spCatalogueKey=spPreviewCachePrefix & "catalogue-" & hash("https://resultados.racetag.com.br/fixture/data/events.json","SHA-256");
+spRoutesKey=spPreviewCachePrefix & "express-routes-" & hash(trustedExpressTechnical,"SHA-256");
+cachePut(spRoutesKey,{routes=[]},createTimeSpan(0,0,5,0));
+spPreviewService=new services.RaceTagReviewSuggestionService();
+for (spProviderPlace in ["Agudos - SP","Agudos/SP","Agudos (SP)","Agudos sp","Agudos"]) {
+    spCatalogue={ok=true,items={}};
+    spCatalogue.items[hash("EXPRESS","SHA-256")]={name="Corrida de Agudos",place=spProviderPlace,startDate="2031-04-08",endDate="",organizer=""};
+    cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
+    spDraft=spPreviewService.prepareExpressEvent(expressSource);
+    check(spDraft.status EQ "ready" AND spDraft.draft.city EQ "Agudos" AND spDraft.draft.uf EQ "SP" AND spDraft.draft.cityId EQ 3500709,
+        "The RaceTag express draft resolves the canonical São Paulo municipality for " & spProviderPlace);
+}
+spSuggestionGroup=queue.submission(expressSource,true,0).event_group[1];
+spSuggestionCacheKey=spPreviewCachePrefix & "group-v2-" & spSuggestionGroup;
+spCatalogue.items[hash("EXPRESS","SHA-256")].place="Agudos - SP";
+cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
+for (legacySuggestionStatus in ["probable","review","no_match","unavailable","unsupported"]) {
+    cachePut(spSuggestionCacheKey,{status=legacySuggestionStatus,events=[],externalLabel="Previous result"},createTimeSpan(0,0,5,0));
+    check(spPreviewService.cachedFor(spSuggestionGroup).status EQ legacySuggestionStatus,
+        "The São Paulo fix preserves a previous suggestion with status " & legacySuggestionStatus);
+}
+cachePut(spSuggestionCacheKey,{status="insufficient",events=[],externalLabel="Corrida de Agudos · Agudos - SP"},createTimeSpan(0,0,5,0));
+check(spPreviewService.cachedFor(spSuggestionGroup).status EQ "not_checked",
+    "An insufficient decision cached before the São Paulo correction is eligible for analysis again");
+spReanalysis=spPreviewService.analyze(expressSource);
+spCachedReanalysis=spPreviewService.cachedFor(spSuggestionGroup);
+check(spReanalysis.status EQ "no_match" AND spCachedReanalysis.status EQ "no_match"
+    AND spCachedReanalysis.metadataRevision EQ "20261129-sp",
+    "The next analysis replaces the stale Agudos/SP decision with a revisioned no-match decision");
+cacheRemove(spSuggestionCacheKey);
+spCatalogue.items[hash("EXPRESS","SHA-256")].place="";
+cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
+spCurrentInsufficient=spPreviewService.analyze(expressSource);
+check(spCurrentInsufficient.status EQ "insufficient" AND spCurrentInsufficient.metadataRevision EQ "20261129-sp"
+    AND spPreviewService.cachedFor(spSuggestionGroup).status EQ "insufficient",
+    "A genuinely incomplete provider event is still classified and cached as insufficient after the fix");
+cacheRemove(spSuggestionCacheKey);
+cacheRemove(spCatalogueKey);
+cacheRemove(spRoutesKey);
+for (citySearchTerm in ["JOÃO PESSOA", "joao pessoa", "JOÃO PESSSOA"]) {
+    cityMatches=queue.expressCityChoices("PB",citySearchTerm);
+    check(arrayLen(cityMatches) GTE 1 AND cityMatches[1].cityId EQ 2507507 AND cityMatches[1].label EQ "João Pessoa/PB",
+        "Canonical João Pessoa ranks first for case/accent variants and a repeated-letter typo: " & citySearchTerm);
+}
+check(arrayLen(queue.expressCityChoices("PR","JOÃO PESSSOA")) EQ 0, "Typo matches cannot cross the selected state");
+check(arrayLen(queue.expressCityChoices("PB","Aaaa")) EQ 0, "Short terms do not use fuzzy municipality matching");
+expressData={name="Desafio da Neblina",startDate="2031-04-08",endDate="2031-04-09",uf="PR",cityId=4106902,type="trail"};
+unpublishedBefore=queue.submission(expressSource,true,0);
+existingEventCount=queryExecute("SELECT count(*) AS n FROM public.tb_evento_corridas").n[1];
+existingResultCount=queryExecute("SELECT count(*) AS n FROM public.tb_resultados").n[1];
+existingRunCount=queryExecute("SELECT count(*) AS n FROM public.tb_resultados_processa").n[1];
+crossState=duplicate(expressData);
+crossState.cityId=4209102;
+invalidCity=queue.createExpressEvent(expressSource,crossState,123,"127.0.0.1");
+invalidDate=duplicate(expressData);
+invalidDate.endDate="2031-04-07";
+check(invalidCity.status EQ "invalid" AND queue.createExpressEvent(expressSource,invalidDate,123,"127.0.0.1").status EQ "invalid",
+    "Creating an event rejects wrong-state city codes and invalid date ranges");
+check(queue.createExpressEvent(expressSource,expressData,0,"127.0.0.1").status EQ "unavailable"
+    AND queue.createExpressEvent(staleExpressSource,expressData,123,"127.0.0.1").status EQ "unavailable"
+    AND queue.createExpressEvent(spoofedExpressSource,expressData,123,"127.0.0.1").status EQ "unavailable",
+    "Express creation rejects a missing actor, a stale submission and a mismatched external ID");
+duplicateData=duplicate(expressData);
+duplicateData.name="Trilha Pedra de Rubí";
+duplicateEvent=queue.createExpressEvent(expressSource,duplicateData,123,"127.0.0.1");
+check(duplicateEvent.status EQ "duplicate" AND arrayLen(duplicateEvent.events) EQ 1 AND duplicateEvent.events[1].eventId EQ 801,
+    "An existing active event is returned to the modal as a duplicate candidate");
+duplicateData.name="Memorial Pedra de Marmore";
+inactiveDuplicate=queue.createExpressEvent(expressSource,duplicateData,123,"127.0.0.1");
+check(inactiveDuplicate.status EQ "duplicate" AND find("802",inactiveDuplicate.message) GT 0,
+    "Exact duplicates of inactive catalogue records also require review");
+check(queryExecute("SELECT count(*) AS n FROM public.tb_evento_corridas").n[1] EQ existingEventCount,
+    "Validation and duplicate checks create no event");
+
+for (failureCase in [
+    {id=failedLinkSource,actor=999002,title="Travessia Aurora do Sul",constraintName="fixture_express_link_failure"},
+    {id=failedAuditSource,actor=999001,title="Festival Cume Dourado",constraintName="fixture_express_audit_failure"}
+]) {
+    rollbackData=duplicate(expressData);
+    rollbackData.name=failureCase.title;
+    failureVerified=false;
+    failureObserved="";
+    try { failureObserved=queue.createExpressEvent(failureCase.id,rollbackData,failureCase.actor,"127.0.0.1").status; }
+    catch(any injectedFailure) {
+        failureObserved=injectedFailure.message & " " & (injectedFailure.detail ?: "") & " SQL: " & (injectedFailure.sql ?: "");
+        failureVerified=findNoCase(failureCase.constraintName,failureObserved) GT 0;
+    }
+    afterFailure=queue.submission(failureCase.id,true,0);
+    check(failureVerified AND queryExecute("SELECT count(*) AS n FROM public.tb_evento_corridas").n[1] EQ existingEventCount
+        AND queryExecute("SELECT count(*) AS n FROM public.tb_log WHERE log_item='criar_evento_expresso'").n[1] EQ 0
+        AND val(afterFailure.saved_link_event_id[1] ?: 0) EQ 0 AND afterFailure.queue_status[1] EQ "pendente",
+        "Failure of the link or audit insert rolls back the preceding catalog insert and preserves the queue: " & failureCase.constraintName & " / " & failureObserved);
+}
+
+tamperedExpressData=duplicate(expressData);
+for (fakeField in ["technicalUrl","eventUrl","publicUrl","url_wiclax","url_resultado","url_resultado_publica"]) {
+    tamperedExpressData[fakeField]="https://ignored.fixture.example/" & fakeField;
+}
+expressResult=queue.createExpressEvent(expressSource,tamperedExpressData,123,"127.0.0.1");
+check(expressResult.status EQ "created","An active express event and source link can be created together");
+expressParams={eventId={value=expressResult.eventId,cfsqltype="cf_sql_integer"}};
+expressEvent=queryExecute("SELECT nome_evento,cidade,cod_cidade,estado,pais,tag,ativo,data_inicial,data_final,tipo_corrida,
+    url_wiclax,url_resultado FROM public.tb_evento_corridas WHERE id_evento=:eventId",expressParams);
+check(expressEvent.recordcount EQ 1 AND expressEvent.nome_evento[1] EQ expressData.name AND expressEvent.ativo[1]
+    AND expressEvent.cidade[1] EQ "Curitiba" AND expressEvent.cod_cidade[1] EQ 4106902 AND expressEvent.estado[1] EQ "PR"
+    AND expressEvent.pais[1] EQ "BR" AND expressEvent.tag[1] EQ "2031-desafio-da-neblina" AND expressEvent.tipo_corrida[1] EQ "trail"
+    AND dateFormat(expressEvent.data_inicial[1],"yyyy-mm-dd") EQ expressData.startDate
+    AND dateFormat(expressEvent.data_final[1],"yyyy-mm-dd") EQ expressData.endDate,
+    "The active catalog insert contains validated location, dates, slug and type");
+check(compare(expressEvent.url_wiclax[1],trustedExpressTechnical) EQ 0 AND compare(expressEvent.url_resultado[1],trustedExpressPublic) EQ 0,
+    "Express atomically copies both validated links from the locked queue row, ignoring URL fields supplied by the caller");
+expressLinked=queue.submission(expressSource,true,0);
+check(expressLinked.suggested_event_id[1] EQ expressResult.eventId AND expressLinked.link_source[1] EQ "manual"
+    AND expressLinked.queue_status[1] EQ unpublishedBefore.queue_status[1] AND expressLinked.tentativas[1] EQ unpublishedBefore.tentativas[1]
+    AND NOT expressLinked.open_results_enabled[1] AND val(expressLinked.id_evento[1] ?: 0) EQ 0,
+    "The express flow only confirms the source group; the pending submission and denied intent remain untouched");
+expressAudit=queryExecute("SELECT log_item_id,log_user,site FROM public.tb_log WHERE log_item='criar_evento_expresso'");
+check(expressAudit.recordcount EQ 1 AND expressAudit.log_item_id[1] EQ "123," & expressResult.eventId & ",71"
+    AND expressAudit.log_user[1] EQ "127.0.0.1" AND expressAudit.site[1] EQ "RH",
+    "The catalog and link creation is audited atomically with the actor, event and submission IDs");
+check(queue.createExpressEvent(expressSource,expressData,123,"127.0.0.1").status EQ "unavailable"
+    AND queryExecute("SELECT count(*) AS n FROM public.tb_evento_corridas").n[1] EQ existingEventCount+1,
+    "A repeated create cannot make a second event for the newly linked source");
+unsafePublicData=duplicate(tamperedExpressData);
+unsafePublicData.name="Circuito Horizonte de Safira";
+unsafePublicData.uf="SC";
+unsafePublicData.cityId=4209102;
+unsafePublicResult=queue.createExpressEvent(unsafePublicSource,unsafePublicData,123,"127.0.0.1");
+check(unsafePublicResult.status EQ "created","The absence of a safe public URL does not prevent express linking");
+unsafePublicEvent=queryExecute("SELECT url_wiclax,url_resultado IS NULL AS no_public_url
+    FROM public.tb_evento_corridas WHERE id_evento=:eventId",{eventId={value=unsafePublicResult.eventId,cfsqltype="cf_sql_integer"}});
+check(unsafePublicEvent.recordcount EQ 1 AND unsafePublicEvent.no_public_url[1]
+    AND compare(unsafePublicEvent.url_wiclax[1],"https://resultados.racetag.com.br/fixture/data/NOPUBLIC/event.json") EQ 0,
+    "An unsafe queued public URL remains NULL and is not replaced with the JSON endpoint or a caller-supplied URL");
+check(queryExecute("SELECT count(*) AS n FROM public.tb_resultados").n[1] EQ existingResultCount
+    AND queryExecute("SELECT count(*) AS n FROM public.tb_resultados_processa").n[1] EQ existingRunCount,
+    "Express creation does not process or publish results");
+writeOutput("RACETAG_QUEUE_ENGINE_OK" & chr(10));
+</cfscript>

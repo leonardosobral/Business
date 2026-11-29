@@ -1,0 +1,52 @@
+{
+  "backup": "/var/backups/business-todosantodia-20261128-0btohc6g",
+  "before": null,
+  "after": "4a6d66c3211de7df94ad423d513540de86add38a48f14349cd5a6e0b0ec7c46e",
+  "runtime": "api/desafios/atualiza-todosantodia.cfm",
+  "procedure_changed": false,
+  "initial_health": {
+    "BusyWorkers": "3",
+    "IdleWorkers": "47",
+    "ConnsTotal": "37",
+    "MemAvailable": 9639720,
+    "SwapTotal": 507900,
+    "SwapFree": 506876,
+    "load1": 0.13427734375,
+    "cpus": 2
+  },
+  "published_at_utc": "2026-11-28T16:14:13.589603+00:00",
+  "job_id": 28,
+  "job": {
+    "nome": "Todo Santo Dia - Atualizar conquistas",
+    "ativo": true,
+    "id_cron_job": 28,
+    "next_run_at": "2026-11-28T16:14:13.859261",
+    "interval_minutes": 60
+  },
+  "http_checks": [
+    {
+      "method": "GET",
+      "http": "405"
+    },
+    {
+      "method": "POST",
+      "http": "401"
+    }
+  ],
+  "authenticated_dry_run": {
+    "STATUS": "dry_run",
+    "SUCCESS": true,
+    "EXECUTED": false,
+    "DURATION_MS": 1.0
+  },
+  "final_health": {
+    "BusyWorkers": "3",
+    "IdleWorkers": "47",
+    "ConnsTotal": "39",
+    "MemAvailable": 9652136,
+    "SwapTotal": 507900,
+    "SwapFree": 506876,
+    "load1": 0.13427734375,
+    "cpus": 2
+  }
+}

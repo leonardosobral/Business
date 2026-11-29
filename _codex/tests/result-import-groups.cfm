@@ -16,6 +16,11 @@ check(result.rows.id_resultado_importacao[4] EQ 6 OR listFind(valueList(result.r
 record=service.submission('00000000-0000-4000-8000-000000000006',true,0);
 check(record.suggested_event_id EQ 42 AND record.link_source EQ 'history','Processor receives the same historical suggestion');
 check(!record.open_results_enabled,'Latest false intention remains visible, never replaced by an older true submission');
+check(service.processingCandidate('00000000-0000-4000-8000-000000000006',false,1).recordCount EQ 1,'Quick processing sees the latest scoped linked submission; live authorization is separate');
+check(!service.processingCandidate('00000000-0000-4000-8000-000000000005',false,1).recordCount,'Older pending submissions cannot be processed from a stale quick action');
+check(!service.processingCandidate('00000000-0000-4000-8000-000000000006',false,2).recordCount,'Quick processing cannot cross account scope');
+check(!service.processingCandidate('00000000-0000-4000-8000-000000000006',true,0).recordCount,'Competing groups for the same linked event require review');
+check(arrayToList(service.batchCandidates(filters,false,1)) EQ '00000000-0000-4000-8000-000000000006','Batch selects only the scoped representative');
 source={url_resultado=record.url_resultado,url_resultado_publica=record.url_resultado_publica,external_event_id=''};
 check(service.sameSource(source,source.url_resultado,'ABC','setembro-2026'),'Source URL with no external_event_id still identifies the selected event');
 check(!service.sameSource(source,source.url_resultado,'DIFFERENT','another-event'),'Selecting another event cannot mark the original submission successful');

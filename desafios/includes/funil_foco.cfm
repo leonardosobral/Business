@@ -28,7 +28,10 @@
                     </cfloop>
                 </cfoutput>
             </div>
-            <p class="small mb-0 mt-2">Percentuais sobre o total de inscritos. A etapa do Strava considera também atletas com atividade ou ponto já registrado.</p>
+            <cfoutput>
+                <p class="small mt-2 mb-1"><strong>Fase inicial</strong> #lsNumberFormat(VARIABLES.focoEnrollmentCounts.faseInicial, '9,999', 'Portuguese (Brazilian)')# · <strong>Retomada</strong> #lsNumberFormat(VARIABLES.focoEnrollmentCounts.retomada, '9,999', 'Portuguese (Brazilian)')#</p>
+            </cfoutput>
+            <p class="small mb-0">O total conta cada atleta uma vez. A etapa do Strava inclui quem já tem atividade ou ponto registrado. Atividades e pontos cobrem a retomada.</p>
         </div>
     </section>
 <cfelse>

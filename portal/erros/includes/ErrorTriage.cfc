@@ -25,8 +25,8 @@ component output="false" {
             db("INSERT INTO @.tb_error_collector(id) VALUES(1) ON CONFLICT(id) DO NOTHING");
             var state=db("SELECT * FROM @.tb_error_collector WHERE id=1 FOR UPDATE");
             var upper=db("SELECT coalesce(max(id_log),0) AS id FROM @.tb_log").id[1];
-            // Reconcile all unlinked IDs inside the fixed recency boundary, including late commits.
-            var logs=db("SELECT l.id_log,l.site,l.log_item,l.log_item_id,l.log_timestamp FROM @.tb_log l WHERE l.log_item IN ('erro','404') AND l.log_timestamp>=:start AND l.id_log<=:upper AND NOT EXISTS(SELECT 1 FROM @.tb_error_occurrence o WHERE o.id_log=l.id_log) ORDER BY l.log_timestamp DESC,l.id_log DESC LIMIT 201",{start={value=state.started_at[1],cfsqltype="cf_sql_timestamp"},upper=num(upper)});
+            // Collect application errors, including late commits; raw 404s remain in the image/log views.
+            var logs=db("SELECT l.id_log,l.site,l.log_item,l.log_item_id,l.log_timestamp FROM @.tb_log l WHERE l.log_item='erro' AND l.log_timestamp>=:start AND l.id_log<=:upper AND NOT EXISTS(SELECT 1 FROM @.tb_error_occurrence o WHERE o.id_log=l.id_log) ORDER BY l.log_timestamp DESC,l.id_log DESC LIMIT 201",{start={value=state.started_at[1],cfsqltype="cf_sql_timestamp"},upper=num(upper)});
             result.remaining=logs.recordCount>200;result.startedAt=state.started_at[1];result.upperId=upper;
             for(var i=1;i<=min(200,logs.recordCount);i++) {
                 var log={id_log=logs.id_log[i],site=logs.site[i],log_item=logs.log_item[i],log_item_id=logs.log_item_id[i]};
@@ -143,7 +143,7 @@ component output="false" {
         }
         result.stats=db("SELECT count(*) AS total,count(*) FILTER(WHERE status NOT IN ('verified','ignored')) AS pending,coalesce(sum(occurrences),0) AS occurrences FROM @.tb_error_problem" & windowWhere,windowParams);
         result.pendingLogs=0;
-        if(result.collector.recordCount)result.pendingLogs=db("SELECT count(*) AS n FROM @.tb_log l WHERE l.log_item IN ('erro','404') AND l.log_timestamp>=:start AND NOT EXISTS(SELECT 1 FROM @.tb_error_occurrence o WHERE o.id_log=l.id_log)",{start={value=result.collector.started_at[1],cfsqltype="cf_sql_timestamp"}}).n[1];
+        if(result.collector.recordCount)result.pendingLogs=db("SELECT count(*) AS n FROM @.tb_log l WHERE l.log_item='erro' AND l.log_timestamp>=:start AND NOT EXISTS(SELECT 1 FROM @.tb_error_occurrence o WHERE o.id_log=l.id_log)",{start={value=result.collector.started_at[1],cfsqltype="cf_sql_timestamp"}}).n[1];
         return result;
     }
     public struct function missingImages(struct filters={}) {

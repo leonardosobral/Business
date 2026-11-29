@@ -33,7 +33,7 @@
 <cfset VARIABLES.challengeIsRaceParticipation = VARIABLES.challengeIsCatarinenseCircuit OR VARIABLES.challengeIsBrasilGigante/>
 <cfset VARIABLES.challengeHasScore = VARIABLES.challengeIsCatarinenseCircuit/>
 <cfset VARIABLES.challengeWidgets = "no_desafio,em_andamento,vip,confirmados,pendentes,inscritos"/>
-<cfset VARIABLES.challengeUsesActivityDays = false/>
+<cfset VARIABLES.challengeUsesActivityDays = VARIABLES.challengeIsFoco/>
 <cfif NOT VARIABLES.challengeIsRaceParticipation>
     <cfquery name="qChallengePanelConfig">
         SELECT COALESCE((to_jsonb(evento)->'config_painel')::text, '{}') AS config
@@ -49,7 +49,7 @@
                 <cfset VARIABLES.challengeWidgets = arrayToList(VARIABLES.challengePanelConfig.widgets)/>
             </cfif>
             <cfif structKeyExists(VARIABLES.challengePanelConfig, "progresso")>
-                <cfset VARIABLES.challengeUsesActivityDays = VARIABLES.challengePanelConfig.progresso EQ "dias_com_atividade"/>
+                <cfset VARIABLES.challengeUsesActivityDays = VARIABLES.challengeIsFoco OR VARIABLES.challengePanelConfig.progresso EQ "dias_com_atividade"/>
             </cfif>
             <cfif structKeyExists(VARIABLES, "challengePeriodWasProvided")
                 AND NOT VARIABLES.challengePeriodWasProvided
@@ -673,7 +673,31 @@
             ORDER BY id_desafio DESC
             LIMIT 1
         ),
+        <cfif VARIABLES.challengeIsFoco>
+        inscricoes_foco AS (
+            SELECT DISTINCT ON (id_usuario) id_usuario, status, produto,
+                   min(data_inscricao) OVER atleta AS data_inscricao,
+                   min(data_inscricao) FILTER (WHERE desafio = 'foco') OVER atleta AS data_retomada,
+                   min(data_inscricao::date) FILTER (WHERE desafio = 'foco' AND status = 'C') OVER atleta AS dia_retomada_confirmado,
+                   bool_or(desafio = 'desafiofoco') OVER atleta AS fase_inicial,
+                   bool_or(desafio = 'foco') OVER atleta AS retomada
+            FROM desafios
+            WHERE desafio IN ('foco', 'desafiofoco')
+            WINDOW atleta AS (PARTITION BY id_usuario)
+            ORDER BY id_usuario, (status = 'C') DESC NULLS LAST, (desafio = 'foco') DESC,
+                     data_inscricao NULLS LAST, produto NULLS LAST, status NULLS LAST
+        ),
+        </cfif>
         atletas AS (
+            <cfif VARIABLES.challengeIsFoco>
+            SELECT des.id_usuario, usr.strava_id,
+                   greatest(des.dia_retomada_confirmado, evento.data_inicio) AS dia_inicial,
+                   least(evento.data_fim, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia_final
+            FROM inscricoes_foco des
+            JOIN tb_usuarios usr ON usr.id = des.id_usuario
+            CROSS JOIN evento
+            WHERE des.dia_retomada_confirmado IS NOT NULL AND usr.strava_id > 0
+            <cfelse>
             SELECT des.id_usuario, usr.strava_id,
                    greatest(min(des.data_inscricao::date), evento.data_inicio) AS dia_inicial,
                    least(evento.data_fim, (now() AT TIME ZONE 'America/Sao_Paulo')::date) AS dia_final
@@ -684,6 +708,7 @@
               AND des.status = 'C'
               AND usr.strava_id > 0
             GROUP BY des.id_usuario, usr.strava_id, evento.data_inicio, evento.data_fim
+            </cfif>
         ),
         atividades AS (
             SELECT atleta.id_usuario, act.activity_date, act.distance, act.total_elevation_gain,
@@ -812,6 +837,9 @@
         atv.frequencia_fechamento as nodesafio,
         <cfif VARIABLES.challengeUsesActivityDays>atv.datas_atividade, modalidades.tipos_atividade,</cfif>
         <cfif VARIABLES.challengeIsFoco>
+            des.fase_inicial AS foco_fase_inicial,
+            des.retomada AS foco_na_retomada,
+            des.data_retomada AS foco_data_retomada,
             CASE WHEN usr.strava_id > 0 AND (
                 nullif(trim(usr.strava_refresh_token), '') IS NOT NULL
                 OR (nullif(trim(usr.strava_access_token), '') IS NOT NULL AND usr.strava_expires_at > extract(epoch FROM now()) + 300)
@@ -829,9 +857,21 @@
         pag.tag,
         pag.verificado,
         coalesce('https://roadrunners.run/assets/paginas/' || pag.path_imagem, usr.strava_profile, usr.imagem_usuario, '/assets/user.png') as imagem_usuario
-        FROM desafios des
-        INNER JOIN tb_usuarios usr ON (des.id_usuario = usr.id)
-        LEFT JOIN tb_paginas pag ON pag.id_usuario_cadastro = usr.id and pag.tag_prefix = 'atleta'
+        <cfif VARIABLES.challengeIsFoco>
+            FROM inscricoes_foco des
+            JOIN tb_usuarios usr ON usr.id = des.id_usuario
+            LEFT JOIN LATERAL (
+                SELECT cidade, uf, nome, tag, verificado, path_imagem
+                FROM tb_paginas
+                WHERE id_usuario_cadastro = usr.id AND tag_prefix = 'atleta'
+                ORDER BY id_pagina
+                LIMIT 1
+            ) pag ON true
+        <cfelse>
+            FROM desafios des
+            INNER JOIN tb_usuarios usr ON (des.id_usuario = usr.id)
+            LEFT JOIN tb_paginas pag ON pag.id_usuario_cadastro = usr.id and pag.tag_prefix = 'atleta'
+        </cfif>
         <cfif VARIABLES.challengeUsesActivityDays>
             LEFT JOIN atv ON atv.id_usuario = des.id_usuario AND des.status = 'C'
             LEFT JOIN modalidades ON modalidades.id_usuario = atv.id_usuario
@@ -845,14 +885,19 @@
                 SELECT 1
                 FROM desafios inscricao
                 WHERE inscricao.id_usuario = transacao.id_usuario
-                  AND inscricao.desafio = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.challengeTag#"/>
+                  <cfif VARIABLES.challengeIsFoco>
+                      AND inscricao.desafio IN ('foco', 'desafiofoco')
+                  <cfelse>
+                      AND inscricao.desafio = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.challengeTag#"/>
+                  </cfif>
             )
             GROUP BY transacao.id_usuario
         ) pagamentos ON pagamentos.id_usuario = usr.id
         LEFT JOIN tb_uf uf ON usr.estado = uf.uf
-        where desafio = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.challengeTag#"/>
         <cfif VARIABLES.challengeIsFoco>
-            ORDER BY (des.status = 'C') DESC NULLS LAST, des.data_inscricao NULLS LAST, pag.id_pagina NULLS LAST
+            ORDER BY (des.status = 'C') DESC NULLS LAST, des.data_inscricao NULLS LAST, des.id_usuario
+        <cfelse>
+            where des.desafio = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.challengeTag#"/>
         </cfif>
     </cfif>
 </cfquery>
@@ -966,11 +1011,6 @@
 </cfif>
 
 <cfif VARIABLES.challengeIsFoco AND VARIABLES.challengeUsesActivityDays>
-    <cfquery name="qFocoFunnel" dbtype="query">
-        SELECT id, max(strava_conectado) AS conectado, max(foco_tem_ponto) AS ponto, max(frequencia_fechamento) AS dias
-        FROM qBase
-        GROUP BY id
-    </cfquery>
     <cfscript>
         VARIABLES.focoFunnelStages = [
             {key="inscritos", title="Inscritos"},
@@ -978,18 +1018,21 @@
             {key="atividade", title="Primeira atividade válida"},
             {key="ponto", title="Primeiro ponto confirmado"},
             {key="sem-strava", title="Sem conexão atual com o Strava"},
-            {key="sem-atividade", title="Strava conectado, sem atividade válida"},
+            {key="sem-atividade", title="Strava conectado, sem atividade na retomada"},
             {key="sem-ponto", title="Atividade válida, sem ponto confirmado"}
         ];
         VARIABLES.focoStageCounts = {};
         VARIABLES.focoStageByUser = {};
+        VARIABLES.focoEnrollmentCounts = {faseInicial=0, retomada=0};
         for (stage in VARIABLES.focoFunnelStages) {
             VARIABLES.focoStageCounts[stage.key] = 0;
         }
-        for (athlete in qFocoFunnel) {
-            hasPoint = athlete.ponto EQ 1;
-            hasActivity = hasPoint OR val(athlete.dias ?: 0) GT 0;
-            connected = athlete.conectado EQ 1;
+        for (athlete in qBase) {
+            hasPoint = athlete.foco_tem_ponto EQ 1;
+            hasActivity = hasPoint OR val(athlete.frequencia_fechamento ?: 0) GT 0;
+            connected = athlete.strava_conectado EQ 1;
+            VARIABLES.focoEnrollmentCounts.faseInicial += athlete.foco_fase_inicial ? 1 : 0;
+            VARIABLES.focoEnrollmentCounts.retomada += athlete.foco_na_retomada ? 1 : 0;
             flags = {
                 "inscritos"=true, "strava"=connected OR hasActivity, "atividade"=hasActivity, "ponto"=hasPoint,
                 "sem-strava"=!connected, "sem-atividade"=connected AND !hasActivity, "sem-ponto"=hasActivity AND !hasPoint
@@ -1005,12 +1048,18 @@
 </cfif>
 
 <cfset VARIABLES.desafiosQueryStart = getTickCount()/>
-<cfquery name="qCountTotal">
-    select count(*) as total
-    from desafios
-    where desafio = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.challengeTag#"/>
-</cfquery>
-<cfset desafiosAddQueryTiming("qCountTotal", VARIABLES.desafiosQueryStart, qCountTotal.recordcount, "db")/>
+<cfif VARIABLES.challengeIsFoco>
+    <cfquery name="qCountTotal" dbtype="query">
+        SELECT count(*) AS total FROM qBase
+    </cfquery>
+    <cfset desafiosAddQueryTiming("qCountTotal", VARIABLES.desafiosQueryStart, qCountTotal.recordcount, "qoq")/>
+<cfelse>
+    <cfquery name="qCountTotal">
+        SELECT count(*) AS total FROM desafios
+        WHERE desafio = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.challengeTag#"/>
+    </cfquery>
+    <cfset desafiosAddQueryTiming("qCountTotal", VARIABLES.desafiosQueryStart, qCountTotal.recordcount, "db")/>
+</cfif>
 
 <cfset VARIABLES.desafiosQueryStart = getTickCount()/>
 <cfquery name="qPeriodo" dbtype="query">
@@ -1067,19 +1116,10 @@
         where strava_code <> '' and strava_code is not null
     </cfif>
 </cfquery>
-<cfif VARIABLES.challengeIsFoco AND VARIABLES.challengeUsesActivityDays AND URL.tela EQ "participantes">
-    <cfset VARIABLES.focoListedAthletes = {}/>
-    <cfscript>
-        qPreset = queryFilter(qPreset, function(athlete) {
-            var key = toString(athlete.id);
-            if (structKeyExists(VARIABLES.focoListedAthletes, key)
-                OR (len(URL.etapa) AND !VARIABLES.focoStageByUser[key][URL.etapa])) {
-                return false;
-            }
-            VARIABLES.focoListedAthletes[key] = true;
-            return true;
-        });
-    </cfscript>
+<cfif VARIABLES.challengeIsFoco AND URL.tela EQ "participantes" AND len(URL.etapa)>
+    <cfset qPreset = queryFilter(qPreset, function(athlete) {
+        return VARIABLES.focoStageByUser[toString(athlete.id)][URL.etapa];
+    })/>
 </cfif>
 <cfset desafiosAddQueryTiming("qPreset", VARIABLES.desafiosQueryStart, qPreset.recordcount, "qoq")/>
 

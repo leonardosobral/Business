@@ -15,10 +15,10 @@
 - Google Sign-In
 - Google Maps Geocoding
 
-## SMTP
+## E-mail
 
-- Mandrill para CRM e Email Marketing
-- Gmail SMTP apareceu em trecho legado comentado de erro
+- API de campanhas da Brevo para E-mail Marketing
+- API transacional da Brevo para o worker do Teams
 
 ## Providers / APIs externas
 

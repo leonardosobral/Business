@@ -94,6 +94,7 @@ test("reads the persisted intent and never fetches event.json from the queue", (
 test("passes the persisted intent to the RaceTag processor and lets event.json prevail", () => {
     const backend = read(businessRoot, "racetag/includes/backend.cfm");
     const form = read(businessRoot, "racetag/form.cfm");
+    const processor = read(businessRoot, "services/RaceTagQueueProcessor.cfc");
 
     assert.match(backend, /open_results_enabled/);
     assert.match(backend, /raceTagPayloadIntentAvailable/);
@@ -101,6 +102,7 @@ test("passes the persisted intent to the RaceTag processor and lets event.json p
     assert.match(form, /hasPersistedPayload/);
     assert.match(form, /decisionSource/);
     assert.match(form, /divergent/);
-    assert.match(form, /event_json/);
+    assert.match(form, /raceTagProcessor\.authorization\(/);
+    assert.match(processor, /decisionSource\s*=\s*"event_json"/);
     assert.match(form, /Intenção recebida pela API/);
 });

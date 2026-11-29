@@ -28,10 +28,9 @@
     ),
     inscritos AS (
         SELECT id_usuario,
-               bool_or(status = 'C') AS confirmado,
-               min(data_inscricao::date) FILTER (WHERE status = 'C') AS dia_inscricao
+               min(data_inscricao::date) FILTER (WHERE desafio = 'foco' AND status = 'C') AS dia_inscricao_atual
         FROM public.desafios
-        WHERE desafio = 'foco'
+        WHERE desafio IN ('foco', 'desafiofoco')
         <cfif URL.atleta GT 0>
             AND id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#URL.atleta#"/>
         <cfelseif NOT VARIABLES.focoShowPendencias>
@@ -70,10 +69,10 @@
         FROM configuracao config
         CROSS JOIN generate_series(0, 29) AS dia(indice)
         JOIN inscritos inscrito ON (config.hoje - dia.indice)
-            BETWEEN greatest(inscrito.dia_inscricao, config.data_inicio) AND least(config.hoje, config.data_fim)
+            BETWEEN greatest(inscrito.dia_inscricao_atual, config.data_inicio) AND least(config.hoje, config.data_fim)
         JOIN public.tb_usuarios usuario ON usuario.id = inscrito.id_usuario
         WHERE config.envio_desde IS NOT NULL
-          AND inscrito.confirmado
+          AND inscrito.dia_inscricao_atual IS NOT NULL
           AND usuario.strava_id > 0
           AND NOT EXISTS (
               SELECT 1
@@ -137,7 +136,9 @@
 
     UNION ALL
 
-    SELECT 'config', '', 0, '', '', '', 0, 0, '', count(*), 0
+    SELECT 'config', '', 0, '',
+           coalesce(to_char(max(envio_desde) AT TIME ZONE 'America/Sao_Paulo', 'DD/MM/YYYY'), ''),
+           '', 0, 0, '', count(*), 0
     FROM configuracao
     WHERE envio_desde IS NOT NULL
 
@@ -170,15 +171,17 @@
 </cfquery>
 
 <cfquery name="qFocoPointMeta" dbtype="query">
-    SELECT tipo, total_registros
+    SELECT tipo, total_registros, data_atividade
     FROM qFocoPointRows
     WHERE tipo IN ('config', 'total')
 </cfquery>
 <cfset VARIABLES.focoGapEnabled = false/>
+<cfset VARIABLES.focoPointSinceDay = ""/>
 <cfset VARIABLES.focoPointFilteredTotal = 0/>
 <cfloop query="qFocoPointMeta">
     <cfif qFocoPointMeta.tipo EQ "config">
         <cfset VARIABLES.focoGapEnabled = qFocoPointMeta.total_registros GT 0/>
+        <cfset VARIABLES.focoPointSinceDay = qFocoPointMeta.data_atividade/>
     <cfelse>
         <cfset VARIABLES.focoPointFilteredTotal = qFocoPointMeta.total_registros/>
     </cfif>
@@ -205,7 +208,7 @@
           AND EXISTS (
               SELECT 1
               FROM public.desafios inscrito
-              WHERE inscrito.id_usuario = usuario.id AND inscrito.desafio = 'foco'
+              WHERE inscrito.id_usuario = usuario.id AND inscrito.desafio IN ('foco', 'desafiofoco')
           )
     </cfquery>
 </cfif>
@@ -216,7 +219,7 @@
         WITH inscritos AS (
             SELECT DISTINCT id_usuario
             FROM public.desafios
-            WHERE desafio = 'foco'
+            WHERE desafio IN ('foco', 'desafiofoco')
         )
         SELECT usuario.id AS id_usuario,
                coalesce(nullif(trim(usuario.name), ''), 'Atleta ' || usuario.id) AS nome

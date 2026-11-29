@@ -1,13 +1,19 @@
 
+        <!--- The shared importer supplies this ID explicitly; keep the original legacy form entry point. --->
+        <cfif NOT isDefined("raceTagParserEventId")>
+            <cfset raceTagParserEventId = FORM.id_evento/>
+        </cfif>
+        <cfparam name="raceTagParserDetailed" default="true"/>
+
         <hr/>
 
         <cfquery name="qEvento">
             SELECT * FROM tb_evento_corridas
-            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
+            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#raceTagParserEventId#"/>
         </cfquery>
 
         <cfscript>
-            function arrayToQuery(data) {
+            raceTagRowsToQuery = function(data) {
                 return data.reduce(function(accumulator, element) {
                     element.each(function(key) {
                         if (!accumulator.keyExists(key)) {
@@ -17,16 +23,16 @@
                     accumulator.addRow(element);
                     return accumulator;
                 }, QueryNew(""));
-            }
+            };
         </cfscript>
 
         <cfif isDefined("eventoJSON.categories") and arraylen(eventoJSON.categories)>
-            <cfset VARIABLES.qCategorias = arrayToQuery(eventoJSON.categories)/>
+            <cfset VARIABLES.qCategorias = raceTagRowsToQuery(eventoJSON.categories)/>
         <cfelse>
             <cfset VARIABLES.qCategorias = queryNew("g,h,i,n", "varchar, varchar, varchar, varchar",[{g=""},{h=""},{i="",n=""}])/>
         </cfif>
         <cfif isDefined("eventoJSON.teams") and arraylen(eventoJSON.teams)>
-            <cfset VARIABLES.qEquipes = arrayToQuery(eventoJSON.teams)/>
+            <cfset VARIABLES.qEquipes = raceTagRowsToQuery(eventoJSON.teams)/>
         <cfelse>
             <cfset VARIABLES.qEquipes = queryNew("i,n")/>
         </cfif>
@@ -36,6 +42,8 @@
         <cfset VARIABLES.raceTagReferenceYear = Year(now())/>
         <cfif isDefined("VARIABLES.evento.endDate") AND isDate(VARIABLES.evento.endDate)>
             <cfset VARIABLES.raceTagReferenceYear = Year(VARIABLES.evento.endDate)/>
+        <cfelseif qEvento.recordCount AND isDate(qEvento.data_final)>
+            <cfset VARIABLES.raceTagReferenceYear = Year(qEvento.data_final)/>
         </cfif>
 
         <!---cfdump var="#VARIABLES.qCategorias#"/--->
@@ -45,7 +53,7 @@
 
         <cfquery>
             DELETE FROM tb_resultados_temp
-            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>
+            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
         </cfquery>
 
         <p><icon class="fa fa-circle-check text-success"></icon> Passo 3: Removidos os dados da tabela de resultados temporários.</p>
@@ -78,15 +86,44 @@
             </cfif>
 
             <cfloop array="#VARIABLES.arrModalidades#" item="modalidade">
+                <cfset raceTagRouteDistance = ""/>
+                <cfif isDefined("modalidade.d") AND isNumeric(modalidade.d)>
+                    <!--- Keep the metric distance; reuse the legacy integer only when the modality already uses it consistently. --->
+                    <cfquery name="qRaceTagRouteDistance">
+                        WITH source AS (
+                            SELECT CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#modalidade.d#"/> AS numeric) / 1000 AS km
+                        ), published AS (
+                            SELECT count(DISTINCT percurso) AS distinct_distances, min(percurso) AS km
+                            FROM tb_resultados
+                            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#raceTagParserEventId#"/>
+                              AND lower(btrim(modalidade)) = lower(btrim(<cfqueryparam cfsqltype="cf_sql_varchar" value="#modalidade.n#"/>))
+                        )
+                        SELECT CAST(trim_scale(CASE
+                            WHEN published.distinct_distances = 1 AND published.km = round(source.km) THEN published.km
+                            ELSE source.km
+                        END) AS text) AS km
+                        FROM source CROSS JOIN published
+                    </cfquery>
+                    <cfset raceTagRouteDistance = qRaceTagRouteDistance.km/>
+                </cfif>
 
                 <!---cftry--->
 
                     <cfloop array="#mydoc#" index="item">
-                        <cfif isDefined("modalidade.d") AND isDefined("item.r") AND modalidade.i EQ item.r>
+                        <cfif len(raceTagRouteDistance) AND isDefined("item.r") AND modalidade.i EQ item.r>
                             <cfset VARIABLES.raceTagBirthDate = ""/>
                             <cfset VARIABLES.raceTagStartTime = ""/>
                             <cfset VARIABLES.raceTagGrossTime = isDefined("item.tg") ? left(item.tg & "", 12) : ""/>
-                            <cfset VARIABLES.raceTagNetTime = isDefined("item.s") ? item.s & "" : (isDefined("item.tn") ? left(item.tn & "", 12) : "")/>
+                            <cfset VARIABLES.raceTagStatus = isDefined("item.s") ? trim(item.s & "") : ""/>
+                            <cfset VARIABLES.raceTagNetTime = len(VARIABLES.raceTagStatus) ? VARIABLES.raceTagStatus : (isDefined("item.tn") ? left(item.tn & "", 12) : "")/>
+                            <!--- The database distinguishes non-finish statuses from elapsed times. --->
+                            <cfif listFindNoCase("DSQ,DQ", VARIABLES.raceTagStatus)>
+                                <cfset VARIABLES.raceTagNetTime = "DESCLASSIFICADO"/>
+                            <cfelseif compareNoCase(VARIABLES.raceTagStatus, "DNF") EQ 0>
+                                <cfset VARIABLES.raceTagNetTime = "NÃO TERMINOU"/>
+                            <cfelseif compareNoCase(VARIABLES.raceTagStatus, "DNS") EQ 0>
+                                <cfset VARIABLES.raceTagNetTime = ""/>
+                            </cfif>
 
                             <cfif isDefined("item.a") AND isNumeric(item.a) AND val(item.a) GTE 0 AND val(item.a) LTE 120>
                                 <cfset VARIABLES.raceTagBirthDate = (VARIABLES.raceTagReferenceYear - val(item.a)) & "-12-31"/>
@@ -119,9 +156,9 @@
                                 <cfqueryparam cfsqltype="cf_sql_integer" value="#isDefined('item.n') ? item.n : 0#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.nm') ? item.nm : ''#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.c') ? qCategoria.n : ''#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>,
+                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.c') ? modalidade.n : ''#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.c') ? round(modalidade.d/1000) : ''#"/>,
+                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.c') ? raceTagRouteDistance : ''#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.g') ? item.g : ''#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#(isDefined('item.t') and isDefined('qEquipe')) ? qEquipe.n : ''#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_date" value="#VARIABLES.raceTagBirthDate#" null="#NOT len(VARIABLES.raceTagBirthDate)#"/>,
@@ -129,8 +166,8 @@
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagStartTime#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.pace') ? item.pace : ''#" null="#NOT isDefined('item.pace')#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagGrossTime#" null="#NOT len(VARIABLES.raceTagGrossTime)#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagNetTime#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('item.s') ? item.s : ''#"/>
+                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagNetTime#" null="#NOT len(trim(VARIABLES.raceTagNetTime))#"/>,
+                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.raceTagStatus#"/>
                                 );
                             </cfquery>
                         </cfif>
@@ -140,7 +177,7 @@
                         select count(num_peito) as total
                         from tb_resultados_temp
                         WHERE modalidade = <cfqueryparam cfsqltype="cf_sql_varchar" value="#modalidade.n#"/>
-                        and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>
+                        and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
                     </cfquery>
 
                     <cfif qMax.recordcount>
@@ -173,7 +210,7 @@
             select max(num_peito) as max, count(num_peito) as total
             from tb_resultados_temp
             WHERE modalidade is not null
-            and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>
+            and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
         </cfquery>
 
         <cfif qMax.recordcount>
@@ -191,7 +228,7 @@
                 <cfquery name="qPanorama">
                     select modalidade, sexo, count(distinct num_peito) as concluintes, max(classificacao_sexo) as classificacao_sexo
                     from tb_resultados_temp
-                    WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>
+                    WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
                     group by modalidade, sexo;
                 </cfquery>
 
@@ -204,8 +241,8 @@
                         </tr>
                     <cfoutput query="qPanorama">
                         <tr>
-                            <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#qPanorama.MODALIDADE#</td>
-                            <td>#qPanorama.SEXO#</td>
+                            <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#encodeForHTML(qPanorama.MODALIDADE)#</td>
+                            <td>#encodeForHTML(qPanorama.SEXO)#</td>
                             <td>#qPanorama.concluintes#</td>
                         </tr>
                     </cfoutput>
@@ -221,7 +258,7 @@
 
         <cfif qPanorama.recordcount>
             <cfquery>
-                delete from tb_resultados_temp where percurso = '' and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>
+                delete from tb_resultados_temp where percurso = '' and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
             </cfquery>
             <p><icon class="fa fa-circle-check text-success"></icon> Passo 6: Removidos os resultados sem identificação de percurso.</p>
         </cfif>
@@ -235,7 +272,7 @@
                 <cfquery name="qPanorama">
                     select modalidade, sexo, count(distinct num_peito) as concluintes, max(classificacao_sexo) as classificacao_sexo
                     from tb_resultados_temp
-                    WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>
+                    WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
                     group by modalidade, sexo;
                 </cfquery>
 
@@ -248,8 +285,8 @@
                         </tr>
                     <cfoutput query="qPanorama">
                         <tr>
-                            <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#qPanorama.MODALIDADE#</td>
-                            <td>#qPanorama.SEXO#</td>
+                            <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#encodeForHTML(qPanorama.MODALIDADE)#</td>
+                            <td>#encodeForHTML(qPanorama.SEXO)#</td>
                             <td>#qPanorama.concluintes#</td>
                         </tr>
                     </cfoutput>
@@ -268,7 +305,7 @@
         <cfif qPanorama.recordcount>
 
             <cfquery>
-                call gera_resultados(<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.id_evento#"/>);
+                call gera_resultados(<cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>);
             </cfquery>
 
             <p><icon class="fa fa-circle-check text-success"></icon> Passo 7: Chamada a procedure que gera os resultados em produção.</p>
@@ -282,7 +319,7 @@
                     <cfquery name="qPanorama">
                         select modalidade, sexo, count(distinct num_peito) as concluintes, max(classificacao_sexo) as classificacao_sexo
                         from tb_resultados
-                        WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
+                        WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#raceTagParserEventId#"/>
                         group by modalidade, sexo;
                     </cfquery>
 
@@ -296,8 +333,8 @@
                             </tr>
                         <cfoutput query="qPanorama">
                             <tr>
-                                <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#qPanorama.MODALIDADE#</td>
-                                <td>#qPanorama.SEXO#</td>
+                                <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#encodeForHTML(qPanorama.MODALIDADE)#</td>
+                                <td>#encodeForHTML(qPanorama.SEXO)#</td>
                                 <td>#qPanorama.concluintes#</td>
                             </tr>
                         </cfoutput>
@@ -309,6 +346,7 @@
 
                     </cfif>
 
+                    <cfif raceTagParserDetailed>
                     <cfquery name="qCountResult">
                         select count(id_resultado) as total
                         from tb_resultados
@@ -366,6 +404,7 @@
                         </cfloop>
 
                     </div>
+                    </cfif>
 
                 </div>
 
@@ -379,7 +418,7 @@
 
         <cfif qPanorama.recordcount>
             <cfquery>
-                call atualiza_classific_f1(<cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>);
+                call atualiza_classific_f1(<cfqueryparam cfsqltype="cf_sql_integer" value="#raceTagParserEventId#"/>);
             </cfquery>
             <p><icon class="fa fa-circle-check text-success"></icon> Passo 8: Atualizada a classificação.</p>
         </cfif>
@@ -391,7 +430,7 @@
 
             <hr/>
 
-            <h4>Resultados em: <cfoutput><a href="https://openresults.run/evento/#qEvento.tag#/" target="_blank">https://openresults.run/evento/#qEvento.tag#/</a></cfoutput></h4>
+            <h4>Resultados em: <cfoutput><a href="https://openresults.run/evento/#encodeForURL(qEvento.tag)#/" target="_blank">https://openresults.run/evento/#encodeForURL(qEvento.tag)#/</a></cfoutput></h4>
 
         </cfif>
 
@@ -400,6 +439,7 @@
 
         <hr/>
 
+        <cfif raceTagParserDetailed AND isDefined("qProcessamentos")>
         <h4>Log Completo</h4>
 
 
@@ -438,3 +478,4 @@
             </cfloop>
 
         </div>
+        </cfif>

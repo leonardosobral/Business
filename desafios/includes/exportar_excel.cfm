@@ -1,4 +1,82 @@
+<cfprocessingdirective pageencoding="utf-8"/>
+
 <cfif isdefined("URL.tipo")>
+    <cfif isDefined("URL.desafio") AND listFindNoCase("foco,desafiofoco", trim(URL.desafio))>
+        <cfinclude template="../../includes/backend/backend_login.cfm"/>
+        <cfinclude template="../../includes/backend/require_admin.cfm"/>
+
+        <cfquery name="qFocoExport" timeout="10">
+            WITH inscricoes AS (
+                SELECT DISTINCT ON (id_usuario) id_usuario, status,
+                       min(data_inscricao) OVER atleta AS primeira_inscricao,
+                       bool_or(desafio = 'desafiofoco') OVER atleta AS fase_inicial,
+                       bool_or(desafio = 'foco') OVER atleta AS retomada
+                FROM desafios
+                WHERE desafio IN ('foco', 'desafiofoco')
+                WINDOW atleta AS (PARTITION BY id_usuario)
+                ORDER BY id_usuario, (status = 'C') DESC NULLS LAST, (desafio = 'foco') DESC,
+                         data_inscricao NULLS LAST, produto NULLS LAST, status NULLS LAST
+            )
+            SELECT usr.id,
+                   upper(coalesce(pag.nome, usr.name, '')) AS nome,
+                   coalesce(usr.email, '') AS email,
+                   concat(usr.ddi_usuario, usr.ddd_usuario, usr.telefone_usuario) AS telefone,
+                   coalesce(to_char(ins.primeira_inscricao, 'YYYY-MM-DD'), '') AS primeira_inscricao,
+                   coalesce(ins.status, '') AS status,
+                   CASE WHEN ins.fase_inicial AND ins.retomada THEN 'Fase inicial e retomada'
+                        WHEN ins.fase_inicial THEN 'Fase inicial' ELSE 'Retomada' END AS fase
+            FROM inscricoes ins
+            JOIN tb_usuarios usr ON usr.id = ins.id_usuario
+            LEFT JOIN LATERAL (
+                SELECT pag.nome
+                FROM tb_paginas pag
+                WHERE pag.id_usuario_cadastro = usr.id AND pag.tag_prefix = 'atleta'
+                ORDER BY pag.id_pagina
+                LIMIT 1
+            ) pag ON true
+            <cfif URL.tipo EQ "semstrava">
+                WHERE usr.strava_code IS NULL
+            <cfelseif URL.tipo EQ "sempedido">
+                WHERE usr.strava_code IS NOT NULL
+                  AND NOT EXISTS (SELECT 1 FROM tb_transacoes tr WHERE tr.id_usuario = usr.id)
+            <cfelseif URL.tipo NEQ "inscritos">
+                WHERE EXISTS (SELECT 1 FROM tb_transacoes tr WHERE tr.id_usuario = usr.id)
+                  AND NOT EXISTS (
+                      SELECT 1 FROM tb_transacoes tr WHERE tr.id_usuario = usr.id AND tr.status_atual = 'order.paid'
+                  )
+            </cfif>
+            ORDER BY nome, usr.id
+        </cfquery>
+
+        <cfset VARIABLES.focoExportSheet = spreadsheetNew("Inscrições Foco", true)/>
+        <cfset VARIABLES.focoExportHeaders = ["ID", "Nome", "Email", "Telefone", "Primeira inscrição", "Status", "Fase"]/>
+        <cfloop array="#VARIABLES.focoExportHeaders#" item="VARIABLES.focoExportHeader" index="VARIABLES.focoExportColumn">
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, VARIABLES.focoExportHeader, 1, VARIABLES.focoExportColumn)/>
+        </cfloop>
+        <cfset spreadsheetFormatRow(VARIABLES.focoExportSheet, {bold = true, fgcolor = "FAB120", color = "333333"}, 1)/>
+
+        <cfloop query="qFocoExport">
+            <cfset VARIABLES.focoExportRow = qFocoExport.currentRow + 1/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.id, VARIABLES.focoExportRow, 1)/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.nome, VARIABLES.focoExportRow, 2, "String")/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.email, VARIABLES.focoExportRow, 3, "String")/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.telefone, VARIABLES.focoExportRow, 4, "String")/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.primeira_inscricao, VARIABLES.focoExportRow, 5, "String")/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.status, VARIABLES.focoExportRow, 6, "String")/>
+            <cfset spreadsheetSetCellValue(VARIABLES.focoExportSheet, qFocoExport.fase, VARIABLES.focoExportRow, 7, "String")/>
+        </cfloop>
+
+        <cfset spreadsheetSetColumnWidth(VARIABLES.focoExportSheet, 2, 35)/>
+        <cfset spreadsheetSetColumnWidth(VARIABLES.focoExportSheet, 3, 36)/>
+        <cfset spreadsheetSetColumnWidth(VARIABLES.focoExportSheet, 4, 20)/>
+        <cfset spreadsheetSetColumnWidth(VARIABLES.focoExportSheet, 5, 22)/>
+        <cfset spreadsheetSetColumnWidth(VARIABLES.focoExportSheet, 7, 24)/>
+        <cfset VARIABLES.focoExportFilename = "foco_inscricoes_#dateFormat(now(), 'yyyy-mm-dd')#.xlsx"/>
+        <cfset VARIABLES.focoExportBinary = spreadsheetReadBinary(VARIABLES.focoExportSheet)/>
+        <cfheader name="Content-Disposition" value="attachment; filename=#VARIABLES.focoExportFilename#"/>
+        <cfcontent type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" variable="#VARIABLES.focoExportBinary#" reset="true"/>
+        <cfabort/>
+    </cfif>
 
     <cfquery name="qBaseExcel">
         WITH atv as (

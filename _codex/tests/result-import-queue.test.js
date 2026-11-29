@@ -1,5 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
+const { readFileSync } = require("node:fs");
+const { runInNewContext } = require("node:vm");
 
 function loadQueue() {
     try {
@@ -102,6 +104,14 @@ test("renders the external event hint in unlinked queue rows", () => {
     assert.equal(hintElement.textContent, "Evento externo: mogeiro-run-2026");
 });
 
+test("uses the external event as the compact row title without replacing the original hint", () => {
+    const queue = loadQueue();
+    const hint = { dataset: { hintStyle: "title", publicUrl: "https://resultados.exemplo.com/#/mogeiro-run-2026" } };
+    queue.initialize({ querySelectorAll(selector) { return selector === "[data-result-import-event-hint]" ? [hint] : []; } });
+    assert.equal(hint.textContent, "mogeiro run 2026");
+    assert.equal(hint.title, "mogeiro-run-2026");
+});
+
 test("applies discard and default-list rules to queue elements", () => {
     const queue = loadQueue();
     const cancelledRow = { dataset: { status: "cancelado" }, hidden: false };
@@ -130,4 +140,61 @@ test("applies discard and default-list rules to queue elements", () => {
 
     assert.equal(cancelledRow.hidden, true);
     assert.equal(processedForm.hidden, true);
+});
+
+test("opens progress and posts a batch directly without a browser confirmation", async () => {
+    const steps = [];
+    const parts = {
+        title: { focus() {} },
+        status: {},
+        items: { replaceChildren() {}, querySelectorAll() { return []; } },
+        spinner: {},
+        close: { addEventListener() {} },
+        refresh: {}
+    };
+    const dialog = {
+        open: false,
+        addEventListener() {},
+        showModal() { this.open = true; steps.push("modal"); },
+        querySelector(selector) { return parts[selector.slice("[data-result-import-run-".length, -1)]; }
+    };
+    const host = {
+        confirm() { assert.fail("batch processing must not open a native confirmation"); },
+        async fetch(action, request) {
+            steps.push("fetch");
+            assert.equal(action, "/administracao/importacoes-resultados/?vinculo=com");
+            assert.equal(request.method, "POST");
+            assert.equal(request.credentials, "same-origin");
+            assert.equal(request.body.get("result_import_queue_action"), "processar_lote");
+            assert.equal(request.body.get("result_import_queue_csrf"), "test-token");
+            return { ok: true, json: async () => ({ ids: [] }) };
+        }
+    };
+    const button = { setAttribute() {} };
+    let submit;
+    const form = {
+        action: "/administracao/importacoes-resultados/?vinculo=com",
+        ownerDocument: { defaultView: host },
+        dataset: { batchLabel: "Processar em lote" },
+        elements: { namedItem() { return null; } },
+        hasAttribute(name) { return name === "data-result-import-batch"; },
+        querySelector() { return button; },
+        addEventListener(type, listener) { if (type === "submit") submit = listener; }
+    };
+    const root = {
+        querySelector(selector) { return selector === "[data-result-import-run-dialog]" ? dialog : null; },
+        querySelectorAll(selector) { return selector === "[data-result-import-run]" ? [form] : []; }
+    };
+    const context = { URLSearchParams, FormData: function () {
+        return [["result_import_queue_action", "processar_lote"], ["result_import_queue_csrf", "test-token"]];
+    } };
+    runInNewContext(readFileSync(require.resolve("../../assets/js/result-import-queue.js"), "utf8"), context);
+    context.ResultImportQueue.initialize(root);
+
+    await submit({ preventDefault() { steps.push("prevented"); } });
+
+    assert.deepEqual(steps, ["prevented", "modal", "fetch"]);
+    assert.equal(parts.title.textContent, "Processar em lote");
+    assert.equal(parts.status.textContent, "Nenhuma prova disponível para esta rodada.");
+    assert.equal(parts.close.disabled, false);
 });

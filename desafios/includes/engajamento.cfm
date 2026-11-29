@@ -24,8 +24,8 @@
         if (!structKeyExists(VARIABLES.challengeEngagementAthletes, engagementId)) {
             VARIABLES.challengeEngagementAthletes[engagementId] = { enrollmentDay="", activeDays=0, started=false, returned=false };
         }
-        if (!isNull(engagementEnrollment.data_inscricao) && isDate(engagementEnrollment.data_inscricao)) {
-            engagementDay = dateFormat(engagementEnrollment.data_inscricao, "yyyy-mm-dd");
+        if (!isNull(engagementEnrollment.foco_data_retomada) && isDate(engagementEnrollment.foco_data_retomada)) {
+            engagementDay = dateFormat(engagementEnrollment.foco_data_retomada, "yyyy-mm-dd");
             engagementAthlete = VARIABLES.challengeEngagementAthletes[engagementId];
             if (!len(engagementAthlete.enrollmentDay) || compare(engagementDay, engagementAthlete.enrollmentDay) LT 0) {
                 engagementAthlete.enrollmentDay = engagementDay;
@@ -116,7 +116,7 @@
             <h2 class="card-header px-3 py-2 fs-6 mb-0" id="challenge-engagement-frequency-heading">Frequência nos últimos 7 dias</h2>
             <div class="card-body p-3">
                 <cfoutput>
-                    <p class="small mb-2">#dateFormat(VARIABLES.challengeEngagementFirstDay, 'dd/mm')# a #dateFormat(VARIABLES.challengeEngagementToday, 'dd/mm/yyyy')#, horário de Brasília. Inclui todos os inscritos do desafio.</p>
+                    <p class="small mb-2">#dateFormat(VARIABLES.challengeEngagementFirstDay, 'dd/mm')# a #dateFormat(VARIABLES.challengeEngagementToday, 'dd/mm/yyyy')#, horário de Brasília. Percentuais sobre todos os inscritos das duas fases. As atividades são da retomada.</p>
                 </cfoutput>
                 <cfif VARIABLES.challengeEngagementTotal GT 0>
                     <table class="table table-sm mb-0">
@@ -151,7 +151,7 @@
         <section class="card h-100" aria-labelledby="challenge-engagement-retention-heading">
             <h2 class="card-header px-3 py-2 fs-6 mb-0" id="challenge-engagement-retention-heading">Retenção por semana de inscrição</h2>
             <div class="card-body p-3">
-                <p class="small mb-2">Dos atletas que treinaram na semana da inscrição, quantos voltaram a treinar na semana seguinte. Veja as últimas 12 semanas, de segunda a domingo.</p>
+                <p class="small mb-2">Dos atletas que treinaram na semana em que se inscreveram na retomada, quantos voltaram a treinar na semana seguinte. O gráfico cobre as últimas 12 semanas, de segunda a domingo.</p>
                 <cfif arrayLen(VARIABLES.challengeEngagementCohortKeys)>
                     <div class="table-responsive">
                         <table class="table table-sm mb-0">

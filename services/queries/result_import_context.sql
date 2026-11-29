@@ -49,16 +49,22 @@ WITH scoped_imports AS MATERIALIZED (
     SELECT event_group, count(*) AS group_total FROM identified_imports GROUP BY event_group
 ), resolved_imports AS (
     SELECT i.*, CAST(i.public_id AS text) AS submission_id, c.superseding_id, c.superseding_submission_id,
-           c.last_processed_at, c.superseding_received, g.group_total,
+           c.last_processed_at, c.superseding_received, g.group_total, saved.id_evento AS saved_link_event_id,
            coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false) AS is_superseded,
            CASE WHEN i.status_processamento='cancelado' AND i.erro_codigo='superseded' THEN 'arquivado'
                 WHEN i.status_processamento IN ('pendente','falhou')
                      AND (i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id)
                      THEN 'arquivado' ELSE i.status_processamento END AS queue_status,
-           CASE WHEN i.id_evento IS NOT NULL THEN i.id_evento
+           CASE WHEN saved.id_evento IS NOT NULL AND i.status_processamento IN ('pendente','falhou')
+                    AND NOT coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false)
+                    THEN saved.id_evento
+                WHEN i.id_evento IS NOT NULL THEN i.id_evento
                 WHEN h.matches=1 THEN h.id_evento
                 WHEN coalesce(h.matches,0)=0 AND u.matches=1 THEN u.id_evento END AS suggested_event_id,
-           CASE WHEN i.id_evento IS NOT NULL THEN 'submission'
+           CASE WHEN saved.id_evento IS NOT NULL AND i.status_processamento IN ('pendente','falhou')
+                    AND NOT coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false)
+                    THEN 'manual'
+                WHEN i.id_evento IS NOT NULL THEN 'submission'
                 WHEN h.matches=1 THEN 'history'
                 WHEN coalesce(h.matches,0)=0 AND u.matches=1 THEN 'url'
                 WHEN h.matches>1 OR u.matches>1 THEN 'ambiguous' ELSE '' END AS link_source
@@ -66,9 +72,10 @@ WITH scoped_imports AS MATERIALIZED (
     LEFT JOIN completed_imports c USING(event_group)
     LEFT JOIN historical_links h USING(event_group)
     LEFT JOIN url_links u USING(event_group)
+    LEFT JOIN public.tb_resultados_importacoes_vinculos saved USING(event_group)
     JOIN group_counts g USING(event_group)
 ), result_import_context AS (
     SELECT r.*, e.nome_evento, e.tag AS event_tag, e.cidade AS event_city,
-           e.estado AS event_state, e.data_inicial AS event_date
+           e.estado AS event_state, e.data_inicial AS event_date, coalesce(e.ativo, false) AS event_active
     FROM resolved_imports r LEFT JOIN public.tb_evento_corridas e ON e.id_evento=r.suggested_event_id
 )

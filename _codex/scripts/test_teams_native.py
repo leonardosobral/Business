@@ -9,8 +9,10 @@ remote=remote.replace('user_acquisition_','teams_').replace('business-user-acqui
 remote=remote.replace("body=body.replace('new services.UserAcquisitionMetrics','new _codex.'+name+'.services.UserAcquisitionMetrics')", "body=body.replace('new services.teams.Service','new _codex.'+name+'.services.teams.Service').replace('new services.teams.Mailer','new _codex.'+name+'.services.teams.Mailer').replace('new services.teams.EmailTransport','new _codex.'+name+'.services.teams.EmailTransport').replace('__TEAMS_COMPONENT__','_codex.'+name+'.services.teams.Service').replace('__PROTOCOL__','_codex.'+name+'.tests.Protocol').replace('__FAKE_ACCOUNTS__','_codex.'+name+'.tests.FakeAccounts').replace('__ACCOUNT_BOUNDARY__','_codex.'+name+'.services.accountDelegation.RequestBoundary').replace('__FAKE_SENDER__','_codex.'+name+'.tests.FakeSender')")
 payload={'mode':mode}
 payload['services/accountDelegation/RequestBoundary.cfc']=(ROOT/'services/accountDelegation/RequestBoundary.cfc').read_text()
+payload['services/TransactionalMail.cfc']=(ROOT/'services/TransactionalMail.cfc').read_text()
 payload['tests/Protocol.cfc']=(ROOT.parent/'RoadRunners/services/ComparadorIdentityProtocol.cfc').read_text()
 for p in (ROOT/'services/teams').glob('*.cfc'):payload[str(p.relative_to(ROOT))]=p.read_text()
+remote=remote.replace("dest.write_text(body,encoding='utf-8-sig')", "body=body.replace('new services.TransactionalMail','new _codex.'+name+'.services.TransactionalMail')\n  dest.write_text(body,encoding='utf-8-sig')")
 if mode=='existing_concurrency':
  key='services/teams/Service.cfc';body=payload[key]
  marker="q('SELECT id_team FROM {s}.team WHERE id_team=:team FOR UPDATE',{team=id});"

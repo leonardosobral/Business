@@ -9,10 +9,16 @@ try {
  svc=new portal.erros.includes.ErrorTriage().init("runner_dba",testSchema);
  triageAssert(svc.ready(),"Migration is repeatable and schema ready");
  for(i=1;i<=202;i++)testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site) VALUES(:id,'erro',:payload,'RR')",{id={value=i,cfsqltype="cf_sql_integer"},payload=fixture(i).log_item_id});
+ // More recent 404s must not displace application errors from a bounded batch.
+ for(i=10001;i<=10201;i++)testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site,log_timestamp) VALUES(:id,'404','/probe','RR',now()+interval '1 second')",{id={value=i,cfsqltype="cf_sql_integer"}});
+ testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site) VALUES(11000,'busca','consulta','OR')");
  first=svc.collect(1);triageAssert(first.processed==200 && first.remaining,"Collection bounded at 200");
  triageAssert(testDb("SELECT count(*) AS n FROM " & testSchema & ".tb_error_occurrence WHERE id_log=202").n[1]==1 && testDb("SELECT count(*) AS n FROM " & testSchema & ".tb_error_occurrence WHERE id_log=1").n[1]==0,"Collector processes newest occurrences first");
+ triageAssert(svc.list({}).pendingLogs==2,"Pending count includes only uncollected application errors");
+ triageAssert(testDb("SELECT count(*) AS n FROM " & testSchema & ".tb_error_occurrence WHERE id_log>=10001").n[1]==0 && testDb("SELECT count(*) AS n FROM " & testSchema & ".tb_log WHERE id_log>=10001").n[1]==202,"Collector leaves 404 and other original logs untouched and unlinked");
  second=svc.collect(1);triageAssert(second.processed==2,"Next batch resumes");
- triageAssert(svc.collect(1).processed==0,"Reprocessing idempotent");
+ emptyBatch=svc.collect(1);
+ triageAssert(emptyBatch.processed==0 && !emptyBatch.remaining && svc.list({}).pendingLogs==0,"Reprocessing idempotent with only excluded logs remaining");
  data=svc.list({});triageAssert(data.total==1 && data.items.occurrences[1]==202,"Repeats share one persistent problem");
  id=data.items.id[1];d=svc.detail(id);version=d.problem.version[1];
  fields={status="published",category="database",title="Correção SQL",analysis="Análise interna <script>alert(1)</script>",proposal="Corrigir consulta",evidence="Publicação validada",published_at=dateTimeFormat(dateAdd('h',-1,now()),"yyyy-mm-dd HH:nn:ss"),owner_id="1",reason="Publicação de teste"};
@@ -85,9 +91,13 @@ try {
  if(structKeyExists(REQUEST,"triageSavePreview") && REQUEST.triageSavePreview)fileWrite(getDirectoryFromPath(getCurrentTemplatePath()) & "../../rendered.html",rendered);
  }
 testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site) VALUES(300,'404',:payload,'RR')",{payload="/" & repeatString("x/",100)});
- triageAssert(svc.list({}).pendingLogs==1,"Pending count reports remaining logs");
- triageAssert(svc.collect(1).processed==1 && svc.list({}).pendingLogs==0,"Expanded 404 path no longer blocks a whole batch");
- target404=testDb("SELECT problem_id FROM " & testSchema & ".tb_error_occurrence WHERE id_log=300").problem_id[1];
+ triageAssert(svc.list({}).pendingLogs==0 && svc.collect(1).processed==0,"New 404 logs neither count as pending nor enter triage");
+ // Model an existing 404 problem imported before the collector stopped accepting them.
+ normalized404=new portal.erros.includes.ErrorNormalizer().normalize({id_log=300,site="RR",log_item="404",log_item_id="/" & repeatString("x/",100)});
+ target404=testDb("INSERT INTO " & testSchema & ".tb_error_problem(signature,site,title,suggested_category,category,occurrences,first_seen,last_seen) VALUES(:sig,'RR',:title,'not_found','not_found',1,now(),now()) RETURNING id",{sig=normalized404.signature,title=normalized404.title}).id[1];
+ testDb("INSERT INTO " & testSchema & ".tb_error_occurrence(id_log,problem_id,occurred_at,path,confidence) VALUES(300,:id,now(),:path,'path')",{id={value=target404,cfsqltype="cf_sql_bigint"},path=normalized404.path});
+ testDb("INSERT INTO " & testSchema & ".tb_error_history(problem_id,action,actor_id,note) VALUES(:id,'created',1,'Historical 404 collection')",{id={value=target404,cfsqltype="cf_sql_bigint"}});
+ triageAssert(svc.collect(1).processed==0 && svc.detail(target404).problem.occurrences[1]==1 && svc.detail(target404).history.recordCount==1,"Collection preserves historical 404 links and audit history");
  defaultQueue=svc.list({});with404=svc.list({category="all"});only404=svc.list({category="not_found"});
  triageAssert(with404.total==defaultQueue.total+only404.total && only404.total==1,"Default queue excludes ordinary 404s; explicit category keeps them accessible");
  triageAssert(defaultQueue.stats.total[1]==defaultQueue.total,"Default pending cards exclude 404s too");
@@ -116,7 +126,8 @@ testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site) 
  triageAssert(allHistory.total==recent.total+1,"Older problems preserved and accessible through history filter");
  triageAssert(svc.detail(split).problem.recordCount==1,"Historic problem remains directly accessible");
  testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site,log_timestamp) VALUES(301,'404','/old-only','RR',now()-interval '10 days')");
- triageAssert(svc.collect(1).processed==0,"Collector does not consume logs before cutoff");
+ testDb("INSERT INTO " & testSchema & ".tb_log(id_log,log_item,log_item_id,site,log_timestamp) VALUES(302,'erro','old error','RR',now()-interval '10 days')");
+ triageAssert(svc.collect(1).processed==0 && svc.list({}).pendingLogs==0,"Collector and pending count exclude application errors before cutoff");
 
  // Missing-image view reads original 404s, including logs not yet collected.
  imageFixtures=[

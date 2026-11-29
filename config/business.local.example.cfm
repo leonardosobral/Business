@@ -6,8 +6,6 @@
         "brevoSenderId" = "",
         "brevoFolderId" = "",
         "brevoWebhookToken" = "",
-        "mandrillUsername" = "COLOQUE_AQUI_O_USUARIO_MANDRILL",
-        "mandrillPassword" = "COLOQUE_AQUI_A_SENHA_MANDRILL",
         "pushPublicKey" = "COLOQUE_AQUI_A_CHAVE_PUBLICA_PUSH",
         "pushPrivateKey" = "COLOQUE_AQUI_A_CHAVE_PRIVADA_PUSH",
         "pushSubject" = "mailto:contato@runnerhub.run",

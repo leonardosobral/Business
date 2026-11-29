@@ -42,19 +42,9 @@ Pontos de entrada:
 
 ## Email / SMTP
 
-Servicos identificados:
+O worker do Teams usa a API transacional da Brevo por HTTPS. O adaptador `services/TransactionalMail.cfc` lê `apiKey` e `sender` do arquivo privado `/etc/runnerhub/brevo-transactional.json`, acessível ao ColdFusion. As variáveis `RR_BREVO_TRANSACTIONAL_API_KEY` e `RR_BREVO_TRANSACTIONAL_SENDER` também podem fornecer os valores. A tela **Administração → Verificação de configuração** indica se o transporte está configurado.
 
-- [crm/EmailSenderService.cfc](/Users/geraldoprotta/IdeaProjects/Business/crm/EmailSenderService.cfc)
-- [emailmkt/EmailSenderService.cfc](/Users/geraldoprotta/IdeaProjects/Business/emailmkt/EmailSenderService.cfc)
-
-Servidor SMTP observado no codigo:
-
-- `smtp.mandrillapp.com`
-
-Uso adicional de `cfmail` tambem aparece em:
-
-- [Application.cfc](/Users/geraldoprotta/IdeaProjects/Business/Application.cfc)
-- [includes/backend/backend_login.cfm](/Users/geraldoprotta/IdeaProjects/Business/includes/backend/backend_login.cfm)
+As campanhas de marketing usam `services/BrevoMarketingService.cfc`. A fila histórica `tb_mailing` fica disponível para consulta em **E-mail marketing**. Os atalhos antigos da fila abrem esse painel.
 
 ## Integracoes HTTP externas
 

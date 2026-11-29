@@ -3,15 +3,27 @@ const charts = panel?.querySelectorAll("[data-challenge-daily-chart]");
 
 if (charts?.length) {
     const rows = Array.from(panel.querySelectorAll("[data-challenge-date]"));
-    const column = (index) => rows.map((row) => Number(row.cells[index].textContent.trim()));
-    const labels = rows.map((row) => row.dataset.challengeDate.slice(5).split("-").reverse().join("/"));
-    const fullDates = rows.map((row) => row.cells[0].textContent.trim());
+    const daysByDate = new Map(rows.map((row) => [row.dataset.challengeDate, {
+        registrations: Number(row.cells[1].textContent.trim()),
+        activities: Number(row.cells[2].textContent.trim())
+    }]));
+    let dates = Array.from(daysByDate.keys());
+    const recentThrough = panel.dataset.challengeRecentThrough;
+    if (recentThrough) {
+        const today = Date.parse(`${recentThrough}T00:00:00Z`);
+        const dayInMs = 24 * 60 * 60 * 1000;
+        dates = Array.from({ length: 14 }, (_, index) =>
+            new Date(today - (13 - index) * dayInMs).toISOString().slice(0, 10));
+    }
+    const values = (metric) => dates.map((date) => daysByDate.get(date)?.[metric] ?? 0);
+    const labels = dates.map((date) => date.slice(5).split("-").reverse().join("/"));
+    const fullDates = dates.map((date) => date.split("-").reverse().join("/"));
     const colors = getComputedStyle(panel);
     const accent = colors.getPropertyValue("--business-accent").trim() || "#f4b120";
     const muted = colors.getPropertyValue("--business-muted").trim() || "#bdbdbd";
     const datasets = {
-        registrations: { label: "Inscrições", data: column(1), backgroundColor: "#d9d9d9", borderRadius: 3 },
-        activities: { label: "Atividades registradas", data: column(2), backgroundColor: accent, borderRadius: 3 }
+        registrations: { label: "Inscrições", data: values("registrations"), backgroundColor: "#d9d9d9", borderRadius: 3 },
+        activities: { label: "Atividades registradas", data: values("activities"), backgroundColor: accent, borderRadius: 3 }
     };
 
     try {

@@ -28,12 +28,8 @@ try {
  report.worker_status=val(response.statusCode);
  report.authenticated_dry_run=report.worker_status==200&&structKeyExists(result,'success')&&result.success&&result.data.dryRun&&result.data.sent==0;
  if(!report.authenticated_dry_run)throw(type='Teams.Operation',message='Dry-run autenticado falhou');
- env=createObject('java','java.lang.System').getenv();businessLocalConfig={};
- if(fileExists(expandPath('/config/business.local.cfm')))include '/config/business.local.cfm';
- if(structKeyExists(VARIABLES,'businessLocalConfig')&&isStruct(VARIABLES.businessLocalConfig))structAppend(businessLocalConfig,VARIABLES.businessLocalConfig,true);
- report.email_configured=(structKeyExists(env,'RR_MANDRILL_USERNAME')&&len(env['RR_MANDRILL_USERNAME'])||structKeyExists(businessLocalConfig,'mandrillUsername')&&len(businessLocalConfig.mandrillUsername))&&(structKeyExists(env,'RR_MANDRILL_PASSWORD')&&len(env['RR_MANDRILL_PASSWORD'])||structKeyExists(businessLocalConfig,'mandrillPassword')&&len(businessLocalConfig.mandrillPassword));
- report.email_configured=report.email_configured?true:false;
  report.native_transport_configured=new services.teams.EmailTransport().configured();
+ report.email_configured=report.native_transport_configured;
  staff=queryExecute("SELECT id FROM public.tb_usuarios u WHERE is_admin=true AND NOT EXISTS(SELECT 1 FROM public.tb_usuarios_gestao g WHERE g.id_usuario=u.id AND (NOT coalesce(g.ativo,true) OR coalesce(g.excluido,false))) ORDER BY id LIMIT 1",{}, {datasource='runner_dba'}).id[1];
  REQUEST.businessIdentity={id=staff};
  transaction {try {savecontent variable='rendered' {include '/administracao/teams/index.cfm';}}finally {transaction action='rollback';}}

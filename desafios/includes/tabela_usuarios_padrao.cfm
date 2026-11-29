@@ -24,7 +24,7 @@
             <td>Tel</td>
             <cfif URL.periodo NEQ "pendentes" AND VARIABLES.challengeShowsDistance><td class="text-end"><cfif VARIABLES.challengeShowsScoreColumn>Pontos<cfelse>KM</cfif></td></cfif>
             <!---td class="text-end">Última</td--->
-            <td class="text-end"><cfif VARIABLES.challengeIsCircuitPanel><cfif isDefined("VARIABLES.challengeIsBrasilGigante") AND VARIABLES.challengeIsBrasilGigante>Provas<cfelse>Etapas</cfif><cfelse>Dias</cfif></td>
+            <td class="text-end"><cfif VARIABLES.challengeIsCircuitPanel><cfif isDefined("VARIABLES.challengeIsBrasilGigante") AND VARIABLES.challengeIsBrasilGigante>Provas<cfelse>Etapas</cfif><cfelseif VARIABLES.challengeIsFoco>Dias na retomada<cfelse>Dias</cfif></td>
             <cfif URL.periodo NEQ "pendentes" AND NOT VARIABLES.challengeIsCircuitPanel><td class="text-start">Atualizar</td></cfif>
         </tr>
         <tbody>
@@ -79,6 +79,13 @@
                     <cfif VARIABLES.rowProduto CONTAINS "vip"><div class="badge bg-black me-1">V</div><cfelse><div class="badge badge-secondary me-1">N</div></cfif>
                 </cfif>
                 #VARIABLES.rowNome#
+                <cfif VARIABLES.challengeIsFoco>
+                    <span class="d-block small text-body-secondary">
+                        <cfif qStatsEvento.foco_fase_inicial AND qStatsEvento.foco_na_retomada>Fase inicial e retomada
+                        <cfelseif qStatsEvento.foco_fase_inicial>Fase inicial
+                        <cfelse>Retomada</cfif>
+                    </span>
+                </cfif>
             </td>
             <cfif URL.periodo EQ "pendentes"><td>#VARIABLES.rowEmail#</td></cfif>
             <td nowrap>
@@ -99,7 +106,8 @@
             <td class="text-end"><cfif len(trim(VARIABLES.rowDiasCorrendo))>#VARIABLES.rowDiasCorrendo#<cfif len(trim(VARIABLES.rowDiasDoAno))>/#VARIABLES.rowDiasDoAno#</cfif></cfif></td>
             <cfif URL.periodo NEQ "pendentes" AND NOT VARIABLES.challengeIsCircuitPanel>
                 <td class="text-start" nowrap>
-                    <cfif len(trim(VARIABLES.rowStravaCode)) AND len(trim(VARIABLES.challengeEventoApiToken))>
+                    <cfif len(trim(VARIABLES.rowStravaCode)) AND len(trim(VARIABLES.challengeEventoApiToken))
+                        AND (NOT VARIABLES.challengeIsFoco OR qStatsEvento.foco_na_retomada)>
                         <a target="_blank" href="https://roadrunners.run/api/strava/atualizar/?desafio=#URL.desafio#&id_usuario=#id#&token=#urlEncodedFormat(VARIABLES.challengeEventoApiToken)#&debug=true"><div class="badge bg-strava"><i class="fa fa-refresh"></i></div></a>
                         <a target="_blank" href="https://roadrunners.run/api/strava/atualizar/?desafio=#URL.desafio#&id_usuario=#id#&token=#urlEncodedFormat(VARIABLES.challengeEventoApiToken)#&debug=true&full=true"><div class="badge bg-black me-1"><i class="fa fa-refresh"></i></div></a>
                         <a target="_blank" href="https://roadrunners.run/api/strava/atualizar/?desafio=#URL.desafio#&id_usuario=#id#&token=#urlEncodedFormat(VARIABLES.challengeEventoApiToken)#&debug=true&full=promax"><div class="badge <cfif len(trim(VARIABLES.rowDataEstatisticas))>bg-secondary<cfelse>bg-black</cfif> me-1"><i class="fa fa-mobile"></i></div></a>

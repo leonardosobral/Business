@@ -1,0 +1,27 @@
+{
+  "job": {
+    "id": 28,
+    "nome": "Todo Santo Dia - Atualizar conquistas",
+    "ativo": true,
+    "last_status": null,
+    "interval_minutes": 60,
+    "last_duration_ms": null,
+    "last_http_status": null,
+    "last_run_brasilia": null,
+    "next_run_brasilia": "2026-11-28T13:14:13.859261"
+  },
+  "runs": [
+    {
+      "status": "running",
+      "duration_ms": null,
+      "http_status": null,
+      "trigger_type": "scheduled",
+      "error_message": null,
+      "id_cron_job_run": 443612,
+      "response_preview": null,
+      "started_brasilia": "2026-11-28T13:15:02.287496",
+      "finished_brasilia": null
+    }
+  ],
+  "measured_at": "2026-11-28T13:15:13.417651-03:00"
+}

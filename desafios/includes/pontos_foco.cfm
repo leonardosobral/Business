@@ -67,6 +67,7 @@
 
 <section aria-labelledby="foco-points-heading">
     <h2 class="h5 mb-2" id="foco-points-heading">Pontos na Foco Radical</h2>
+    <p class="small text-body-secondary mb-2">Envios registrados pela integração desde a retomada<cfif len(VARIABLES.focoPointSinceDay)> em <cfoutput>#encodeForHTML(VARIABLES.focoPointSinceDay)#</cfoutput></cfif>.</p>
     <div class="row g-2 mb-2">
         <cfoutput>
             <div class="col-6">
@@ -121,7 +122,7 @@
                     </cfoutput>
                 </nav>
 
-                <p class="small text-body-secondary mb-2">Cada linha corresponde a um dia de atividade. A verificação de dias sem envio cobre os últimos 30 dias.</p>
+                <p class="small text-body-secondary mb-2">Cada linha corresponde a um dia de atividade. A verificação de dias sem envio cobre os últimos 30 dias e considera inscrições confirmadas na fase atual.</p>
 
                 <cfif qFocoPendenciasLista.recordCount>
                     <div class="table-responsive" role="region" tabindex="0" aria-labelledby="foco-pending-heading">

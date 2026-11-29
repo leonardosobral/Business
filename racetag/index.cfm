@@ -17,7 +17,7 @@
     <cfinclude template="../includes/estrutura/header.cfm"/>
 
     <main style="margin-top: -55px;">
-        <div class="container px-4 py-5">
+        <div class="container-fluid px-3 px-lg-4 py-5">
             <cfinclude template="home.cfm"/>
         </div>
     </main>

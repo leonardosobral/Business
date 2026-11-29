@@ -1,0 +1,140 @@
+{
+  "run_28": {
+    "status": "success",
+    "response": "{\"STATUS\":\"ok\",\"SUCCESS\":true,\"EXECUTED\":true,\"DURATION_MS\":13437.0}",
+    "started_at_utc": "2026-11-28T16:15:02.287496",
+    "finished_at_utc": "2026-11-28T16:15:15.73717"
+  },
+  "summary": {
+    "dated_today": 0,
+    "invalid_values": 0,
+    "missing_badges": 0,
+    "present_badges": 1526,
+    "confirmed_users": 748,
+    "expected_badges": 1526,
+    "profiles_checked": 749,
+    "eligible_profiles": 590,
+    "null_activity_days": 19,
+    "users_with_profile": 748,
+    "future_activity_days": 0,
+    "missing_display_type": 0,
+    "athletes_with_invalid_strava_id": 1
+  },
+  "measured_at": "2026-11-28T13:54:32.753748-03:00",
+  "user_100057": [
+    {
+      "date": "2026-01-30",
+      "page": 51115,
+      "badge": "todosantodia_30",
+      "longest": 184,
+      "present": true,
+      "values_valid": true
+    },
+    {
+      "date": "2026-04-10",
+      "page": 51115,
+      "badge": "todosantodia_100",
+      "longest": 184,
+      "present": true,
+      "values_valid": true
+    }
+  ],
+  "by_milestone": [
+    {
+      "days": 30,
+      "eligible": 590,
+      "recorded": 590,
+      "dated_today": 0
+    },
+    {
+      "days": 100,
+      "eligible": 454,
+      "recorded": 454,
+      "dated_today": 0
+    },
+    {
+      "days": 365,
+      "eligible": 211,
+      "recorded": 211,
+      "dated_today": 0
+    },
+    {
+      "days": 500,
+      "eligible": 150,
+      "recorded": 150,
+      "dated_today": 0
+    },
+    {
+      "days": 750,
+      "eligible": 70,
+      "recorded": 70,
+      "dated_today": 0
+    },
+    {
+      "days": 1000,
+      "eligible": 50,
+      "recorded": 50,
+      "dated_today": 0
+    },
+    {
+      "days": 1500,
+      "eligible": 1,
+      "recorded": 1,
+      "dated_today": 0
+    }
+  ],
+  "public_samples": [
+    {
+      "tag": "daltoniwazaki",
+      "days": 1500,
+      "badge": "todosantodia_1500",
+      "longest": 1970,
+      "user_id": 19921,
+      "id_pagina": 17594,
+      "image_path": "badge_todosantodia_1500",
+      "data_atualizacao": "2026-01-12"
+    },
+    {
+      "tag": "adivani-gomes",
+      "days": 1000,
+      "badge": "todosantodia_1000",
+      "longest": 1003,
+      "user_id": 8282,
+      "id_pagina": 2518,
+      "image_path": "badge_todosantodia_1000",
+      "data_atualizacao": "2026-09-26"
+    },
+    {
+      "tag": "alexsandro-luiz-de-sousa",
+      "days": 1000,
+      "badge": "todosantodia_1000",
+      "longest": 1065,
+      "user_id": 167,
+      "id_pagina": 2651,
+      "image_path": "badge_todosantodia_1000",
+      "data_atualizacao": "2026-09-26"
+    },
+    {
+      "tag": "amaequipeselva",
+      "days": 1000,
+      "badge": "todosantodia_1000",
+      "longest": 1063,
+      "user_id": 6014,
+      "id_pagina": 2732,
+      "image_path": "badge_todosantodia_1000",
+      "data_atualizacao": "2026-09-30"
+    }
+  ],
+  "missing_examples": [],
+  "health": {
+    "BusyWorkers": "1",
+    "IdleWorkers": "49",
+    "ConnsTotal": "24",
+    "MemAvailable": 10000004,
+    "SwapTotal": 507900,
+    "SwapFree": 506876,
+    "load1": 0.0556640625,
+    "cpus": 2
+  },
+  "temporary_stage_removed": true
+}

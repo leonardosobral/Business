@@ -1,6 +1,6 @@
 # Gerenciador de Cron Jobs
 
-Atualizado em: 2026-10-12
+Atualizado em: 2026-11-28
 
 ## Objetivo
 
@@ -506,3 +506,39 @@ Road Runners:
 4. Criar jobs no painel `/administracao/cron-jobs/`.
 5. Configurar cron real do servidor para chamar `/cron-jobs/runner.cfm` a cada minuto.
 6. Acompanhar falhas pelo historico do proprio painel.
+
+## Todo Santo Dia — atualização horária
+
+O job **#28 — Todo Santo Dia - Atualizar conquistas**, cadastrado em 28/11/2026,
+executa `CALL public.atualiza_todosantodia()` pelo endpoint
+`POST /api/desafios/atualiza-todosantodia.cfm`.
+
+- Intervalo: 60 minutos após a conclusão anterior, seguindo a agenda UTC do
+  gerenciador e a apresentação em horário de Brasília.
+- Autenticação: Bearer com a referência existente `business_internal`.
+- Body: `{}`; `{"dryRun":true}` apenas confere existência e permissão de execução
+  da procedure, sem executá-la. Outros parâmetros são rejeitados.
+- Datasource: `runner_dba`; fuso da transação: `America/Sao_Paulo`.
+- Exclusão mútua: advisory lock transacional `941001002`; uma execução concorrente
+  recebe HTTP 409 sem chamar a procedure.
+- Limites: 90 segundos para a consulta, 2 segundos para espera de lock, 110
+  segundos no cliente HTTP e 120 segundos na requisição. Não há retry imediato.
+- Erros retornam HTTP 500 e revertem a transação; os limites e o lock são
+  liberados ao concluir ou reverter.
+
+A procedure existente foi preservada. A criação usa a migração DML idempotente
+`_codex/sql/2026-11-28_todosantodia_cron_job.sql`, inicialmente inativa para permitir
+validação autenticada antes da ativação. A implementação foi validada com oito
+casos de método, autenticação, formato do body, dry run e concorrência.
+A primeira execução automática ocorreu em 28/11/2026 às 13:15 (Brasília),
+concluiu em 13,46 segundos com HTTP 200 e `EXECUTED=true`; a próxima foi
+agendada para 14:15. Após a execução, os quatro sites responderam HTTP 200,
+com 5 workers ocupados e 45 livres. Os ambientes temporários de teste e
+verificação foram removidos e os processos auxiliares encerrados.
+
+Backup/recibo de implantação no servidor:
+`/var/backups/business-todosantodia-20261128-0btohc6g/`.
+Para interromper a rotina, desativar o job #28 no painel; `disable-job.sql` no
+backup faz a mesma alteração condicionada ao ID e endpoint. O endpoint foi
+adicionado nesta publicação: só removê-lo após desativar o job e conferir seu
+hash no manifesto. Nenhum outro job ou procedure foi alterado.
