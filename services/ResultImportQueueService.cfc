@@ -38,6 +38,40 @@ component output="false" {
             AND provenance.site='RH' AND provenance.log_item_id=CAST(" & arguments.rowAlias & ".public_id AS text))";
     }
 
+    // Only the internal-admin, CSRF-protected POST handler calls this method.
+    public boolean function setAwaitingData(required string submissionId, required numeric actorId, required boolean awaiting) {
+        if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)
+            OR arguments.actorId LTE 0 OR arguments.actorId NEQ int(arguments.actorId)) return false;
+
+        var expectedStatus=arguments.awaiting ? "pendente" : "aguardando_dados";
+        var initial=submission(arguments.submissionId,true,0);
+        if (!initial.recordcount OR initial.queue_status[1] NEQ expectedStatus
+            OR compareNoCase(trim(initial.cod_timer[1]),"racezone") NEQ 0) return false;
+
+        var params=scopeParams(true,0);
+        params.event_group={value=initial.event_group[1],cfsqltype="cf_sql_varchar"};
+        params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
+        params.expected_status={value=expectedStatus,cfsqltype="cf_sql_varchar"};
+        params.awaiting={value=arguments.awaiting,cfsqltype="cf_sql_bit"};
+        params.log_item={value=arguments.awaiting ? "result_import_awaiting_data" : "result_import_resume_data",cfsqltype="cf_sql_varchar"};
+        params.actor={value="actor_id:" & arguments.actorId,cfsqltype="cf_sql_varchar"};
+        var changed=false;
+        transaction isolation="read_committed" {
+            queryExecute("SET LOCAL lock_timeout='3s'");
+            queryExecute("SELECT pg_advisory_xact_lock(20260914,hashtext(:event_group))",{event_group=params.event_group});
+            // Recheck the latest visible submission and its state after locking.
+            // Concurrent link, import and discard actions use the same lock.
+            var decision=queryExecute(representativeSql() & " INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
+                SELECT :log_item,event_group,:actor,'RH' FROM representatives
+                WHERE event_group=:event_group AND public_id=CAST(:submission_id AS uuid)
+                    AND queue_status=:expected_status AND lower(trim(cod_timer))='racezone'
+                    AND (NOT :awaiting OR (NOT event_active AND saved_link_event_id IS NULL AND suggested_event_id IS NULL))
+                RETURNING id_log",params,{timeout=10});
+            changed=decision.recordcount EQ 1;
+        }
+        return changed;
+    }
+
     // This method is only called by the internal-admin, CSRF-protected POST handlers.
     public struct function saveManualLink(required string submissionId, required numeric eventId, required numeric previousEventId, required numeric actorId) {
         if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)
@@ -625,6 +659,7 @@ component output="false" {
         var suggestionGroupsSql = rankSuggestions ? ", coalesce(CAST(jsonb_agg(event_group) FILTER(WHERE queue_status='pendente' AND NOT event_active) AS text),'[]') AS suggestion_groups" : "";
         var result={};
         result.summary=queryExecute(summaryBase & " SELECT count(*) AS total, count(*) FILTER(WHERE queue_status='pendente') AS pendentes,
+            count(*) FILTER(WHERE queue_status='aguardando_dados') AS aguardando_dados,
             count(*) FILTER(WHERE queue_status='pendente' AND event_active) AS pendentes_com_vinculo, " & retryCountSql & " AS falhas_reprocessaveis,
             " & pendingBatchCountSql & " AS pendentes_para_lote, " & reviewCountSql & " AS pendentes_revisao, " & blockedCountSql & " AS pendentes_bloqueados,
             " & visibleCountSql & " AS visible_total, (SELECT timer_options FROM filter_options) AS timer_options,

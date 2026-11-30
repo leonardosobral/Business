@@ -59,7 +59,7 @@
 <cfset VARIABLES.resultImportQueueCsrf = SESSION.resultImportQueueCsrf/>
 
 <!--- Only explicit suggestion/preview requests read provider metadata. --->
-<cfif listFindNoCase("buscar_vinculo,salvar_vinculo,sugerir_vinculo,preparar_evento_expresso,buscar_municipio_expresso,criar_evento_expresso", FORM.result_import_queue_action)>
+<cfif listFindNoCase("buscar_vinculo,salvar_vinculo,sugerir_vinculo,preparar_evento_expresso,buscar_municipio_expresso,criar_evento_expresso,aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
     <cfset VARIABLES.resultImportLinkHttp = 200/>
     <cfset VARIABLES.resultImportLinkResponse = {status="ok"}/>
     <cfif compareNoCase(CGI.request_method, "POST") NEQ 0>
@@ -72,7 +72,24 @@
         <cfset VARIABLES.resultImportLinkResponse = {status="forbidden",error="Vínculo indisponível. Recarregue a fila e confira seu acesso."}/>
     <cfelse>
         <cftry>
-            <cfif compareNoCase(FORM.result_import_queue_action, "buscar_vinculo") EQ 0>
+            <cfif listFindNoCase("aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
+                <cfset VARIABLES.resultImportHoldId = isSimpleValue(FORM.submission_id) ? lCase(trim(FORM.submission_id & "")) : ""/>
+                <cfset VARIABLES.resultImportAwaitingData = compareNoCase(FORM.result_import_queue_action,"aguardar_dados") EQ 0/>
+                <cfif NOT reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",VARIABLES.resultImportHoldId)>
+                    <cfset VARIABLES.resultImportLinkHttp = 400/>
+                    <cfset VARIABLES.resultImportLinkResponse = {status="invalid_request",error="Selecione uma submissão válida."}/>
+                <cfelse>
+                    <cfset VARIABLES.resultImportHoldService = new services.ResultImportQueueService()/>
+                    <cfif VARIABLES.resultImportHoldService.setAwaitingData(VARIABLES.resultImportHoldId,VARIABLES.resultImportLinkActor,VARIABLES.resultImportAwaitingData)>
+                        <cfset VARIABLES.resultImportLinkResponse = VARIABLES.resultImportAwaitingData
+                            ? {status="awaiting_data",message="Prova movida para Aguardando dados. Os envios foram preservados."}
+                            : {status="resumed_data",message="Prova devolvida para Pendentes."}/>
+                    <cfelse>
+                        <cfset VARIABLES.resultImportLinkHttp = 409/>
+                        <cfset VARIABLES.resultImportLinkResponse = {status="unavailable",error="A prova mudou de estado ou recebeu um envio mais recente. Atualize a fila e tente novamente."}/>
+                    </cfif>
+                </cfif>
+            <cfelseif compareNoCase(FORM.result_import_queue_action, "buscar_vinculo") EQ 0>
                 <cfset VARIABLES.resultImportLinkTerm = trim(FORM.search & "")/>
                 <cfset VARIABLES.resultImportLinkResponse.events = []/>
                 <cfif len(VARIABLES.resultImportLinkTerm) GT 100>
@@ -222,7 +239,7 @@
     <cfabort/>
 </cfif>
 
-<cfif NOT listFindNoCase("pendente,processando,processado,falhou,cancelado,arquivado", VARIABLES.resultImportStatus)>
+<cfif NOT listFindNoCase("pendente,aguardando_dados,processando,processado,falhou,cancelado,arquivado", VARIABLES.resultImportStatus)>
     <cfset VARIABLES.resultImportStatus = ""/>
 </cfif>
 <cfif NOT listFindNoCase("extraoficial,final,atualizacao", VARIABLES.resultImportPublicationStatus)>

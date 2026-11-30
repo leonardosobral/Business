@@ -47,6 +47,15 @@ WITH scoped_imports AS MATERIALIZED (
     FROM source_urls s JOIN catalog_urls c ON c.url_key=s.url_key GROUP BY s.event_group
 ), group_counts AS (
     SELECT event_group, count(*) AS group_total FROM identified_imports GROUP BY event_group
+), group_data_review AS (
+    -- Operator decisions apply across webhooks from the same origin. They do
+    -- not change the persisted processing status exposed by the submit API.
+    SELECT DISTINCT ON (l.log_item_id) l.log_item_id AS event_group,
+           l.log_item='result_import_awaiting_data' AS awaiting_data
+    FROM public.tb_log l
+    WHERE l.site='RH' AND l.log_item IN ('result_import_awaiting_data','result_import_resume_data')
+      AND l.log_item_id ~ '^[0-9a-f]{32}$'
+    ORDER BY l.log_item_id, l.id_log DESC
 ), resolved_imports AS (
     SELECT i.*, CAST(i.public_id AS text) AS submission_id, c.superseding_id, c.superseding_submission_id,
            c.last_processed_at, c.superseding_received, g.group_total, saved.id_evento AS saved_link_event_id,
@@ -54,7 +63,9 @@ WITH scoped_imports AS MATERIALIZED (
            CASE WHEN i.status_processamento='cancelado' AND i.erro_codigo='superseded' THEN 'arquivado'
                 WHEN i.status_processamento IN ('pendente','falhou')
                      AND (i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id)
-                     THEN 'arquivado' ELSE i.status_processamento END AS queue_status,
+                     THEN 'arquivado'
+                WHEN i.status_processamento='pendente' AND review.awaiting_data THEN 'aguardando_dados'
+                ELSE i.status_processamento END AS queue_status,
            CASE WHEN saved.id_evento IS NOT NULL AND i.status_processamento IN ('pendente','falhou')
                     AND NOT coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false)
                     THEN saved.id_evento
@@ -73,6 +84,7 @@ WITH scoped_imports AS MATERIALIZED (
     LEFT JOIN historical_links h USING(event_group)
     LEFT JOIN url_links u USING(event_group)
     LEFT JOIN public.tb_resultados_importacoes_vinculos saved USING(event_group)
+    LEFT JOIN group_data_review review USING(event_group)
     JOIN group_counts g USING(event_group)
 ), result_import_context AS (
     SELECT r.*, e.nome_evento, e.tag AS event_tag, e.cidade AS event_city,

@@ -282,6 +282,96 @@ reviewFilters=duplicate(filters);
 reviewFilters.search="";
 reviewFilters.page=1;
 reviewFilters.link="revisao";
+transaction {
+    holdOlder="00000000-0000-4000-8000-000000001660";
+    holdCurrent="00000000-0000-4000-8000-000000001661";
+    holdOtherTenant="00000000-0000-4000-8000-000000001662";
+    holdNewer="00000000-0000-4000-8000-000000001663";
+    holdTechnical="https://resultados.racetag.com.br/fixture/data/HoldReview/event.json";
+    holdPublic="https://resultados.racetag.com.br/fixture/" & chr(35) & "/fixture-hold-review";
+    holdURLs={technical={value=holdTechnical,cfsqltype="cf_sql_varchar"},public_url={value=holdPublic,cfsqltype="cf_sql_varchar"}};
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,external_account_id,url_resultado,url_resultado_publica,data_recebimento,data_atualizacao,
+         open_results_enabled,tentativas,erro_codigo,erro_detalhe)
+        SELECT number,CAST(uuid AS uuid),client,account,:technical,:public_url,now()+seconds*interval '1 second',now(),
+               enabled,attempts,code,details
+        FROM (VALUES
+            (1660,'00000000-0000-4000-8000-000000001660','fixture-timer',NULL,1,true,0,CAST(NULL AS text),CAST(NULL AS text)),
+            (1661,'00000000-0000-4000-8000-000000001661','fixture-timer',NULL,2,false,2,'upstream_evidence','Original upstream diagnostic'),
+            (1662,'00000000-0000-4000-8000-000000001662','fixture-timer','other-team',2,true,0,NULL,NULL)
+        ) source_data(number,uuid,client,account,seconds,enabled,attempts,code,details)",holdURLs);
+
+    beforeHold=queue.submission(holdCurrent,false,20);
+    holdGroup=beforeHold.event_group[1];
+    holdPredicates={group_id={value=holdGroup,cfsqltype="cf_sql_varchar"}};
+    holdFilters=duplicate(reviewFilters);
+    holdFilters.search="fixture-hold-review";
+    holdFilters.link="sem";
+    check(queue.queue(holdFilters,false,20).total EQ 1 AND beforeHold.queue_status[1] EQ "pendente",
+        "The eligible unlinked source starts as one operational pending event");
+    queryExecute("INSERT INTO tb_log(log_item,log_item_id,log_user,site)
+        VALUES ('result_import_awaiting_data',:group_id,'wrong-site','API'),('unrelated_action',:group_id,'wrong-action','RH')",holdPredicates);
+    check(queue.submission(holdCurrent,false,20).queue_status[1] EQ "pendente",
+        "Unrelated actions and records outside the trusted Business log site do not pause a group");
+    check(!queue.setAwaitingData(holdOlder,123,true) AND !queue.setAwaitingData(holdCurrent,0,true)
+        AND !queue.setAwaitingData(newSubmission,123,true) AND !queue.setAwaitingData(holdCurrent,123,false),
+        "A stale submission, missing operator or already-linked event cannot be placed on hold; only a valid hold can be reopened");
+    check(queue.setAwaitingData(holdCurrent,123,true),"The operator explicitly sets the unlinked event aside for missing data");
+    queue.setAwaitingData(holdCurrent,123,true);
+    check(queryExecute("SELECT count(*) AS n FROM tb_log
+        WHERE log_item='result_import_awaiting_data' AND log_item_id=:group_id AND site='RH'",holdPredicates).n[1] EQ 1,
+        "Repeating the request does not append duplicate Business hold decisions");
+    holdPending=queue.queue(holdFilters,false,20);
+    check(holdPending.total EQ 0 AND holdPending.rows.recordCount EQ 0 AND holdPending.summary.pendentes[1] EQ 0
+        AND holdPending.summary.aguardando_dados[1] EQ 1,
+        "An event awaiting data leaves Sem vínculo and the pending counts but remains counted separately");
+    holdFilters.link="";
+    check(queue.queue(holdFilters,false,20).total EQ 0 AND queue.submission(holdOtherTenant,true,0).queue_status[1] EQ "pendente",
+        "The hold also leaves all pending and does not spill to another external account on the same URL");
+    holdFilters.status="aguardando_dados";
+    holdView=queue.queue(holdFilters,false,20);
+    check(holdView.total EQ 1 AND holdView.rows.recordCount EQ 1 AND holdView.rows.submission_id[1] EQ holdCurrent
+        AND holdView.rows.queue_status[1] EQ "aguardando_dados" AND queue.queue(holdFilters,false,99).total EQ 0,
+        "Aguardando dados displays the latest held submission once and respects account visibility");
+    holdHistory=duplicate(holdFilters);
+    holdHistory.status="";
+    holdHistory.event_group=holdGroup;
+    check(queue.queue(holdHistory,false,20).rows.recordCount EQ 2,
+        "Setting a group aside preserves the full history and both submitted records");
+    duringHold=queue.submission(holdCurrent,false,20);
+    check(duringHold.status_processamento[1] EQ "pendente" AND duringHold.tentativas[1] EQ 2
+        AND duringHold.erro_codigo[1] EQ "upstream_evidence" AND duringHold.erro_detalhe[1] EQ "Original upstream diagnostic"
+        AND duringHold.data_atualizacao[1] EQ beforeHold.data_atualizacao[1] AND !duringHold.open_results_enabled[1],
+        "The internal hold preserves the submitted processing status, diagnostics, attempts, timestamp and authorization hint");
+
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        VALUES (1663,CAST(:uuid AS uuid),'fixture-timer',:technical,:public_url,now()+interval '1 minute')",
+        {uuid={value=holdNewer,cfsqltype="cf_sql_varchar"},technical=holdURLs.technical,public_url=holdURLs.public_url});
+    holdView=queue.queue(holdFilters,false,20);
+    check(holdView.total EQ 1 AND holdView.rows.submission_id[1] EQ holdNewer AND holdView.rows.group_total[1] EQ 3
+        AND !queue.setAwaitingData(holdCurrent,123,false),
+        "A new webhook in the same group inherits the hold, and a stale page cannot reopen the superseded submission");
+    queryExecute("INSERT INTO tb_evento_corridas (id_evento,nome_evento,tag,url_wiclax,data_inicial,data_final)
+        VALUES (1664,'Synthetic Research Hold','fixture-research-hold',:technical,'2026-11-28','2026-11-28')",{technical=holdURLs.technical});
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado='https://resultados.racetag.com.br/fixture/data/OtherReview/event.json'
+        WHERE id_resultado_importacao=1662");
+    queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='cancelado' WHERE id_resultado_importacao IN (11,12)");
+    holdBatch=duplicate(holdFilters);
+    holdBatch.status="pendente";
+    holdBatch.link="com";
+    check(queue.submission(holdNewer,false,20).suggested_event_id[1] EQ 1664
+        AND !queue.processingCandidate(holdNewer,false,20).recordcount AND !arrayLen(queue.batchCandidates(holdBatch,false,20))
+        AND queue.scheduledCandidate() EQ "" AND engine.processScheduled(holdNewer).status EQ "ignorado",
+        "Even if the catalogue now identifies the event, review hold takes precedence over eligibility or provider authorization");
+    check(queue.setAwaitingData(holdNewer,123,false),"The operator can explicitly return the held group to the pending queue");
+    check(queue.queue(holdFilters,false,20).total EQ 0 AND queue.queue(holdBatch,false,20).total EQ 1
+        AND arrayToList(queue.batchCandidates(holdBatch,false,20)) EQ holdNewer AND queue.scheduledCandidate() EQ holdNewer
+        AND queryExecute("SELECT count(*) AS n FROM tb_log
+             WHERE log_item='result_import_resume_data' AND log_item_id=:group_id AND site='RH'",holdPredicates).n[1] EQ 1,
+        "The newest submission becomes eligible after reopening without changing the hold history");
+    transaction action="rollback";
+}
 function expectReview(required string expectedReason) {
     var view=queue.queue(reviewFilters,true,0);
     var expectedCount=len(arguments.expectedReason) ? 1 : 0;
@@ -435,7 +525,7 @@ transaction {
         key=prefix & row.event_group[1];
         arrayAppend(keys,key);
         seedEntry={status=seed.state,events=[],externalLabel="Synthetic fixture"};
-        if (seed.state EQ "insufficient") seedEntry.metadataRevision="20261129-sp";
+        if (seed.state EQ "insufficient") seedEntry.metadataRevision="20261129-place";
         cachePut(key,seedEntry,createTimeSpan(0,0,5,0));
     }
     firstSuggestions=queue.queue(suggestionFilters,true,0,true);
@@ -944,7 +1034,9 @@ check(arrayLen(nearCity) EQ 1 AND nearCity[1].cityId EQ 4205407 AND nearCity[1].
     AND arrayLen(queue.expressCityChoices("pr","florianopolis")) EQ 0,
     "Express municipality search is accent-insensitive and restricted by chosen UF");
 queryExecute("INSERT INTO public.tb_cidades(cod_cidade,nome_cidade,uf) VALUES
-    (2507507,'João Pessoa','PB'),(2509917,'João Pessoa do Vale','PB'),(2509933,'Aaa','PB'),(3500709,'Agudos','SP')");
+    (2507507,'João Pessoa','PB'),(2509917,'João Pessoa do Vale','PB'),(2509933,'Aaa','PB'),(3500709,'Agudos','SP'),
+    (3551909,'Taciba','SP'),(1506807,'Santarém','PA'),(3550308,'São Paulo','SP'),(3144805,'Nova Lima','MG'),
+    (2508604,'Lucena','PB'),(2512903,'Rio Tinto','PB'),(4123501,'Santa Helena','PR'),(4215554,'Santa Helena','SC')");
 spExpressCities=queue.expressCityChoices("sp","AGUDOS");
 check(arrayLen(spExpressCities) EQ 1 AND spExpressCities[1].cityId EQ 3500709 AND spExpressCities[1].label EQ "Agudos/SP"
     AND !arrayLen(queue.expressCityChoices("PR","Agudos")),"The express municipality search accepts SP without crossing state boundaries");
@@ -963,6 +1055,46 @@ for (spProviderPlace in ["Agudos - SP","Agudos/SP","Agudos (SP)","Agudos sp","Ag
     check(spDraft.status EQ "ready" AND spDraft.draft.city EQ "Agudos" AND spDraft.draft.uf EQ "SP" AND spDraft.draft.cityId EQ 3500709,
         "The RaceTag express draft resolves the canonical São Paulo municipality for " & spProviderPlace);
 }
+// The provider may use spaces, full UF names and descriptive venue prefixes.
+for (expressLocationCase in [
+        {place="Taciba SP",city="Taciba",uf="SP",id=3551909},
+        {place="Taciba" & chr(160) & "SP",city="Taciba",uf="SP",id=3551909},
+        {place="SANTARÉM-PARÁ",city="Santarém",uf="PA",id=1506807},
+        {place="Santarem — Para",city="Santarém",uf="PA",id=1506807},
+        {place="São Paulo",city="São Paulo",uf="SP",id=3550308},
+        {place="São Paulo São Paulo",city="São Paulo",uf="SP",id=3550308},
+        {place="ETAPA MACACOS - NOVA LIMA",city="Nova Lima",uf="MG",id=3144805}
+]) {
+    spCatalogue.items[hash("EXPRESS","SHA-256")].place=expressLocationCase.place;
+    cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
+    expressLocationDraft=spPreviewService.prepareExpressEvent(expressSource);
+    check(expressLocationDraft.status EQ "ready" AND expressLocationDraft.draft.city EQ expressLocationCase.city
+        AND expressLocationDraft.draft.uf EQ expressLocationCase.uf AND expressLocationDraft.draft.cityId EQ expressLocationCase.id,
+        "The RaceTag express draft resolves the correct municipality for " & expressLocationCase.place);
+}
+for (expressAmbiguousPlace in ["Lucena - Rio Tinto","Santa Helena","Santarém-Acre"]) {
+    spCatalogue.items[hash("EXPRESS","SHA-256")].place=expressAmbiguousPlace;
+    cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
+    expressLocationDraft=spPreviewService.prepareExpressEvent(expressSource);
+    check(expressLocationDraft.status EQ "ready" AND expressLocationDraft.draft.cityId EQ 0,
+        "The RaceTag express draft does not guess a municipality for " & expressAmbiguousPlace);
+}
+expressStates={AC="Acre",AL="Alagoas",AP="Amapá",AM="Amazonas",BA="Bahia",CE="Ceará",DF="Distrito Federal",ES="Espírito Santo",
+    GO="Goiás",MA="Maranhão",MT="Mato Grosso",MS="Mato Grosso do Sul",MG="Minas Gerais",PA="Pará",PB="Paraíba",PR="Paraná",
+    PE="Pernambuco",PI="Piauí",RJ="Rio de Janeiro",RN="Rio Grande do Norte",RS="Rio Grande do Sul",RO="Rondônia",RR="Roraima",
+    SC="Santa Catarina",SE="Sergipe",SP="São Paulo",TO="Tocantins"};
+expressFixtureCityId=9900000;
+for (expressUf in expressStates) {
+    expressFixtureCityId++;
+    queryExecute("INSERT INTO public.tb_cidades (cod_cidade,nome_cidade,uf) VALUES (:id,'Cidade do Ensaio',:uf)",{
+        id={value=expressFixtureCityId,cfsqltype="cf_sql_integer"},uf={value=expressUf,cfsqltype="cf_sql_varchar"}});
+    spCatalogue.items[hash("EXPRESS","SHA-256")].place="Cidade do Ensaio, " & expressStates[expressUf];
+    cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
+    expressLocationDraft=spPreviewService.prepareExpressEvent(expressSource);
+    check(expressLocationDraft.status EQ "ready" AND expressLocationDraft.draft.city EQ "Cidade do Ensaio"
+        AND expressLocationDraft.draft.uf EQ expressUf AND expressLocationDraft.draft.cityId EQ expressFixtureCityId,
+        "Every Brazilian UF name resolves to its exact code, including " & expressStates[expressUf]);
+}
 spSuggestionGroup=queue.submission(expressSource,true,0).event_group[1];
 spSuggestionCacheKey=spPreviewCachePrefix & "group-v2-" & spSuggestionGroup;
 spCatalogue.items[hash("EXPRESS","SHA-256")].place="Agudos - SP";
@@ -978,15 +1110,23 @@ check(spPreviewService.cachedFor(spSuggestionGroup).status EQ "not_checked",
 spReanalysis=spPreviewService.analyze(expressSource);
 spCachedReanalysis=spPreviewService.cachedFor(spSuggestionGroup);
 check(spReanalysis.status EQ "no_match" AND spCachedReanalysis.status EQ "no_match"
-    AND spCachedReanalysis.metadataRevision EQ "20261129-sp",
+    AND spCachedReanalysis.metadataRevision EQ "20261129-place",
     "The next analysis replaces the stale Agudos/SP decision with a revisioned no-match decision");
 cacheRemove(spSuggestionCacheKey);
 spCatalogue.items[hash("EXPRESS","SHA-256")].place="";
 cachePut(spCatalogueKey,spCatalogue,createTimeSpan(0,0,5,0));
 spCurrentInsufficient=spPreviewService.analyze(expressSource);
-check(spCurrentInsufficient.status EQ "insufficient" AND spCurrentInsufficient.metadataRevision EQ "20261129-sp"
+check(spCurrentInsufficient.status EQ "insufficient" AND spCurrentInsufficient.metadataRevision EQ "20261129-place"
     AND spPreviewService.cachedFor(spSuggestionGroup).status EQ "insufficient",
     "A genuinely incomplete provider event is still classified and cached as insufficient after the fix");
+for (emptyCatalogueOk in [true,false]) {
+    cachePut(spCatalogueKey,{ok=emptyCatalogueOk,items={}},createTimeSpan(0,0,5,0));
+    emptyExpressDraft=spPreviewService.prepareExpressEvent(expressSource);
+    check(emptyExpressDraft.status EQ "ready" AND !emptyExpressDraft.draft.metadataAvailable
+        AND emptyExpressDraft.draft.name EQ "" AND emptyExpressDraft.draft.startDate EQ "" AND emptyExpressDraft.draft.cityId EQ 0
+        AND emptyExpressDraft.draft.publicUrl EQ trustedExpressPublic,
+        "An already approved submission can start an editable express draft without cached source metadata");
+}
 cacheRemove(spSuggestionCacheKey);
 cacheRemove(spCatalogueKey);
 cacheRemove(spRoutesKey);

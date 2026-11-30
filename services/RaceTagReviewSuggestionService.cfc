@@ -2,7 +2,13 @@ component output="false" {
     variables.prefix="business-racetag-review-v2-" & hash(getApplicationMetadata().name ?: "business","SHA-256") & "-";
     // Invalidate older decisions without evicting reusable provider metadata.
     variables.groupPrefix=variables.prefix & "group-v2-";
-    variables.metadataRevision="20261129-sp";
+    variables.metadataRevision="20261129-place";
+    variables.placeStateCodes="AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,MG,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SE,SP,TO";
+    variables.placeStateNames={acre="AC",alagoas="AL",amapa="AP",amazonas="AM",bahia="BA",ceara="CE",
+        "distrito federal"="DF","espirito santo"="ES",goias="GO",maranhao="MA","mato grosso"="MT",
+        "mato grosso do sul"="MS","minas gerais"="MG",para="PA",paraiba="PB",parana="PR",pernambuco="PE",
+        piaui="PI","rio de janeiro"="RJ","rio grande do norte"="RN","rio grande do sul"="RS",
+        rondonia="RO",roraima="RR","santa catarina"="SC",sergipe="SE","sao paulo"="SP",tocantins="TO"};
 
     // Suggestions are advisory: no update to a submission, link, or importer.
     public struct function cachedFor(required string eventGroup) {
@@ -65,7 +71,10 @@ component output="false" {
         var catalogue=readCatalogue(context.catalogueUrl);
         var lookup=hash(context.source.eventId,"SHA-256");
         if (!catalogue.ok OR !structKeyExists(catalogue.items,lookup) OR structIsEmpty(catalogue.items[lookup])) {
-            return {status="unavailable",draft={}};
+            // The operator may still enter the fields manually. Source validation and
+            // the duplicate check remain mandatory when the draft is submitted.
+            return {status="ready",draft={name="",startDate="",endDate="",city="",cityId=0,uf="",organizer="",
+                routes=[],publicUrl=context.publicUrl,metadataAvailable=false}};
         }
         var event=catalogue.items[lookup];
         var start=parseDay(textField(event,"startDate",32));
@@ -78,7 +87,7 @@ component output="false" {
             startDate=isDate(start) ? dateFormat(start,"yyyy-mm-dd") : "",
             endDate=isDate(finish) ? dateFormat(finish,"yyyy-mm-dd") : "",
             city=location.city,cityId=location.cityId,uf=location.state,
-            organizer=textField(event,"organizer",256),routes=previewRoutes(context.source),publicUrl=context.publicUrl
+            organizer=textField(event,"organizer",256),routes=previewRoutes(context.source),publicUrl=context.publicUrl,metadataAvailable=true
         }};
     }
 
@@ -192,42 +201,95 @@ component output="false" {
         return result;
     }
 
+    private string function foldedPlace(required string value) {
+        var normalized=createObject("java","java.text.Normalizer").normalize(lCase(arguments.value),
+            createObject("java","java.text.Normalizer$Form").valueOf("NFD"));
+        var plain=createObject("java","java.lang.String").init(normalized).replaceAll("\p{M}+","");
+        return trim(reReplace(plain,"[^a-z0-9]+"," ","all"));
+    }
+
+    private struct function placeStateSuffix(required string value) {
+        var text=right(arguments.value,1) EQ ")" ? trim(left(arguments.value,len(arguments.value)-1)) : arguments.value;
+        var match={};
+        var separators=" /,(-";
+        // The official UF names all fit here. Try suffixes longest last, without
+        // folding the original city name or accepting embedded substrings.
+        for (var boundary=len(text)-1;boundary GT 1 AND len(text)-boundary LTE 30;boundary--) {
+            if (!find(mid(text,boundary,1),separators)) continue;
+            var suffix=foldedPlace(mid(text,boundary+1,len(text)-boundary));
+            var named=structKeyExists(variables.placeStateNames,suffix);
+            var state=named ? variables.placeStateNames[suffix] : uCase(suffix);
+            if (!listFind(variables.placeStateCodes,state)) continue;
+            var cut=boundary;
+            var punctuation=false;
+            while (cut GT 0 AND find(mid(text,cut,1),separators)) {
+                if (mid(text,cut,1) NEQ " ") punctuation=true;
+                cut--;
+            }
+            if (cut GT 0) match={city=left(text,cut),state=state,named=named,punctuation=punctuation};
+        }
+        return match;
+    }
+
+    private query function placeCityMatches(required array names, string state="") {
+        return queryExecute("WITH keys AS (
+            SELECT DISTINCT regexp_replace(lower(public.unaccent(value)), '[^a-z0-9]+', '', 'g') AS city_key
+            FROM jsonb_array_elements_text(CAST(:names AS jsonb))
+        ) SELECT DISTINCT c.cod_cidade,c.nome_cidade,upper(trim(c.uf)) AS uf,k.city_key
+          FROM public.tb_cidades c JOIN keys k
+            ON regexp_replace(lower(public.unaccent(c.nome_cidade)), '[^a-z0-9]+', '', 'g')=k.city_key
+          WHERE k.city_key<>'' AND (:uf='' OR upper(trim(c.uf))=:uf)",{
+              names={value=serializeJSON(arguments.names),cfsqltype="cf_sql_varchar"},
+              uf={value=arguments.state,cfsqltype="cf_sql_varchar"}
+          },{timeout=3});
+    }
+
+    private struct function exactPlace(required string city, required query matches, required boolean resolveId) {
+        var result={city=arguments.city,state="",cityId=0};
+        var states={};
+        for (var row in arguments.matches) states[row.uf]=true;
+        if (structCount(states) EQ 1 AND listFind(variables.placeStateCodes,arguments.matches.uf[1])) {
+            result.state=arguments.matches.uf[1];
+            if (arguments.resolveId AND arguments.matches.recordcount EQ 1) {
+                result.city=arguments.matches.nome_cidade[1];
+                result.cityId=arguments.matches.cod_cidade[1];
+            }
+        }
+        return result;
+    }
+
     private struct function resolvePlace(required string place, boolean resolveId=false) {
-        var city=trim(arguments.place);
-        var state="";
-        var states="AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,MG,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SE,SP,TO";
+        // Use Java's regexp engine for Unicode spaces and dashes on both CF runtimes.
+        var city=createObject("java","java.lang.String").init(arguments.place).replaceAll("[\p{Z}\s]+"," ");
+        city=trim(createObject("java","java.lang.String").init(city).replaceAll("[\p{Pd}\u2212]","-"));
         if (!len(city)) return {city="",cityId=0,state=""};
-        var locationText=right(city,1) EQ ")" ? left(city,len(city)-1) : city;
-        var suffix=len(locationText) GT 2 ? uCase(right(locationText,2)) : "";
-        var beforeSuffix=len(suffix) ? left(locationText,len(locationText)-2) : "";
-        // RaceTag providers use 'Cidade - UF', 'Cidade/UF', 'Cidade (UF)' and 'Cidade UF'.
-        if (listFind(states,suffix) AND len(beforeSuffix) AND find(right(beforeSuffix,1)," /,(-")) {
-            while (len(beforeSuffix) AND find(right(beforeSuffix,1)," /,(-")) {
-                beforeSuffix=left(beforeSuffix,len(beforeSuffix)-1);
-            }
-            city=trim(beforeSuffix);
-            state=suffix;
-        } else {
-            var inferred=queryExecute("SELECT min(uf) AS uf FROM public.tb_cidades
-                WHERE regexp_replace(lower(public.unaccent(nome_cidade)), '[^a-z0-9]+', '', 'g') =
-                      regexp_replace(lower(public.unaccent(CAST(:city AS text))), '[^a-z0-9]+', '', 'g')
-                HAVING count(DISTINCT uf)=1",{city={value=city,cfsqltype="cf_sql_varchar"}},{timeout=3});
-            if (inferred.recordcount) state=trim(inferred.uf[1]);
+        var suffix=placeStateSuffix(city);
+        var state=structIsEmpty(suffix) ? "" : suffix.state;
+
+        // A full state name may actually belong to the municipality name: e.g.
+        // Conceição do Pará/MG or Bom Jesus do Tocantins in more than one UF.
+        if (!len(state) OR (suffix.named AND !suffix.punctuation)) {
+            var whole=placeCityMatches([city]);
+            if (whole.recordcount) return exactPlace(city,whole,arguments.resolveId);
         }
-        if (!listFind(states,state)) state="";
-        var cityId=0;
-        if (arguments.resolveId AND len(city) AND len(state)) {
-            var matches=queryExecute("SELECT cod_cidade,nome_cidade FROM public.tb_cidades WHERE uf=:uf
-                AND regexp_replace(lower(public.unaccent(nome_cidade)), '[^a-z0-9]+', '', 'g') =
-                    regexp_replace(lower(public.unaccent(CAST(:city AS text))), '[^a-z0-9]+', '', 'g') LIMIT 2",{
-                    city={value=city,cfsqltype="cf_sql_varchar"},uf={value=state,cfsqltype="cf_sql_varchar"}
-                },{timeout=3});
-            if (matches.recordcount EQ 1) {
-                cityId=matches.cod_cidade[1];
-                city=matches.nome_cidade[1];
+        if (len(state)) city=suffix.city;
+
+        // Providers sometimes send a stage label before the city. Consider only
+        // explicitly delimited components and accept a verified, unique last city.
+        var pieces=listToArray(reReplace(city,"\s+-\s*|\s*-\s+|[,/()]","|","all"),"|");
+        if (len(state) AND (arguments.resolveId OR arrayLen(pieces) GT 1)) {
+            var direct=placeCityMatches([city],state);
+            if (direct.recordcount) return exactPlace(city,direct,arguments.resolveId);
+        }
+        if (arrayLen(pieces) GTE 2 AND arrayLen(pieces) LTE 8) {
+            var related=placeCityMatches(pieces);
+            var last=trim(pieces[arrayLen(pieces)]);
+            if (related.recordcount EQ 1 AND related.city_key[1] EQ replace(foldedPlace(last)," ","","all")
+                AND (!len(state) OR state EQ related.uf[1])) {
+                return exactPlace(related.nome_cidade[1],related,arguments.resolveId);
             }
         }
-        return {city=city,cityId=cityId,state=state};
+        return {city=city,cityId=0,state=state};
     }
 
     private string function textField(required struct data, required string field, required numeric limit) {

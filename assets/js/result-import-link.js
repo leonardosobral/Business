@@ -10,6 +10,7 @@
     var choice = dialog.querySelector("[data-result-import-link-choice]");
     var choiceLabel = dialog.querySelector("[data-result-import-link-choice-label]");
     var create = dialog.querySelector("[data-result-import-link-create]");
+    var awaitingData = dialog.querySelector("[data-result-import-awaiting-data]");
     var picker = dialog.querySelector("[data-result-import-link-picker]");
     var title = dialog.querySelector("[data-result-import-link-title]");
     var linkHelp = dialog.querySelector("[data-result-import-link-help]");
@@ -48,6 +49,8 @@
     var searchRequest = null;
     var saving = false;
     var expressMode = false;
+    var preparingExpress = false;
+    var pickerReturnMessage = "";
     var expressEndFollowsStart = true;
     var cityRevision = 0;
     var cityTimer = null;
@@ -71,6 +74,14 @@
         return /^[1-9][0-9]{0,9}$/.test(text) && Number(text) <= 2147483647 ? text : "";
     }
 
+    function canOpenExpress(button) {
+        return Boolean(expressReady && button && button.dataset.resultImportExpressAllowed === "true");
+    }
+
+    function canAwaitData(button) {
+        return Boolean(button && button.dataset.resultImportAwaitingAllowed === "true");
+    }
+
     function message(text, danger) {
         status.textContent = text;
         status.classList.toggle("text-danger", Boolean(danger));
@@ -83,14 +94,21 @@
             var flash = JSON.parse(host.sessionStorage.getItem(savedFlashKey) || "null");
             if (!flash || flash.url !== host.location.href || Date.now() - flash.at > 30000) return;
             host.sessionStorage.removeItem(savedFlashKey);
-            feedback.textContent = flash.message;
-            feedback.hidden = false;
+            pageFeedback(flash.message);
             if (Number.isFinite(flash.x) && Number.isFinite(flash.y)) {
                 host.requestAnimationFrame(function () { host.scrollTo(flash.x, flash.y); });
             }
         } catch (error) {
             // Reload still retains the URL when storage is unavailable.
         }
+    }
+
+    function pageFeedback(text, danger) {
+        if (!feedback) return;
+        feedback.textContent = text;
+        feedback.classList.toggle("alert-danger", Boolean(danger));
+        feedback.classList.toggle("alert-success", !danger);
+        feedback.hidden = false;
     }
 
     function reloadWithFeedback(text) {
@@ -125,6 +143,14 @@
         if (choiceLabel) choiceLabel.hidden = choice.hidden;
         choice.disabled = saving || !choice.options.length;
         save.disabled = saving || expressMode || !eventId(choice.value);
+        if (create) {
+            create.hidden = expressMode || !canOpenExpress(trigger);
+            create.disabled = create.hidden || saving || preparingExpress;
+        }
+        if (awaitingData) {
+            awaitingData.hidden = expressMode || !canAwaitData(trigger);
+            awaitingData.disabled = awaitingData.hidden || saving || preparingExpress;
+        }
         if (expressReady) {
             var name = express.name.value.trim();
             var start = express.start.value;
@@ -132,6 +158,42 @@
             express.end.min = start;
             express.submit.disabled = saving || !expressMode || name.length < 3 || name.length > 180 || !start || Boolean(end && end < start)
                 || !express.uf.value || !eventId(express.city.value) || !express.type.value;
+        }
+    }
+
+    async function changeAwaitingData(id, awaiting) {
+        var result = await post(awaiting ? "aguardar_dados" : "retomar_dados", { submission_id: id });
+        if (result.error) return result;
+        if (read(result, "status") !== (awaiting ? "awaiting_data" : "resumed_data")) {
+            throw new Error("Resposta de atualização da fila inválida");
+        }
+        return { message: String(read(result, "message") || (awaiting
+            ? "Prova movida para Aguardando dados. Os envios continuam preservados."
+            : "Prova devolvida para pendências.")) };
+    }
+
+    async function holdModalSource() {
+        if (!dialog.open || expressMode || !canAwaitData(trigger) || saving || preparingExpress) return;
+        var id = trigger.dataset.resultImportLinkOpen;
+        clearSearch();
+        saving = true;
+        search.disabled = close.disabled = true;
+        updateButtons();
+        message("Movendo a prova para Aguardando dados…");
+        try {
+            var result = await changeAwaitingData(id, true);
+            if (result.error) {
+                message(result.error, true);
+                return;
+            }
+            message(result.message);
+            reloadWithFeedback(result.message);
+        } catch (error) {
+            message("Não foi possível confirmar a mudança. Atualize a fila antes de tentar novamente.", true);
+        } finally {
+            saving = false;
+            search.disabled = close.disabled = false;
+            updateButtons();
         }
     }
 
@@ -253,7 +315,9 @@
         cityMessage(hasCanonicalCity ? "Município conferido no catálogo." : "Confira ou selecione o município.");
         setSourceReferences(draft);
         switchExpressMode(true);
-        message(express.name.value.length > 180 ? "Encurte o nome da prova para até 180 caracteres." : "Confira os dados da prova antes de criar.");
+        message(express.name.value.length > 180 ? "Encurte o nome da prova para até 180 caracteres."
+            : (read(draft, "metadataAvailable") === false ? "A origem não forneceu os dados da prova. Preencha e confira os campos antes de criar."
+                : "Confira os dados da prova antes de criar."));
         if (!hasCanonicalCity && city && express.uf.value) scheduleCitySearch(0);
         if (!express.name.value) express.name.focus();
         else if (!express.uf.value) express.uf.focus();
@@ -262,14 +326,16 @@
     }
 
     async function prepareExpressEvent() {
-        if (!expressReady || !trigger || saving || create.disabled) return;
+        if (!canOpenExpress(trigger) || expressMode || saving || preparingExpress) return;
+        pickerReturnMessage = status.textContent || "";
         clearSearch();
         var button = trigger;
         var requestRevision = revision;
         function stillOpen() {
             return dialog.open && trigger === button && revision === requestRevision && !saving;
         }
-        create.disabled = true;
+        preparingExpress = true;
+        updateButtons();
         message("Buscando os dados da prova na origem…");
         try {
             var result = await post("preparar_evento_expresso", { submission_id: button.dataset.resultImportLinkOpen });
@@ -283,7 +349,10 @@
         } catch (error) {
             if (stillOpen()) message("Não foi possível preparar o cadastro da prova. Tente novamente.", true);
         } finally {
-            if (stillOpen()) create.disabled = false;
+            if (stillOpen()) {
+                preparingExpress = false;
+                updateButtons();
+            }
         }
     }
 
@@ -311,7 +380,6 @@
                 markSuggestion(trigger, { status: "review", events: existing });
                 switchExpressMode(false);
                 replaceOptions(existing);
-                create.hidden = true;
                 message(result.error || "Há provas parecidas no catálogo. Confira as opções antes de criar um novo cadastro.", true);
                 return;
             }
@@ -436,7 +504,6 @@
         var button = trigger;
         var requestRevision = revision;
         var current = eventId(button.dataset.currentEventId);
-        if (create) create.hidden = true;
         if (current) {
             var prefix = Number(button.dataset.previousEventId) > 0 ? "Vínculo atual" : "Sugestão atual";
             replaceOptions([{ eventId: current, label: prefix + ": " + button.dataset.currentEventName + " · ID " + current }]);
@@ -460,7 +527,6 @@
         var best = state === "probable" && events[0] ? eventId(String(read(events[0], "eventId") || "")) : "";
         replaceOptions(events, best);
         message(suggestionStates[state].help);
-        if (create) create.hidden = !expressReady || state !== "no_match" || Boolean(choice.options.length);
 
         if (!choice.options.length && ["unavailable", "unsupported", "insufficient"].includes(state)) {
             var terms = slugTerms(button);
@@ -486,7 +552,8 @@
         host.clearTimeout(timer);
         if (searchRequest) searchRequest.abort();
         searchRequest = null;
-        if (create) create.disabled = false;
+        preparingExpress = false;
+        updateButtons();
     }
 
     async function fetchEvents(term, requestRevision) {
@@ -502,7 +569,6 @@
             var events = read(data, "events");
             if (!Array.isArray(events)) throw new Error("Resposta de busca inválida");
             replaceOptions(events, Boolean(eventId(term)));
-            if (create) create.hidden = !expressReady || Boolean(choice.options.length) || stateFor(cachedSuggestion(trigger)) !== "no_match";
             message(choice.options.length ? "Confira o nome, a data e a cidade da prova." : "Nenhum evento ativo encontrado.");
         } catch (error) {
             if (dialog.open && revision === requestRevision && !saving) message("Não foi possível buscar as provas agora. Tente novamente.", true);
@@ -518,7 +584,6 @@
             showInitial();
             return;
         }
-        if (create) create.hidden = true;
         replaceOptions([]);
         if (!eventId(term) && (term.length < 3 || /^[0-9]+$/.test(term))) {
             message("Digite ao menos três letras ou o ID exato.");
@@ -531,11 +596,34 @@
     }
 
     var linkButtons = Array.from(page.querySelectorAll("[data-result-import-link-open]"));
+    if (awaitingData) awaitingData.addEventListener("click", holdModalSource);
+    var resumeButtons = Array.from(page.querySelectorAll("[data-result-import-resume-data]"));
+    resumeButtons.forEach(function (button) {
+        button.hidden = false;
+        button.addEventListener("click", async function () {
+            if (button.disabled || saving || dialog.open) return;
+            if (!host.confirm("Voltar esta prova para as pendências de importação?")) return;
+            button.disabled = saving = true;
+            try {
+                var result = await changeAwaitingData(button.dataset.resultImportResumeData, false);
+                if (result.error) {
+                    pageFeedback(result.error, true);
+                    return;
+                }
+                reloadWithFeedback(result.message);
+            } catch (error) {
+                pageFeedback("Não foi possível confirmar o retorno para pendências. Atualize a fila antes de tentar novamente.", true);
+            } finally {
+                button.disabled = saving = false;
+            }
+        });
+    });
     linkButtons.forEach(function (button) {
         button.hidden = false;
         button.addEventListener("click", function () {
             if (dialog.open || saving) return;
             trigger = button;
+            pickerReturnMessage = "";
             switchExpressMode(false);
             var hint = rowHint(button);
             var sourceLabel = hint ? hint.textContent.trim() : button.dataset.currentEventName;
@@ -587,7 +675,8 @@
             switchExpressMode(false);
             clearSearch();
             search.focus();
-            scheduleSearch(0);
+            if (choice.options.length) message(pickerReturnMessage || "Confira o nome, a data e a cidade da prova.");
+            else scheduleSearch(0);
         });
         express.citySearch.addEventListener("input", function () { scheduleCitySearch(250); });
         express.citySearch.addEventListener("keydown", function (event) {

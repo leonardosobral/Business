@@ -60,6 +60,18 @@ O **Cadastro expresso** grava o `event.json` da submissão em `url_wiclax` e a
 URL pública validada em `url_resultado`, no mesmo commit que salva o vínculo.
 Sem uma URL pública válida, esse campo fica vazio. Salvar referências não
 importa resultados; o cron continua consultando a autorização do provedor.
+O botão fica disponível para envios elegíveis sem vínculo mesmo quando a
+busca mostra candidatos. As checagens de duplicidade continuam no salvamento.
+Quando faltam metadados em uma fonte aceita, o rascunho pode ser completado
+manualmente. A leitura do local aceita a sigla ou o nome da UF por extenso e
+só infere o município quando a correspondência pode ser confirmada.
+
+Para provas RaceTag sem vínculo que exigem pesquisa ou retorno do provedor, a
+ação **Aguardar dados** coloca o grupo em uma lista separada com um clique.
+O cron e o lote não selecionam a prova, e novos envios da mesma origem ficam
+nela até que um operador use **Voltar para pendências**. Não há descarte nem
+alteração do status persistido pela API. As decisões são auditadas por grupo com
+`result_import_awaiting_data` e `result_import_resume_data` no Business.
 
 Se o `event.json` não corresponder à prova de origem ou não tiver percursos,
 a conferência rápida e o cron classificam a chamada como **Falhou**

@@ -5,6 +5,7 @@ function resultImportProcessingMeta(required string statusValue) {
     var normalized = lCase(trim(arguments.statusValue));
     var statuses = {
         pendente = { label = "Pendente", className = "warning" },
+        aguardando_dados = { label = "Aguardando dados", className = "secondary" },
         processando = { label = "Processando", className = "info" },
         processado = { label = "Processado", className = "success" },
         falhou = { label = "Falhou", className = "danger" },
@@ -358,6 +359,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   .result-import-page .result-import-run-dialog [hidden],
   .result-import-page .result-import-link-dialog [hidden],
   .result-import-page [data-result-import-link-open][hidden],
+  .result-import-page [data-result-import-resume-data][hidden],
   .result-import-page [data-result-import-suggestions-page][hidden],
   .result-import-page [data-result-import-link-feedback][hidden] {
     display: none !important;
@@ -522,7 +524,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
               <label class="form-label small mb-1" for="result-import-status">Processamento</label>
               <select class="form-select form-select-sm" id="result-import-status" name="status">
                 <option value="">Todos</option>
-                <cfloop list="pendente,processando,processado,falhou,cancelado,arquivado" index="resultImportStatusOption">
+                <cfloop list="pendente,aguardando_dados,processando,processado,falhou,cancelado,arquivado" index="resultImportStatusOption">
                   <cfset resultImportStatusMeta = resultImportProcessingMeta(resultImportStatusOption)/>
                   <cfoutput><option value="#resultImportStatusOption#" <cfif VARIABLES.resultImportStatus EQ resultImportStatusOption>selected</cfif>>#resultImportStatusMeta.label#</option></cfoutput>
                 </cfloop>
@@ -577,25 +579,36 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
           </div>
         </form>
 
-        <cfif VARIABLES.resultImportStatus EQ "pendente" AND NOT len(VARIABLES.resultImportGroup)>
+        <cfset resultImportAwaitingView = VARIABLES.resultImportStatus EQ "aguardando_dados" AND NOT len(VARIABLES.resultImportGroup)/>
+        <cfif (VARIABLES.resultImportStatus EQ "pendente" OR resultImportAwaitingView) AND NOT len(VARIABLES.resultImportGroup)>
           <cfset resultImportPendingTabs = [
               {key="", label="Todas pendentes", total=qResultImportSummary.pendentes},
               {key="com", label="Com vínculo", total=qResultImportSummary.pendentes_para_lote},
               {key="sem", label="Sem vínculo", total=qResultImportSummary.pendentes - qResultImportSummary.pendentes_com_vinculo},
               {key="bloqueios", label="Bloqueios", total=qResultImportSummary.pendentes_bloqueados}
           ]/>
-          <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Filtros dos eventos pendentes">
+          <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Filtros da fila de importação">
             <cfloop array="#resultImportPendingTabs#" item="resultImportPendingTab">
-              <cfset resultImportTabCurrent = resultImportPendingTab.key EQ VARIABLES.resultImportLinkFilter/>
+              <cfset resultImportTabCurrent = NOT resultImportAwaitingView AND resultImportPendingTab.key EQ VARIABLES.resultImportLinkFilter/>
               <cfoutput>
                 <a class="btn btn-sm #resultImportTabCurrent ? 'btn-warning' : 'btn-outline-warning'#"
-                   href="#encodeForHTMLAttribute(resultImportQueueUrl({vinculo=resultImportPendingTab.key,pagina=1,id=''}))#"
+                   href="#encodeForHTMLAttribute(resultImportQueueUrl({status='pendente',vinculo=resultImportPendingTab.key,pagina=1,id=''}))#"
                    <cfif resultImportTabCurrent>aria-current="page"</cfif>>
-                  #resultImportPendingTab.label# <span class="ms-1 fw-bold">#LSNumberFormat(resultImportPendingTab.total, "9,999")#</span>
+                  #resultImportPendingTab.label# <cfif NOT resultImportAwaitingView><span class="ms-1 fw-bold">#LSNumberFormat(resultImportPendingTab.total, "9,999")#</span></cfif>
                 </a>
               </cfoutput>
             </cfloop>
+            <cfoutput>
+              <a class="btn btn-sm #resultImportAwaitingView ? 'btn-warning' : 'btn-outline-warning'#"
+                 href="#encodeForHTMLAttribute(resultImportQueueUrl({status='aguardando_dados',vinculo='',pagina=1,id=''}))#"
+                 <cfif resultImportAwaitingView>aria-current="page"</cfif>>
+                Aguardando dados <span class="ms-1 fw-bold">#LSNumberFormat(qResultImportSummary.aguardando_dados, "9,999")#</span>
+              </a>
+            </cfoutput>
           </nav>
+          <cfif resultImportAwaitingView>
+            <p class="small text-muted mb-3">Os envios ficam preservados fora das pendências enquanto a prova aguarda pesquisa ou retorno do cronometrador.<cfif VARIABLES.resultImportCanSaveLink> Quando tiver os dados, use <strong>Voltar para pendências</strong>.</cfif></p>
+          </cfif>
         </cfif>
 
         <cfset resultImportRetryBatch = VARIABLES.resultImportStatus EQ "falhou" AND NOT len(VARIABLES.resultImportGroup)
@@ -788,12 +801,12 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
         </cfif>
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-2 mb-2">
           <div>
-            <h2 class="h5 mb-1"><cfif len(VARIABLES.resultImportGroup)>Histórico de submissões<cfelseif VARIABLES.resultImportLinkFilter EQ "sem">Provas para vincular<cfelseif VARIABLES.resultImportLinkFilter EQ "bloqueios">Bloqueios de importação<cfelseif resultImportLinkedView>Provas para conferir em lote<cfelse>Eventos / última chamada</cfif></h2>
+            <h2 class="h5 mb-1"><cfif len(VARIABLES.resultImportGroup)>Histórico de submissões<cfelseif resultImportAwaitingView>Provas aguardando dados<cfelseif VARIABLES.resultImportLinkFilter EQ "sem">Provas para vincular<cfelseif VARIABLES.resultImportLinkFilter EQ "bloqueios">Bloqueios de importação<cfelseif resultImportLinkedView>Provas para conferir em lote<cfelse>Eventos / última chamada</cfif></h2>
             <div class="text-muted small">
               <cfoutput>#LSNumberFormat(VARIABLES.resultImportTotal, "9,999")# <cfif len(VARIABLES.resultImportGroup) OR listFindNoCase("cancelado,arquivado",VARIABLES.resultImportStatus)>chamada(s)<cfelse>evento(s)</cfif> · página #VARIABLES.resultImportPage# de #VARIABLES.resultImportTotalPages#</cfoutput>
             </div>
           </div>
-          <cfif VARIABLES.resultImportCanSaveLink AND NOT len(VARIABLES.resultImportGroup) AND VARIABLES.resultImportLinkFilter NEQ "bloqueios" AND qResultImports.recordcount>
+          <cfif VARIABLES.resultImportCanSaveLink AND VARIABLES.resultImportStatus EQ "pendente" AND NOT len(VARIABLES.resultImportGroup) AND VARIABLES.resultImportLinkFilter NEQ "bloqueios" AND qResultImports.recordcount>
             <div class="d-flex flex-wrap align-items-center gap-2">
               <span class="text-muted small" role="status" data-result-import-suggestions-progress></span>
               <button class="btn btn-outline-warning btn-sm" type="button" data-result-import-suggestions-page hidden>
@@ -899,6 +912,8 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                         <cfset resultImportSavedLink = val(saved_link_event_id ?: 0)/>
                         <button type="button" class="btn <cfif resultImportLinkPrimary>btn-warning<cfelse>btn-outline-warning</cfif> btn-sm"
                                 data-result-import-link-open="#encodeForHTMLAttribute(submission_id)#"
+                                data-result-import-express-allowed="#(resultImportLinkPrimary AND NOT resultImportSavedLink) ? 'true' : 'false'#"
+                                data-result-import-awaiting-allowed="#(resultImportLinkPrimary AND NOT resultImportSavedLink AND NOT val(suggested_event_id ?: 0)) ? 'true' : 'false'#"
                                 data-previous-event-id="#resultImportSavedLink#"
                                 data-current-event-id="#event_active ? val(suggested_event_id) : 0#"
                                 data-current-event-name="#encodeForHTMLAttribute(nome_evento ?: '')#"
@@ -906,6 +921,11 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                                 data-submission-number="#id_resultado_importacao#"
                                 aria-haspopup="dialog" aria-controls="result-import-link-dialog" hidden>
                           <i class="fa-solid fa-link me-1" aria-hidden="true"></i><span data-result-import-link-label><cfif resultImportSavedLink>Alterar vínculo<cfelseif resultImportLinkPrimary AND resultImportSuggestionState EQ "probable">Confirmar vínculo<cfelse>Vincular</cfif></span>
+                        </button>
+                      </cfif>
+                      <cfif VARIABLES.resultImportCanSaveLink AND NOT len(VARIABLES.resultImportGroup) AND queue_status EQ "aguardando_dados">
+                        <button type="button" class="btn btn-outline-warning btn-sm" data-result-import-resume-data="#encodeForHTMLAttribute(submission_id)#" hidden>
+                          <i class="fa-solid fa-rotate-left me-1" aria-hidden="true"></i>Voltar para pendências
                         </button>
                       </cfif>
                       <cfif VARIABLES.resultImportCanProcess AND listFindNoCase("pendente,falhou", queue_status)>
@@ -991,7 +1011,9 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
           </nav>
         <cfelse>
           <div class="business-empty-state">
-            <cfif VARIABLES.resultImportLinkFilter EQ "sem">
+            <cfif resultImportAwaitingView>
+              <strong>Nenhuma prova aguardando dados neste recorte.</strong>
+            <cfelseif VARIABLES.resultImportLinkFilter EQ "sem">
               <strong>Nenhuma prova pendente de vínculo neste recorte.</strong>
             <cfelseif VARIABLES.resultImportLinkFilter EQ "bloqueios">
               <strong>Nenhuma prova vinculada com bloqueio neste recorte.</strong>
@@ -1031,8 +1053,13 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
           <input type="search" class="form-control form-control-sm" id="result-import-link-search" maxlength="100" autocomplete="off" data-result-import-link-search autofocus/>
           <label for="result-import-link-choice" class="form-label small mb-1 mt-3" data-result-import-link-choice-label hidden>Evento Road Runners</label>
           <select class="form-select form-select-sm" id="result-import-link-choice" size="4" aria-describedby="result-import-link-status" data-result-import-link-choice hidden></select>
-          <button class="btn btn-outline-warning btn-sm mt-2" type="button" data-result-import-link-create hidden>
+          <button class="btn btn-outline-warning btn-sm mt-2" type="button" data-result-import-link-create
+                  title="Criar a prova se as opções não corresponderem" hidden>
             <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Cadastro expresso
+          </button>
+          <button class="btn btn-outline-light btn-sm mt-2" type="button" data-result-import-awaiting-data
+                  title="Separar esta prova para pesquisa sem descartar os envios" hidden>
+            <i class="fa-solid fa-clock me-1" aria-hidden="true"></i>Aguardar dados
           </button>
         </div>
         <fieldset data-result-import-express-fields hidden disabled>
@@ -1108,5 +1135,5 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   }
 </script>
 <cfif VARIABLES.resultImportCanSaveLink>
-  <script src="/assets/js/result-import-link.js?v=20261128-municipio-unico" defer></script>
+  <script src="/assets/js/result-import-link.js?v=20261129-aguardar-dados-direto" defer></script>
 </cfif>
