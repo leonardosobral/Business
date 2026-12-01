@@ -6,7 +6,7 @@
 <div class="cp-stats" aria-label="Resumo do catálogo"><div><span>Total de cupons</span><strong>#cpData.stats.total#</strong></div><div><span>Ativos</span><strong>#cpData.stats.ativos#</strong></div><div><span>Expirados</span><strong>#cpData.stats.expirados#</strong></div><div><span>Inativos</span><strong>#cpData.stats.inativos#</strong></div></div>
 <p class="cp-help">Resumo de todos os cupons acessíveis à sua conta. A validade em cada evento é definida nos vínculos.</p>
 <cfif len(cpError)><div class="alert alert-warning" role="alert">#encodeForHTML(cpError)#<cfif cpConflict> <a href="./?cupom_id=#cpSelected#">Recarregar cadastro</a></cfif></div></cfif>
-<cfif (URL.salvo ?: '') EQ '1'><div class="alert alert-success" role="status">Cupom atualizado com sucesso.</div></cfif>
+<cfif structKeyExists(URL,'salvo') AND URL.salvo EQ '1'><div class="alert alert-success" role="status">Cupom atualizado com sucesso.</div></cfif>
 <cfif NOT cuponsRrCanOperate><div class="alert alert-info">Você pode consultar os cupons disponíveis para sua conta. Para cadastrar ou alterar, é necessário acesso de operação ao evento.</div></cfif>
 <div class="cp-layout">
 <section class="cp-panel" aria-label="Catálogo de cupons">

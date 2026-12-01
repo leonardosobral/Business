@@ -100,7 +100,7 @@ component output="false" {
         if (!access.admin) {var v=visibility(access);dupSql &= ' AND ' & v.sql;structAppend(dupParams,v.params);}
         var codeChanged=action EQ 'criar' OR compareNoCase(d.cupom,trim(current.cupom[1])) NEQ 0 OR compareNoCase(d.parceiro,trim(current.parceiro[1])) NEQ 0;
         if (codeChanged AND queryExecute(dupSql,dupParams,variables.db).recordcount) throw(type='Coupon.Validation',message='Já existe um cupom com esse código e parceiro no seu catálogo. Edite o existente para adicionar um evento.');
-        var p={code=param(d.cupom),partner=param(d.parceiro),description=param(d.descricao),conditions=param(d.condicoes),url=param(d.url),active=param(d.ativo,'cf_sql_boolean'),expiry={value=d.data_expiracao,cfsqltype='cf_sql_date',null=!len(d.data_expiracao)},id=param(couponId,'cf_sql_integer')};
+        var p={code=param(d.cupom),partner=param(d.parceiro),description=param(d.descricao),conditions=param(d.condicoes),url=param(d.url),active=param(d.ativo,'cf_sql_bit'),expiry={value=d.data_expiracao,cfsqltype='cf_sql_date',null=!len(d.data_expiracao)},id=param(couponId,'cf_sql_integer')};
         if (action EQ 'criar') {
           assertEvent(d.evento,access);
           couponId=queryExecute('INSERT INTO tb_cupom(cupom,parceiro,descricao,condicoes,url,ativo,data_expiracao) VALUES(:code,:partner,:description,:conditions,:url,:active,:expiry) RETURNING id_cupom',p,variables.db).id_cupom[1];
@@ -111,7 +111,7 @@ component output="false" {
       }
       if (action EQ 'status') {
         if (!listFind('true,false',input.ativo ?: '')) throw(type='Coupon.Validation',message='Status inválido.');
-        queryExecute('UPDATE tb_cupom SET ativo=:active WHERE id_cupom=:id',{active=param(input.ativo EQ 'true','cf_sql_boolean'),id=param(couponId,'cf_sql_integer')},variables.db);
+        queryExecute('UPDATE tb_cupom SET ativo=:active WHERE id_cupom=:id',{active=param(input.ativo EQ 'true','cf_sql_bit'),id=param(couponId,'cf_sql_integer')},variables.db);
       }
       if (listFind('criar,vincular',action)) {
         if (action EQ 'vincular') {d={evento=id(input.id_evento ?: ''),inicio=trim(input.inicio ?: ''),fim=trim(input.fim ?: ''),quantidade=trim(input.quantidade ?: ''),data_expiracao=isDate(current.data_expiracao[1]) ? dateFormat(current.data_expiracao[1],'yyyy-mm-dd') : ''};validateLink(d);assertEvent(d.evento,access);}

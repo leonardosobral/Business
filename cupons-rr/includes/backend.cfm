@@ -40,8 +40,10 @@
 cpService=createObject('component','cupons-rr.includes.CouponService');
 cpAccess=cpService.scope(cuponsRrEffectiveIsAdmin,cuponsRrEventosContaIds,cuponsRrEventosOperacaoIds,cuponsRrPaginaIds);
 if (!structKeyExists(SESSION,'couponManagerCsrf')) SESSION.couponManagerCsrf=lCase(hash(generateSecretKey('AES',256),'SHA-256'));
-cpError='';cpConflict=false;cpSelected=cpService.id(URL.cupom_id ?: (URL.campanha ?: ''));
-cpNew=(URL.novo ?: '') EQ '1';cpSaved=0;
+cpError='';cpConflict=false;
+// Adobe ColdFusion's Elvis lookup can resolve URL to the posted field named url.
+cpSelected=cpService.id(structKeyExists(URL,'cupom_id') ? URL.cupom_id : (structKeyExists(URL,'campanha') ? URL.campanha : ''));
+cpNew=structKeyExists(URL,'novo') AND URL.novo EQ '1';cpSaved=0;
 if (structKeyExists(FORM,'coupon_action')) {
   if (CGI.request_method NEQ 'POST' OR compare(FORM.csrf ?: '',SESSION.couponManagerCsrf) NEQ 0) {
     cfheader(statuscode=403);writeOutput('Sessão expirada. Recarregue a página e tente novamente.');abort;
@@ -55,9 +57,9 @@ if (structKeyExists(FORM,'coupon_action')) {
   cpSelected=cpService.id(FORM.id_cupom ?: '');cpNew=FORM.coupon_action EQ 'criar';
 }
 if (cpSaved) location(url='./?cupom_id=' & cpSaved & '&salvo=1',addtoken=false);
-if ((URL.modo ?: '') EQ 'eventos') {
+if (structKeyExists(URL,'modo') AND URL.modo EQ 'eventos') {
   cfheader(name='Cache-Control',value='no-store');
-  cpFound=cpService.events(cpAccess,URL.busca_evento ?: '');
+  cpFound=cpService.events(cpAccess,structKeyExists(URL,'busca_evento') ? URL.busca_evento : '');
   cpItems=[];
   for (cpRow in cpFound) arrayAppend(cpItems,{id=cpRow.id_evento,label=cpRow.nome_evento & (isDate(cpRow.data_inicial) ? ' · ' & dateFormat(cpRow.data_inicial,'dd/mm/yyyy') : '') & ' · ##' & cpRow.id_evento});
   cfcontent(type='application/json; charset=utf-8',reset=true);
