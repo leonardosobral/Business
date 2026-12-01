@@ -59,7 +59,7 @@
 <cfset VARIABLES.resultImportQueueCsrf = SESSION.resultImportQueueCsrf/>
 
 <!--- Only explicit suggestion/preview requests read provider metadata. --->
-<cfif listFindNoCase("buscar_vinculo,salvar_vinculo,sugerir_vinculo,preparar_evento_expresso,buscar_municipio_expresso,criar_evento_expresso,aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
+<cfif listFindNoCase("buscar_vinculo,salvar_vinculo,sugerir_vinculo,inspecionar_fonte_resultado,preparar_evento_expresso,buscar_municipio_expresso,criar_evento_expresso,aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
     <cfset VARIABLES.resultImportLinkHttp = 200/>
     <cfset VARIABLES.resultImportLinkResponse = {status="ok"}/>
     <cfif compareNoCase(CGI.request_method, "POST") NEQ 0>
@@ -100,7 +100,7 @@
                     <cfset VARIABLES.resultImportLinkService = new services.ResultImportQueueService()/>
                     <cfset VARIABLES.resultImportLinkResponse.events = VARIABLES.resultImportLinkService.searchManualLinkEvents(VARIABLES.resultImportLinkTerm)/>
                 </cfif>
-            <cfelseif listFindNoCase("sugerir_vinculo,preparar_evento_expresso", FORM.result_import_queue_action)>
+            <cfelseif listFindNoCase("sugerir_vinculo,inspecionar_fonte_resultado,preparar_evento_expresso", FORM.result_import_queue_action)>
                 <cfset VARIABLES.resultImportLinkSubmissionId = isSimpleValue(FORM.submission_id) ? lCase(trim(FORM.submission_id & "")) : ""/>
                 <cfif NOT reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", VARIABLES.resultImportLinkSubmissionId)>
                     <cfset VARIABLES.resultImportLinkHttp = 400/>
@@ -110,6 +110,8 @@
                     <cfset VARIABLES.resultImportSuggestionService = new services.RaceTagReviewSuggestionService()/>
                     <cfif compareNoCase(FORM.result_import_queue_action, "preparar_evento_expresso") EQ 0>
                         <cfset VARIABLES.resultImportLinkResponse = VARIABLES.resultImportSuggestionService.prepareExpressEvent(VARIABLES.resultImportLinkSubmissionId)/>
+                    <cfelseif compareNoCase(FORM.result_import_queue_action, "inspecionar_fonte_resultado") EQ 0>
+                        <cfset VARIABLES.resultImportLinkResponse = VARIABLES.resultImportSuggestionService.inspectSource(VARIABLES.resultImportLinkSubmissionId)/>
                     <cfelse>
                         <cfset VARIABLES.resultImportLinkResponse = VARIABLES.resultImportSuggestionService.analyze(VARIABLES.resultImportLinkSubmissionId)/>
                     </cfif>
@@ -239,7 +241,7 @@
     <cfabort/>
 </cfif>
 
-<cfif NOT listFindNoCase("pendente,aguardando_dados,processando,processado,falhou,cancelado,arquivado", VARIABLES.resultImportStatus)>
+<cfif NOT listFindNoCase("pendente,nao_importar,aguardando_dados,processando,processado,falhou,cancelado,arquivado", VARIABLES.resultImportStatus)>
     <cfset VARIABLES.resultImportStatus = ""/>
 </cfif>
 <cfif NOT listFindNoCase("extraoficial,final,atualizacao", VARIABLES.resultImportPublicationStatus)>

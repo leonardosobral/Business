@@ -65,6 +65,10 @@ corrige a etapa anterior:
 - arquiva pendências/falhas anteriores da mesma fonte após sucesso, preservando
   histórico e chamadas posteriores; uma releitura serializada impede uma aba
   antiga de substituir uma importação mais nova já concluída.
+- a fila também exibe em **Arquivadas** as chamadas RaceTag pendentes com
+  vínculo ativo para um evento que já teve uma chamada mais nova processada,
+  mesmo quando ela veio de outra fonte. O detalhe indica o motivo; nenhum
+  envio ou resultado publicado é alterado por essa classificação.
 - ao concluir uma submissão, exige que a fonte/evento externo selecionado ainda
   corresponda à chamada original. Trocar para outra prova não conclui a chamada
   nem arquiva suas pendências; deve-se abrir a submissão correta ou usar o modo
@@ -96,11 +100,20 @@ o campo original da RaceTag, `openResultsEnabled`:
 A tela destaca separadamente a intenção recebida pela API, o valor atual do
 `event.json`, eventuais divergências e a decisão efetiva. A fila administrativa
 usa somente o valor persistido, sem fazer requisições remotas durante a listagem.
+Na fila, **Não importar** separa das pendências e do lote os envios com intenção
+negativa ou recusa confirmada no `event.json`. A separação é de triagem: mantém
+o estado original da submissão e o histórico. O cron pode reavaliar fontes
+elegíveis, mas só importa com `openResultsEnabled: true` no arquivo atual.
 
 A resposta atual da fonte pode ser expandida na mesma tela para consultar status
 HTTP, headers e o corpo bruto de `event.json`. A exibição do corpo é limitada aos
 primeiros 256 KB e representa o conteúdo atual da URL, não uma fotografia do
 momento em que a submissão chegou ao webhook.
+
+No modal **Vincular prova**, **Ver dados da origem** consulta, ao expandir, o
+`event.json` atual e apenas o registro com o mesmo ID no `events.json`. Os dois
+arquivos são mostrados separadamente, sem alterar o vínculo ou iniciar uma
+importação. A visualização é limitada a 256 Ki caracteres por arquivo.
 
 ## Operação
 

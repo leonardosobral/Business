@@ -9,14 +9,19 @@ const flush = () => new Promise(resolve => setImmediate(resolve));
 
 function element() {
     const listeners = new Map();
+    const attributes = new Map();
     return {
-        value: "", options: [], dataset: {}, disabled: false, hidden: false,
+        value: "", options: [], dataset: {}, disabled: false, hidden: false, open: false, textContent: "",
         classList: { toggle() {} },
         addEventListener(type, listener) { listeners.set(type, listener); },
         dispatch(type, event) { return listeners.get(type)(event); },
         replaceChildren() { this.options = []; this.value = ""; },
         appendChild(option) { this.options.push(option); },
-        focus() {}, closest() { return null; }, querySelector() { return null; }, removeAttribute(name) { delete this[name]; }
+        setAttribute(name, value) { attributes.set(name, String(value)); },
+        getAttribute(name) { return attributes.get(name) ?? null; },
+        removeAttribute(name) { attributes.delete(name); delete this[name]; },
+        set innerHTML(value) { assert.fail("External source content must be displayed as text, not HTML: " + value); },
+        focus() {}, closest() { return null; }, querySelector() { return null; }
     };
 }
 
@@ -30,6 +35,7 @@ function linkModalFixture(responses = new Map(), settings = {}) {
     const form = control("link-form");
     dialog.querySelector = selector => control(selector.slice("[data-result-import-".length, -1));
     dialog.showModal = () => { dialog.open = true; };
+    dialog.close = () => { dialog.open = false; dialog.dispatch("close"); };
     form.action = "/fila/";
     form.elements = { result_import_queue_csrf: { value: "fixture-token" } };
     const submissionId = "00000000-0000-4000-8000-000000000007";
@@ -41,12 +47,18 @@ function linkModalFixture(responses = new Map(), settings = {}) {
         currentEventId: settings.currentEventId || "",
         linkSuggestion: JSON.stringify(settings.suggestion || { status: "no_match", events: [] })
     });
+    const otherButton = control("link-open-other");
+    Object.assign(otherButton.dataset, button.dataset, {
+        resultImportLinkOpen: "00000000-0000-4000-8000-000000000008",
+        submissionNumber: "8"
+    });
     const resume = control("resume-data");
     resume.hidden = true;
     resume.dataset.resultImportResumeData = submissionId;
 
     const searches = [];
     const actions = [];
+    const inspections = [];
     const confirms = [];
     const reloads = [];
     const storage = new Map();
@@ -56,18 +68,30 @@ function linkModalFixture(responses = new Map(), settings = {}) {
         document: {
             querySelector: selector => selector === "[data-result-import-link-dialog]" ? dialog
                 : selector === "[data-result-import-link-feedback]" ? control("link-feedback") : null,
-            querySelectorAll: selector => selector === "[data-result-import-link-open]" ? [button]
+            querySelectorAll: selector => selector === "[data-result-import-link-open]" ? (settings.withOther ? [button, otherButton] : [button])
                 : selector === "[data-result-import-resume-data]" && settings.hasResume ? [resume] : [],
             createElement: element
         },
         location: { href: "https://example.invalid/fila/", origin: "https://example.invalid", reload() { reloads.push(this.href); } },
         sessionStorage: { getItem: key => storage.get(key), removeItem: key => storage.delete(key), setItem: (key, value) => storage.set(key, value) },
         confirm(message) { confirms.push(message); return settings.confirm !== false; },
-        fetch: async (url, { body, method, credentials }) => {
+        AbortController,
+        fetch: async (url, { body, method, credentials, signal }) => {
             assert.equal(url, window.location.href);
             assert.equal(body.get("result_import_queue_csrf"), "fixture-token");
             const action = body.get("result_import_queue_action");
             actions.push(action);
+            if (action === "inspecionar_fonte_resultado") {
+                assert.equal(method, "POST");
+                assert.equal(credentials, "same-origin");
+                assert.deepEqual([...body.keys()].sort(), ["result_import_queue_action", "result_import_queue_csrf", "submission_id"]);
+                assert.ok(signal instanceof AbortSignal);
+                const request = { id: body.get("submission_id"), signal };
+                inspections.push(request);
+                assert.ok(settings.inspect, "unexpected source inspection in the fixture");
+                const result = await settings.inspect(request, inspections.length);
+                return { ok: true, json: async () => result };
+            }
             if (action === "preparar_evento_expresso") {
                 return { ok: true, json: async () => ({ STATUS: "ready", DRAFT: settings.draft || {
                     NAME: "Corrida da fixture", STARTDATE: "2026-11-29", UF: "PB", CITY: "JOÃO PESSSOA", CITYID: 0
@@ -99,7 +123,7 @@ function linkModalFixture(responses = new Map(), settings = {}) {
     };
 
     runInNewContext(source, { window, URL, URLSearchParams });
-    return { button, control, searches, actions, timers, confirms, reloads, storage };
+    return { button, otherButton, control, searches, actions, inspections, timers, confirms, reloads, storage };
 }
 
 async function openExpressDraft(responses) {
@@ -267,4 +291,130 @@ test("returning a held source to pending shows success only after confirmation f
     assert.deepEqual(rejected.reloads, []);
     assert.equal(rejected.control("resume-data").disabled, false);
     assert.equal(rejected.control("link-feedback").textContent, "O envio já mudou.");
+});
+
+function showInspection(control, open) {
+    const details = control("source-details");
+    details.open = open;
+    return details.dispatch("toggle");
+}
+
+test("the JSON source panel loads only when opened, once per modal, and displays literal text", async () => {
+    const event = '{"name":"<b>Corrida da fixture</b>"}';
+    const catalogue = '{"id":"123","place":"São Paulo/SP"}';
+    const { button, control, actions, inspections, reloads } = linkModalFixture(new Map(), {
+        inspect: () => ({
+            STATUS: "ok",
+            EVENT: { STATUS: "ok", TEXT: event, TRUNCATED: false },
+            CATALOGUE: { STATUS: "ok", TEXT: catalogue, TRUNCATED: false }
+        })
+    });
+    button.dispatch("click");
+    await flush();
+    assert.equal(control("source-details").open, false);
+    assert.deepEqual(actions, []);
+
+    await showInspection(control, true);
+    await flush();
+    assert.equal(inspections.length, 1);
+    assert.equal(inspections[0].id, button.dataset.resultImportLinkOpen);
+    assert.match(control("source-event-text").textContent, /<b>Corrida da fixture<\/b>/);
+    assert.match(control("source-catalogue-text").textContent, /São Paulo\/SP/);
+    assert.equal(control("source-event-text").hidden, false);
+    assert.equal(control("source-catalogue-text").hidden, false);
+
+    await showInspection(control, false);
+    await showInspection(control, true);
+    await flush();
+    assert.deepEqual(actions, ["inspecionar_fonte_resultado"]);
+
+    control("link-close").dispatch("click");
+    button.dispatch("click");
+    assert.equal(control("source-details").open, false);
+    assert.equal(inspections.length, 1);
+    await showInspection(control, true);
+    await flush();
+    assert.equal(inspections.length, 2, "reopening the modal can read the current source again");
+    assert.deepEqual(reloads, []);
+});
+
+test("source inspection keeps a valid file visible when the other result is unavailable", async () => {
+    const { button, control, inspections } = linkModalFixture(new Map(), {
+        inspect: (_, attempt) => attempt === 1
+            ? { status: "ok", event: { status: "unavailable" }, catalogue: { status: "ok", text: '{"id":"corrida"}', truncated: true } }
+            : { status: "ok", event: { status: "ok", text: '{"name":"Prova"}' }, catalogue: { status: "not_found" } }
+    });
+    button.dispatch("click");
+    await showInspection(control, true);
+    await flush();
+    assert.equal(control("source-event-text").hidden, true);
+    assert.ok(control("source-event-status").textContent.trim());
+    assert.equal(control("source-catalogue-text").hidden, false);
+    assert.match(control("source-catalogue-text").textContent, /corrida/);
+    assert.match(control("source-catalogue-status").textContent, /limitad|truncad/i);
+    assert.equal(control("source-retry").hidden, false);
+
+    await control("source-retry").dispatch("click");
+    await flush();
+    assert.equal(inspections.length, 2);
+    assert.equal(control("source-event-text").hidden, false);
+    assert.match(control("source-event-text").textContent, /Prova/);
+    assert.equal(control("source-catalogue-text").hidden, true);
+    assert.ok(control("source-catalogue-status").textContent.trim());
+});
+
+test("a failed inspection can be retried without changing the current queue", async () => {
+    const { button, control, inspections, reloads } = linkModalFixture(new Map(), {
+        inspect: (_, attempt) => {
+            if (attempt === 1) throw new Error("fixture network error");
+            return { status: "ok", event: { status: "ok", text: '{"id":"recuperado"}' }, catalogue: { status: "not_found" } };
+        }
+    });
+    button.dispatch("click");
+    await showInspection(control, true);
+    await flush();
+    assert.equal(control("source-retry").hidden, false);
+    assert.ok(control("source-status").textContent.trim());
+    assert.doesNotMatch(control("source-status").textContent, /fixture network error/);
+
+    await control("source-retry").dispatch("click");
+    await flush();
+    assert.equal(inspections.length, 2);
+    assert.equal(control("source-retry").hidden, true);
+    assert.match(control("source-event-text").textContent, /recuperado/);
+    assert.deepEqual(reloads, []);
+});
+
+test("closing the modal aborts inspection and a late response cannot replace a different race", async () => {
+    const responses = new Map();
+    const { button, otherButton, control, inspections } = linkModalFixture(new Map(), {
+        withOther: true,
+        inspect: request => new Promise(resolve => responses.set(request.id, resolve))
+    });
+    const firstId = button.dataset.resultImportLinkOpen;
+    const otherId = otherButton.dataset.resultImportLinkOpen;
+
+    button.dispatch("click");
+    showInspection(control, true);
+    await flush();
+    assert.equal(inspections.length, 1);
+    await showInspection(control, false);
+    showInspection(control, true);
+    await flush();
+    assert.equal(inspections.length, 1, "rapid toggle does not duplicate an in-flight inspection");
+
+    control("link-close").dispatch("click");
+    assert.equal(inspections[0].signal.aborted, true);
+    otherButton.dispatch("click");
+    assert.equal(control("source-details").open, false);
+    showInspection(control, true);
+    await flush();
+    assert.deepEqual(inspections.map(request => request.id), [firstId, otherId]);
+
+    responses.get(firstId)({ status: "ok", event: { status: "ok", text: '{"name":"Prova anterior"}' } });
+    await flush();
+    assert.doesNotMatch(control("source-event-text").textContent, /Prova anterior/);
+    responses.get(otherId)({ status: "ok", event: { status: "ok", text: '{"name":"Prova atual"}' } });
+    await flush();
+    assert.match(control("source-event-text").textContent, /Prova atual/);
 });

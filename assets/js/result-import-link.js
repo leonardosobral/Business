@@ -37,6 +37,17 @@
     var close = dialog.querySelector("[data-result-import-link-close]");
     var source = dialog.querySelector("[data-result-import-link-source]");
     var status = dialog.querySelector("[data-result-import-link-status]");
+    var inspection = {
+        details: dialog.querySelector("[data-result-import-source-details]"),
+        status: dialog.querySelector("[data-result-import-source-status]"),
+        content: dialog.querySelector("[data-result-import-source-content]"),
+        retry: dialog.querySelector("[data-result-import-source-retry]"),
+        eventStatus: dialog.querySelector("[data-result-import-source-event-status]"),
+        eventText: dialog.querySelector("[data-result-import-source-event-text]"),
+        catalogueStatus: dialog.querySelector("[data-result-import-source-catalogue-status]"),
+        catalogueText: dialog.querySelector("[data-result-import-source-catalogue-text]")
+    };
+    var inspectionReady = Object.values(inspection).every(Boolean);
     var feedback = page.querySelector("[data-result-import-link-feedback]");
     var batch = page.querySelector("[data-result-import-suggestions-page]");
     var batchProgress = page.querySelector("[data-result-import-suggestions-progress]");
@@ -55,6 +66,8 @@
     var cityRevision = 0;
     var cityTimer = null;
     var cityRequest = null;
+    var inspectionLoaded = false;
+    var inspectionRequest = null;
     var savedFlashKey = "business-result-import-link-feedback";
     var inFlight = new Map();
     var suggestionStates = {
@@ -136,6 +149,77 @@
             return Object.assign({}, payload, { error: String(read(payload, "error") || "A fila não aceitou a solicitação.") });
         }
         return payload;
+    }
+
+    function showSourceFile(file, note, output, formatRecord) {
+        var state = read(file, "status") || "unavailable";
+        var help = {
+            unavailable: "Não foi possível ler o arquivo na origem.",
+            invalid: "O arquivo não tem o formato esperado.",
+            not_found: "O catálogo não contém um registro para esta prova.",
+            ambiguous: "O ID da prova aparece mais de uma vez no catálogo."
+        };
+        var text = read(file, "text");
+        text = typeof text === "string" ? text : "";
+        var truncated = read(file, "truncated") === true;
+        if (formatRecord && text && !truncated && state === "ok") {
+            try { text = JSON.stringify(JSON.parse(text), null, 2); } catch (error) { /* Keep the original text. */ }
+        }
+        var explanation = String(read(file, "message") || help[state] || "");
+        if (truncated) explanation += (explanation ? " " : "") + "Visualização truncada: o arquivo excede o limite de exibição.";
+        note.textContent = explanation;
+        note.hidden = !explanation;
+        output.textContent = text;
+        output.hidden = !text;
+        return state;
+    }
+
+    function resetSourceInspection() {
+        if (!inspectionReady) return;
+        var previous = inspectionRequest;
+        inspectionRequest = null;
+        if (previous && previous.controller) previous.controller.abort();
+        inspectionLoaded = false;
+        inspection.details.open = false;
+        inspection.status.textContent = "";
+        inspection.content.hidden = inspection.retry.hidden = true;
+        [inspection.eventStatus, inspection.eventText, inspection.catalogueStatus, inspection.catalogueText].forEach(function (item) {
+            item.hidden = true;
+            item.textContent = "";
+        });
+    }
+
+    async function inspectSource(force) {
+        if (!inspectionReady || !dialog.open || !inspection.details.open || !trigger || inspectionRequest || (inspectionLoaded && !force)) return;
+        var request = { button: trigger, controller: typeof host.AbortController === "function" ? new host.AbortController() : null };
+        inspectionRequest = request;
+        inspectionLoaded = true;
+        inspection.status.textContent = "Consultando os arquivos da origem…";
+        inspection.content.hidden = inspection.retry.hidden = true;
+        function stillOpen() {
+            return dialog.open && trigger === request.button && inspectionRequest === request;
+        }
+        try {
+            var result = await post("inspecionar_fonte_resultado", { submission_id: request.button.dataset.resultImportLinkOpen },
+                request.controller ? request.controller.signal : undefined);
+            if (!stillOpen()) return;
+            if (result.error || read(result, "status") !== "ok") {
+                inspection.status.textContent = result.error || "Não foi possível consultar os dados da origem.";
+                inspection.retry.hidden = false;
+                return;
+            }
+            var eventState = showSourceFile(read(result, "event"), inspection.eventStatus, inspection.eventText, false);
+            var catalogueState = showSourceFile(read(result, "catalogue"), inspection.catalogueStatus, inspection.catalogueText, true);
+            inspection.content.hidden = false;
+            inspection.retry.hidden = eventState !== "unavailable" && catalogueState !== "unavailable";
+            inspection.status.textContent = eventState === "ok" && catalogueState === "ok" ? "Dados atuais da origem." : "Consulta concluída com avisos.";
+        } catch (error) {
+            if (!stillOpen()) return;
+            inspection.status.textContent = "Não foi possível consultar os dados da origem.";
+            inspection.retry.hidden = false;
+        } finally {
+            if (inspectionRequest === request) inspectionRequest = null;
+        }
     }
 
     function updateButtons() {
@@ -596,6 +680,10 @@
     }
 
     var linkButtons = Array.from(page.querySelectorAll("[data-result-import-link-open]"));
+    if (inspectionReady) {
+        inspection.details.addEventListener("toggle", function () { return inspectSource(false); });
+        inspection.retry.addEventListener("click", function () { return inspectSource(true); });
+    }
     if (awaitingData) awaitingData.addEventListener("click", holdModalSource);
     var resumeButtons = Array.from(page.querySelectorAll("[data-result-import-resume-data]"));
     resumeButtons.forEach(function (button) {
@@ -623,6 +711,7 @@
         button.addEventListener("click", function () {
             if (dialog.open || saving) return;
             trigger = button;
+            resetSourceInspection();
             pickerReturnMessage = "";
             switchExpressMode(false);
             var hint = rowHint(button);
@@ -712,6 +801,7 @@
     dialog.addEventListener("close", function () {
         switchExpressMode(false);
         clearSearch();
+        resetSourceInspection();
         if (trigger) trigger.focus();
     });
     form.addEventListener("submit", async function (event) {

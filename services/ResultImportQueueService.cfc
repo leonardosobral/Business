@@ -386,14 +386,8 @@ component output="false" {
                     AND (competing.queue_status IN ('pendente','processando')
                          OR (r.queue_status='falhou' AND competing.queue_status='falhou' AND competing.erro_codigo='ProcedureError'))
               )
-              AND NOT " & newerPublicationExists() & "
+              AND NOT r.has_newer_event_import
         )";
-    }
-
-    private string function newerPublicationExists() {
-        return "EXISTS (SELECT 1 FROM public.tb_resultados_importacoes published
-            WHERE published.id_evento=r.suggested_event_id AND published.status_processamento='processado'
-              AND (published.data_recebimento,published.id_resultado_importacao) > (r.data_recebimento,r.id_resultado_importacao))";
     }
 
     public query function processingCandidate(required string submissionId, required boolean unscoped, required numeric accountId, string queueStatus="pendente") {
@@ -462,17 +456,6 @@ component output="false" {
     private string function validSourceSql() {
         return "source_event_id IS NOT NULL AND (nullif(btrim(external_event_id),'') IS NULL
             OR btrim(external_event_id) COLLATE ""C"" = source_event_id)";
-    }
-
-    private string function deferredReasonSql() {
-        return "CASE WHEN erro_codigo='queue_check_deferred' THEN CASE erro_detalhe
-                WHEN 'O provedor desautorizou o envio dos resultados.' THEN 'authorization_denied'
-                WHEN 'O provedor não confirmou a autorização no arquivo do evento.' THEN 'authorization_unconfirmed'
-                WHEN 'O arquivo do evento não corresponde à fonte ou não contém percursos válidos.' THEN 'invalid_event'
-                WHEN 'A URL pública precisa de conferência no importador detalhado.' THEN 'invalid_public_url'
-                ELSE '' END
-            WHEN split_part(erro_codigo,':',1)='queue_check_deferred' THEN split_part(erro_codigo,':',2)
-            ELSE '' END";
     }
 
     private string function deferredCooldownSql() {
@@ -561,8 +544,12 @@ component output="false" {
             code &= ":" & arguments.reason;
         }
         params.code={value=code,cfsqltype="cf_sql_varchar"};
+        // An unavailable file or missing Boolean is not a new decision by the provider.
+        params.authorization_unknown={value=listFind("provider_unavailable,authorization_unconfirmed",arguments.reason) GT 0,cfsqltype="cf_sql_bit"};
         queryExecute(variables.contextSql & " UPDATE public.tb_resultados_importacoes AS target
-            SET erro_codigo=:code, erro_detalhe=:message, data_atualizacao=now()
+            SET erro_codigo=CASE WHEN :authorization_unknown AND visible.import_hold_reason='provider_denied' THEN target.erro_codigo ELSE :code END,
+                erro_detalhe=CASE WHEN :authorization_unknown AND visible.import_hold_reason='provider_denied' THEN target.erro_detalhe ELSE :message END,
+                data_atualizacao=now()
             FROM result_import_context AS visible
             WHERE target.public_id=CAST(:submission_id AS uuid) AND visible.public_id=target.public_id
               AND visible.queue_status='pendente' AND target.status_processamento='pendente'",params);
@@ -582,17 +569,16 @@ component output="false" {
             WHERE queue_status IN ('pendente','processando') AND suggested_event_id IS NOT NULL
             GROUP BY suggested_event_id HAVING count(*)>1
         ), review_sources AS (
-            SELECT r.*, " & sourceEventIdSql() & " AS source_event_id, " & deferredReasonSql() & " AS check_reason
-            FROM filtered_representatives r WHERE queue_status='pendente'
+            SELECT r.*, " & sourceEventIdSql() & " AS source_event_id
+            FROM filtered_representatives r WHERE triage_status='pendente'
         ), queue_review AS (
             SELECT r.public_id, r.submission_id, r.event_active, r.erro_codigo,
                    r.data_atualizacao, r.data_recebimento, r.id_resultado_importacao, CASE
                 WHEN NOT event_active THEN " & missingLinkReasonSql() & "
                 WHEN lower(btrim(cod_timer)) IS DISTINCT FROM 'racezone' THEN 'unsupported_timer'
-                WHEN " & newerPublicationExists() & " THEN 'already_updated'
                 WHEN competing_pending.suggested_event_id IS NOT NULL THEN 'source_conflict'
                 WHEN NOT (" & validSourceSql() & ") THEN 'invalid_source'
-                WHEN check_reason IN ('authorization_denied','authorization_unconfirmed','invalid_event','invalid_public_url') THEN check_reason
+                WHEN recorded_check_reason IN ('authorization_unconfirmed','invalid_event','invalid_public_url') THEN recorded_check_reason
                 WHEN NOT coalesce(" & deferredCooldownSql() & ",false) THEN 'deferred_check'
                 ELSE '' END AS manual_review_reason
             FROM review_sources r LEFT JOIN competing_pending USING(suggested_event_id)
@@ -646,9 +632,9 @@ component output="false" {
             FROM scoped_imports
         )";
         var statusSql="";
-        if(len(f.status)) {params.status={value=f.status,cfsqltype="cf_sql_varchar"};statusSql=" WHERE queue_status=:status";}
+        if(len(f.status)) {params.status={value=f.status,cfsqltype="cf_sql_varchar"};statusSql=" WHERE triage_status=:status";}
         var visibleCountSql=showReview ? "0" : (history ? "(SELECT count(*) FROM filtered" & statusSql & ")"
-            : (len(f.status) ? "count(*) FILTER(WHERE queue_status=:status)" : "count(*)"));
+            : (len(f.status) ? "count(*) FILTER(WHERE triage_status=:status)" : "count(*)"));
         var retryCountSql = showRetry ? "(SELECT count(*) FROM batch_ready)" : "0";
         var pendingBatchCountSql = showReview ? "(SELECT count(*) FROM queue_review WHERE event_active AND manual_review_reason='')" : "0";
         var reviewCountSql = showReview ? "(SELECT count(*) FROM queue_review WHERE manual_review_reason<>'')" : "0";
@@ -656,27 +642,28 @@ component output="false" {
         var includeReviewReasons=showReview AND linkFilter NEQ "sem";
         var reviewReasonsSql=includeReviewReasons ? ", (SELECT coalesce(CAST(jsonb_object_agg(submission_id,manual_review_reason) AS text),'{}')
             FROM queue_review) AS review_reasons" : "";
-        var suggestionGroupsSql = rankSuggestions ? ", coalesce(CAST(jsonb_agg(event_group) FILTER(WHERE queue_status='pendente' AND NOT event_active) AS text),'[]') AS suggestion_groups" : "";
+        var suggestionGroupsSql = rankSuggestions ? ", coalesce(CAST(jsonb_agg(event_group) FILTER(WHERE triage_status='pendente' AND NOT event_active) AS text),'[]') AS suggestion_groups" : "";
         var result={};
-        result.summary=queryExecute(summaryBase & " SELECT count(*) AS total, count(*) FILTER(WHERE queue_status='pendente') AS pendentes,
+        result.summary=queryExecute(summaryBase & " SELECT count(*) AS total, count(*) FILTER(WHERE triage_status='pendente') AS pendentes,
             count(*) FILTER(WHERE queue_status='aguardando_dados') AS aguardando_dados,
-            count(*) FILTER(WHERE queue_status='pendente' AND event_active) AS pendentes_com_vinculo, " & retryCountSql & " AS falhas_reprocessaveis,
+            count(*) FILTER(WHERE triage_status='nao_importar') AS nao_importar,
+            count(*) FILTER(WHERE triage_status='pendente' AND event_active) AS pendentes_com_vinculo, " & retryCountSql & " AS falhas_reprocessaveis,
             " & pendingBatchCountSql & " AS pendentes_para_lote, " & reviewCountSql & " AS pendentes_revisao, " & blockedCountSql & " AS pendentes_bloqueados,
             " & visibleCountSql & " AS visible_total, (SELECT timer_options FROM filter_options) AS timer_options,
             (SELECT client_options FROM filter_options) AS client_options,
-            count(*) FILTER(WHERE queue_status='pendente' AND data_recebimento<now()-interval '15 minutes') AS pendentes_atrasadas,
+            count(*) FILTER(WHERE triage_status='pendente' AND data_recebimento<now()-interval '15 minutes') AS pendentes_atrasadas,
             count(*) FILTER(WHERE queue_status='processando') AS processando, count(*) FILTER(WHERE queue_status='processado') AS processados, count(*) FILTER(WHERE queue_status='falhou') AS falhas, (SELECT count(*) FROM filtered WHERE queue_status='cancelado') AS cancelados, (SELECT count(*) FROM filtered WHERE queue_status='arquivado') AS arquivados, count(*) FILTER(WHERE status_publicacao='extraoficial') AS extraoficiais, count(*) FILTER(WHERE status_publicacao='final') AS finais, count(*) FILTER(WHERE status_publicacao='atualizacao') AS atualizacoes, coalesce(sum(total_resultados) FILTER(WHERE queue_status='processado'),0) AS total_resultados"
             & suggestionGroupsSql & reviewReasonsSql & " FROM filtered_representatives",params);
         var selection="SELECT *, CAST('' AS text) AS manual_review_reason FROM " & (history ? "filtered" : "filtered_representatives");
         if (showReview AND linkFilter EQ "sem") selection="SELECT r.*, " & missingLinkReasonSql() & " AS manual_review_reason,
-            false AS can_batch FROM filtered_representatives r WHERE r.queue_status='pendente' AND NOT r.event_active";
+            false AS can_batch FROM filtered_representatives r WHERE r.triage_status='pendente' AND NOT r.event_active";
         else if (includeReviewReasons) {
             // Use the same decisions as the tab counts, without classifying this page a second time.
             params.review_reasons={value=result.summary.review_reasons[1],cfsqltype="cf_sql_varchar"};
             var cachedReason="(CAST(:review_reasons AS jsonb)->>r.submission_id)";
             selection="SELECT r.*, " & cachedReason & " AS manual_review_reason,
                 r.event_active AND " & cachedReason & "='' AS can_batch
-                FROM filtered_representatives r WHERE r.queue_status='pendente' AND " & cachedReason & " IS NOT NULL";
+                FROM filtered_representatives r WHERE r.triage_status='pendente' AND " & cachedReason & " IS NOT NULL";
         }
         base &= ", selected AS (" & selection & ")";
         if (!history AND f.status EQ 'pendente' AND structKeyExists(f, 'link')) {

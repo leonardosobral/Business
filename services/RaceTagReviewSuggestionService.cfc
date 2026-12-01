@@ -3,6 +3,7 @@ component output="false" {
     // Invalidate older decisions without evicting reusable provider metadata.
     variables.groupPrefix=variables.prefix & "group-v2-";
     variables.metadataRevision="20261129-place";
+    variables.sourcePreviewLimit=256 * 1024;
     variables.placeStateCodes="AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS,MG,PA,PB,PR,PE,PI,RJ,RN,RS,RO,RR,SC,SE,SP,TO";
     variables.placeStateNames={acre="AC",alagoas="AL",amapa="AP",amazonas="AM",bahia="BA",ceara="CE",
         "distrito federal"="DF","espirito santo"="ES",goias="GO",maranhao="MA","mato grosso"="MT",
@@ -91,10 +92,73 @@ component output="false" {
         }};
     }
 
-    private struct function storedContext(required string submissionId) {
+    // Called only by the authenticated, CSRF-protected modal action. The caller
+    // cannot choose the URL or external event ID independently of the submission.
+    public struct function inspectSource(required string submissionId) {
+        var context=storedContext(arguments.submissionId,true);
+        if (structIsEmpty(context)) return {status="unavailable",error="Esta submissão não está disponível para consulta no modal."};
+        if (structIsEmpty(context.source)) return {status="unsupported",error="O endereço técnico deste envio não é uma origem RaceTag aceita para consulta."};
+
+        var transport=new services.RaceTagApprovedHostHttp();
+        var event={status="unavailable",text="",truncated=false};
+        var catalogue={status="unavailable",text="",truncated=false};
+        try {
+            var eventResponse=transport.get(context.source.eventUrl,5,8*1024*1024);
+            event=describeEventJson(eventResponse.fileContent,context.source.eventId,context.source.approvedAlias);
+        } catch (any eventUnavailable) {}
+        try {
+            var catalogueResponse=transport.get(context.catalogueUrl,5,8*1024*1024,true);
+            catalogue=describeCatalogueEvent(catalogueResponse.fileContent,context.source.eventId);
+        } catch (any catalogueUnavailable) {}
+        return {status="ok",event=event,catalogue=catalogue};
+    }
+
+    public struct function describeEventJson(required string body, required string eventId, required boolean requireId) {
+        try {
+            var payload=deserializeJSON(arguments.body);
+            if (!isStruct(payload)) return sourcePreview("invalid", "", "O arquivo não contém um objeto JSON de prova.");
+            if (!structKeyExists(payload,"id") OR isNull(payload.id)) {
+                if (arguments.requireId) return sourcePreview("invalid",arguments.body,"O arquivo não informa o ID da prova.");
+            } else if (!isSimpleValue(payload.id) OR compare(payload.id & "",arguments.eventId) NEQ 0) {
+                return sourcePreview("invalid",arguments.body,"O ID no arquivo é diferente do ID no endereço técnico recebido.");
+            }
+            return sourcePreview("ok",arguments.body);
+        } catch (any invalidJson) {
+            return sourcePreview("invalid", "", "A origem não retornou um objeto JSON válido.");
+        }
+    }
+
+    public struct function describeCatalogueEvent(required string body, required string eventId) {
+        try {
+            var events=deserializeJSON(arguments.body);
+            if (!isArray(events) OR arrayLen(events) GT 10000) {
+                return sourcePreview("invalid", "", "O catálogo não é uma lista de eventos no formato aceito.");
+            }
+            var found=false;
+            var matching={};
+            for (var item in events) {
+                if (isStruct(item) AND structKeyExists(item,"id") AND !isNull(item.id)
+                    AND isSimpleValue(item.id) AND compare(item.id & "",arguments.eventId) EQ 0) {
+                    if (found) return sourcePreview("ambiguous");
+                    matching=item;
+                    found=true;
+                }
+            }
+            return found ? sourcePreview("ok",serializeJSON(matching)) : sourcePreview("not_found");
+        } catch (any invalidJson) {
+            return sourcePreview("invalid", "", "A origem não retornou um catálogo JSON válido.");
+        }
+    }
+
+    private struct function sourcePreview(required string status, string body="", string message="") {
+        return {status=arguments.status,text=left(arguments.body,variables.sourcePreviewLimit),
+            truncated=len(arguments.body) GT variables.sourcePreviewLimit,message=arguments.message};
+    }
+
+    private struct function storedContext(required string submissionId, boolean allowLinked=false) {
         if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)) return {};
         var item=new services.ResultImportQueueService().submission(arguments.submissionId,true,0);
-        if (!item.recordcount OR item.queue_status[1] NEQ "pendente" OR item.event_active[1]
+        if (!item.recordcount OR item.queue_status[1] NEQ "pendente" OR (!arguments.allowLinked AND item.event_active[1])
             OR compareNoCase(trim(item.cod_timer[1]),"racezone") NEQ 0) return {};
 
         var source=new services.RaceTagQueueProcessor().automaticSource(item.url_resultado[1],item.external_event_id[1] ?: "",item.client_id[1],item.cod_timer[1]);
