@@ -97,6 +97,9 @@
                 <h2 class="h5 mb-3">Inscrições da edição</h2>
                 <form class="row g-2 align-items-end mb-3" action="#VARIABLES.tsdBase#" method="get">
                     <input type="hidden" name="tela" value="inscricoes"/>
+                    <cfif len(VARIABLES.tsdEnrollmentId)>
+                        <input type="hidden" name="inscricao" value="#encodeForHTMLAttribute(VARIABLES.tsdEnrollmentId)#"/>
+                    </cfif>
                     <div class="col-sm">
                         <label for="tsd-2027-search" class="form-label">Nome ou @tag</label>
                         <input id="tsd-2027-search" class="form-control" type="search" name="busca" maxlength="120"
@@ -113,7 +116,9 @@
                     </div>
                     <div class="col-auto d-flex flex-wrap gap-2">
                         <button class="btn btn-warning" type="submit">Filtrar</button>
-                        <cfif len(VARIABLES.tsdSearch) OR len(VARIABLES.tsdStatus)>
+                        <cfif len(VARIABLES.tsdEnrollmentId)>
+                            <a class="btn btn-outline-secondary" href="#VARIABLES.tsdList#">Ver todas as inscrições</a>
+                        <cfelseif len(VARIABLES.tsdSearch) OR len(VARIABLES.tsdStatus)>
                             <a class="btn btn-outline-secondary" href="#VARIABLES.tsdList#">Limpar filtros</a>
                         </cfif>
                     </div>

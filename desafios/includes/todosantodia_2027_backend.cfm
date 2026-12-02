@@ -8,7 +8,9 @@
 <cfparam name="URL.busca" default=""/>
 <cfparam name="URL.status" default=""/>
 <cfparam name="URL.pagina" default="1"/>
+<cfparam name="URL.inscricao" default=""/>
 <cfset VARIABLES.tsdRegistrations = URL.tela EQ "inscricoes"/>
+<cfset VARIABLES.tsdEnrollmentId = VARIABLES.tsdRegistrations ? lcase(left(trim(URL.inscricao), 37)) : ""/>
 <cfset VARIABLES.tsdSearch = left(trim(URL.busca), 120)/>
 <cfset VARIABLES.tsdStatusLabels = {
     confirmado = "Confirmada",
@@ -29,6 +31,9 @@
         WHERE desafio = 'todosantodia'
           AND body->'tsd_checkout_2027'->>'product' = 'todosantodia2027'
           AND body->'tsd_checkout_2027'->>'edition' = '2027'
+        <cfif len(VARIABLES.tsdEnrollmentId)>
+          AND body->'tsd_checkout_2027'->>'id' = <cfqueryparam value="#VARIABLES.tsdEnrollmentId#" cfsqltype="cf_sql_varchar"/>
+        </cfif>
     ), receipts AS (
         SELECT id_usuario, receipt,
                CASE

@@ -430,9 +430,15 @@ signature = HMAC_SHA256(timestamp + "." + body, secret)
 Cada job possui uma matriz de administradores, com nome, e-mail e ID, na qual
 podem ser marcadas duas preferências independentes:
 
-- erro: dispara para `error`, `http_error`, `failed` e `timeout`;
+- erro: considera `error`, `http_error`, `failed` e `timeout`;
 - novos itens: dispara quando uma resposta JSON de sucesso possui contador positivo
   de novos registros.
+
+Por job e destinatário, a primeira falha técnica gera alerta. Uma mudança de
+falha ou uma volta após execução bem-sucedida gera novo aviso imediatamente.
+Para a mesma falha persistente, o executor envia no máximo um lembrete por
+hora. Cada execução continua registrada no histórico. Os lotes de reescrita
+com HTTP 422 e somente rejeições de validação ficam na auditoria.
 
 A identificação de novos registros usa grupos alternativos em ordem de
 precedência:
@@ -453,8 +459,7 @@ cada tipo de notificação.
 
 O clique usa destinos distintos:
 
-- erro: destino fixo em
-  `https://business.roadrunners.run/administracao/cron-jobs/`;
+- erro: abre o histórico filtrado pelo job que emitiu o alerta;
 - novos itens: caminho interno configurado individualmente no job, sempre
   montado sob `https://business.roadrunners.run/`.
 

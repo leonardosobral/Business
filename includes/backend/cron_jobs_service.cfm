@@ -374,6 +374,31 @@ function cronJobsHasOnlyDescriptionRejections(
     }
 }
 
+function cronJobsErrorAlertDetail(
+    required string httpStatus,
+    required string rawResponse,
+    required string fallbackDetail
+) {
+    var statusCode = int(val(arguments.httpStatus));
+    if (statusCode LT 100 OR statusCode GT 599) return arguments.fallbackDetail;
+
+    var detail = "HTTP " & statusCode & ".";
+    try {
+        var response = deserializeJSON(arguments.rawResponse);
+        if (isStruct(response)) {
+            for (var key in ["stopReason", "errorCode", "error_code", "code", "reason", "error"]) {
+                if (isNull(response[key]) OR !isSimpleValue(response[key])) continue;
+                if (reFind("^[a-z][a-z0-9_]{1,55}$", response[key])) {
+                    return detail & " Motivo " & response[key] & ".";
+                }
+            }
+        }
+    } catch (any invalidResponse) {
+        // A resposta pode ser HTML ou texto de um proxy.
+    }
+    return detail;
+}
+
 function cronJobsNotifyRecipients(
     required numeric jobId,
     required string eventType,
@@ -389,27 +414,44 @@ function cronJobsNotifyRecipients(
     var notificationPayload = {};
     var preferenceColumn = arguments.eventType EQ "error" ? "notificar_erro" : "notificar_novos_itens";
     var notificationLink = "https://business.roadrunners.run/administracao/cron-jobs/";
-
-    qRecipients = queryExecute(
-        "SELECT id_usuario
-         FROM tb_cron_job_notification_recipients
-         WHERE id_cron_job = :jobId
-           AND " & preferenceColumn & " = true
-         ORDER BY id_usuario",
-        { jobId = { value = arguments.jobId, cfsqltype = "cf_sql_bigint" } },
-        { datasource = "runner_dba" }
-    );
-
-    if (!qRecipients.recordcount) {
-        return false;
-    }
-
-    recipientIds = listToArray(valueList(qRecipients.id_usuario));
+    var recipientSql = "SELECT recipient.id_usuario
+        FROM tb_cron_job_notification_recipients recipient";
+    var recipientWhere = " WHERE recipient.id_cron_job = :jobId AND recipient." & preferenceColumn & " = true";
+    var recipientParams = {jobId={value=arguments.jobId,cfsqltype="cf_sql_bigint"}};
+    var alertAt = now();
     if (arguments.eventType EQ "error") {
         notificationText = "Erro no Cron Job " & arguments.jobName;
         if (len(trim(arguments.detail))) {
             notificationText &= ": " & left(trim(arguments.detail), 170);
         }
+        notificationLink &= "?aba=historico&historico_job_id=" & arguments.jobId;
+        recipientSql &= "
+            LEFT JOIN LATERAL (
+                SELECT n.conteudo_notifica, n.data_publicacao
+                FROM tb_notifica n
+                WHERE n.id_usuario = recipient.id_usuario
+                  AND n.link = :alertLink
+                  AND n.icone = 'fa-solid fa-clock-rotate-left'
+                  AND n.conteudo_notifica LIKE 'Erro no Cron Job %'
+                  AND n.data_publicacao > :reminderAfter
+                ORDER BY n.data_publicacao DESC, n.id_notifica DESC
+                LIMIT 1
+            ) previous ON true";
+        recipientWhere &= " AND (
+            previous.data_publicacao IS NULL
+            OR previous.conteudo_notifica IS DISTINCT FROM :alertText
+            OR EXISTS (
+                SELECT 1 FROM tb_cron_job_runs run
+                WHERE run.id_cron_job = recipient.id_cron_job
+                  AND run.id_cron_job_run < :runId
+                  AND run.status = 'success'
+                  AND run.finished_at > (previous.data_publicacao AT TIME ZONE 'America/Sao_Paulo' AT TIME ZONE 'UTC')
+            )
+        )";
+        recipientParams.alertLink = {value=notificationLink,cfsqltype="cf_sql_varchar"};
+        recipientParams.alertText = {value=left(notificationText,240),cfsqltype="cf_sql_varchar"};
+        recipientParams.reminderAfter = {value=dateAdd("h",-1,alertAt),cfsqltype="cf_sql_timestamp"};
+        recipientParams.runId = {value=arguments.runId,cfsqltype="cf_sql_bigint"};
     } else {
         notificationText = arguments.newItemsCount & " novo(s) item(ns) no Cron Job " & arguments.jobName & ".";
         if (len(trim(arguments.newItemsDestination))) {
@@ -417,14 +459,22 @@ function cronJobsNotifyRecipients(
         }
     }
 
+    qRecipients = queryExecute(
+        recipientSql & recipientWhere & " ORDER BY recipient.id_usuario",
+        recipientParams,
+        {datasource="runner_dba"}
+    );
+    if (!qRecipients.recordcount) return false;
+    recipientIds = listToArray(valueList(qRecipients.id_usuario));
+
     notificationPayload = {
         origin = "business",
         category = "cron_jobs",
         conteudo_notifica = left(notificationText, 240),
         icone = "fa-solid fa-clock-rotate-left",
         link = notificationLink,
-        data_publicacao = dateTimeFormat(now(), "yyyy-mm-dd HH:nn:ss"),
-        data_expiracao = dateTimeFormat(dateAdd("d", 30, now()), "yyyy-mm-dd HH:nn:ss"),
+        data_publicacao = dateTimeFormat(alertAt, "yyyy-mm-dd HH:nn:ss"),
+        data_expiracao = dateTimeFormat(dateAdd("d", 30, alertAt), "yyyy-mm-dd HH:nn:ss"),
         userIds = recipientIds,
         options = {
             sendPush = true,
@@ -856,14 +906,20 @@ function cronJobsRunJob(required numeric jobId, string triggerType = "manual", n
                 if (listFindNoCase("error,http_error,failed,timeout", runStatus)
                     AND (runStatus NEQ "http_error"
                         OR !cronJobsHasOnlyDescriptionRejections(endpointUrl, result.httpStatus, rawResponse))) {
-                    cronJobsNotifyRecipients(
-                        arguments.jobId,
-                        "error",
-                        qCronJob.nome,
-                        result.runId,
-                        0,
-                        len(errorMessage) ? errorMessage : result.message
-                    );
+                    lock name="business-cron-error-alert-#arguments.jobId#" type="exclusive" timeout="25" {
+                        cronJobsNotifyRecipients(
+                            arguments.jobId,
+                            "error",
+                            qCronJob.nome,
+                            result.runId,
+                            0,
+                            cronJobsErrorAlertDetail(
+                                runStatus EQ "http_error" ? result.httpStatus : "",
+                                rawResponse,
+                                len(errorMessage) ? errorMessage : result.message
+                            )
+                        );
+                    }
                 } else if (runStatus EQ "success") {
                     newItemsCount = cronJobsExtractNewItemCount(rawResponse);
                     if (newItemsCount GT 0) {
