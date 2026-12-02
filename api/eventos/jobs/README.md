@@ -100,6 +100,11 @@ texto bruto da revisão, credenciais ou detalhes internos das exceções. Regist
 antigos permanecem como foram gravados; uma rejeição histórica não é reaberta
 automaticamente por esta correção.
 
+Desde 01/12/2026, quando todas as falhas de um lote HTTP 422 são rejeições de
+validação, o executor mantém o status, os detalhes e a auditoria da execução
+sem disparar notificação de erro. Falhas técnicas, respostas inesperadas e
+lotes que combinam rejeições com falhas do provedor continuam gerando alerta.
+
 ### Auditoria privada das respostas rejeitadas
 
 `/administracao/cron-jobs/descricoes-auditoria.cfm` permite aos administradores

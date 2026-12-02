@@ -25,6 +25,14 @@
     <cfinclude template="../includes/backend/require_admin.cfm"/>
 </cfif>
 
+<cfset VARIABLES.isTsd2027Dashboard = VARIABLES.challengeAccessTag EQ "todosantodia2027"/>
+<cfif VARIABLES.isTsd2027Dashboard>
+    <cfheader name="Cache-Control" value="private, no-store"/>
+    <cfif (URL.tela ?: "") NEQ "funil">
+        <cfinclude template="includes/todosantodia_2027_backend.cfm"/>
+    </cfif>
+</cfif>
+
 <!--- HEAD --->
 
 <cfinclude template="../includes/estrutura/head.cfm"/>
@@ -44,7 +52,14 @@
 
       <div class="px-2">
 
-        <cfinclude template="home.cfm">
+        <cfif VARIABLES.isTsd2027Dashboard>
+            <cfinclude template="includes/todosantodia_2027.cfm"/>
+        <cfelse>
+            <cfif VARIABLES.challengeAccessTag EQ "todosantodia">
+                <a class="btn btn-sm btn-outline-warning mb-3" href="/desafios/todosantodia/2027/">Painel da edição 2027</a>
+            </cfif>
+            <cfinclude template="home.cfm"/>
+        </cfif>
 
       </div>
 

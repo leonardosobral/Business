@@ -3,6 +3,7 @@ ErrorDocument 404 /404/
     RewriteEngine on
     RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
     RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+    RewriteRule ^todosantodia/2027/?$ index.cfm?desafio=todosantodia2027 [NC,L,QSA]
     RewriteCond %{REQUEST_FILENAME} -s [OR]
     RewriteCond %{REQUEST_FILENAME} -l [OR]
     RewriteCond %{REQUEST_FILENAME} -d

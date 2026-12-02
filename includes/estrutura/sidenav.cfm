@@ -644,7 +644,7 @@
                 <cfif qDesafiosBusinessAtivos.tag EQ "catarinensecorridaderua">
                     <cfset VARIABLES.challengeMenuTitle = "Catarinense de Rua"/>
                 <cfelseif qDesafiosBusinessAtivos.tag EQ "todosantodia">
-                    <cfset VARIABLES.challengeMenuTitle = "Todo Santo Dia"/>
+                    <cfset VARIABLES.challengeMenuTitle = "Todo Santo Dia 2026"/>
                 </cfif>
                 <li class="sidenav-item">
                     <a class="sidenav-link" href="/desafios/#qDesafiosBusinessAtivos.tag#/" data-menu-aliases="circuito campeonato ranking">
@@ -655,6 +655,16 @@
                     </a>
                 </li>
             </cfoutput>
+
+            <cfif VARIABLES.businessCanShowAdminNavigation>
+                <li class="sidenav-item">
+                    <a class="sidenav-link<cfif VARIABLES.isTsd2027Dashboard ?: false> link-warning</cfif>"
+                       href="/desafios/todosantodia/2027/?tela=funil" data-menu-aliases="desafio inscrições funil pagamentos"
+                       <cfif VARIABLES.isTsd2027Dashboard ?: false>aria-current="page"</cfif>>
+                        <i class="fa-solid fa-trophy fa-fw me-3"></i><span>Todo Santo Dia 2027</span>
+                    </a>
+                </li>
+            </cfif>
 
             <cfif VARIABLES.businessCanManageBrasilGiganteChallenge AND NOT VARIABLES.menuHasBrasilGiganteChallenge>
                 <li class="sidenav-item">

@@ -343,6 +343,37 @@ function cronJobsDispatchNotification(required struct payload) {
     }
 }
 
+function cronJobsHasOnlyDescriptionRejections(
+    required string endpointUrl,
+    required string httpStatus,
+    required string rawResponse
+) {
+    if (arguments.endpointUrl NEQ "https://business.roadrunners.run/api/event-description-rewrite.cfm"
+        OR val(arguments.httpStatus) NEQ 422) return false;
+
+    try {
+        var response = deserializeJSON(arguments.rawResponse);
+        if (!isStruct(response)
+            OR isNull(response.status) OR response.status NEQ "failed"
+            OR isNull(response.success) OR !isBoolean(response.success) OR response.success
+            OR isNull(response.errors) OR !isValid("integer", response.errors) OR response.errors LTE 0
+            OR isNull(response.results) OR !isArray(response.results)) return false;
+
+        var rejected = 0;
+        for (var item in response.results) {
+            if (!isStruct(item) OR isNull(item.status) OR !isSimpleValue(item.status)) return false;
+            if (item.status EQ "rejected") {
+                rejected++;
+            } else if (!listFindNoCase("updated,source_changed,preview", item.status)) {
+                return false;
+            }
+        }
+        return rejected EQ response.errors;
+    } catch (any invalidResponse) {
+        return false;
+    }
+}
+
 function cronJobsNotifyRecipients(
     required numeric jobId,
     required string eventType,
@@ -822,7 +853,9 @@ function cronJobsRunJob(required numeric jobId, string triggerType = "manual", n
 
         if (qCronJob.recordcount AND result.runId GT 0) {
             try {
-                if (listFindNoCase("error,http_error,failed,timeout", runStatus)) {
+                if (listFindNoCase("error,http_error,failed,timeout", runStatus)
+                    AND (runStatus NEQ "http_error"
+                        OR !cronJobsHasOnlyDescriptionRejections(endpointUrl, result.httpStatus, rawResponse))) {
                     cronJobsNotifyRecipients(
                         arguments.jobId,
                         "error",
