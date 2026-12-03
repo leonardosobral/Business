@@ -14,19 +14,6 @@
      data-mdb-mode="side"
      data-mdb-width="216">
 <style>
-    .business-foco-review-pending-badge,
-    .business-cbg-validation-pending-badge,
-    .business-content-curation-pending-badge,
-    .business-status-attention-badge {
-        background-color: #fab120;
-        color: #1d1608;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        margin-left: .25rem;
-        min-width: 1.55rem;
-    }
-
     .business-sidenav .sidenav-menu {
         padding-bottom: 1rem !important;
         padding-left: .35rem !important;
@@ -227,12 +214,6 @@
 <cfset VARIABLES.businessCanProcessResultImports = false/>
 <cfset VARIABLES.businessCanManageCatarinenseChallenges = false/>
 <cfset VARIABLES.businessCanManageBrasilGiganteChallenge = false/>
-<cfset VARIABLES.businessCbgValidationPendingTotal = 0/>
-<cfset VARIABLES.businessFocoReviewPendingTotal = 0/>
-<cfset VARIABLES.businessAgregaReviewPendingTotal = 0/>
-<cfset VARIABLES.businessContentCurationPendingTotal = 0/>
-<cfset VARIABLES.businessUptimeStatusAttentionTotal = 0/>
-<cfset VARIABLES.businessPendingTasksTotal = 0/>
 <cfset VARIABLES.businessIsMedicalWorkspace = isDefined("VARIABLES.businessCurrentAccountIsMedical")
     AND VARIABLES.businessCurrentAccountIsMedical/>
 <cfset VARIABLES.businessIsPendingWorkspace = isDefined("VARIABLES.businessPendingWorkspace")
@@ -276,109 +257,6 @@
         <cfset VARIABLES.businessCanShowUserManagementNavigation = false/>
     </cfif>
 </cfif>
-
-<cfif VARIABLES.businessCanManageBrasilGiganteChallenge>
-    <cftry>
-        <cfquery name="qBusinessCbgValidationPending">
-            SELECT count(*) AS total
-            FROM desafios des
-            CROSS JOIN LATERAL jsonb_array_elements(
-                CASE
-                    WHEN jsonb_typeof(des.body -> 'validacoes_documentais') = 'array'
-                        THEN des.body -> 'validacoes_documentais'
-                    ELSE '[]'::jsonb
-                END
-            ) AS validacao
-            WHERE des.produto = <cfqueryparam cfsqltype="cf_sql_varchar" value="circuitobrasilgigante"/>
-              AND coalesce(nullif(lower(trim(validacao ->> 'status_analise')), ''), 'pendente') = 'pendente'
-        </cfquery>
-        <cfset VARIABLES.businessCbgValidationPendingTotal = val(qBusinessCbgValidationPending.total)/>
-        <cfcatch type="any">
-            <cfset VARIABLES.businessCbgValidationPendingTotal = 0/>
-        </cfcatch>
-    </cftry>
-</cfif>
-
-<cfif VARIABLES.businessCanShowAdminNavigation>
-    <cftry>
-        <cfquery name="qBusinessContentCurationPending">
-            SELECT count(*) AS total
-            FROM news.tb_content
-            WHERE published = false
-              AND lower(coalesce(editorial_status, '')) = 'review'
-        </cfquery>
-        <cfset VARIABLES.businessContentCurationPendingTotal = val(qBusinessContentCurationPending.total)/>
-        <cfcatch type="any">
-            <cfset VARIABLES.businessContentCurationPendingTotal = 0/>
-        </cfcatch>
-    </cftry>
-
-    <cftry>
-        <cfquery name="qBusinessFocoReviewPending">
-            SELECT count(*) AS total
-            FROM tb_foco_event_match_state state
-            WHERE state.status IN ('review', 'linked')
-              AND EXISTS (
-                  SELECT 1
-                  FROM tb_foco_event_match_candidates pending_candidate
-                  WHERE pending_candidate.id_evento = state.id_evento
-                    AND pending_candidate.status = 'active'
-                    AND pending_candidate.exact_place = true
-                    AND pending_candidate.score >= 60
-                    AND NOT EXISTS (
-                        SELECT 1
-                        FROM tb_evento_foco_vinculos pending_link
-                        WHERE pending_link.status = 'active'
-                          AND pending_link.competition_id = pending_candidate.competition_id
-                    )
-              )
-        </cfquery>
-        <cfset VARIABLES.businessFocoReviewPendingTotal = val(qBusinessFocoReviewPending.total)/>
-        <cfcatch type="any">
-            <cfset VARIABLES.businessFocoReviewPendingTotal = 0/>
-        </cfcatch>
-    </cftry>
-
-    <cftry>
-        <cfquery name="qBusinessAgregaReviewPending">
-            SELECT count(*) AS total
-            FROM tb_evento_agrega_review_groups
-            WHERE status = 'review'
-        </cfquery>
-        <cfset VARIABLES.businessAgregaReviewPendingTotal = val(qBusinessAgregaReviewPending.total)/>
-        <cfcatch type="any">
-            <cfset VARIABLES.businessAgregaReviewPendingTotal = 0/>
-        </cfcatch>
-    </cftry>
-
-    <cftry>
-        <cfif structKeyExists(APPLICATION, "uptimeRobotStatus")
-            AND isStruct(APPLICATION.uptimeRobotStatus)
-            AND structKeyExists(APPLICATION.uptimeRobotStatus, "status")
-            AND isStruct(APPLICATION.uptimeRobotStatus.status)>
-            <cfset VARIABLES.businessUptimeStatusCached = APPLICATION.uptimeRobotStatus.status/>
-            <cfset VARIABLES.businessUptimeStatusAttentionTotal = (structKeyExists(VARIABLES.businessUptimeStatusCached, "down") ? val(VARIABLES.businessUptimeStatusCached.down) : 0) + (structKeyExists(VARIABLES.businessUptimeStatusCached, "warning") ? val(VARIABLES.businessUptimeStatusCached.warning) : 0)/>
-        <cfelse>
-            <cfinclude template="../backend/uptime_status.cfm"/>
-            <cfif structKeyExists(VARIABLES, "uptimeStatus") AND isStruct(VARIABLES.uptimeStatus)>
-                <cfset VARIABLES.businessUptimeStatusAttentionTotal = (structKeyExists(VARIABLES.uptimeStatus, "down") ? val(VARIABLES.uptimeStatus.down) : 0) + (structKeyExists(VARIABLES.uptimeStatus, "warning") ? val(VARIABLES.uptimeStatus.warning) : 0)/>
-            </cfif>
-        </cfif>
-        <cfcatch type="any">
-            <cfset VARIABLES.businessUptimeStatusAttentionTotal = 0/>
-        </cfcatch>
-    </cftry>
-</cfif>
-
-<cfif VARIABLES.businessCanShowAdminNavigation>
-    <cfset VARIABLES.businessPendingTasksTotal =
-        val(VARIABLES.businessCbgValidationPendingTotal)
-        + val(VARIABLES.businessContentCurationPendingTotal)
-        + val(VARIABLES.businessFocoReviewPendingTotal)
-        + val(VARIABLES.businessAgregaReviewPendingTotal)
-        + val(VARIABLES.businessUptimeStatusAttentionTotal)/>
-</cfif>
-
 
 <a class="ripple d-flex justify-content-center business-sidenav-logo" href="/" aria-label="Road Runners Business">
     <!---<img id="MDB-logo" src="../assets/runnerhub_logo_negativo.png"--->
@@ -495,9 +373,11 @@
             <li class="sidenav-item business-sidenav-fixed-item">
                 <a class="sidenav-link" href="/#business-admin-pending" data-menu-aliases="fila decisões aprovações revisão tarefas agora">
                     <i class="fa-solid fa-inbox fa-fw me-3"></i><span>Pendências</span>
-                    <cfif VARIABLES.businessPendingTasksTotal GT 0>
-                        <span class="badge rounded-pill business-foco-review-pending-badge"><cfoutput>#VARIABLES.businessPendingTasksTotal#</cfoutput></span>
-                    </cfif>
+                    <cfset VARIABLES.businessSidenavPendingFronts = structKeyExists(SESSION, "businessDashboardPendingFronts") ? SESSION.businessDashboardPendingFronts : {}/>
+                    <cfset VARIABLES.businessSidenavHasPendingFronts = structKeyExists(VARIABLES.businessSidenavPendingFronts, "userId")
+                        AND isDefined("REQUEST.businessIdentity.id")
+                        AND VARIABLES.businessSidenavPendingFronts.userId EQ REQUEST.businessIdentity.id/>
+                    <span id="business-sidenav-pending-fronts" class="badge rounded-pill bg-warning text-dark ms-1<cfif NOT VARIABLES.businessSidenavHasPendingFronts> d-none</cfif>" title="Frentes com pendências na última consulta ao dashboard"><cfif VARIABLES.businessSidenavHasPendingFronts><cfoutput>#VARIABLES.businessSidenavPendingFronts.count#</cfoutput></cfif></span>
                 </a>
             </li>
 
@@ -595,9 +475,6 @@
             <li class="sidenav-item">
                 <a class="sidenav-link <cfif VARIABLES.template EQ "/administracao/foco-revisao/">link-warning</cfif>" href="/administracao/foco-revisao/" data-menu-aliases="fotos fotógrafos vínculo conferência">
                     <i class="fa-solid fa-camera-retro fa-fw me-3"></i><span>Revisão Foco Radical</span>
-                    <cfif VARIABLES.businessFocoReviewPendingTotal GT 0>
-                        <span class="badge rounded-pill business-foco-review-pending-badge"><cfoutput>#VARIABLES.businessFocoReviewPendingTotal#</cfoutput></span>
-                    </cfif>
                 </a>
             </li>
 
@@ -610,9 +487,6 @@
             <li class="sidenav-item">
                 <a class="sidenav-link <cfif VARIABLES.template EQ "/administracao/agrega-revisao/">link-warning</cfif>" href="/administracao/agrega-revisao/" data-menu-aliases="agregadores conferência vínculos">
                     <i class="fa-solid fa-code-branch fa-fw me-3"></i><span>Revisão de agregadores</span>
-                    <cfif VARIABLES.businessAgregaReviewPendingTotal GT 0>
-                        <span class="badge rounded-pill business-foco-review-pending-badge"><cfoutput>#VARIABLES.businessAgregaReviewPendingTotal#</cfoutput></span>
-                    </cfif>
                 </a>
             </li>
 
@@ -649,9 +523,6 @@
                 <li class="sidenav-item">
                     <a class="sidenav-link" href="/desafios/#qDesafiosBusinessAtivos.tag#/" data-menu-aliases="circuito campeonato ranking">
                         <i class="fa-solid fa-trophy fa-fw me-3"></i><span>#VARIABLES.challengeMenuTitle#</span>
-                        <cfif qDesafiosBusinessAtivos.tag EQ "circuitobrasilgigante" AND VARIABLES.businessCbgValidationPendingTotal GT 0>
-                            <span class="badge rounded-pill business-cbg-validation-pending-badge">#VARIABLES.businessCbgValidationPendingTotal#</span>
-                        </cfif>
                     </a>
                 </li>
             </cfoutput>
@@ -670,9 +541,6 @@
                 <li class="sidenav-item">
                     <a class="sidenav-link <cfif VARIABLES.template EQ "/desafios/" AND isDefined("URL.desafio") AND URL.desafio EQ "circuitobrasilgigante">link-warning</cfif>" href="/desafios/circuitobrasilgigante/" data-menu-aliases="circuito campeonato ranking">
                         <i class="fa-solid fa-trophy fa-fw me-3"></i><span>Brasil Gigante</span>
-                        <cfif VARIABLES.businessCbgValidationPendingTotal GT 0>
-                            <span class="badge rounded-pill business-cbg-validation-pending-badge"><cfoutput>#VARIABLES.businessCbgValidationPendingTotal#</cfoutput></span>
-                        </cfif>
                     </a>
                 </li>
             </cfif>
@@ -713,9 +581,6 @@
             <li class="sidenav-item">
                 <a class="sidenav-link <cfif VARIABLES.template EQ "/portal/conteudos/">link-warning</cfif>" href="/portal/conteudos/" data-menu-aliases="curadoria matérias notícias artigos">
                     <i class="fa-solid fa-file-lines fa-fw me-3"></i><span>Conteúdos</span>
-                    <cfif VARIABLES.businessContentCurationPendingTotal GT 0>
-                        <span class="badge rounded-pill business-content-curation-pending-badge"><cfoutput>#VARIABLES.businessContentCurationPendingTotal#</cfoutput></span>
-                    </cfif>
                 </a>
             </li>
 
@@ -945,9 +810,6 @@
             <li class="sidenav-item">
                 <a class="sidenav-link <cfif VARIABLES.template EQ "/administracao/status/">link-warning</cfif>" href="/administracao/status/" data-menu-aliases="saúde disponibilidade uptime sites">
                     <i class="fa-solid fa-heart-pulse fa-fw me-3"></i><span>Status dos sites</span>
-                    <cfif VARIABLES.businessUptimeStatusAttentionTotal GT 0>
-                        <span class="badge rounded-pill business-status-attention-badge"><cfoutput>#VARIABLES.businessUptimeStatusAttentionTotal#</cfoutput></span>
-                    </cfif>
                 </a>
             </li>
 

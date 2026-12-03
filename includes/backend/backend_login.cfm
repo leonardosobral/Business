@@ -271,6 +271,8 @@
     </cfif>
 
     <cfif qPerfil.recordcount>
+        <cfset VARIABLES.businessHeaderInbox = createObject("component", "services.BusinessNotificationInbox")/>
+        <cfset VARIABLES.businessChatDestinationPattern = VARIABLES.businessHeaderInbox.chatDestinationPattern()/>
         <cfif NOT StructKeyExists(SESSION, "businessNotificationCsrf")
             OR NOT len(trim(SESSION.businessNotificationCsrf & ""))>
             <cfset SESSION.businessNotificationCsrf = lCase(hash(createUUID() & now() & getTickCount(), "SHA-256"))/>
@@ -282,17 +284,7 @@
             AND isDefined("FORM.business_notification_csrf")
             AND FORM.business_notification_csrf EQ VARIABLES.businessNotificationCsrf>
 
-            <cfquery>
-                UPDATE tb_notifica
-                SET data_leitura = <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
-                WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>
-                  AND data_leitura IS NULL
-                  AND data_publicacao <= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
-                  AND (
-                      data_expiracao IS NULL
-                      OR data_expiracao >= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
-                  )
-            </cfquery>
+            <cfset VARIABLES.businessHeaderInbox.markSystemRead(REQUEST.businessIdentity.id)/>
 
             <cfset VARIABLES.businessNotificationReturnUrl = "/"/>
             <cfif isDefined("FORM.business_notification_return")>
@@ -347,6 +339,9 @@
             </cftry>
         </cfif>
 
+        <cfif isDefined("URL.notificacao")>
+            <cfset VARIABLES.businessHeaderInbox.markSystemRead(REQUEST.businessIdentity.id)/>
+        </cfif>
         <cfquery name="qNotificacoes">
             SELECT ntf.id_notifica,
                    ntf.id_usuario,
@@ -362,26 +357,20 @@
             WHERE ntf.data_publicacao <= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
             AND (ntf.data_expiracao IS NULL OR ntf.data_expiracao >= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>)
             AND ntf.id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#REQUEST.businessIdentity.id#"/>
+            AND trim(coalesce(ntf.link, tpl.link, '')) !~* <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.businessChatDestinationPattern#"/>
             ORDER BY ntf.data_publicacao DESC, ntf.id_notifica DESC
         </cfquery>
 
         <cfquery name="qNotificacoesNaoLidas">
             SELECT count(*) AS total
             FROM tb_notifica ntf
+            LEFT JOIN tb_notifica_template tpl ON ntf.id_notifica_template = tpl.id_notifica_template
             WHERE ntf.data_publicacao <= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
             AND (ntf.data_expiracao IS NULL OR ntf.data_expiracao >= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>)
             AND ntf.data_leitura IS NULL
             AND ntf.id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#REQUEST.businessIdentity.id#"/>
+            AND trim(coalesce(ntf.link, tpl.link, '')) !~* <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.businessChatDestinationPattern#"/>
         </cfquery>
-
-        <cfif isDefined("URL.notificacao")>
-            <cfquery>
-                UPDATE tb_notifica
-                SET data_leitura = <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
-                WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#REQUEST.businessIdentity.id#"/>
-                AND data_leitura IS NULL
-            </cfquery>
-        </cfif>
     <cfelse>
         <cfset qNotificacoes = queryNew("id_notifica,id_usuario,data_publicacao,data_expiracao,data_leitura,id_notifica_template,link,icone,conteudo_notifica")/>
         <cfset qNotificacoesNaoLidas = queryNew("total")/>

@@ -33,18 +33,13 @@
     background: var(--mdb-body-bg);
   }
 
-  .business-navbar-maintenance-indicator {
-    color: rgba(255, 255, 255, .62);
-    cursor: default;
-    position: relative;
+  .business-topbar-chat-menu {
+    max-height: min(30rem, 65vh);
+    overflow-y: auto;
   }
 
-  .business-navbar-maintenance-indicator:hover {
-    color: rgba(255, 255, 255, .62);
-  }
-
-  .business-navbar-maintenance-indicator.is-clear {
-    opacity: .28;
+  .business-topbar-chat-menu .business-topbar-notification-text {
+    overflow-wrap: anywhere;
   }
 
   .business-meet-topbar-item {
@@ -379,18 +374,6 @@
         <!-- Right links -->
         <ul class="navbar-nav ms-auto d-flex flex-row">
             <cfif isDefined("VARIABLES.businessCanShowAdminNavigation") AND VARIABLES.businessCanShowAdminNavigation>
-                <li class="nav-item d-flex">
-                    <span class="nav-link me-3 me-lg-0 hidden-arrow business-navbar-maintenance-indicator<cfif VARIABLES.businessPendingTasksTotal EQ 0> is-clear</cfif>"
-                          title="Tarefas pendentes de serviço e manutenção"
-                          aria-label="<cfoutput>#VARIABLES.businessPendingTasksTotal# tarefa<cfif VARIABLES.businessPendingTasksTotal NEQ 1>s</cfif> pendente<cfif VARIABLES.businessPendingTasksTotal NEQ 1>s</cfif> de serviço e manutenção</cfoutput>">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                        <cfif VARIABLES.businessPendingTasksTotal GT 0>
-                            <span class="badge rounded-pill badge-notification bg-danger"><cfoutput>#VARIABLES.businessPendingTasksTotal#</cfoutput></span>
-                        </cfif>
-                    </span>
-                </li>
-            </cfif>
-            <cfif isDefined("VARIABLES.businessCanShowAdminNavigation") AND VARIABLES.businessCanShowAdminNavigation>
                 <li class="nav-item business-meet-topbar-item" id="businessMeetTopbar"
                     data-status-url="/administracao/meet/status.cfm" data-poll-ms="20000">
                     <button class="nav-link business-meet-topbar-link disabled" id="businessMeetTopbarJoin"
@@ -405,22 +388,18 @@
                 </li>
             </cfif>
             <!-- Notification dropdown -->
+            <cfset VARIABLES.businessSystemUnread = isDefined("qNotificacoesNaoLidas") AND qNotificacoesNaoLidas.recordcount ? val(qNotificacoesNaoLidas.total) : 0/>
             <li class="nav-item dropdown">
                 <a class="nav-link me-3 me-lg-0 dropdown-toggle hidden-arrow" href="#" id="navbarDropdownNotifications"
-                   role="button" data-mdb-dropdown-init aria-expanded="false">
+                   role="button" data-mdb-dropdown-init aria-expanded="false" aria-label="<cfoutput>Notificações do sistema<cfif VARIABLES.businessSystemUnread GT 0>, não lidas: #VARIABLES.businessSystemUnread#</cfif></cfoutput>">
                     <i class="fas fa-bell link-secondary"></i>
-                    <cfif isDefined("qNotificacoesNaoLidas")
-                        AND qNotificacoesNaoLidas.recordcount
-                        AND val(qNotificacoesNaoLidas.total) GT 0>
-                        <span class="badge rounded-pill badge-notification bg-danger"
-                              aria-label="<cfoutput>Notificações não lidas: #val(qNotificacoesNaoLidas.total)#</cfoutput>"><cfoutput>#val(qNotificacoesNaoLidas.total)#</cfoutput></span>
+                    <cfif VARIABLES.businessSystemUnread GT 0>
+                        <span class="badge rounded-pill badge-notification bg-danger" aria-hidden="true"><cfoutput>#VARIABLES.businessSystemUnread GT 99 ? '99+' : VARIABLES.businessSystemUnread#</cfoutput></span>
                     </cfif>
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end business-topbar-notification-menu" aria-labelledby="navbarDropdownNotifications">
-                    <li class="bg-light-subtle"><span class="dropdown-header text-center">Notificações</span></li>
-                    <cfif isDefined("qNotificacoesNaoLidas")
-                        AND qNotificacoesNaoLidas.recordcount
-                        AND val(qNotificacoesNaoLidas.total) GT 0
+                    <li class="bg-light-subtle"><span class="dropdown-header text-center">Notificações do sistema</span></li>
+                    <cfif VARIABLES.businessSystemUnread GT 0
                         AND isDefined("VARIABLES.businessNotificationCsrf")>
                         <cfset VARIABLES.businessNotificationReturnUrl = CGI.SCRIPT_NAME/>
                         <cfif len(trim(CGI.QUERY_STRING))>
@@ -432,7 +411,7 @@
                                 <input type="hidden" name="business_notification_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.businessNotificationCsrf)#</cfoutput>"/>
                                 <input type="hidden" name="business_notification_return" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.businessNotificationReturnUrl)#</cfoutput>"/>
                                 <button type="submit" class="btn btn-sm btn-outline-secondary w-100">
-                                    <i class="fa-solid fa-check-double me-2"></i>Marcar todas como lidas
+                                    <i class="fa-solid fa-check-double me-2"></i>Marcar todas do sistema como lidas
                                 </button>
                             </form>
                         </li>
@@ -462,6 +441,66 @@
                     </cfif>
                 </ul>
             </li>
+
+            <cfif structKeyExists(VARIABLES, "businessHeaderInbox") AND isDefined("REQUEST.businessIdentity.id")>
+                <cfset VARIABLES.businessChatGlobalAdmin = isDefined("VARIABLES.businessCanShowAdminNavigation") AND VARIABLES.businessCanShowAdminNavigation/>
+                <cfset VARIABLES.businessChatCache = structKeyExists(SESSION, "businessHeaderChatInbox") ? SESSION.businessHeaderChatInbox : {}/>
+                <cfif NOT structKeyExists(VARIABLES.businessChatCache, "userId")
+                    OR VARIABLES.businessChatCache.userId NEQ REQUEST.businessIdentity.id
+                    OR VARIABLES.businessChatCache.globalAdmin NEQ VARIABLES.businessChatGlobalAdmin
+                    OR VARIABLES.businessChatCache.expiresAt LTE now()>
+                    <cfset VARIABLES.businessChatCache = {
+                        userId=REQUEST.businessIdentity.id, globalAdmin=VARIABLES.businessChatGlobalAdmin,
+                        expiresAt=dateAdd("s", 30, now()), loaded=false, items=queryNew("kind")
+                    }/>
+                    <cftry>
+                        <cfset VARIABLES.businessChatCache.items = VARIABLES.businessHeaderInbox.chatInbox(REQUEST.businessIdentity.id, VARIABLES.businessChatGlobalAdmin)/>
+                        <cfset VARIABLES.businessChatCache.loaded = true/>
+                        <cfcatch type="any">
+                            <cflog file="application" type="warning" text="Business chat header inbox unavailable: #cfcatch.type#"/>
+                        </cfcatch>
+                    </cftry>
+                    <cfset SESSION.businessHeaderChatInbox = VARIABLES.businessChatCache/>
+                </cfif>
+                <cfset qBusinessChatInbox = VARIABLES.businessChatCache.items/>
+                <cfset VARIABLES.businessChatUnread = VARIABLES.businessChatCache.loaded ? val(qBusinessChatInbox.total_unread[1]) : 0/>
+                <cfset VARIABLES.businessChatUrl = VARIABLES.roadRunnersBaseUrl & "/mensagens/"/>
+                <li class="nav-item dropdown">
+                    <a class="nav-link me-3 me-lg-0 dropdown-toggle hidden-arrow" href="<cfoutput>#encodeForHTMLAttribute(VARIABLES.businessChatUrl)#</cfoutput>" id="navbarDropdownChat"
+                       role="button" data-mdb-dropdown-init aria-expanded="false" aria-label="<cfoutput>Mensagens<cfif VARIABLES.businessChatUnread GT 0>, não lidas: #VARIABLES.businessChatUnread#</cfif></cfoutput>">
+                        <i class="<cfif VARIABLES.businessChatUnread GT 0>fa-solid<cfelse>fa-regular</cfif> fa-message link-secondary" aria-hidden="true"></i>
+                        <cfif VARIABLES.businessChatUnread GT 0><span class="badge rounded-pill badge-notification bg-danger" aria-hidden="true"><cfoutput>#VARIABLES.businessChatUnread GT 99 ? '99+' : VARIABLES.businessChatUnread#</cfoutput></span></cfif>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end business-topbar-notification-menu business-topbar-chat-menu" aria-labelledby="navbarDropdownChat">
+                        <li class="bg-light-subtle"><span class="dropdown-header text-center">Mensagens</span></li>
+                        <cfif NOT VARIABLES.businessChatCache.loaded>
+                            <li><span class="dropdown-item text-muted text-wrap">Não foi possível consultar as conversas.</span></li>
+                        <cfelseif NOT len(qBusinessChatInbox.kind[1] & "")>
+                            <li><span class="dropdown-item text-muted">Nenhuma conversa</span></li>
+                        <cfelse>
+                            <cfoutput query="qBusinessChatInbox">
+                                <cfif qBusinessChatInbox.kind EQ "event">
+                                    <cfset VARIABLES.businessChatItemUrl = VARIABLES.roadRunnersBaseUrl & qBusinessChatInbox.event_link/>
+                                <cfelseif qBusinessChatInbox.kind EQ "direct">
+                                    <cfset VARIABLES.businessChatItemUrl = VARIABLES.businessChatUrl & "?conversa=" & val(qBusinessChatInbox.item_id)/>
+                                <cfelse>
+                                    <cfset VARIABLES.businessChatItemUrl = VARIABLES.businessChatUrl & "?grupo=" & val(qBusinessChatInbox.item_id)/>
+                                </cfif>
+                                <li class="border-top border-1 border-light-subtle">
+                                    <a class="dropdown-item business-topbar-notification-item" href="#encodeForHTMLAttribute(VARIABLES.businessChatItemUrl)#" target="_blank" rel="noopener">
+                                        <i class="fa-regular fa-message business-topbar-notification-icon" aria-hidden="true"></i>
+                                        <span class="business-topbar-notification-text">
+                                            <span class="d-block<cfif qBusinessChatInbox.unread GT 0> fw-bold</cfif>">#encodeForHTML(qBusinessChatInbox.title)#</span>
+                                            <small class="text-muted">#encodeForHTML(qBusinessChatInbox.description)#<cfif qBusinessChatInbox.unread GT 0> · #qBusinessChatInbox.unread# <cfif qBusinessChatInbox.unread EQ 1>não lida<cfelse>não lidas</cfif></cfif></small>
+                                        </span>
+                                    </a>
+                                </li>
+                            </cfoutput>
+                        </cfif>
+                        <li class="border-top"><a class="dropdown-item text-center fw-semibold" href="<cfoutput>#encodeForHTMLAttribute(VARIABLES.businessChatUrl)#</cfoutput>" target="_blank" rel="noopener">Ver todas as mensagens</a></li>
+                    </ul>
+                </li>
+            </cfif>
 
             <!-- Icon dropdown -->
             <!---<li class="nav-item dropdown">

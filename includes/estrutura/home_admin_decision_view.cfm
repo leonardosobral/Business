@@ -23,6 +23,13 @@ for (VARIABLES.businessDecisionSignal in VARIABLES.businessHomeSignals) {
     if (!VARIABLES.businessDecisionSignal.loaded) arrayAppend(VARIABLES.businessDecisionUnavailable, VARIABLES.businessDecisionSignal);
     else if (VARIABLES.businessDecisionSignal.value GT 0) arrayAppend(VARIABLES.businessDecisionSignals, VARIABLES.businessDecisionSignal);
 }
+VARIABLES.businessDecisionFrontCount = arrayLen(VARIABLES.businessDecisionSignals);
+if (isDefined("REQUEST.businessIdentity.id")) {
+    SESSION.businessDashboardPendingFronts = {
+        userId = REQUEST.businessIdentity.id,
+        count = VARIABLES.businessDecisionFrontCount
+    };
+}
 arraySort(VARIABLES.businessDecisionSignals, function(a,b) { return a.priority - b.priority; });
 VARIABLES.businessDecisionKpis = [
  {key="audience",label="Usuários do site",description="Visitantes únicos por navegador",icon="fa-users",source=VARIABLES.businessHomeMetrics.audience,metric="visitors",href="/portal/audiencia/?dias=" & VARIABLES.businessDecisionDays & "##audience-overview",link="Ver audiência"},
@@ -66,7 +73,7 @@ VARIABLES.businessDecisionAreas = [{key="audiencia",label="Audiência"},{key="co
 <section class="gd-decision-attention" id="business-admin-pending" aria-labelledby="business-home-attention-title">
     <cfif arrayLen(VARIABLES.businessDecisionSignals) OR arrayLen(VARIABLES.businessDecisionUnavailable)>
         <div class="gd-panel">
-            <header class="gd-panel-heading"><div><span class="gd-eyebrow">Aprovações, atendimento e problemas</span><h2 id="business-home-attention-title">Precisa da sua atenção</h2></div><span class="gd-decision-badge"><cfoutput>#arrayLen(VARIABLES.businessDecisionSignals)#</cfoutput> <cfif arrayLen(VARIABLES.businessDecisionSignals) EQ 1>frente<cfelse>frentes</cfif></span></header>
+            <header class="gd-panel-heading"><div><span class="gd-eyebrow">Aprovações, atendimento e problemas</span><h2 id="business-home-attention-title">Precisa da sua atenção</h2></div><span class="gd-decision-badge"><cfoutput>#VARIABLES.businessDecisionFrontCount#</cfoutput> <cfif VARIABLES.businessDecisionFrontCount EQ 1>frente<cfelse>frentes</cfif></span></header>
             <div class="gd-queue">
                 <cfloop array="#VARIABLES.businessDecisionSignals#" index="businessDecisionSignal"><cfoutput>
                     <a class="gd-queue-row" href="#encodeForHtmlAttribute(businessDecisionSignal.href)#" data-source-state="attention"><i class="fa-solid #businessDecisionSignal.icon# gd-queue-icon" aria-hidden="true"></i><span class="gd-queue-copy"><strong>#encodeForHtml(businessDecisionSignal.label)#</strong><small><span class="gd-queue-kind">#encodeForHtml(businessDecisionSignal.kind)#</span>#encodeForHtml(businessDecisionSignal.description)#</small></span><strong class="gd-count <cfif businessDecisionSignal.priority LTE 10>gd-danger<cfelse>gd-warning</cfif>">#VARIABLES.businessDecisionNumber(businessDecisionSignal.value)#</strong><i class="fa-solid fa-chevron-right gd-chevron" aria-hidden="true"></i></a>
@@ -79,6 +86,16 @@ VARIABLES.businessDecisionAreas = [{key="audiencia",label="Audiência"},{key="co
         </div>
     <cfelse><div class="gd-decision-clear" role="status"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><h2 id="business-home-attention-title">Nenhuma pendência nas fontes consultadas.</h2></div></cfif>
 </section>
+<cfoutput>
+<script>
+    (function () {
+        var badge = document.getElementById("business-sidenav-pending-fronts");
+        if (!badge) return;
+        badge.textContent = "#VARIABLES.businessDecisionFrontCount#";
+        badge.classList.remove("d-none");
+    })();
+</script>
+</cfoutput>
 
 <section class="gd-decision-areas" id="business-admin-areas" aria-labelledby="business-home-areas-title">
     <h2 id="business-home-areas-title">Acompanhar por área</h2>

@@ -338,14 +338,13 @@
                         ativo = <cfqueryparam cfsqltype="cf_sql_bit" value="#hdEditingTriage OR VARIABLES.helpdeskSetorAtivo#"/>,
                         updated_at = <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()#"/>
                     WHERE id_setor = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.setor_id#"/>
-                      AND (id_setor NOT IN (<cfqueryparam cfsqltype="cf_sql_integer" value="#helpdeskTriageIds#" list="true"/>)
-                        OR id_usuario_responsavel = <cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>)
                     RETURNING id_setor
                 </cfquery>
                 <cfif NOT hdUpdatedSector.recordcount>
-                    <cfset hdError="A configuração da triagem é restrita ao responsável pelo setor."/>
+                    <cfset hdError="Setor não encontrado. Volte à lista e selecione um setor cadastrado."/>
                 </cfif>
             </cfif>
+            <cfset URL.setor_id=val(FORM.setor_id)/>
         <cfelse>
             <cfquery>
                 INSERT INTO tb_helpdesk_setores
@@ -600,8 +599,6 @@
                    ativo
             FROM tb_helpdesk_setores
             WHERE id_setor = <cfqueryparam cfsqltype="cf_sql_integer" value="#URL.setor_id#"/>
-              AND (id_setor NOT IN (<cfqueryparam cfsqltype="cf_sql_integer" value="#helpdeskTriageIds#" list="true"/>)
-                   OR id_usuario_responsavel = <cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>)
             LIMIT 1
         </cfquery>
     </cfif>
