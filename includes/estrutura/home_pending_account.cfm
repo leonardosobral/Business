@@ -1,3 +1,6 @@
+<cfif NOT structKeyExists(VARIABLES,"businessPendingWorkspace") OR NOT VARIABLES.businessPendingWorkspace>
+    <cflocation url="/" addtoken="false"/>
+</cfif>
 <cfset VARIABLES.businessPendingEventRequests = 0/>
 <cfset VARIABLES.businessPendingEventLinked = false/>
 <cfset VARIABLES.businessPendingWorkspaceTargetAccountId = ""/>
@@ -85,234 +88,155 @@
   </cftry>
 </cfif>
 
-<style>
-    .pending-workspace {
-        --pending-accent: #fab120;
-        background: linear-gradient(145deg, rgba(250, 177, 32, .08), rgba(255, 255, 255, .025) 42%);
-        border: 1px solid rgba(250, 177, 32, .28);
-        border-radius: .75rem;
-        overflow: hidden;
-    }
-
-    .pending-workspace-header {
-        border-bottom: 1px solid rgba(255, 255, 255, .08);
-        padding: 1.5rem;
-    }
-
-    .pending-workspace-status {
-        align-items: center;
-        background: rgba(250, 177, 32, .12);
-        border: 1px solid rgba(250, 177, 32, .25);
-        border-radius: 999px;
-        color: var(--pending-accent);
-        display: inline-flex;
-        font-size: .78rem;
-        font-weight: 700;
-        gap: .45rem;
-        padding: .35rem .65rem;
-        text-transform: uppercase;
-    }
-
-    .pending-workspace-status i {
-        background: var(--pending-accent);
-        border-radius: 50%;
-        height: .5rem;
-        width: .5rem;
-    }
-
-    .pending-workspace-title {
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: clamp(2rem, 4vw, 3.5rem);
-        font-weight: 800;
-        line-height: .95;
-        margin: 1rem 0 .65rem;
-        text-transform: uppercase;
-    }
-
-    .pending-workspace-lead {
-        color: rgba(255, 255, 255, .66);
-        margin: 0;
-        max-width: 760px;
-    }
-
-    .pending-workspace-grid {
-        display: grid;
-        gap: 1rem;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        padding: 1.5rem;
-    }
-
-    .pending-workspace-step {
-        background: rgba(255, 255, 255, .035);
-        border: 1px solid rgba(255, 255, 255, .09);
-        border-radius: .65rem;
-        display: flex;
-        flex-direction: column;
-        min-height: 210px;
-        padding: 1.1rem;
-    }
-
-    .pending-workspace-step.is-done {
-        border-color: rgba(40, 167, 69, .35);
-    }
-
-    .pending-workspace-step.is-locked {
-        opacity: .72;
-    }
-
-    .pending-workspace-step-top {
-        align-items: center;
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: .85rem;
-    }
-
-    .pending-workspace-step-number {
-        align-items: center;
-        border: 1px solid rgba(255, 255, 255, .16);
-        border-radius: 50%;
-        display: inline-flex;
-        font-weight: 800;
-        height: 2rem;
-        justify-content: center;
-        width: 2rem;
-    }
-
-    .pending-workspace-step.is-done .pending-workspace-step-number {
-        background: #198754;
-        border-color: #198754;
-    }
-
-    .pending-workspace-step-state {
-        color: rgba(255, 255, 255, .5);
-        font-size: .72rem;
-        font-weight: 700;
-        text-transform: uppercase;
-    }
-
-    .pending-workspace-step h2 {
-        font-size: 1.15rem;
-        margin-bottom: .45rem;
-    }
-
-    .pending-workspace-step p {
-        color: rgba(255, 255, 255, .58);
-        font-size: .9rem;
-        margin-bottom: 1rem;
-    }
-
-    .pending-workspace-step-action {
-        margin-top: auto;
-    }
-
-    .pending-workspace-footnote {
-        color: rgba(255, 255, 255, .5);
-        font-size: .8rem;
-        padding: 0 1.5rem 1.5rem;
-    }
-
-    @media (max-width: 767.98px) {
-        .pending-workspace-grid {
-            grid-template-columns: 1fr;
-        }
-    }
-</style>
-
+<!--- Pending workspace view --->
+<cfset VARIABLES.pendingCanPrepare = NOT VARIABLES.businessPendingIsExistingAccountRequest
+    AND val(VARIABLES.businessPendingWorkspaceTargetAccountId) GT 0/>
+<link rel="stylesheet" href="/assets/css/runpro-pending.css?v=20261206-3"/>
 <section class="pending-workspace" aria-labelledby="pending-workspace-title">
     <header class="pending-workspace-header">
-        <span class="pending-workspace-status"><i aria-hidden="true"></i> Conta em análise</span>
-        <h1 class="pending-workspace-title" id="pending-workspace-title">Você já está dentro.</h1>
-        <p class="pending-workspace-lead">
-            <cfif VARIABLES.businessPendingIsExistingAccountRequest>
-                Seu pedido de acesso à conta <cfoutput><strong>#encodeForHTML(VARIABLES.businessPendingAccountName)#</strong></cfoutput> foi enviado.
-                Um OWNER da conta ou a equipe RunnerHub precisa aprovar sua entrada antes que as ferramentas sejam liberadas.
-            <cfelse>
-                <cfoutput><strong>#encodeForHTML(VARIABLES.businessPendingAccountName)#</strong></cfoutput> está sendo validada, mas você não precisa parar.
-                Prepare agora o evento e a publicidade; a publicação será liberada assim que a conta for aprovada.
+        <div>
+            <span class="pending-workspace-status"><cfif VARIABLES.pendingCanPrepare>Acesso provisório<cfelse>Solicitação de acesso</cfif></span>
+            <h1 class="pending-workspace-title" id="pending-workspace-title"><cfif VARIABLES.businessPendingIsExistingAccountRequest>Acesso<cfelse>Conta</cfif> <em>em análise.</em></h1>
+            <p class="pending-workspace-lead">
+                <cfif VARIABLES.businessPendingIsExistingAccountRequest>
+                    O titular da conta <strong><cfoutput>#encodeForHTML(VARIABLES.businessPendingAccountName)#</cfoutput></strong> ou a equipe RunnerHub precisa aprovar seu acesso.
+                <cfelseif VARIABLES.pendingCanPrepare>
+                    A equipe RunnerHub está analisando o cadastro de <strong><cfoutput>#encodeForHTML(VARIABLES.businessPendingAccountName)#</cfoutput></strong>. Você já pode preparar a divulgação da sua prova.
+                <cfelse>
+                    A equipe RunnerHub está conferindo sua solicitação. Aguarde a liberação para usar as ferramentas da conta.
+                </cfif>
+            </p>
+        </div>
+        <div class="pending-receipt">
+            <span class="pending-received"><span aria-hidden="true">✓</span> Solicitação recebida</span>
+            <cfif len(trim(VARIABLES.businessPendingRegistrationId & ""))>
+                <strong>Protocolo <cfoutput>###encodeForHTML(VARIABLES.businessPendingRegistrationId)#</cfoutput></strong>
             </cfif>
-        </p>
+            <cfif structKeyExists(VARIABLES, "qBusinessPendingRegistration") AND VARIABLES.qBusinessPendingRegistration.recordcount>
+                <details>
+                    <summary>Dados da solicitação</summary>
+                    <dl>
+                        <cfoutput>
+                            <dt>Conta solicitada</dt><dd>#encodeForHTML(qBusinessPendingRegistration.nome_empresa)#</dd>
+                            <dt>Responsável</dt><dd>#encodeForHTML(qBusinessPendingRegistration.nome_responsavel)#</dd>
+                            <dt>E-mail Google confirmado</dt><dd>#encodeForHTML(qBusinessPendingRegistration.email_responsavel)#</dd>
+                            <dt>Tipo de atuação</dt><dd><cfif structKeyExists(VARIABLES, "pendingRegistrationType")>#encodeForHTML(VARIABLES.pendingRegistrationType)#<cfelse>#encodeForHTML(qBusinessPendingRegistration.tipo_prestador)#</cfif></dd>
+                            <dt>Enviado em</dt><dd>#dateTimeFormat(qBusinessPendingRegistration.data_criacao,"dd/mm/yyyy HH:nn")#</dd>
+                        </cfoutput>
+                    </dl>
+                    <cfif VARIABLES.pendingCanPrepare><a href="/cadastro/">Enviar outra solicitação</a></cfif>
+                </details>
+            </cfif>
+            <a class="pending-refresh" href="/">Atualizar status <span aria-hidden="true">↻</span></a>
+        </div>
     </header>
 
-    <div class="pending-workspace-grid">
-        <article class="pending-workspace-step is-done">
-            <div class="pending-workspace-step-top">
-                <span class="pending-workspace-step-number"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
-                <span class="pending-workspace-step-state">Concluído</span>
-            </div>
-            <h2>Conta solicitada</h2>
-            <p>Seus dados e sua identidade Google foram recebidos. Você continuará exatamente daqui nos próximos acessos.</p>
-            <div class="pending-workspace-step-action">
-                <span class="badge badge-success">Protocolo <cfoutput>###encodeForHTML(VARIABLES.businessPendingRegistrationId)#</cfoutput></span>
-            </div>
-        </article>
+    <cfif VARIABLES.pendingCanPrepare>
+        <div class="pending-workspace-grid">
+            <article class="pending-workspace-step">
+                <svg class="pending-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-4 10 4 15 0v11c-5 4-11-4-15 0"/></svg>
+                <div>
+                    <div class="pending-step-heading">
+                        <h2>Vínculo da prova</h2>
+                        <cfif VARIABLES.businessPendingEventRequests GT 0>
+                            <span class="pending-state">Solicitado</span>
+                        <cfelse>
+                            <span class="pending-state is-next">Primeiro passo</span>
+                        </cfif>
+                    </div>
+                    <cfif VARIABLES.businessPendingEventRequests GT 0>
+                        <p>O pedido de vínculo está em análise. Você já pode preparar a campanha.</p>
+                    <cfelse>
+                        <p>Encontre sua prova no Road Runners e solicite o vínculo com a conta.</p>
+                    </cfif>
+                </div>
+                <a class="pending-action<cfif VARIABLES.businessPendingEventRequests LTE 0> is-primary</cfif>" href="/eventos/#primeiro-evento">
+                    <cfif VARIABLES.businessPendingEventRequests GT 0>Ver solicitação<cfelse>Vincular evento</cfif> <span aria-hidden="true">↗</span>
+                </a>
+            </article>
 
-        <article class="pending-workspace-step<cfif VARIABLES.businessPendingEventRequests GT 0> is-done<cfelseif VARIABLES.businessPendingIsExistingAccountRequest OR NOT len(VARIABLES.businessPendingWorkspaceTargetAccountId)> is-locked</cfif>">
-            <div class="pending-workspace-step-top">
-                <span class="pending-workspace-step-number"><cfif VARIABLES.businessPendingEventRequests GT 0><i class="fa-solid fa-check" aria-hidden="true"></i><cfelse>2</cfif></span>
-                <span class="pending-workspace-step-state"><cfif VARIABLES.businessPendingEventRequests GT 0>Solicitado<cfelseif len(VARIABLES.businessPendingWorkspaceTargetAccountId)>Faça agora<cfelse>Aguardando aprovação</cfif></span>
-            </div>
-            <h2><cfif VARIABLES.businessPendingIsExistingAccountRequest>Aguarde a liberação<cfelse>Vincule seu evento</cfif></h2>
-            <p><cfif VARIABLES.businessPendingIsExistingAccountRequest>Assim que seu acesso for aprovado, você poderá operar os eventos autorizados para o seu papel.<cfelse>Encontre a prova no RoadRunners e peça o vínculo. Isso pode ser feito enquanto a conta está em análise.</cfif></p>
-            <div class="pending-workspace-step-action">
-                <cfif len(VARIABLES.businessPendingWorkspaceTargetAccountId) AND NOT VARIABLES.businessPendingIsExistingAccountRequest>
-                    <a class="btn <cfif VARIABLES.businessPendingEventRequests GT 0>btn-outline-success<cfelse>btn-warning</cfif>" href="/eventos/#primeiro-evento">
-                        <cfif VARIABLES.businessPendingEventRequests GT 0>Ver solicitação<cfelse>Vincular evento</cfif>
-                        <i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i>
-                    </a>
-                <cfelse>
-                    <span class="btn btn-outline-light disabled">Conta sendo conferida</span>
+            <article class="pending-workspace-step<cfif VARIABLES.businessPendingEventRequests LTE 0> is-locked</cfif>">
+                <svg class="pending-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h5l11-5v16L9 15H4zm5 0v6m-4 0 2 5h4l-2-5"/></svg>
+                <div>
+                    <div class="pending-step-heading">
+                        <h2>Campanha</h2>
+                        <cfif VARIABLES.businessPendingEventRequests LTE 0>
+                            <span class="pending-state">Aguardando pedido de vínculo</span>
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "WAITING_PREREQUISITES">
+                            <span class="pending-state">Aguardando pré-requisitos</span>
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "PENDING_REVIEW">
+                            <span class="pending-state">Em análise</span>
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "CHANGES_REQUESTED">
+                            <span class="pending-state is-next">Ajustes solicitados</span>
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "APPROVED">
+                            <span class="pending-state is-approved">Aprovada</span>
+                        <cfelseif VARIABLES.businessPendingCampaignCount GT 0>
+                            <span class="pending-state">Rascunho salvo</span>
+                        <cfelse>
+                            <span class="pending-state is-next">Próximo passo</span>
+                        </cfif>
+                    </div>
+                    <p>
+                        <cfif VARIABLES.businessPendingEventRequests LTE 0>
+                            Após solicitar o vínculo, você pode salvar uma campanha em rascunho.
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "CHANGES_REQUESTED">
+                            Revise o anúncio conforme a orientação da equipe RunnerHub.
+                            <cfif len(VARIABLES.businessPendingCampaignReviewReason)>
+                                <span class="pending-review-reason"><cfoutput>#encodeForHTML(VARIABLES.businessPendingCampaignReviewReason)#</cfoutput></span>
+                            </cfif>
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "PENDING_REVIEW">
+                            A equipe RunnerHub está analisando o anúncio.
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "WAITING_PREREQUISITES">
+                            A análise do anúncio depende da aprovação da conta e do vínculo da prova.
+                        <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "APPROVED">
+                            Consulte o período e o status de veiculação no painel de campanhas.
+                        <cfelse>
+                            Escolha onde anunciar, defina o período e o orçamento e salve o rascunho.
+                        </cfif>
+                    </p>
+                </div>
+                <cfif VARIABLES.businessPendingEventRequests GT 0>
+                    <cfif VARIABLES.businessPendingCampaignCount GT 0>
+                        <a class="pending-action is-primary" href="/ads/?view=campaigns"><cfif VARIABLES.businessPendingCampaignReviewStatus EQ "CHANGES_REQUESTED">Corrigir campanha<cfelse>Acompanhar campanha</cfif> <span aria-hidden="true">↗</span></a>
+                    <cfelse>
+                        <a class="pending-action is-primary" href="/ads/?view=campaigns&amp;mode=new#campaign-form">Preparar campanha <span aria-hidden="true">↗</span></a>
+                    </cfif>
                 </cfif>
-            </div>
-        </article>
+            </article>
 
-        <article class="pending-workspace-step<cfif VARIABLES.businessPendingIsExistingAccountRequest> is-locked<cfelseif listFind("RESERVED,APPLIED", VARIABLES.businessPendingVoucherStatus)> is-done</cfif>">
-            <div class="pending-workspace-step-top">
-                <span class="pending-workspace-step-number"><cfif listFind("RESERVED,APPLIED", VARIABLES.businessPendingVoucherStatus)><i class="fa-solid fa-check" aria-hidden="true"></i><cfelse>3</cfif></span>
-                <span class="pending-workspace-step-state"><cfif VARIABLES.businessPendingIsExistingAccountRequest><i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Aguardando acesso<cfelseif VARIABLES.businessPendingVoucherStatus EQ "RESERVED">Reservado<cfelseif VARIABLES.businessPendingVoucherStatus EQ "APPLIED">Aplicado<cfelse>Faça agora</cfif></span>
-            </div>
-            <h2>Reserve seu voucher</h2>
-            <p><cfif VARIABLES.businessPendingIsExistingAccountRequest>O voucher poderá ser usado depois que seu acesso à conta existente for aprovado.<cfelseif VARIABLES.businessPendingVoucherStatus EQ "RESERVED">Seu voucher de <cfoutput>#lsCurrencyFormat(VARIABLES.businessPendingVoucherAmount)#</cfoutput> está reservado. O crédito será aplicado automaticamente após a aprovação da conta.<cfelseif VARIABLES.businessPendingVoucherStatus EQ "APPLIED">O crédito do voucher já foi aplicado à conta.<cfelse>Informe o código dentro de Publicidade. A reserva não altera o saldo enquanto a conta está em análise.</cfif></p>
-            <div class="pending-workspace-step-action">
-                <cfif VARIABLES.businessPendingIsExistingAccountRequest>
-                    <span class="btn btn-outline-light disabled" aria-disabled="true">Aguardando acesso</span>
-                <cfelse>
-                    <a class="btn <cfif VARIABLES.businessPendingVoucherStatus EQ 'RESERVED'>btn-outline-success<cfelse>btn-warning</cfif>" href="/ads/?view=payments#ads-voucher-form"><cfif VARIABLES.businessPendingVoucherStatus EQ "RESERVED">Ver voucher reservado<cfelse>Reservar voucher</cfif><i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
-                </cfif>
-            </div>
-        </article>
-
-        <article class="pending-workspace-step<cfif VARIABLES.businessPendingIsExistingAccountRequest OR VARIABLES.businessPendingEventRequests LTE 0> is-locked<cfelseif VARIABLES.businessPendingCampaignCount GT 0> is-done</cfif>">
-            <div class="pending-workspace-step-top">
-                <span class="pending-workspace-step-number"><cfif VARIABLES.businessPendingCampaignCount GT 0><i class="fa-solid fa-check" aria-hidden="true"></i><cfelse>4</cfif></span>
-                <span class="pending-workspace-step-state">
-                    <cfif VARIABLES.businessPendingIsExistingAccountRequest><i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Aguardando acesso
-                    <cfelseif VARIABLES.businessPendingEventRequests LTE 0><i class="fa-solid fa-lock me-1" aria-hidden="true"></i> Vincule um evento primeiro
-                    <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "WAITING_PREREQUISITES">Aguardando pré-requisitos
-                    <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "PENDING_REVIEW">Em análise
-                    <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "CHANGES_REQUESTED">Ajustes solicitados
-                    <cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "APPROVED">Aprovada
-                    <cfelseif VARIABLES.businessPendingCampaignCount GT 0>Rascunho salvo
-                    <cfelse>Faça agora</cfif>
-                </span>
-            </div>
-            <h2>Prepare a campanha</h2>
-            <p><cfif VARIABLES.businessPendingIsExistingAccountRequest>A publicidade será liberada depois que o OWNER da conta ou a RunnerHub aprovar seu acesso.<cfelseif VARIABLES.businessPendingEventRequests LTE 0>Solicite primeiro o vínculo de uma prova para preparar a publicidade desse evento.<cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "CHANGES_REQUESTED">A RunnerHub solicitou ajustes.<cfif len(VARIABLES.businessPendingCampaignReviewReason)> <cfoutput>#encodeForHTML(VARIABLES.businessPendingCampaignReviewReason)#</cfoutput></cfif><cfelseif VARIABLES.businessPendingCampaignReviewStatus EQ "PENDING_REVIEW">A conta e o evento já foram aprovados; agora a RunnerHub está analisando o anúncio.<cfelse>Escolha período, locais e orçamento agora. A campanha ficará em rascunho ou espera até concluir todas as aprovações.</cfif></p>
-            <div class="pending-workspace-step-action">
-                <cfif VARIABLES.businessPendingIsExistingAccountRequest>
-                    <span class="btn btn-outline-light disabled" aria-disabled="true">Aguardando acesso</span>
-                <cfelseif VARIABLES.businessPendingEventRequests LTE 0>
-                    <span class="btn btn-outline-light disabled" aria-disabled="true">Vincule um evento primeiro</span>
-                <cfelseif VARIABLES.businessPendingCampaignCount GT 0>
-                    <a class="btn btn-warning" href="/ads/?view=campaigns"><cfif VARIABLES.businessPendingCampaignReviewStatus EQ "CHANGES_REQUESTED">Corrigir campanha<cfelse>Acompanhar campanha</cfif><i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
-                <cfelse>
-                    <a class="btn btn-warning" href="/ads/?view=campaigns&amp;mode=new#campaign-form">Preparar campanha<i class="fa-solid fa-arrow-right ms-2" aria-hidden="true"></i></a>
-                </cfif>
-            </div>
-        </article>
-    </div>
-
-    <p class="pending-workspace-footnote mb-0">
-        <i class="fa-solid fa-shield-halved me-1" aria-hidden="true"></i>
-        Você pode preparar tudo agora. O voucher só vira saldo após a aprovação da conta, e a campanha só poderá entrar no ar após a aprovação da conta, do evento e da equipe RunnerHub.
-    </p>
+            <article class="pending-workspace-step">
+                <svg class="pending-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4zm13 0v2m0 3v4m0 3v2"/></svg>
+                <div>
+                    <div class="pending-step-heading">
+                        <h2>Voucher de mídia</h2>
+                        <cfif VARIABLES.businessPendingVoucherStatus EQ "RESERVED">
+                            <span class="pending-state">Reservado</span>
+                        <cfelseif VARIABLES.businessPendingVoucherStatus EQ "APPLIED">
+                            <span class="pending-state is-approved">Aplicado</span>
+                        <cfelse>
+                            <span class="pending-state">Opcional</span>
+                        </cfif>
+                    </div>
+                    <p>
+                        <cfif VARIABLES.businessPendingVoucherStatus EQ "RESERVED">
+                            O crédito de <cfoutput>#lsCurrencyFormat(VARIABLES.businessPendingVoucherAmount,"local","pt_BR")#</cfoutput> será aplicado após a aprovação da conta.
+                        <cfelseif VARIABLES.businessPendingVoucherStatus EQ "APPLIED">
+                            O crédito do voucher já foi aplicado à conta.
+                        <cfelse>
+                            Se tiver um código, reserve o crédito agora. Ele entra no saldo após a aprovação da conta.
+                        </cfif>
+                    </p>
+                </div>
+                <a class="pending-action" href="/ads/?view=payments#ads-voucher-form">
+                    <cfif VARIABLES.businessPendingVoucherStatus EQ "RESERVED">Ver voucher reservado<cfelseif VARIABLES.businessPendingVoucherStatus EQ "APPLIED">Ver crédito aplicado<cfelse>Reservar voucher</cfif> <span aria-hidden="true">↗</span>
+                </a>
+            </article>
+        </div>
+        <p class="pending-workspace-footnote">A veiculação é paga e depende da aprovação da conta, do vínculo da prova e do anúncio pela equipe RunnerHub.</p>
+    <cfelse>
+        <div class="pending-wait">
+            <h2>Aguardando liberação</h2>
+            <p>Após a aprovação, você poderá acessar eventos, campanhas e vouchers conforme as permissões do seu perfil. Acompanhe o pedido com a mesma conta Google.</p>
+        </div>
+    </cfif>
 </section>

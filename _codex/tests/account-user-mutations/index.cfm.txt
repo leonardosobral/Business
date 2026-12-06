@@ -1,0 +1,18 @@
+<cfscript>
+businessAccountsTablesReady=true;
+businessAccountContextCsrf=repeatString('A',64);
+businessAccountsCanAdminAll=!!val(url.globalAdmin ?: 0);
+businessAccountsCanManageUsers=!!val(url.manage ?: 1);
+businessAccountsSimulationActive=!!val(url.simulation ?: 0);
+businessAccountsManageUserAccountIds=url.scope ?: '1';
+accountUserStatusList="ATIVO,INATIVO,CONVIDADO,BLOQUEADO";
+accountUserAssignablePapelList=(businessAccountsCanAdminAll?'OWNER,':'') & "ADMIN,OPERADOR,MEDICO,VISUALIZADOR";
+accountsUserSaveErrorMessage='';
+accountsPage=3;
+url.busca='A & B';
+url.pagina=3;
+request.businessIdentity={id:val(url.actor ?: 2)};
+qPerfil=queryNew('id','Integer',[[url.profile ?: request.businessIdentity.id]]);
+</cfscript>
+<cfinclude template="account_user_mutations.cfm"/>
+<cfoutput>#accountsUserSaveErrorMessage#</cfoutput>

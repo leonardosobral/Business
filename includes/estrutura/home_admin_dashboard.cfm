@@ -970,14 +970,17 @@ if (!VARIABLES.businessAdminHomeContentLoaded) {
 </cfscript>
 <link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
 <link rel="stylesheet" href="/assets/css/admin-dashboard.css?v=rr-neutral-20261026"/>
+<link rel="stylesheet" href="/assets/css/runpro-home-admin.css?v=20261206-3"/>
 <div class="col-12 business-global-dashboard admin-suite-page" data-business-home>
     <header class="admin-suite-header">
         <div class="admin-suite-heading">
-            <span class="admin-suite-heading-icon" aria-hidden="true"><i class="fa-solid fa-chart-pie"></i></span>
             <div class="admin-suite-heading-copy">
-                <div class="admin-suite-kicker">Operação RunnerHub · Admin global</div>
-                <h1 class="admin-suite-title">Visão geral do Business</h1>
-                <p class="admin-suite-subtitle">O que está acontecendo e o que precisa da sua atenção.</p>
+                <div class="admin-suite-kicker">Administração global</div>
+                <h1 class="admin-suite-title">Visão geral <span>do RunPro</span></h1>
+                <nav class="runpro-admin-jumps" aria-label="Atalhos do painel">
+                    <a href="#business-admin-pending">Pendências <span aria-hidden="true">↓</span></a>
+                    <a href="#business-admin-areas">Resumos por área <span aria-hidden="true">↓</span></a>
+                </nav>
             </div>
         </div>
         <cfinclude template="admin_suite_nav.cfm"/>

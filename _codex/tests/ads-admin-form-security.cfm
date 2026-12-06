@@ -32,6 +32,7 @@ function securityRender(required string source) {
 try {
     securityBannerSource = fileRead(securityRepoRoot & "portal/includes/banner_form.cfm", "utf-8");
     securityBannerBackend = fileRead(securityRepoRoot & "portal/includes/banner_management_backend.cfm", "utf-8");
+    fileCopy(securityRepoRoot & "portal/includes/publisher_inventory_helpers.cfm", securityScratch & "/publisher_inventory_helpers.cfm");
     securityRender(left(securityBannerBackend, find("</cfscript>", securityBannerBackend) + len("</cfscript>") - 1));
     include securityRepoRoot & "portal/includes/banner_form_helpers.cfm";
     securityBannerActionAt = find('<cfif len(trim(FORM.acao & ""))>', securityBannerBackend);
@@ -81,22 +82,23 @@ try {
         FORM[securityField] = securityOrdinaryValue;
         VARIABLES.bannerForm = bannerFormValues(FORM);
         securityOutput = securityRender('<cfoutput>' & securityInputs[1] & '</cfoutput>');
-        securityAssert(find('value="' & securityOrdinaryValue & '"', securityOutput) > 0,
+        securityAssert(find('value="' & encodeForHTMLAttribute(securityOrdinaryValue) & '"', securityOutput) > 0,
             securityField & " preserves its ordinary value");
     }
 
-    securityBackend = fileRead(securityRepoRoot & "administracao/contas/includes/backend.cfm", "utf-8");
-    securityActionAt = find('AND isDefined("FORM.account_registration_action")', securityBackend);
-    securityActionStart = findLast("<cfif", left(securityBackend, securityActionAt));
-    securityTransactionAt = find("<cftransaction>", securityBackend, securityActionAt);
-    securityValidationEnd = findLast('<cfif NOT arrayLen(VARIABLES.accountRegistrationErrors)>',
-        left(securityBackend, securityTransactionAt));
-    if (!securityActionStart OR !securityValidationEnd) throw(message="Registration validation boundary not found");
-    securityValidation = mid(securityBackend, securityActionStart, securityValidationEnd - securityActionStart)
-        & '<cfset VARIABLES.securityWouldReview = NOT arrayLen(VARIABLES.accountRegistrationErrors)/></cfif>';
-    // CGI is the request adapter. Inject only this external value, keeping the
-    // actual production CFML decisions and error accumulation unchanged.
+    securityBackend = fileRead(securityRepoRoot & "administracao/contas/includes/access_review.cfm", "utf-8");
+    securityValidationEnd = find("<cfscript>", securityBackend);
+    if (!securityValidationEnd) throw(message="Access review guard not found");
+    // Run the shared method/token guards offline. Record a rejection in place of
+    // writing HTTP headers and terminating the whole CLI process.
+    securityValidation = left(securityBackend, securityValidationEnd - 1)
+        & '<cfset VARIABLES.securityWouldReview = true/>';
+    securityValidation = reReplaceNoCase(securityValidation, '<cf(header|content)\b[^>]*>', '', 'all');
+    securityValidation = replaceNoCase(securityValidation, '<cfabort/>',
+        '<cfset VARIABLES.securityWouldReview = false/><cfexit method="exittemplate"/>', 'all');
     securityValidation = replaceNoCase(securityValidation, "CGI.request_method", "VARIABLES.securityRequestMethod", "all");
+    // Standalone Lucee has no HTTP body and can recreate FORM inside an include.
+    securityValidation = reReplaceNoCase(securityValidation, "\bFORM\b", "VARIABLES.securityPost", "all");
     VARIABLES.businessAccountsTablesReady = true;
     VARIABLES.businessAccountRegistrationTableReady = true;
     securityCases = [
@@ -109,27 +111,26 @@ try {
         { label="ordinary rejection", action="recusar", method="POST", posted="known-session-token", server="known-session-token", allowed=true }
     ];
     for (securityCase in securityCases) {
-        FORM.account_registration_action = securityCase.action;
-        FORM.id_solicitacao = "123";
-        FORM.business_account_access_csrf = securityCase.posted;
+        VARIABLES.securityPost = {account_registration_action=securityCase.action, id_solicitacao="123",
+            business_account_access_csrf=securityCase.posted};
         VARIABLES.businessAccountContextCsrf = securityCase.server;
         VARIABLES.securityRequestMethod = securityCase.method;
         securityRender(securityValidation);
         securityAssert(VARIABLES.securityWouldReview == securityCase.allowed,
             securityCase.label & " permission to reach the review transaction");
     }
-    structDelete(FORM, "business_account_access_csrf");
+    structDelete(VARIABLES.securityPost, "business_account_access_csrf");
     VARIABLES.businessAccountContextCsrf = "known-session-token";
     securityRender(securityValidation);
     securityAssert(!VARIABLES.securityWouldReview, "missing token field cannot reach the review transaction");
-    FORM.business_account_access_csrf = "known-session-token";
+    VARIABLES.securityPost.business_account_access_csrf = "known-session-token";
     structDelete(VARIABLES, "businessAccountContextCsrf");
     securityRender(securityValidation);
     securityAssert(!VARIABLES.securityWouldReview, "missing session token cannot reach the review transaction");
     VARIABLES.businessAccountContextCsrf = "known-session-token";
 
     securityHome = fileRead(securityRepoRoot & "administracao/contas/home.cfm", "utf-8");
-    securityDecisionStart = find('<form method="post" action="./" class="accounts-request-decision">', securityHome);
+    securityDecisionStart = find('<form method="post" action="./" class="accounts-request-decision"', securityHome);
     securityDecisionEnd = find("</form>", securityHome, securityDecisionStart) + len("</form>");
     securityDecision = "<cfoutput>" & mid(securityHome, securityDecisionStart, securityDecisionEnd - securityDecisionStart) & "</cfoutput>";
     qBusinessAccountRegistrationAccountOptions = queryNew("id_conta,nome_conta,documento,status");

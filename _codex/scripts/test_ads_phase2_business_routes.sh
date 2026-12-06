@@ -90,6 +90,10 @@ require_pattern \
     "ads/index.cfm" \
     '<cfinclude[[:space:]]+template="home\.cfm"' \
     "painel principal carrega a home promovida"
+require_pattern \
+    "ads/includes/backend.cfm" \
+    '<cfinclude[[:space:]]+template="campaign_mutations\.cfm"' \
+    "backend principal inclui as operacoes de campanha"
 for function_name in \
     save_event_campaign \
     replace_campaign_placements \
@@ -98,15 +102,19 @@ for function_name in \
     credit_account \
     reverse_click_debit
 do
+    case "$function_name" in
+        credit_account|reverse_click_debit) source_file="ads/includes/backend.cfm" ;;
+        *) source_file="ads/includes/campaign_mutations.cfm" ;;
+    esac
     require_pattern \
-        "ads/includes/backend.cfm" \
+        "$source_file" \
         "FROM[[:space:]]+ads\\.${function_name}[[:space:]]*\\(" \
         "backend principal preserva ads.${function_name}"
 done
-reject_pattern \
-    "ads/includes/backend.cfm" \
+reject_pattern_many \
     'FROM[[:space:]]+ads\.activate_campaign[[:space:]]*\(' \
-    "backend principal nao permite ativacao direta pelo cliente"
+    "backend principal nao permite ativacao direta pelo cliente" \
+    "ads/includes/backend.cfm" "ads/includes/campaign_mutations.cfm"
 require_pattern \
     "ads/includes/backend.cfm" \
     'datasource[[:space:]]*=[[:space:]]*"runnerhub"' \
@@ -231,7 +239,11 @@ require_pattern \
     "dashboard da conta usa CTA Publicidade/Nova campanha para /ads/"
 require_pattern \
     "includes/estrutura/home_admin_dashboard.cfm" \
-    'href="/ads/"[^>]*>[^<]*Publicidade' \
+    '<cfinclude[[:space:]]+template="home_admin_decision_view\.cfm"' \
+    "dashboard admin inclui os indicadores e links por area"
+require_pattern \
+    "includes/estrutura/home_admin_decision_view.cfm" \
+    'label="Publicidade"[^}]+href="/ads/\?view=admin&ads_period=' \
     "dashboard admin aponta para /ads/ com rotulo Publicidade"
 reject_pattern_many \
     'href="/ads/"[^>]*>[^<]*(Ads|Turbinad)' \

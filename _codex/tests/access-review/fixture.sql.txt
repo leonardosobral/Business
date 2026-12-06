@@ -1,0 +1,20 @@
+TRUNCATE tb_evento_saude_acesso_solicitacoes,tb_conta_cadastro_solicitacoes,tb_conta_eventos,tb_conta_usuarios,tb_contas,tb_evento_corridas,tb_usuarios,tb_notifica,effects RESTART IDENTITY;
+INSERT INTO tb_usuarios(name,email,is_admin)
+SELECT 'Person '||num,'person'||num||'@example.test',num=9 FROM generate_series(1,12) num ORDER BY num;
+INSERT INTO tb_contas(nome_conta,tipo_titular,documento,nome_titular,status)
+SELECT 'Org '||n,'PJ',n::text,'Holder',st::status_conta FROM
+(VALUES (1,'ATIVA'),(2,'ATIVA'),(3,'PENDENTE'),(4,'SUSPENSA')) a(n,st) ORDER BY n;
+INSERT INTO tb_conta_usuarios(id_conta,id_usuario,papel,status,usuario_convite,data_convite,data_aceite)
+SELECT c,u,r::papel_usuario_conta,s::status_usuario_conta,u,now(),now() FROM
+(VALUES (1,1,'OWNER','ATIVO'), (1,2,'ADMIN','ATIVO'), (1,3,'OPERADOR','ATIVO'),
+        (1,4,'ADMIN','BLOQUEADO'), (1,11,'MEDICO','ATIVO'), (1,12,'VISUALIZADOR','ATIVO'),
+        (2,5,'OWNER','ATIVO'), (3,6,'OWNER','ATIVO')) a(c,u,r,s);
+INSERT INTO tb_conta_cadastro_solicitacoes
+(id_solicitacao,nome_empresa,tipo_titular,documento,nome_responsavel,email_responsavel,tipo_prestador,id_usuario,id_conta,origem_gestora_id)
+SELECT n,'Org','PJ',coalesce(c,99)::text,'Holder','person'||coalesce(u,99)||'@example.test','outros',u,c,agency FROM
+(VALUES (1,7,1,NULL), (2,6,3,NULL), (3,8,2,NULL), (4,4,1,NULL), (5,1,1,NULL),
+        (6,7,4,NULL), (7,NULL,NULL,NULL), (8,6,4,2), (9,7,1,NULL)) a(n,u,c,agency);
+INSERT INTO tb_evento_corridas VALUES (1,'Event'),(2,'Event 2');
+INSERT INTO tb_conta_eventos(id_conta,id_evento,status) VALUES (1,1,'ATIVO'),(1,2,'INATIVO'),(2,1,'ATIVO');
+INSERT INTO tb_evento_saude_acesso_solicitacoes (id_solicitacao,id_conta,id_usuario_solicitante,id_evento)
+VALUES (1,1,7,1), (2,1,8,2), (3,2,8,1), (4,1,4,1), (5,1,1,1), (6,4,7,1), (7,1,3,1);

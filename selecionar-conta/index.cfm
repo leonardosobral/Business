@@ -13,44 +13,89 @@
         </cfif>
     </cfloop>
     <cfset VARIABLES.businessSelectionLogos=new services.BusinessAccountBranding().logos(VARIABLES.businessSelectionAccountIds)/>
+    <!--- The same account can have multiple independent access paths. --->
+    <cfset VARIABLES.pickerContext = REQUEST.businessAccessContext ?: {}/>
+    <cfif NOT REQUEST.businessAccessInvalid AND structIsEmpty(VARIABLES.pickerContext)
+          AND (VARIABLES.businessSelectionActor.is_admin ?: false)>
+        <cfset VARIABLES.pickerContext = {accountId=0,accessMode="DIRECT",managerAccountId=0,relationshipId=0}/>
+    </cfif>
+    <cfset VARIABLES.pickerRoles = {OWNER="Titular", ADMIN="Administrador", OPERADOR="Operador", MEDICO="Médico", VISUALIZADOR="Auditor"}/>
     <cfcontent type="text/html; charset=utf-8"/><cfprocessingdirective pageencoding="utf-8"/>
-    <!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escolher conta</title>
+    <!doctype html>
+    <html lang="pt-br">
+    <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Escolher conta · RunPro</title>
     <link rel="stylesheet" href="/assets/css/business-ui.css">
-    <style>
-        body{font:1rem system-ui,sans-serif;max-width:56rem;margin:2rem auto;padding:0 1rem;background:#181818;color:#f7f7f7}
-        a{color:var(--business-accent,#f4b120)}
-        .account-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}
-        .account-options form{margin:0;min-width:0}
-        .account-access-card{display:flex;align-items:center;gap:.75rem;width:100%;height:100%;min-height:5rem;text-align:left;background:var(--business-panel,#262626);color:inherit;border:1px solid var(--business-ui-border-strong,rgba(255,255,255,.18));border-radius:.5rem;padding:.875rem 1rem;font:inherit;cursor:pointer}
-        .account-access-card:hover{border-color:var(--business-accent,#f4b120)}
-        .account-access-card:focus-visible{outline:2px solid var(--business-accent,#f4b120);outline-offset:3px}
-        .account-access-copy{min-width:0;overflow-wrap:anywhere}
-        .account-access-copy strong,.account-access-copy small{display:block}
-        .account-access-copy small{margin-top:.2rem;line-height:1.35;color:var(--business-muted,#bdbdbd)}
-        .account-access-logo{box-sizing:border-box;flex:none;width:2.75rem;height:2.75rem;object-fit:contain;background:#fff;border-radius:.4rem;padding:.2rem}
-    </style></head><body><main>
-    <h1>Escolher conta e acesso</h1>
-    <cfif REQUEST.businessAccessInvalid><p role="alert">O acesso anterior não está disponível. Escolha novamente para continuar.</p></cfif>
-    <p>As permissões pertencem ao acesso escolhido. Você pode trocar de conta a qualquer momento.</p>
+    <link rel="stylesheet" href="/assets/css/runpro-account-picker.css?v=20261206-3">
+    <script src="/assets/js/runpro-account-picker.js?v=20261206" defer></script>
+    </head>
+    <body class="runpro-picker-page">
+    <header class="picker-top">
+        <div>
+            <img src="/lib/images/runpro.svg" alt="RunPro" width="132" height="38">
+            <cfif NOT REQUEST.businessAccessInvalid AND NOT structIsEmpty(VARIABLES.pickerContext)>
+                <a href="/">Voltar ao painel</a>
+            </cfif>
+            <a href="/logout.cfm">Sair</a>
+        </div>
+    </header>
+    <main class="runpro-picker" data-account-picker>
+    <div class="picker-intro">
+        <h1>Escolha uma conta</h1>
+        <p>Confira o perfil e a forma de acesso antes de entrar.</p>
+    </div>
+    <cfif REQUEST.businessAccessInvalid><p class="picker-message" role="alert">O acesso anterior não está disponível. Escolha novamente para continuar.</p></cfif>
+    <div class="picker-tools">
+        <div class="picker-search" data-picker-search hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" aria-label="Buscar conta, gestora ou perfil" placeholder="Buscar conta, gestora ou perfil" autocomplete="off" spellcheck="false">
+            <button type="button" data-picker-clear aria-label="Limpar busca" hidden>×</button>
+        </div>
+        <span data-picker-count aria-live="polite" aria-atomic="true"></span>
+    </div>
+    <div class="picker-modes" role="group" aria-label="Filtrar por forma de acesso" data-picker-modes hidden>
+        <button type="button" data-picker-mode="" aria-pressed="true">Todos</button>
+        <button type="button" data-picker-mode="DIRECT" aria-pressed="false">Acesso direto</button>
+        <button type="button" data-picker-mode="DELEGATED" aria-pressed="false">Pela gestora</button>
+        <button type="button" data-picker-mode="INTERNAL_SIMULATION" aria-pressed="false">Simulação</button>
+    </div>
+    <p class="picker-message" data-picker-empty hidden>Nenhum acesso encontrado. Tente outro nome ou filtro.</p>
     <div class="account-options">
     <cfoutput><cfloop array="#VARIABLES.businessSelectionOptions#" index="businessSelectionOption">
-        <cfset VARIABLES.businessSelectionLogo=VARIABLES.businessSelectionLogos[businessSelectionOption.selection.accountId] ?: ""/>
+        <cfset VARIABLES.pickerSelection = businessSelectionOption.selection/>
+        <cfset VARIABLES.pickerLogo = VARIABLES.businessSelectionLogos[VARIABLES.pickerSelection.accountId] ?: ""/>
+        <cfset VARIABLES.pickerCurrent = NOT REQUEST.businessAccessInvalid AND NOT structIsEmpty(VARIABLES.pickerContext)
+            AND VARIABLES.pickerSelection.accessMode EQ VARIABLES.pickerContext.accessMode
+            AND compare(VARIABLES.pickerSelection.accountId, VARIABLES.pickerContext.accountId) EQ 0
+            AND compare(VARIABLES.pickerSelection.managerAccountId, VARIABLES.pickerContext.managerAccountId) EQ 0
+            AND compare(VARIABLES.pickerSelection.relationshipId, VARIABLES.pickerContext.relationshipId) EQ 0/>
+        <cfset VARIABLES.pickerRole = VARIABLES.pickerRoles[businessSelectionOption.roleLabel] ?: businessSelectionOption.roleLabel/>
         <form method="post" action="/selecionar-conta/">
             <cfloop collection="#VARIABLES.businessSelectionFields#" item="businessSelectionKey"><input type="hidden" name="#encodeForHTMLAttribute(businessSelectionKey)#" value="#encodeForHTMLAttribute(VARIABLES.businessSelectionFields[businessSelectionKey])#"></cfloop>
             <cfloop collection="#businessSelectionOption.selection#" item="businessSelectionKey"><input type="hidden" name="#encodeForHTMLAttribute(businessSelectionKey)#" value="#encodeForHTMLAttribute(businessSelectionOption.selection[businessSelectionKey])#"></cfloop>
-            <button class="account-access-card" type="submit">
-                <cfif len(VARIABLES.businessSelectionLogo)><img class="account-access-logo" src="#encodeForHTMLAttribute(VARIABLES.businessSelectionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer"></cfif>
+            <button class="account-access-card<cfif VARIABLES.pickerCurrent> is-active</cfif>" type="submit">
+                <span class="picker-mark" aria-hidden="true">
+                    <cfif len(VARIABLES.pickerLogo)>
+                        <img src="#encodeForHTMLAttribute(VARIABLES.pickerLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                    <cfelse>
+                        <svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l12-2v19M10 21v-4h4v4M10 8h.1M14 8h.1M10 12h.1M14 12h.1"/></svg>
+                    </cfif>
+                </span>
                 <span class="account-access-copy">
                     <strong>#encodeForHTML(businessSelectionOption.accountName)#</strong>
-                    <small><cfif businessSelectionOption.selection.accessMode EQ "DELEGATED">Via #encodeForHTML(businessSelectionOption.managerName)# · #encodeForHTML(businessSelectionOption.roleLabel)#<cfelseif businessSelectionOption.selection.accessMode EQ "INTERNAL_SIMULATION">Simulação interna<cfif businessSelectionOption.roleLabel NEQ "Simulação interna"> · #encodeForHTML(businessSelectionOption.roleLabel)#</cfif><cfelse>Acesso direto · #encodeForHTML(businessSelectionOption.roleLabel)#</cfif></small>
+                    <small><cfif VARIABLES.pickerSelection.accessMode EQ "DELEGATED">Via #encodeForHTML(businessSelectionOption.managerName)# · #encodeForHTML(VARIABLES.pickerRole)#<cfelseif VARIABLES.pickerSelection.accessMode EQ "INTERNAL_SIMULATION">Simulação interna<cfif VARIABLES.pickerRole NEQ "Simulação interna"> · #encodeForHTML(VARIABLES.pickerRole)#</cfif><cfelseif VARIABLES.pickerSelection.accountId EQ 0>#encodeForHTML(VARIABLES.pickerRole)#<cfelse>Acesso direto · #encodeForHTML(VARIABLES.pickerRole)#</cfif></small>
+                    <cfif VARIABLES.pickerCurrent><span class="picker-current">Em uso</span></cfif>
                 </span>
             </button>
         </form>
     </cfloop></cfoutput>
     </div>
-    <cfif NOT arrayLen(VARIABLES.businessSelectionOptions)><p>Nenhuma conta está disponível para este usuário.</p></cfif>
-    <p><a href="/logout.cfm">Sair</a></p>
-    </main><cfinclude template="../includes/estrutura/business_support_banner.cfm"/></body></html>
+    <cfif NOT arrayLen(VARIABLES.businessSelectionOptions)><p class="picker-message">Nenhuma conta está disponível para este usuário.</p></cfif>
+    </main>
+    <cfinclude template="../includes/estrutura/business_support_banner.cfm"/>
+    </body></html>
     <cfexit method="exittemplate"/>
 </cfif>
 <!DOCTYPE html>

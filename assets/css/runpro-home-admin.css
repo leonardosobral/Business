@@ -1,0 +1,137 @@
+@import url("runpro-stripes.css?v=20261206-1");
+
+/* Loaded after the shared admin suite, only on the global administrator's home. */
+@font-face {
+    font-family: RunProDisplay;
+    src: url("../fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: RunProBody;
+    src: url("../fonts/runpro-public/body.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+.business-global-dashboard {
+    --gd-bg: #191919;
+    --gd-fg: #fafafa;
+    --gd-line: var(--business-ui-border-strong);
+    --gd-muted: var(--business-muted);
+    --gd-link: var(--business-accent);
+    --gd-hover: var(--business-field);
+    --gd-display: RunProDisplay, Impact, sans-serif;
+    color: var(--gd-fg);
+    font: 500 .94rem/1.5 RunProBody, Arial, sans-serif;
+    container: runpro-admin / inline-size;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+[data-mdb-theme="light"] .business-global-dashboard {
+    --gd-bg: #fff;
+    --gd-fg: #151515;
+    --gd-muted: #525252;
+    --gd-line: #d2d2d2;
+    --gd-link: #805700;
+    --gd-hover: #f5f5f5;
+    --gd-success: #176b4b;
+    --gd-danger: #b91c30;
+    background: #f5f5f5;
+    border-radius: 12px;
+    padding-inline: clamp(10px,1.5vw,24px);
+}
+.business-global-dashboard .admin-suite-header {
+    align-items: center;
+    isolation: isolate;
+    border-radius: 12px;
+    padding: clamp(18px,2.3vw,32px);
+    color: white;
+    background: linear-gradient(90deg,#0c0c0c 22%,transparent),
+        linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/64px 64px,
+        linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/64px 64px,
+        radial-gradient(ellipse at 83% 70%,#f4b1201c,transparent 65%) #101010;
+    box-shadow: none;
+}
+.business-global-dashboard .admin-suite-kicker { display: flex; align-items: center; gap: 10px; letter-spacing: .12em; }
+.business-global-dashboard .admin-suite-kicker::before { content: ""; width: 26px; height: 2px; background: var(--gd-accent); }
+.business-global-dashboard .admin-suite-title {
+    color: white; font: 800 clamp(1.85rem,4cqi,3rem)/1 var(--gd-display);
+    margin: 10px 0 4px; letter-spacing: -.015em; text-transform: uppercase;
+}
+.business-global-dashboard .admin-suite-title span { color: var(--gd-accent); white-space: nowrap; }
+.runpro-admin-jumps { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.runpro-admin-jumps a { display: flex; align-items: center; gap: 6px; min-height: 36px; color: #eee; font-size: .83rem; font-weight: 700; }
+.runpro-admin-jumps a span, .runpro-admin-jumps a:hover { color: var(--gd-accent); }
+.business-global-dashboard .admin-suite-nav { background: #1d1d1d; border-radius: 8px; }
+.business-global-dashboard .admin-suite-nav-link { color: white; }
+.business-global-dashboard .admin-suite-nav-link:hover { color: var(--gd-accent); }
+.business-global-dashboard :is(.gd-decision-kpi-main,.admin-suite-nav-link):focus-visible { outline-offset: -3px; }
+.business-global-dashboard .gd-meet { background: var(--gd-bg); border-color: var(--gd-line); }
+.business-global-dashboard .gd-meet .btn { border-radius: 4px; font-size: .82rem; text-transform: none; font-weight: 700; min-height: 42px; }
+.business-global-dashboard #businessMeetRefresh { color: var(--gd-fg); border: 1px solid var(--gd-line); }
+.business-global-dashboard #businessMeetJoin:not(:disabled) { background: var(--gd-accent); color: #101010; }
+.business-global-dashboard #businessMeetJoin:disabled { background: var(--gd-hover); color: var(--gd-muted); }
+.business-global-dashboard .gd-meet h2 { font-size: .98rem; }
+.business-global-dashboard .gd-meet .badge-secondary { color: var(--gd-muted); background: var(--gd-hover); }
+.business-global-dashboard .gd-meet .badge { font-size: .74rem; }
+.business-global-dashboard :is(.gd-caption,.gd-queue-copy > small,.gd-decision-delta,.gd-decision-description,.gd-area-metrics dt,.gd-area-summary p),
+.business-global-dashboard #businessMeetSummary { color: var(--gd-muted); font-size: .81rem; }
+.business-global-dashboard :is(.gd-panel-heading,.gd-section-heading,.gd-decision-areas) h2 {
+    color: var(--gd-fg); font: 800 clamp(1.45rem,2.1vw,1.85rem)/1.1 var(--gd-display);
+    text-transform: uppercase; letter-spacing: -.01em;
+}
+.business-global-dashboard .gd-decision-heading { margin: 24px 0 16px; }
+.business-global-dashboard .gd-period-switch a { font-weight: 800; min-height: 38px; display: grid; place-items: center; }
+.business-global-dashboard .gd-period-switch a[aria-current] { background: var(--gd-accent); color: #101010; }
+.business-global-dashboard :is(.gd-kpi-top,.gd-decision-secondary strong,.gd-refresh) { color: var(--gd-fg); }
+.business-global-dashboard :is(.gd-kpi:hover,.gd-queue-row:hover,.gd-period-switch a:not([aria-current]):hover) { background: var(--gd-hover); }
+.business-global-dashboard .gd-decision-kpi .gd-kpi-value {
+    font: 800 clamp(1.8rem,3.25cqi,2.8rem)/1 var(--gd-display);
+    letter-spacing: -.01em; margin-block: 12px;
+}
+.business-global-dashboard .gd-decision-kpi .gd-currency { font-size: clamp(1.45rem,2.6cqi,2.25rem); }
+.business-global-dashboard .gd-decision-kpi-links { padding-block: 4px; gap: 0 6px; }
+.business-global-dashboard :is(.gd-decision-kpi-links a,.gd-text-link) { color: var(--gd-link); min-height: 36px; font-weight: 700; font-size: .8rem; }
+.business-global-dashboard :is(.gd-decision-kpi-links a,.gd-text-link,.gd-area-ad-detail a):hover { color: var(--gd-link); text-decoration: underline; }
+.business-global-dashboard .gd-decision-secondary a { font-size: .8rem; }
+.business-global-dashboard .gd-decision-secondary strong { font-size: 1.27rem; }
+.business-global-dashboard .gd-panel-heading { flex-wrap: wrap; }
+.business-global-dashboard .gd-queue-copy > strong { font-size: .9rem; }
+.business-global-dashboard :is(.gd-queue-kind,.gd-decision-badge,.gd-warning,.gd-kpi-top i,.gd-area-ad-detail a,.gd-decision-secondary a:hover > span) { color: var(--gd-link); }
+.business-global-dashboard .gd-decision-tabs a { min-height: 44px; font-size: .87rem; font-weight: 700; }
+.business-global-dashboard .gd-decision-tabs a.is-active { color: var(--gd-link); }
+.business-global-dashboard .gd-area-panel { grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+.business-global-dashboard .gd-area-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.business-global-dashboard .gd-area-metrics dd { font: 800 1.75rem/1.15 var(--gd-display); }
+
+/* Use available panel width, accounting for the signed-in sidebar. */
+@container runpro-admin (max-width: 1040px) {
+    .business-global-dashboard .admin-suite-header { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .business-global-dashboard .admin-suite-nav { grid-template-columns: repeat(4,minmax(0,1fr)); min-width: 0; }
+}
+@container runpro-admin (max-width: 840px) {
+    .business-global-dashboard :is(.gd-overview,.gd-decision-secondary) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .business-global-dashboard :is(.gd-area-panel,.gd-queue) { grid-template-columns: minmax(0,1fr); }
+}
+@container runpro-admin (max-width: 620px) {
+    .business-global-dashboard .admin-suite-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .business-global-dashboard .admin-suite-nav-link { justify-content: start; padding-inline: 8px; }
+    .business-global-dashboard .admin-suite-nav-copy small { display: none; }
+    .business-global-dashboard .gd-decision-heading { flex-direction: column; align-items: start; }
+    .business-global-dashboard .gd-meet-actions { padding: 0; width: 100%; }
+    .business-global-dashboard .gd-meet-actions > button:first-child { flex: 1; }
+    .business-global-dashboard .gd-decision-kpi-main { padding: 12px; }
+    .business-global-dashboard .gd-decision-kpi-links { margin-inline: 12px; }
+    .business-global-dashboard .gd-decision-tabs { display: grid; grid-template-columns: repeat(2,1fr); text-align: center; gap: 2px; }
+    .business-global-dashboard .gd-decision-tabs a { background: var(--gd-bg); }
+}
+@container runpro-admin (max-width: 430px) {
+    .business-global-dashboard .gd-kpi-top i,
+    .business-global-dashboard :is(.gd-queue-icon,.gd-chevron) { display: none; }
+}
+@container runpro-admin (max-width: 340px) {
+    .business-global-dashboard .gd-overview { grid-template-columns: minmax(0,1fr); }
+    .business-global-dashboard .admin-suite-nav-icon { display: none; }
+    .runpro-admin-jumps { column-gap: 12px; }
+    .runpro-admin-jumps a { font-size: .77rem; }
+}

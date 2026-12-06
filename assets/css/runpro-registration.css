@@ -1,0 +1,154 @@
+.runpro-registration-body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.site-header .cadastro-nav { display: flex; position: static; background: none; border: 0; overflow: visible; }
+.cadastro-main { flex: 1; display: grid; align-content: center; overflow: clip; }
+.cadastro-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    gap: 6%;
+    align-items: center;
+    padding-block: clamp(56px,6vw,92px);
+}
+.cadastro-intro h1 { font-size: clamp(3.5rem,6.7vw,6rem); }
+.cadastro-intro h1 em { display: block; }
+.cadastro-intro p { max-width: 480px; margin-top: 24px; font-size: clamp(1rem,1.28vw,1.16rem); }
+.cadastro-journey {
+    display: flex;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+    margin-top: 40px;
+    max-width: 460px;
+}
+.cadastro-step { display: flex; align-items: center; gap: 8px; color: var(--soft); font-size: .86rem; font-weight: 700; }
+.cadastro-step:not(:last-child) { flex: 1; }
+.cadastro-step:not(:last-child)::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.cadastro-step span {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    font-size: .8rem;
+}
+.cadastro-step.is-current, .cadastro-step.is-done span { color: var(--yellow); }
+.cadastro-step.is-current span { color: var(--ink); background: var(--yellow); font-weight: 800; }
+.cadastro-panel {
+    padding: clamp(28px,3.5vw,52px);
+    background: #191919;
+    border: 1px solid #525252;
+    border-radius: 12px;
+    box-shadow: 0 28px 64px #0006;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+.cadastro-panel h2 { font-size: clamp(2rem,3vw,2.72rem); }
+.identity-art { width: 134px; margin: 0 auto 24px; color: var(--yellow); }
+.cadastro-auth-gate > p { max-width: 385px; margin: 16px auto 0; }
+.cadastro-google-signin { display: grid; justify-content: center; min-height: 44px; margin-top: 30px; }
+.auth-status:empty { margin: 0; }
+.is-authenticating .cadastro-google-signin { pointer-events: none; opacity: .6; }
+.has-auth-error .auth-status { color: #ffaaaa; }
+.cadastro-privacy {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line);
+    font-size: .8rem; text-align: left;
+}
+.cadastro-privacy svg { width: 18px; flex-shrink: 0; }
+.cadastro-footer nav a:last-child { color: var(--yellow); }
+.cadastro-footer nav a:hover { text-decoration: underline; }
+.cadastro-alert { margin-bottom: 24px; border-left: 3px solid; padding: 14px 16px; text-align: left; font-size: .94rem; }
+.alert-danger { background: #f6616112; color: #ffb3b3; }
+.alert-warning { background: #f4b12012; color: #ffda85; }
+.alert-success { background: #62ce9512; color: #8be1b2; }
+.cadastro-success .cadastro-alert, .cadastro-success .text-link { margin-top: 24px; }
+
+/* Form labels stay visible with prefilled values, autofill and validation errors. */
+.has-form { grid-template-columns: minmax(0,2fr) minmax(0,3fr); align-items: start; padding-block: 48px; }
+.has-form h1 { font-size: clamp(3rem,5.35vw,4.9rem); }
+.has-form .cadastro-intro { position: sticky; top: 128px; }
+.has-form .cadastro-panel { padding: clamp(24px,2.6vw,38px); text-align: left; }
+.cadastro-google-identity {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    margin: 22px 0 28px; padding: 16px; background: var(--business-field);
+    border: 1px solid var(--line); border-radius: 6px; line-height: 1.45;
+}
+.cadastro-google-identity strong { display: block; margin-top: 5px; }
+.cadastro-google-identity small { color: #8be1b2; }
+.cadastro-google-identity span { font-size: .86rem; color: var(--soft); }
+.cadastro-google-change { color: var(--yellow); font-size: .88rem; font-weight: 700; white-space: nowrap; min-height: 44px; }
+.cadastro-google-change:hover { text-decoration: underline; }
+.cadastro-form-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-weight: 800; }
+.cadastro-form-section-heading small { color: var(--soft); font-weight: 500; }
+.cadastro-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; margin: 16px 0 30px; }
+.field-wide { grid-column: 1 / -1; }
+.field label { display: block; font-size: .86rem; margin-bottom: 7px; font-weight: 600; }
+.field :is(input,select,textarea) {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    border: 1px solid #767676;
+    font: inherit;
+    line-height: 1.5;
+    background: var(--business-field);
+    color: white;
+    color-scheme: dark;
+}
+.field textarea { resize: vertical; }
+.field :focus { border-color: var(--yellow); outline: 2px solid var(--yellow); outline-offset: 1px; }
+.field [aria-invalid=true] { border-color: #ffaaaa; }
+.invalid-feedback { margin-top: 6px; font-size: .84rem; color: #ffaaaa; }
+.cadastro-submit-button { width: 100%; }
+.cadastro-submit-button:disabled { cursor: not-allowed; background: var(--business-panel); color: var(--soft); }
+.cadastro-submit-button + .cadastro-alert { margin: 18px 0 0; }
+
+@media (min-width: 901px) and (max-width: 1120px) {
+    .has-form .cadastro-journey { gap: 6px; }
+    .has-form .cadastro-step { gap: 5px; font-size: .78rem; }
+    .has-form .cadastro-step span { width: 26px; height: 26px; }
+    .field label { font-size: .8rem; }
+}
+@media (max-height: 580px) {
+    .has-form .cadastro-intro { position: static; }
+}
+@media (max-width: 900px) {
+    .site-header .cadastro-nav a { padding: 8px 15px; }
+    .site-header .cadastro-nav .login-button { display: flex; border-color: var(--yellow); }
+    .site-header .cadastro-nav .cadastro-back { border: 0; }
+    .cadastro-layout { grid-template-columns: minmax(0,1fr); max-width: 620px; gap: 28px; padding-block: 38px; }
+    .has-form .cadastro-intro { position: static; }
+    .cadastro-intro h1 { font-size: clamp(2.2rem,7vw,3.5rem); text-wrap: initial; }
+    .cadastro-intro h1 em { display: inline; white-space: nowrap; }
+    .cadastro-intro p { max-width: none; margin-top: 16px; }
+    .has-form .cadastro-intro p { display: none; }
+    .cadastro-journey { margin-top: 24px; max-width: none; }
+    .identity-art { width: 100px; margin-bottom: 18px; }
+}
+@media (max-width: 640px) {
+    .site-header .cadastro-nav .cadastro-back { display: none; }
+    .cadastro-layout { padding-block: 24px 32px; gap: 22px; }
+    .cadastro-intro h1 { font-size: 10.75vw; }
+    .cadastro-intro h1 em { display: block; }
+    .cadastro-intro p, .cadastro-auth-gate > p { font-size: .94rem; line-height: 1.5; margin-top: 12px; }
+    .cadastro-journey { margin-top: 20px; gap: 6px; }
+    .cadastro-step { font-size: .8rem; gap: 6px; }
+    .cadastro-step span { width: 26px; height: 26px; font-size: .7rem; }
+    .cadastro-panel, .has-form .cadastro-panel { padding: 24px 18px; }
+    .cadastro-panel h2 { font-size: clamp(1.5rem,7.4vw,2rem); }
+    .identity-art { display: none; }
+    .cadastro-google-signin { margin-top: 20px; }
+    .cadastro-auth-gate > .auth-status:empty { margin: 0; }
+    .cadastro-privacy { margin-top: 20px; padding-top: 15px; }
+    .cadastro-fields { grid-template-columns: minmax(0,1fr); gap: 14px; }
+    .cadastro-google-identity { display: block; padding: 12px 14px 4px; margin: 16px 0 20px; }
+    .cadastro-footer { padding: 22px 0; }
+    .cadastro-footer .container { display: flex; gap: 14px; }
+    .cadastro-footer nav { gap: 12px 16px; }
+}
+@media (max-width: 360px) {
+    .cadastro-layout { width: calc(100% - 24px); }
+    .cadastro-step { font-size: .73rem; gap: 4px; }
+    .cadastro-panel, .has-form .cadastro-panel { padding: 20px 14px; }
+}

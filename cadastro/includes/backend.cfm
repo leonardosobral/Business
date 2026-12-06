@@ -309,6 +309,10 @@
                 </cfquery>
             </cftransaction>
 
+            <cftry>
+                <cfset createObject("component","services.RunProAccessMetrics").record("request_sent", CGI.HTTP_USER_AGENT)/>
+                <cfcatch type="any"><!--- The request has already committed. ---></cfcatch>
+            </cftry>
             <cfset SESSION.cadastroGoogleCsrf = createUUID()/>
             <cflocation addtoken="false" url="/"/>
 

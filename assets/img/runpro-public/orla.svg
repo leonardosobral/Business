@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 310">
+<defs>
+ <path id="coast" d="M-20 239L64 199Q87 187 99 162L117 126Q133 100 155 94L209 78L230 76Q259 92 293 85L355 64Q380 57 404 63L448 77Q468 83 487 65L552 5L590 -20H645V350H-20Z"/>
+ <clipPath id="land"><use href="#coast"/></clipPath>
+ <pattern id="blocks" width="97" height="84" patternUnits="userSpaceOnUse">
+  <rect width="97" height="84" fill="#292929"/>
+  <path d="M1 0V84M0 2H97M26 0V84M45 0V58M72 0V84M0 24H97M0 43H45M72 43H97M0 58H97M45 37H72" fill="none" stroke="#4b4b4b" stroke-width="2"/>
+  <path fill="#383838" d="M5 6h17v5H5zm0 8h7v7H5zm11 0h6v6h-6zm14-8h11v15h-5v-9h-6zm19 0h8v14h-8zm11 0h9v13h-9zM76 6h10v9H76zm13 1h5v13h-5zM5 28h6v11H5zm9 0h8v10h-8zm16 0h11v6H30zm19 0h20v5H49zm27 0h17v11H76zM5 47h17v7H5zm25 0h11v7H30zm19-6h7v13h-7zm10 0h10v6H59zm17 6h6v7h-6zm9 0h8v7h-8zM5 62h8v17H5zm11 0h6v13h-6zm14 0h25v6H30zm0 10h14v8H30zm18 1h8v7h-8zm12-11h8v17h-8zm16 0h17v8H76zm1 12h12v6H77z"/>
+ </pattern>
+ <pattern id="west" href="#blocks" patternTransform="rotate(-27) scale(.87)"/>
+ <pattern id="center" href="#blocks" patternTransform="translate(204 238) rotate(-16)"/>
+ <pattern id="east" href="#blocks" patternTransform="translate(452 95) rotate(-44) scale(.88)"/>
+ <path id="roads" d="M-10 254L78 211Q100 200 113 174L133 136Q141 117 162 111L208 98Q222 94 237 100Q265 110 292 103L363 82Q382 77 398 82L442 95Q473 105 499 80L603 -18M78 211L138 331M162 111L227 330M-10 305L375 194L452 95L626 271M293 103L356 318M375 194L456 330M412 256L648 30M499 80L632 214"/>
+</defs>
+<rect width="620" height="310" fill="#181818"/>
+<g fill="none" stroke="#252525">
+ <use href="#coast" y="-10"/><use href="#coast" y="-18"/><use href="#coast" y="-29"/>
+ <path d="M-14 127Q85 13 354 12M60 -10Q112 8 190 18" stroke-dasharray="6 6" stroke="#484848"/>
+</g>
+<use href="#coast" fill="#363636" stroke="#606060" stroke-width="3"/>
+<g clip-path="url(#land)">
+ <rect width="620" height="310" fill="url(#center)"/>
+ <path d="M0 0H130L227 330H0Z" fill="url(#west)"/>
+ <path d="M450 0L452 95L375 194L456 330H630V0Z" fill="url(#east)"/>
+ <path d="M247 315Q250 260 314 235L330 285L372 272L397 318M466 321L550 235L584 269L638 282V321" fill="#222"/>
+ <use href="#coast" fill="none" stroke="#353535" stroke-width="24"/>
+ <use href="#roads" fill="none" stroke="#242424" stroke-width="10"/>
+ <use href="#roads" fill="none" stroke="#666" stroke-width="5"/>
+ <use href="#roads" fill="none" stroke="#505050" stroke-width="2"/>
+</g>
+<path d="M161 99l-11-33m-9 4l20-6m48 17l-4-18" stroke="#525252" stroke-width="4"/>
+<g fill="#bbb" stroke="#222" stroke-width="3" paint-order="stroke" font-family="Arial,sans-serif" font-weight="bold" font-size="11" letter-spacing="2">
+ <text x="216" y="166">CENTRO</text><text x="461" y="290">PARQUE</text>
+ <text x="236" y="47" fill="#999" font-style="italic" letter-spacing="4">BAÍA NORTE</text>
+</g>
+</svg>

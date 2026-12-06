@@ -1,0 +1,20 @@
+<cfscript>
+if(cgi.request_method=='POST'){
+ transaction {
+  if(queryExecute("SELECT current_user AS actor").actor[1]!='runpro_fixture')throw(message='Private fixture required.');
+  if(!queryExecute("SELECT to_regclass('public.effects') IS NOT NULL AS ready").ready[1]){
+   for (s in listToArray(fileRead(expandPath('schema.sql')),';'))if(len(trim(s)))queryExecute(s);
+   queryExecute(fileRead(expandPath('reassign.sql')));
+  }
+  for (s in listToArray(fileRead(expandPath('fixture.sql')),';'))if(len(trim(s)))queryExecute(s);
+ }
+}
+writeOutput(queryExecute("select json_build_object(
+ 'users',(select json_agg(u ORDER BY id) from tb_usuarios u),
+ 'accounts',(select json_agg(a ORDER BY id_conta) from tb_contas a),
+ 'reg',(select json_agg(r ORDER BY id_solicitacao) from tb_conta_cadastro_solicitacoes r),
+ 'med',(select json_agg(r ORDER BY id_solicitacao) from tb_evento_saude_acesso_solicitacoes r),
+ 'notices',(select json_agg(n ORDER BY id) from tb_notifica n),
+ 'effects',(select json_agg(e ORDER BY id) from effects e),
+ 'links',(select json_agg(m ORDER BY id_conta_usuario) from tb_conta_usuarios m))::text AS snapshot").snapshot);
+</cfscript>

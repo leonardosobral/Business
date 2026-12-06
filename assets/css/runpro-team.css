@@ -1,0 +1,293 @@
+@import url("runpro-stripes.css?v=20261206-1");
+
+@font-face {
+    font-family: RunProDisplay;
+    src: url("../fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: RunProBody;
+    src: url("../fonts/runpro-public/body.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+.accounts-page {
+  --team-accent: var(--business-accent, #f4b120);
+  --team-muted: var(--business-muted, #bdbdbd);
+  --team-line: var(--business-ui-border-strong, #444);
+  --team-pad: clamp(14px, 2vw, 24px);
+  font-family: RunProBody, Arial, sans-serif;
+  color-scheme: dark;
+  overflow-wrap: anywhere;
+}
+.accounts-page [hidden] { display: none !important; }
+.accounts-page :is([id],a,button,summary,input,select) { scroll-margin-top: calc(var(--business-navbar-height, 64px) + 14px); }
+.accounts-page .business-page-card { border: 0; background: none; color: white; }
+.accounts-page .business-page-body { padding: 0; }
+.accounts-page .accounts-panel, .accounts-page .accounts-kpi { background-color: #191919; border-color: var(--team-line); }
+.accounts-page .accounts-client-overview { margin-bottom: 10px !important; }
+.accounts-page :is(.accounts-client-hero,.business-page-header,.accounts-detail-modal .accounts-management-header) {
+  background:
+    linear-gradient(110deg, #101010 50%, #211d14);
+  border: 1px solid var(--team-line);
+  border-radius: 8px;
+  padding: var(--team-pad);
+  margin-bottom: 8px !important;
+}
+.accounts-page :is(.accounts-client-hero,.accounts-management-header,.business-page-header) > * { min-width: 0; max-width: 100%; }
+.accounts-page :is(.team-kicker,.accounts-management-header .accounts-action-title) {
+  color: var(--team-accent);
+  font-size: .74rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+}
+.accounts-page :is(h1,.business-page-title,:where(.accounts-management-header) h4,.accounts-kpi-value,.team-title) {
+  font: 800 clamp(1.95rem, 3vw, 2.9rem)/1.08 RunProDisplay, sans-serif;
+  text-transform: uppercase;
+  color: white;
+}
+.accounts-page .accounts-client-chip { padding: 0; border: 0; background: none; color: #ddd; }
+.accounts-page .accounts-client-chip + span::before { content: "·"; margin-right: .5rem; }
+.accounts-page .accounts-kpis { grid-template-columns: repeat(6,minmax(0,1fr)); gap: 6px; }
+.accounts-page .accounts-kpi { padding: .7rem .9rem; }
+.accounts-page .accounts-kpi-label { text-transform: none; color: #ddd; }
+.accounts-page .accounts-kpi-value { font-size: 1.7rem; }
+.accounts-page .team-operations summary { padding: 10px 0; color: #ddd; font-size: .87rem; font-weight: 700; cursor: pointer; }
+.accounts-page .team-operations summary::marker { color: var(--team-accent); }
+.accounts-page .accounts-client-task { min-width: 0; background: #191919; }
+.accounts-page .accounts-detail-modal .modal-content { background: #191919; color: white; }
+.accounts-page .accounts-detail-modal .modal-body { max-height: calc(100dvh - 2rem); padding: var(--team-pad) !important; }
+.accounts-page .accounts-detail-modal .accounts-selected-panel { padding: 0 !important; border: 0; max-height: none; }
+.accounts-page .accounts-management-tabs { flex-wrap: wrap; overflow: auto; border-bottom: 1px solid var(--team-line); }
+.accounts-page .accounts-management-tabs li { flex: none; }
+.accounts-page .accounts-management-tabs .nav-link {
+  text-transform: none;
+  padding: 14px 12px;
+  color: #ddd;
+  font-size: .88rem;
+  font-weight: 800;
+  border-width: 0 0 3px;
+}
+.accounts-page .accounts-management-tabs .nav-link.active {
+  background: none;
+  color: var(--team-accent);
+  border-color: currentColor;
+}
+.accounts-page .team-title { margin-bottom: 14px; font-size: 1.55rem; }
+.accounts-page :is(.form-select,.form-control) {
+  color: white;
+  background-color: var(--business-field,#1f1f1f);
+  border-color: #777;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 5px;
+}
+.accounts-page .form-label { color: #ddd; font-size: .81rem; font-weight: 700; margin-bottom: 4px; }
+.accounts-page .text-muted, .accounts-page :is(#team-match-text,#team-email-help) { color: var(--team-muted) !important; }
+.accounts-page .btn {
+  border-radius: 5px;
+  box-shadow: none;
+  font: 800 .83rem/1.3 RunProBody, sans-serif;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: none;
+  padding: 8px 14px;
+}
+.accounts-page .btn-warning { background: var(--team-accent); color: #101010; }
+.accounts-page .btn-outline-warning { border: 1px solid var(--team-accent); color: var(--team-accent); }
+.accounts-page .btn-outline-secondary { border: 1px solid #777; color: white; }
+.accounts-page .btn-outline-danger { border: 1px solid #ce6b75; color: #ff9ba4; }
+.accounts-page :is(.btn,.nav-link,summary):hover { filter: brightness(1.15); }
+.accounts-page :is(input,select,textarea):focus { border-color: var(--team-accent); box-shadow: none; }
+.accounts-page :focus-visible:not(.modal) { outline: 2px solid var(--team-accent) !important; outline-offset: -2px; }
+.accounts-page .team-actions .accounts-collapsible { border-color: #555; background: #191919; }
+.accounts-page .team-actions summary { padding: 14px; line-height: 1.4; }
+.accounts-page .team-actions summary :is(.fw-semibold,i) { color: var(--team-accent); }
+.accounts-page :is(.team-readonly,.team-filter) { margin-bottom: 14px; color: #ddd; font-size: .84rem; }
+.accounts-page .team-filter { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+.accounts-page .team-filter label { font-weight: 800; }
+.accounts-page .team-filter input { flex: 1 0 min(100%, 20rem); }
+.accounts-page [data-account-tab-panel=usuarios] .accounts-user-row {
+  display: grid;
+  align-items: end;
+  grid-template-columns: minmax(0,1fr) 178px 156px auto;
+  border: 1px solid var(--team-line);
+  border-radius: 7px;
+  background: #1c1c1c;
+  padding: 14px;
+  margin-bottom: 10px;
+}
+.accounts-page .accounts-user-row > div { min-width: 0; }
+.accounts-page .accounts-user-row .accounts-cell { align-self: center; word-break: normal; }
+.accounts-page .accounts-user-row .small { font-size: .82rem; }
+.accounts-page .accounts-user-row .form-select { font-size: .87rem; }
+.accounts-page [data-account-tab-panel] div.accounts-user-row { align-items: center; grid-template-columns: 1fr auto auto; }
+.accounts-page .accounts-status { border-radius: 4px; color: #ddd; }
+.accounts-page [data-user-status=ATIVO] { color: #8be1b2; }
+.accounts-page [data-user-status=BLOQUEADO] { color: #ff9ba4; }
+.accounts-page [data-user-status=CONVIDADO] { color: var(--team-accent); }
+@media (max-width: 991.98px) {
+  .accounts-page .accounts-kpis { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .accounts-page [data-account-tab-panel=usuarios] .accounts-user-row { grid-template-columns: 1fr 1fr; }
+  .accounts-page .accounts-user-row :is(.accounts-cell,.d-flex) { grid-column: 1/-1; }
+  .accounts-page .accounts-user-row .btn { flex: 1; }
+  .accounts-page :is(.form-control,.form-select,.accounts-user-row .form-select) { font-size: 1rem; }
+}
+@media (max-width: 600px) {
+  main > .container:has(> .accounts-page) { padding-inline: 14px !important; }
+  .accounts-page .accounts-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .accounts-page .accounts-detail-modal .modal-dialog { max-width: none; margin: 8px; }
+  .accounts-page .accounts-management-tabs .nav-link { padding-inline: 10px; }
+  .accounts-page .team-filter [data-team-count] { margin-left: auto; }
+  .accounts-page .team-filter input { order: 1; flex-basis: 100%; }
+  .accounts-page .accounts-client-task .accounts-status { grid-column: 2; justify-self: start; }
+  .accounts-page [data-account-tab-panel=usuarios] form.accounts-user-row { grid-template-columns: minmax(0,1fr); }
+  .accounts-page .accounts-user-row .btn { padding-inline: 8px; }
+  .accounts-page .team-title { font-size: 1.3rem; }
+}
+
+/* Approval queues */
+.accounts-page .accounts-review {
+  --review-pad: clamp(.8rem, 2vw, 1.25rem);
+  padding: var(--review-pad);
+  scroll-margin-top: calc(var(--business-navbar-height, 64px) + 16px);
+  overflow-wrap: anywhere;
+}
+.accounts-page .accounts-review-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.accounts-page .accounts-review-title {
+  color: white;
+  font: 700 1.42rem/1.15 RunProDisplay, sans-serif;
+  margin: 0 0 .3rem;
+}
+.accounts-page .accounts-review-heading strong { color: white; font-variant-numeric: tabular-nums; }
+.accounts-page .accounts-review .accounts-requests-empty {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  font-size: .86rem;
+  color: var(--team-muted);
+}
+.accounts-page .accounts-requests-empty i { color: var(--team-accent); }
+.accounts-page .accounts-review .accounts-registration-row {
+  border: 1px solid var(--team-line);
+  background: #171717;
+  border-radius: 8px;
+}
+.accounts-page .accounts-review .accounts-registration-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--review-pad);
+  cursor: pointer;
+  border: none;
+  list-style: none;
+  background: #222;
+}
+.accounts-page .accounts-registration-header::-webkit-details-marker { display: none; }
+.accounts-page .accounts-review .accounts-registration-header:hover { background: #2b2b2b; }
+.accounts-page .accounts-review summary:focus-visible { outline: 2px solid var(--team-accent); outline-offset: -3px; }
+.accounts-page .accounts-review .accounts-registration-summary { display: block; color: var(--team-muted); margin: 0; }
+.accounts-page .accounts-review .accounts-registration-summary strong { color: white !important; }
+.accounts-page .accounts-registration-overview { min-width: 0; }
+.accounts-page .accounts-review-tags { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .6rem; }
+.accounts-page .accounts-review-tags .accounts-status {
+  border-radius: 5px;
+  white-space: normal;
+  color: #ddd;
+  max-width: 100%;
+}
+.accounts-page .accounts-review-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex: none;
+  color: var(--team-accent);
+  font-size: .815rem;
+  font-weight: 700;
+}
+.accounts-page .accounts-registration-row[open] .accounts-review-control i { transform: rotate(180deg); }
+.accounts-page .accounts-review .accounts-registration-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .85fr);
+  border-top: 1px solid var(--team-line);
+}
+.accounts-page .accounts-review :is(.accounts-registration-details, .accounts-registration-actions) {
+  min-width: 0;
+  padding: var(--review-pad);
+}
+.accounts-page .accounts-review .accounts-request-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+.accounts-page .accounts-review .accounts-action-title { color: white; }
+.accounts-page .accounts-review .accounts-request-label { color: var(--team-muted); margin-bottom: .3rem; }
+.accounts-page .accounts-request-value a { color: var(--team-accent); text-decoration: underline; }
+.accounts-page .accounts-review .accounts-request-decision-copy { color: var(--team-muted); margin: .2rem 0 1rem; }
+.accounts-page .accounts-review :is(.form-control, .form-select, .btn) {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+}
+.accounts-page .accounts-review .btn { white-space: normal; }
+.accounts-page .accounts-review .accounts-test-reset > summary { color: #ff939e; padding: .6rem .35rem; }
+@media (max-width: 991.98px) {
+  .accounts-page .accounts-review .accounts-registration-body { grid-template-columns: minmax(0, 1fr); }
+  .accounts-page .accounts-review :is(.form-control, .form-select) { font-size: 1rem; }
+}
+@media (max-width: 575.98px) {
+  .accounts-page .accounts-review .accounts-registration-header { flex-direction: column; align-items: stretch; gap: .8rem; }
+  .accounts-page .accounts-review .accounts-request-decision-actions { grid-template-columns: minmax(0, 1fr); }
+  .accounts-page .accounts-review-link { width: 100%; }
+}
+
+/* Keep the account name and Open action together on narrow screens. */
+@media (max-width: 860px) {
+  .accounts-page .team-directory, .accounts-page .team-directory tbody { display: block; }
+  .accounts-page .team-directory thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .accounts-page .team-directory tr {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    border-top: 1px solid var(--team-line);
+    padding: 10px 0;
+  }
+  .accounts-page .team-directory td {
+    border: 0;
+    padding: 5px;
+    max-width: none;
+    white-space: normal;
+  }
+  .accounts-page .team-directory td:first-child { grid-column: 1/-1; }
+  .accounts-page .team-directory td:nth-child(4)::before { content: "Usuários"; }
+  .accounts-page .team-directory td:nth-child(5)::before { content: "Eventos"; }
+  .accounts-page .team-directory td:last-child { grid-column: 1/-1; }
+  .accounts-page .team-directory .btn { width: 100%; }
+}
+.accounts-page .business-page-card { overflow-wrap: anywhere; }
+.accounts-page .accounts-client-hero h1 { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+.accounts-page .team-grant { display: flex; align-items: center; justify-content: center; min-height: 44px; cursor: pointer; }
+.accounts-page .team-grant span { display: none; }
+.accounts-page .team-grant input { margin: 0; flex: none; }
+.accounts-page .team-permissions code { color: var(--team-accent); }
+@media (max-width: 860px) {
+  .accounts-page .team-permissions, .accounts-page .team-permissions tbody { display: block; }
+  .accounts-page .team-permissions thead { display: none; }
+  .accounts-page .team-permissions tr { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); }
+  .accounts-page .team-permissions td { padding: 2px 10px; }
+  .accounts-page .team-permissions td:first-child { grid-column: 1/-1; padding-block: 12px; max-width: none; }
+  .accounts-page .team-grant { justify-content: space-between; gap: 6px; }
+  .accounts-page .team-grant span { display: inline; }
+}

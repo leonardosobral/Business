@@ -1,0 +1,18 @@
+<cfscript>
+businessAccountsTablesReady=true;
+businessMedicalAccessTableReady=true;
+businessAccountRegistrationTableReady=true;
+businessAccountContextCsrf=repeatString('A',64);
+businessAccountsCanAdminAll=!!val(url.globalAdmin ?: 0);
+businessAccountsSimulationActive=!!val(url.simulation ?: 0);
+businessAccountsScopedAccountIds=url.scope ?: '1';
+businessAccountsCanReviewExistingRequests=!!val(url.review ?: 1);
+businessCurrentAccountRole='OWNER';
+accountsRegistrationSaveErrorMessage='';
+accountsMedicalAccessErrorMessage='';
+request.businessIdentity={id:val(url.actor ?: 1)};
+qPerfil=queryNew('id','Integer',[[url.profile ?: request.businessIdentity.id]]);
+if(structKeyExists(url,'delegated'))request.businessAccessContext={accessMode='DELEGATED',actorId=request.businessIdentity.id};
+</cfscript>
+<cfinclude template="access_review.cfm"/>
+<cfoutput>#accountsRegistrationSaveErrorMessage##accountsMedicalAccessErrorMessage#</cfoutput>

@@ -24,131 +24,31 @@
     </cfif>
 </cfif>
 
-<style>
-  .business-account-modal .modal-content {
-    background: linear-gradient(145deg, #292929, #1d1d1d);
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 1.15rem;
-    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, .42);
-  }
+<link rel="stylesheet" href="/assets/css/runpro-account-picker.css?v=20261206-3">
+<script src="/assets/js/runpro-account-picker.js?v=20261206" defer></script>
 
-  .business-account-modal .modal-header,
-  .business-account-modal .modal-footer {
-    border-color: rgba(255, 255, 255, .08);
-  }
-
-  .business-account-modal-grid {
-    display: grid;
-    gap: .8rem;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .business-account-option {
-    height: 100%;
-    margin: 0;
-  }
-
-  .business-account-option-button {
-    align-items: center;
-    background: rgba(255, 255, 255, .035);
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: .9rem;
-    color: inherit;
-    display: flex;
-    gap: .85rem;
-    min-height: 5.25rem;
-    padding: 1rem;
-    text-align: left;
-    transition: border-color .16s ease, background-color .16s ease, transform .16s ease;
-    width: 100%;
-  }
-
-  .business-account-option-button:hover,
-  .business-account-option-button:focus-visible {
-    background: rgba(250, 177, 32, .08);
-    border-color: #fab120;
-    color: inherit;
-    outline: 0;
-    transform: translateY(-1px);
-  }
-
-  .business-account-option-button.is-active {
-    background: rgba(250, 177, 32, .12);
-    border-color: rgba(250, 177, 32, .75);
-  }
-
-  .business-account-option-button:disabled {
-    cursor: not-allowed;
-    opacity: .48;
-    transform: none;
-  }
-
-  .business-account-option-icon {
-    align-items: center;
-    background: #fab120;
-    border-radius: .75rem;
-    color: #202020;
-    display: inline-flex;
-    flex: 0 0 2.75rem;
-    font-size: 1rem;
-    height: 2.75rem;
-    justify-content: center;
-  }
-
-  .business-account-option-copy {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .business-account-option-logo {
-    background: #fff;
-    border-radius: .75rem;
-    box-sizing: border-box;
-    flex: none;
-    height: 2.75rem;
-    object-fit: contain;
-    padding: .2rem;
-    width: 2.75rem;
-  }
-
-  .business-account-option-name {
-    display: block;
-    font-size: .95rem;
-    font-weight: 700;
-    line-height: 1.25;
-  }
-
-  .business-account-option-meta {
-    color: rgba(255, 255, 255, .58);
-    display: block;
-    font-size: .75rem;
-    margin-top: .3rem;
-  }
-
-  @media (max-width: 575.98px) {
-    .business-account-modal-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .business-account-modal .modal-dialog {
-      margin: .75rem;
-    }
-  }
-</style>
-
-<div class="modal fade business-account-modal" id="businessAccountContextModal" tabindex="-1" aria-labelledby="businessAccountContextModalLabel" aria-hidden="true" <cfif VARIABLES.businessAccountModalRequired>data-mdb-backdrop="static" data-mdb-keyboard="false"</cfif>>
+<div data-account-picker class="modal fade business-account-modal runpro-picker" id="businessAccountContextModal" tabindex="-1" aria-labelledby="businessAccountContextModalLabel" aria-hidden="true" <cfif VARIABLES.businessAccountModalRequired>data-mdb-backdrop="static" data-mdb-keyboard="false"</cfif>>
   <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
     <div class="modal-content">
-      <div class="modal-header">
+      <div class="modal-header picker-intro">
         <div>
-          <h5 class="modal-title mb-1" id="businessAccountContextModalLabel">Escolha uma conta</h5>
-          <p class="text-muted small mb-0">Selecione o ambiente de trabalho que deseja utilizar agora.</p>
+          <img src="/lib/images/runpro.svg" alt="RunPro" width="100" height="29">
+          <h2 class="modal-title" id="businessAccountContextModalLabel"><cfif VARIABLES.businessAccountModalRequired>Escolha uma conta<cfelse>Trocar conta</cfif></h2>
         </div>
         <cfif NOT VARIABLES.businessAccountModalRequired>
-          <button type="button" class="btn-close" data-mdb-ripple-init data-mdb-dismiss="modal" aria-label="Fechar"></button>
+          <button type="button" class="btn-close" data-mdb-dismiss="modal" aria-label="Fechar">×</button>
         </cfif>
       </div>
       <div class="modal-body">
+        <div class="picker-tools">
+            <div class="picker-search" data-picker-search hidden>
+                <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+                <input type="search" aria-label="Buscar conta ou perfil" placeholder="Buscar conta ou perfil" autocomplete="off" spellcheck="false">
+                <button type="button" data-picker-clear aria-label="Limpar busca" hidden>×</button>
+            </div>
+            <span data-picker-count aria-live="polite" aria-atomic="true"></span>
+        </div>
+        <p class="picker-message" data-picker-empty hidden>Nenhum acesso encontrado. Tente outro nome ou perfil.</p>
         <div class="business-account-modal-grid">
           <cfif isDefined("VARIABLES.businessRealIsAdmin") AND VARIABLES.businessRealIsAdmin AND NOT VARIABLES.businessAccountModalRequired>
             <form class="business-account-option" method="post" action="/selecionar-conta/">
@@ -157,10 +57,11 @@
               <input type="hidden" name="business_account_context_id" value="all"/>
               <input type="hidden" name="business_account_context_redirect" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#</cfoutput>"/>
               <button class="business-account-option-button <cfif NOT VARIABLES.businessAccountSimulationActive>is-active</cfif>" type="submit">
-                <span class="business-account-option-icon"><i class="fa-solid fa-layer-group"></i></span>
+                <span class="business-account-option-icon picker-mark" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
                 <span class="business-account-option-copy">
                   <span class="business-account-option-name">Todas as contas</span>
                   <span class="business-account-option-meta">Visão geral administrativa</span>
+                  <cfif NOT VARIABLES.businessAccountSimulationActive><span class="picker-current">Em uso</span></cfif>
                 </span>
               </button>
             </form>
@@ -177,14 +78,15 @@
                 <input type="hidden" name="business_account_context_id" value="#qBusinessAccountContextOptions.id_conta#"/>
                 <input type="hidden" name="business_account_context_redirect" value="#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#"/>
                 <button class="business-account-option-button <cfif VARIABLES.businessAccountOptionActive>is-active</cfif>" type="submit" <cfif NOT VARIABLES.businessAccountOptionEnabled>disabled</cfif>>
-                  <cfif len(VARIABLES.businessAccountOptionLogo)>
-                    <img class="business-account-option-logo" src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
-                  <cfelse>
-                    <span class="business-account-option-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
-                  </cfif>
+                  <span class="business-account-option-icon picker-mark" aria-hidden="true">
+                    <cfif len(VARIABLES.businessAccountOptionLogo)>
+                      <img src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                    <cfelse><i class="fa-solid fa-building"></i></cfif>
+                  </span>
                   <span class="business-account-option-copy">
                     <span class="business-account-option-name">#encodeForHTML(qBusinessAccountContextOptions.nome_conta)#</span>
-                    <span class="business-account-option-meta"><cfif VARIABLES.businessAccountOptionActive>Conta em uso<cfelse>#encodeForHTML(qBusinessAccountContextOptions.status)#</cfif></span>
+                    <span class="business-account-option-meta"><cfif VARIABLES.businessAccountOptionEnabled>Simulação interna<cfelse>Indisponível · #encodeForHTML(qBusinessAccountContextOptions.status)#</cfif></span>
+                    <cfif VARIABLES.businessAccountOptionActive><span class="picker-current">Em uso</span></cfif>
                   </span>
                 </button>
               </form>
@@ -195,7 +97,7 @@
               <cfset VARIABLES.businessAccountOptionActive = len(trim(VARIABLES.businessActiveAccountId)) AND VARIABLES.businessActiveAccountId EQ qBusinessAccountContextAccounts.id_conta/>
               <cfset VARIABLES.businessAccountOptionRole = qBusinessAccountContextAccounts.papel/>
               <cfswitch expression="#qBusinessAccountContextAccounts.papel#">
-                <cfcase value="OWNER"><cfset VARIABLES.businessAccountOptionRole = "Dono"/></cfcase>
+                <cfcase value="OWNER"><cfset VARIABLES.businessAccountOptionRole = "Titular"/></cfcase>
                 <cfcase value="ADMIN"><cfset VARIABLES.businessAccountOptionRole = "Administrador"/></cfcase>
                 <cfcase value="OPERADOR"><cfset VARIABLES.businessAccountOptionRole = "Operador"/></cfcase>
                 <cfcase value="MEDICO"><cfset VARIABLES.businessAccountOptionRole = "Médico"/></cfcase>
@@ -207,18 +109,21 @@
                 <input type="hidden" name="business_account_context_id" value="#qBusinessAccountContextAccounts.id_conta#"/>
                 <input type="hidden" name="business_account_context_redirect" value="#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#"/>
                 <button class="business-account-option-button <cfif VARIABLES.businessAccountOptionActive>is-active</cfif>" type="submit">
-                  <cfif len(VARIABLES.businessAccountOptionLogo)>
-                    <img class="business-account-option-logo" src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
-                  <cfelse>
-                    <span class="business-account-option-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
-                  </cfif>
+                  <span class="business-account-option-icon picker-mark" aria-hidden="true">
+                    <cfif len(VARIABLES.businessAccountOptionLogo)>
+                      <img src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                    <cfelse><i class="fa-solid fa-building"></i></cfif>
+                  </span>
                   <span class="business-account-option-copy">
                     <span class="business-account-option-name">#encodeForHTML(qBusinessAccountContextAccounts.nome_conta)#</span>
-                    <span class="business-account-option-meta"><cfif VARIABLES.businessAccountOptionActive>Conta em uso<cfelse>#encodeForHTML(VARIABLES.businessAccountOptionRole)#</cfif></span>
+                    <span class="business-account-option-meta">#encodeForHTML(VARIABLES.businessAccountOptionRole)#</span>
+                    <cfif VARIABLES.businessAccountOptionActive><span class="picker-current">Em uso</span></cfif>
                   </span>
                 </button>
               </form>
             </cfoutput>
+          <cfelse>
+            <p class="picker-message">Nenhuma conta está disponível para este usuário.<cfif VARIABLES.businessAccountModalRequired> <a href="/logout.cfm">Sair</a></cfif></p>
           </cfif>
         </div>
       </div>
@@ -245,6 +150,9 @@
 
     document.querySelectorAll('[data-business-account-modal-open]').forEach(function (button) {
       button.addEventListener('click', function () {
+        modalElement.addEventListener('hidden.mdb.modal', function () {
+          button.focus({preventScroll: true});
+        }, {once: true});
         modal.show();
       });
     });

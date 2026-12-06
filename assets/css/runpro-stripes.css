@@ -1,0 +1,44 @@
+/* RunPro background motif. Use .runpro-stripes on new headers. */
+.runpro-stripes,
+.runpro-picker .picker-intro,
+.accounts-page :is(.accounts-client-hero, .business-page-header, .accounts-detail-modal .accounts-management-header) {
+    position: relative;
+    isolation: isolate;
+}
+.runpro-stripes::before,
+.hero:where(#inicio, .cadastro-main, .delegated-context)::after,
+.business-account-dashboard .account-hero::before,
+.business-global-dashboard .admin-suite-header::before,
+.pending-workspace-header::before,
+.runpro-picker .picker-intro::before,
+.accounts-page :is(.accounts-client-hero, .business-page-header, .accounts-detail-modal .accounts-management-header)::before {
+    --stripe-width: 15px;
+    --half-gap: 7px;
+    --inner-left: calc(50% - var(--half-gap));
+    --inner-right: calc(50% + var(--half-gap));
+    --outer-left: calc(var(--inner-left) - var(--stripe-width));
+    --outer-right: calc(var(--inner-right) + var(--stripe-width));
+    --stripe-color: var(--business-accent, var(--rh-yellow, #f4b120));
+
+    content: "";
+    position: absolute;
+    inset: 0 0 auto auto;
+    z-index: -1;
+    pointer-events: none;
+    /* Limit the height on narrow, tall panels so neither diagonal hits a side. */
+    width: min(100%, max(44%, 180px));
+    aspect-ratio: 1 / 2;
+    height: auto;
+    max-height: 100%;
+    opacity: .14;
+    background: linear-gradient(106deg,
+        transparent var(--outer-left),
+        var(--stripe-color) var(--outer-left) var(--inner-left),
+        transparent var(--inner-left) var(--inner-right),
+        var(--stripe-color) var(--inner-right) var(--outer-right),
+        transparent var(--outer-right));
+}
+.runpro-picker .picker-intro::before,
+.accounts-page :is(.accounts-client-hero, .business-page-header, .accounts-detail-modal .accounts-management-header)::before {
+    opacity: .10;
+}

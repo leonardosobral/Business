@@ -1,0 +1,30 @@
+DROP TABLE IF EXISTS tb_conta_usuarios, tb_usuarios, tb_contas;
+DROP TYPE IF EXISTS papel_usuario_conta, status_usuario_conta, status_conta;
+
+CREATE_TYPES
+
+CREATE TABLE tb_usuarios (
+    id serial PRIMARY KEY,
+    name varchar(256) NOT NULL,
+    email varchar(256) NOT NULL UNIQUE,
+    password text,
+    verification_key varchar(250),
+    is_email_verified boolean DEFAULT false,
+    is_admin boolean DEFAULT false,
+    is_partner boolean DEFAULT false,
+    optin_usuario boolean DEFAULT false,
+    fonte_lead varchar(32),
+    data_alteracao timestamp DEFAULT now(),
+    data_criacao timestamp DEFAULT now()
+);
+CREATE TABLE tb_contas (id_conta bigint PRIMARY KEY, status status_conta, nome_conta varchar(255));
+
+CREATE_MEMBERSHIP
+
+INSERT INTO tb_usuarios(name,email,is_admin)
+SELECT 'Person '||num,'person'||num||'@example.test',num=9 FROM generate_series(1,12) num ORDER BY num;
+
+INSERT INTO tb_contas VALUES (1,'ATIVA','Conta Um'),(2,'ATIVA','Conta Dois'),(3,'SUSPENSA','Conta Três');
+INSERT INTO tb_conta_usuarios(id_conta,id_usuario,papel,status)
+VALUES (1,1,'OWNER','ATIVO'), (1,2,'ADMIN','ATIVO'), (1,3,'OPERADOR','ATIVO'),
+       (1,4,'ADMIN','BLOQUEADO'), (2,3,'MEDICO','ATIVO'), (2,5,'ADMIN','ATIVO'), (3,2,'ADMIN','ATIVO');

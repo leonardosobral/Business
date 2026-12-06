@@ -1,0 +1,28 @@
+CREATE SCHEMA ads;
+CREATE TABLE tb_usuarios (
+    id serial PRIMARY KEY, name varchar(256) NOT NULL, email varchar(256) NOT NULL UNIQUE,
+    password text, verification_key varchar(250), is_email_verified boolean DEFAULT false,
+    is_admin boolean DEFAULT false, is_partner boolean DEFAULT false,
+    telefone_usuario text, cidade text, estado text, optin_usuario boolean DEFAULT false,
+    fonte_lead varchar(32), data_alteracao timestamp DEFAULT now(), data_criacao timestamp DEFAULT now()
+);
+CREATE TABLE tb_evento_corridas (id_evento integer PRIMARY KEY, nome_evento text);
+CREATE TABLE ads.tb_ad_vouchers (id_ad_voucher serial PRIMARY KEY);
+CREATE TABLE tb_notifica (id serial PRIMARY KEY, id_usuario integer, data_publicacao timestamp,
+    data_expiracao timestamp, conteudo_notifica text, link text, icone text);
+CREATE TABLE effects (id serial PRIMARY KEY, action text, target bigint, actor int);
+
+CREATE_SCHEMA
+ALTER TABLE tb_conta_cadastro_solicitacoes ADD COLUMN origem_gestora_id bigint;
+CREATE FUNCTION ads.apply_voucher_reservation(bigint,int) RETURNS int LANGUAGE SQL AS
+$$ INSERT INTO effects(action,target,actor) VALUES ('apply',$1,$2) RETURNING id $$;
+CREATE FUNCTION ads.release_voucher_reservation(bigint,int,text) RETURNS int LANGUAGE SQL AS
+$$ INSERT INTO effects(action,target,actor) VALUES ('release',$1,$2) RETURNING id $$;
+CREATE FUNCTION ads.refresh_campaign_review_prerequisites(bigint,int,int) RETURNS int LANGUAGE SQL AS
+$$ INSERT INTO effects(action,target,actor) VALUES ('refresh',$1,$3) RETURNING id $$;
+CREATE FUNCTION ads.cancel_open_campaign_reviews(bigint,int,text) RETURNS int LANGUAGE SQL AS
+$$ INSERT INTO effects(action,target,actor) VALUES ('cancel',$1,$2) RETURNING id $$;
+CREATE TABLE tb_percursos(id_conta_responsavel bigint);
+CREATE TABLE tb_conta_evento_solicitacoes(id_conta bigint);
+CREATE FUNCTION ads.reassign_pending_account_data(bigint,bigint,bigint,int) RETURNS jsonb LANGUAGE SQL AS
+$$ INSERT INTO public.effects(action,target,actor) VALUES ('reassign',$3,$4) RETURNING '{}'::jsonb $$;
