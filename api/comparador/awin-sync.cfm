@@ -14,5 +14,8 @@ try {
  try {feedResult=new services.ComparadorAwinFeedService().synchronizeScheduled(new services.ComparadorAwinService().refreshScheduled());}catch(any feedError){feedResult={status='failed'};}
  if(listFind('failed,partial',feedResult.status))cfheader(statuscode=503);
  writeOutput(serializeJSON({success=!listFind('failed,partial',feedResult.status),status=listFind('failed,partial',feedResult.status)?'feed_incomplete':'ok',offers=result.offers,campaigns=result.campaigns,pending=result.pending,outsideCatalog=result.outsideCatalog,newReviewCount=result.newReviewCount,newReviewCampaignIds=result.newReviewCampaignIds,new_items=result.newReviewCount,feed=feedResult}));
+}catch(Comparador.Awin e){
+ cfheader(statuscode=503);
+ writeOutput(serializeJSON({success=false,status='sync_failed',message='A sincronização falhou. A publicação anterior foi preservada.',detail=e.message}));
 }catch(any e){cfheader(statuscode=503);writeOutput('{"success":false,"status":"sync_failed","message":"A sincronização falhou. A publicação anterior foi preservada."}');}
 </cfscript>

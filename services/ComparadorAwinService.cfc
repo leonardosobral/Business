@@ -85,13 +85,19 @@ component output="false" {
         if(status!=200 OR !structKeyExists(response,'fileContent') OR !isJSON(response.fileContent)) unavailable();
         return deserializeJSON(response.fileContent);
     }
-    private struct function readSnapshot() {
-        if(!fileExists(variables.snapshotFile)) return {programmes=[],promotions=[],updatedAt='',publisherId='',actorId=0};
+    private struct function readSnapshot(boolean recovering=false) {
+        var empty={programmes=[],promotions=[],updatedAt='',publisherId='',actorId=0};
+        if(!fileExists(variables.snapshotFile)) return empty;
+        var content=fileRead(variables.snapshotFile,'utf-8');
         try {
-            var snapshot=deserializeJSON(fileRead(variables.snapshotFile,'utf-8'));
+            var snapshot=deserializeJSON(content);
             if(!isStruct(snapshot) OR !structKeyExists(snapshot,'programmes') OR !isArray(snapshot.programmes) OR !structKeyExists(snapshot,'promotions') OR !isArray(snapshot.promotions) OR !structKeyExists(snapshot,'publisherId') OR !structKeyExists(snapshot,'updatedAt')) unavailable();
+            epoch(snapshot.updatedAt);
             return snapshot;
-        } catch(any e){unavailable('O histórico local da Awin precisa ser atualizado.');}
+        } catch(any e) {
+            if(recovering) return empty;
+            unavailable('O histórico local da Awin precisa ser atualizado.');
+        }
     }
     public struct function dashboard(required struct context) {
         variables.guard.authorize(context);return currentData();
@@ -122,8 +128,12 @@ component output="false" {
     private void function refreshData(required numeric actorId) {
         var settings=config();
         lock name='business-comparador-awin-' & hash(variables.snapshotFile) type='exclusive' timeout=5 {
-            var old=readSnapshot();
-            if(len(old.updatedAt) AND createObject('java','java.lang.System').currentTimeMillis()-epoch(old.updatedAt)<60000) return;
+            // A corrupt cache must not prevent a full refresh. Leave it in place until a valid replacement is ready.
+            var old=readSnapshot(true);
+            if(len(old.updatedAt) AND compare(old.publisherId & '',settings.publisherId & '') EQ 0) {
+                var age=createObject('java','java.lang.System').currentTimeMillis()-epoch(old.updatedAt);
+                if(age>=0 AND age<60000) return;
+            }
             var programmes=requestApi(settings,'/publishers/' & settings.publisherId & '/programmes?relationship=joined');
             if(!isArray(programmes)) unavailable();
             var joined={};for(var programme in programmes) if(isStruct(programme) AND compareNoCase(text(programme,'status'),'Active')==0) joined[text(programme,'id')]={name=text(programme,'name'),logoUrl=programmeLogo(text(programme,'logoUrl'),text(programme,'id'))};
@@ -149,7 +159,9 @@ component output="false" {
             var snapshot={publisherId=settings.publisherId,updatedAt=createObject('java','java.time.Instant').now().toString(),actorId=actorId,programmes=programmes,promotions=promotions};
             var temporary=variables.snapshotFile & '.' & createUUID();
             try {
-                fileWrite(temporary,serializeJSON(snapshot),'utf-8');fileSetAccessMode(temporary,'600');
+                var serialized=serializeJSON(snapshot);
+                fileWrite(temporary,serialized,'utf-8');fileSetAccessMode(temporary,'600');
+                if(compare(trim(fileRead(temporary,'utf-8')),serialized) NEQ 0) unavailable('A gravação do cache Awin ficou incompleta.');
                 // Same filesystem: readers see the previous complete snapshot or the new one.
                 if(!createObject('java','java.io.File').init(temporary).renameTo(createObject('java','java.io.File').init(variables.snapshotFile))) unavailable();
             } finally {if(fileExists(temporary)) fileDelete(temporary);}
