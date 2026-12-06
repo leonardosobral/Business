@@ -1,0 +1,179 @@
+/* MDB manages the drawer position, scrolling and backdrop. */
+#main-sidenav {
+    --menu-accent: var(--business-accent, #f4b120);
+    --menu-line: var(--business-ui-border-strong, #444);
+    --menu-muted: var(--business-muted, #bdbdbd);
+    --menu-hover: var(--business-panel, #262626);
+    --brand-height: var(--business-navbar-height, 64px);
+    background: #101010;
+    border-right: 1px solid var(--menu-line);
+    color: #eee;
+    color-scheme: dark;
+    font-family: RunProBody, Arial, sans-serif;
+    overscroll-behavior: contain;
+    scroll-padding-top: calc(var(--brand-height) + 6px);
+}
+#main-sidenav .business-sidenav-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    min-height: var(--brand-height);
+    border-bottom: 1px solid var(--menu-line);
+    background: #101010;
+}
+#main-sidenav .business-sidenav-logo {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+}
+#main-sidenav .business-sidenav-logo img { display: block; width: 142px; height: auto; }
+#main-sidenav .business-sidenav-close {
+    display: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    color: white;
+    font: 1.6rem/1 Arial, sans-serif;
+}
+#main-sidenav .business-sidenav-close:hover { background: var(--menu-hover); }
+#main-sidenav .sidenav-menu { padding: 10px 9px max(22px, env(safe-area-inset-bottom)) !important; }
+#main-sidenav .sidenav-item.pt-3 { padding-top: 6px !important; }
+#main-sidenav .sidenav-link {
+    min-height: 36px;
+    height: auto;
+    border-radius: 4px;
+    color: #eee;
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.32;
+    padding: 8px 10px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+#main-sidenav .sidenav-link i {
+    flex: none;
+    font-size: .88rem;
+    color: var(--menu-muted);
+    margin-right: .55rem !important;
+}
+#main-sidenav .sidenav-link .fa-lock { margin-right: 0 !important; }
+#main-sidenav :is(a,summary).sidenav-link:is(:hover,:focus) {
+    color: white;
+    background: var(--menu-hover);
+}
+#main-sidenav .sidenav-link:is(.link-warning,[aria-current=page]) {
+    color: var(--menu-accent) !important;
+    background: #f4b12018;
+    box-shadow: inset 3px 0 var(--menu-accent);
+    font-weight: 800;
+}
+#main-sidenav .sidenav-link:is(.link-warning,[aria-current=page],:hover,:focus) i { color: inherit; }
+#main-sidenav .sidenav-link[aria-disabled=true] {
+    color: var(--menu-muted) !important;
+    cursor: default;
+    background: transparent;
+}
+#main-sidenav #business-sidenav-pending-fronts {
+    background: var(--menu-accent) !important;
+    color: #101010 !important;
+    margin-left: auto !important;
+}
+#main-sidenav :is(a,summary,button):focus-visible {
+    outline: 2px solid var(--menu-accent);
+    outline-offset: -2px;
+}
+
+#main-sidenav :is(.sidenav-subheading,.business-sidenav-section-toggle) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 0;
+    border-top: 1px solid var(--menu-line);
+    background: transparent;
+    color: #ddd;
+    font: 800 .96rem/1.16 RunProDisplay, Arial, sans-serif;
+    letter-spacing: .035em;
+    text-align: left;
+    text-transform: uppercase;
+}
+#main-sidenav .business-sidenav-section-toggle:is(:hover,[aria-expanded=true]) { color: var(--menu-accent); }
+#main-sidenav .business-sidenav-section-icon { font-size: .66rem; }
+#main-sidenav [aria-expanded=false] .business-sidenav-section-icon { transform: rotate(-90deg); }
+#main-sidenav .business-sidenav-subgroup-label {
+    color: var(--menu-muted);
+    font-size: .71rem;
+    font-weight: 700;
+    padding: 10px 8px 4px 10px;
+}
+#main-sidenav [data-business-submenu] summary { display: flex; cursor: pointer; list-style: none; }
+#main-sidenav [data-business-submenu] summary::-webkit-details-marker { display: none; }
+#main-sidenav [data-business-submenu] summary::after {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-right: 2px solid;
+    border-bottom: 2px solid;
+    margin-left: auto;
+    transform: rotate(-45deg);
+}
+#main-sidenav [data-business-submenu][open] summary::after { transform: rotate(45deg); }
+#main-sidenav .business-sidenav-submenu { margin: 0 0 6px 18px; padding-left: 6px; border-left: 1px solid var(--menu-line); }
+#main-sidenav .business-sidenav-submenu .sidenav-link { font-size: .81rem; }
+
+#main-sidenav .business-sidenav-search-item { margin: 3px 0 10px; }
+#main-sidenav .business-sidenav-search {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 10px;
+    border: 1px solid #707070;
+    border-radius: 5px;
+    background: var(--business-field, #1f1f1f);
+    color: var(--menu-muted);
+    font-size: .82rem;
+}
+#main-sidenav .business-sidenav-search:focus-within {
+    border-color: var(--menu-accent);
+    box-shadow: 0 0 0 1px var(--menu-accent);
+}
+#main-sidenav .business-sidenav-search input {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    outline: 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    color: white;
+    font: inherit;
+}
+#main-sidenav .business-sidenav-search input::placeholder { color: var(--menu-muted); opacity: 1; }
+#main-sidenav .business-sidenav-search kbd { background: #383838; color: #ddd; font: 700 .71rem/1.4 Arial,sans-serif; padding: 2px 4px; }
+#main-sidenav .business-sidenav-search-empty { color: var(--menu-muted); padding: 10px; font-size: .84rem; }
+#main-sidenav :is(.business-sidenav-search-hidden,.business-sidenav-section-collapsed) { display: none !important; }
+
+@media (max-width: 1199.98px) {
+    #main-sidenav { --brand-height: 60px; height: 100dvh; }
+    #main-sidenav .business-sidenav-brand { justify-content: space-between; padding: 0 8px 0 14px; }
+    #main-sidenav .business-sidenav-logo img { width: 124px; }
+    #main-sidenav .business-sidenav-close { display: block; }
+    #main-sidenav :is(.sidenav-link,.business-sidenav-section-toggle) { min-height: 44px; }
+    #main-sidenav .business-sidenav-search input { min-height: 44px; font-size: 1rem; }
+    #main-sidenav .business-sidenav-search kbd { display: none; }
+}
+
+@font-face {
+    font-family: RunProDisplay;
+    src: url("../fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}

@@ -1,0 +1,21 @@
+.pending-status-workspace { flex: 1; max-width: 1120px; padding-block: clamp(22px,3vw,42px); }
+.business-pending-page .actions { margin-top: 32px; }
+.business-pending-card { text-align: left; }
+.business-pending-detail {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1.4fr);
+    margin: 22px 0 0;
+}
+.business-pending-detail > div { border-top: 1px solid var(--line); padding: 15px 0; }
+.business-pending-detail > div:last-child { padding-bottom: 0; }
+.business-pending-detail .pending-wide { grid-column: 1 / -1; }
+.business-pending-detail dt { color: var(--soft); font-size: .83rem; }
+.business-pending-detail dd { margin: 3px 0 0; font-weight: 700; }
+.business-pending-detail .pending-email { color: var(--soft); font-weight: 500; font-size: .9rem; }
+
+@media (max-width: 640px) {
+    .business-pending-page .actions { margin-top: 18px; }
+    .business-pending-detail { margin-top: 16px; }
+    .business-pending-detail > div { padding: 11px 0; }
+    .business-pending-detail dd { font-size: .94rem; }
+}

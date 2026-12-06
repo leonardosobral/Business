@@ -1,0 +1,127 @@
+@import url("runpro-stripes.css?v=20261206-1");
+
+/* Also rendered inside the signed-in Business shell. Keep all rules local. */
+@font-face {
+    font-family: RunProDisplay;
+    src: url("../fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: RunProBody;
+    src: url("../fonts/runpro-public/body.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+.pending-workspace {
+    --accent: var(--business-accent);
+    --border: var(--business-ui-border-strong);
+    --pad: clamp(20px,3vw,38px);
+    color: #fafafa;
+    font: 500 1rem/1.55 RunProBody, Arial, sans-serif;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #191919;
+    overflow-wrap: anywhere;
+}
+.pending-workspace :is(h1,h2) {
+    font: 800 1.65rem/1.06 RunProDisplay, Impact, sans-serif;
+    color: #fafafa;
+    margin: 0;
+    letter-spacing: -.01em;
+    text-transform: uppercase;
+}
+.pending-workspace p { margin: 0; color: var(--business-muted); }
+.pending-workspace strong { color: white; font-weight: 800; }
+.pending-workspace a { color: var(--accent); text-decoration: none; font-weight: 750; }
+.pending-workspace a:hover { text-decoration: underline; }
+.pending-workspace :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.pending-workspace-header {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(240px,32%);
+    align-items: start;
+    gap: var(--pad);
+    padding: var(--pad);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 11px 11px 0 0;
+    background: linear-gradient(90deg,#0c0c0c 30%,transparent),
+        linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/64px 64px,
+        linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/64px 64px,
+        radial-gradient(ellipse at 80% 70%,#f4b1201c,transparent 68%) #101010;
+}
+.pending-workspace-status {
+    display: flex; align-items: center; gap: 10px;
+    color: var(--accent); font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .12em;
+}
+.pending-workspace-status::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.pending-workspace .pending-workspace-title { margin: 12px 0 16px; font-size: clamp(2.4rem,4.5vw,4.2rem); line-height: .98; letter-spacing: -.02em; }
+.pending-workspace-title em { color: var(--accent); font-style: normal; }
+.pending-workspace-lead { max-width: 550px; }
+.pending-receipt {
+    padding: 18px 22px 12px;
+    background: #1d1d1d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: .85rem;
+}
+.pending-received { color: #8be1b2; font-weight: 700; }
+.pending-receipt > strong { display: block; font-size: 1rem; margin: 4px 0; }
+.pending-receipt details { border: 0; }
+.pending-receipt summary, .pending-refresh {
+    display: flex; align-items: center; gap: 12px; min-height: 40px;
+    font-weight: 700; padding: 6px 0; cursor: pointer;
+}
+.pending-receipt summary { justify-content: space-between; list-style: none; border-bottom: 1px solid var(--border); }
+.pending-receipt summary::-webkit-details-marker { display: none; }
+.pending-receipt summary::after { content: "+"; color: var(--accent); font-size: 1.25rem; }
+.pending-receipt details[open] summary::after { content: "−"; }
+.pending-receipt dl { margin: 12px 0; }
+.pending-receipt dt { color: var(--business-muted); font-weight: 500; }
+.pending-receipt dd { font-weight: 700; margin: 2px 0 10px; }
+.pending-refresh span { font: 1.25rem Arial,sans-serif; }
+.pending-workspace-step {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 44px minmax(0,1fr) 216px;
+    gap: 20px;
+    padding: 22px var(--pad);
+    border-top: 1px solid var(--border);
+}
+.pending-icon {
+    display: block; width: 44px; padding: 10px; border-radius: 7px; background: var(--business-panel);
+    fill: none; stroke: var(--accent); stroke-width: 1.65; stroke-linejoin: round;
+}
+.is-locked .pending-icon { stroke: var(--business-muted); }
+.pending-step-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+.pending-workspace-step p, .pending-wait p { margin-top: 8px; font-size: .94rem; }
+.pending-state { padding: 3px 9px; background: #303030; color: #ddd; border-radius: 4px; font-size: .77rem; font-weight: 700; }
+.pending-state.is-next { background: #f4b12016; color: var(--accent); }
+.pending-state.is-approved { background: #62ce9516; color: #8be1b2; }
+.pending-review-reason { display: block; margin-top: 8px; padding-left: 12px; border-left: 2px solid var(--accent); color: white; }
+.pending-workspace .pending-action {
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    min-height: 46px; padding: 10px 14px; border: 1px solid #6c6c6c;
+    border-radius: 4px; font-size: .87rem; color: white;
+}
+.pending-action span { font: 1.15rem Arial,sans-serif; }
+.pending-workspace .pending-action:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+.pending-workspace .is-primary { color: #101010; background: var(--accent); border-color: var(--accent); }
+.pending-workspace .is-primary:hover { background: #ffd069; color: #101010; }
+.pending-workspace-footnote, .pending-wait { padding: 20px var(--pad); border-top: 1px solid var(--border); }
+.pending-workspace-footnote { font-size: .85rem; }
+@media (max-width: 900px) {
+    .pending-workspace-step { grid-template-columns: minmax(0,1fr) 216px; }
+    .pending-icon { display: none; }
+}
+@media (max-width: 700px) {
+    .pending-workspace { --pad: 18px; }
+    .pending-workspace-header, .pending-workspace-step { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    .pending-workspace .pending-workspace-title { font-size: clamp(1.95rem,10vw,3rem); margin: 10px 0; }
+    .pending-workspace-lead { font-size: .94rem; }
+    .pending-receipt { padding: 12px 14px 6px; }
+    .pending-workspace-step { padding-block: 18px; }
+    .pending-workspace h2 { font-size: 1.48rem; }
+    .pending-step-heading { gap: 8px; }
+}

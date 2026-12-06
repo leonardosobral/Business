@@ -169,8 +169,11 @@ function testReviewAdapterGuardsAndBypass(){
  structDelete(request,'businessAccessContext');variables.accountRegistrationErrors=[];form.business_account_access_csrf='wrong';
  include '../../../administracao/contas/includes/delegation_backend.cfm';
  assertEqual(arrayLen(variables.accountRegistrationErrors)>0,true,'adapter checks csrf');
- var source=fileRead(getDirectoryFromPath(getCurrentTemplatePath()) & '../../../administracao/contas/includes/backend.cfm');
- assertContains(source,'NOT VARIABLES.accountRegistrationDelegationHandled','legacy branch explicitly excludes agency');
+ var source=fileRead(getDirectoryFromPath(getCurrentTemplatePath()) & '../../../administracao/contas/includes/registration_review.cfm');
+ var agencyAt=find('<cfif VARIABLES.accountRegistrationDelegationHandled>',source);
+ var legacyAt=find('<cftransaction>',source);
+ assertEqual(agencyAt>0 && legacyAt>agencyAt,true,'agency branch precedes legacy transaction');
+ assertContains(mid(source,agencyAt,legacyAt-agencyAt),'<cfexit method="exittemplate"/>','handled registration exits before legacy review');
 }
 function assertOwnerTokenDenied(required struct row,required string token,required string label){
  assertThrowsType(function(){service.inspectInvite(recipient,token);},'BusinessDelegation.Conflict',label & ' inspection');

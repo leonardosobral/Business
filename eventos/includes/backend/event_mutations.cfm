@@ -52,6 +52,10 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
     <cfset arguments.state.inscricaoBasicSchemaReady = new services.EventRegistrationAvailabilityService().isSchemaReady()/>
 
     <cfscript>
+        local.saveRegistrationLinks=structKeyExists(FORM,"urls_inscricao_adicionais");
+        if (local.saveRegistrationLinks) {
+            local.registrationLinks=serializeJSON(new services.EventRegistrationLinks().parseAdditional(FORM.urls_inscricao_adicionais,FORM.url_inscricao));
+        }
         local.locationCurrent={};
         if(val(FORM.id_evento) GT 0){
             local.locationRows=queryExecute("SELECT pais,localizacoes,endereco,coordenadas FROM tb_evento_corridas WHERE id_evento=:id FOR UPDATE",{id={value=FORM.id_evento,cfsqltype="cf_sql_integer"}},{datasource=arguments.fresh.datasource});
@@ -75,7 +79,8 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
         <cfquery name="arguments.state.qInsert" datasource="#arguments.fresh.datasource#">
             INSERT INTO tb_evento_corridas
             (nome_evento, cidade, cod_cidade, estado, pais, localizacoes, data_inicial, data_final, tag,
-                tipo_corrida, endereco, coordenadas, url_inscricao, url_hotsite)
+                tipo_corrida, endereco, coordenadas, url_inscricao, url_hotsite
+                <cfif local.saveRegistrationLinks>, urls_inscricao_adicionais</cfif>)
             VALUES
             (
              <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.nome_evento#"/>,
@@ -92,6 +97,9 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
              <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventBasicLocation.coordenadas#"/>,
              <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.url_inscricao#"/>,
              <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.url_hotsite#"/>
+             <cfif local.saveRegistrationLinks>
+                , CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#local.registrationLinks#"/> AS jsonb)
+             </cfif>
             ) RETURNING id_evento
         </cfquery>
 
@@ -124,6 +132,9 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
                     THEN NULL ELSE inscricao_disponibilidade END,
             </cfif>
             url_inscricao = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.url_inscricao#"/>,
+            <cfif local.saveRegistrationLinks>
+                urls_inscricao_adicionais = CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#local.registrationLinks#"/> AS jsonb),
+            </cfif>
             url_hotsite = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.url_hotsite#"/>
             WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
         </cfquery>

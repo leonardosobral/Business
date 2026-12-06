@@ -1,0 +1,18 @@
+<cfscript>
+if(cgi.request_method=='POST'){
+ transaction{
+  switch(form.op){
+   case 'revoked': queryExecute("UPDATE tb_conta_usuarios SET status='INATIVO' WHERE id_conta=1 AND id_usuario=1"); break;
+   case 'admin': queryExecute("UPDATE tb_usuarios SET is_admin=false WHERE id=9"); break;
+   case 'suspended': queryExecute("UPDATE tb_contas SET status='SUSPENSA' WHERE id_conta=1"); break;
+   case 'event': queryExecute("UPDATE tb_conta_eventos SET status='INATIVO' WHERE id_conta=1 AND id_evento=1"); break;
+   case 'changedEmail': queryExecute("UPDATE tb_usuarios SET email='changed@example.test' WHERE id=7"); break;
+   case 'blockedOwner': queryExecute("UPDATE tb_conta_usuarios SET status='BLOQUEADO' WHERE id_conta=3 AND id_usuario=6"); break;
+   case 'conflictingTarget': queryExecute("INSERT INTO tb_conta_usuarios (id_conta,id_usuario,papel,status) VALUES (2,6,'ADMIN','BLOQUEADO')"); break;
+  }
+  if(listFind('revoked,admin,suspended,event',form.op))queryExecute('SELECT pg_sleep(1.2)');
+ }
+}
+q=queryExecute("SELECT count(*) FILTER (WHERE wait_event='PgSleep') AS sleeps, count(*) FILTER(WHERE wait_event_type='Lock') AS waiting FROM pg_stat_activity WHERE datname='postgres'");
+writeOutput(q.sleeps[1]&","&q.waiting[1]);
+</cfscript>

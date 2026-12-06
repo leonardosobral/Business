@@ -85,7 +85,7 @@
 <cfset VARIABLES.accountsClientRole = isDefined("VARIABLES.businessCurrentAccountRole") ? uCase(trim(VARIABLES.businessCurrentAccountRole)) : ""/>
 <cfset VARIABLES.accountsClientRoleLabel = "Acesso Business"/>
 <cfif VARIABLES.accountsClientRole EQ "OWNER">
-    <cfset VARIABLES.accountsClientRoleLabel = "Dono"/>
+    <cfset VARIABLES.accountsClientRoleLabel = "Titular"/>
 <cfelseif VARIABLES.accountsClientRole EQ "ADMIN">
     <cfset VARIABLES.accountsClientRoleLabel = "Administrador"/>
 <cfelseif VARIABLES.accountsClientRole EQ "OPERADOR">
@@ -798,6 +798,8 @@
     }
   }
 </style>
+<link rel="stylesheet" href="/assets/css/runpro-team.css?v=20261206-3"/>
+<script src="/assets/js/runpro-team.js?v=20261206" defer></script>
 
 <section class="accounts-page business-page">
   <div class="row gx-xl-5">
@@ -808,7 +810,8 @@
           <cfif VARIABLES.businessAccountsCanAdminAll>
             <div class="business-page-header d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
               <div>
-                <h3 class="business-page-title mb-1">Administração de contas</h3>
+                <div class="team-kicker">RunPro / Administração</div>
+                <h1 class="business-page-title mb-1">Administração de contas</h1>
                 <p class="text-muted mb-0">
                     Cadastre empresas, aprove solicitações de acesso e gerencie usuários e eventos vinculados.
                 </p>
@@ -915,19 +918,21 @@
               <div class="business-panel accounts-client-overview p-3 mb-3">
                 <div class="accounts-client-hero mb-3">
                   <div>
-                    <div class="business-label mb-1">Sua empresa no Business</div>
+                    <div class="team-kicker">RunPro / Equipe da conta</div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
-                      <h4 class="mb-0"><cfoutput>#encodeForHTML(VARIABLES.accountsClientName)#</cfoutput></h4>
+                      <h1 class="mb-0"><cfoutput>#encodeForHTML(VARIABLES.accountsClientName)#</cfoutput></h1>
                       <span class="accounts-status"><cfoutput>#encodeForHTML(VARIABLES.accountsClientStatus)#</cfoutput></span>
                     </div>
                     <div class="accounts-client-chipbar">
                       <span class="accounts-client-chip"><cfoutput>#encodeForHTML(VARIABLES.accountsClientRoleLabel)#</cfoutput></span>
-                      <span class="accounts-client-chip"><cfoutput>#LSNumberFormat(VARIABLES.accountsClientUsersActive)#</cfoutput> usuário(s)</span>
-                      <span class="accounts-client-chip"><cfoutput>#LSNumberFormat(VARIABLES.accountsClientEventsActive)#</cfoutput> evento(s) ativo(s)</span>
+                      <span class="accounts-client-chip"><cfoutput>#LSNumberFormat(VARIABLES.accountsClientUsersActive)#</cfoutput> <cfif VARIABLES.accountsClientUsersActive EQ 1>usuário ativo<cfelse>usuários ativos</cfif></span>
+                      <span class="accounts-client-chip"><cfoutput>#LSNumberFormat(VARIABLES.accountsClientEventsActive)#</cfoutput> <cfif VARIABLES.accountsClientEventsActive EQ 1>evento ativo<cfelse>eventos ativos</cfif></span>
                     </div>
                   </div>
                 </div>
 
+                <details class="team-operations">
+                  <summary>Situação da conta e dos eventos</summary>
                 <div class="accounts-client-tasks">
                   <div class="accounts-client-task <cfif VARIABLES.accountsClientStatus EQ 'ATIVA'>is-complete<cfelse>is-current</cfif>">
                     <span class="accounts-client-task-marker"><cfif VARIABLES.accountsClientStatus EQ "ATIVA"><i class="fa-solid fa-check"></i><cfelse>1</cfif></span>
@@ -960,6 +965,7 @@
                     </cfif>
                   </div>
                 </div>
+                </details>
               </div>
             <cfelse>
               <div class="business-empty-state mb-4">
@@ -971,37 +977,39 @@
           </cfif>
 
           <cfif VARIABLES.businessAccountsCanReviewExistingRequests>
-            <div id="solicitacoes-saude" class="accounts-panel p-3 mb-4 <cfif VARIABLES.accountsMedicalAccessPendingTotal EQ 0>accounts-requests-compact</cfif>">
-              <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 mb-3">
+            <div id="solicitacoes-saude" class="accounts-panel accounts-review mb-4 <cfif VARIABLES.accountsMedicalAccessPendingTotal EQ 0>accounts-requests-compact</cfif>">
+              <div class="accounts-review-heading">
                 <div>
-                  <h5 class="mb-1">Acesso médico às Centrais de Saúde</h5>
+                  <h2 class="accounts-review-title">Acesso médico às Centrais de Saúde</h2>
                   <div class="text-muted small">
-                    <cfoutput>#LSNumberFormat(VARIABLES.accountsMedicalAccessPendingTotal)# solicitação(ões) aguardando decisão</cfoutput>
+                    <cfoutput><strong>#LSNumberFormat(VARIABLES.accountsMedicalAccessPendingTotal)#</strong> aguardando decisão</cfoutput>
                   </div>
                 </div>
-                <span class="accounts-status text-warning align-self-start"><i class="fa-solid fa-user-doctor me-1"></i>Perfil Médico</span>
               </div>
 
               <cfif NOT VARIABLES.businessMedicalAccessTableReady>
                 <div class="text-muted py-3">A fila médica será exibida depois que sua estrutura for aplicada.</div>
               <cfelseif qBusinessMedicalAccessRequests.recordcount>
                 <cfoutput query="qBusinessMedicalAccessRequests">
-                  <article class="accounts-registration-row">
-                    <header class="accounts-registration-header">
-                      <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                          <span class="accounts-status">Solicitação ## #id_solicitacao#</span>
-                          <span class="accounts-status">Evento ## #id_evento#</span>
-                          <span class="accounts-status">Médico</span>
-                        </div>
-                        <p class="accounts-registration-summary">
+                  <details class="accounts-registration-row"<cfif qBusinessMedicalAccessRequests.recordcount EQ 1> open</cfif>>
+                    <summary class="accounts-registration-header">
+                      <span class="accounts-registration-overview">
+                        <span class="accounts-registration-summary">
                           <strong class="text-body">#encodeForHTML(usuario_nome)#</strong>
                           solicitou acesso médico à Central de
                           <strong class="text-body">#encodeForHTML(nome_evento)#</strong>.
-                        </p>
-                      </div>
-                      <span class="accounts-status text-warning flex-shrink-0">Aguardando decisão</span>
-                    </header>
+                        </span>
+                        <span class="accounts-review-tags">
+                          <span class="accounts-status">Solicitação ## #id_solicitacao#</span>
+                          <span class="accounts-status">Evento ## #id_evento#</span>
+                          <span class="accounts-status">Médico</span>
+                        </span>
+                      </span>
+                      <span class="accounts-review-control">
+                        <span>Aguardando decisão</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                      </span>
+                    </summary>
 
                     <div class="accounts-registration-body">
                       <section class="accounts-registration-details accounts-cell" aria-label="Dados da solicitação médica">
@@ -1050,32 +1058,37 @@
                         </form>
                       </div>
                     </div>
-                  </article>
+                  </details>
                 </cfoutput>
               <cfelse>
-                <div class="text-muted py-3 accounts-requests-empty">Nenhuma solicitação médica pendente.</div>
+                <div class="accounts-requests-empty"><i class="fa-solid fa-check" aria-hidden="true"></i> Nenhuma solicitação médica pendente.</div>
               </cfif>
             </div>
 
-            <div class="accounts-panel p-3 mb-4 <cfif VARIABLES.accountsRegistrationPendingTotal EQ 0>accounts-requests-compact</cfif>">
-              <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 mb-3">
+            <div class="accounts-panel accounts-review mb-4 <cfif VARIABLES.accountsRegistrationPendingTotal EQ 0>accounts-requests-compact</cfif>">
+              <div class="accounts-review-heading">
                 <div>
-                  <h5 class="mb-1"><cfif VARIABLES.businessAccountsCanAdminAll>Solicitações de acesso<cfelse>Pedidos de acesso à sua conta</cfif></h5>
+                  <h2 class="accounts-review-title"><cfif VARIABLES.businessAccountsCanAdminAll>Solicitações de acesso<cfelse>Pedidos de acesso à sua conta</cfif></h2>
                   <div class="text-muted small">
-                    <cfoutput>#LSNumberFormat(VARIABLES.accountsRegistrationPendingTotal)# pendentes de #LSNumberFormat(VARIABLES.accountsRegistrationTotal)# solicitações</cfoutput>
+                    <cfoutput><strong>#LSNumberFormat(VARIABLES.accountsRegistrationPendingTotal)#</strong> aguardando decisão · #LSNumberFormat(VARIABLES.accountsRegistrationTotal)# no total</cfoutput>
                   </div>
                 </div>
-                <a class="btn btn-sm btn-outline-warning align-self-start" href="/cadastro/" target="_blank">Abrir cadastro público</a>
+                <a class="btn btn-sm btn-outline-warning accounts-review-link" href="/cadastro/" target="_blank" rel="noopener" aria-label="Abrir cadastro público em outra aba">Abrir cadastro público <i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i></a>
               </div>
 
               <cfif NOT VARIABLES.businessAccountRegistrationTableReady>
                 <div class="text-muted py-3">A fila será exibida depois que a estrutura de solicitações for aplicada.</div>
               <cfelseif qBusinessAccountRegistrationRequests.recordcount>
                 <cfoutput query="qBusinessAccountRegistrationRequests">
-                  <article class="accounts-registration-row">
-                    <header class="accounts-registration-header">
-                      <div>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
+                  <details class="accounts-registration-row"<cfif qBusinessAccountRegistrationRequests.recordcount EQ 1> open</cfif>>
+                    <summary class="accounts-registration-header">
+                      <span class="accounts-registration-overview">
+                        <span class="accounts-registration-summary">
+                          <strong class="text-body">#encodeForHTML(qBusinessAccountRegistrationRequests.nome_responsavel)#</strong>
+                          solicitou acesso à conta
+                          <strong class="text-body">#encodeForHTML(qBusinessAccountRegistrationRequests.nome_empresa)#</strong>.
+                        </span>
+                        <span class="accounts-review-tags">
                           <span class="accounts-status">Solicitação ## #qBusinessAccountRegistrationRequests.id_solicitacao#</span>
                           <span class="accounts-status">#encodeForHTML(qBusinessAccountRegistrationRequests.tipo_prestador)#</span>
                           <span class="accounts-status">#encodeForHTML(qBusinessAccountRegistrationRequests.tipo_titular)#</span>
@@ -1085,15 +1098,13 @@
                           <cfif len(trim(qBusinessAccountRegistrationRequests.voucher_codigo))>
                             <span class="accounts-status">Voucher #encodeForHTML(qBusinessAccountRegistrationRequests.voucher_codigo)#</span>
                           </cfif>
-                        </div>
-                        <p class="accounts-registration-summary">
-                          <strong class="text-body">#encodeForHTML(qBusinessAccountRegistrationRequests.nome_responsavel)#</strong>
-                          solicitou acesso à conta
-                          <strong class="text-body">#encodeForHTML(qBusinessAccountRegistrationRequests.nome_empresa)#</strong>.
-                        </p>
-                      </div>
-                      <span class="accounts-status text-warning flex-shrink-0">Aguardando decisão</span>
-                    </header>
+                        </span>
+                      </span>
+                      <span class="accounts-review-control">
+                        <span>Aguardando decisão</span>
+                        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+                      </span>
+                    </summary>
 
                     <div class="accounts-registration-body">
                       <section class="accounts-registration-details accounts-cell" aria-label="Dados da solicitação">
@@ -1163,7 +1174,6 @@
                             <select class="form-select form-select-sm mb-3" id="papel-solicitacao-#qBusinessAccountRegistrationRequests.id_solicitacao#" name="papel_solicitacao">
                               <option value="OPERADOR" selected>Operador</option>
                               <option value="ADMIN">Administrador</option>
-                              <option value="MEDICO">Médico</option>
                               <option value="VISUALIZADOR">Auditor</option>
                             </select>
                           <cfelseif VARIABLES.businessAccountsCanAdminAll>
@@ -1179,7 +1189,6 @@
                             <select class="form-select form-select-sm mb-3" id="papel-solicitacao-#qBusinessAccountRegistrationRequests.id_solicitacao#" name="papel_solicitacao">
                               <option value="OPERADOR" selected>Operador</option>
                               <option value="ADMIN">Administrador</option>
-                              <option value="MEDICO">Médico</option>
                               <option value="VISUALIZADOR">Auditor</option>
                             </select>
                           </cfif>
@@ -1221,10 +1230,10 @@
                         </cfif>
                       </div>
                     </div>
-                  </article>
+                  </details>
                 </cfoutput>
               <cfelse>
-                <div class="text-muted py-3 accounts-requests-empty">Nenhuma solicitação pendente.</div>
+                <div class="accounts-requests-empty"><i class="fa-solid fa-check" aria-hidden="true"></i> Nenhuma solicitação pendente.</div>
               </cfif>
             </div>
           </cfif>
@@ -1244,6 +1253,7 @@
               <cfoutput>
                 <form method="post" action="./?<cfif len(VARIABLES.accountFormId)>conta_id=#urlEncodedFormat(VARIABLES.accountFormId)#&editar_conta=1&</cfif>busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage#<cfif len(VARIABLES.accountFormId)>##conta-gerenciamento</cfif>">
                   <input type="hidden" name="account_action" value="salvar"/>
+                  <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                   <input type="hidden" name="id_conta" value="#encodeForHTMLAttribute(VARIABLES.accountFormId)#"/>
 
                   <div class="row g-3">
@@ -1309,6 +1319,7 @@
                 <cfoutput>
                   <form method="post" action="./" class="mt-3" onsubmit="return confirm('Excluir esta conta? Os vínculos de usuários também serão removidos.');">
                     <input type="hidden" name="account_action" value="excluir"/>
+                    <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                     <input type="hidden" name="id_conta" value="#encodeForHTMLAttribute(VARIABLES.accountFormId)#"/>
                     <button type="submit" class="btn btn-outline-danger btn-sm">Excluir conta</button>
                   </form>
@@ -1331,16 +1342,16 @@
 
                   <cfoutput>
                     <form method="get" action="./" class="mb-3">
-                      <label class="form-label">Buscar conta</label>
+                      <label class="form-label" for="team-account-search">Buscar conta</label>
                       <div class="accounts-list-search-row">
-                        <input class="form-control" type="text" name="busca" value="#encodeForHTMLAttribute(URL.busca)#" placeholder="Nome, titular, documento ou e-mail"/>
+                        <input class="form-control" type="text" id="team-account-search" name="busca" value="#encodeForHTMLAttribute(URL.busca)#" placeholder="Nome, titular, documento ou e-mail"/>
                         <button class="btn btn-outline-warning w-100" type="submit">Buscar</button>
                       </div>
                     </form>
                   </cfoutput>
 
                   <div class="table-responsive">
-                    <table class="table table-sm accounts-table align-middle mb-0">
+                    <table class="table table-sm accounts-table team-directory align-middle mb-0">
                       <thead>
                         <tr>
                           <th>Conta</th>
@@ -1376,7 +1387,7 @@
                                 <div class="small text-muted">#LSNumberFormat(qBusinessAccountList.eventos_ativos)# ativos</div>
                               </td>
                               <td class="text-end">
-                                <a class="btn btn-sm btn-outline-warning" href="./?conta_id=#qBusinessAccountList.id_conta#&busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage###conta-gerenciamento">Abrir</a>
+                                <a class="btn btn-sm btn-outline-warning" aria-label="Abrir conta #encodeForHTMLAttribute(qBusinessAccountList.nome_conta)#" href="./?conta_id=#qBusinessAccountList.id_conta#&busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage###conta-gerenciamento">Abrir</a>
                               </td>
                             </tr>
                           </cfoutput>
@@ -1426,22 +1437,22 @@
                           <cfelse>
                             <span>#encodeForHTML(qBusinessAccountEdit.nome_conta)#</span>
                           </cfif>
-                          <span>#LSNumberFormat(qBusinessAccountUsers.recordcount)# usuários</span>
+                          <span>#LSNumberFormat(qBusinessAccountUsers.recordcount)# <cfif qBusinessAccountUsers.recordcount EQ 1>usuário<cfelse>usuários</cfif></span>
                           <cfif VARIABLES.businessAccountsCanAdminAll>
-                            <span>#LSNumberFormat(qBusinessAccountEvents.recordcount)# eventos</span>
+                            <span>#LSNumberFormat(qBusinessAccountEvents.recordcount)# <cfif qBusinessAccountEvents.recordcount EQ 1>evento<cfelse>eventos</cfif></span>
                           </cfif>
                         </cfoutput>
                       </div>
                     </div>
                     <div class="d-flex flex-wrap gap-2 justify-content-end">
                       <cfif VARIABLES.businessAccountsCanAdminAll OR qBusinessAccountList.recordcount GT 1 OR len(trim(URL.busca)) GT 0>
-                        <cfoutput><a class="btn btn-sm btn-outline-secondary" href="./?busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage#">Fechar conta</a></cfoutput>
+                        <cfoutput><a class="btn btn-sm btn-outline-secondary" href="./?busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage#">Fechar detalhes</a></cfoutput>
                       </cfif>
                     </div>
                   </div>
 
                   <cfoutput>
-                    <ul class="nav nav-tabs accounts-management-tabs mb-4">
+                    <ul class="nav nav-tabs accounts-management-tabs mb-4" aria-label="Seções da conta">
                       <cfif VARIABLES.businessAccountsCanAdminAll>
                         <li class="nav-item">
                           <a class="nav-link <cfif VARIABLES.accountManagementTab EQ 'dados'>active</cfif>" href="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=dados&busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage###conta-gerenciamento" data-account-tab="dados">
@@ -1457,6 +1468,14 @@
                           Usuários (#LSNumberFormat(qBusinessAccountUsers.recordcount)#)
                         </a>
                       </li>
+                      <cfif NOT VARIABLES.businessAccountsCanAdminAll AND VARIABLES.businessAccountsCanReviewExistingRequests>
+                        <li class="nav-item" hidden>
+                          <a class="nav-link" href="##solicitacoes-saude" data-account-tab="solicitacoes"
+                             <cfif len(trim(VARIABLES.accountsRegistrationSaveErrorMessage)) OR len(trim(VARIABLES.accountsMedicalAccessErrorMessage))>data-review-error</cfif>>
+                            Solicitações (#LSNumberFormat(VARIABLES.accountsRegistrationPendingTotal + VARIABLES.accountsMedicalAccessPendingTotal)#)
+                          </a>
+                        </li>
+                      </cfif>
                       <cfif VARIABLES.businessAccountsCanAdminAll>
                         <li class="nav-item">
                           <a class="nav-link <cfif VARIABLES.accountManagementTab EQ 'vouchers'>active</cfif>" href="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=vouchers&busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage###conta-gerenciamento" data-account-tab="vouchers">
@@ -1502,6 +1521,7 @@
                       <cfoutput>
                         <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=dados&busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage###conta-gerenciamento">
                           <input type="hidden" name="account_action" value="salvar"/>
+                          <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                           <input type="hidden" name="id_conta" value="#encodeForHTMLAttribute(VARIABLES.accountFormId)#"/>
 
                           <div class="row g-3">
@@ -1567,6 +1587,7 @@
                         <cfoutput>
                           <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=dados&busca=#urlEncodedFormat(URL.busca)#&pagina=#VARIABLES.accountsPage###conta-gerenciamento" class="mt-3" onsubmit="return confirm('Excluir esta conta? Os vínculos de usuários também serão removidos.');">
                             <input type="hidden" name="account_action" value="excluir"/>
+                            <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                             <input type="hidden" name="id_conta" value="#encodeForHTMLAttribute(VARIABLES.accountFormId)#"/>
                             <button type="submit" class="btn btn-outline-danger btn-sm">Excluir conta</button>
                           </form>
@@ -1576,44 +1597,40 @@
                   </cfif>
 
                   <div class="accounts-tab-panel <cfif VARIABLES.accountManagementTab NEQ 'usuarios'>d-none</cfif>" data-account-tab-panel="usuarios">
-                  <div class="mb-3">
-                    <h5 class="mb-1">Usuários da conta</h5>
-                    <div class="text-muted small">
-                      <cfoutput>#encodeForHTML(qBusinessAccountEdit.nome_conta)# - #LSNumberFormat(qBusinessAccountUsers.recordcount)# usuários vinculados</cfoutput>
-                    </div>
-                  </div>
-
+                  <h2 class="team-title">Usuários da conta</h2>
                   <cfif VARIABLES.businessAccountsCanManageUsers>
-                    <div class="row g-3 mb-3">
+                    <div class="row g-3 mb-3 team-actions">
                       <div class="col-12 col-xl-6">
-                        <details class="accounts-collapsible">
+                        <details class="accounts-collapsible" <cfif isDefined("FORM.account_user_action") AND FORM.account_user_action EQ "convidar">open</cfif>>
                           <summary>
                             <span>
-                              <span class="fw-semibold d-block">Adicionar novo usuário</span>
-                              <span class="small text-muted">Convide alguém que ainda não aparece na conta.</span>
+                              <span class="fw-semibold d-block">Adicionar por e-mail</span>
+                              <span class="small text-muted">Libera o acesso assim que você adiciona a pessoa.</span>
                             </span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                           </summary>
                           <div class="accounts-collapsible-body">
                             <cfoutput>
                               <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=usuarios##conta-gerenciamento">
                                 <input type="hidden" name="account_user_action" value="convidar"/>
+                                <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                                 <input type="hidden" name="id_conta" value="#qBusinessAccountEdit.id_conta#"/>
                                 <div class="row g-3">
                                   <div class="col-12">
-                                    <label class="form-label">Nome</label>
-                                    <input class="form-control" type="text" name="nome_usuario" maxlength="256" required/>
+                                    <label class="form-label" for="team-name">Nome</label>
+                                    <input id="team-name" class="form-control" type="text" name="nome_usuario" maxlength="256" required/>
                                   </div>
                                   <div class="col-12">
-                                    <label class="form-label">E-mail Google</label>
-                                    <input class="form-control" type="email" name="email_usuario" maxlength="256" required/>
+                                    <label class="form-label" for="team-email">E-mail da conta Google</label>
+                                    <input id="team-email" class="form-control" type="email" name="email_usuario" maxlength="256" aria-describedby="team-email-help" required/>
+                                    <small id="team-email-help">Confira o e-mail. Se a pessoa já está na equipe, edite o vínculo na lista abaixo.</small>
                                   </div>
                                   <div class="col-12 col-lg-7">
-                                    <label class="form-label">Papel</label>
-                                    <select class="form-select" name="papel">
+                                    <label class="form-label" for="team-new-role">Perfil</label>
+                                    <select id="team-new-role" class="form-select" name="papel">
                             </cfoutput>
                                       <cfloop list="#VARIABLES.accountUserAssignablePapelList#" item="accountPapelOption">
-                                        <cfoutput><option value="#accountPapelOption#" <cfif accountPapelOption EQ "OPERADOR">selected</cfif>>#encodeForHTML(VARIABLES.accountUserPapelLabels[accountPapelOption])#</option></cfoutput>
+                                        <cfoutput><option value="#accountPapelOption#" <cfif accountPapelOption EQ "OPERADOR">selected</cfif>>#encodeForHTML(accountPapelOption EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[accountPapelOption])#</option></cfoutput>
                                       </cfloop>
                             <cfoutput>
                                     </select>
@@ -1635,7 +1652,7 @@
                               <span class="fw-semibold d-block">Vincular usuário existente</span>
                               <span class="small text-muted">Busque por nome, e-mail ou ID.</span>
                             </span>
-                            <i class="fa-solid fa-chevron-down"></i>
+                            <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                           </summary>
                           <div class="accounts-collapsible-body">
                             <cfoutput>
@@ -1645,8 +1662,8 @@
                                 <input type="hidden" name="tab" value="usuarios"/>
                                 <div class="row g-2 align-items-end">
                                   <div class="col-12 col-lg-8">
-                                    <label class="form-label">Buscar usuário</label>
-                                    <input class="form-control" type="text" name="user_busca" value="#encodeForHTMLAttribute(URL.user_busca)#" placeholder="Nome, e-mail ou ID"/>
+                                    <label class="form-label" for="team-lookup">Buscar usuário</label>
+                                    <input id="team-lookup" class="form-control" type="text" name="user_busca" value="#encodeForHTMLAttribute(URL.user_busca)#" placeholder="Nome, e-mail ou ID"/>
                                   </div>
                                   <div class="col-12 col-lg-4">
                                     <button class="btn btn-outline-warning w-100" type="submit">Buscar</button>
@@ -1663,12 +1680,13 @@
                       <cfif qBusinessAccountUserSearch.recordcount>
                         <cfoutput>
                           <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=usuarios&user_busca=#urlEncodedFormat(URL.user_busca)###conta-gerenciamento" class="accounts-panel p-3 mb-3">
-                            <input type="hidden" name="account_user_action" value="salvar"/>
+                            <input type="hidden" name="account_user_action" value="vincular"/>
+                            <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                             <input type="hidden" name="id_conta" value="#qBusinessAccountEdit.id_conta#"/>
                             <div class="row g-3">
                               <div class="col-12">
-                                <label class="form-label">Usuário encontrado</label>
-                                <select class="form-select" name="id_usuario" required>
+                                <label class="form-label" for="team-match">Usuário encontrado</label>
+                                <select aria-describedby="team-match-text" id="team-match" class="form-select" name="id_usuario" required>
                         </cfoutput>
                                   <cfoutput query="qBusinessAccountUserSearch">
                                     <option value="#qBusinessAccountUserSearch.id#">
@@ -1677,20 +1695,21 @@
                                   </cfoutput>
                         <cfoutput>
                                 </select>
+                                <small id="team-match-text" aria-live="polite"></small>
                               </div>
                               <div class="col-12 col-lg-6">
-                                <label class="form-label">Papel</label>
-                                <select class="form-select" name="papel">
+                                <label class="form-label" for="team-link-role">Perfil</label>
+                                <select id="team-link-role" class="form-select" name="papel">
                         </cfoutput>
                                   <cfloop list="#VARIABLES.accountUserAssignablePapelList#" item="accountPapelOption">
-                                    <cfoutput><option value="#accountPapelOption#" <cfif accountPapelOption EQ "OPERADOR">selected</cfif>>#encodeForHTML(VARIABLES.accountUserPapelLabels[accountPapelOption])#</option></cfoutput>
+                                    <cfoutput><option value="#accountPapelOption#" <cfif accountPapelOption EQ "OPERADOR">selected</cfif>>#encodeForHTML(accountPapelOption EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[accountPapelOption])#</option></cfoutput>
                                   </cfloop>
                         <cfoutput>
                                 </select>
                               </div>
                               <div class="col-12 col-lg-6">
-                                <label class="form-label">Status</label>
-                                <select class="form-select" name="status">
+                                <label class="form-label" for="team-link-status">Status</label>
+                                <select id="team-link-status" class="form-select" name="status">
                         </cfoutput>
                                   <cfloop list="#VARIABLES.accountUserStatusList#" item="accountUserStatusOption">
                                     <cfoutput><option value="#accountUserStatusOption#" <cfif accountUserStatusOption EQ "ATIVO">selected</cfif>>#accountUserStatusOption#</option></cfoutput>
@@ -1709,38 +1728,46 @@
                       </cfif>
                     </cfif>
                   <cfelse>
-                    <div class="alert alert-info" role="alert">Seu acesso permite consultar os usuários desta conta.</div>
+                    <div class="team-readonly">Seu perfil permite apenas consultar os usuários desta conta.</div>
                   </cfif>
 
                   <div>
                     <cfif qBusinessAccountUsers.recordcount>
+                      <cfif qBusinessAccountUsers.recordcount GTE 5>
+                        <div class="team-filter" hidden>
+                          <label for="team-filter-input">Filtrar equipe</label>
+                          <input class="form-control" type="search" id="team-filter-input" data-team-filter autocomplete="off" placeholder="Nome, e-mail, ID, perfil ou status"/>
+                          <span data-team-count aria-live="polite" aria-atomic="true"></span>
+                        </div>
+                      </cfif>
                       <cfoutput query="qBusinessAccountUsers">
                         <cfif VARIABLES.businessAccountsCanManageUsers AND (VARIABLES.businessAccountsCanAdminAll OR qBusinessAccountUsers.papel NEQ "OWNER")>
-                          <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=usuarios##conta-gerenciamento" class="accounts-user-row">
-                            <input type="hidden" name="account_user_action" value="salvar"/>
+                          <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=usuarios##conta-gerenciamento" class="accounts-user-row" aria-label="#encodeForHTMLAttribute(qBusinessAccountUsers.name)#">
+                            <input type="hidden" name="id_conta_usuario" value="#qBusinessAccountUsers.id_conta_usuario#"/>
+                            <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                             <input type="hidden" name="id_conta" value="#qBusinessAccountEdit.id_conta#"/>
                             <input type="hidden" name="id_usuario" value="#qBusinessAccountUsers.id_usuario#"/>
 
                             <div class="accounts-cell">
                               <div class="fw-bold">#encodeForHTML(qBusinessAccountUsers.name)#</div>
-                              <div class="small text-muted">## #qBusinessAccountUsers.id_usuario# - #encodeForHTML(qBusinessAccountUsers.email)#</div>
+                              <div class="small text-muted">ID #qBusinessAccountUsers.id_usuario# · #encodeForHTML(qBusinessAccountUsers.email)#</div>
                               <div class="small text-muted">
-                                <cfif qBusinessAccountUsers.is_admin>ADMIN</cfif><cfif qBusinessAccountUsers.is_admin AND qBusinessAccountUsers.is_partner> / </cfif><cfif qBusinessAccountUsers.is_partner>PARTNER</cfif>
+                                <cfif qBusinessAccountUsers.is_admin>Administração global</cfif><cfif qBusinessAccountUsers.is_admin AND qBusinessAccountUsers.is_partner> / </cfif><cfif qBusinessAccountUsers.is_partner>Parceiro</cfif>
                               </div>
                             </div>
 
                             <div>
-                              <label class="form-label small">Papel</label>
-                              <select class="form-select form-select-sm" name="papel">
+                              <label class="form-label small" for="team-role-#qBusinessAccountUsers.id_usuario#">Perfil</label>
+                              <select id="team-role-#qBusinessAccountUsers.id_usuario#" class="form-select form-select-sm" name="papel">
                                 <cfloop list="#VARIABLES.accountUserAssignablePapelList#" item="accountPapelOption">
-                                  <option value="#accountPapelOption#" <cfif qBusinessAccountUsers.papel EQ accountPapelOption>selected</cfif>>#encodeForHTML(VARIABLES.accountUserPapelLabels[accountPapelOption])#</option>
+                                  <option value="#accountPapelOption#" <cfif qBusinessAccountUsers.papel EQ accountPapelOption>selected</cfif>>#encodeForHTML(accountPapelOption EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[accountPapelOption])#</option>
                                 </cfloop>
                               </select>
                             </div>
 
                             <div>
-                              <label class="form-label small">Status</label>
-                              <select class="form-select form-select-sm" name="status">
+                              <label class="form-label small" for="team-status-#qBusinessAccountUsers.id_usuario#">Status</label>
+                              <select id="team-status-#qBusinessAccountUsers.id_usuario#" class="form-select form-select-sm" name="status">
                                 <cfloop list="#VARIABLES.accountUserStatusList#" item="accountUserStatusOption">
                                   <option value="#accountUserStatusOption#" <cfif qBusinessAccountUsers.status EQ accountUserStatusOption>selected</cfif>>#accountUserStatusOption#</option>
                                 </cfloop>
@@ -1748,21 +1775,21 @@
                             </div>
 
                             <div class="d-flex gap-2">
-                              <button class="btn btn-sm btn-outline-warning" type="submit">Salvar</button>
-                              <a class="btn btn-sm btn-outline-danger" href="./?account_user_action=remover&conta_id=#qBusinessAccountEdit.id_conta#&tab=usuarios&id_usuario=#qBusinessAccountUsers.id_usuario###conta-gerenciamento" onclick="return confirm('Remover este vínculo?');">Remover</a>
+                              <button class="btn btn-sm btn-outline-warning" type="submit" name="account_user_action" value="salvar" aria-label="Salvar alterações de #encodeForHTMLAttribute(qBusinessAccountUsers.name)#">Salvar</button>
+                              <button class="btn btn-sm btn-outline-danger" type="submit" name="account_user_action" value="remover" formnovalidate aria-label="Remover vínculo de #encodeForHTMLAttribute(qBusinessAccountUsers.name)#" onclick="return confirm('Remover este vínculo?');">Remover</button>
                             </div>
                           </form>
                         <cfelse>
                           <div class="accounts-user-row">
                             <div class="accounts-cell">
                               <div class="fw-bold">#encodeForHTML(qBusinessAccountUsers.name)#</div>
-                              <div class="small text-muted">## #qBusinessAccountUsers.id_usuario# - #encodeForHTML(qBusinessAccountUsers.email)#</div>
+                              <div class="small text-muted">ID #qBusinessAccountUsers.id_usuario# · #encodeForHTML(qBusinessAccountUsers.email)#</div>
                             </div>
                             <div>
-                              <span class="accounts-status">#encodeForHTML(VARIABLES.accountUserPapelLabels[qBusinessAccountUsers.papel])#</span>
+                              <span class="accounts-status">#encodeForHTML(qBusinessAccountUsers.papel EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[qBusinessAccountUsers.papel])#</span>
                             </div>
                             <div>
-                              <span class="accounts-status">#encodeForHTML(qBusinessAccountUsers.status)#</span>
+                              <span class="accounts-status" data-user-status="#encodeForHTMLAttribute(qBusinessAccountUsers.status)#">#encodeForHTML(qBusinessAccountUsers.status)#</span>
                             </div>
                           </div>
                         </cfif>
@@ -1911,10 +1938,10 @@
                       <cfelse>
                         <div class="accounts-panel p-3 mb-3">
                           <div class="mb-3">
-                            <h6 class="mb-1">Permissões por papel</h6>
+                            <h6 class="mb-1">Permissões por perfil</h6>
                             <div class="small text-muted">
                               A permissão de processamento inclui automaticamente a visualização da fila.
-                              O papel <strong>Dono</strong> também herda as capacidades concedidas a <strong>Administrador</strong>.
+                              O perfil <strong>Titular</strong> também herda as capacidades concedidas a <strong>Administrador</strong>.
                             </div>
                           </div>
 
@@ -1924,12 +1951,12 @@
                               <input type="hidden" name="id_conta" value="#qBusinessAccountEdit.id_conta#"/>
                               <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                               <div class="table-responsive mb-3">
-                                <table class="table table-sm accounts-table align-middle mb-0">
+                                <table class="table table-sm accounts-table team-permissions align-middle mb-0">
                                   <thead>
                                     <tr>
                                       <th>Capacidade</th>
                                       <cfloop list="#VARIABLES.accountUserPapelList#" item="accountAccessRole">
-                                        <th class="text-center">#encodeForHTML(VARIABLES.accountUserPapelLabels[accountAccessRole])#</th>
+                                        <th class="text-center">#encodeForHTML(accountAccessRole EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[accountAccessRole])#</th>
                                       </cfloop>
                                     </tr>
                                   </thead>
@@ -1943,12 +1970,15 @@
                                         <cfloop list="#VARIABLES.accountUserPapelList#" item="accountAccessRole">
                                           <cfset accountAccessGrantKey = qBusinessAccountPermissionCatalog.id_permissao & ":" & accountAccessRole/>
                                           <td class="text-center">
-                                            <input class="form-check-input"
+                                            <label class="team-grant">
+                                              <span>#encodeForHTML(accountAccessRole EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[accountAccessRole])#</span>
+                                              <input class="form-check-input"
                                                    type="checkbox"
                                                    name="permission_#qBusinessAccountPermissionCatalog.id_permissao#_#accountAccessRole#"
                                                    value="1"
-                                                   aria-label="#encodeForHTMLAttribute(qBusinessAccountPermissionCatalog.codigo)# para #encodeForHTMLAttribute(VARIABLES.accountUserPapelLabels[accountAccessRole])#"
+                                                   aria-label="#encodeForHTMLAttribute(qBusinessAccountPermissionCatalog.codigo)# para #encodeForHTMLAttribute(accountAccessRole EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[accountAccessRole])#"
                                                    <cfif structKeyExists(VARIABLES.accountPermissionGrantMap, accountAccessGrantKey)>checked</cfif>/>
+                                            </label>
                                           </td>
                                         </cfloop>
                                       </tr>
@@ -2239,50 +2269,6 @@
     </div>
   </div>
 </section>
-
-<cfif qBusinessAccountEdit.recordcount>
-  <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      var tabButtons = Array.prototype.slice.call(document.querySelectorAll('[data-account-tab]'));
-      var tabPanels = Array.prototype.slice.call(document.querySelectorAll('[data-account-tab-panel]'));
-
-      if (!tabButtons.length || !tabPanels.length) return;
-
-      function activateAccountTab(tabName, updateUrl) {
-        tabButtons.forEach(function (button) {
-          var isActive = button.getAttribute('data-account-tab') === tabName;
-          button.classList.toggle('active', isActive);
-          button.setAttribute('aria-selected', isActive ? 'true' : 'false');
-        });
-
-        tabPanels.forEach(function (panel) {
-          panel.classList.toggle('d-none', panel.getAttribute('data-account-tab-panel') !== tabName);
-        });
-
-        if (!updateUrl || !window.history || !window.history.replaceState) return;
-
-        try {
-          var nextUrl = new URL(window.location.href);
-          nextUrl.searchParams.set('tab', tabName);
-          nextUrl.hash = 'conta-gerenciamento';
-          window.history.replaceState({}, '', nextUrl.toString());
-        } catch (error) {
-          // A troca visual da aba continua mesmo se a URL nao puder ser atualizada.
-        }
-      }
-
-      tabButtons.forEach(function (button) {
-        button.addEventListener('click', function (event) {
-          var tabName = button.getAttribute('data-account-tab');
-          if (!tabName) return;
-
-          event.preventDefault();
-          activateAccountTab(tabName, true);
-        });
-      });
-    });
-  </script>
-</cfif>
 
 <cfif VARIABLES.businessAccountsCanAdminAll AND qBusinessAccountEdit.recordcount>
   <cfoutput>

@@ -260,9 +260,7 @@
         <cflocation addtoken="false" url="/"/>
     </cfif>
 
-    <cfset VARIABLES.businessPendingAllowedTemplates = businessPendingAllowedTemplates(
-        VARIABLES.businessPendingExistingAccountRequest
-    )/>
+    <!--- Keep the allowlist function callable by businessPendingTemplateAllowed. --->
     <cfif qPerfil.recordcount
         AND VARIABLES.businessPendingWorkspace
         AND isDefined("VARIABLES.template")

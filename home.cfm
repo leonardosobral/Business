@@ -7,8 +7,8 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Run Pro | O negócio da corrida acontece aqui</title>
-    <meta name="description" content="Run Pro é a plataforma de negócios do ecossistema da corrida: eventos, conteúdo, mídia, relacionamento e inteligência para organizadores, marcas, canais e empresas do setor."/>
+    <title>RunPro | Gestão de provas e campanhas</title>
+    <meta name="description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
     <meta name="author" content="RunnerHub"/>
     <meta name="theme-color" content="#121212"/>
     <link rel="canonical" href="https://business.roadrunners.run/"/>
@@ -16,576 +16,226 @@
 
     <meta property="og:type" content="website"/>
     <meta property="og:locale" content="pt_BR"/>
-    <meta property="og:title" content="Run Pro | O negócio da corrida acontece aqui"/>
-    <meta property="og:description" content="Operação, conteúdo, mídia, relacionamento e inteligência em uma plataforma conectada ao ecossistema RunnerHub."/>
+    <meta property="og:title" content="RunPro | Gestão de provas e campanhas"/>
+    <meta property="og:description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
     <meta property="og:url" content="https://business.roadrunners.run/"/>
-    <meta property="og:image" content="https://business.roadrunners.run/assets/img/runpro-og.png"/>
+    <meta property="og:image" content="https://business.roadrunners.run/assets/img/runpro-public/social.jpg"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
-    <meta property="og:image:alt" content="Run Pro — O negócio da corrida acontece aqui."/>
+    <meta property="og:image:alt" content="RunPro — Gestão de provas e campanhas."/>
 
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="Run Pro | O negócio da corrida acontece aqui"/>
-    <meta name="twitter:description" content="A central de negócios para quem organiza, promove, comunica e movimenta a corrida de rua."/>
-    <meta name="twitter:image" content="https://business.roadrunners.run/assets/img/runpro-og.png"/>
+    <meta name="twitter:title" content="RunPro | Gestão de provas e campanhas"/>
+    <meta name="twitter:description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
+    <meta name="twitter:image" content="https://business.roadrunners.run/assets/img/runpro-public/social.jpg"/>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com"/>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css"/>
-    <link rel="stylesheet" href="/lib/css/fontello.css"/>
-    <link rel="stylesheet" href="/assets/css/runpro-home.css?v=20260727-3"/>
-
-    <script src="https://accounts.google.com/gsi/client" async></script>
+    <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="stylesheet" href="/assets/css/business-ui.css"/>
+    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261206-3"/>
+    <script src="/assets/js/runpro-public.js?v=20261206" defer></script>
 </head>
-
 <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-
     <header class="site-header" data-site-header>
         <div class="container header-inner">
-            <a class="brand" href="#inicio" aria-label="Run Pro — início">
-                <img src="/lib/images/runpro.svg" alt="Run Pro"/>
-                <span class="brand-signature" aria-hidden="true">Road Runners <strong>Business</strong></span>
-            </a>
-
-            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="main-navigation" data-menu-toggle>
-                <span></span>
-                <span></span>
-            </button>
-
-            <nav class="main-nav" id="main-navigation" aria-label="Navegação principal" data-main-nav>
-                <a href="#para-quem">Para quem</a>
+            <a href="#inicio" class="brand" aria-label="RunPro, início"><img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/></a>
+            <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-menu-toggle><span></span></button>
+            <nav id="menu" aria-label="Navegação principal" data-main-nav>
                 <a href="#solucoes">Soluções</a>
-                <a href="#inteligencia">Inteligência</a>
+                <a href="#como-comecar">Como começar</a>
                 <a href="#ecossistema">Ecossistema</a>
                 <a href="#faq">Dúvidas</a>
             </nav>
-
-            <div class="header-actions">
-                <button class="text-button" type="button" data-login-open>Entrar</button>
-                <a class="button button-small button-primary" href="/cadastro/">Solicitar acesso</a>
-            </div>
+            <button type="button" class="login-button" data-login-open>Entrar <span aria-hidden="true">↗</span></button>
         </div>
     </header>
 
     <main id="conteudo">
-        <section class="hero" id="inicio">
-            <div class="hero-grid" aria-hidden="true"></div>
-            <div class="hero-glow hero-glow-one" aria-hidden="true"></div>
-            <div class="hero-glow hero-glow-two" aria-hidden="true"></div>
-
-            <div class="container hero-layout">
+        <section id="inicio" class="hero">
+            <div class="container hero-grid">
                 <div class="hero-copy">
-                    <div class="eyebrow reveal">
-                        <span class="eyebrow-dot"></span>
-                        A central de negócios da corrida de rua
+                    <span class="kicker">RunPro <b aria-hidden="true">/</b> Plataforma RunnerHub</span>
+                    <h1>Gerencie provas<br/>e campanhas em<br/><em>um só lugar.</em></h1>
+                    <p>Organize percursos, divulgue eventos no Road Runners e acompanhe o desempenho das suas campanhas.</p>
+                    <div class="actions">
+                        <a class="button button-primary" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
+                        <a class="text-link" href="#solucoes">Ver o painel em ação <span aria-hidden="true">↓</span></a>
                     </div>
-
-                    <h1 class="reveal">
-                        Da largada ao legado:
-                        <span>faça seu negócio correr mais longe.</span>
-                    </h1>
-
-                    <p class="hero-lead reveal">
-                        O Run Pro conecta operação, conteúdo, mídia, relacionamento e dados para quem organiza, patrocina, comunica e movimenta o mercado de corridas.
-                    </p>
-
-                    <div class="hero-actions reveal">
-                        <a class="button button-primary button-large" href="/cadastro/">
-                            Solicitar acesso gratuito
-                            <i class="fa fa-arrow-right" aria-hidden="true"></i>
-                        </a>
-                        <a class="button button-ghost button-large" href="#solucoes">Explorar a plataforma</a>
-                    </div>
-
-                    <ul class="hero-audiences reveal" aria-label="Públicos atendidos">
-                        <li><i class="fa fa-check" aria-hidden="true"></i> Organizadores</li>
-                        <li><i class="fa fa-check" aria-hidden="true"></i> Marcas e patrocinadores</li>
-                        <li><i class="fa fa-check" aria-hidden="true"></i> Mídia e canais</li>
-                        <li><i class="fa fa-check" aria-hidden="true"></i> Empresas do setor</li>
-                    </ul>
+                    <p class="note">Solicitação gratuita com conta Google e CPF ou CNPJ.<br/>A liberação depende de análise.</p>
                 </div>
 
-                <div class="hero-visual reveal">
-                    <div class="race-orbit">
-                        <div class="race-image-wrap">
-                            <img src="/assets/img/largada.png" alt="Largada de uma grande corrida de rua vista do alto"/>
+                <figure class="route-preview" aria-labelledby="demo-title">
+                    <figcaption><span class="preview-section">Eventos <b>›</b> Percursos</span><span class="demo-label">Demonstração</span></figcaption>
+                    <div class="preview-header">
+                        <strong id="demo-title">Corrida da Orla</strong>
+                        <div class="distances" role="group" aria-label="Escolha um percurso de exemplo">
+                            <button type="button" aria-pressed="false" data-route="5">5 km</button>
+                            <button type="button" aria-pressed="true" data-route="10">10 km</button>
+                            <button type="button" aria-pressed="false" data-route="21">21 km</button>
                         </div>
-                        <span class="orbit orbit-one"></span>
-                        <span class="orbit orbit-two"></span>
-                        <span class="orbit-dot orbit-dot-one"></span>
-                        <span class="orbit-dot orbit-dot-two"></span>
                     </div>
-
-                    <div class="floating-card floating-card-top">
-                        <span class="floating-icon"><i class="fa fa-line-chart" aria-hidden="true"></i></span>
-                        <span>
-                            <small>Decisão</small>
-                            Dados que viram direção
-                        </span>
+                    <svg class="route-map" viewBox="0 0 620 310" role="img" aria-label="Mapa ilustrativo de um circuito com largada e chegada na orla">
+                        <path class="route-line" id="route-line" d="M162 111L208 98Q222 94 237 100Q265 110 292 103L363 82Q382 77 398 82L452 96L375 194L200 244Z"/>
+                        <path id="route-arrows" d="M325 85l10 5-6 9M291 210l-7 10 11 5"/>
+                        <circle class="start" cx="162" cy="111" r="9"/>
+                        <g transform="translate(162 111)">
+                            <path fill="#fff" d="M-20-54h40v34H6l-6 7-6-7h-14z"/>
+                            <path fill="#151515" d="M-10-47h2v22h-2zm2 0h6v6h-6zm12 0h6v6H4zm-6 6h6v6h-6zm-6 6h6v6h-6zm12 0h6v6H4z"/>
+                        </g>
+                    </svg>
+                    <div class="route-stats" aria-live="polite" aria-atomic="true">
+                        <div>Distância<strong id="distance">10 km</strong></div>
+                        <div>Ganho de elevação<strong id="gain">48 m</strong></div>
+                        <div>Altimetria
+                            <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+                                <defs><linearGradient id="chart" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                                    <stop stop-color="#f4b120" stop-opacity=".55"/><stop offset="1" stop-color="#f4b120" stop-opacity="0"/>
+                                </linearGradient></defs>
+                                <path id="altitude" d="M0 35L8 33 13 34 22 28 31 31 42 25 52 27 64 19 71 21 79 11 84 13 94 3 101 7 109 17 116 16 128 28 139 30 148 27 160 29 170 25 184 32 192 31 200 35"/>
+                            </svg>
+                        </div>
                     </div>
-
-                    <div class="floating-card floating-card-bottom">
-                        <span class="live-dot"></span>
-                        <span>
-                            <small>Ecossistema conectado</small>
-                            Evento · audiência · resultado
-                        </span>
-                    </div>
-
-                    <div class="visual-stamp" aria-hidden="true">
-                        <img src="/lib/images/runpro.svg" alt=""/>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container hero-foot">
-                <p>Uma plataforma. Diferentes negócios. O mesmo mercado em movimento.</p>
-                <a href="#para-quem" aria-label="Continuar para a próxima seção">
-                    <span>Descubra</span>
-                    <i class="fa fa-long-arrow-down" aria-hidden="true"></i>
-                </a>
+                </figure>
             </div>
         </section>
 
-        <section class="audience section" id="para-quem">
+        <section class="section" id="solucoes">
+            <div class="container" id="para-quem">
+                <span class="kicker">Soluções por perfil</span>
+                <h2>O que você faz na corrida?</h2>
+                <div class="profiles" role="tablist" aria-label="Perfil de atuação">
+                    <button type="button" role="tab" aria-selected="true" tabindex="0" aria-controls="evento" id="tab-evento"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 21V4m0 1c4-4 10 4 15 0v11c-5 4-11-4-15 0"/></svg>Organizadores</button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="midia" id="tab-midia"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9h5l11-5v16L9 15H4zm5 0v6m-4 0 2 5h4l-2-5"/></svg>Marcas e agências</button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="canais" id="tab-conteudo"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 9h20M6 13h5m-5 3h11"/></svg>Canais e criadores</button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="conta" id="tab-conta"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h18v14H3zM8 7V3h8v4M3 12l9 2 9-2m-9 0v4"/></svg>Assessorias e fornecedores</button>
+                </div>
+                <div class="profile" role="tabpanel" tabindex="0" id="evento" aria-labelledby="tab-evento">
+                    <div class="profile-copy">
+                        <h3>Sua prova no Road Runners</h3>
+                        <p>Solicite o vínculo do evento para administrar as informações da prova. Com as permissões liberadas, revise o percurso e mantenha os atletas informados.</p>
+                        <ul><li>Dados e datas da prova</li><li>Mapas GPX e altimetria</li><li>Comunicação com atletas e CRM</li></ul>
+                        <a class="text-link" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <figure class="screen">
+                        <img src="/assets/img/runpro-public/evento.webp" srcset="/assets/img/runpro-public/evento-sm.webp 480w, /assets/img/runpro-public/evento.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Busca da Corrida da Orla com a opção de solicitar o vínculo."/>
+                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                    </figure>
+                </div>
+                <div class="profile" role="tabpanel" tabindex="0" id="midia" aria-labelledby="tab-midia">
+                    <div class="profile-copy">
+                        <h3>Acompanhe o retorno da mídia</h3>
+                        <p>Escolha onde anunciar, defina o orçamento e acompanhe a entrega. Agências podem gerenciar anúncios e banners de clientes que autorizaram o acesso.</p>
+                        <ul><li>Impressões, cliques e taxa de cliques</li><li>Investimento por período</li><li>Campanhas e desafios de marca</li></ul>
+                        <a class="text-link" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <figure class="screen">
+                        <img src="/assets/img/runpro-public/midia.webp" srcset="/assets/img/runpro-public/midia-sm.webp 480w, /assets/img/runpro-public/midia.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Campanha com 44.950 impressões, 899 cliques e taxa de cliques de 2%."/>
+                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                    </figure>
+                </div>
+                <div class="profile" role="tabpanel" tabindex="0" id="canais" aria-labelledby="tab-conteudo">
+                    <div class="profile-copy">
+                        <h3>Publique a agenda no seu site</h3>
+                        <p>Selecione as provas que fazem sentido para o seu público. Confira a prévia e incorpore a agenda no domínio autorizado do seu canal.</p>
+                        <ul><li>Seleção de eventos</li><li>Datas, cidades e distâncias</li><li>Distribuição de conteúdo no seu canal</li></ul>
+                        <a class="text-link" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <figure class="screen">
+                        <img src="/assets/img/runpro-public/conteudo.webp" srcset="/assets/img/runpro-public/conteudo-sm.webp 480w, /assets/img/runpro-public/conteudo.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Prévia de uma agenda com duas provas, locais, datas e distâncias."/>
+                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                    </figure>
+                </div>
+                <div class="profile" role="tabpanel" tabindex="0" id="conta" aria-labelledby="tab-conta">
+                    <div class="profile-copy">
+                        <h3>Peça acesso para sua equipe</h3>
+                        <p>Descreva seus serviços e informe com quais eventos ou empresas trabalha. A equipe avalia quais ferramentas e permissões liberar para o seu perfil.</p>
+                        <ul><li>Cadastro como profissional ou empresa</li><li>Solicitação de acesso a uma conta</li><li>Acompanhamento da análise pelo painel</li></ul>
+                        <a class="text-link" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <figure class="screen">
+                        <img src="/assets/img/runpro-public/conta.webp" srcset="/assets/img/runpro-public/conta-sm.webp 480w, /assets/img/runpro-public/conta.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Painel com o protocolo da solicitação e o status de conta em análise."/>
+                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <section class="section shaded" id="como-comecar">
             <div class="container">
-                <div class="section-heading section-heading-wide reveal">
-                    <div>
-                        <span class="kicker">Feito para o ecossistema inteiro</span>
-                        <h2>Quem faz a corrida acontecer encontra espaço para crescer.</h2>
-                    </div>
-                    <p>
-                        O Run Pro organiza as pontas do mercado em uma experiência única — da prova que precisa lotar à marca que quer participar da conversa certa.
-                    </p>
-                </div>
-
-                <div class="audience-grid">
-                    <article class="audience-card audience-card-featured reveal">
-                        <div class="card-index">01</div>
-                        <div class="audience-icon"><i class="fa fa-flag-checkered" aria-hidden="true"></i></div>
-                        <h3>Organizadores e promotores</h3>
-                        <p>Centralize eventos, inscrições, percursos, conteúdo, divulgação e relacionamento com o corredor.</p>
-                        <ul>
-                            <li>Mais agilidade na operação</li>
-                            <li>Mais qualidade na comunicação</li>
-                            <li>Mais oportunidades de receita</li>
-                        </ul>
-                    </article>
-
-                    <article class="audience-card reveal">
-                        <div class="card-index">02</div>
-                        <div class="audience-icon"><i class="fa fa-bullseye" aria-hidden="true"></i></div>
-                        <h3>Marcas e patrocinadores</h3>
-                        <p>Encontre contexto, inventário e sinais de audiência para ativar patrocínios com mais relevância.</p>
-                        <ul>
-                            <li>Visibilidade segmentada</li>
-                            <li>Campanhas e ativações</li>
-                            <li>Leitura de interesse e alcance</li>
-                        </ul>
-                    </article>
-
-                    <article class="audience-card reveal">
-                        <div class="card-index">03</div>
-                        <div class="audience-icon"><i class="fa fa-play-circle-o" aria-hidden="true"></i></div>
-                        <h3>Canais e comunicação</h3>
-                        <p>Distribua vídeos, notícias e conteúdos para uma audiência interessada em correr, viajar e consumir esporte.</p>
-                        <ul>
-                            <li>Presença no ecossistema</li>
-                            <li>Conteúdo conectado a provas</li>
-                            <li>Novas frentes comerciais</li>
-                        </ul>
-                    </article>
-
-                    <article class="audience-card reveal">
-                        <div class="card-index">04</div>
-                        <div class="audience-icon"><i class="fa fa-handshake-o" aria-hidden="true"></i></div>
-                        <h3>Empresas do setor</h3>
-                        <p>Cronometragem, inscrições, turismo, fotografia, serviços e tecnologia podem se aproximar de quem decide.</p>
-                        <ul>
-                            <li>Conexão com organizadores</li>
-                            <li>Integrações operacionais</li>
-                            <li>Mais oportunidades B2B</li>
-                        </ul>
-                    </article>
-                </div>
+                <span class="kicker">Como começar</span>
+                <h2>Da primeira prova à campanha.</h2>
+                <p>Veja como um organizador pode preparar a divulgação da Corrida da Orla.</p>
+                <ol class="steps">
+                    <li><h3>Solicite o acesso</h3><p>Entre com o Google, informe CPF ou CNPJ e descreva sua atuação. Se a conta já existe, aguarde a liberação da equipe.</p></li>
+                    <li><h3>Encontre a prova</h3><p>Com acesso provisório a uma nova conta, busque a Corrida da Orla no Road Runners e solicite o vínculo durante a análise.</p></li>
+                    <li><h3>Prepare a campanha</h3><p>Após o pedido, escolha onde anunciar, defina o orçamento e salve o rascunho. A veiculação é paga e depende das aprovações.</p></li>
+                </ol>
+                <a class="text-link" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
-        <section class="platform-intro section section-dark" id="solucoes">
-            <div class="container platform-intro-layout">
-                <div class="platform-copy reveal">
-                    <span class="kicker">Muito além de um painel</span>
-                    <h2>O centro de comando do seu negócio na corrida.</h2>
-                    <p>
-                        O Run Pro reúne as ferramentas do dia a dia e conecta seu trabalho às plataformas que o corredor já usa para descobrir provas, acompanhar resultados e viver o esporte.
-                    </p>
-                    <a class="inline-link" href="/cadastro/">
-                        Leve sua operação para o Run Pro
-                        <i class="fa fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                </div>
-
-                <div class="platform-map reveal">
-                    <div class="map-center">
-                        <img src="/lib/images/runpro.svg" alt="Run Pro"/>
-                        <small>Seu negócio conectado</small>
-                    </div>
-                    <div class="map-node map-node-one"><i class="fa fa-calendar" aria-hidden="true"></i><span>Eventos</span></div>
-                    <div class="map-node map-node-two"><i class="fa fa-bullhorn" aria-hidden="true"></i><span>Mídia</span></div>
-                    <div class="map-node map-node-three"><i class="fa fa-users" aria-hidden="true"></i><span>Relacionamento</span></div>
-                    <div class="map-node map-node-four"><i class="fa fa-database" aria-hidden="true"></i><span>Dados</span></div>
-                    <div class="map-node map-node-five"><i class="fa fa-newspaper-o" aria-hidden="true"></i><span>Conteúdo</span></div>
-                </div>
-            </div>
-
-            <div class="container capability-grid">
-                <article class="capability-card capability-card-large reveal">
-                    <span class="capability-number">01</span>
-                    <div class="capability-icon"><i class="fa fa-calendar-check-o" aria-hidden="true"></i></div>
-                    <h3>Gestão de eventos</h3>
-                    <p>Organize seu portfólio e mantenha cada prova pronta para ser encontrada e escolhida.</p>
-                    <div class="feature-tags">
-                        <span>Cadastro e edição</span>
-                        <span>Status e pendências</span>
-                        <span>Datas e modalidades</span>
-                        <span>Organizador e local</span>
-                        <span>Links de inscrição</span>
-                    </div>
-                </article>
-
-                <article class="capability-card reveal">
-                    <span class="capability-number">02</span>
-                    <div class="capability-icon"><i class="fa fa-map-o" aria-hidden="true"></i></div>
-                    <h3>Percursos</h3>
-                    <p>Gerencie mapas e informações de rota para transformar o trajeto em parte da experiência da prova.</p>
-                    <ul class="check-list">
-                        <li>Mapas e geometria do percurso</li>
-                        <li>Importação e exportação</li>
-                        <li>Integrações com plataformas esportivas</li>
-                    </ul>
-                </article>
-
-                <article class="capability-card reveal">
-                    <span class="capability-number">03</span>
-                    <div class="capability-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></div>
-                    <h3>Conteúdo que converte</h3>
-                    <p>Apresente sua corrida com a informação que o atleta precisa para decidir e se inscrever.</p>
-                    <ul class="check-list">
-                        <li>Descrição, categorias e imagens</li>
-                        <li>Organizador, inscrição e localização</li>
-                        <li>Checklist de qualidade do conteúdo</li>
-                    </ul>
-                </article>
-
-                <article class="capability-card capability-card-accent reveal">
-                    <span class="capability-number">04</span>
-                    <div class="capability-icon"><i class="fa fa-rocket" aria-hidden="true"></i></div>
-                    <h3>Marketing e mídia</h3>
-                    <p>Coloque sua mensagem no caminho de quem já está procurando a próxima corrida.</p>
-                    <ul class="check-list">
-                        <li>Eventos Turbinados com gestão de verba</li>
-                        <li>Banners, campanhas e notificações</li>
-                        <li>Cupons de desconto e ativações</li>
-                    </ul>
-                </article>
-
-                <article class="capability-card reveal">
-                    <span class="capability-number">05</span>
-                    <div class="capability-icon"><i class="fa fa-address-card-o" aria-hidden="true"></i></div>
-                    <h3>Relacionamento e CRM</h3>
-                    <p>Estruture bases, participações e históricos para entender jornadas e criar novas conversas.</p>
-                    <ul class="check-list">
-                        <li>Importação de dados operacionais</li>
-                        <li>Histórico de participações</li>
-                        <li>Segmentação para relacionamento</li>
-                    </ul>
-                </article>
-
-                <article class="capability-card reveal">
-                    <span class="capability-number">06</span>
-                    <div class="capability-icon"><i class="fa fa-trophy" aria-hidden="true"></i></div>
-                    <h3>Desafios e experiências</h3>
-                    <p>Amplie o ciclo de engajamento com rankings, circuitos, validações e experiências conectadas.</p>
-                    <ul class="check-list">
-                        <li>Desafios e circuitos</li>
-                        <li>Rankings e validações</li>
-                        <li>Ações especiais para comunidades</li>
-                    </ul>
-                </article>
-
-                <article class="capability-card capability-card-wide reveal">
-                    <span class="capability-number">07</span>
-                    <div class="capability-icon"><i class="fa fa-share-alt" aria-hidden="true"></i></div>
-                    <div>
-                        <h3>Distribuição, canais e audiência</h3>
-                        <p>
-                            Conecte provas, resultados, vídeos, notícias e marcas ao ecossistema RunnerHub. O Run Pro aproxima a operação B2B das experiências públicas do Road Runners e do Open Results.
-                        </p>
-                    </div>
-                    <div class="distribution-flow" aria-label="Fluxo de distribuição">
-                        <span>Run Pro</span>
-                        <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
-                        <span>Road Runners</span>
-                        <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
-                        <span>Corredores</span>
-                    </div>
-                </article>
-
-                <article class="capability-card reveal">
-                    <span class="capability-number">08</span>
-                    <div class="capability-icon"><i class="fa fa-users" aria-hidden="true"></i></div>
-                    <h3>Conta e equipe</h3>
-                    <p>Reúna eventos e usuários na mesma conta Business, com contexto operacional compartilhado.</p>
-                    <ul class="check-list">
-                        <li>Gestão de contas e usuários</li>
-                        <li>Eventos vinculados à empresa</li>
-                        <li>Suporte dentro da plataforma</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-
-        <section class="intelligence section" id="inteligencia">
-            <div class="container intelligence-layout">
-                <div class="intelligence-visual reveal">
-                    <div class="bi-panel">
-                        <div class="bi-panel-header">
-                            <span>Run Pro Intelligence</span>
-                            <span class="coming-badge">Em evolução</span>
-                        </div>
-                        <div class="bi-metrics">
-                            <div>
-                                <small>Participação</small>
-                                <strong>Tendências</strong>
-                                <span class="sparkline sparkline-one"></span>
-                            </div>
-                            <div>
-                                <small>Audiência</small>
-                                <strong>Perfis</strong>
-                                <span class="sparkline sparkline-two"></span>
-                            </div>
-                            <div>
-                                <small>Engajamento</small>
-                                <strong>Retenção</strong>
-                                <span class="sparkline sparkline-three"></span>
-                            </div>
-                        </div>
-                        <div class="bi-chart">
-                            <span style="--bar: 38%"></span>
-                            <span style="--bar: 58%"></span>
-                            <span style="--bar: 46%"></span>
-                            <span style="--bar: 72%"></span>
-                            <span style="--bar: 65%"></span>
-                            <span style="--bar: 88%"></span>
-                            <span style="--bar: 80%"></span>
-                        </div>
-                        <div class="bi-axis"><span>Histórico</span><span>Próximas decisões</span></div>
-                    </div>
-                    <div class="data-ribbon">
-                        <span>Operação</span>
-                        <i></i>
-                        <span>Audiência</span>
-                        <i></i>
-                        <span>Marketing</span>
-                        <i></i>
-                        <span>Resultado</span>
-                    </div>
-                </div>
-
-                <div class="intelligence-copy reveal">
-                    <span class="kicker">O BI agora mora no Run Pro</span>
-                    <h2>O Run BI deixa de ser um produto separado.</h2>
-                    <p class="intelligence-lead">
-                        A inteligência de negócios será implementada dentro do Run Pro, conectada às ferramentas que já fazem a operação acontecer.
-                    </p>
-                    <p>
-                        Em vez de olhar dados isolados, o objetivo é transformar informações de eventos, audiência, participação, conteúdo e campanhas em uma camada única para planejamento e decisão.
-                    </p>
-
-                    <div class="intelligence-benefits">
-                        <div>
-                            <i class="fa fa-pie-chart" aria-hidden="true"></i>
-                            <span><strong>Visão integrada</strong> de participação, perfil e performance.</span>
-                        </div>
-                        <div>
-                            <i class="fa fa-refresh" aria-hidden="true"></i>
-                            <span><strong>Histórico e recorrência</strong> para entender evolução e retenção.</span>
-                        </div>
-                        <div>
-                            <i class="fa fa-lightbulb-o" aria-hidden="true"></i>
-                            <span><strong>Insights acionáveis</strong> para operação, comunicação e patrocínio.</span>
-                        </div>
-                    </div>
-
-                    <div class="roadmap-note">
-                        <i class="fa fa-info-circle" aria-hidden="true"></i>
-                        <p><strong>Importante:</strong> o módulo de Business Intelligence está em desenvolvimento e será disponibilizado gradualmente dentro do Run Pro.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="outcomes section">
+        <section class="section" id="ecossistema">
             <div class="container">
-                <div class="section-heading reveal">
-                    <span class="kicker">Do trabalho ao resultado</span>
-                    <h2>Menos pontas soltas. Mais valor em cada etapa.</h2>
+                <span class="kicker">Ecossistema RunnerHub</span>
+                <h2>Da agenda à transmissão.</h2>
+                <div class="products">
+                    <a href="https://roadrunners.run/"><strong>Road Runners</strong><span>Divulgue a prova na agenda e aproxime-se da comunidade de corredores.</span></a>
+                    <a href="https://openresults.run/"><strong>Open Results</strong><span>Consulte resultados de provas, rankings e o histórico de desempenho dos atletas.</span></a>
+                    <a href="https://runnerhub.run/runtv/"><strong>RunTV</strong><span>Leve posições, parciais e patrocinadores à transmissão ao vivo da prova.</span></a>
                 </div>
-
-                <div class="outcomes-grid">
-                    <div class="outcome reveal">
-                        <span class="outcome-icon"><i class="fa fa-cogs" aria-hidden="true"></i></span>
-                        <div>
-                            <small>Operar</small>
-                            <h3>Organize a base</h3>
-                            <p>Eventos, percursos, inscrições e conteúdo em um fluxo mais claro.</p>
-                        </div>
-                    </div>
-                    <div class="outcome reveal">
-                        <span class="outcome-icon"><i class="fa fa-bullhorn" aria-hidden="true"></i></span>
-                        <div>
-                            <small>Promover</small>
-                            <h3>Ganhe relevância</h3>
-                            <p>Mídia e distribuição onde o corredor descobre e compara provas.</p>
-                        </div>
-                    </div>
-                    <div class="outcome reveal">
-                        <span class="outcome-icon"><i class="fa fa-comments-o" aria-hidden="true"></i></span>
-                        <div>
-                            <small>Relacionar</small>
-                            <h3>Construa recorrência</h3>
-                            <p>Históricos, canais e experiências que mantêm a comunidade por perto.</p>
-                        </div>
-                    </div>
-                    <div class="outcome reveal">
-                        <span class="outcome-icon"><i class="fa fa-line-chart" aria-hidden="true"></i></span>
-                        <div>
-                            <small>Decidir</small>
-                            <h3>Evolua com dados</h3>
-                            <p>Sinais do negócio reunidos para orientar o próximo movimento.</p>
-                        </div>
-                    </div>
-                </div>
+                <a class="text-link" href="https://runnerhub.run/">Conhecer o RunnerHub <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
-        <section class="ecosystem section section-dark" id="ecossistema">
-            <div class="container ecosystem-layout">
-                <div class="ecosystem-copy reveal">
-                    <span class="kicker">Tecnologia RunnerHub</span>
-                    <h2>Uma infraestrutura criada por quem vive a corrida.</h2>
-                    <p>
-                        O Run Pro é a camada de negócios de um ecossistema brasileiro que conecta calendário, conteúdo, resultados, atletas e empresas para desenvolver o esporte de forma inteligente.
-                    </p>
+        <section class="section shaded" id="faq">
+            <div class="container faq-grid">
+                <div>
+                    <span class="kicker">Dúvidas e contato</span>
+                    <h2>Antes de começar.</h2>
+                    <a class="text-link" href="https://wa.me/message/6ZP5S5ZDJNGWE1" target="_blank" rel="noopener noreferrer">Falar com o comercial no WhatsApp <span aria-hidden="true">↗</span></a>
                 </div>
-
-                <div class="ecosystem-products">
-                    <a class="product-card reveal" href="https://roadrunners.run/" target="_blank" rel="noopener noreferrer">
-                        <img src="/lib/images/rr.png" alt="Road Runners"/>
-                        <p>Descoberta, calendário e planejamento da próxima corrida.</p>
-                        <span>Conhecer <i class="fa fa-external-link" aria-hidden="true"></i></span>
-                    </a>
-                    <a class="product-card reveal" href="https://openresults.run/" target="_blank" rel="noopener noreferrer">
-                        <img src="/lib/images/or.png" alt="Open Results"/>
-                        <p>Resultados reunidos para tornar a corrida mais acessível e transparente.</p>
-                        <span>Conhecer <i class="fa fa-external-link" aria-hidden="true"></i></span>
-                    </a>
-                    <div class="product-card product-card-runpro reveal">
-                        <img src="/lib/images/runpro.svg" alt="Run Pro"/>
-                        <p>Operação, promoção, relacionamento e inteligência para o mercado.</p>
-                        <span>Você está aqui</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="faq section" id="faq">
-            <div class="container faq-layout">
-                <div class="faq-heading reveal">
-                    <span class="kicker">Perguntas frequentes</span>
-                    <h2>Antes de entrar na pista.</h2>
-                    <p>Se ainda ficar alguma dúvida, nossa equipe ajuda a encontrar a melhor forma de usar o Run Pro no seu negócio.</p>
-                    <a class="inline-link" href="https://wa.me/5548991534589" target="_blank" rel="noopener noreferrer">
-                        Falar com a equipe
-                        <i class="fa fa-whatsapp" aria-hidden="true"></i>
-                    </a>
-                </div>
-
                 <div class="faq-list">
-                    <details class="reveal">
-                        <summary>Para quem é o Run Pro?<span></span></summary>
-                        <p>Para organizadores e promotores de eventos, marcas, patrocinadores, canais de conteúdo, agências, fornecedores e outras empresas que atuam no mercado da corrida de rua.</p>
+                    <details><summary>O que é gratuito?</summary>
+                        <p>A solicitação de acesso é gratuita. Mídia, serviços e determinados módulos têm condições comerciais próprias. Confira o orçamento antes de enviar uma campanha.</p>
                     </details>
-                    <details class="reveal">
-                        <summary>O acesso é gratuito?<span></span></summary>
-                        <p>O cadastro da empresa e o acesso inicial podem ser solicitados gratuitamente. Algumas soluções de mídia, campanhas, serviços ou módulos poderão ter condições comerciais próprias.</p>
+                    <details><summary>Preciso ter uma empresa?</summary>
+                        <p>Você pode solicitar acesso com CPF ou CNPJ. Use sua conta Google e informe seu perfil de atuação. Os recursos disponíveis dependem da análise da conta e das suas permissões.</p>
                     </details>
-                    <details class="reveal">
-                        <summary>Como meus eventos entram no Run Pro?<span></span></summary>
-                        <p>Após a aprovação da conta, você pode solicitar o vínculo dos eventos da empresa e administrar as informações disponíveis de acordo com as permissões liberadas.</p>
+                    <details><summary>Posso vincular uma prova durante a análise?</summary>
+                        <p>Se a nova conta tiver acesso provisório, você já pode pedir o vínculo e, em seguida, preparar uma campanha em rascunho. O pedido depende de aprovação. Quem solicita acesso a uma conta existente precisa aguardar a liberação.</p>
                     </details>
-                    <details class="reveal">
-                        <summary>O Run BI ainda existe?<span></span></summary>
-                        <p>Não como produto independente. A proposta de Business Intelligence será implementada como um módulo integrado ao Run Pro, aproximando análise e operação.</p>
+                    <details id="inteligencia"><summary>Quais indicadores posso consultar? E o Run BI?</summary>
+                        <p>Quem gerencia campanhas pode consultar impressões e cliques. Organizadores com acesso a percursos podem conferir distância e elevação. A integração do Run BI ao RunPro está em desenvolvimento, com liberação gradual.</p>
                     </details>
-                    <details class="reveal">
-                        <summary>Como minha marca ou canal pode participar?<span></span></summary>
-                        <p>Solicite o acesso da empresa e conte à equipe sobre sua atuação. O cadastro será analisado para liberar as funcionalidades e oportunidades adequadas ao seu perfil.</p>
+                    <details><summary>Já tenho acesso. Como peço ajuda?</summary>
+                        <p><a href="/?login=1&amp;redirect=%2Fsuporte%2F">Entre para acessar o suporte</a> com a conta Google que você usa no RunPro. Se não conseguir entrar, fale com a equipe pelo WhatsApp.</p>
                     </details>
                 </div>
             </div>
         </section>
-
-        <section class="final-cta">
-            <div class="final-cta-grid" aria-hidden="true"></div>
-            <div class="container final-cta-inner">
-                <div class="final-cta-copy reveal">
-                    <span class="kicker">Sua próxima largada começa aqui</span>
-                    <h2>O mercado corre. Seu negócio também pode.</h2>
-                    <p>Entre para o ecossistema Run Pro e transforme presença em relacionamento, dados em decisões e corridas em oportunidades.</p>
-                </div>
-                <div class="final-cta-actions reveal">
-                    <a class="button button-primary button-large" href="/cadastro/">
-                        Solicitar acesso gratuito
-                        <i class="fa fa-arrow-right" aria-hidden="true"></i>
-                    </a>
-                    <button class="button button-ghost button-large" type="button" data-login-open>Já tenho acesso</button>
+        <section class="section closing">
+            <div class="container"><h2>Comece a usar o RunPro.</h2>
+                <div class="actions"><a class="button button-primary" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
+                    <button type="button" class="text-link" data-login-open>Já tenho acesso <span aria-hidden="true">↗</span></button>
                 </div>
             </div>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="container footer-top">
-            <a class="brand footer-brand" href="#inicio" aria-label="Run Pro — voltar ao início">
-                <img src="/lib/images/runpro.svg" alt="Run Pro"/>
-                <span class="brand-signature" aria-hidden="true">Road Runners <strong>Business</strong></span>
-            </a>
-            <p>A tecnologia do RunnerHub a serviço de quem faz a corrida acontecer.</p>
-            <div class="social-links" aria-label="Redes sociais">
-                <a href="https://www.instagram.com/runnerhub.run/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa fa-instagram"></i></a>
-                <a href="https://www.linkedin.com/company/runnerhub/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fa fa-linkedin"></i></a>
-                <a href="https://www.facebook.com/runnerhub.run" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fa fa-facebook"></i></a>
-                <a href="https://www.strava.com/clubs/runnerhub" target="_blank" rel="noopener noreferrer" aria-label="Strava"><i class="icon-strava" aria-hidden="true"></i></a>
+    <footer>
+        <div class="container">
+            <div><a href="#inicio" class="brand" aria-label="RunPro, voltar ao início"><img src="/lib/images/runpro.svg" alt="RunPro" width="123" height="35"/></a>
+                <span>© <cfoutput>#year(now())#</cfoutput> <a href="https://runnerhub.run/">RunnerHub</a></span>
             </div>
-        </div>
-        <div class="container footer-bottom">
-            <p>© <cfoutput>#year(now())#</cfoutput> RunnerHub. Todos os direitos reservados.</p>
-            <div>
-                <a href="/faq/">FAQ</a>
-                <a href="/suporte/">Suporte</a>
-                <a href="https://roadrunners.run/" target="_blank" rel="noopener noreferrer">Road Runners</a>
-                <a href="https://openresults.run/" target="_blank" rel="noopener noreferrer">Open Results</a>
-            </div>
+            <nav aria-label="Ajuda"><a href="#faq">Dúvidas</a><a href="/?login=1&amp;redirect=%2Fsuporte%2F">Entrar para acessar o suporte</a></nav>
+            <nav aria-label="Redes sociais">
+                <a href="https://www.instagram.com/runnerhub.run/">Instagram</a>
+                <a href="https://www.linkedin.com/company/runnerhub/">LinkedIn</a>
+                <a href="https://www.facebook.com/runnerhub.run">Facebook</a>
+                <a href="https://www.strava.com/clubs/runnerhub">Strava</a>
+            </nav>
         </div>
     </footer>
-
-    <a class="whatsapp-float" href="https://wa.me/5548991534589" target="_blank" rel="noopener noreferrer" aria-label="Falar com a equipe pelo WhatsApp">
-        <i class="fa fa-whatsapp" aria-hidden="true"></i>
-        <span>Fale com a gente</span>
-    </a>
 
     <cfset VARIABLES.loginResearchRedirect = isDefined("URL.redirect")
         AND left(trim(URL.redirect & ""), 10) EQ "/pesquisa/"
@@ -606,9 +256,9 @@
         <div class="login-backdrop" data-login-close></div>
         <div class="login-dialog" role="dialog" aria-modal="true" aria-labelledby="login-title">
             <button class="modal-close" type="button" aria-label="Fechar" data-login-close>
-                <i class="fa fa-times" aria-hidden="true"></i>
+                <span aria-hidden="true">×</span>
             </button>
-            <img class="login-logo" src="/lib/images/runpro.svg" alt="Run Pro"/>
+            <img class="login-logo" src="/lib/images/runpro.svg" alt="RunPro"/>
             <cfif VARIABLES.loginResearchRedirect>
                 <span class="login-kicker">Conta Road Runners</span>
                 <h2 id="login-title">Entre para continuar a entrevista.</h2>
@@ -617,10 +267,14 @@
                 <span class="login-kicker">Central de Saúde</span>
                 <h2 id="login-title">Entre para acessar a operação médica.</h2>
                 <p>Depois do login, você voltará a esta Central. Se ainda não possuir permissão, poderá solicitar o perfil Médico.</p>
+            <cfelseif structKeyExists(URL,"redirect") AND URL.redirect EQ "/suporte/">
+                <span class="login-kicker">Suporte RunPro</span>
+                <h2 id="login-title">Entre para pedir ajuda.</h2>
+                <p>Use a conta Google autorizada a acessar o painel. Se não conseguir entrar, <a href="https://wa.me/message/6ZP5S5ZDJNGWE1" target="_blank" rel="noopener noreferrer">fale com a equipe do RunnerHub pelo WhatsApp</a>.</p>
             <cfelse>
-                <span class="login-kicker">Acesso Business</span>
+                <span class="login-kicker">Acesso RunPro</span>
                 <h2 id="login-title">Bem-vindo de volta.</h2>
-                <p>Entre com o mesmo e-mail Google usado no cadastro aprovado da sua empresa.</p>
+                <p>Use a mesma conta Google da sua solicitação de acesso.</p>
             </cfif>
 
             <div class="google-login-wrap">
@@ -641,117 +295,20 @@
                      data-text="signin_with"
                      data-shape="rectangular"
                      data-logo_alignment="left"
-                     data-width="320">
+                     data-width="240">
                 </div>
             </div>
 
             <cfif NOT VARIABLES.loginResearchRedirect AND NOT VARIABLES.loginHealthRedirect>
                 <div class="login-divider"><span>ou</span></div>
-                <p class="login-new">Sua empresa ainda não está no Run Pro?</p>
+                <p class="login-new">Ainda não tem acesso?</p>
                 <a class="button button-primary" href="/cadastro/">Solicitar acesso gratuito</a>
-                <small>O cadastro passa por uma análise rápida da equipe RunnerHub.</small>
+                <small>O cadastro passa por uma análise da equipe RunnerHub.</small>
             </cfif>
         </div>
     </div>
 
     <script>
-        (function () {
-            var header = document.querySelector("[data-site-header]");
-            var menuButton = document.querySelector("[data-menu-toggle]");
-            var mainNav = document.querySelector("[data-main-nav]");
-            var modal = document.querySelector("[data-login-modal]");
-            var loginOpeners = document.querySelectorAll("[data-login-open]");
-            var loginClosers = document.querySelectorAll("[data-login-close]");
-            var lastFocusedElement = null;
-
-            function updateHeader() {
-                if (header) {
-                    header.classList.toggle("is-scrolled", window.scrollY > 24);
-                }
-            }
-
-            function closeMenu() {
-                if (!menuButton || !mainNav) return;
-                menuButton.setAttribute("aria-expanded", "false");
-                mainNav.classList.remove("is-open");
-                document.body.classList.remove("menu-open");
-            }
-
-            function openLogin(event) {
-                if (event) event.preventDefault();
-                if (!modal) return;
-                lastFocusedElement = document.activeElement;
-                modal.classList.add("is-open");
-                modal.setAttribute("aria-hidden", "false");
-                document.body.classList.add("modal-open");
-                var closeButton = modal.querySelector(".modal-close");
-                if (closeButton) closeButton.focus();
-            }
-
-            function closeLogin() {
-                if (!modal) return;
-                modal.classList.remove("is-open");
-                modal.setAttribute("aria-hidden", "true");
-                document.body.classList.remove("modal-open");
-                if (lastFocusedElement) lastFocusedElement.focus();
-            }
-
-            if (menuButton && mainNav) {
-                menuButton.addEventListener("click", function () {
-                    var isOpen = menuButton.getAttribute("aria-expanded") === "true";
-                    menuButton.setAttribute("aria-expanded", String(!isOpen));
-                    mainNav.classList.toggle("is-open", !isOpen);
-                    document.body.classList.toggle("menu-open", !isOpen);
-                });
-
-                mainNav.querySelectorAll("a").forEach(function (link) {
-                    link.addEventListener("click", closeMenu);
-                });
-            }
-
-            loginOpeners.forEach(function (button) {
-                button.addEventListener("click", openLogin);
-            });
-
-            loginClosers.forEach(function (button) {
-                button.addEventListener("click", closeLogin);
-            });
-
-            document.addEventListener("keydown", function (event) {
-                if (event.key === "Escape") {
-                    closeMenu();
-                    closeLogin();
-                }
-            });
-
-            var revealItems = document.querySelectorAll(".reveal");
-            if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-                var revealObserver = new IntersectionObserver(function (entries, observer) {
-                    entries.forEach(function (entry) {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.add("is-visible");
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.12 });
-
-                revealItems.forEach(function (item) {
-                    revealObserver.observe(item);
-                });
-            } else {
-                revealItems.forEach(function (item) {
-                    item.classList.add("is-visible");
-                });
-            }
-
-            updateHeader();
-            window.addEventListener("scroll", updateHeader, { passive: true });
-
-            if (new URLSearchParams(window.location.search).get("login") === "1") {
-                openLogin();
-            }
-        })();
-
         function handleCredentialResponse(response) {
             if (window.location.search.indexOf("logout=1") >= 0 && response && response.select_by === "auto") {
                 return;
@@ -762,7 +319,7 @@
             var callbackForm = document.createElement("form");
             callbackForm.method = "POST";
             callbackForm.action = "/";
-            var callbackFields = {action: "googlesignin", credential: response.credential,
+            var callbackFields = {action: "googlesignin", credential: response.credential, runpro_home: "1",
                 business_login_csrf: <cfoutput>#serializeJSON(SESSION.businessLoginCsrf)#</cfoutput>};
             var requestedRedirect = new URLSearchParams(window.location.search).get("redirect") || "";
             if (requestedRedirect.indexOf("/") === 0 && requestedRedirect.indexOf("//") !== 0 && requestedRedirect.indexOf("\\") < 0) {
@@ -796,5 +353,6 @@
             return false;
         }
     </script>
+    <script src="https://accounts.google.com/gsi/client" async></script>
 </body>
 </html>

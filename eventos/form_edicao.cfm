@@ -28,6 +28,15 @@
                         <li class="nav-item" role="presentation">
                             <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "percursos">active</cfif> px-3" id="ex1-tab-4" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Percursos</a>
                         </li>
+                        <li class="nav-item" role="presentation">
+                            <cfset eventConversionsTabUrl="/eventos/?id_evento=" & val(URL.id_evento) & "&sessao=conversoes"/>
+                            <cfloop list="preset,periodo,busca,regiao,cidade,estado,id_agrega_evento,agregador_tag,mostrar" index="eventConversionsFilter">
+                                <cfif len(URL[eventConversionsFilter] ?: "")><cfset eventConversionsTabUrl &= "&" & eventConversionsFilter & "=" & encodeForURL(URL[eventConversionsFilter])/></cfif>
+                            </cfloop>
+                            <a class="nav-link <cfif URL.sessao EQ 'conversoes'>active</cfif> px-3" id="evento-conversoes-tab"
+                                href="<cfoutput>#encodeForHTMLAttribute(eventConversionsTabUrl)#</cfoutput>"
+                                <cfif URL.sessao EQ 'conversoes'>aria-current="page"</cfif>>Conversões</a>
+                        </li>
                         <cfif VARIABLES.adminIsAdmin>
                             <li class="nav-item" role="presentation">
                                 <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "fontes">active</cfif> px-3" id="ex1-tab-8" href="#ex1-tabs-8" role="tab" aria-controls="ex1-tabs-8" aria-selected="<cfoutput>#URL.sessao EQ 'fontes' ? 'true' : 'false'#</cfoutput>">Fontes e revisões</a>
@@ -183,15 +192,25 @@
 
                             <div class="input-group mb-3">
                                   <div data-mdb-input-init class="form-outline">
-                                    <input type="text" class="form-control pt-3" maxlength="512" id="txtUrlInscricao" name="url_inscricao" value="<cfoutput>#qEvento.url_inscricao#</cfoutput>"/>
-                                    <label class="form-label" for="txtUrlInscricao">URL de Inscrição</label>
+                                    <input type="text" class="form-control pt-3" maxlength="512" id="txtUrlInscricao" name="url_inscricao" value="<cfoutput>#encodeForHTMLAttribute(qEvento.url_inscricao & '')#</cfoutput>"/>
+                                    <label class="form-label" for="txtUrlInscricao">Link principal de inscrição</label>
                                 </div>
-                                <cfif len(trim(qEvento.url_inscricao))>
-                                    <a target="_blank" href="<cfoutput>#qEvento.url_inscricao#</cfoutput>" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
+                                <cfif reFindNoCase("^https?://",trim(qEvento.url_inscricao & ""))>
+                                    <a target="_blank" rel="noopener" href="<cfoutput>#encodeForHTMLAttribute(qEvento.url_inscricao & '')#</cfoutput>" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
                                         Abrir Link
                                     </a>
                                 </cfif>
                             </div>
+
+                            <cfif listFindNoCase(qEvento.columnList,"urls_inscricao_adicionais")>
+                                <cfset eventSignupLinks=new services.EventRegistrationLinks().readAdditional(qEvento.urls_inscricao_adicionais & "")/>
+                                <div class="mb-3">
+                                    <label class="form-label" for="event-additional-links">Links de inscrição adicionais</label>
+                                    <textarea class="form-control" id="event-additional-links" name="urls_inscricao_adicionais"
+                                        rows="3" maxlength="5140" aria-describedby="event-additional-links-help"><cfoutput>#encodeForHTML(arrayToList(eventSignupLinks,chr(10)))#</cfoutput></textarea>
+                                    <div class="form-text" id="event-additional-links-help">Inclua até 10 URLs completas, uma por linha. A aba Conversões reconhece as plataformas pelos links salvos.</div>
+                                </div>
+                            </cfif>
 
                             <div class="input-group mb-3">
                                   <div data-mdb-input-init class="form-outline">
@@ -260,6 +279,8 @@
                     <!--- PERCURSOS --->
 
                     <cfinclude template="form_edicao_percursos.cfm"/>
+
+                    <cfinclude template="form_edicao_conversoes.cfm"/>
 
 
                     <cfif VARIABLES.adminIsAdmin>

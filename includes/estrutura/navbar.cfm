@@ -1,81 +1,14 @@
 <cfif structKeyExists(REQUEST,"businessAccessContext") AND REQUEST.businessAccessContext.accessMode EQ "DELEGATED">
-    <nav aria-label="Conta ativa" class="business-delegated-navigation p-3">
-        <cfoutput><strong>#encodeForHTML(VARIABLES.businessActiveAccountName)#</strong> · Acesso pela gestora</cfoutput>
-        <a href="/selecionar-conta/">Trocar conta</a> · <a href="/logout.cfm">Sair</a>
+    <nav aria-label="Conta ativa" class="business-delegated-navigation runpro-client-account">
+        <img src="/lib/images/runpro.svg" alt="RunPro" width="126" height="36">
+        <span class="runpro-client-name">Acesso pela gestora<cfoutput><strong>#encodeForHTML(VARIABLES.businessActiveAccountName)#</strong></cfoutput></span>
+        <a href="/selecionar-conta/">Trocar conta</a> <a href="/logout.cfm">Sair</a>
     </nav>
     <cfexit method="exittemplate"/>
 </cfif>
 <style>
-  .business-topbar-notification-menu {
-    width: min(22rem, calc(100vw - 1rem));
-    min-width: 18rem;
-    max-width: calc(100vw - 1rem);
-  }
-
-  .business-topbar-notification-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 0.7rem;
-    white-space: normal;
-    line-height: 1.35;
-  }
-
-  .business-topbar-notification-icon {
-    flex: 0 0 auto;
-    margin-top: 0.1rem;
-  }
-
-  .business-topbar-notification-text {
-    min-width: 0;
-  }
-
-  .business-topbar-notification-actions {
-    background: var(--mdb-body-bg);
-  }
-
-  .business-topbar-chat-menu {
-    max-height: min(30rem, 65vh);
-    overflow-y: auto;
-  }
-
-  .business-topbar-chat-menu .business-topbar-notification-text {
-    overflow-wrap: anywhere;
-  }
-
-  .business-meet-topbar-item {
-    align-items: center;
-    display: flex;
-  }
-
-  .business-meet-topbar-link {
-    align-items: center;
-    background: rgba(255, 255, 255, .045);
-    border: 1px solid rgba(255, 255, 255, .1);
-    border-radius: 999px;
-    color: rgba(255, 255, 255, .82) !important;
-    display: inline-flex;
-    font-family: inherit;
-    gap: .38rem;
-    margin: 0 .35rem;
-    min-height: 2.15rem;
-    padding: .22rem .55rem !important;
-    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
-  }
-
-  .business-meet-topbar-link:hover,
-  .business-meet-topbar-link:focus {
-    background: rgba(52, 168, 83, .14);
-    border-color: rgba(82, 210, 119, .45);
-    color: #fff !important;
-  }
-
-  .business-meet-topbar-link.disabled {
-    opacity: .5;
-    pointer-events: none;
-  }
-
   .business-meet-topbar-status {
-    background: #8b949e;
+    background: #999;
     border: 2px solid #333;
     border-radius: 50%;
     box-shadow: 0 0 0 1px rgba(255, 255, 255, .12);
@@ -135,7 +68,7 @@
   .business-meet-topbar-avatar-tone-2 { background: #168b75; }
   .business-meet-topbar-avatar-tone-3 { background: #b45c46; }
   .business-meet-topbar-avatar-tone-4 { background: #60758d; }
-  .business-meet-topbar-avatar-overflow { background: #59616b; }
+  .business-meet-topbar-avatar-overflow { background: #595959; }
 
   .business-meet-topbar-count {
     align-items: center;
@@ -157,7 +90,7 @@
     pointer-events: none;
     position: fixed;
     right: 1rem;
-    top: 4.6rem;
+    top: var(--runpro-toast-top, 4.6rem);
     width: min(23rem, calc(100vw - 2rem));
     z-index: 2000000;
   }
@@ -165,7 +98,7 @@
   .business-meet-arrival-toast {
     align-items: center;
     animation: business-meet-toast-in .22s ease-out both;
-    background: rgba(35, 40, 45, .97);
+    background: rgba(30, 30, 30, .97);
     border: 1px solid rgba(82, 210, 115, .38);
     border-radius: .8rem;
     box-shadow: 0 .75rem 2rem rgba(0, 0, 0, .3);
@@ -245,110 +178,22 @@
     .business-meet-arrival-toast { animation: none; transition: none; }
   }
 
-  .business-navbar-account-context {
-    align-items: center;
-    display: flex;
-    gap: .55rem;
-    min-width: 0;
-  }
-
-  .business-navbar-account-icon {
-    align-items: center;
-    background: rgba(250, 177, 32, .12);
-    border-radius: .6rem;
-    color: #fab120;
-    display: inline-flex;
-    flex: 0 0 2.15rem;
-    height: 2.15rem;
-    justify-content: center;
-  }
-
-  .business-navbar-account-copy {
-    min-width: 0;
-  }
-
-  .business-navbar-account-label {
-    color: rgba(255, 255, 255, .52);
-    display: block;
-    font-size: .65rem;
-    font-weight: 600;
-    letter-spacing: .08em;
-    line-height: 1;
-    margin-bottom: .25rem;
-    text-transform: uppercase;
-  }
-
-  .business-navbar-account-name {
-    color: #fff;
-    display: block;
-    font-size: .92rem;
-    font-weight: 700;
-    line-height: 1.1;
-    max-width: min(38vw, 28rem);
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .business-navbar-account-switch {
-    align-items: center;
-    border-color: rgba(255, 255, 255, .18);
-    border-radius: 50%;
-    color: rgba(255, 255, 255, .78);
-    display: inline-flex;
-    flex: 0 0 2rem;
-    height: 2rem;
-    justify-content: center;
-    padding: 0;
-    width: 2rem;
-  }
-
-  .business-navbar-account-switch:hover,
-  .business-navbar-account-switch:focus {
-    border-color: #fab120;
-    color: #fab120;
-  }
-
-  @media (max-width: 767.98px) {
-    .business-navbar-account-icon,
-    .business-navbar-account-label {
-      display: none;
-    }
-
-    .business-navbar-account-name {
-      max-width: 42vw;
-    }
-
-    .business-meet-topbar-link {
-      gap: .28rem;
-      margin-left: .15rem;
-      margin-right: .15rem;
-      padding-left: .42rem !important;
-      padding-right: .42rem !important;
-    }
-
-    .business-meet-topbar-avatars {
-      display: none;
-    }
-
-    .business-meet-topbar-count:not([hidden]) {
-      display: inline-flex;
-    }
-  }
 </style>
 
-<nav id="main-navbar" class="navbar navbar-expand-lg navbar-light fixed-top shadow-1" style="background-color: #333333;">
+<nav id="main-navbar" class="navbar navbar-expand-lg fixed-top" aria-label="Conta e notificações">
     <!-- Container wrapper -->
     <div class="container-fluid">
         <!-- Toggler -->
         <button data-mdb-toggle="sidenav" data-mdb-target="#main-sidenav"
-                class="btn shadow-0 p-0 me-3 d-block d-xl-none"
-                data-mdb-ripple-init aria-controls="#main-sidenav" aria-haspopup="true">
-            <i class="fas fa-bars fa-lg"></i>
+                class="runpro-toggle d-xl-none"
+                type="button" aria-controls="main-sidenav" aria-expanded="false" aria-label="Abrir menu">
+            <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
 
+        <img class="runpro-navbar-brand d-xl-none" src="/lib/images/runpro.svg" width="100" height="29" alt="RunPro">
+
         <!-- Account context -->
-        <cfset VARIABLES.businessNavbarAccountName = "Road Runners Business"/>
+        <cfset VARIABLES.businessNavbarAccountName = "RunPro"/>
         <cfif isDefined("VARIABLES.businessActiveAccountName") AND len(trim(VARIABLES.businessActiveAccountName))>
             <cfset VARIABLES.businessNavbarAccountName = VARIABLES.businessActiveAccountName/>
         <cfelseif isDefined("VARIABLES.businessPendingAccountName") AND len(trim(VARIABLES.businessPendingAccountName))>
@@ -357,16 +202,20 @@
             <cfset VARIABLES.businessNavbarAccountName = "Todas as contas"/>
         </cfif>
         <div class="business-navbar-account-context my-auto">
-            <span class="business-navbar-account-icon"><i class="fa-solid fa-building"></i></span>
+            <span class="business-navbar-account-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
             <span class="business-navbar-account-copy">
                 <span class="business-navbar-account-label"><cfif isDefined("VARIABLES.businessPendingWorkspace") AND VARIABLES.businessPendingWorkspace>Conta em análise<cfelse>Conta ativa</cfif></span>
                 <cfoutput><span class="business-navbar-account-name" title="#encodeForHTMLAttribute(VARIABLES.businessNavbarAccountName)#">#encodeForHTML(VARIABLES.businessNavbarAccountName)#</span></cfoutput>
             </span>
             <cfif structKeyExists(REQUEST,"businessDelegationEnabled") AND REQUEST.businessDelegationEnabled>
-                <a class="btn btn-outline-light business-navbar-account-switch" href="/selecionar-conta/" aria-label="Trocar conta">Trocar conta</a>
+                <a class="btn btn-outline-light business-navbar-account-switch" href="/selecionar-conta/" aria-label="Trocar conta" title="Trocar conta">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    <span>Trocar conta</span>
+                </a>
             <cfelseif isDefined("VARIABLES.businessAccountSwitchAvailable") AND VARIABLES.businessAccountSwitchAvailable>
                 <button class="btn btn-outline-light business-navbar-account-switch" type="button" data-business-account-modal-open aria-label="Trocar conta" title="Trocar conta">
-                    <i class="fa-solid fa-right-left"></i>
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    <span>Trocar conta</span>
                 </button>
             </cfif>
         </div>
@@ -548,7 +397,7 @@
             <li class="nav-item dropdown">
 
                 <!---<a class="nav-link dropdown-toggle hidden-arrow d-flex align-items-center" href="#"--->
-                   <!---id="navbarDropdownMenuLink" role="button" data-mdb-dropdown-init aria-expanded="false">--->
+                   <!---id="navbarDropdownMenuLink" aria-label="Menu do perfil" role="button" data-mdb-dropdown-init aria-expanded="false">--->
                     <!---<img src="https://mdbootstrap.com/img/new/avatars/2.jpg" class="rounded-circle" height="22" alt="Avatar"--->
                          <!---loading="lazy" />--->
                 <!---</a>--->
@@ -561,11 +410,12 @@
 
                 <!--- USER --->
 
-                <a class="nav-link dropdown-toggle hidden-arrow d-flex align-items-center" href="#" id="navbarDropdownMenuLink" role="button" data-mdb-dropdown-init aria-expanded="false">
-                    <cfoutput><img src="#len(trim(qPerfil.imagem_usuario)) ? qPerfil.imagem_usuario : '/assets/user.png'#"
-                    style="max-height: 22px;" alt="imagem do usuário" class="rounded-circle" onerror="this.onerror=null;this.src='/assets/user.png';"/></cfoutput>
+                <a class="nav-link dropdown-toggle hidden-arrow d-flex align-items-center" href="#" id="navbarDropdownMenuLink" aria-label="Menu do perfil" role="button" data-mdb-dropdown-init aria-expanded="false">
+                    <cfoutput><img src="#len(trim(qPerfil.imagem_usuario)) ? encodeForHTMLAttribute(qPerfil.imagem_usuario) : '/assets/user.png'#"
+                    width="32" height="32" alt="" class="rounded-circle" onerror="this.onerror=null;this.src='/assets/user.png';"/></cfoutput>
                 </a>
-                <ul class="dropdown-menu dropdown-menu-end dropdown-menu-lg-start" style="z-index: 999999;">
+                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
+                    <li><span class="dropdown-header"><cfoutput>#encodeForHTML(VARIABLES.businessNavbarAccountName)#</cfoutput></span></li>
                     <li><a class="dropdown-item" href="/">Meus Painéis</a></li>
                     <li><a class="dropdown-item" href="https://roadrunners.run/atleta/" target="_blank">Meu Perfil</a></li>
                     <!---<li><a class="dropdown-item" href="/powerups/">Power Ups</a></li>--->

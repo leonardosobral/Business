@@ -1,115 +1,179 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-
 <cfprocessingdirective pageencoding="utf-8"/>
+
+<!--- Resolve the session and current account through the home on direct visits. --->
+<cfif NOT structKeyExists(VARIABLES,"businessPendingWorkspace") AND NOT structKeyExists(VARIABLES,"qBusinessPendingRegistration")>
+    <cflocation url="/?login=1" addtoken="false"/>
+</cfif>
 
 <cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.pendingRegistrationName = isDefined("REQUEST.businessIdentity.name") ? REQUEST.businessIdentity.name : "Seu cadastro"/>
 <cfset VARIABLES.pendingRegistrationEmail = isDefined("REQUEST.businessIdentity.email") ? REQUEST.businessIdentity.email : ""/>
 <cfset VARIABLES.pendingRegistrationStatus = "PENDENTE"/>
-<cfif isDefined("qBusinessPendingRegistration") AND qBusinessPendingRegistration.recordcount>
-    <cfset VARIABLES.pendingRegistrationName = qBusinessPendingRegistration.nome_responsavel/>
-    <cfset VARIABLES.pendingRegistrationEmail = qBusinessPendingRegistration.email_responsavel/>
-    <cfset VARIABLES.pendingRegistrationStatus = uCase(trim(qBusinessPendingRegistration.status))/>
+<cfset VARIABLES.pendingRegistrationHasDetails = structKeyExists(VARIABLES,"qBusinessPendingRegistration")
+    AND isQuery(VARIABLES.qBusinessPendingRegistration) AND VARIABLES.qBusinessPendingRegistration.recordcount GT 0/>
+<cfif VARIABLES.pendingRegistrationHasDetails>
+    <cfset VARIABLES.pendingRegistrationName = VARIABLES.qBusinessPendingRegistration.nome_responsavel/>
+    <cfset VARIABLES.pendingRegistrationEmail = VARIABLES.qBusinessPendingRegistration.email_responsavel/>
+    <cfset VARIABLES.pendingRegistrationStatus = uCase(trim(VARIABLES.qBusinessPendingRegistration.status))/>
+    <cfset VARIABLES.pendingRegistrationType = VARIABLES.qBusinessPendingRegistration.tipo_prestador & ""/>
+    <cfif VARIABLES.pendingRegistrationType EQ "Agencia">
+        <cfset VARIABLES.pendingRegistrationType = "Agência"/>
+    <cfelseif VARIABLES.pendingRegistrationType EQ "Midia/Criador">
+        <cfset VARIABLES.pendingRegistrationType = "Mídia ou criador"/>
+    <cfelseif VARIABLES.pendingRegistrationType EQ "Marca/Patrocinador">
+        <cfset VARIABLES.pendingRegistrationType = "Marca ou patrocinador"/>
+    </cfif>
 </cfif>
 
-<cfset VARIABLES.pendingRegistrationBadge = "Cadastro em analise"/>
-<cfset VARIABLES.pendingRegistrationTitle = "Sua solicitacao ainda esta pendente"/>
-<cfset VARIABLES.pendingRegistrationMessage = "O login Google foi confirmado, mas a area Business so sera liberada depois que um admin aprovar a empresa e vincular sua conta."/>
-<cfset VARIABLES.pendingAgencyOwner = isDefined("qBusinessPendingRegistration") AND qBusinessPendingRegistration.recordcount AND len(trim(qBusinessPendingRegistration.origem_gestora_id & ""))/>
+<cfset VARIABLES.pendingAgencyOwner = VARIABLES.pendingRegistrationHasDetails
+    AND listFindNoCase(VARIABLES.qBusinessPendingRegistration.columnList, "origem_gestora_id")
+    AND len(trim(VARIABLES.qBusinessPendingRegistration.origem_gestora_id & ""))/>
+<cfset VARIABLES.pendingRegistrationTitle = "Conta"/>
+<cfset VARIABLES.pendingRegistrationState = "em análise"/>
+<cfset VARIABLES.pendingRegistrationMessage = "Sua identidade foi confirmada pelo Google. Para acessar o painel, aguarde a aprovação do pedido e o vínculo do seu perfil à conta."/>
 <cfif VARIABLES.pendingAgencyOwner>
-    <cfset VARIABLES.pendingRegistrationBadge = "Conta em revisão"/>
-    <cfset VARIABLES.pendingRegistrationTitle = "Sua titularidade foi confirmada"/>
-    <cfset VARIABLES.pendingRegistrationMessage = "A conta criada pela gestora ainda aguarda aprovação interna. A confirmação do convite não libera campanhas ou eventos antes da aprovação."/>
+    <cfset VARIABLES.pendingRegistrationState = "em revisão"/>
+    <cfset VARIABLES.pendingRegistrationMessage = "Sua titularidade foi confirmada. A conta criada pela gestora aguarda aprovação interna. Eventos e campanhas só serão liberados depois da aprovação."/>
 </cfif>
 
 <cfif VARIABLES.pendingRegistrationStatus EQ "APROVADA">
-    <cfset VARIABLES.pendingRegistrationBadge = "Cadastro aprovado"/>
-    <cfset VARIABLES.pendingRegistrationTitle = "Estamos concluindo o vinculo da sua conta"/>
-    <cfset VARIABLES.pendingRegistrationMessage = "Sua solicitacao ja foi aprovada, mas este usuario ainda nao possui um vinculo ativo com a conta Business. Avise o suporte para concluirmos a associacao."/>
+    <cfset VARIABLES.pendingRegistrationTitle = "Cadastro"/>
+    <cfset VARIABLES.pendingRegistrationState = "aprovado"/>
+    <cfset VARIABLES.pendingRegistrationMessage = "Falta vincular seu perfil à conta para liberar o acesso ao painel. Fale com a equipe do RunnerHub para concluir essa etapa."/>
 <cfelseif VARIABLES.pendingRegistrationStatus EQ "RECUSADA">
-    <cfset VARIABLES.pendingRegistrationBadge = "Cadastro recusado"/>
-    <cfset VARIABLES.pendingRegistrationTitle = "Esta solicitacao nao foi aprovada"/>
-    <cfset VARIABLES.pendingRegistrationMessage = "Seu login Google foi confirmado, mas esta solicitacao nao liberou acesso ao Business. Voce pode enviar uma nova solicitacao com os dados revisados."/>
+    <cfset VARIABLES.pendingRegistrationTitle = "Cadastro"/>
+    <cfset VARIABLES.pendingRegistrationState = "recusado"/>
+    <cfset VARIABLES.pendingRegistrationMessage = "O Google confirmou sua identidade. O pedido de acesso a esta conta foi recusado."/>
 <cfelseif VARIABLES.pendingRegistrationStatus EQ "CANCELADA">
-    <cfset VARIABLES.pendingRegistrationBadge = "Cadastro cancelado"/>
-    <cfset VARIABLES.pendingRegistrationTitle = "Esta solicitacao foi cancelada"/>
-    <cfset VARIABLES.pendingRegistrationMessage = "Seu login Google foi confirmado, mas esta solicitacao nao esta ativa. Envie uma nova solicitacao para que o time possa revisar os dados."/>
+    <cfset VARIABLES.pendingRegistrationTitle = "Cadastro"/>
+    <cfset VARIABLES.pendingRegistrationState = "cancelado"/>
+    <cfset VARIABLES.pendingRegistrationMessage = "O Google confirmou sua identidade. Este pedido de acesso foi cancelado."/>
+</cfif>
+<cfset VARIABLES.pendingRegistrationClosed = listFind("CANCELADA,RECUSADA", VARIABLES.pendingRegistrationStatus) GT 0/>
+<cfif VARIABLES.pendingRegistrationClosed>
+    <cfif VARIABLES.pendingAgencyOwner>
+        <cfset VARIABLES.pendingRegistrationMessage &= " Fale com a equipe do RunnerHub para saber como prosseguir."/>
+    <cfelse>
+        <cfset VARIABLES.pendingRegistrationMessage &= " Você pode revisar os dados e enviar outra solicitação."/>
+    </cfif>
 </cfif>
 
-<cfinclude template="../includes/estrutura/head.cfm"/>
+<!--- Only the independent provisional OWNER can see the existing workspace.
+      The login boundary resolves membership and registration separately. Match both
+      records to the same request before reading progress for the pending account. --->
+<cfset VARIABLES.pendingShowWorkspace = VARIABLES.pendingRegistrationHasDetails
+    AND VARIABLES.qBusinessPendingRegistration.recordcount EQ 1
+    AND VARIABLES.pendingRegistrationStatus EQ "PENDENTE"
+    AND listFindNoCase(VARIABLES.qBusinessPendingRegistration.columnList, "origem_gestora_id")
+    AND NOT VARIABLES.pendingAgencyOwner
+    AND structKeyExists(VARIABLES, "businessPendingWorkspace") AND VARIABLES.businessPendingWorkspace
+    AND structKeyExists(VARIABLES, "businessPendingExistingAccountRequest") AND NOT VARIABLES.businessPendingExistingAccountRequest
+    AND structKeyExists(VARIABLES, "businessAccountPendingAccess") AND NOT VARIABLES.businessAccountPendingAccess
+    AND structKeyExists(VARIABLES, "businessPendingAccountRole") AND VARIABLES.businessPendingAccountRole EQ "OWNER"
+    AND structKeyExists(REQUEST, "businessIdentity") AND structKeyExists(REQUEST.businessIdentity, "id")
+    AND reFind("^[1-9][0-9]*$", REQUEST.businessIdentity.id & "")
+    AND structKeyExists(VARIABLES, "qPerfil") AND isQuery(VARIABLES.qPerfil) AND VARIABLES.qPerfil.recordcount EQ 1
+    AND compare(VARIABLES.qPerfil.id & "", REQUEST.businessIdentity.id & "") EQ 0
+    AND structKeyExists(VARIABLES, "qBusinessPendingAccount") AND isQuery(VARIABLES.qBusinessPendingAccount)
+    AND VARIABLES.qBusinessPendingAccount.recordcount EQ 1
+    AND VARIABLES.qBusinessPendingAccount.papel EQ "OWNER"
+    AND listFindNoCase(VARIABLES.qBusinessPendingAccount.columnList, "origem_gestora_id")
+    AND NOT len(trim(VARIABLES.qBusinessPendingAccount.origem_gestora_id & ""))
+    AND VARIABLES.qBusinessPendingRegistration.status_conta EQ "PENDENTE"
+    AND structKeyExists(VARIABLES, "businessPendingAccountId") AND reFind("^[1-9][0-9]*$", VARIABLES.businessPendingAccountId & "")
+    AND structKeyExists(VARIABLES, "businessPendingRequestAccountId")
+    AND compare(VARIABLES.businessPendingAccountId & "", VARIABLES.businessPendingRequestAccountId & "") EQ 0
+    AND compare(VARIABLES.businessPendingAccountId & "", VARIABLES.qBusinessPendingAccount.id_conta & "") EQ 0
+    AND compare(VARIABLES.businessPendingAccountId & "", VARIABLES.qBusinessPendingRegistration.id_conta & "") EQ 0
+    AND structKeyExists(VARIABLES, "businessPendingRegistrationId") AND reFind("^[1-9][0-9]*$", VARIABLES.businessPendingRegistrationId & "")
+    AND compare(VARIABLES.businessPendingRegistrationId & "", VARIABLES.qBusinessPendingAccount.id_solicitacao & "") EQ 0
+    AND compare(VARIABLES.businessPendingRegistrationId & "", VARIABLES.qBusinessPendingRegistration.id_solicitacao & "") EQ 0/>
 
-<body data-mdb-theme="dark" class="bg-dark">
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Solicitação de acesso | RunPro</title>
+    <meta name="robots" content="noindex,nofollow"/>
+    <meta name="theme-color" content="#101010"/>
+    <link rel="icon" href="/favicon.ico"/>
+    <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
+    <link rel="stylesheet" href="/assets/css/business-ui.css"/>
+    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261206-3"/>
+    <link rel="stylesheet" href="/assets/css/runpro-registration.css?v=20261206"/>
+    <link rel="stylesheet" href="/assets/css/runpro-status.css?v=20261206"/>
+</head>
+<body class="runpro-registration-body">
+    <a href="#solicitacao" class="skip-link">Ir para a solicitação</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="/" class="brand" aria-label="RunPro, voltar ao início">
+                <img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/>
+            </a>
+            <a href="/logout.cfm" class="login-button">Sair <span aria-hidden="true">↗</span></a>
+        </div>
+    </header>
 
-<style>
-  .business-pending-page {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    background:
-      linear-gradient(180deg, rgba(7, 9, 13, .94), rgba(12, 15, 22, .98)),
-      url('/assets/meta_imagem.jpg') center/cover no-repeat;
-  }
+    <cfif VARIABLES.pendingShowWorkspace>
+        <main id="solicitacao" tabindex="-1" class="container pending-status-workspace">
+            <cfinclude template="../includes/estrutura/home_pending_account.cfm"/>
+        </main>
+    <cfelse>
+        <main id="solicitacao" tabindex="-1" class="hero cadastro-main business-pending-page">
+            <div class="container cadastro-layout">
+                <div class="cadastro-intro">
+                    <span class="kicker">RunPro <b aria-hidden="true">/</b> Solicitação de acesso</span>
+                    <cfoutput>
+                        <h1>#encodeForHTML(VARIABLES.pendingRegistrationTitle)# <em>#encodeForHTML(VARIABLES.pendingRegistrationState)#.</em></h1>
+                        <p>#encodeForHTML(VARIABLES.pendingRegistrationMessage)#</p>
+                    </cfoutput>
+                    <div class="actions">
+                        <cfif VARIABLES.pendingRegistrationStatus EQ "APROVADA" OR (VARIABLES.pendingRegistrationClosed AND VARIABLES.pendingAgencyOwner)>
+                            <a class="button button-primary" href="https://wa.me/message/6ZP5S5ZDJNGWE1" target="_blank" rel="noopener noreferrer">Falar com a equipe <span aria-hidden="true">↗</span></a>
+                        <cfelseif NOT VARIABLES.pendingRegistrationClosed>
+                            <a class="button button-primary" href="/">Atualizar status <span aria-hidden="true">↻</span></a>
+                        </cfif>
+                        <cfif NOT VARIABLES.pendingAgencyOwner>
+                            <a class="<cfif VARIABLES.pendingRegistrationClosed>button button-primary<cfelse>text-link</cfif>" href="/cadastro/">Enviar outra solicitação <span aria-hidden="true">↗</span></a>
+                        <cfelse>
+                            <a class="text-link" href="/faq/">Ajuda <span aria-hidden="true">↗</span></a>
+                        </cfif>
+                    </div>
+                </div>
 
-  .business-pending-card {
-    border: 1px solid rgba(255,255,255,.12);
-    border-radius: 8px;
-    background: rgba(18, 22, 31, .92);
-  }
+                <section class="cadastro-panel business-pending-card" aria-labelledby="pending-title">
+                    <h2 id="pending-title"><cfif VARIABLES.pendingRegistrationHasDetails>Dados da solicitação<cfelse>Conta Google</cfif></h2>
+                    <dl class="business-pending-detail">
+                        <cfoutput>
+                            <cfif VARIABLES.pendingRegistrationHasDetails>
+                                <div class="pending-wide"><dt>Conta solicitada</dt><dd>#encodeForHTML(VARIABLES.qBusinessPendingRegistration.nome_empresa)#</dd></div>
+                                <div><dt>Protocolo</dt><dd>#encodeForHTML(VARIABLES.qBusinessPendingRegistration.id_solicitacao)#</dd></div>
+                                <div><dt>Enviado em</dt><dd>#dateTimeFormat(VARIABLES.qBusinessPendingRegistration.data_criacao, "dd/mm/yyyy HH:nn")#</dd></div>
+                                <div class="pending-wide"><dt>Tipo de atuação</dt><dd>#encodeForHTML(VARIABLES.pendingRegistrationType)#</dd></div>
+                            </cfif>
+                            <div class="pending-wide">
+                                <dt>Responsável</dt>
+                                <dd>#encodeForHTML(VARIABLES.pendingRegistrationName)#</dd>
+                                <cfif len(trim(VARIABLES.pendingRegistrationEmail))>
+                                    <dd class="pending-email">#encodeForHTML(VARIABLES.pendingRegistrationEmail)#</dd>
+                                </cfif>
+                            </div>
+                        </cfoutput>
+                    </dl>
+                </section>
+            </div>
+        </main>
+    </cfif>
 
-  .business-pending-detail {
-    border: 1px solid rgba(255,255,255,.1);
-    border-radius: 8px;
-    background: rgba(255,255,255,.035);
-  }
-</style>
-
-<main class="business-pending-page text-light py-5">
-  <div class="container" style="max-width: 860px;">
-    <div class="business-pending-card p-4 p-lg-5">
-      <div class="mb-4">
-        <img src="/lib/images/runpro.svg" alt="Run Pro" style="height: 44px; max-width: 180px;"/>
-      </div>
-
-      <cfoutput>
-      <span class="badge badge-warning mb-3">#encodeForHTML(VARIABLES.pendingRegistrationBadge)#</span>
-      <h1 class="h2 mb-3">#encodeForHTML(VARIABLES.pendingRegistrationTitle)#</h1>
-      <p class="text-muted mb-4">
-        #encodeForHTML(VARIABLES.pendingRegistrationMessage)#
-      </p>
-      </cfoutput>
-
-      <div class="business-pending-detail p-3 mb-4">
-        <cfif isDefined("qBusinessPendingRegistration") AND qBusinessPendingRegistration.recordcount>
-          <cfoutput>
-            <div class="fw-bold">#encodeForHTML(qBusinessPendingRegistration.nome_empresa)#</div>
-            <div class="small text-muted">Protocolo: #qBusinessPendingRegistration.id_solicitacao#</div>
-            <div class="small text-muted">Responsavel: #encodeForHTML(VARIABLES.pendingRegistrationName)#<cfif len(trim(VARIABLES.pendingRegistrationEmail))> - #encodeForHTML(VARIABLES.pendingRegistrationEmail)#</cfif></div>
-            <div class="small text-muted">Tipo: #encodeForHTML(qBusinessPendingRegistration.tipo_prestador)#</div>
-            <div class="small text-muted">Enviado em #dateTimeFormat(qBusinessPendingRegistration.data_criacao, "dd/mm/yyyy HH:nn")#</div>
-          </cfoutput>
-        <cfelse>
-          <cfoutput>
-            <div class="fw-bold">#encodeForHTML(VARIABLES.pendingRegistrationName)#</div>
-            <cfif len(trim(VARIABLES.pendingRegistrationEmail))>
-              <div class="small text-muted">#encodeForHTML(VARIABLES.pendingRegistrationEmail)#</div>
-            </cfif>
-          </cfoutput>
-        </cfif>
-      </div>
-
-      <div class="d-flex flex-column flex-sm-row gap-2">
-        <cfif NOT VARIABLES.pendingAgencyOwner><a class="btn btn-warning" href="/cadastro/">Enviar outra solicitacao</a><cfelse><a class="btn btn-outline-warning" href="/faq/">Ajuda</a></cfif>
-        <a class="btn btn-outline-light" href="/logout.cfm">Sair</a>
-      </div>
-    </div>
-  </div>
-</main>
-
-<script type="text/javascript" src="/assets/js/mdb.umd.min.js"></script>
-<script type="text/javascript" src="/assets/plugins/js/all.min.js"></script>
-<script type="text/javascript" src="/assets/js/script.js"></script>
-
+    <footer class="cadastro-footer">
+        <div class="container">
+            <span>© <cfoutput>#year(now())#</cfoutput> <a href="https://runnerhub.run/">RunnerHub</a></span>
+            <nav aria-label="Contato">
+                <a href="https://wa.me/message/6ZP5S5ZDJNGWE1" target="_blank" rel="noopener noreferrer">WhatsApp comercial ↗</a>
+            </nav>
+        </div>
+    </footer>
 </body>
-
 </html>

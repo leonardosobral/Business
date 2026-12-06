@@ -1,0 +1,50 @@
+.business-delegated-home .container { max-width: 1120px; }
+.business-workspace { padding-block: 18px 64px; }
+.delegated-back {
+    display: inline-flex; gap: 10px; align-items: center;
+    min-height: 44px; color: var(--soft);
+}
+.delegated-back span { color: var(--yellow); }
+.delegated-context {
+    margin-top: 14px; padding: clamp(24px, 4vw, 48px);
+    border: 1px solid var(--line); border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+.delegated-context::after { top: 0; }
+.delegated-context .kicker { margin-bottom: 12px; }
+.delegated-context h1 { max-width: 80%; font-size: clamp(2.1rem, 4.6vw, 4.2rem); }
+.business-workspace-warning { margin-top: 16px; }
+.business-workspace-warning strong { color: var(--yellow); }
+
+#servicos { margin-top: clamp(28px, 4vw, 48px); }
+#servicos h2 { margin-bottom: 20px; font-size: clamp(1.6rem, 3vw, 2.25rem); }
+.business-delegated-shortcuts {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px;
+    padding: 0; list-style: none;
+}
+.business-delegated-shortcuts a {
+    display: grid; grid-template-columns: minmax(0,1fr) auto;
+    gap: 20px 12px; align-content: start; height: 100%; padding: 24px;
+    background: #191919; border: 1px solid var(--line); border-radius: 8px;
+}
+.business-delegated-shortcuts a:hover { border-color: var(--yellow); background: var(--business-field); }
+.business-delegated-shortcuts svg {
+    width: 26px; stroke: var(--yellow); stroke-width: 1.7; stroke-linejoin: round; fill: none;
+}
+.business-delegated-shortcuts a > div { grid-column: 1 / -1; overflow-wrap: anywhere; }
+.business-delegated-shortcuts a > span { grid-row: 1; grid-column: 2; color: var(--yellow); font: 1.25rem Arial, sans-serif; }
+.business-delegated-shortcuts strong { display: block; font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+.business-delegated-shortcuts p { margin-top: 6px; font-size: .94rem; }
+
+@media (max-width: 900px) {
+    .business-workspace { padding-block: 8px 32px; }
+    .delegated-context { margin-top: 6px; padding: 22px 18px; }
+    .delegated-context h1 { max-width: none; }
+    .business-workspace-warning { margin-top: 10px; }
+    .business-delegated-shortcuts { grid-template-columns: minmax(0,1fr); gap: 10px; }
+    .business-delegated-shortcuts a { grid-template-columns: 22px minmax(0,1fr) auto; padding: 16px; }
+    .business-delegated-shortcuts a > div { grid-column: 2; }
+    .business-delegated-shortcuts a > span { grid-column: 3; }
+    .business-delegated-shortcuts strong { font-size: 1rem; }
+    .business-delegated-shortcuts p { font-size: .88rem; margin-top: 4px; }
+}

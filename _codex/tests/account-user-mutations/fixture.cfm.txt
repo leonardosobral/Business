@@ -1,0 +1,9 @@
+<cfscript>
+if(cgi.request_method=='POST'){
+  statement=fileRead(expandPath('fixture.sql'));
+  transaction {
+   for (s in listToArray(statement,';'))if(len(trim(s)))queryExecute(s);
+  }
+}
+writeOutput(queryExecute("select json_build_object('users',(select json_agg(u ORDER BY id) from tb_usuarios u),'links',(select json_agg(m ORDER BY id_conta_usuario) from tb_conta_usuarios m))::text AS snapshot").snapshot);
+</cfscript>

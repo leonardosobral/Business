@@ -1,0 +1,193 @@
+@import url("runpro-stripes.css?v=20261206-1");
+
+/* Confine public typography and colors to the approved account dashboard. */
+@font-face {
+    font-family: RunProDisplay;
+    src: url("../fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: RunProBody;
+    src: url("../fonts/runpro-public/body.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+.business-account-dashboard {
+    --accent: var(--business-accent);
+    --link: var(--accent);
+    --panel: #191919;
+    --muted: var(--business-muted);
+    --line: var(--business-ui-border-strong);
+    --control: #747474;
+    --success: #8be1b2;
+    --pad: clamp(18px,2vw,28px);
+    container: dashboard / inline-size;
+    color: #fafafa;
+    font: 500 .94rem/1.55 RunProBody, Arial, sans-serif;
+    overflow-wrap: anywhere;
+    margin-bottom: 28px;
+}
+[data-mdb-theme=light] .business-account-dashboard {
+    --panel: white;
+    --muted: #555;
+    --line: #d6d6d6;
+    --link: #805000;
+    --success: #146b40;
+    color: #151515;
+}
+.business-account-dashboard [hidden] { display: none !important; }
+.business-account-dashboard :is(ol,ul,dl,dd,h1,h2,h3,p) { margin: 0; padding: 0; }
+.business-account-dashboard :is(ol,ul) { list-style: none; }
+.business-account-dashboard :is(h1,h2) {
+    color: inherit; font: 800 1.65rem/1.08 RunProDisplay, Impact, sans-serif;
+    letter-spacing: -.01em; text-transform: uppercase;
+}
+.business-account-dashboard h3 { font: 800 1rem/1.4 RunProBody,Arial,sans-serif; color: inherit; }
+.business-account-dashboard p { color: var(--muted); margin-top: 4px; }
+.business-account-dashboard a { color: var(--link); font-weight: 750; text-decoration: none; }
+.business-account-dashboard a:hover { text-decoration: underline; }
+.business-account-dashboard :is([id],button,a,.account-tabs) { scroll-margin-top: calc(var(--business-navbar-height,60px) + 24px); }
+.business-account-dashboard :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+
+.business-account-dashboard .account-hero {
+    display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 24px; align-items: center;
+    position: relative; overflow: hidden; isolation: isolate; border-radius: 10px;
+    border: 1px solid #424242; padding: var(--pad);
+    background: linear-gradient(90deg,#0e0e0e 25%,transparent),
+        linear-gradient(#ffffff09 1px,transparent 1px) 0 0/56px 56px,
+        linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/56px 56px,
+        radial-gradient(ellipse at 80% 65%,#f4b12017,transparent 68%) #101010;
+    color: #fafafa;
+    --link: var(--accent);
+    --muted: #ccc;
+}
+.account-kicker { display: flex; align-items: center; gap: 10px; font-size: .71rem; font-weight: 800; text-transform: uppercase; letter-spacing: .11em; color: var(--accent); }
+.account-kicker::before { content: ""; width: 26px; height: 2px; background: currentColor; }
+.business-account-dashboard h1 { font-size: clamp(2rem,4.7cqi,3.45rem); margin: 10px 0; line-height: 1; }
+.account-shortcuts, .business-account-dashboard .dashboard-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.account-shortcuts a, .business-account-dashboard .account-action {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    min-height: 42px; padding: 9px 14px; color: inherit; text-align: center;
+    font-size: .86rem; line-height: 1.3; border-radius: 4px; border: 1px solid var(--control);
+}
+.account-shortcuts a { background: #191919; }
+.account-shortcuts span { color: var(--accent); }
+.business-account-dashboard :is(.account-shortcuts a,.account-action):hover { border-color: var(--link); color: var(--link); text-decoration: none; }
+.business-account-dashboard .account-action.is-primary { background: var(--accent); color: #101010; border-color: var(--accent); }
+.business-account-dashboard .account-action.is-primary:hover { background: #ffd069; color: #101010; }
+.account-tabs { display: flex; margin-top: 12px; border-bottom: 1px solid var(--line); }
+.account-tabs button, .business-account-dashboard .dashboard-list-toggle {
+    font: inherit; font-weight: 800; border: 0; background: transparent;
+    color: inherit; cursor: pointer; min-height: 48px;
+}
+.account-tabs button { padding: 12px 24px; border-bottom: 3px solid transparent; }
+.account-tabs button[aria-selected=true] { color: var(--link); border-bottom-color: var(--accent); }
+.account-tabs button:hover { color: var(--link); }
+
+.business-account-dashboard .account-stats, .business-account-dashboard .account-section {
+    margin-top: 18px; background: var(--panel); border-radius: 8px; border: 1px solid var(--line);
+}
+.business-account-dashboard .account-stats { display: grid; grid-template-columns: repeat(3,1fr) 1.2fr 1.38fr; }
+.account-stats > div { min-width: 0; padding: 18px; border-right: 1px solid var(--line); }
+.account-stats > div:last-child { border: 0; }
+.account-stats dt, .account-budgets dt { font-size: .84rem; font-weight: 700; }
+.account-stats dd:first-of-type { font: 800 2rem/1.1 RunProDisplay,sans-serif; margin: 6px 0; }
+.account-stats .account-balance dd:first-of-type { color: var(--link); }
+.account-stats dd:last-child { font-size: .8rem; color: var(--muted); }
+.account-section { padding: var(--pad); }
+.account-heading, .dashboard-first-action { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; }
+.account-heading { margin-bottom: 18px; }
+.account-heading > a, .account-progress { font-size: .86rem; }
+.account-progress { color: var(--muted); }
+.account-steps > li {
+    display: grid; grid-template-columns: 32px minmax(0,1fr) auto; gap: 14px; align-items: center;
+    padding: 18px 0; border-top: 1px solid var(--line);
+}
+.account-steps > li:last-child { padding-bottom: 0; }
+.account-steps li > span { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; border-radius: 50%; color: var(--link); font-weight: 800; }
+.account-steps li.is-complete > span { color: var(--success); }
+.account-steps li p, .dashboard-list-item p { font-size: .88rem; }
+.business-account-dashboard .account-next, .business-account-dashboard .account-budgets { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; margin-top: 20px; }
+.account-next li { color: var(--muted); }
+.account-next strong { display: block; color: var(--link); margin-bottom: 4px; }
+.account-provas { display: grid; align-items: start; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 18px; }
+.dashboard-list-item { padding: 16px 0; border-top: 1px solid var(--line); }
+.business-account-dashboard .dashboard-list-item h3 { margin-top: 9px; }
+.dashboard-list-item .dashboard-actions { margin-top: 14px; }
+.business-account-dashboard .dashboard-list-toggle { color: var(--link); width: 100%; border-top: 1px solid var(--line); }
+.business-account-dashboard .dashboard-list-toggle:hover { text-decoration: underline; }
+.account-label { display: inline-block; font: 700 .76rem/1.45 RunProBody,sans-serif; border-radius: 4px; background: #8882; padding: 4px 8px; }
+.account-label.is-success { color: var(--success); background: #62ce9518; }
+.account-label.is-warning { color: var(--link); background: #f4b1201a; }
+.business-account-dashboard .account-missing { display: flex; flex-wrap: wrap; gap: 3px 8px; font-size: .86rem; color: var(--muted); margin-top: 4px; }
+.account-missing li + li::before { content: "·"; margin-right: 8px; }
+.business-account-dashboard .account-budgets { margin-bottom: 22px; border-block: 1px solid var(--line); padding-block: 16px; }
+.account-budgets dt { color: var(--muted); }
+.account-budgets dd { font-weight: 800; margin-top: 5px; font-size: 1.08rem; }
+.account-campaigns { width: 100%; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.account-campaigns th { color: var(--muted); font-weight: 700; }
+.account-campaigns :is(th,td) { padding: 12px 6px; text-align: left; }
+.account-campaigns :is(th,td):nth-child(n+4) { text-align: right; }
+.account-campaigns td { border-top: 1px solid var(--line); }
+.account-campaigns td:first-child { width: 19%; }
+
+/* The manager shortcut is a sibling of the dashboard in the signed-in shell. */
+main section[aria-labelledby=manager-home-title] {
+    display: flex; gap: 10px 20px; align-items: center; flex-wrap: wrap;
+    background: var(--business-field); color: #fff; border: 1px solid var(--business-ui-border-strong);
+    padding: 12px 20px; border-radius: 8px; font-family: RunProBody,Arial,sans-serif;
+}
+main #manager-home-title { margin: 0; font: 800 1.45rem RunProDisplay,sans-serif; text-transform: uppercase; }
+main #manager-home-title + p { margin: 0; color: var(--business-muted) !important; }
+main #manager-home-title ~ a { margin-left: auto; border: 1px solid var(--business-accent); color: var(--business-accent); padding: 10px 14px; font-size: .85rem; font-weight: 700; text-transform: none; }
+
+@container dashboard (max-width: 900px) {
+    .business-account-dashboard .account-hero { grid-template-columns: 1fr; gap: 16px; }
+    .business-account-dashboard .account-stats { grid-template-columns: repeat(6,minmax(0,1fr)); }
+    .account-stats > div { grid-column: span 2; padding: 14px 18px; }
+    .account-stats > div:nth-child(3) { border-right: 0; }
+    .account-stats > div:nth-child(n+4) { grid-column: span 3; border-top: 1px solid var(--line); }
+    .account-campaigns, .account-campaigns tbody { display: block; }
+    .account-campaigns thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+    .account-campaigns tbody tr {
+        display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px 18px;
+        padding: 18px 0; border-bottom: 1px solid var(--line);
+    }
+    .account-campaigns tbody tr:last-child { border: 0; padding-bottom: 0; }
+    .account-campaigns tbody td:nth-child(n) { border: 0; width: auto; padding: 0; text-align: left; }
+    .account-campaigns td:first-child { grid-column: 1/-1; font-size: 1rem; }
+    .account-campaigns td:nth-child(2) { grid-column: 1/-1; }
+    .account-campaigns td[data-label]::before { content: attr(data-label); color: var(--muted); display: block; font-size: .78rem; }
+    .account-campaigns td:last-child { grid-column: 1/-1; }
+}
+@container dashboard (max-width: 720px) {
+    .account-provas, .business-account-dashboard .account-next { grid-template-columns: minmax(0,1fr); }
+    .account-steps > li { grid-template-columns: 32px minmax(0,1fr); align-items: start; }
+    .account-steps > li > :last-child { grid-column: 2; justify-self: start; }
+    .business-account-dashboard .account-budgets { display: block; }
+    .account-budgets > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 5px 0; }
+    .account-budgets dd { margin: 0; font-size: .95rem; }
+}
+@container dashboard (max-width: 520px) {
+    .account-tabs button { flex: auto; padding: 10px 4px; font-size: .83rem; }
+    .account-shortcuts { gap: 5px; }
+    .account-shortcuts a { flex: auto; padding: 8px 4px; font-size: .78rem; }
+    .account-shortcuts a:not(:only-child) span { display: none; }
+    .business-account-dashboard h1 { font-size: clamp(1.7rem,9cqi,2.35rem); }
+    .business-account-dashboard h2 { font-size: 1.5rem; }
+    .account-heading { margin-bottom: 14px; gap: 8px 16px; }
+    .account-stats > div { padding: 13px 9px; }
+    .account-stats dt { font-size: .77rem; }
+    .account-stats dd:first-of-type { font-size: 1.65rem; }
+    .account-stats dd:last-child { font-size: .74rem; }
+    .dashboard-first-action .account-action, .account-campaigns .account-action { width: 100%; }
+    .account-steps > li, .dashboard-list-item { padding: 15px 0; }
+    .business-account-dashboard .account-action { font-size: .82rem; padding: 8px 11px; }
+}
+@container dashboard (max-width: 340px) {
+    .business-account-dashboard .account-hero, .account-section { padding: 14px; }
+    .account-shortcuts a { font-size: .75rem; }
+    .account-stats > div { padding: 12px 7px; }
+    .account-steps > li > :last-child { grid-column: 1/-1; }
+}

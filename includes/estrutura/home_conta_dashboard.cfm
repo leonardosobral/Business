@@ -7,8 +7,8 @@
 
 <cfset VARIABLES.businessHomeDashboardReady = VARIABLES.businessHomeAccountIds NEQ "0"/>
 <cfset VARIABLES.businessHomeDashboardError = ""/>
-<cfset VARIABLES.businessHomeAccountTitle = "Conta Business"/>
-<cfset VARIABLES.businessHomeAccountSubtitle = "Resumo da operacao da conta"/>
+<cfset VARIABLES.businessHomeAccountTitle = "Conta RunPro"/>
+<cfset VARIABLES.businessHomeAccountSubtitle = "Resumo da operação da conta"/>
 <cfset VARIABLES.businessHomeSaldoAds = 0/>
 <cfset VARIABLES.businessHomeVouchersResgatados = 0/>
 <cfset VARIABLES.businessHomeAdsAtivos = 0/>
@@ -38,7 +38,7 @@
             <cfset VARIABLES.businessHomeAccountTitle = qBusinessHomeAccounts.nome_conta/>
             <cfset VARIABLES.businessHomeAccountSubtitle = "Conta " & lCase(qBusinessHomeAccounts.status)/>
         <cfelseif qBusinessHomeAccounts.recordcount GT 1>
-            <cfset VARIABLES.businessHomeAccountTitle = qBusinessHomeAccounts.recordcount & " contas Business"/>
+            <cfset VARIABLES.businessHomeAccountTitle = qBusinessHomeAccounts.recordcount & " contas RunPro"/>
             <cfset VARIABLES.businessHomeAccountSubtitle = "Resumo consolidado das contas vinculadas"/>
         </cfif>
 
@@ -239,472 +239,231 @@
         <cfset VARIABLES.businessHomeFirstContentEventId = qBusinessHomeContentAttention.id_evento/>
     </cfif>
 
-    <style>
-        .business-account-dashboard .dashboard-kpi {
-            min-height: 120px;
-        }
-
-        .business-account-dashboard .dashboard-kpi-value {
-            font-size: 1.7rem;
-            font-weight: 700;
-            line-height: 1;
-        }
-
-        .business-account-dashboard .dashboard-list {
-            display: grid;
-            gap: .75rem;
-        }
-
-        .business-account-dashboard .dashboard-list-limited {
-            max-height: 245px;
-            overflow-y: auto;
-            padding-right: .25rem;
-        }
-
-        .business-account-dashboard .dashboard-list-limited:not(.is-expanded) {
-            max-height: none;
-            overflow: visible;
-            padding-right: 0;
-        }
-
-        .business-account-dashboard .dashboard-list-limited:not(.is-expanded) .dashboard-list-item:nth-child(n+3) {
-            display: none;
-        }
-
-        .business-account-dashboard .dashboard-list-item {
-            border-top: 1px solid rgba(255,255,255,.08);
-            padding-top: .75rem;
-        }
-
-        .business-account-dashboard .dashboard-list-item:first-child {
-            border-top: 0;
-            padding-top: 0;
-        }
-
-        .business-account-dashboard .dashboard-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: .5rem;
-        }
-
-        .business-account-dashboard .dashboard-list-toggle {
-            border: 0;
-            background: transparent;
-            color: var(--mdb-warning);
-            font-size: .85rem;
-            font-weight: 700;
-            padding: .75rem 0 0;
-        }
-
-        .business-account-dashboard .dashboard-first-action {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto;
-            gap: 1rem;
-            align-items: center;
-            border: 1px solid rgba(244,177,32,.38);
-            border-radius: .5rem;
-            background: rgba(244,177,32,.06);
-            padding: 1rem;
-        }
-
-        .business-account-dashboard .dashboard-next-list {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: .5rem;
-            margin-top: .75rem;
-        }
-
-        .business-account-dashboard .dashboard-next-item {
-            border: 1px solid rgba(255,255,255,.1);
-            border-radius: .5rem;
-            background: rgba(255,255,255,.025);
-            padding: .75rem;
-            color: var(--mdb-secondary-color);
-        }
-
-        .business-account-dashboard .dashboard-operational-empty {
-            border: 1px solid rgba(255,255,255,.1);
-            border-radius: .5rem;
-            background: rgba(255,255,255,.025);
-            padding: 1rem;
-        }
-
-        @media (max-width: 991.98px) {
-            .business-account-dashboard .dashboard-first-action,
-            .business-account-dashboard .dashboard-next-list {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-
-    <section class="business-account-dashboard business-page mb-4">
-        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-3">
+    <cfset VARIABLES.businessHomeRole = structKeyExists(VARIABLES, "businessCurrentAccountRole") ? uCase(trim(VARIABLES.businessCurrentAccountRole & "")) : ""/>
+    <cfset VARIABLES.businessHomeRoleLabels = {OWNER="Titular", ADMIN="Administrador", OPERADOR="Operador", VISUALIZADOR="Visualizador"}/>
+    <cfset VARIABLES.businessHomeViewer = VARIABLES.businessHomeRole EQ "VISUALIZADOR"/>
+    <link rel="stylesheet" href="/assets/css/runpro-home-account.css?v=20261206-3"/>
+    <section class="business-account-dashboard business-page" aria-labelledby="account-title">
+        <header class="account-hero">
             <div>
+                <span class="account-kicker">RunPro <b aria-hidden="true">/</b>
+                    <cfif structKeyExists(VARIABLES,"businessAccountSimulationActive") AND VARIABLES.businessAccountSimulationActive>Simulação de conta<cfelse>Painel da conta</cfif>
+                </span>
                 <cfoutput>
-                    <div class="text-warning fw-bold text-uppercase small">Dashboard da conta</div>
-                    <h3 class="mb-1">#encodeForHTML(VARIABLES.businessHomeAccountTitle)#</h3>
-                    <p class="text-muted mb-0">#encodeForHTML(VARIABLES.businessHomeAccountSubtitle)#</p>
+                    <h1 id="account-title">#encodeForHTML(VARIABLES.businessHomeAccountTitle)#</h1>
+                    <p>#encodeForHTML(VARIABLES.businessHomeAccountSubtitle)#<cfif structKeyExists(VARIABLES.businessHomeRoleLabels,VARIABLES.businessHomeRole)> · #VARIABLES.businessHomeRoleLabels[VARIABLES.businessHomeRole]#</cfif></p>
                 </cfoutput>
             </div>
-            <div class="dashboard-actions">
-                <a class="btn btn-outline-light btn-sm" href="/eventos/"><i class="fa-solid fa-person-running me-2"></i>Eventos</a>
+            <nav class="account-shortcuts" aria-label="Atalhos da conta">
+                <a href="/eventos/">Eventos <span aria-hidden="true">↗</span></a>
                 <cfif VARIABLES.businessHomeHasActiveEvents>
-                    <a class="btn btn-outline-light btn-sm" href="/ads/"><i class="fa-solid fa-rectangle-ad me-2"></i>Publicidade</a>
-                    <a class="btn btn-outline-light btn-sm" href="/inscricoes/"><i class="fa-solid fa-ticket me-2"></i>Inscrições</a>
+                    <a href="/ads/">Publicidade <span aria-hidden="true">↗</span></a>
+                    <a href="/inscricoes/">Inscrições <span aria-hidden="true">↗</span></a>
                 </cfif>
-            </div>
-        </div>
-
-        <div class="card business-page-card mb-3">
-            <div class="card-body business-page-body">
-                <div class="business-page-header d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
-                    <div>
-                        <div class="business-label mb-1">Comece por aqui</div>
-                        <h4 class="mb-1">Ative a operação da sua conta</h4>
-                        <p class="text-muted mb-0">Siga o próximo passo disponível para liberar eventos, conteúdo, divulgação e acompanhamento comercial.</p>
-                    </div>
-                    <span class="badge rounded-pill badge-warning align-self-lg-start">
-                        <cfif VARIABLES.businessHomeHasActiveEvents>
-                            <cfoutput>#VARIABLES.businessHomeActivationScore#</cfoutput>/3 etapas concluídas
-                        <cfelseif VARIABLES.businessHomeHasPendingEvents>
-                            Em análise
-                        <cfelse>
-                            Primeiro passo
-                        </cfif>
-                    </span>
+            </nav>
+        </header>
+        <cfif NOT VARIABLES.businessHomeHasActiveEvents>
+            <section class="account-section dashboard-first-action">
+                <div>
+                    <h2><cfif VARIABLES.businessHomeHasPendingEvents>Vínculo em análise<cfelseif VARIABLES.businessHomeViewer>Nenhuma prova vinculada<cfelse>Vincule a primeira prova</cfif></h2>
+                    <p><cfif VARIABLES.businessHomeHasPendingEvents>Acompanhe o pedido em Eventos. Os indicadores aparecerão aqui após a aprovação do vínculo.<cfelseif VARIABLES.businessHomeViewer>Os indicadores aparecerão aqui quando uma prova estiver vinculada à conta.<cfelse>Encontre a prova no Road Runners e solicite o vínculo com esta conta.</cfif></p>
                 </div>
-
-                <cfif NOT VARIABLES.businessHomeHasActiveEvents>
-                    <div class="dashboard-first-action">
-                        <div>
-                            <h5 class="mb-2"><cfif VARIABLES.businessHomeHasPendingEvents>Pedido de vínculo em análise<cfelse>Vincule a primeira prova</cfif></h5>
-                            <p class="text-muted mb-0">
-                                <cfif VARIABLES.businessHomeHasPendingEvents>
-                                    Assim que a aprovação sair, a home libera conteúdo, marketing e acompanhamento comercial.
-                                <cfelse>
-                                    Encontre a prova no RoadRunners e peça o vínculo com esta conta para começar a operar.
-                                </cfif>
-                            </p>
-                        </div>
-                        <a class="btn btn-warning" href="/eventos/#primeiro-evento">
-                            <cfif VARIABLES.businessHomeHasPendingEvents>Acompanhar pedido<cfelse>Solicitar vínculo</cfif>
-                        </a>
-                    </div>
-
-                    <div class="dashboard-next-list">
-                        <div class="dashboard-next-item">
-                            <div class="fw-bold mb-1">Depois: conteúdo</div>
-                            <div class="small">Complete página, inscrição, local e imagem.</div>
-                        </div>
-                        <div class="dashboard-next-item">
-                            <div class="fw-bold mb-1">Depois: divulgação</div>
-                            <div class="small">Crie campanhas e cupons quando houver evento.</div>
-                        </div>
-                        <div class="dashboard-next-item">
-                            <div class="fw-bold mb-1">Depois: vendas</div>
-                            <div class="small">Acompanhe inscrições e sinais comerciais.</div>
-                        </div>
-                    </div>
-                <cfelse>
-                    <div class="business-step-grid">
-                        <div class="business-step is-complete">
-                            <div class="business-step-top">
-                                <span class="business-step-marker"><i class="fa-solid fa-check"></i></span>
-                                <span class="business-step-status">Concluído</span>
-                            </div>
-                            <h5 class="mb-2">Evento vinculado</h5>
-                            <p class="text-muted mb-0">Sua conta já possui eventos ativos para operar.</p>
-                            <div class="business-step-action">
-                                <a class="btn btn-sm btn-outline-warning w-100" href="/eventos/">Ver eventos</a>
-                            </div>
-                        </div>
-
-                        <div class="business-step <cfif VARIABLES.businessHomeContentReady>is-complete<cfelse>is-current</cfif>">
-                            <div class="business-step-top">
-                                <span class="business-step-marker"><cfif VARIABLES.businessHomeContentReady><i class="fa-solid fa-check"></i><cfelse>2</cfif></span>
-                                <span class="business-step-status"><cfif VARIABLES.businessHomeContentReady>Concluído<cfelse>Pendente</cfif></span>
-                            </div>
-                            <h5 class="mb-2">Completar a página</h5>
-                            <p class="text-muted mb-0"><cfif VARIABLES.businessHomeContentReady>As próximas provas estão com o conteúdo principal completo.<cfelse>Complete inscrição, descrição, local, organizador e imagem.</cfif></p>
-                            <div class="business-step-action">
-                                <cfif len(trim(VARIABLES.businessHomeFirstContentEventId))>
-                                    <cfoutput><a class="btn btn-sm <cfif VARIABLES.businessHomeContentReady>btn-outline-warning<cfelse>btn-warning</cfif> w-100" href="/eventos/?id_evento=#VARIABLES.businessHomeFirstContentEventId#"><cfif VARIABLES.businessHomeContentReady>Revisar conteúdo<cfelse>Completar agora</cfif></a></cfoutput>
-                                <cfelse>
-                                    <a class="btn btn-sm btn-outline-warning w-100" href="/eventos/">Revisar eventos</a>
-                                </cfif>
-                            </div>
-                        </div>
-
-                        <div class="business-step <cfif VARIABLES.businessHomeMarketingStarted>is-complete<cfelse>is-current</cfif>">
-                            <div class="business-step-top">
-                                <span class="business-step-marker"><cfif VARIABLES.businessHomeMarketingStarted><i class="fa-solid fa-check"></i><cfelse>3</cfif></span>
-                                <span class="business-step-status"><cfif VARIABLES.businessHomeMarketingStarted>Ativo<cfelse>Disponível</cfif></span>
-                            </div>
-                            <h5 class="mb-2">Divulgar e vender</h5>
-                            <p class="text-muted mb-0"><cfif VARIABLES.businessHomeMarketingStarted>Já existe crédito, voucher ou campanha conectado à conta.<cfelse>Use Publicidade, Cupons e Inscrições para acompanhar a operação.</cfif></p>
-                            <div class="business-step-action d-grid gap-2">
-                                <a class="btn btn-sm btn-warning" href="/ads/">Publicidade</a>
-                                <a class="btn btn-sm btn-outline-warning" href="/inscricoes/">Ver inscrições</a>
-                            </div>
-                        </div>
-                    </div>
-                </cfif>
-            </div>
-        </div>
-
-        <cfif VARIABLES.businessHomeHasActiveEvents>
-            <div class="row g-3 mb-3">
-                <div class="col-6 col-xl">
-                    <div class="card dashboard-kpi">
-                        <div class="card-body p-3">
-                            <div class="text-muted small">Eventos ativos</div>
-                            <div class="dashboard-kpi-value mt-2"><cfoutput>#numberFormat(val(qBusinessHomeSummary.eventos_ativos), "9,999")#</cfoutput></div>
-                            <div class="small text-muted mt-2"><cfoutput>#numberFormat(val(qBusinessHomeSummary.eventos_proximos), "9,999")# próximos</cfoutput></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-xl">
-                    <div class="card dashboard-kpi">
-                        <div class="card-body p-3">
-                            <div class="text-muted small">Usuários</div>
-                            <div class="dashboard-kpi-value mt-2"><cfoutput>#numberFormat(val(qBusinessHomeSummary.usuarios_ativos), "9,999")#</cfoutput></div>
-                            <div class="small text-muted mt-2">ativos na conta</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-xl">
-                    <div class="card dashboard-kpi">
-                        <div class="card-body p-3">
-                            <div class="text-muted small">Saldo de publicidade</div>
-                            <div class="dashboard-kpi-value mt-2"><cfoutput>#lsCurrencyFormat(VARIABLES.businessHomeSaldoAds)#</cfoutput></div>
-                            <div class="small text-muted mt-2"><cfoutput>#numberFormat(VARIABLES.businessHomeVouchersResgatados, "9,999")# vouchers</cfoutput></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-6 col-xl">
-                    <div class="card dashboard-kpi">
-                        <div class="card-body p-3">
-                            <div class="text-muted small">Campanhas</div>
-                            <div class="dashboard-kpi-value mt-2"><cfoutput>#numberFormat(VARIABLES.businessHomeAdsAtivos, "9,999")#</cfoutput></div>
-                            <div class="small text-muted mt-2"><cfoutput>#lsCurrencyFormat(VARIABLES.businessHomeAdsBudgetTotal)# planejado</cfoutput></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-xl">
-                    <div class="card dashboard-kpi">
-                        <div class="card-body p-3">
-                            <div class="text-muted small">Pendências</div>
-                            <div class="dashboard-kpi-value mt-2"><cfoutput>#numberFormat(val(qBusinessHomeSummary.solicitacoes_pendentes) + val(qBusinessHomeSummary.eventos_pendentes), "9,999")#</cfoutput></div>
-                            <div class="small text-muted mt-2">vínculos e solicitações</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                <a class="account-action is-primary" href="/eventos/#primeiro-evento">
+                    <cfif VARIABLES.businessHomeHasPendingEvents>Acompanhar pedido<cfelseif VARIABLES.businessHomeViewer>Consultar eventos<cfelse>Solicitar vínculo</cfif> <span aria-hidden="true">↗</span>
+                </a>
+            </section>
+            <section class="account-section">
+                <h2>Após a aprovação do vínculo</h2>
+                <ul class="account-next">
+                    <li><strong>Página da prova</strong>Descrição, local, imagens e link de inscrição.</li>
+                    <li><strong>Divulgação</strong>Campanhas e cupons para os eventos da conta.</li>
+                    <li><strong>Inscrições</strong>Acompanhamento das vendas e dos indicadores.</li>
+                </ul>
+            </section>
         <cfelse>
-            <div class="dashboard-operational-empty mb-3">
-                <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 align-items-lg-center">
-                    <div>
-                        <h5 class="mb-1">Operação ainda não liberada</h5>
-                        <p class="text-muted mb-0">Métricas, campanhas e vendas aparecem aqui depois que uma prova estiver vinculada e aprovada.</p>
-                    </div>
-                    <a class="btn btn-sm btn-outline-warning" href="/eventos/#primeiro-evento">Abrir eventos</a>
-                </div>
-            </div>
-        </cfif>
-
-        <cfif VARIABLES.businessHomeHasActiveEvents>
-        <div class="row g-3">
-            <div class="col-xl-6">
-                <div class="card h-100">
-                    <div class="card-body p-3">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">Proximas provas</h5>
-                            <a class="btn btn-sm btn-outline-warning" href="/eventos/">Ver eventos</a>
-                        </div>
-
-                        <cfif qBusinessHomeUpcomingEvents.recordcount>
-                            <div class="dashboard-list dashboard-list-limited" id="businessHomeUpcomingList">
-                                <cfoutput query="qBusinessHomeUpcomingEvents">
-                                    <div class="dashboard-list-item">
-                                        <div class="d-flex justify-content-between gap-3">
-                                            <div>
-                                                <div class="fw-bold">#encodeForHTML(qBusinessHomeUpcomingEvents.nome_evento)#</div>
-                                                <div class="small text-muted">
-                                                    #dateFormat(qBusinessHomeUpcomingEvents.data_inicial, "dd/mm/yyyy")#
-                                                    <cfif len(trim(qBusinessHomeUpcomingEvents.cidade)) OR len(trim(qBusinessHomeUpcomingEvents.estado))>
-                                                        - #encodeForHTML(qBusinessHomeUpcomingEvents.cidade)#<cfif len(trim(qBusinessHomeUpcomingEvents.estado))>/#encodeForHTML(qBusinessHomeUpcomingEvents.estado)#</cfif>
-                                                    </cfif>
-                                                </div>
-                                            </div>
-                                            <span class="badge bg-success align-self-start">#encodeForHTML(qBusinessHomeUpcomingEvents.status_vinculo)#</span>
-                                        </div>
-                                        <div class="dashboard-actions mt-2">
-                                            <a class="btn btn-sm btn-dark" href="/eventos/?id_evento=#qBusinessHomeUpcomingEvents.id_evento#">Editar</a>
-                                            <a class="btn btn-sm btn-dark" href="/ads/">Nova campanha</a>
-                                        </div>
-                                    </div>
-                                </cfoutput>
-                            </div>
-                            <cfif qBusinessHomeUpcomingEvents.recordcount GT 2>
-                                <button class="dashboard-list-toggle" type="button" data-business-list-toggle="businessHomeUpcomingList" data-label-open="Ver menos" data-label-closed="Ver mais">
-                                    Ver mais
-                                </button>
-                            </cfif>
-                        <cfelse>
-                            <p class="text-muted mb-0">Nenhuma prova futura vinculada a esta conta.</p>
-                        </cfif>
-                    </div>
-                </div>
+            <div class="account-tabs" role="tablist" aria-label="Painel da conta" hidden>
+                <button type="button" role="tab" aria-selected="true" id="tab-resumo" aria-controls="resumo">Visão geral</button>
+                <button type="button" role="tab" aria-selected="false" id="tab-provas" aria-controls="provas" tabindex="-1">Provas</button>
+                <button type="button" role="tab" aria-selected="false" id="tab-campanhas" aria-controls="campanhas" tabindex="-1">Campanhas</button>
             </div>
 
-            <div class="col-xl-6">
-                <div class="card h-100">
-                    <div class="card-body p-3">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <h5 class="mb-0">Completar conteudo</h5>
-                            <a class="btn btn-sm btn-outline-warning" href="/portal/conteudo/">Ver conteudo</a>
-                        </div>
-
-                        <cfif qBusinessHomeContentAttention.recordcount>
-                            <div class="dashboard-list dashboard-list-limited" id="businessHomeContentList">
-                                <cfoutput query="qBusinessHomeContentAttention">
-                                    <div class="dashboard-list-item">
-                                        <div class="fw-bold">#encodeForHTML(qBusinessHomeContentAttention.nome_evento)#</div>
-                                        <div class="small text-muted mb-2">#numberFormat(qBusinessHomeContentAttention.missing_count, "9")# campos pendentes</div>
-                                        <div class="dashboard-actions">
-                                            <cfif NOT val(qBusinessHomeContentAttention.has_descricao)><span class="badge bg-warning text-dark">Descricao</span></cfif>
-                                            <cfif NOT val(qBusinessHomeContentAttention.has_inscricao)><span class="badge bg-warning text-dark">Inscricao</span></cfif>
-                                            <cfif NOT val(qBusinessHomeContentAttention.has_categorias)><span class="badge bg-warning text-dark">Categorias</span></cfif>
-                                            <cfif NOT val(qBusinessHomeContentAttention.has_organizador)><span class="badge bg-warning text-dark">Organizador</span></cfif>
-                                            <cfif NOT val(qBusinessHomeContentAttention.has_local)><span class="badge bg-warning text-dark">Local</span></cfif>
-                                            <cfif NOT val(qBusinessHomeContentAttention.has_imagem)><span class="badge bg-warning text-dark">Imagem</span></cfif>
-                                        </div>
-                                        <div class="dashboard-actions mt-2">
-                                            <a class="btn btn-sm btn-dark" href="/eventos/?id_evento=#qBusinessHomeContentAttention.id_evento#">Atualizar prova</a>
-                                        </div>
-                                    </div>
-                                </cfoutput>
-                            </div>
-                            <cfif qBusinessHomeContentAttention.recordcount GT 2>
-                                <button class="dashboard-list-toggle" type="button" data-business-list-toggle="businessHomeContentList" data-label-open="Ver menos" data-label-closed="Ver mais">
-                                    Ver mais
-                                </button>
-                            </cfif>
-                        <cfelse>
-                            <p class="text-muted mb-0">As proximas provas vinculadas estao com o conteudo principal completo.</p>
-                        </cfif>
+            <section role="tabpanel" id="resumo" aria-labelledby="tab-resumo" tabindex="0">
+                <dl class="account-stats" aria-label="Indicadores da conta">
+                    <cfoutput>
+                        <div><dt>Eventos ativos</dt><dd>#lsNumberFormat(VARIABLES.businessHomeActiveEvents,"9,999","pt_BR")#</dd><dd>#lsNumberFormat(VARIABLES.businessHomeUpcomingEventsCount,"9,999","pt_BR")# próximos</dd></div>
+                        <div><dt>Usuários</dt><dd>#lsNumberFormat(val(qBusinessHomeSummary.usuarios_ativos),"9,999","pt_BR")#</dd><dd>Ativos na conta</dd></div>
+                        <div><dt>Pendências</dt><dd>#lsNumberFormat(VARIABLES.businessHomePendingItems,"9,999","pt_BR")#</dd><dd>Vínculos e pedidos</dd></div>
+                        <div><dt>Campanhas ativas</dt><dd>#lsNumberFormat(VARIABLES.businessHomeAdsAtivos,"9,999","pt_BR")#</dd><dd>#lsCurrencyFormat(VARIABLES.businessHomeAdsBudgetTotal,"local","pt_BR")# planejados</dd></div>
+                        <div class="account-balance"><dt>Saldo de publicidade</dt><dd>#lsCurrencyFormat(VARIABLES.businessHomeSaldoAds,"local","pt_BR")#</dd><dd>#lsNumberFormat(VARIABLES.businessHomeVouchersResgatados,"9,999","pt_BR")# vouchers resgatados</dd></div>
+                    </cfoutput>
+                </dl>
+                <div class="account-section">
+                    <div class="account-heading">
+                        <h2>Operação da conta</h2>
+                        <span class="account-progress"><cfoutput>#VARIABLES.businessHomeActivationScore#</cfoutput> de 3 etapas concluídas</span>
                     </div>
-                </div>
-            </div>
-
-            <div class="col-xl-12">
-                <div class="card">
-                    <div class="card-body p-3">
-                        <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 mb-3">
+                    <ol class="account-steps">
+                        <li class="is-complete">
+                            <span aria-hidden="true">✓</span>
+                            <div><h3>Eventos vinculados</h3><p>Consulte as provas ativas da conta.</p></div>
+                            <a class="account-action" href="/eventos/">Ver eventos</a>
+                        </li>
+                        <li<cfif VARIABLES.businessHomeContentReady> class="is-complete"</cfif>>
+                            <span aria-hidden="true"><cfif VARIABLES.businessHomeContentReady>✓<cfelse>2</cfif></span>
                             <div>
-                                <h5 class="mb-1">Marketing e vendas</h5>
-                                <div class="text-muted small">O saldo da conta é compartilhado entre campanhas de eventos e banners. Cada campanha tem seu próprio limite de investimento.</div>
+                                <h3>Conteúdo das provas</h3>
+                                <p><cfif VARIABLES.businessHomeContentReady>Nenhum campo pendente nas próximas provas.<cfelse>Há informações a completar nas páginas das próximas provas.</cfif></p>
+                            </div>
+                            <cfif len(trim(VARIABLES.businessHomeFirstContentEventId))>
+                                <a class="account-action<cfif NOT VARIABLES.businessHomeContentReady> is-primary</cfif>" href="/eventos/?id_evento=<cfoutput>#VARIABLES.businessHomeFirstContentEventId#</cfoutput>">
+                                    <cfif VARIABLES.businessHomeViewer>Ver conteúdo<cfelseif VARIABLES.businessHomeContentReady>Revisar conteúdo<cfelse>Completar agora</cfif>
+                                </a>
+                            <cfelse>
+                                <a class="account-action" href="/eventos/">Ver eventos</a>
+                            </cfif>
+                        </li>
+                        <li<cfif VARIABLES.businessHomeMarketingStarted> class="is-complete"</cfif>>
+                            <span aria-hidden="true"><cfif VARIABLES.businessHomeMarketingStarted>✓<cfelse>3</cfif></span>
+                            <div><h3>Divulgação e vendas</h3>
+                                <p><cfif VARIABLES.businessHomeMarketingStarted>A conta já tem campanhas ou vouchers resgatados.<cfelse>Consulte as opções de publicidade e acompanhe as inscrições.</cfif></p>
                             </div>
                             <div class="dashboard-actions">
-                                <a class="btn btn-sm btn-warning" href="/ads/">Nova campanha</a>
-                                <a class="btn btn-sm btn-outline-warning" href="/cupons-rr/">Cupons</a>
+                                <a class="account-action<cfif VARIABLES.businessHomeContentReady AND NOT VARIABLES.businessHomeMarketingStarted> is-primary</cfif>" href="/ads/">Publicidade</a>
+                                <a class="account-action" href="/inscricoes/">Inscrições</a>
                             </div>
-                        </div>
+                        </li>
+                    </ol>
+                </div>
+            </section>
 
-                        <div class="row g-2 mb-3">
-                            <div class="col-md-4">
-                                <div class="border rounded p-2 h-100">
-                                    <div class="text-muted small">Credito disponivel</div>
-                                    <div class="fw-bold"><cfoutput>#lsCurrencyFormat(VARIABLES.businessHomeSaldoAds)#</cfoutput></div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="border rounded p-2 h-100">
-                                    <div class="text-muted small">Orcamento planejado</div>
-                                    <div class="fw-bold"><cfoutput>#lsCurrencyFormat(VARIABLES.businessHomeAdsBudgetTotal)#</cfoutput></div>
-                                </div>
-                            </div>
-                            <div class="col-md-4">
-                                <div class="border rounded p-2 h-100">
-                                    <div class="text-muted small">Limite diario ativo</div>
-                                    <div class="fw-bold"><cfif VARIABLES.businessHomeAdsAtivos EQ 0>Sem campanhas ativas<cfelseif VARIABLES.businessHomeAdsDailyLimit EQ 0>Sem limite diário<cfelse><cfoutput>#lsCurrencyFormat(VARIABLES.businessHomeAdsDailyLimit)#</cfoutput></cfif></div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <cfif qBusinessHomeAdCampaigns.recordcount>
-                            <div class="table-responsive">
-                                <table class="table table-sm table-hover align-middle mb-0">
-                                    <thead>
-                                        <tr>
-                                            <th>Campanha</th>
-                                            <th>Status</th>
-                                            <th>Periodo</th>
-                                            <th class="text-end">CPC</th>
-                                            <th class="text-end">Limite/dia</th>
-                                            <th class="text-end">Orçamento total</th><th class="text-end">Ações</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <cfoutput query="qBusinessHomeAdCampaigns">
-                                            <cfset VARIABLES.businessHomeAdStatusClass = "bg-secondary"/>
-                                            <cfset VARIABLES.businessHomeAdStatusLabel = "Status " & qBusinessHomeAdCampaigns.status/>
-                                            <cfif qBusinessHomeAdCampaigns.status EQ "ACTIVE">
-                                                <cfset VARIABLES.businessHomeAdStatusClass = "bg-success"/>
-                                                <cfset VARIABLES.businessHomeAdStatusLabel = "Ativa"/>
-                                            <cfelseif qBusinessHomeAdCampaigns.status EQ "PAUSED">
-                                                <cfset VARIABLES.businessHomeAdStatusLabel = "Pausada"/>
-                                            <cfelseif qBusinessHomeAdCampaigns.status EQ "ENDED">
-                                                <cfset VARIABLES.businessHomeAdStatusLabel = "Finalizada"/>
-                                            </cfif>
-                                            <cfif qBusinessHomeAdCampaigns.status EQ "DRAFT"><cfset VARIABLES.businessHomeAdStatusLabel = "Rascunho"/></cfif>
-                                            <cfif qBusinessHomeAdCampaigns.status EQ "ACTIVE" AND qBusinessHomeAdCampaigns.budget_exhausted><cfset VARIABLES.businessHomeAdStatusClass = "bg-warning text-dark"/><cfset VARIABLES.businessHomeAdStatusLabel = "Orçamento esgotado"/></cfif>
-                                            <cfset VARIABLES.businessHomeAdPeriod = "Sem periodo"/>
-                                            <cfif isDate(qBusinessHomeAdCampaigns.inicio_ad) AND isDate(qBusinessHomeAdCampaigns.final_ad)>
-                                                <cfset VARIABLES.businessHomeAdPeriod = dateFormat(qBusinessHomeAdCampaigns.inicio_ad, "dd/mm/yyyy") & " a " & dateFormat(qBusinessHomeAdCampaigns.final_ad, "dd/mm/yyyy")/>
-                                            <cfelseif isDate(qBusinessHomeAdCampaigns.inicio_ad)>
-                                                <cfset VARIABLES.businessHomeAdPeriod = "Desde " & dateFormat(qBusinessHomeAdCampaigns.inicio_ad, "dd/mm/yyyy")/>
-                                            <cfelseif isDate(qBusinessHomeAdCampaigns.final_ad)>
-                                                <cfset VARIABLES.businessHomeAdPeriod = "Ate " & dateFormat(qBusinessHomeAdCampaigns.final_ad, "dd/mm/yyyy")/>
-                                            </cfif>
-                                            <cfset VARIABLES.businessHomeAdManageUrl = "/ads/?view=campaigns&amp;status=" & (qBusinessHomeAdCampaigns.status EQ "ENDED" ? "ended" : (qBusinessHomeAdCampaigns.status EQ "DRAFT" ? "draft" : "ongoing")) & "&amp;manage=" & urlEncodedFormat(qBusinessHomeAdCampaigns.id_ad_evento) & "##campaign-" & qBusinessHomeAdCampaigns.id_ad_evento/>
-                                            <tr>
-                                                <td><a href="#VARIABLES.businessHomeAdManageUrl#">#encodeForHTML(qBusinessHomeAdCampaigns.nome_evento)#</a></td>
-                                                <td><span class="badge #VARIABLES.businessHomeAdStatusClass#">#encodeForHTML(VARIABLES.businessHomeAdStatusLabel)#</span></td>
-                                                <td>#encodeForHTML(VARIABLES.businessHomeAdPeriod)#</td>
-                                                <td class="text-end">#lsCurrencyFormat(val(qBusinessHomeAdCampaigns.cpc_max))#</td>
-                                                <td class="text-end"><cfif isNumeric(qBusinessHomeAdCampaigns.limite_diario)>#lsCurrencyFormat(qBusinessHomeAdCampaigns.limite_diario)#<cfelse>Sem limite diário</cfif></td>
-                                                <td class="text-end">#lsCurrencyFormat(val(qBusinessHomeAdCampaigns.limite_ad))#</td><td class="text-end"><a class="btn btn-sm btn-outline-info" href="#VARIABLES.businessHomeAdManageUrl#">Gerenciar</a></td>
-                                            </tr>
-                                        </cfoutput>
-                                    </tbody>
-                                </table>
-                            </div>
-                        <cfelse>
-                            <p class="text-muted mb-0">Nenhuma campanha encontrada para os eventos vinculados.</p>
+            <section role="tabpanel" id="provas" aria-labelledby="tab-provas" tabindex="0" class="account-provas">
+                <div class="account-section">
+                    <div class="account-heading"><h2>Próximas provas</h2><a href="/eventos/">Ver eventos ↗</a></div>
+                    <cfif qBusinessHomeUpcomingEvents.recordcount>
+                        <ul class="dashboard-list" id="businessHomeUpcomingList">
+                            <cfoutput query="qBusinessHomeUpcomingEvents">
+                                <li class="dashboard-list-item">
+                                    <span class="account-label is-success">#encodeForHTML(qBusinessHomeUpcomingEvents.status_vinculo)#</span>
+                                    <h3>#encodeForHTML(qBusinessHomeUpcomingEvents.nome_evento)#</h3>
+                                    <p>#dateFormat(qBusinessHomeUpcomingEvents.data_inicial, "dd/mm/yyyy")#
+                                        <cfif len(trim(qBusinessHomeUpcomingEvents.cidade)) OR len(trim(qBusinessHomeUpcomingEvents.estado))>
+                                            · #encodeForHTML(qBusinessHomeUpcomingEvents.cidade)#<cfif len(trim(qBusinessHomeUpcomingEvents.estado))>/#encodeForHTML(qBusinessHomeUpcomingEvents.estado)#</cfif>
+                                        </cfif>
+                                    </p>
+                                    <div class="dashboard-actions">
+                                        <a class="account-action" href="/eventos/?id_evento=#qBusinessHomeUpcomingEvents.id_evento#"><cfif VARIABLES.businessHomeViewer>Ver prova<cfelse>Editar prova</cfif></a>
+                                        <a class="account-action" href="/ads/"><cfif VARIABLES.businessHomeViewer>Publicidade<cfelse>Nova campanha</cfif></a>
+                                    </div>
+                                </li>
+                            </cfoutput>
+                        </ul>
+                        <cfif qBusinessHomeUpcomingEvents.recordcount GT 2>
+                            <button class="dashboard-list-toggle" type="button" data-business-list-toggle="businessHomeUpcomingList" aria-controls="businessHomeUpcomingList" aria-expanded="false" hidden>Ver mais</button>
                         </cfif>
+                    <cfelse>
+                        <p>Nenhuma prova futura vinculada a esta conta.</p>
+                    </cfif>
+                </div>
+                <div class="account-section">
+                    <div class="account-heading"><h2>Conteúdo pendente</h2><a href="/portal/conteudo/">Ver conteúdo ↗</a></div>
+                    <cfif qBusinessHomeContentAttention.recordcount>
+                        <ul class="dashboard-list" id="businessHomeContentList">
+                            <cfoutput query="qBusinessHomeContentAttention">
+                                <li class="dashboard-list-item">
+                                    <span class="account-label is-warning">#numberFormat(qBusinessHomeContentAttention.missing_count, "9")# <cfif qBusinessHomeContentAttention.missing_count EQ 1>campo pendente<cfelse>campos pendentes</cfif></span>
+                                    <h3>#encodeForHTML(qBusinessHomeContentAttention.nome_evento)#</h3>
+                                    <ul class="account-missing">
+                                        <cfif NOT val(qBusinessHomeContentAttention.has_descricao)><li>Descrição</li></cfif>
+                                        <cfif NOT val(qBusinessHomeContentAttention.has_inscricao)><li>Inscrição</li></cfif>
+                                        <cfif NOT val(qBusinessHomeContentAttention.has_categorias)><li>Categorias</li></cfif>
+                                        <cfif NOT val(qBusinessHomeContentAttention.has_organizador)><li>Organizador</li></cfif>
+                                        <cfif NOT val(qBusinessHomeContentAttention.has_local)><li>Local</li></cfif>
+                                        <cfif NOT val(qBusinessHomeContentAttention.has_imagem)><li>Imagem</li></cfif>
+                                    </ul>
+                                    <div class="dashboard-actions">
+                                        <a class="account-action" href="/eventos/?id_evento=#qBusinessHomeContentAttention.id_evento#"><cfif VARIABLES.businessHomeViewer>Ver prova<cfelse>Atualizar prova</cfif></a>
+                                    </div>
+                                </li>
+                            </cfoutput>
+                        </ul>
+                        <cfif qBusinessHomeContentAttention.recordcount GT 2>
+                            <button class="dashboard-list-toggle" type="button" data-business-list-toggle="businessHomeContentList" aria-controls="businessHomeContentList" aria-expanded="false" hidden>Ver mais</button>
+                        </cfif>
+                    <cfelse>
+                        <p>Nenhuma pendência de conteúdo nas próximas provas.</p>
+                    </cfif>
+                </div>
+            </section>
+
+            <section role="tabpanel" id="campanhas" aria-labelledby="tab-campanhas" tabindex="0" class="account-section">
+                <div class="account-heading">
+                    <h2>Campanhas de eventos</h2>
+                    <div class="dashboard-actions">
+                        <a class="account-action is-primary" href="/ads/"><cfif VARIABLES.businessHomeViewer>Publicidade<cfelse>Nova campanha</cfif></a>
+                        <a class="account-action" href="/cupons-rr/">Cupons</a>
                     </div>
                 </div>
-            </div>
-        </div>
+                <p>Eventos e banners compartilham o saldo da conta. Cada campanha tem seu próprio limite de investimento.</p>
+                <dl class="account-budgets">
+                    <cfoutput>
+                        <div><dt>Crédito disponível</dt><dd>#lsCurrencyFormat(VARIABLES.businessHomeSaldoAds,"local","pt_BR")#</dd></div>
+                        <div><dt>Orçamento planejado</dt><dd>#lsCurrencyFormat(VARIABLES.businessHomeAdsBudgetTotal,"local","pt_BR")#</dd></div>
+                        <div><dt>Limite diário ativo</dt><dd><cfif VARIABLES.businessHomeAdsAtivos EQ 0>Sem campanhas ativas<cfelseif VARIABLES.businessHomeAdsDailyLimit EQ 0>Sem limite diário<cfelse>#lsCurrencyFormat(VARIABLES.businessHomeAdsDailyLimit,"local","pt_BR")#</cfif></dd></div>
+                    </cfoutput>
+                </dl>
+                <cfif qBusinessHomeAdCampaigns.recordcount>
+                    <table class="account-campaigns" role="table" aria-label="Resumo das campanhas de eventos">
+                        <thead role="rowgroup">
+                            <tr role="row">
+                                <th scope="col">Campanha</th><th scope="col">Status</th><th scope="col">Período</th>
+                                <th scope="col"><abbr title="Custo por clique">CPC</abbr></th>
+                                <th scope="col">Limite diário</th><th scope="col">Orçamento total</th><th scope="col">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody role="rowgroup">
+                            <cfoutput query="qBusinessHomeAdCampaigns">
+                                <cfset VARIABLES.businessHomeAdStatusClass = ""/>
+                                <cfset VARIABLES.businessHomeAdStatusLabel = "Status " & qBusinessHomeAdCampaigns.status/>
+                                <cfif qBusinessHomeAdCampaigns.status EQ "ACTIVE">
+                                    <cfset VARIABLES.businessHomeAdStatusClass = "is-success"/>
+                                    <cfset VARIABLES.businessHomeAdStatusLabel = "Ativa"/>
+                                <cfelseif qBusinessHomeAdCampaigns.status EQ "PAUSED">
+                                    <cfset VARIABLES.businessHomeAdStatusLabel = "Pausada"/>
+                                <cfelseif qBusinessHomeAdCampaigns.status EQ "ENDED">
+                                    <cfset VARIABLES.businessHomeAdStatusLabel = "Finalizada"/>
+                                </cfif>
+                                <cfif qBusinessHomeAdCampaigns.status EQ "DRAFT"><cfset VARIABLES.businessHomeAdStatusLabel = "Rascunho"/></cfif>
+                                <cfif qBusinessHomeAdCampaigns.status EQ "ACTIVE" AND qBusinessHomeAdCampaigns.budget_exhausted><cfset VARIABLES.businessHomeAdStatusClass = "is-warning"/><cfset VARIABLES.businessHomeAdStatusLabel = "Orçamento esgotado"/></cfif>
+                                <cfset VARIABLES.businessHomeAdPeriod = "Sem período"/>
+                                <cfif isDate(qBusinessHomeAdCampaigns.inicio_ad) AND isDate(qBusinessHomeAdCampaigns.final_ad)>
+                                    <cfset VARIABLES.businessHomeAdPeriod = dateFormat(qBusinessHomeAdCampaigns.inicio_ad, "dd/mm/yyyy") & " a " & dateFormat(qBusinessHomeAdCampaigns.final_ad, "dd/mm/yyyy")/>
+                                <cfelseif isDate(qBusinessHomeAdCampaigns.inicio_ad)>
+                                    <cfset VARIABLES.businessHomeAdPeriod = "Desde " & dateFormat(qBusinessHomeAdCampaigns.inicio_ad, "dd/mm/yyyy")/>
+                                <cfelseif isDate(qBusinessHomeAdCampaigns.final_ad)>
+                                    <cfset VARIABLES.businessHomeAdPeriod = "Até " & dateFormat(qBusinessHomeAdCampaigns.final_ad, "dd/mm/yyyy")/>
+                                </cfif>
+                                <cfset VARIABLES.businessHomeAdManageUrl = "/ads/?view=campaigns&amp;status=" & (qBusinessHomeAdCampaigns.status EQ "ENDED" ? "ended" : (qBusinessHomeAdCampaigns.status EQ "DRAFT" ? "draft" : "ongoing")) & "&amp;manage=" & urlEncodedFormat(qBusinessHomeAdCampaigns.id_ad_evento) & "##campaign-" & qBusinessHomeAdCampaigns.id_ad_evento/>
+                                <tr role="row">
+                                    <td role="cell"><a href="#VARIABLES.businessHomeAdManageUrl#">#encodeForHTML(qBusinessHomeAdCampaigns.nome_evento)#</a></td>
+                                    <td role="cell"><span class="account-label #VARIABLES.businessHomeAdStatusClass#">#encodeForHTML(VARIABLES.businessHomeAdStatusLabel)#</span></td>
+                                    <td role="cell" data-label="Período">#encodeForHTML(VARIABLES.businessHomeAdPeriod)#</td>
+                                    <td role="cell" data-label="CPC">#lsCurrencyFormat(val(qBusinessHomeAdCampaigns.cpc_max),"local","pt_BR")#</td>
+                                    <td role="cell" data-label="Limite diário"><cfif isNumeric(qBusinessHomeAdCampaigns.limite_diario)>#lsCurrencyFormat(qBusinessHomeAdCampaigns.limite_diario,"local","pt_BR")#<cfelse>Sem limite diário</cfif></td>
+                                    <td role="cell" data-label="Orçamento total">#lsCurrencyFormat(val(qBusinessHomeAdCampaigns.limite_ad),"local","pt_BR")#</td>
+                                    <td role="cell"><a class="account-action" href="#VARIABLES.businessHomeAdManageUrl#"><cfif VARIABLES.businessHomeViewer>Consultar<cfelse>Gerenciar</cfif></a></td>
+                                </tr>
+                            </cfoutput>
+                        </tbody>
+                    </table>
+                <cfelse>
+                    <p>Nenhuma campanha encontrada para os eventos vinculados.</p>
+                </cfif>
+            </section>
+            <script src="/assets/js/runpro-home-account.js?v=20261206" defer></script>
         </cfif>
-        <script>
-            document.querySelectorAll("[data-business-list-toggle]").forEach(function (button) {
-                button.addEventListener("click", function () {
-                    var list = document.getElementById(button.getAttribute("data-business-list-toggle"));
-
-                    if (!list) {
-                        return;
-                    }
-
-                    var isExpanded = list.classList.toggle("is-expanded");
-                    button.textContent = isExpanded ? button.getAttribute("data-label-open") : button.getAttribute("data-label-closed");
-                });
-            });
-        </script>
     </section>
 <cfelseif len(VARIABLES.businessHomeDashboardError)>
-    <div class="alert alert-warning">
-        Nao foi possivel carregar o resumo da conta agora.
+    <div class="alert alert-warning" role="alert">
+        Não foi possível carregar o resumo da conta agora. Atualize a página para tentar novamente.
     </div>
 </cfif>

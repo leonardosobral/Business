@@ -1,235 +1,144 @@
 <cfinclude template="includes/backend.cfm"/>
+<cfset VARIABLES.registrationStep = len(trim(VARIABLES.cadastroSucesso)) ? 3 : (VARIABLES.cadastroGoogleAuthenticated ? 2 : 1)/>
+<cfset VARIABLES.registrationSteps = ["Identidade", "Dados", "Análise"]/>
 
-<section class="cadastro-public-page">
-  <div class="cadastro-grid" aria-hidden="true"></div>
-  <div class="cadastro-glow cadastro-glow-top" aria-hidden="true"></div>
-  <div class="cadastro-glow cadastro-glow-bottom" aria-hidden="true"></div>
-
-  <header class="cadastro-header">
-    <div class="container cadastro-header-inner">
-      <a href="/" class="cadastro-brand" aria-label="Run Pro — página inicial">
-        <img src="/lib/images/runpro.svg" alt="Run Pro"/>
-        <span aria-hidden="true">Road Runners <strong>Business</strong></span>
-      </a>
-
-      <div class="cadastro-header-actions">
-        <a class="cadastro-link-back" href="/">
-          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-          Voltar ao site
+<a href="#solicitacao" class="skip-link">Ir para a solicitação</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="/" aria-label="RunPro, voltar ao início">
+            <img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/>
         </a>
-        <a class="btn cadastro-login-button" href="/?login=1">
-          Já tenho acesso
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </a>
-      </div>
+        <nav aria-label="Navegação do cadastro" class="cadastro-nav">
+            <a href="/" class="cadastro-back">Voltar ao site</a>
+            <a href="/?login=1" class="login-button">Entrar <span aria-hidden="true">↗</span></a>
+        </nav>
     </div>
-  </header>
+</header>
 
-  <main class="container cadastro-shell">
-    <div class="cadastro-layout">
-      <aside class="cadastro-story">
-        <div class="cadastro-story-content">
-          <span class="cadastro-kicker">
-            <i></i>
-            Acesso Run Pro Business
-          </span>
-
-          <h1>Sua empresa na linha de frente da corrida.</h1>
-
-          <p class="cadastro-lead">
-            Entre no ecossistema que conecta quem organiza, promove, comunica e movimenta o mercado de corridas de rua.
-          </p>
-
-          <div class="cadastro-audiences" aria-label="Perfis atendidos pelo Run Pro">
-            <span>Organizadores</span>
-            <span>Marcas</span>
-            <span>Canais</span>
-            <span>Fornecedores</span>
-          </div>
-
-          <div class="cadastro-journey">
-            <div class="cadastro-step<cfif NOT VARIABLES.cadastroGoogleAuthenticated AND NOT len(trim(VARIABLES.cadastroSucesso))> is-current</cfif>">
-              <span class="cadastro-step-number">01</span>
-              <div>
-                <strong>Confirme sua identidade</strong>
-                <p>Entre com a conta Google que será usada para acessar o Run Pro.</p>
-              </div>
-            </div>
-
-            <div class="cadastro-step<cfif VARIABLES.cadastroGoogleAuthenticated AND NOT len(trim(VARIABLES.cadastroSucesso))> is-current</cfif>">
-              <span class="cadastro-step-number">02</span>
-              <div>
-                <strong>Conte sobre sua empresa</strong>
-                <p>Informe os dados do negócio e como você atua no setor.</p>
-              </div>
-            </div>
-
-            <div class="cadastro-step<cfif len(trim(VARIABLES.cadastroSucesso))> is-current</cfif>">
-              <span class="cadastro-step-number">03</span>
-              <div>
-                <strong>Análise e liberação</strong>
-                <p>Nossa equipe valida a solicitação e associa a empresa à sua conta.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="cadastro-story-footer">
-          <div class="cadastro-story-mark" aria-hidden="true">
-            <img src="/lib/images/runpro.svg" alt=""/>
-          </div>
-          <p>Operação, audiência e inteligência em um só ecossistema.</p>
-        </div>
-      </aside>
-
-      <section class="cadastro-panel" aria-labelledby="cadastro-form-title">
-        <div class="cadastro-panel-topline">
-          <span>Solicitação de acesso</span>
-          <span class="cadastro-panel-status<cfif VARIABLES.cadastroGoogleAuthenticated OR len(trim(VARIABLES.cadastroSucesso))> is-confirmed</cfif>">
-            <i></i>
-            <cfif len(trim(VARIABLES.cadastroSucesso))>Solicitação recebida<cfelseif VARIABLES.cadastroGoogleAuthenticated>Identidade confirmada<cfelse>Conta Google necessária</cfif>
-          </span>
-        </div>
-
-        <div class="cadastro-panel-header">
-          <span class="cadastro-panel-index">
-            <cfif len(trim(VARIABLES.cadastroSucesso))>03<cfelseif VARIABLES.cadastroGoogleAuthenticated>02<cfelse>01</cfif>
-          </span>
-          <div>
-            <cfif len(trim(VARIABLES.cadastroSucesso))>
-              <h2 id="cadastro-form-title">Solicitação enviada.</h2>
-              <p>Seu pedido de acesso já está com a equipe RunnerHub.</p>
-            <cfelseif VARIABLES.cadastroGoogleAuthenticated>
-              <h2 id="cadastro-form-title">Agora, conte sobre seu negócio.</h2>
-              <p>Sua identidade está confirmada. Complete os dados da empresa.</p>
+<main class="hero cadastro-main">
+    <div class="container cadastro-layout<cfif VARIABLES.registrationStep EQ 2> has-form</cfif>">
+        <div class="cadastro-intro">
+            <span class="kicker">RunPro <b aria-hidden="true">/</b> Plataforma RunnerHub</span>
+            <cfif VARIABLES.registrationStep EQ 3>
+                <h1>Pedido <em>em análise.</em></h1>
+                <p>Acompanhe a solicitação com a mesma conta Google usada no cadastro.</p>
             <cfelse>
-              <h2 id="cadastro-form-title">Comece com sua conta Google.</h2>
-              <p>Confirme quem será o responsável pelo acesso antes de preencher o formulário.</p>
+                <h1>Solicite acesso <em>ao RunPro.</em></h1>
+                <p>Use seu CPF ou CNPJ para cadastrar um negócio ou pedir acesso a uma conta existente. A solicitação é gratuita e passa por análise.</p>
             </cfif>
-          </div>
+            <ol class="cadastro-journey" aria-label="Etapas da solicitação">
+                <cfloop from="1" to="3" index="stepNumber">
+                    <li class="cadastro-step<cfif stepNumber EQ VARIABLES.registrationStep> is-current<cfelseif stepNumber LT VARIABLES.registrationStep> is-done</cfif>" <cfif stepNumber EQ VARIABLES.registrationStep>aria-current="step"</cfif>>
+                        <span aria-hidden="true"><cfif stepNumber LT VARIABLES.registrationStep>✓<cfelse>0<cfoutput>#stepNumber#</cfoutput></cfif></span>
+                        <cfoutput>#VARIABLES.registrationSteps[stepNumber]#</cfoutput>
+                    </li>
+                </cfloop>
+            </ol>
         </div>
 
-        <cfif len(trim(VARIABLES.cadastroSucesso))>
-          <div class="alert alert-success cadastro-alert" role="status">
-            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            <cfoutput>#encodeForHTML(VARIABLES.cadastroSucesso)#</cfoutput>
-          </div>
-        </cfif>
+        <section class="cadastro-panel" id="solicitacao" tabindex="-1" aria-labelledby="cadastro-form-title">
+            <cfif len(trim(VARIABLES.cadastroErro))>
+                <div class="cadastro-alert alert-danger" role="alert">
+                    <cfoutput>#encodeForHTML(VARIABLES.cadastroErro)#</cfoutput>
+                </div>
+            </cfif>
 
-        <cfif len(trim(VARIABLES.cadastroErro))>
-          <div class="alert alert-danger cadastro-alert" role="alert">
-            <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
-            <cfoutput>#encodeForHTML(VARIABLES.cadastroErro)#</cfoutput>
-          </div>
-        </cfif>
+            <cfif VARIABLES.registrationStep EQ 3>
+                <div class="cadastro-success">
+                    <h2 id="cadastro-form-title">Solicitação enviada.</h2>
+                    <div class="cadastro-alert alert-success" role="status">
+                        <cfoutput>#encodeForHTML(VARIABLES.cadastroSucesso)#</cfoutput>
+                    </div>
+                    <a href="/" class="button button-primary">Voltar ao RunPro <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="/cadastro/">Enviar outra solicitação</a>
+                </div>
+            <cfelseif VARIABLES.registrationStep EQ 1>
+                <div class="cadastro-auth-gate" data-cadastro-auth-gate>
+                    <svg class="identity-art" aria-hidden="true" viewBox="0 0 144 96">
+                        <rect x="18" y="13" width="97" height="62" rx="7" transform="rotate(-9 67 44)" fill="#222" stroke="#535353"/>
+                        <rect x="23" y="21" width="98" height="62" rx="7" fill="#292929" stroke="#878787"/>
+                        <path d="M23 29q0-8 8-8h82q8 0 8 8v5H23z" fill="#3c3c3c"/>
+                        <path d="M75 47h30M75 55h21M75 63h12" stroke="#bdbdbd" stroke-width="2" stroke-linecap="round"/>
+                        <circle cx="49" cy="49" r="6" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M36 69a13 11 0 0 1 26 0z" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="115" cy="76" r="17" fill="currentColor" stroke="#191919" stroke-width="4"/>
+                        <path d="m108 76 5 5 9-10" fill="none" stroke="#101010" stroke-width="3"/>
+                    </svg>
+                    <h2 id="cadastro-form-title">Confirme sua identidade.</h2>
+                    <p>Escolha a conta Google que usará no RunPro. O nome e o e-mail dessa conta ficarão fixos no formulário.</p>
+                    <div class="cadastro-google-signin">
+                      <div id="g_id_onload"
+                           data-nonce="<cfoutput>#encodeForHTMLAttribute(SESSION.businessLoginNonce)#</cfoutput>"
+                           data-client_id="<cfoutput>#encodeForHTMLAttribute(VARIABLES.cadastroGoogleClientId)#</cfoutput>"
+                           data-callback="handleCadastroCredentialResponse"
+                           data-auto_select="false"
+                           data-auto_prompt="false">
+                      </div>
+                      <div class="g_id_signin"
+                           data-type="standard"
+                           data-size="large"
+                           data-theme="outline"
+                           data-text="signin_with"
+                           data-shape="rectangular"
+                           data-logo_alignment="left"
+                           data-width="240">
+                      </div>
+                    </div>
 
-        <cfif len(trim(VARIABLES.cadastroSucesso))>
-          <div class="cadastro-success">
-            <span class="cadastro-success-icon">
-              <i class="fa-solid fa-check" aria-hidden="true"></i>
-            </span>
-            <span class="cadastro-kicker">Solicitação recebida</span>
-            <h3>Agora é com a nossa equipe.</h3>
-            <p>
-              Vamos revisar os dados enviados. Quando a conta for aprovada, o responsável poderá entrar usando a conta Google já confirmada.
-            </p>
-
-            <div class="cadastro-success-actions">
-              <a class="btn cadastro-submit-button" href="/">
-                Ir para o login
-                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </a>
-              <a class="btn cadastro-secondary-button" href="/cadastro/">Enviar outra solicitação</a>
-            </div>
-          </div>
-        <cfelseif NOT VARIABLES.cadastroGoogleAuthenticated>
-          <div class="cadastro-auth-gate" data-cadastro-auth-gate>
-            <span class="cadastro-auth-icon" aria-hidden="true">
-              <i class="fa-solid fa-user"></i>
-            </span>
-            <span class="cadastro-kicker">Identidade do responsável</span>
-            <h3>Entre para liberar o formulário.</h3>
-            <p>
-              Usaremos o nome e o e-mail confirmados pelo Google para identificar o responsável pela conta Business.
-              Esses dados não poderão ser alterados no formulário.
-            </p>
-
-            <div class="cadastro-google-signin">
-              <div id="g_id_onload"
-                   data-nonce="<cfoutput>#encodeForHTMLAttribute(SESSION.businessLoginNonce)#</cfoutput>"
-                   data-client_id="<cfoutput>#encodeForHTMLAttribute(VARIABLES.cadastroGoogleClientId)#</cfoutput>"
-                   data-callback="handleCadastroCredentialResponse"
-                   data-auto_select="false"
-                   data-auto_prompt="false">
-              </div>
-              <div class="g_id_signin"
-                   data-type="standard"
-                   data-size="large"
-                   data-theme="outline"
-                   data-text="signin_with"
-                   data-shape="rectangular"
-                   data-logo_alignment="left"
-                   data-width="320">
-              </div>
-            </div>
-
-            <p class="cadastro-auth-privacy">
-              <i class="fa-solid fa-lock" aria-hidden="true"></i>
-              A autenticação apenas confirma sua identidade. Nenhuma senha é compartilhada com o Run Pro.
-            </p>
-
-            <noscript>
-              <div class="alert alert-warning cadastro-alert">
-                Ative o JavaScript para continuar com sua conta Google.
-              </div>
-            </noscript>
-          </div>
-        <cfelse>
-          <div class="cadastro-google-identity">
-            <span class="cadastro-google-identity-avatar" aria-hidden="true">
-              <cfoutput>#encodeForHTML(uCase(left(SESSION.cadastroGoogleIdentity.name, 1)))#</cfoutput>
-            </span>
-            <span class="cadastro-google-identity-copy">
-              <small>Conta Google confirmada</small>
-              <strong><cfoutput>#encodeForHTML(SESSION.cadastroGoogleIdentity.name)#</cfoutput></strong>
-              <span><cfoutput>#encodeForHTML(SESSION.cadastroGoogleIdentity.email)#</cfoutput></span>
-            </span>
-            <span class="cadastro-google-identity-check" aria-label="Identidade confirmada">
-              <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
-            </span>
-            <form method="post" action="/cadastro/" class="cadastro-google-change-form">
-              <input type="hidden" name="acao" value="trocar_conta_google"/>
-              <input type="hidden" name="cadastro_csrf" value="<cfoutput>#encodeForHTMLAttribute(SESSION.cadastroGoogleCsrf)#</cfoutput>"/>
-              <button class="cadastro-google-change" type="submit">Trocar conta</button>
-            </form>
-          </div>
-          <cfinclude template="includes/form.cfm"/>
-        </cfif>
-
-        <div class="cadastro-panel-footer">
-          <i class="fa-solid fa-lock" aria-hidden="true"></i>
-          <span>Seus dados serão usados apenas para analisar e administrar o acesso Business.</span>
-        </div>
-      </section>
+                    <p class="auth-status" role="status" data-auth-status></p>
+                    <noscript><p>Ative o JavaScript para continuar com sua conta Google.</p></noscript>
+                </div>
+            <cfelse>
+                <h2 id="cadastro-form-title">Dados da solicitação</h2>
+                <div class="cadastro-google-identity">
+                    <div>
+                        <small>✓ Conta Google confirmada</small>
+                        <strong><cfoutput>#encodeForHTML(SESSION.cadastroGoogleIdentity.name)#</cfoutput></strong>
+                        <span><cfoutput>#encodeForHTML(SESSION.cadastroGoogleIdentity.email)#</cfoutput></span>
+                    </div>
+                    <form method="post" action="/cadastro/" class="cadastro-google-change-form">
+                        <input type="hidden" name="acao" value="trocar_conta_google"/>
+                        <input type="hidden" name="cadastro_csrf" value="<cfoutput>#encodeForHTMLAttribute(SESSION.cadastroGoogleCsrf)#</cfoutput>"/>
+                        <button class="cadastro-google-change" type="submit">Trocar conta</button>
+                    </form>
+                </div>
+                <cfinclude template="includes/form.cfm"/>
+            </cfif>
+            <cfif VARIABLES.registrationStep NEQ 3>
+                <p class="cadastro-privacy">
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v4"/>
+                    </svg>
+                    <cfif VARIABLES.registrationStep EQ 1>O Google não compartilha sua senha com o RunPro.<cfelse>Usamos seus dados para analisar o pedido e administrar o acesso.</cfif>
+                </p>
+            </cfif>
+        </section>
     </div>
-  </main>
+</main>
 
-  <footer class="container cadastro-footer">
-    <p>© <cfoutput>#year(now())#</cfoutput> RunnerHub</p>
-    <div>
-      <a href="/faq/">FAQ</a>
-      <a href="/suporte/">Suporte</a>
-      <a href="https://wa.me/5548991534589" target="_blank" rel="noopener noreferrer">Falar com a equipe</a>
+<footer class="cadastro-footer">
+    <div class="container">
+        <span>© <cfoutput>#year(now())#</cfoutput> <a href="https://runnerhub.run/">RunnerHub</a></span>
+        <nav aria-label="Ajuda">
+            <a href="/#faq">Dúvidas</a>
+            <a href="/?login=1&amp;redirect=%2Fsuporte%2F">Suporte</a>
+            <a href="https://wa.me/message/6ZP5S5ZDJNGWE1" target="_blank" rel="noopener noreferrer">WhatsApp comercial ↗</a>
+        </nav>
     </div>
-  </footer>
-</section>
+</footer>
 
+<cfif VARIABLES.registrationStep EQ 1>
 <script>
+  function cadastroGoogleError() {
+    document.querySelector("[data-cadastro-auth-gate]").classList.add("has-auth-error");
+    document.querySelector("[data-auth-status]").textContent = "Não foi possível continuar com o Google. Atualize a página e tente novamente.";
+  }
+
   function handleCadastroCredentialResponse(response) {
     var authGate = document.querySelector("[data-cadastro-auth-gate]");
 
     if (!response || !response.credential) {
-      if (authGate) authGate.classList.add("has-auth-error");
+      cadastroGoogleError();
       return;
     }
 
@@ -237,6 +146,7 @@
       authGate.classList.remove("has-auth-error");
       authGate.classList.add("is-authenticating");
       authGate.setAttribute("aria-busy", "true");
+      document.querySelector("[data-auth-status]").textContent = "Confirmando sua identidade…";
     }
 
     document.cookie = "rr_logged_out=; Expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax; Secure";
@@ -257,3 +167,5 @@
     callbackForm.submit();
   }
 </script>
+<script src="https://accounts.google.com/gsi/client" async onerror="cadastroGoogleError()"></script>
+</cfif>

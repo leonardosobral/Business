@@ -1,0 +1,16 @@
+<cfscript>
+if(cgi.request_method=='POST'){
+ transaction{
+  switch(form.op){
+   case "revoked": queryExecute("UPDATE tb_conta_usuarios SET status='INATIVO' WHERE id_conta_usuario=2"); break;
+   case "promoted": queryExecute("UPDATE tb_conta_usuarios SET papel='OWNER' WHERE id_conta_usuario=3"); break;
+   case "admin": queryExecute("UPDATE tb_usuarios SET is_admin=false WHERE id=9"); break;
+   case "suspended": queryExecute("UPDATE tb_contas SET status='SUSPENSA' WHERE id_conta=1"); break;
+   case "ambiguous": queryExecute("INSERT INTO tb_usuarios (email,name) VALUES ('Person6@example.test','Someone')"); break;
+  }
+  if(form.op!="ambiguous")queryExecute("SELECT pg_sleep(1.2)");
+ }
+}
+q=queryExecute("SELECT count(*) FILTER (WHERE wait_event='PgSleep') AS sleeps, count(*) FILTER(WHERE wait_event_type='Lock') AS waiting FROM pg_stat_activity WHERE datname='postgres'");
+writeOutput(q.sleeps[1]&","&q.waiting[1]);
+</cfscript>

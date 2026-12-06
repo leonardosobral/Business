@@ -18,6 +18,7 @@
 <cfinclude template="includes/backend/backend_evento_edicao.cfm"/>
 <cfinclude template="includes/backend/backend_evento_solicitacoes.cfm"/>
 <cfinclude template="includes/backend/backend.cfm"/>
+<cfinclude template="includes/backend/conversoes.cfm"/>
     <cfcatch type="BusinessDelegation">
         <cfset VARIABLES.eventDelegationStatus=403/>
         <cfif cfcatch.type EQ "BusinessDelegation.NotFound"><cfset VARIABLES.eventDelegationStatus=404/></cfif>
@@ -29,6 +30,8 @@
         <cfif cfcatch.type EQ "BusinessDelegation.Validation" AND structKeyExists(cfcatch,"errorCode") AND cfcatch.errorCode EQ "event_location">
             <cfset VARIABLES.eventLocationErrorMessage=cfcatch.message><cfset VARIABLES.eventLocationErrorEventId=structKeyExists(FORM,"id_evento") AND isSimpleValue(FORM.id_evento) ? FORM.id_evento : "">
             <cfinclude template="includes/event_location_error.cfm">
+        <cfelseif cfcatch.type EQ "BusinessDelegation.Validation" AND (cfcatch.errorCode ?: "") EQ "event_registration_links">
+            <cfoutput><section class="alert alert-warning" role="alert"><h2 class="h6">Confira os links de inscrição</h2><p>#encodeForHTML(cfcatch.message)#</p><p class="mb-0">Volte ao cadastro para corrigir os links e salvar o evento.</p></section></cfoutput>
         <cfelse><cfoutput>#encodeForHTML("Não foi possível realizar esta operação. Reabra o evento e confira seu acesso.")#</cfoutput></cfif>
         <cfabort/>
     </cfcatch>

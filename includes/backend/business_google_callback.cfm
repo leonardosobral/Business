@@ -151,4 +151,12 @@
         ('googlesignin',<cfqueryparam cfsqltype="cf_sql_varchar" value="#qPerfil.id#,#qPerfil.name#,#qPerfil.email#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, <cfqueryparam cfsqltype="cf_sql_varchar" value="#APPLICATION.codSite#"/>)
     </cfquery>
 
+    <!--- Count only completed sign-ins from the home, independently of access permissions. --->
+    <cftry>
+        <cfif structKeyExists(FORM,"runpro_home") AND isSimpleValue(FORM.runpro_home)
+            AND compare(FORM.runpro_home,"1") EQ 0>
+            <cfset createObject("component","services.RunProAccessMetrics").record("login_success", CGI.HTTP_USER_AGENT)/>
+        </cfif>
+        <cfcatch type="any"><!--- Metrics must never interrupt authentication. ---></cfcatch>
+    </cftry>
     <cflocation addtoken="false" url="#VARIABLES.googleSignInRedirect#"/>
