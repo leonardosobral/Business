@@ -1,26 +1,32 @@
 component output="false" hint="Cliente minimo e sanitizado para o checkout hospedado Pagar.me." {
 
     variables.config = {};
+    variables.zoneMode = "";
+    variables.zonePilotOnly = true;
 
     public any function init() output="false" {
-        variables.zoneSandbox = false;
+        variables.zoneMode = "";
         variables.config = loadConfig();
         return this;
     }
 
-    // The zone pilot uses a separate sandbox merchant key and never reads Ads credentials.
+    // Test checkout uses the isolated merchant key, independent of the Business Ads configuration.
     public any function initZoneSandbox(required string testKey) output="false" {
-        variables.zoneSandbox = true;
-        variables.config = loadConfig(true, arguments.testKey);
+        variables.zoneMode = "test";
+        variables.config = loadConfig(arguments.testKey);
         return this;
     }
 
-    private boolean function isZoneSandbox() {
-        return structKeyExists(variables, "zoneSandbox") AND variables.zoneSandbox;
+    // Production zones use the same merchant as Business Ads.
+    public any function initZoneProduction(boolean pilotOnly=true) output="false" {
+        variables.zoneMode = "production";
+        variables.zonePilotOnly = arguments.pilotOnly;
+        variables.config = loadConfig();
+        return this;
     }
 
     private boolean function validOrderCode(required string code) {
-        return reFind(isZoneSandbox() ? "^RHGR-[0-9a-f]{32}$" : "^RHADS-[0-9a-f]{32}$", arguments.code) GT 0;
+        return reFind(len(variables.zoneMode) ? "^RHGR-[0-9a-f]{32}$" : "^RHADS-[0-9a-f]{32}$", arguments.code) GT 0;
     }
 
     public struct function getStatus() output="false" {
@@ -81,12 +87,14 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
     public struct function createPaymentLink(
         required string orderCode,
         required numeric amountCents,
-        string itemName = "Credito de publicidade RunnerHub"
+        string itemName = "Credito de publicidade RunnerHub",
+        numeric maximumExpiryMinutes = 0
     ) output="false" {
         var normalizedCode = trim(arguments.orderCode);
         var normalizedAmount = round(val(arguments.amountCents));
         var normalizedName = left(trim(arguments.itemName), 64);
         var installment_count = 1;
+        var expiryMinutes = variables.config.paymentLinkExpiresMinutes;
         var payload = {};
         var response = {};
 
@@ -96,25 +104,33 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
         if (!validOrderCode(normalizedCode)) {
             return failureResult("invalid_order_code", "A referencia do pagamento e invalida.");
         }
-        if (normalizedAmount LT variables.config.minimumAmountCents
+        if ((variables.zoneMode EQ "production" AND variables.zonePilotOnly AND arguments.amountCents NEQ 500)
+            OR (len(variables.zoneMode) AND normalizedAmount NEQ arguments.amountCents)
+            OR normalizedAmount LT variables.config.minimumAmountCents
             OR normalizedAmount GT 2147483647) {
             return failureResult("invalid_amount", "O valor do pagamento e invalido.");
         }
         if (!len(normalizedName)) {
             normalizedName = "Credito de publicidade RunnerHub";
         }
+        if (len(variables.zoneMode) AND arguments.maximumExpiryMinutes NEQ 0) {
+            expiryMinutes = min(expiryMinutes, int(arguments.maximumExpiryMinutes));
+            if (expiryMinutes LT 5) {
+                return failureResult("invalid_expiration", "O prazo de pagamento e insuficiente.");
+            }
+        }
 
         payload = {
             "is_building" = false,
-            "name" = left((isZoneSandbox() ? "GoRunners " : "RunnerHub Ads ") & right(normalizedCode, 12), 64),
+            "name" = left((len(variables.zoneMode) ? "GoRunners " : "RunnerHub Ads ") & right(normalizedCode, 12), 64),
             "order_code" = normalizedCode,
             "type" = "order",
-            "expires_in" = variables.config.paymentLinkExpiresMinutes,
+            "expires_in" = expiryMinutes,
             "max_sessions" = 1,
             "max_paid_sessions" = 1,
             "payment_settings" = {
                 "accepted_payment_methods" = ["credit_card", "pix"],
-                "statement_descriptor" = isZoneSandbox() ? "GORUNNERS" : "RUNNERHUBADS",
+                "statement_descriptor" = len(variables.zoneMode) ? "GORUNNERS" : "RUNNERHUBADS",
                 "credit_card_settings" = {
                     "operation_type" = "auth_and_capture",
                     "installments" = [
@@ -125,7 +141,7 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
                     ]
                 },
                 "pix_settings" = {
-                    "expires_in" = variables.config.paymentLinkExpiresMinutes * 60
+                    "expires_in" = expiryMinutes * 60
                 }
             },
             "cart_settings" = {
@@ -138,6 +154,12 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
                 ]
             }
         };
+
+        if (len(variables.zoneMode)) {
+            payload["flow_settings"] = {
+                "success_url" = "https://business.roadrunners.run/ads/gorunners/?ref=" & encodeForURL(normalizedCode)
+            };
+        }
 
         response = sendRequest("POST", "/paymentlinks", {}, payload);
         if (!response.success) {
@@ -162,6 +184,79 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             return response;
         }
         return normalizeOrder(response.data, response.statusCode);
+    }
+
+    public struct function getGoPlusPayment(required string providerOrderId, required string reference) {
+        if (variables.config.mode != "production" || !variables.config.ready) return {status="FAILED"};
+        if (!reFind("^or_[A-Za-z0-9]{1,90}$",arguments.providerOrderId)
+            || !reFind("^GRPLUS-[0-9a-f]{32}$",arguments.reference)) return {status="REVIEW"};
+        var response = sendRequest("GET","/orders/" & arguments.providerOrderId);
+        if (!response.success) return {status="FAILED"};
+        var order = response.data;
+        if (compare(order.id ?: "",arguments.providerOrderId) || compare(order.code ?: "",arguments.reference)
+            || (order.currency ?: "") != "BRL") return {status="REVIEW"};
+        if (listFindNoCase("pending,processing",order.status ?: "")) return {status="FAILED"};
+        if ((order.status ?: "") != "paid"
+            || !isArray(order.charges ?: "") || arrayLen(order.charges) != 1 || !isStruct(order.charges[1])
+            || !isArray(order.items ?: "") || arrayLen(order.items) != 1 || !isStruct(order.items[1])) return {status="REVIEW"};
+        var charge = order.charges[1];
+        var item = order.items[1];
+        if (listFindNoCase("pending,processing,authorized",charge.status ?: "")) return {status="FAILED"};
+        var amount = nonNegativeInteger(order,"amount");
+        var paid = structKeyExists(charge,"paid_amount") && !isNull(charge.paid_amount)
+            ? nonNegativeInteger(charge,"paid_amount") : nonNegativeInteger(charge,"amount");
+        var capture = (charge.payment_method ?: "") == "pix" || ((charge.payment_method ?: "") == "credit_card"
+            && isStruct(charge.last_transaction ?: "") && (charge.last_transaction.status ?: "") == "captured");
+        if (amount <= 0 || paid != amount || nonNegativeInteger(charge,"amount") != amount || !capture
+            || (charge.status ?: "") != "paid" || !reFind("^ch_[A-Za-z0-9]{1,90}$",charge.id ?: "")
+            || nonNegativeInteger(item,"amount") != amount || nonNegativeInteger(item,"quantity") != 1
+            || (len(item.code ?: "") && item.code != "gorunners_anuidade")) return {status="REVIEW"};
+        var paidAt = trim(charge.paid_at ?: "");
+        if (!reFind("^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})?$",paidAt))
+            return {status="REVIEW"};
+        // Core v5 can omit the offset on payment timestamps. Its timestamps are UTC.
+        if (!reFind("(Z|[+-][0-9]{2}:[0-9]{2})$",paidAt)) paidAt &= "Z";
+        try {
+            paidAt = createObject("java","java.time.OffsetDateTime").parse(paidAt).toInstant().toString();
+        } catch (any invalidPaidDate) {
+            return {status="REVIEW"};
+        }
+        var linkId = order.payment_link_id ?: "";
+        if (!len(linkId) && isStruct(order.payment_link ?: "")) linkId = order.payment_link.id ?: "";
+        return {status="PAID",amountCents=amount,paidAt=paidAt,linkId=linkId};
+    }
+
+    public struct function getPaymentLinkStatus(required string checkoutUrl) output="false" {
+        if (!variables.config.ready) return unavailableResult();
+        if (!len(variables.zoneMode) || !isCheckoutUrlAllowed(arguments.checkoutUrl)) {
+            return failureResult("invalid_checkout_url", "URL de checkout invalida.");
+        }
+        var uri = createObject("java", "java.net.URI").init(trim(arguments.checkoutUrl));
+        var path = uri.getPath() & "";
+        if (!reFind("^/pl_[A-Za-z0-9_-]{1,100}$", path)) {
+            return failureResult("invalid_payment_link", "Identificador do link de pagamento invalido.");
+        }
+        var linkId = mid(path, 2, len(path)-1);
+        var response = sendRequest("GET", "/paymentlinks/" & linkId);
+        if (!response.success) return response;
+        var linkStatus = lCase(structText(response.data, "status", 40));
+        if (compare(structText(response.data, "id", 120), linkId) NEQ 0
+            || !listFind("building,active,cancelled,expired", linkStatus)) {
+            return failureResult("invalid_response", "O provedor nao confirmou o estado do link.", response.statusCode);
+        }
+        return {
+            success = true,
+            status = linkStatus,
+            id = linkId,
+            totalSessions = nonNegativeInteger(response.data, "total_sessions"),
+            totalPaidSessions = nonNegativeInteger(response.data, "total_paid_sessions")
+        };
+    }
+
+    private numeric function nonNegativeInteger(required struct source, required string key) output="false" {
+        var candidate = arguments.source[arguments.key] ?: "";
+        if (!isNumeric(candidate) || candidate LT 0 || candidate GT 2147483647 || fix(candidate) NEQ candidate) return -1;
+        return val(candidate);
     }
 
     public struct function listOrdersByCode(required string orderCode) output="false" {
@@ -207,7 +302,7 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
         };
     }
 
-    private struct function loadConfig(boolean zone = false, string testKey = "") output="false" {
+    private struct function loadConfig(string testKey = "") output="false" {
         var pagarMeLocalConfig = {};
         var raw = {};
         var config = {
@@ -228,7 +323,7 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             errorCode = "not_configured"
         };
 
-        if (arguments.zone) {
+        if (variables.zoneMode EQ "test") {
             config.configured = true;
             config.minimumAmountCents = 1;
             pagarMeLocalConfig = {enabled = true, secretKey = arguments.testKey};
@@ -267,7 +362,9 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
         if (structKeyExists(raw, "reconcileBatchSize") AND isNumeric(raw.reconcileBatchSize)) {
             config.reconcileBatchSize = min(30, max(1, int(raw.reconcileBatchSize)));
         }
-        if (structKeyExists(raw, "minimumAmountCents") AND isNumeric(raw.minimumAmountCents)) {
+        if (variables.zoneMode EQ "production") {
+            config.minimumAmountCents = variables.zonePilotOnly ? 500 : 100;
+        } else if (structKeyExists(raw, "minimumAmountCents") AND isNumeric(raw.minimumAmountCents)) {
             config.minimumAmountCents = max(5000, round(val(raw.minimumAmountCents)));
         }
         if (structKeyExists(raw, "webhookRegistered")) {
@@ -277,7 +374,8 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
         if (!config.configured) {
             return config;
         }
-        if (!listFindNoCase("test,production", config.mode)) {
+        if (!listFindNoCase("test,production", config.mode)
+            OR (variables.zoneMode EQ "production" AND config.mode NEQ "production")) {
             config.errorCode = "invalid_mode";
             return config;
         }
@@ -285,10 +383,10 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             config.errorCode = "invalid_api_url";
             return config;
         }
-        if (!listFindNoCase(
-            "payment-link.pagar.me,payment-link-v3-sdx.pagar.me",
-            config.checkoutHost
-        )) {
+        var configuredHosts = variables.zoneMode EQ "production"
+            ? "payment-link.pagar.me,checkout.pagar.me,payment-link-v3.pagar.me"
+            : "payment-link.pagar.me,payment-link-v3-sdx.pagar.me";
+        if (!listFindNoCase(configuredHosts, config.checkoutHost)) {
             config.errorCode = "invalid_checkout_host";
             return config;
         }
@@ -296,8 +394,10 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             ? "payment-link.pagar.me"
             : "payment-link-v3-sdx.pagar.me";
         config.endpointAllowed = true;
+        var keyPattern = variables.zoneMode EQ "test" ? "^sk_test_[A-Za-z0-9_-]+$" : "^sk_[A-Za-z0-9_-]+$";
         if (len(config.secretKey)
-            AND (!reFind("^sk_[A-Za-z0-9_-]+$", config.secretKey)
+            AND (!reFind(keyPattern, config.secretKey)
+                OR (variables.zoneMode EQ "production" AND reFindNoCase("^sk_test(_|$)",config.secretKey))
                 OR len(config.secretKey) GT 255)) {
             config.errorCode = "invalid_secret";
             return config;
@@ -391,7 +491,7 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
                 url = endpoint,
                 result = "httpResult",
                 method = uCase(arguments.method),
-                redirect = !isZoneSandbox(),
+                redirect = !len(variables.zoneMode),
                 timeout = variables.config.requestTimeoutSeconds
             ) {
                 if (uCase(arguments.method) EQ "POST") {
@@ -587,16 +687,16 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
         numeric statusCode = 200
     ) output="false" {
         var id = "";
-        var url = "";
+        var checkoutAddress = "";
         var status = "";
 
         if (!isStruct(arguments.providerData)) {
             return failureResult("invalid_response", "O checkout retornado e invalido.", arguments.statusCode);
         }
         id = structText(arguments.providerData, "id", 200);
-        url = structText(arguments.providerData, "url", 2000);
+        checkoutAddress = structText(arguments.providerData, "url", 2000);
         status = lCase(structText(arguments.providerData, "status", 40));
-        if (!isSafeProviderId(id) OR !isCheckoutUrlAllowed(url)) {
+        if (!isSafeProviderId(id) OR !isCheckoutUrlAllowed(checkoutAddress)) {
             return failureResult("invalid_response", "O checkout retornado e invalido.", arguments.statusCode);
         }
 
@@ -606,7 +706,7 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             statusCode = arguments.statusCode,
             paymentLink = {
                 id = id,
-                url = url,
+                url = checkoutAddress,
                 status = status,
                 orderCode = arguments.orderCode
             }
@@ -644,9 +744,12 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             }
         }
 
-        amountCents = structNumber(arguments.providerData, "amount", 0);
-        if (amountCents LTE 0) {
-            amountCents = structNumber(charge, "amount", 0);
+        if (len(variables.zoneMode)) {
+            amountCents = structKeyExists(arguments.providerData, "amount")
+                ? nonNegativeInteger(arguments.providerData, "amount") : nonNegativeInteger(charge, "amount");
+        } else {
+            amountCents = structNumber(arguments.providerData, "amount", 0);
+            if (amountCents LTE 0) amountCents = structNumber(charge, "amount", 0);
         }
         currency = uCase(structText(arguments.providerData, "currency", 3));
         if (!len(currency)) {
@@ -661,7 +764,7 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
             currency = currency,
             chargeId = structText(charge, "id", 200),
             chargeStatus = lCase(structText(charge, "status", 40)),
-            chargePaidCents = structNumber(charge, "paid_amount", 0),
+            chargePaidCents = len(variables.zoneMode) ? nonNegativeInteger(charge, "paid_amount") : structNumber(charge, "paid_amount", 0),
             chargeCount = arrayLen(charges),
             paymentMethod = lCase(structText(charge, "payment_method", 40)),
             paidAt = structText(charge, "paid_at", 80),
@@ -691,7 +794,8 @@ component output="false" hint="Cliente minimo e sanitizado para o checkout hospe
     }
 
     private boolean function isCheckoutHostAllowed(required string host) output="false" {
-        var allowedHosts = variables.config.mode EQ "production"
+        var effectiveMode = len(variables.zoneMode) ? variables.zoneMode : variables.config.mode;
+        var allowedHosts = effectiveMode EQ "production"
             ? "payment-link.pagar.me,checkout.pagar.me,payment-link-v3.pagar.me"
             : "payment-link-v3-sdx.pagar.me";
 

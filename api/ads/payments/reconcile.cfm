@@ -183,6 +183,13 @@ if (!len(VARIABLES.adsPaymentReconcileAuthorization)
                         <cfset VARIABLES.adsPaymentReconcileAlreadyProcessed++/>
                     </cfif>
                 </cfloop>
+                <cftry>
+                    <cfset new ads.gorunners.ZoneCheckoutExpiry(new ads.gorunners.CommerceClient())
+                        .releaseExpired(VARIABLES.adsPaymentReconcileStartedAt + 70000)/>
+                    <cfcatch type="any">
+                        <cflog file="gorunners_zones" type="error" text="Falha ao consultar checkouts vencidos (#cfcatch.type#)."/>
+                    </cfcatch>
+                </cftry>
             </cfif>
         </cfif>
     </cflock>

@@ -1,0 +1,3 @@
+<FilesMatch "^[a-z0-9-]+\.(png|jpe?g)$">
+    Header always set Access-Control-Allow-Origin "https://gorunners.roadrunners.run"
+</FilesMatch>

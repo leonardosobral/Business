@@ -120,10 +120,10 @@
         display: none !important;
     }
 
-    .business-comparador-menu summary { cursor: pointer; display: flex; align-items: center; gap: .3rem; }
-    .business-comparador-menu summary::after { content: "▸"; margin-left: auto; }
-    .business-comparador-menu[open] summary::after { content: "▾"; }
-    .business-comparador-menu summary:focus-visible { outline: 2px solid #fab120; outline-offset: -2px; }
+    .business-sidenav-details summary { cursor: pointer; display: flex; align-items: center; gap: .3rem; }
+    .business-sidenav-details summary::after { content: "▸"; margin-left: auto; }
+    .business-sidenav-details[open] summary::after { content: "▾"; }
+    .business-sidenav-details summary:focus-visible { outline: 2px solid #fab120; outline-offset: -2px; }
 
     .business-sidenav-submenu {
         display: block !important;
@@ -240,8 +240,9 @@
         <cfset VARIABLES.businessCanShowAgendaNavigation = true/>
     </cfif>
 
-    <cfif (isDefined("qPerfil.is_admin") AND qPerfil.is_admin)
-        OR (isDefined("qPerfil.is_dev") AND qPerfil.is_dev)>
+    <cfif NOT (VARIABLES.businessDirectCompanyContext ?: false)
+        AND ((isDefined("qPerfil.is_admin") AND qPerfil.is_admin)
+            OR (isDefined("qPerfil.is_dev") AND qPerfil.is_dev))>
         <cfset VARIABLES.businessCanShowUserManagementNavigation = true/>
     </cfif>
 
@@ -721,21 +722,10 @@
             <li class="sidenav-item pt-3">
                 <span class="sidenav-subheading text-muted text-uppercase fw-bold">Plataforma</span>
             </li>
+            <cfinclude template="sidenav_gorunners_admin.cfm"/>
 
             <li class="sidenav-item">
-                <a class="sidenav-link <cfif VARIABLES.template EQ '/administracao/consumo-openai/'>link-warning</cfif>" href="/administracao/consumo-openai/" data-menu-aliases="openai consumo tokens custos créditos ia inteligência artificial">
-                    <i class="fa-solid fa-gauge-high fa-fw me-3"></i><span>Consumo OpenAI</span>
-                </a>
-            </li>
-
-            <li class="sidenav-item">
-                <a class="sidenav-link <cfif VARIABLES.template EQ "/bi/">link-warning</cfif>" href="/bi/" data-menu-aliases="business intelligence indicadores relatórios dados">
-                    <i class="fa-solid fa-chart-column fa-fw me-3"></i><span>Business Intelligence</span>
-                </a>
-            </li>
-
-            <li class="sidenav-item">
-                <details class="business-comparador-menu" data-business-submenu <cfif left(VARIABLES.template,26) EQ "/administracao/comparador/">open</cfif>>
+                <details class="business-sidenav-details" data-business-submenu <cfif left(VARIABLES.template,26) EQ "/administracao/comparador/">open</cfif>>
                     <summary class="sidenav-link" data-menu-aliases="comparador catálogo corrida trail triatlon">
                         <i class="fa-solid fa-tags fa-fw me-3" aria-hidden="true"></i><span>Comparador</span>
                     </summary>
@@ -747,6 +737,18 @@
                         <li><a class="sidenav-link <cfif VARIABLES.template EQ "/administracao/comparador/awin/">link-warning</cfif>" href="/administracao/comparador/awin/" data-menu-aliases="comparador awin afiliados campanhas cupons lojas programas links">Integração Awin</a></li>
                     </ul>
                 </details>
+            </li>
+
+            <li class="sidenav-item">
+                <a class="sidenav-link <cfif VARIABLES.template EQ '/administracao/consumo-openai/'>link-warning</cfif>" href="/administracao/consumo-openai/" data-menu-aliases="openai consumo tokens custos créditos ia inteligência artificial">
+                    <i class="fa-solid fa-gauge-high fa-fw me-3"></i><span>Consumo OpenAI</span>
+                </a>
+            </li>
+
+            <li class="sidenav-item">
+                <a class="sidenav-link <cfif VARIABLES.template EQ "/bi/">link-warning</cfif>" href="/bi/" data-menu-aliases="business intelligence indicadores relatórios dados">
+                    <i class="fa-solid fa-chart-column fa-fw me-3"></i><span>Business Intelligence</span>
+                </a>
             </li>
 
             <cfif VARIABLES.businessCanShowUserManagementNavigation>

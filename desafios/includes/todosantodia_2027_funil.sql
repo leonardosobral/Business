@@ -5,8 +5,8 @@ WITH dates AS (
            (today - (CAST(:days AS integer) - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo' AS from_at,
            now() AS until_at
     FROM dates
-), events AS MATERIALIZED (
-    SELECT visitor_id, session_id, page_view_id, event_kind, content_id, occurred_at,
+), measured_events AS MATERIALIZED (
+    SELECT visitor_id, session_id, page_view_id, page_path, event_kind, content_id, occurred_at,
            CASE WHEN source = 'referral' THEN coalesce(nullif(referrer_host,''),'referral')
                 ELSE coalesce(nullif(source,''),'unknown') END AS channel,
            coalesce(campaign,'') AS campaign
@@ -18,14 +18,44 @@ WITH dates AS (
       AND e.page_path IN ('/desafio/todosantodia/','/desafio/todosantodia/inscricao/','/login/')
       AND e.content_type = 'tsd_2027' AND e.received_at >= b.from_at AND e.received_at <= b.until_at
       AND (e.event_kind = 'page_view'
-        OR (e.event_kind = 'content_open' AND e.event_key IN (
+        OR (e.event_kind = 'content_open' AND (e.event_key IN (
             'content_open:tsd_2027:interest','content_open:tsd_2027:enroll',
-            'content_open:tsd_2027:google_click','content_open:tsd_2027:payment_click'
+            'content_open:tsd_2027:google_click','content_open:tsd_2027:payment_click','content_open:tsd_2027:handoff_copy',
+            'content_open:tsd_2027:handoff_offer','content_open:tsd_2027:handoff_open'
+        ) OR starts_with(e.event_key,'content_open:tsd_2027:handoff_resume.')
         )))
+), events AS MATERIALIZED (
+    -- Per-browser metrics keep their historical definition. A handoff is counted separately per origin page.
+    SELECT * FROM measured_events
+    WHERE content_id NOT IN ('handoff_offer','handoff_open') AND NOT starts_with(content_id,'handoff_resume.')
 ), first_visit AS (
     SELECT DISTINCT ON (visitor_id) visitor_id, content_id, occurred_at, channel, campaign
     FROM events WHERE event_kind = 'page_view' AND content_id IN ('visit_logged','visit_guest')
     ORDER BY visitor_id, occurred_at, page_view_id
+), handoff_sources AS (
+    SELECT page_view_id, visitor_id, min(occurred_at) FILTER (WHERE content_id = 'handoff_offer') AS offered_at,
+           min(occurred_at) FILTER (WHERE content_id IN ('handoff_open','handoff_copy')) AS first_action_at,
+           bool_or(content_id = 'handoff_open') AS opened, bool_or(content_id = 'handoff_copy') AS copied
+    FROM measured_events
+    WHERE page_path = '/login/' AND event_kind = 'content_open'
+      AND content_id IN ('handoff_offer','handoff_open','handoff_copy')
+    GROUP BY page_view_id, visitor_id
+    HAVING bool_or(content_id = 'handoff_offer')
+), handoff_matches AS (
+    SELECT s.page_view_id, s.first_action_at, s.opened, s.copied,
+           count(r.occurred_at) > 0 AS resumed, bool_or(r.occurred_at >= s.first_action_at) AS resumed_after_action
+    FROM handoff_sources s
+    LEFT JOIN first_visit f ON f.visitor_id = s.visitor_id AND f.occurred_at <= s.offered_at
+    LEFT JOIN measured_events r ON r.event_kind = 'content_open'
+      AND r.content_id = 'handoff_resume.' || s.page_view_id::text
+      AND r.occurred_at BETWEEN s.offered_at AND s.offered_at + interval '24 hours'
+    WHERE :entry = 'all' OR :entry = CASE f.content_id WHEN 'visit_logged' THEN 'logged' WHEN 'visit_guest' THEN 'guest' ELSE 'direct' END
+    GROUP BY s.page_view_id, s.first_action_at, s.opened, s.copied
+), handoff_summary AS (
+    SELECT count(*) AS offered, count(*) FILTER (WHERE opened) AS opened, count(*) FILTER (WHERE copied) AS copied,
+           count(first_action_at) AS attempted, count(*) FILTER (WHERE resumed_after_action) AS resumed,
+           count(*) FILTER (WHERE resumed AND NOT coalesce(resumed_after_action,false)) AS resumed_without_action
+    FROM handoff_matches
 ), first_direct AS (
     SELECT DISTINCT ON (visitor_id) visitor_id, channel, campaign
     FROM events WHERE event_kind = 'page_view'
@@ -38,9 +68,13 @@ WITH dates AS (
            count(DISTINCT session_id) FILTER (WHERE e.event_kind = 'page_view' AND e.content_id IN ('visit_logged','visit_guest')) AS sessions,
            bool_or(e.content_id = 'interest') AS interested,
            bool_or(e.content_id NOT IN ('visit_logged','visit_guest','interest')) AS started,
-           bool_or(e.content_id IN ('account_logged','account_guest','google_click','google')) AS account,
-           bool_or(e.content_id IN ('google_click','google')) AS google,
-           bool_or(e.content_id IN ('payment_ready','payment_unavailable','payment_click','order_pending')) AS payment,
+           bool_or(e.content_id IN ('account_logged','account_guest','google_click','google','google_inapp','google_resumed','handoff_copy')) AS account,
+           bool_or(e.content_id IN ('google_click','google','google_resumed')) AS google,
+           bool_or(e.content_id IN ('payment_ready','payment_ready_app','payment_unavailable','payment_click','order_pending')) AS payment,
+           bool_or(e.content_id = 'google_inapp') AS in_app,
+           bool_or(e.content_id = 'handoff_copy') AS copied,
+           bool_or(e.content_id IN ('google_resumed','payment_ready_app')) AS resumed,
+           bool_or(e.content_id = 'payment_ready_app') AS resumed_price,
            bool_or(e.content_id = 'payment_click') AS clicked_payment,
            bool_or(e.content_id = 'already_enrolled') AS already_enrolled
     FROM events e
@@ -51,7 +85,7 @@ WITH dates AS (
 ), order_context AS (
     SELECT DISTINCT ON (page_view_id) page_view_id::text AS page_key, visitor_id, occurred_at
     FROM events
-    WHERE (event_kind = 'page_view' AND content_id = 'payment_ready') OR content_id = 'payment_click'
+    WHERE (event_kind = 'page_view' AND content_id IN ('payment_ready','payment_ready_app')) OR content_id = 'payment_click'
     ORDER BY page_view_id, (event_kind = 'page_view') DESC, occurred_at, visitor_id
 ), receipt_data AS (
     SELECT d.id_usuario, d.body->'tsd_checkout_2027' AS receipt
@@ -59,6 +93,7 @@ WITH dates AS (
     WHERE d.desafio = 'todosantodia'
       AND d.body->'tsd_checkout_2027'->>'product' = 'todosantodia2027'
       AND d.body->'tsd_checkout_2027'->>'edition' = '2027'
+      AND d.body->'tsd_checkout_2027'->>'state' IS DISTINCT FROM 'courtesy'
       AND NOT coalesce(u.is_admin,false) AND NOT coalesce(u.is_dev,false)
 ), current_orders AS (
     SELECT DISTINCT ON (id_usuario) id_usuario, receipt,
@@ -102,6 +137,8 @@ WITH dates AS (
            count(*) FILTER (WHERE interested) AS interest,
            count(*) FILTER (WHERE started) AS started, count(*) FILTER (WHERE account) AS account,
            count(*) FILTER (WHERE google) AS google, count(*) FILTER (WHERE payment) AS payment,
+           count(*) FILTER (WHERE in_app) AS in_app, count(*) FILTER (WHERE copied) AS copied,
+           count(*) FILTER (WHERE resumed) AS resumed, count(*) FILTER (WHERE resumed_price) AS resumed_price,
            count(*) FILTER (WHERE clicked_payment) AS clicked_payment,
            count(*) FILTER (WHERE last_step IN ('order','provider','paid')) AS orders,
            count(*) FILTER (WHERE last_step IN ('provider','paid')) AS provider,
@@ -141,6 +178,7 @@ WITH dates AS (
 SELECT CAST((SELECT coalesce(json_agg(row_to_json(g)),'[]'::json) FROM groups g) AS text) AS segments,
        CAST((SELECT coalesce(json_agg(row_to_json(c) ORDER BY c.visitors DESC,c.started DESC,c.channel,c.campaign),'[]'::json) FROM acquisition c) AS text) AS channels,
        CAST((SELECT coalesce(json_agg(row_to_json(d) ORDER BY d.date_day DESC),'[]'::json) FROM daily d) AS text) AS days,
+       (SELECT row_to_json(h)::text FROM handoff_summary h) AS handoff,
        (SELECT count(*) FROM orders WHERE created_in_period) AS operational_orders,
        (SELECT count(*) FROM orders WHERE paid_in_period) AS operational_sales,
        (SELECT count(*) FROM orders WHERE paid_in_period AND visitor_id IS NULL) AS unmatched_sales,

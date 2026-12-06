@@ -4,6 +4,14 @@
 </cfif>
 <cfparam name="VARIABLES.businessAccountModalRequired" default="false"/>
 
+<cfset VARIABLES.businessAccountModalIds=[]/>
+<cfif (VARIABLES.businessRealIsAdmin ?: false) AND NOT VARIABLES.businessAccountModalRequired>
+    <cfset VARIABLES.businessAccountModalIds=listToArray(valueList(qBusinessAccountContextOptions.id_conta))/>
+<cfelseif isDefined("qBusinessAccountContextAccounts") AND qBusinessAccountContextAccounts.recordcount>
+    <cfset VARIABLES.businessAccountModalIds=listToArray(valueList(qBusinessAccountContextAccounts.id_conta))/>
+</cfif>
+<cfset VARIABLES.businessAccountModalLogos=new services.BusinessAccountBranding().logos(VARIABLES.businessAccountModalIds)/>
+
 <cfset VARIABLES.businessAccountModalRedirect = "/"/>
 <cfif VARIABLES.businessAccountModalRequired
     AND isDefined("VARIABLES.businessAccountModalForcedRedirect")
@@ -89,6 +97,18 @@
 
   .business-account-option-copy {
     min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .business-account-option-logo {
+    background: #fff;
+    border-radius: .75rem;
+    box-sizing: border-box;
+    flex: none;
+    height: 2.75rem;
+    object-fit: contain;
+    padding: .2rem;
+    width: 2.75rem;
   }
 
   .business-account-option-name {
@@ -148,6 +168,7 @@
 
           <cfif isDefined("VARIABLES.businessRealIsAdmin") AND VARIABLES.businessRealIsAdmin AND NOT VARIABLES.businessAccountModalRequired>
             <cfoutput query="qBusinessAccountContextOptions">
+              <cfset VARIABLES.businessAccountOptionLogo = VARIABLES.businessAccountModalLogos[qBusinessAccountContextOptions.id_conta] ?: ""/>
               <cfset VARIABLES.businessAccountOptionActive = len(trim(VARIABLES.businessActiveAccountId)) AND VARIABLES.businessActiveAccountId EQ qBusinessAccountContextOptions.id_conta/>
               <cfset VARIABLES.businessAccountOptionEnabled = qBusinessAccountContextOptions.status EQ "ATIVA"/>
               <form class="business-account-option" method="post" action="/selecionar-conta/">
@@ -156,7 +177,11 @@
                 <input type="hidden" name="business_account_context_id" value="#qBusinessAccountContextOptions.id_conta#"/>
                 <input type="hidden" name="business_account_context_redirect" value="#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#"/>
                 <button class="business-account-option-button <cfif VARIABLES.businessAccountOptionActive>is-active</cfif>" type="submit" <cfif NOT VARIABLES.businessAccountOptionEnabled>disabled</cfif>>
-                  <span class="business-account-option-icon"><i class="fa-solid fa-building"></i></span>
+                  <cfif len(VARIABLES.businessAccountOptionLogo)>
+                    <img class="business-account-option-logo" src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                  <cfelse>
+                    <span class="business-account-option-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+                  </cfif>
                   <span class="business-account-option-copy">
                     <span class="business-account-option-name">#encodeForHTML(qBusinessAccountContextOptions.nome_conta)#</span>
                     <span class="business-account-option-meta"><cfif VARIABLES.businessAccountOptionActive>Conta em uso<cfelse>#encodeForHTML(qBusinessAccountContextOptions.status)#</cfif></span>
@@ -166,6 +191,7 @@
             </cfoutput>
           <cfelseif isDefined("qBusinessAccountContextAccounts") AND qBusinessAccountContextAccounts.recordcount>
             <cfoutput query="qBusinessAccountContextAccounts">
+              <cfset VARIABLES.businessAccountOptionLogo = VARIABLES.businessAccountModalLogos[qBusinessAccountContextAccounts.id_conta] ?: ""/>
               <cfset VARIABLES.businessAccountOptionActive = len(trim(VARIABLES.businessActiveAccountId)) AND VARIABLES.businessActiveAccountId EQ qBusinessAccountContextAccounts.id_conta/>
               <cfset VARIABLES.businessAccountOptionRole = qBusinessAccountContextAccounts.papel/>
               <cfswitch expression="#qBusinessAccountContextAccounts.papel#">
@@ -181,7 +207,11 @@
                 <input type="hidden" name="business_account_context_id" value="#qBusinessAccountContextAccounts.id_conta#"/>
                 <input type="hidden" name="business_account_context_redirect" value="#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#"/>
                 <button class="business-account-option-button <cfif VARIABLES.businessAccountOptionActive>is-active</cfif>" type="submit">
-                  <span class="business-account-option-icon"><i class="fa-solid fa-building"></i></span>
+                  <cfif len(VARIABLES.businessAccountOptionLogo)>
+                    <img class="business-account-option-logo" src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                  <cfelse>
+                    <span class="business-account-option-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
+                  </cfif>
                   <span class="business-account-option-copy">
                     <span class="business-account-option-name">#encodeForHTML(qBusinessAccountContextAccounts.nome_conta)#</span>
                     <span class="business-account-option-meta"><cfif VARIABLES.businessAccountOptionActive>Conta em uso<cfelse>#encodeForHTML(VARIABLES.businessAccountOptionRole)#</cfif></span>

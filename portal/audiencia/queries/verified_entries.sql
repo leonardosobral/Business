@@ -18,6 +18,7 @@
                WHEN 'menu' THEN 'Menu'
                WHEN 'creator' THEN 'Página de criadores'
                WHEN 'login' THEN 'Login'
+               WHEN 'login_completed' THEN 'Login'
                WHEN 'other_internal' THEN 'Outra página interna'
                WHEN 'external' THEN 'Site externo'
                ELSE 'Sem identificação'

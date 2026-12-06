@@ -12,7 +12,8 @@ function adsPaymentWebhookWrite(required struct payload, numeric statusCode = 20
 }
 
 function adsPaymentWebhookText(required any source, required string key, numeric maxLength = 200) {
-    if (!isStruct(arguments.source) OR !structKeyExists(arguments.source, arguments.key)) return "";
+    if (!isStruct(arguments.source) OR !structKeyExists(arguments.source, arguments.key)
+        OR !isSimpleValue(arguments.source[arguments.key])) return "";
     return left(trim(arguments.source[arguments.key] & ""), arguments.maxLength);
 }
 
@@ -118,6 +119,12 @@ if (!len(VARIABLES.adsPaymentWebhookLinkId)) {
 VARIABLES.adsPaymentWebhookLinkId = adsPaymentWebhookSafeReference(VARIABLES.adsPaymentWebhookLinkId, 200);
 VARIABLES.adsPaymentWebhookOrderId = adsPaymentWebhookSafeReference(VARIABLES.adsPaymentWebhookOrderId, 186);
 VARIABLES.adsPaymentWebhookChargeId = adsPaymentWebhookSafeReference(VARIABLES.adsPaymentWebhookChargeId, 200);
+VARIABLES.goPlusPaymentReference = VARIABLES.adsPaymentWebhookEventType EQ "order.paid"
+    AND reFind("^GRPLUS-[0-9a-f]{32}$", VARIABLES.adsPaymentWebhookOrderCode)
+    ? VARIABLES.adsPaymentWebhookOrderCode : "";
+VARIABLES.zonePaymentReference = listFind("order.paid,charge.paid,charge.refunded,charge.partial_canceled,chargeback.received", VARIABLES.adsPaymentWebhookEventType)
+    AND reFind("^RHGR-[0-9a-f]{32}$", VARIABLES.adsPaymentWebhookOrderCode)
+    ? VARIABLES.adsPaymentWebhookOrderCode : "";
 if (!reFind("^RHADS-[0-9a-f]{32}$", VARIABLES.adsPaymentWebhookOrderCode)) {
     VARIABLES.adsPaymentWebhookOrderCode = "";
 }
@@ -155,7 +162,9 @@ if (!reFind("^RHADS-[0-9a-f]{32}$", VARIABLES.adsPaymentWebhookOrderCode)) {
         <cfset adsPaymentWebhookWrite({ received = true, status = "already_recorded" })/>
     </cfif>
 
-    <cfif NOT listFindNoCase(VARIABLES.adsPaymentWebhookRelevantEvents, VARIABLES.adsPaymentWebhookEventType)>
+    <cfif NOT listFindNoCase(VARIABLES.adsPaymentWebhookRelevantEvents, VARIABLES.adsPaymentWebhookEventType)
+        AND NOT (len(VARIABLES.zonePaymentReference) AND VARIABLES.adsPaymentWebhookCorrelation.success
+            AND NOT VARIABLES.adsPaymentWebhookCorrelation.found)>
         <cfset VARIABLES.adsPaymentWebhookCompletion = VARIABLES.adsPaymentWebhookService.completePaymentEvent(
             VARIABLES.adsPaymentWebhookReceipt.paymentEventId,
             "IGNORED"
@@ -185,14 +194,23 @@ if (!reFind("^RHADS-[0-9a-f]{32}$", VARIABLES.adsPaymentWebhookOrderCode)) {
     </cfif>
 
     <cfif NOT VARIABLES.adsPaymentWebhookCorrelation.found>
+        <cfset VARIABLES.unmatchedEventStatus = "IGNORED"/>
+        <cfif len(VARIABLES.zonePaymentReference)>
+            <!--- Route by saved sale and verify with the production merchant before changing its state. --->
+            <cfset VARIABLES.zonePaymentSales = new ads.gorunners.ZoneSales(new ads.gorunners.CommerceClient())/>
+            <cfset VARIABLES.unmatchedEventStatus = VARIABLES.zonePaymentSales.paymentEvent(VARIABLES.zonePaymentReference,"production")/>
+        <cfelseif len(VARIABLES.goPlusPaymentReference)>
+            <cfset VARIABLES.unmatchedEventStatus = new ads.gorunners.GoPlusPaymentRelay()
+                .paymentEvent(VARIABLES.goPlusPaymentReference,VARIABLES.adsPaymentWebhookOrderId)/>
+        </cfif>
         <cfset VARIABLES.adsPaymentWebhookCompletion = VARIABLES.adsPaymentWebhookService.completePaymentEvent(
             VARIABLES.adsPaymentWebhookReceipt.paymentEventId,
-            "IGNORED"
+            VARIABLES.unmatchedEventStatus
         )/>
-        <cfif NOT VARIABLES.adsPaymentWebhookCompletion.success>
+        <cfif NOT VARIABLES.adsPaymentWebhookCompletion.success OR VARIABLES.unmatchedEventStatus EQ "FAILED">
             <cfset adsPaymentWebhookWrite({ received = false, status = "retry" }, 503, "Service Unavailable")/>
         </cfif>
-        <cfset adsPaymentWebhookWrite({ received = true, status = "ignored" })/>
+        <cfset adsPaymentWebhookWrite({ received = true, status = lCase(VARIABLES.unmatchedEventStatus) })/>
     </cfif>
 
     <cfset VARIABLES.adsPaymentWebhookProcess = VARIABLES.adsPaymentWebhookService.processWebhookEvent(

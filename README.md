@@ -19,6 +19,30 @@ Este repositório hoje funciona como um monólito em Adobe ColdFusion/CFML, com 
 
 ## Como o projeto está organizado
 
+### Administração do GoRunners
+
+O submenu **Plataforma → GoRunners** reúne os indicadores do jogo, a audiência e os pedidos comerciais para administradores do Business no contexto global. A visão geral do admin consulta `GET /api/commerce/v1/admin/dashboard` com `admin:dashboard:read`. Ela mostra atividade, alertas, denúncias, feedbacks, fila do mapa, versões do aplicativo e competições globais. Quando a leitura administrativa fica indisponível, a visão geral usa os indicadores públicos disponíveis. [Abrir no Business](https://business.roadrunners.run/administracao/gorunners/)
+
+Para o relatório de audiência dos últimos 30 dias e a série mensal, o Business consulta `GET /api/commerce/v1/analytics/audience` pelo servidor usando a integração comercial e o escopo `reports:read`. O GoRunners calcula os indicadores e protege as contagens pequenas por cidade.
+
+**Pedidos comerciais** consulta `GET /api/commerce/v1/orders?scope=all` com a chave existente e o escopo `orders:write`, exigido pela API para esse GET. A tela de leitura reúne pedidos de todas as origens e produtos, com filtros de situação e produto e paginação. O ID do pedido abre os detalhes no painel original do jogo. [Pedidos comerciais](https://business.roadrunners.run/administracao/gorunners/?aba=pedidos)
+
+**Relatório por pedido** e **Relatório por patrocinador** usam `reports:read` na mesma chave comercial e consultam `GET /api/commerce/v1/analytics/orders/{id}` e `GET /api/commerce/v1/analytics/sponsors/{sponsor_key}`. O primeiro aceita o ID e tem atalho na lista de pedidos. O segundo consulta pelo nome público do patrocinador e lista os pedidos incluídos pelo GoRunners, entre eles competições e desafios patrocinados. Quando o GoRunners informa o detalhamento das campanhas, a tela destaca suas visualizações e seus cliques, já incluídos nos totais da marca. É possível limitar o período nas duas telas. [Relatório por pedido](https://business.roadrunners.run/administracao/gorunners/?aba=relatorio-pedido) · [Relatório por patrocinador](https://business.roadrunners.run/administracao/gorunners/?aba=relatorio-patrocinador)
+
+**Integração comercial** mostra os produtos e as regras do catálogo com `catalog:read`. **Histórico de preços** usa `pricing:read` para mostrar as versões e alterações. O relatório de um pedido oferece **Baixar CSV diário** com as datas selecionadas e a mesma supressão de contagens pequenas da API. [Integração comercial](https://business.roadrunners.run/administracao/gorunners/integracao.cfm) · [Histórico de preços](https://business.roadrunners.run/administracao/gorunners/historico-precos.cfm)
+
+**Visão comercial** mostra pedidos recentes, receita mensal de zonas e direitos de nome e os totais de pedidos pendentes e patrocínios ativos. **Acessos e dispositivos**, **Saúde das importações** e **Consumo de mapas** têm escopos dedicados de leitura. As séries operacionais, a atividade mensal e os horários da audiência, a distribuição de plataformas e a emissão e gasto de **Run Points** usam o Chart.js distribuído pelo Business. Os valores também estão disponíveis nas tabelas. [Visão comercial](https://business.roadrunners.run/administracao/gorunners/comercial.cfm) · [Estado da migração](_codex/docs/gorunners-admin-migracao.md)
+
+**Campanhas patrocinadas** lista competições e desafios por situação e abre o relatório de cada pedido. A simulação de uma nova campanha usa `pricing:read`. A confirmação do administrador cria a cotação e o pedido de pagamento externo com `orders:write`, registrando a campanha em rascunho. A data final fica fora da vigência. [Campanhas patrocinadas](https://business.roadrunners.run/administracao/gorunners/campanhas.cfm)
+
+No filtro **Pedidos desta integração**, o administrador pode revisar e confirmar o cancelamento de um pedido da mesma chave que esteja aguardando pagamento. O GoRunners verifica a situação e a chave durante o encerramento do pedido. O cancelamento despublica a campanha e não efetua estorno.
+
+No mesmo filtro, **Registrar pagamento** confirma o recebimento externo do valor integral de uma competição ou desafio da integração, com referência opcional do comprovante. A ação ativa o pedido, abre a competição ou publica o desafio no GoRunners. Pagamentos efetuados pelo checkout do GoRunners são confirmados pelo próprio checkout.
+
+**Editar campanha** permite atualizar título, descrição, marca e logo de pedidos pendentes da mesma chave, além do texto do regulamento da competição ou do título da placa do desafio. A cotação mantém valor, vigência, critérios e áreas acordados. Os links do Business para o GoRunners abrem em uma nova aba ou janela, conforme a configuração do navegador.
+
+Em **Mecânicas de clube**, a edição exige revisão e confirmação de um administrador global do Business. O GoRunners valida a assinatura do servidor do Business e confere se a identidade Google da sessão está vinculada a um administrador ativo do jogo. A API usa `admin:clubs:write` e registra quem confirmou a alteração. Em **Permissões por nível**, a mudança de nível mínimo de um recurso sem cotas usa `admin:gates:min-level:write` e exige superadministrador, motivo e confirmação. [Mecânicas de clube](https://business.roadrunners.run/administracao/gorunners/mecanicas-clubes.cfm) · [Permissões por nível](https://business.roadrunners.run/administracao/gorunners/gates.cfm)
+
 ### Audiência e inventário (07–08/09/2026)
 
 O módulo administrativo [`portal/audiencia/`](/Users/Shared/Projects/RunnerHub/Business/portal/audiencia/index.cfm) reúne acessos, inventário de posições, exposição visível, regiões, conteúdo e aquisição UTM. A medição é produzida pelo RoadRunners, sem depender da interface do Google Analytics e sem debitar créditos Ads. O painel usa o datasource explícito `runnerhub` para leitura do schema `audience`.
@@ -33,9 +57,19 @@ A coleta foi ativada em 08/09/2026 às 23:53:19.083536 UTC (20:53 em Brasília),
 
 O painel administrativo da edição virtual do Todo Santo Dia 2027 fica em `/desafios/todosantodia/2027/` e exige acesso de administrador. A aba **Resumo** mostra o total de atletas por situação e os valores brutos confirmados por meio de pagamento. A aba **Inscrições** permite consultar o atleta pelo nome ou pela tag, com filtro por situação.
 
-O painel lê o recibo `public.desafios.body.tsd_checkout_2027` gravado pelo checkout da Road Runners. O comprovante confirmado prevalece quando há mais de um registro para o atleta. A vigência apresentada inclui o último dia de acesso, enquanto o recibo armazena o limite final como exclusivo. A rota de 2026 continua em `/desafios/todosantodia/`.
+Em **Inscrições → Conceder cortesia**, localize uma conta Road Runners ativa pelo ID, pela @tag ou pelo e-mail. Confira a conta e registre o motivo. O Business confirma uma inscrição por cortesia de R$ 0,00 e guarda a data e o administrador responsável. A cortesia libera o Painel diário na conta do atleta e conta no total de confirmações, com receita zero e sem transação na Pagar.me.
+
+O painel lê `public.desafios.body.tsd_checkout_2027`. O checkout Road Runners grava inscrições pagas e o Business grava cortesias com `state = 'courtesy'`. A vigência segue a regra anual da edição e a data final armazenada é exclusiva. Em uma publicação coordenada, publique primeiro o suporte à cortesia no Road Runners e depois a concessão no Business. A rota de 2026 continua em `/desafios/todosantodia/`.
 
 O menu **Desafios e treinos → Todo Santo Dia 2027** abre a aba **Funil do hotsite**. A consulta lê os eventos `tsd_2027` de `audience.events` e compara as etapas de inscrição por navegador medido. O primeiro acesso ao hotsite no recorte define o grupo com ou sem login. Inscrições sem visita registrada ficam em um grupo próprio. Os pedidos e pagamentos do período também aparecem em uma contagem operacional, inclusive quando o navegador não pôde ser associado. O relatório de navegação só tem cobertura a partir da ativação da medição e usa o horário de Brasília.
+
+Em **Do aplicativo ao navegador**, cada tela de origem conta uma tentativa quando o atleta abre o navegador ou copia o link. A taxa mostra quantas dessas tentativas tiveram uma retomada vinculada em até 24 horas. A abertura pelo menu nativo pode aparecer como uma retomada sem toque registrado. O histórico por navegador continua disponível para os períodos anteriores a essa medição.
+
+### Funil do Atleta Verificado
+
+Em **Portal → Funil → Atleta Verificado → Funil**, o quadro **Evolução diária da oferta** mostra sessões que entraram e clicaram em comprar, sessões que chegaram ao login ou voltaram após autenticar, pedidos com link de checkout gerado, pagamentos confirmados e Pix vencidos. As datas usam o horário de Brasília. Navegação e pedidos têm unidades diferentes. Quem já está logado pode comprar direto.
+
+A cobertura de acessos começa em 26/11/2026, a de Pix vencido em 03/12/2026 e a de login em 04/12/2026. Checkouts históricos com link registrado aparecem na data de criação do pedido. A partir do evento `checkout_generated`, vale a data em que o site confirmou o link. Pix vencido entra no dia em que o conciliador confirmou o vencimento. A tabela de conversão por canal continua usando a sessão original com visita, clique e pagamento vinculados.
 
 ### Bootstrap da aplicação
 
@@ -60,6 +94,12 @@ O menu **Desafios e treinos → Todo Santo Dia 2027** abre a aba **Funil do hots
 - [`inscricoes`](/Users/leonardosobral/Git/RunnerHub/Business/inscricoes) e [`ads`](/Users/leonardosobral/Git/RunnerHub/Business/ads): inscrições, campanhas e peças comerciais.
 - [`fornecedores`](/Users/leonardosobral/Git/RunnerHub/Business/fornecedores): gestão operacional ligada a fornecedores.
 - [`usuarios`](/Users/leonardosobral/Git/RunnerHub/Business/usuarios), [`faq`](/Users/leonardosobral/Git/RunnerHub/Business/faq), [`helpdesk`](/Users/leonardosobral/Git/RunnerHub/Business/helpdesk), [`notificacoes`](/Users/leonardosobral/Git/RunnerHub/Business/notificacoes): áreas de suporte e operação interna.
+
+O envio de foto de perfil em `/administracao/usuarios/` é assinado pelo
+Business. O Road Runners valida a assinatura e grava a imagem. Os dois
+serviços usam o mesmo `RR_HANDOFF_SECRET`, configurado pelo ambiente ou pelo
+override local de cada aplicação. Publique primeiro o assinador no Business e
+confira a configuração antes de ativar a validação no Road Runners.
 
 ## Fluxo técnico observado
 

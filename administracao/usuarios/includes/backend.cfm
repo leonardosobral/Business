@@ -653,6 +653,11 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                 <cfif !len(VARIABLES.userManagerPageName)><cfthrow message="Informe o nome da página."/></cfif>
 
                 <cfif structKeyExists(FORM, "pagina_imagem") AND len(trim(FORM.pagina_imagem & ""))>
+                    <cfset VARIABLES.userManagerPageImageSecret = APPLICATION.notificationDispatch.secret/>
+                    <cfif NOT len(VARIABLES.userManagerPageImageSecret)
+                        OR compareNoCase(VARIABLES.userManagerPageImageSecret, hash("RoadRunners::handoff::roadrunners.run::v1", "SHA-256")) EQ 0>
+                        <cfthrow message="Configure o segredo de integração com o Road Runners para enviar fotos de perfil."/>
+                    </cfif>
                     <cfset VARIABLES.userManagerPageImageTempDirectory = getTempDirectory() & "business-profile-images/"/>
                     <cfif NOT directoryExists(VARIABLES.userManagerPageImageTempDirectory)>
                         <cfdirectory action="create" directory="#VARIABLES.userManagerPageImageTempDirectory#"/>
@@ -788,13 +793,29 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
                 <cfif len(VARIABLES.userManagerPageImageTempFile) AND fileExists(VARIABLES.userManagerPageImageTempFile)>
                     <cfset VARIABLES.userManagerPageImageEndpoint = "https://roadrunners.run/api/upload_foto_atleta.cfm"/>
+                    <cfset VARIABLES.userManagerPageImageTimestamp = numberFormat(createObject("java", "java.time.Instant").now().getEpochSecond(), "0")/>
+                    <cfset VARIABLES.userManagerPageImageActorId = numberFormat(VARIABLES.userManagerActorId, "0")/>
+                    <cfset VARIABLES.userManagerPageImagePageId = numberFormat(VARIABLES.userManagerActionPageId, "0")/>
+                    <cfset VARIABLES.userManagerPageImageTargetId = numberFormat(VARIABLES.userManagerActionUserId, "0")/>
+                    <cfset VARIABLES.userManagerPageImageDigest = lCase(hash(fileReadBinary(VARIABLES.userManagerPageImageTempFile), "SHA-256"))/>
+                    <cfset VARIABLES.userManagerPageImagePayload = "profile-photo-v1."
+                        & VARIABLES.userManagerPageImageTimestamp & "."
+                        & VARIABLES.userManagerPageImageActorId & "."
+                        & VARIABLES.userManagerPageImagePageId & "."
+                        & VARIABLES.userManagerPageImageTargetId & "."
+                        & VARIABLES.userManagerPageImageDigest/>
+                    <cfset VARIABLES.userManagerPageImageSignature = lCase(hmac(VARIABLES.userManagerPageImagePayload, VARIABLES.userManagerPageImageSecret, "HmacSHA256", "UTF-8"))/>
                     <cfhttp url="#VARIABLES.userManagerPageImageEndpoint#"
                             method="post"
                             timeout="30"
                             throwonerror="false"
+                            redirect="false"
                             result="userManagerPageImageHttpResult">
-                        <cfhttpparam type="formfield" name="id_pagina" value="#VARIABLES.userManagerActionPageId#"/>
-                        <cfhttpparam type="formfield" name="id_usuario" value="#VARIABLES.userManagerActionUserId#"/>
+                        <cfhttpparam type="header" name="X-RR-Profile-Photo-Timestamp" value="#VARIABLES.userManagerPageImageTimestamp#"/>
+                        <cfhttpparam type="header" name="X-RR-Profile-Photo-Signature" value="#VARIABLES.userManagerPageImageSignature#"/>
+                        <cfhttpparam type="formfield" name="actor_id" value="#VARIABLES.userManagerPageImageActorId#"/>
+                        <cfhttpparam type="formfield" name="id_pagina" value="#VARIABLES.userManagerPageImagePageId#"/>
+                        <cfhttpparam type="formfield" name="id_usuario" value="#VARIABLES.userManagerPageImageTargetId#"/>
                         <cfhttpparam type="file" name="croppedImage" file="#VARIABLES.userManagerPageImageTempFile#" mimetype="#userManagerPageImageUpload.contentType#/#userManagerPageImageUpload.contentSubType#"/>
                     </cfhttp>
                     <cffile action="delete" file="#VARIABLES.userManagerPageImageTempFile#"/>
@@ -1018,6 +1039,16 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
             </cfdefaultcase>
         </cfswitch>
         <cfcatch type="any">
+            <cfif structKeyExists(VARIABLES, "userManagerPageImageTempFile")
+                AND len(VARIABLES.userManagerPageImageTempFile)
+                AND fileExists(VARIABLES.userManagerPageImageTempFile)>
+                <cftry>
+                    <cffile action="delete" file="#VARIABLES.userManagerPageImageTempFile#"/>
+                    <cfcatch type="any">
+                        <cflog type="warning" text="Não foi possível remover um arquivo temporário do envio de foto de perfil."/>
+                    </cfcatch>
+                </cftry>
+            </cfif>
             <cfif VARIABLES.userManagerAction EQ "mesclar_usuarios">
                 <cfset VARIABLES.userManagerErrorTarget = "&merge=1&merge_manter=" & VARIABLES.userManagerMergeKeepId & "&merge_migrar=" & VARIABLES.userManagerMergeSourceId/>
             <cfelse>

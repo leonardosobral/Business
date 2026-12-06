@@ -293,14 +293,17 @@
   .business-navbar-account-switch {
     align-items: center;
     border-color: rgba(255, 255, 255, .18);
-    border-radius: 50%;
+    border-radius: .5rem;
     color: rgba(255, 255, 255, .78);
     display: inline-flex;
-    flex: 0 0 2rem;
-    height: 2rem;
+    flex: 0 0 auto;
+    gap: .4rem;
     justify-content: center;
-    padding: 0;
-    width: 2rem;
+    line-height: 1.2;
+    min-height: 2rem;
+    padding: .35rem .6rem;
+    text-transform: none;
+    white-space: nowrap;
   }
 
   .business-navbar-account-switch:hover,
@@ -310,6 +313,14 @@
   }
 
   @media (max-width: 767.98px) {
+    #main-navbar > .container-fluid {
+      flex-wrap: nowrap;
+    }
+
+    .business-navbar-account-context {
+      gap: .4rem;
+    }
+
     .business-navbar-account-icon,
     .business-navbar-account-label {
       display: none;
@@ -317,6 +328,12 @@
 
     .business-navbar-account-name {
       max-width: 42vw;
+    }
+
+    .business-navbar-account-switch {
+      min-height: 2.75rem;
+      padding: 0;
+      width: 2.75rem;
     }
 
     .business-meet-topbar-link {
@@ -357,16 +374,20 @@
             <cfset VARIABLES.businessNavbarAccountName = "Todas as contas"/>
         </cfif>
         <div class="business-navbar-account-context my-auto">
-            <span class="business-navbar-account-icon"><i class="fa-solid fa-building"></i></span>
+            <span class="business-navbar-account-icon" aria-hidden="true"><i class="fa-solid fa-building"></i></span>
             <span class="business-navbar-account-copy">
                 <span class="business-navbar-account-label"><cfif isDefined("VARIABLES.businessPendingWorkspace") AND VARIABLES.businessPendingWorkspace>Conta em análise<cfelse>Conta ativa</cfif></span>
                 <cfoutput><span class="business-navbar-account-name" title="#encodeForHTMLAttribute(VARIABLES.businessNavbarAccountName)#">#encodeForHTML(VARIABLES.businessNavbarAccountName)#</span></cfoutput>
             </span>
             <cfif structKeyExists(REQUEST,"businessDelegationEnabled") AND REQUEST.businessDelegationEnabled>
-                <a class="btn btn-outline-light business-navbar-account-switch" href="/selecionar-conta/" aria-label="Trocar conta">Trocar conta</a>
+                <a class="btn btn-outline-light business-navbar-account-switch" href="/selecionar-conta/" aria-label="Trocar conta" title="Trocar conta">
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    <span class="d-none d-md-inline">Trocar conta</span>
+                </a>
             <cfelseif isDefined("VARIABLES.businessAccountSwitchAvailable") AND VARIABLES.businessAccountSwitchAvailable>
                 <button class="btn btn-outline-light business-navbar-account-switch" type="button" data-business-account-modal-open aria-label="Trocar conta" title="Trocar conta">
-                    <i class="fa-solid fa-right-left"></i>
+                    <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+                    <span class="d-none d-md-inline">Trocar conta</span>
                 </button>
             </cfif>
         </div>

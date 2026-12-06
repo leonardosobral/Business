@@ -15,21 +15,17 @@
 <cfinclude template="../../includes/estrutura/head.cfm"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
-<main class="container pb-5" id="zone-demo" style="margin-top:-55px">
-    <a href="/ads/gorunners/" class="text-muted">Voltar às zonas patrocinadas</a>
-    <h1 class="h3 mt-2">Simular compra de zona patrocinada</h1>
-    <p class="text-muted">Experimente o mapa e a compra com valores fictícios. Nenhuma área é reservada no jogo e nenhum pagamento é cobrado.</p>
-    <noscript><p class="alert alert-warning">Ative o JavaScript para usar o simulador.</p></noscript>
-    <section id="demo-area" class="card p-3 p-md-4">
-        <h2 class="h5" tabindex="-1">Selecionar área e período</h2>
-        <button id="demo-example" type="button" class="btn btn-sm btn-outline-light align-self-start mb-2">Usar área de exemplo</button>
+<main id="zone-demo">
+  <div class="container-fluid px-4 pb-5">
+    <header class="zone-demo-head">
+        <div><h1 class="h3">Simular zona patrocinada</h1><p class="text-muted">Seleção e cotação com dados fictícios.</p></div>
+        <a href="/ads/gorunners/" class="text-muted">Voltar às zonas</a>
+    </header>
+    <noscript><p>Ative o JavaScript para usar o simulador.</p></noscript>
+    <section id="demo-area">
+        <cfset zoneMapDemo=true>
+        <script defer src="/ads/gorunners/demo-traffic.js?v=1"></script>
         <cfinclude template="zone_map.cfm"/>
-        <div class="row g-3 mb-3">
-            <label class="col-sm-6">Primeiro dia<input class="form-control" id="demo-start" type="date" required></label>
-            <label class="col-sm-6">Término (primeiro dia fora da campanha)<input class="form-control" id="demo-end" type="date" required></label>
-        </div>
-        <p id="demo-error" class="text-warning mb-2" role="alert"></p>
-        <button type="button" id="demo-quote" class="btn btn-warning align-self-start">Simular cotação</button>
     </section>
     <section id="demo-order" class="card p-3 p-md-4" hidden>
         <h2 id="demo-title" class="h5" tabindex="-1"></h2>
@@ -45,7 +41,8 @@
         </div>
     </section>
     <style>#zone-demo [hidden] { display: none !important; }</style>
+  </div>
 </main>
-<script defer src="/ads/gorunners/demo.js"></script>
+<script defer src="/ads/gorunners/demo.js?v=h3-1"></script>
 <cfinclude template="../../includes/estrutura/footer.cfm"/>
 </body></html>

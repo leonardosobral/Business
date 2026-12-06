@@ -7,7 +7,7 @@
     </div>
     <form id="funnel-filters" class="business-panel funnel-filters mb-3">
         <label>Público<select name="publico"><option value="athletes">Usuários / atletas</option><option value="organizers">Donos de contas / organizadores</option></select></label>
-        <label>Produto<select name="produto"><option value="desafio">Desafio Todo Santo Dia</option><option value="selo">Selo Verificado</option><option value="assinatura">Assinatura</option><option value="gorunners">Go Runners</option><option value="estudo">Estudos</option></select></label>
+        <label>Produto<select name="produto"><option value="desafio">Desafio Todo Santo Dia</option><option value="selo">Atleta Verificado</option><option value="assinatura">Assinatura</option><option value="gorunners">Go Runners</option><option value="estudo">Estudos</option></select></label>
         <label>Leitura<select name="leitura"><option value="base">Base acumulada até a data final</option><option value="cohort">Cadastros no período</option></select></label>
         <label>De<input type="date" name="de" required/></label>
         <label>Até<input type="date" name="ate" required/></label>
@@ -50,11 +50,51 @@
                 <h2 id="verified-offer-title">Conversão da oferta Atleta Verificado</h2>
                 <p id="verified-offer-status" class="funnel-muted small" role="status"></p>
                 <div id="verified-offer-data" hidden>
-                    <div class="row row-cols-1 row-cols-sm-3 g-3 mb-3">
-                        <div class="col"><span>Entraram na oferta</span><strong id="verified-offer-visitors" class="d-block fs-3"></strong><small class="funnel-muted">navegadores distintos</small></div>
-                        <div class="col"><span>Clicaram em comprar</span><strong id="verified-offer-clickers" class="d-block fs-3"></strong><small class="funnel-muted">navegadores distintos</small></div>
-                        <div class="col"><span>Pagaram</span><strong id="verified-offer-buyers" class="d-block fs-3"></strong><small id="verified-offer-orders" class="funnel-muted"></small></div>
-                    </div>
+                    <dl class="verified-journey-summary">
+                        <div>
+                            <dt>Entraram na oferta</dt>
+                            <dd><strong id="verified-offer-visitors"></strong><small id="verified-offer-visit-note" class="funnel-muted">navegadores distintos</small></dd>
+                        </div>
+                        <div>
+                            <dt>Clicaram em comprar</dt>
+                            <dd><strong id="verified-offer-clickers"></strong><small id="verified-offer-click-note" class="funnel-muted">navegadores distintos</small></dd>
+                        </div>
+                        <div id="verified-offer-login-metric" hidden>
+                            <dt>Login concluído</dt>
+                            <dd><strong id="verified-offer-logins"></strong><small id="verified-offer-login-note" class="funnel-muted">sessões</small></dd>
+                        </div>
+                        <div id="verified-offer-checkout-metric" hidden>
+                            <dt>Checkout gerado</dt>
+                            <dd><strong id="verified-offer-checkouts"></strong><small class="funnel-muted">pedidos com link confirmado</small></dd>
+                        </div>
+                        <div>
+                            <dt>Pagamento confirmado</dt>
+                            <dd><strong id="verified-offer-orders"></strong><small id="verified-offer-buyers" class="funnel-muted"></small></dd>
+                        </div>
+                        <div id="verified-offer-pix-metric" hidden>
+                            <dt>Pix vencidos</dt>
+                            <dd><strong id="verified-offer-expired-pix"></strong><small class="funnel-muted">pedidos com vencimento confirmado</small></dd>
+                        </div>
+                    </dl>
+                    <section id="verified-offer-daily" class="verified-journey-section" aria-labelledby="verified-offer-daily-title" hidden>
+                        <h3 id="verified-offer-daily-title">Movimento diário</h3>
+                        <p class="funnel-muted small mb-2">Horário de Brasília. Um pedido pode avançar em dias diferentes, e uma sessão pode aparecer em mais de um dia.</p>
+                        <div id="verified-offer-daily-table" class="table-responsive verified-journey-table" tabindex="0" role="region" aria-labelledby="verified-offer-daily-title">
+                            <table class="table table-sm align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Dia</th><th scope="col">Sessões na oferta</th><th scope="col">Sessões com clique</th>
+                                        <th scope="col">Chegaram ao login</th><th scope="col">Login concluído</th><th scope="col">Checkout gerado</th><th scope="col">Pagamento confirmado</th><th scope="col">Pix vencidos</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="verified-offer-days"></tbody>
+                            </table>
+                        </div>
+                        <p class="verified-journey-scroll-note funnel-muted small mt-2 mb-0" aria-hidden="true">Deslize a tabela para ver todas as etapas.</p>
+                        <p id="verified-offer-no-days" class="funnel-muted small mb-2" hidden>Nenhum movimento registrado neste período.</p>
+                        <p id="verified-offer-daily-coverage" class="funnel-muted small mt-2 mb-0"></p>
+                    </section>
+                    <h3 class="verified-journey-heading">Conversão por origem</h3>
                     <div class="mb-2 d-flex flex-wrap align-items-center gap-2"><label for="verified-offer-dimension" class="small">Comparar por</label><select id="verified-offer-dimension" class="form-select form-select-sm w-auto"><option value="channel">Canal de aquisição</option><option value="entry">Entrada da oferta</option></select></div>
                     <div class="table-responsive">
                         <table class="table align-middle mb-1"><caption class="visually-hidden">Conversão em ordem de pedidos pagos</caption>

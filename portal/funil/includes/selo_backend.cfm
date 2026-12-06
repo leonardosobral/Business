@@ -19,7 +19,8 @@ function seloOrderSources(required boolean snapshots, required boolean legacy) {
     if (snapshots) arrayAppend(sources, "
         SELECT e.order_id, 1 AS priority, e.id, e.created_at AS observed_at,
                CASE WHEN lower(e.details->>'source')='referral' THEN coalesce(nullif(lower(e.details->>'referrer_host'),''),'referral') ELSE lower(e.details->>'source') END AS channel,
-               e.details->>'campaign' AS campaign, e.details->>'page_view_id' AS page_key, e.details->>'entry' AS entry,
+               e.details->>'campaign' AS campaign, e.details->>'page_view_id' AS page_key,
+               CASE WHEN e.details->>'entry'='login_completed' THEN 'login' ELSE e.details->>'entry' END AS entry,
                coalesce(e.details->>'is_internal','false')='true' OR e.details->>'environment'<>'prod' AS internal
         FROM rr_verified.payment_events e JOIN selo_paid p ON p.id=e.order_id
         WHERE e.event_type='offer_attribution_v1'");
@@ -94,7 +95,8 @@ function seloReport() {
             var statement=fileRead(expandPath("/portal/funil/includes/offer_conversion.sql"),"UTF-8");
             statement=replace(statement,"/* ORDER_SOURCES */",seloOrderSources(snapshots,legacyAttribution));
             var conversion=queryExecute(statement,{from_day=params.from_day,to_day=params.to_day},{datasource="runner_dba",timeout=18,cachedwithin=createTimeSpan(0,0,1,0)});
-            offer={available=true,totals=deserializeJSON(conversion.totals[1] & ""),channels=deserializeJSON(conversion.channels[1] & "")};
+            offer={available=true,totals=deserializeJSON(conversion.totals[1] & ""),
+                channels=deserializeJSON(conversion.channels[1] & ""),daily=deserializeJSON(conversion.daily[1] & "")};
         }
     } catch(any conversionError) {
         writeLog(file="application",type="error",text="Business offer conversion read unavailable: " & left(conversionError.type,90));

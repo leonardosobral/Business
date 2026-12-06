@@ -17,6 +17,7 @@
         tsdSegments = {};
         for (segment in deserializeJSON(tsdReport.segments[1])) tsdSegments[segment.entry] = segment;
         tsdSelected = tsdSegments[tsdFunnelEntry] ?: {};
+        tsdHandoff = deserializeJSON(tsdReport.handoff[1]);
         tsdChannels = deserializeJSON(tsdReport.channels[1]);
         tsdDays = deserializeJSON(tsdReport.days[1]);
         tsdFunnelAvailable = true;
@@ -63,6 +64,28 @@
         <p class="alert alert-warning" role="status">A medição do hotsite está indisponível agora. Consulte os pedidos na aba Inscrições.</p>
     <cfelse>
         <p class="small text-muted">#tsdReport.period_start[1]# a #tsdReport.period_end[1]# · horário de Brasília</p>
+        <article class="card mb-3"><div class="card-body">
+            <h3 class="h6">Do aplicativo ao navegador</h3>
+            <dl class="mb-2">
+                <div class="d-flex justify-content-between gap-2"><dt>Telas com a opção de continuar no navegador</dt><dd>#lsNumberFormat(tsdHandoff.offered)#</dd></div>
+                <div class="d-flex justify-content-between gap-2"><dt>Toques em abrir no navegador</dt><dd>#lsNumberFormat(tsdHandoff.opened)#</dd></div>
+                <div class="d-flex justify-content-between gap-2"><dt>Cópias pelo botão</dt><dd>#lsNumberFormat(tsdHandoff.copied)#</dd></div>
+                <div class="d-flex justify-content-between gap-2"><dt>Tentativas pelos botões</dt><dd>#lsNumberFormat(tsdHandoff.attempted)#</dd></div>
+                <div class="d-flex justify-content-between gap-2"><dt>Retomadas após usar um botão</dt>
+                    <dd>#lsNumberFormat(tsdHandoff.resumed)#<cfif tsdHandoff.attempted GT 0> (#lsNumberFormat(100 * tsdHandoff.resumed / tsdHandoff.attempted, "0.0")#%)</cfif></dd></div>
+                <div class="d-flex justify-content-between gap-2"><dt>Retomadas sem toque anterior registrado</dt><dd>#lsNumberFormat(tsdHandoff.resumed_without_action)#</dd></div>
+            </dl>
+            <p class="small text-muted mb-2">Cada botão é contado uma vez por tela. Abrir e copiar na mesma tela contam como uma tentativa. O filtro considera a entrada no aplicativo. A retomada pode ocorrer nas 24 horas seguintes, inclusive em outro navegador.</p>
+            <details class="small"><summary>Histórico por navegador</summary>
+                <ul class="mt-2 mb-1">
+                    <li>#lsNumberFormat(tsdSelected.in_app ?: 0)# viram as orientações no aplicativo</li>
+                    <li>#lsNumberFormat(tsdSelected.copied ?: 0)# copiaram pelo botão</li>
+                    <li>#lsNumberFormat(tsdSelected.resumed ?: 0)# abriram o link de retomada</li>
+                    <li>#lsNumberFormat(tsdSelected.resumed_price ?: 0)# viram seu preço após retomar</li>
+                </ul>
+                <p class="text-muted mb-0">Estes totais incluem o período anterior à medição por tentativa. Use “Todas as entradas” para incluir navegadores que chegaram direto à inscrição.</p>
+            </details>
+        </div></article>
         <div class="row g-3 mb-3">
             <cfloop array="#tsdFunnelMetrics#" item="metric">
                 <div class="col-6 col-xl-3">

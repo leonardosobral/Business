@@ -1,5 +1,8 @@
 <cfset VARIABLES.businessRealIsAdmin = false/>
 <cfset VARIABLES.businessEffectiveIsAdmin = false/>
+<cfset VARIABLES.businessDirectCompanyContext = structKeyExists(REQUEST,"businessAccessContext")
+    AND (REQUEST.businessAccessContext.accessMode ?: "") EQ "DIRECT"
+    AND val(REQUEST.businessAccessContext.accountId ?: 0) GT 0/>
 <cfset VARIABLES.businessAccountSimulationActive = false/>
 <cfset VARIABLES.businessSimulatedAccountId = ""/>
 <cfset VARIABLES.businessActiveAccountId = ""/>
@@ -54,7 +57,7 @@
         </cfif>
     </cfif>
 
-    <cfset VARIABLES.businessEffectiveIsAdmin = VARIABLES.businessRealIsAdmin/>
+    <cfset VARIABLES.businessEffectiveIsAdmin = VARIABLES.businessRealIsAdmin AND NOT VARIABLES.businessDirectCompanyContext/>
 
     <cfif isDefined("qPerfil.id_pagina") AND len(trim(ValueList(qPerfil.id_pagina)))>
         <cfset VARIABLES.businessEffectivePaginaIds = ValueList(qPerfil.id_pagina)/>
@@ -291,7 +294,7 @@
                 <cfset VARIABLES.businessAccountSwitchAvailable = qBusinessAccountContextOptions.recordcount GT 0/>
             </cfif>
 
-            <cfif VARIABLES.businessRealIsAdmin
+            <cfif VARIABLES.businessRealIsAdmin AND NOT VARIABLES.businessDirectCompanyContext
                 AND StructKeyExists(SESSION, "businessSimulatedAccountId")
                 AND len(trim(SESSION.businessSimulatedAccountId))
                 AND isNumeric(SESSION.businessSimulatedAccountId)>
@@ -321,8 +324,15 @@
                 </cfif>
             </cfif>
 
-            <cfif NOT VARIABLES.businessRealIsAdmin>
-                <cfif StructKeyExists(SESSION, "businessActiveAccountId")
+            <cfif VARIABLES.businessDirectCompanyContext OR NOT VARIABLES.businessRealIsAdmin>
+                <cfif VARIABLES.businessDirectCompanyContext>
+                    <cfif (REQUEST.businessAccessContext.actorId ?: 0) EQ qPerfil.id
+                        AND listFind(ValueList(qBusinessAccountContextMemberships.id_conta), REQUEST.businessAccessContext.accountId)>
+                        <cfset VARIABLES.businessActiveAccountId = REQUEST.businessAccessContext.accountId/>
+                    <cfelse>
+                        <cfset VARIABLES.businessAccountSelectionRequired = true/>
+                    </cfif>
+                <cfelseif StructKeyExists(SESSION, "businessActiveAccountId")
                     AND isNumeric(SESSION.businessActiveAccountId)
                     AND listFind(ValueList(qBusinessAccountContextMemberships.id_conta), SESSION.businessActiveAccountId)>
                     <cfset VARIABLES.businessActiveAccountId = SESSION.businessActiveAccountId/>
@@ -334,7 +344,7 @@
                     <cfset StructDelete(SESSION, "businessActiveAccountId", false)/>
                 </cfif>
 
-                <cfset VARIABLES.businessAccountSwitchAvailable = qBusinessAccountContextAccounts.recordcount GT 1/>
+                <cfset VARIABLES.businessAccountSwitchAvailable = VARIABLES.businessRealIsAdmin OR qBusinessAccountContextAccounts.recordcount GT 1/>
                 <cfif qBusinessAccountContextAccounts.recordcount GT 1 AND NOT len(VARIABLES.businessActiveAccountId)>
                     <cfset VARIABLES.businessAccountSelectionRequired = true/>
                 </cfif>
@@ -401,9 +411,9 @@
             <cfset VARIABLES.businessAccountSimulationActive = false/>
             <cfset VARIABLES.businessActiveAccountId = ""/>
             <cfset VARIABLES.businessActiveAccountName = ""/>
-            <cfset VARIABLES.businessAccountSelectionRequired = false/>
-            <cfset VARIABLES.businessAccountSwitchAvailable = false/>
-            <cfset VARIABLES.businessEffectiveIsAdmin = VARIABLES.businessRealIsAdmin/>
+            <cfset VARIABLES.businessAccountSelectionRequired = VARIABLES.businessDirectCompanyContext/>
+            <cfset VARIABLES.businessAccountSwitchAvailable = VARIABLES.businessDirectCompanyContext/>
+            <cfset VARIABLES.businessEffectiveIsAdmin = VARIABLES.businessRealIsAdmin AND NOT VARIABLES.businessDirectCompanyContext/>
             <cfset VARIABLES.businessEffectiveAccountIds = "0"/>
             <cfset VARIABLES.businessEffectiveAccountManagerIds = "0"/>
             <cfset VARIABLES.businessEffectiveAccountOperatorIds = "0"/>
