@@ -1,0 +1,11 @@
+CREATE ROLE ads_owner NOLOGIN;
+CREATE SCHEMA ads AUTHORIZATION ads_owner;
+CREATE TABLE tb_usuarios(id integer PRIMARY KEY,is_admin boolean NOT NULL,name text,email text);
+CREATE TABLE ads.credit_ledger(idempotency_key text UNIQUE);
+CREATE_SCHEMA
+GRANT USAGE ON SCHEMA ads TO runnerhub;
+GRANT SELECT, UPDATE ON public.tb_contas,public.tb_usuarios TO runnerhub;
+GRANT SELECT ON ALL TABLES IN SCHEMA ads TO runnerhub;
+GRANT SELECT ON public.tb_usuarios,public.tb_contas TO ads_owner;
+GRANT SELECT,INSERT,UPDATE ON ads.tb_ad_vouchers TO ads_owner;
+GRANT USAGE ON SEQUENCE ads.tb_ad_vouchers_id_ad_voucher_seq TO ads_owner;

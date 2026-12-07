@@ -1,0 +1,9 @@
+component {
+ this.name='voucherTests';
+ this.sessionManagement=true;
+ this.datasources={fixture={class:"org.postgresql.Driver",bundleName:"org.postgresql.jdbc",bundleVersion:"42.6.0",connectionString:"jdbc:postgresql://127.0.0.1:DB_PORT/postgres",username:"runpro_fixture",password:trim(fileRead(getDirectoryFromPath(getCurrentTemplatePath())&"../secret"))}};
+ this.datasources.runnerhub=duplicate(this.datasources.fixture);
+ this.datasources.runnerhub.username='runnerhub';
+ this.datasource='runnerhub';
+ this.charset={resource:"UTF-8",web:"UTF-8"};
+}

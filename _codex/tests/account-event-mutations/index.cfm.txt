@@ -1,0 +1,32 @@
+<cfscript>
+businessAccountsTablesReady=true;
+businessAccountContextCsrf=repeatString('A',64);
+businessAccountsCanAdminAll=!!val(url.globalAdmin ?: 1);
+businessAccountsCanManageEvents=!!val(url.manage ?: 1);
+businessAccountsSimulationActive=!!val(url.simulation ?: 0);
+accountEventStatusList='ATIVO,INATIVO,PENDENTE';
+accountsEventSaveErrorMessage='';
+url.evento_busca='A & B';
+url.busca='Org';
+url.pagina=3;
+accountsPage=3;
+request.businessIdentity={id:val(url.actor ?: 9)};
+qPerfil=queryNew('id','Integer',[[url.profile ?: request.businessIdentity.id]]);
+if(structKeyExists(url,'context'))request.businessAccessContext={accessMode:url.context,actorId:request.businessIdentity.id};
+if(structKeyExists(url,'issue')){
+    qBusinessAccountEdit=queryExecute('SELECT id_conta FROM tb_contas WHERE id_conta=:acct',
+        {acct:{value:url.conta_id,cfsqltype:'cf_sql_bigint'}});
+    qBusinessAccountEventSearch=queryExecute(
+        'SELECT e.id_evento, CAST(ce.status AS text) AS status FROM tb_evento_corridas e
+         LEFT JOIN tb_conta_eventos ce ON ce.id_conta=:acct AND ce.id_evento=e.id_evento
+         WHERE e.ativo AND e.id_evento<=10 ORDER BY e.id_evento',
+        {acct:{value:url.conta_id,cfsqltype:'cf_sql_bigint'}});
+    include 'event_batch.cfm';
+    if(structKeyExists(url,'expire'))
+        session.runProEventBatches[arrayLen(session.runProEventBatches)].expires=dateAdd('n',-1,now());
+    writeOutput(variables.eventBatchToken);
+}else{
+    include 'account_event_mutations.cfm';
+    writeOutput(variables.accountsEventSaveErrorMessage);
+}
+</cfscript>

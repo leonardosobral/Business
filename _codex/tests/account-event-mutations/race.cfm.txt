@@ -1,0 +1,15 @@
+<cfscript>
+if(cgi.request_method=='POST'){
+ transaction{
+  switch(form.op){
+   case 'admin': queryExecute("UPDATE tb_usuarios SET is_admin=false WHERE id=9"); break;
+   case 'event': queryExecute("UPDATE tb_evento_corridas SET ativo=false WHERE id_evento=5"); break;
+   case 'row': queryExecute("UPDATE tb_conta_eventos SET status='PENDENTE' WHERE id_conta=1 AND id_evento=1"); break;
+   case 'link': queryExecute("INSERT INTO tb_conta_eventos(id_conta,id_evento,status) VALUES (1,5,'INATIVO')"); break;
+  }
+  queryExecute('SELECT pg_sleep(1.2)');
+ }
+}
+q=queryExecute("SELECT count(*) FILTER (WHERE wait_event='PgSleep') AS sleeps, count(*) FILTER(WHERE wait_event_type='Lock') AS waiting FROM pg_stat_activity WHERE datname='postgres'");
+writeOutput(q.sleeps[1]&","&q.waiting[1]);
+</cfscript>

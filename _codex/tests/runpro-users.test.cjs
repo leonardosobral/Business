@@ -15,6 +15,9 @@ async function serve(route){
         if(process.env.USERS_FONTS && url.hostname==='use.fontawesome.com') return route.continue();
         return route.abort();
     }
+    if(url.pathname==='/ads/' && ['adsGlobal','adsRestricted'].includes(url.searchParams.get('fixture'))){
+        return route.fulfill({contentType:'text/html; charset=utf-8',body:view('new',url.searchParams.get('fixture'))});
+    }
     if(url.pathname==='/administracao/contas/' && url.searchParams.has('fixture')){
         const state=url.searchParams.get('fixture');
         let body=view('new',state);
@@ -49,7 +52,60 @@ function contract({markup,baseline}){
     };
     // Validate changed fields before normalizing the two contracts for comparison.
     // All other actions, controls, role options and links must still match.
-    for(const f of doc.forms){
+    for(const f of Array.from(doc.forms)){
+        const voucher=f.querySelector('[name=account_voucher_action]');
+        if(voucher){
+            if(f.method!=='post' || f.querySelector('[formmethod],[formaction]'))
+                throw new Error('Voucher changes must post to the form destination');
+            const legacy=baseline && !f.querySelector('[name=business_account_access_csrf]');
+            if(!legacy) requireField(f,'business_account_access_csrf','demo&csrf').remove();
+            if(voucher.value==='salvar'){
+                if(legacy) f.querySelector('option[value=MEDICO]')?.remove();
+                else requireField(f,'voucher_create_token','c'.repeat(64)).remove();
+            }else{
+                const id=Number(f.querySelector('[name=id_ad_voucher]').value);
+                requireField(f,'voucher_version',String(5020+id));
+                requireField(f,'id_conta','12');
+                if(![81,82,86].includes(id) || voucher.type!=='submit' || !voucher.getAttribute('onclick')?.includes('confirm('))
+                    throw new Error('Unexpected voucher status action');
+                f.remove();
+            }
+        }
+        if(f.querySelector('[name=account_event_action]')){
+            if(f.method!=='post' || f.querySelector('[formmethod],[formaction]'))
+                throw new Error('Event changes must post to the form destination');
+            const legacy=baseline && !f.querySelector('[name=business_account_access_csrf]');
+            if(!legacy) requireField(f,'business_account_access_csrf','demo&csrf').remove();
+            if(f.matches('.accounts-event-row')){
+                if(legacy){
+                    requireField(f,'account_event_action','salvar').remove();
+                    f.querySelector('a[href*="account_event_action=remover"]').remove();
+                }else{
+                    const id=f.querySelector('input[name=id_evento]').value;
+                    requireField(f,'id_conta_evento',String(700+Number(id))).remove();
+                    requireField(f,'event_version',String(5000000+Number(id))).remove();
+                    const actions=Array.from(f.querySelectorAll('[name=account_event_action]'));
+                    const [save,remove]=actions;
+                    if(actions.length!==2 || !actions.every(e=>e.tagName==='BUTTON' && e.type==='submit' && !e.disabled)
+                        || save.value!=='salvar' || remove.value!=='remover' || !remove.getAttribute('onclick')?.includes('confirm('))
+                        throw new Error('Expected event POST buttons for '+id);
+                    remove.remove();
+                    save.removeAttribute('name');
+                    save.removeAttribute('value');
+                }
+            }else{
+                requireField(f,'account_event_action',legacy?'salvar':'vincular').value='vincular';
+                if(!legacy){
+                    const mixed=!!f.querySelector('[name=id_evento][value="47"]');
+                    requireField(f,'event_batch_token',mixed?'b'.repeat(64):'').remove();
+                    for(const field of f.querySelectorAll('button,select,[name=id_evento]')){
+                        const disabled=field.name==='id_evento' ? Number(field.value)<47 : !mixed;
+                        if(field.disabled!==disabled) throw new Error('Incorrect batch control state');
+                        field.disabled=false;
+                    }
+                }
+            }
+        }
         if(f.querySelector('[name=account_action]')){
             if(f.method!=='post' || f.querySelector('[formmethod],[formaction]'))
                 throw new Error('Account changes must post to the form destination');
@@ -98,6 +154,9 @@ function contract({markup,baseline}){
         }
     }
     if(doc.querySelector('a[href*="account_user_action" i]')) throw new Error('Unsafe team action link');
+    if(doc.querySelector('a[href*="account_event_action" i]')) throw new Error('Unsafe event action link');
+    if(baseline) doc.querySelectorAll('a[href*="account_voucher_action="]').forEach(link=>link.remove());
+    if(doc.querySelector('a[href*="account_voucher_action" i]')) throw new Error('Unsafe voucher action link');
     if(doc.querySelector('a[href*="account_registration_action" i],a[href*="medical_access_action" i]'))
         throw new Error('Unsafe review link');
     const forms=Array.from(doc.forms,f=>({
@@ -166,6 +225,122 @@ async function checkDecisions(p,global,width){
     }
 }
 
+async function checkEvents(p,panel,state,width){
+    const batch=panel.locator('form:has([name=account_event_action][value=vincular])');
+    assert.deepEqual(await batch.locator('[name=id_evento]:disabled').evaluateAll(items=>items.map(e=>e.value)),['44','45','46']);
+    if(state==='globalEdit'){
+        const mark=batch.getByRole('button',{name:'Marcar todos'});
+        const checked=()=>batch.locator('[name=id_evento]:checked').evaluateAll(items=>items.map(e=>e.value));
+        await mark.click();
+        assert.deepEqual(await checked(),['47','48']);
+        await batch.getByRole('button',{name:'Limpar'}).click();
+        assert.deepEqual(await checked(),[]);
+        await mark.click();
+        await batch.locator('[name=status]').selectOption('PENDENTE');
+        const sent=await submit(p,batch.locator('button[type=submit]'));
+        assert.deepEqual([sent.account_event_action,sent.id_conta,sent.status,sent.business_account_access_csrf,sent.event_batch_token],
+            ['vincular','12','PENDENTE','demo&csrf','b'.repeat(64)]);
+        assert.deepEqual(await p.evaluate(()=>window.lastEventIds),['47','48']);
+        if([390,1440].includes(width))
+            await batch.screenshot({path:path.join(dir,'events-'+width+'.png'),animations:'disabled'});
+    }else{
+        assert.ok(await batch.locator('button[type=submit]').isDisabled());
+        assert.ok(await batch.getByText('Todos os eventos encontrados já estão vinculados.',{exact:false}).isVisible());
+    }
+    const row=panel.locator('form.accounts-event-row:has([name=id_evento][value="45"])');
+    await row.locator('[name=status]').selectOption('ATIVO');
+    const saved=await submit(p,row.locator('button[value=salvar]'));
+    assert.deepEqual(saved,{account_event_action:'salvar',id_conta:'12',id_evento:'45',id_conta_evento:'745',
+        event_version:'5000045',status:'ATIVO',business_account_access_csrf:'demo&csrf'});
+    const remove=row.locator('button[value=remover]');
+    await p.evaluate(()=>{window.lastForm=null;});
+    p.once('dialog',dialog=>dialog.dismiss());
+    await remove.click();
+    assert.equal(await p.evaluate(()=>window.lastForm),null);
+    p.once('dialog',dialog=>dialog.accept());
+    assert.deepEqual(await submit(p,remove),{...saved,account_event_action:'remover'});
+    for(const list of [panel.locator('.accounts-event-search-list'),panel.locator('.accounts-scroll-list'),p.locator('#accountDetailModal .modal-body')]){
+        assert.ok(await list.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    }
+}
+
+async function checkVouchers(p,panel,state,width){
+    if(state==='globalPermissions')
+        assert.ok(await p.locator('#accountDetailModal [role=alert]').filter({hasText:'O voucher mudou.'}).isVisible());
+    const create=panel.locator('form:has([name=voucher_create_token])');
+    const code=create.getByLabel('Código');
+    await code.fill('INVALIDO!');
+    assert.ok(await code.evaluate(e=>e.validity.patternMismatch));
+    await code.fill('TESTE-2027');
+    await create.getByLabel('Crédito').fill('199.75');
+    await create.getByLabel('Validade').fill('2027-12-31');
+    const role=create.getByLabel('Papel no resgate');
+    assert.deepEqual(await role.locator('option').evaluateAll(opts=>opts.map(o=>o.value)),['OWNER','ADMIN','OPERADOR','VISUALIZADOR']);
+    await role.selectOption('ADMIN');
+    await create.getByLabel('Observação').fill('Teste');
+    const sent=await submit(p,create.locator('button[type=submit]'));
+    assert.deepEqual(sent,{account_voucher_action:'salvar',id_conta:'12',codigo:'TESTE-2027',credito:'199.75',
+        data_expiracao:'2027-12-31',papel_resgate:'ADMIN',observacao:'Teste',
+        voucher_create_token:'c'.repeat(64),business_account_access_csrf:'demo&csrf'});
+    const list=panel.locator('.accounts-voucher-list');
+    assert.deepEqual(await list.locator('.accounts-status').allTextContents(),
+        ['Disponível','Inativo','Reservado','Resgatado','Expirado','Expirado','Indisponível']);
+    assert.deepEqual(await list.locator('[name=id_ad_voucher]').evaluateAll(items=>items.map(e=>e.value)),['81','82','86']);
+    for(const [id,action] of [[81,'cancelar'],[82,'reativar'],[86,'cancelar']]){
+        const button=list.getByRole('button',{name:action+' voucher PROVA-'+(id-80)});
+        await p.evaluate(()=>{window.lastForm=null;});
+        p.once('dialog',dialog=>dialog.dismiss());
+        await button.click();
+        assert.equal(await p.evaluate(()=>window.lastForm),null);
+        p.once('dialog',dialog=>dialog.accept());
+        assert.deepEqual(await submit(p,button),{account_voucher_action:action,id_conta:'12',id_ad_voucher:String(id),
+            voucher_version:String(5020+id),business_account_access_csrf:'demo&csrf'});
+        if(width<=768) assert.ok((await button.boundingBox()).height>=44);
+    }
+    for(const container of [panel.locator('.table-responsive'),p.locator('#accountDetailModal .modal-body')])
+        assert.ok(await container.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+    if([390,1440].includes(width) && state==='globalEdit')
+        await list.locator('tbody tr').first().screenshot({path:path.join(dir,'voucher-'+width+'.png'),animations:'disabled'});
+}
+
+async function checkAdsVouchers(p,width){
+    const base='http://localhost/ads/?view=vouchers&fixture=';
+    const form=p.locator('#ads-admin-voucher-form');
+    await p.goto(base+'adsRestricted');
+    assert.equal(await form.count(),0);
+    for(const scope of ['PROMOTIONAL','ACCOUNT']){
+        await p.goto(base+'adsGlobal');
+        assert.equal(await form.getAttribute('method'),'post');
+        assert.equal(await form.getAttribute('action'),'./?view=vouchers#admin-vouchers');
+        const account=form.getByLabel('Conta autorizada');
+        assert.ok(await account.isDisabled());
+        assert.ok(await account.isHidden());
+        if(scope==='ACCOUNT'){
+            await form.locator('[name=voucher_scope][value=ACCOUNT]').check();
+            assert.ok(await account.evaluate(e=>e.required));
+            await account.selectOption('12');
+            await form.getByLabel('Código',{exact:true}).fill('PROMO-2027');
+        }
+        const button=form.getByRole('button',{name:'Criar voucher'});
+        const sent=await submit(p,button);
+        assert.deepEqual([sent.ads_v1_action,sent.ads_v1_csrf,sent.voucher_create_token,sent.voucher_scope,sent.voucher_redemption_role],
+            ['create_admin_voucher','ads&csrf','d'.repeat(64),scope,'OWNER']);
+        assert.equal(sent.voucher_account_id,scope==='ACCOUNT'?'12':undefined);
+        assert.equal(sent.voucher_code,scope==='ACCOUNT'?'PROMO-2027':'');
+        assert.equal(sent.voucher_amount,'100.00');
+        assert.ok(await button.isDisabled());
+        assert.equal(await form.getAttribute('aria-busy'),'true');
+        assert.ok(await form.evaluate(f=>{
+            window.lastForm=null;
+            f.requestSubmit();
+            return window.lastForm===null;
+        }));
+        assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+        const rect=await button.boundingBox();
+        assert.ok(rect.x>=0 && rect.x+rect.width<=width);
+    }
+}
+
 async function check(p,state,width){
     const global=state.startsWith('global');
     const detail=global && !['global','globalNew'].includes(state);
@@ -196,17 +371,27 @@ async function check(p,state,width){
         }
         return;
     }
-    if(!global) assert.equal(await p.locator('[name=account_action]').count(),0);
+    if(!global){
+        assert.equal(await p.locator('[name=account_action],[name=account_event_action],[name=account_voucher_action]').count(),0);
+        assert.equal(await tab('eventos').count(),0);
+        assert.equal(await tab('vouchers').count(),0);
+    }
     if(restricted || ['admin','directAdmin'].includes(state)){
         assert.equal(await p.locator('[name=account_registration_action],[name=medical_access_action]').count(),0);
         assert.equal(await tab('solicitacoes').count(),0);
     }
     if(state==='none')return;
     if(detail){
+        if(state==='globalEdit'){
+            assert.ok(await panel('eventos').isVisible());
+            assert.ok(await p.locator('#accountDetailModal [role=alert]').filter({hasText:'O vínculo mudou.'}).isVisible());
+        }
         for(const name of ['dados','precadastro','acessos','vouchers','eventos','gestoras','usuarios']){
             await tab(name).click();
             assert.equal(await panel(name).isVisible(),true);
             assert.equal(new URL(p.url()).searchParams.get('tab'),name);
+            if(name==='eventos') await checkEvents(p,panel(name),state,width);
+            if(name==='vouchers') await checkVouchers(p,panel(name),state,width);
             if(name==='dados'){
                 const account=panel(name).locator('form:has([name=account_action][value=salvar])');
                 const data=await submit(p,account.locator('button[type=submit]'));
@@ -325,9 +510,12 @@ test('RunPro users and requests',{skip:!dir},async t=>{
         const p=await browser.newPage({viewport:{width,height:844},hasTouch:width<1000,reducedMotion:'reduce'});
         await p.route('**/*',serve);
         await p.addInitScript(()=>document.addEventListener('submit',e=>{
+            if(e.defaultPrevented) return;
             e.preventDefault();
-            window.lastForm=Object.fromEntries(new FormData(e.target,e.submitter));
-        },true));
+            const fields=new FormData(e.target,e.submitter);
+            window.lastForm=Object.fromEntries(fields);
+            window.lastEventIds=fields.getAll('id_evento');
+        }));
         p.setDefaultTimeout(2500);
         const errors=[];
         p.on('pageerror',e=>errors.push(e.message));
@@ -336,6 +524,11 @@ test('RunPro users and requests',{skip:!dir},async t=>{
         for(const state of states.split(' '))await t.test(width+' '+state,async()=>{
             errors.length=0;
             await check(p,state,width);
+            assert.deepEqual(errors,[]);
+        });
+        await t.test(width+' ads vouchers',async()=>{
+            errors.length=0;
+            await checkAdsVouchers(p,width);
             assert.deepEqual(errors,[]);
         });
         await p.close();

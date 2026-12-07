@@ -22,9 +22,10 @@
             <h3 class="h5 mb-1">Criar voucher</h3>
             <p class="text-muted mb-4">O valor sugerido para a ação comercial é R$ 100.</p>
 
-            <form method="post" action="./?view=admin#admin-vouchers" id="ads-admin-voucher-form">
+            <form method="post" action="./?view=vouchers#admin-vouchers" id="ads-admin-voucher-form">
               <input type="hidden" name="ads_v1_action" value="create_admin_voucher"/>
               <input type="hidden" name="ads_v1_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.adsV1Csrf)#</cfoutput>"/>
+              <input type="hidden" name="voucher_create_token" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.voucherCreateToken)#</cfoutput>"/>
               <input type="hidden" name="voucher_redemption_role" value="OWNER"/>
 
               <fieldset class="mb-3">
@@ -39,9 +40,9 @@
                 </label>
               </fieldset>
 
-              <div class="mb-3" id="voucher-account-field" hidden>
+              <div class="mb-3" id="voucher-account-field">
                 <label class="form-label" for="voucher-account-id">Conta autorizada</label>
-                <select class="form-select" id="voucher-account-id" name="voucher_account_id" disabled>
+                <select class="form-select" id="voucher-account-id" name="voucher_account_id">
                   <option value="">Selecione a conta</option>
                   <cfoutput query="qAdsV1AdminVoucherAccounts">
                     <option value="#id_conta#">#encodeForHTML(nome_conta)# · #encodeForHTML(status)#</option>
@@ -52,7 +53,7 @@
               <div class="row g-3">
                 <div class="col-sm-7">
                   <label class="form-label" for="voucher-code">Código</label>
-                  <input class="form-control" id="voucher-code" type="text" name="voucher_code" maxlength="80" placeholder="Gerar automaticamente" pattern="[A-Za-z0-9-]+"/>
+                  <input class="form-control" id="voucher-code" type="text" name="voucher_code" minlength="3" maxlength="80" placeholder="Gerar automaticamente" pattern="[A-Za-z0-9\-]+"/>
                 </div>
                 <div class="col-sm-5">
                   <label class="form-label" for="voucher-amount">Crédito</label>
@@ -138,6 +139,21 @@
         var field = document.getElementById("voucher-account-field");
         var select = document.getElementById("voucher-account-id");
         if (!form || !field || !select) return;
+        var submit = form.querySelector('button[type="submit"]');
+        form.addEventListener("submit", function (event) {
+          if (event.defaultPrevented) return;
+          if (submit.disabled) {
+            event.preventDefault();
+            return;
+          }
+          form.setAttribute("aria-busy", "true");
+          submit.disabled = true;
+        });
+        window.addEventListener("pageshow", function () {
+          form.removeAttribute("aria-busy");
+          submit.disabled = false;
+          syncVoucherScope();
+        });
 
         function syncVoucherScope() {
           var selected = form.querySelector('input[name="voucher_scope"]:checked');

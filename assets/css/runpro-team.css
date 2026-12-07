@@ -291,3 +291,94 @@
   .accounts-page .team-grant { justify-content: space-between; gap: 6px; }
   .accounts-page .team-grant span { display: inline; }
 }
+
+/* Sections of the account detail dialog. Keep form controls and status
+   actions together while giving long names and external IDs room to wrap. */
+.accounts-page .accounts-tab-panel .form-text { color: var(--team-muted); }
+.accounts-page [data-account-tab-panel=dados] .team-delete-account {
+  padding-top: 1rem;
+  border-top: 1px solid var(--team-line);
+}
+.accounts-page .accounts-tab-panel .accounts-event-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  background: var(--business-field);
+  border: 1px solid var(--team-line);
+  border-radius: 7px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+.accounts-page :is(.accounts-event-row, .accounts-event-search-row) .accounts-cell {
+  min-width: 0;
+  max-width: none;
+  overflow-wrap: anywhere;
+}
+.accounts-page .accounts-event-search-row:has(input:checked:enabled) {
+  border-color: var(--team-accent);
+  background: var(--business-field);
+}
+.accounts-page :is(.accounts-voucher-list,.team-integrations) td {
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.accounts-page .team-integrations code { color: #eee; }
+.accounts-page .team-integrations .accounts-status { white-space: nowrap; }
+@media (max-width: 991.98px) {
+  .accounts-page .accounts-tab-panel :is(.form-control, .form-select) { font-size: 1rem; }
+  .accounts-page .accounts-tab-panel .accounts-event-row { grid-template-columns: minmax(0, 1fr); }
+  .accounts-page .accounts-event-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .accounts-page .accounts-event-actions .form-select { grid-column: 1 / -1; width: 100%; }
+  .accounts-page .accounts-event-actions .btn { padding-inline: 4px; }
+  .accounts-page .team-integrations,
+  .accounts-page .team-integrations tbody { display: block; }
+  .accounts-page .team-integrations thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .accounts-page :is(.team-integrations, .accounts-voucher-list) tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 10px;
+    padding: 8px;
+    background: var(--business-field);
+    border: 1px solid var(--team-line);
+    border-radius: 7px;
+  }
+  .accounts-page :is(.team-integrations, .accounts-voucher-list) tbody td {
+    max-width: none;
+    padding: 6px 8px;
+    border: none;
+  }
+  .accounts-page :is(.team-integrations, .accounts-voucher-list) td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: .81rem;
+    font-weight: 700;
+    color: var(--team-muted);
+  }
+  .accounts-page .team-integrations .btn { width: 100%; }
+}
+@media (min-width: 420px) and (max-width: 991.98px) {
+  .accounts-page :is(.team-integrations, .accounts-voucher-list) tbody tr {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .accounts-page .accounts-voucher-list :is(td:first-child,td:nth-child(4)),
+  .accounts-page :is(.team-integrations, .accounts-voucher-list) td:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 575.98px) {
+  .accounts-page [data-account-tab-panel=dados] form .btn { width: 100%; }
+  .accounts-page [data-account-tab-panel=dados] .btn + .btn { margin-top: 8px; }
+}
+@media (min-width: 992px) {
+  .accounts-page .team-integrations { width: 100%; table-layout: fixed; }
+  .accounts-page .team-integrations th:nth-child(4) { width: 95px; }
+  .accounts-page .team-integrations th:last-child { width: 122px; }
+  .accounts-page .team-integrations code { white-space: normal; overflow-wrap: anywhere; }
+}

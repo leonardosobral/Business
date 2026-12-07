@@ -1,0 +1,5 @@
+ALTER FUNCTION ads.create_voucher(text,bigint,text,numeric,date,text,text,integer) OWNER TO ads_owner;
+ALTER FUNCTION ads.create_voucher(bigint,text,numeric,date,text,text,integer) OWNER TO ads_owner;
+ALTER FUNCTION ads.change_voucher_status(integer,bigint,integer,integer) OWNER TO ads_owner;
+REVOKE ALL ON ALL FUNCTIONS IN SCHEMA ads FROM PUBLIC;
+GRANT EXECUTE ON ALL FUNCTIONS IN SCHEMA ads TO runnerhub;

@@ -28,7 +28,8 @@ public class RunProUsersPreview {
             if (state=="globalPermissions" || state=="operator") mockUrl.tab="acessos";
             if (state=="manager" || state=="globalAgency") mockUrl.tab="gestoras";
             if (state=="search" || state=="globalEdit") mockUrl.user_busca="Paula";
-            if (state=="globalEdit") { mockUrl.busca="Orla"; mockUrl.evento_busca="Prova"; }
+            if (state=="globalEdit") { mockUrl.busca="Orla"; mockUrl.evento_busca="Prova"; mockUrl.tab="eventos"; }
+            if (state=="globalPermissions") mockUrl.evento_busca="Pontes";
         </cfscript>
         """;
     static final String DATA = """
@@ -49,6 +50,8 @@ public class RunProUsersPreview {
             businessDelegationManagerConfig=queryNew("classificacao,habilitada,version");
             for(key in listToArray("NoticeMessage,SaveErrorMessage,UserSaveErrorMessage,EventSaveErrorMessage,RegistrationSaveErrorMessage,VoucherSaveErrorMessage,AccessSaveErrorMessage,MedicalAccessErrorMessage")) variables["accounts" & key]="";
             if(state=="alerts") accountsUserSaveErrorMessage="Confira o e-mail informado.";
+            if(state=="globalEdit") accountsEventSaveErrorMessage="O vínculo mudou. Confira o status atual.";
+            if(state=="globalPermissions") accountsVoucherSaveErrorMessage="O voucher mudou. Confira o status atual.";
             longLabel=repeatString("Organização",11) & " <script>unsafe()</script>";
             longEmail=repeatString("corredores",8) & "@example.test";
             accountName=state=="longName"?longLabel:"Maratona da Orla";
@@ -91,10 +94,29 @@ public class RunProUsersPreview {
             qBusinessAccountPermissionGrants=queryNew("id_permissao,papel");
             queryAddRow(qBusinessAccountPermissionGrants,{id_permissao:22,papel:"OWNER"});
             qBusinessAccountResultIntegrations=queryNew("ativo");
-            qBusinessAccountVouchers=queryNew("codigo");
-            qBusinessAccountEvents=queryNew("cidade,data_inicial,estado,id_evento,nome_evento,status,tag");
-            queryAddRow(qBusinessAccountEvents,{cidade:"Florianópolis",data_inicial:createDate(2027,5,10),estado:"SC",id_evento:44,nome_evento:"Corrida das Pontes",status:"ATIVO",tag:"pontes"});
+            voucherCreateToken=repeatString("c",64);
+            qBusinessAccountVouchers=queryNew("id_ad_voucher,codigo,credito,credito_disponivel,status,data_expiracao,id_usuario_resgate,data_resgate,usuario_resgate_nome,usuario_resgate_email,observacao,voucher_version,is_reserved,is_expired,status_locked");
+            voucherStatuses=[1,3,1,2,3,1,1];
+            if(globalAccess) for(i=1;i<=arrayLen(voucherStatuses);i++) {
+                queryAddRow(qBusinessAccountVouchers,{id_ad_voucher:80+i,codigo:i==4?repeatString("A",80):"PROVA-" & i,
+                    credito:100,credito_disponivel:i==7?50:100,status:voucherStatuses[i],
+                    data_expiracao:listFind("5,6",i)?createDate(2024,1,1):"",id_usuario_resgate:i==4?101:"",
+                    data_resgate:i==4?createDate(2025,1,1):"",usuario_resgate_nome:names[1],usuario_resgate_email:longEmail,
+                    observacao:"Exemplo",voucher_version:5100+i,is_reserved:i==3,is_expired:i==5 || i==6,
+                    status_locked:i>=3 && i!=6});
+            }
+            qBusinessAccountEvents=queryNew("cidade,data_inicial,estado,id_evento,nome_evento,status,tag,id_conta_evento,event_version");
+            eventBatchToken=state=="globalEdit" ? repeatString("b",64) : "";
+            for (i=1;i<=3;i++) {
+                queryAddRow(qBusinessAccountEvents,{cidade:"Florianópolis",data_inicial:createDate(2026+i,5,10),estado:"SC",
+                    id_evento:43+i,nome_evento:"Corrida das Pontes " & (2026+i),status:listGetAt(accountEventStatusList,i),
+                    tag:"pontes",id_conta_evento:743+i,event_version:5000043+i});
+            }
             qBusinessAccountEventSearch=duplicate(qBusinessAccountEvents);
+            if(state=="globalEdit") for(i=47;i<=48;i++) {
+                queryAddRow(qBusinessAccountEventSearch,{cidade:"Florianópolis",data_inicial:createDate(2027,6,i-40),
+                    estado:"SC",id_evento:i,nome_evento:"Prova Circuito das Ilhas " & i,status:"",tag:"ilhas"});
+            }
         </cfscript>
         """;
     static void file(Path root,String name,String body)throws Exception{
@@ -118,7 +140,7 @@ public class RunProUsersPreview {
                 String backend=Files.readString(Files.exists(src.resolve(backendPath))?src.resolve(backendPath):backendPath);
                 String roles=backend.substring(0,backend.indexOf("<cfquery name=\"qBusinessAccountTableCheck"));
                 if(roles.toLowerCase().contains("<cfquery")) throw new IllegalStateException("Review role initialization");
-                for(String rel:List.of(base+"index.cfm",base+"home.cfm",base+"delegation_home.cfm",base+"delegation_queue.cfm","includes/estrutura/head.cfm","includes/estrutura/footer.cfm")){
+                for(String rel:List.of(base+"index.cfm",base+"home.cfm",base+"delegation_home.cfm",base+"delegation_queue.cfm","includes/estrutura/head.cfm","includes/estrutura/footer.cfm","ads/includes/workspace_admin_vouchers.cfm")){
                     Path source=src.resolve(rel);
                     if(!Files.exists(source) && !rel.equals(base+"home.cfm")) source=Path.of(rel);
                     String code=Files.readString(source);
@@ -138,6 +160,29 @@ public class RunProUsersPreview {
                     file(out,version+"/"+state+".html",String.valueOf(engine.get("markup")));
                 }
                 System.out.println("Rendered "+STATES.length+" states: "+version);
+            }
+            for (boolean admin : List.of(true,false)){
+                engine.eval("<cfset adsAccessCanAdminVouchers="+admin+"/>" + """
+                    <cfscript>
+                        adsV1CanAdminVoucherMutate=adsAccessCanAdminVouchers;
+                        adsV1AdminVoucherApiReady=true;
+                        adsV1Csrf="ads&csrf";
+                        voucherCreateToken=repeatString("d",64);
+                        qAdsV1AdminVouchers=queryNew("codigo");
+                        qAdsV1AdminVoucherAccounts=queryNew("id_conta,nome_conta,status");
+                        queryAddRow(qAdsV1AdminVoucherAccounts,{id_conta:12,nome_conta:"Maratona da Orla",status:"ATIVA"});
+                        template="/ads/";
+                    </cfscript>
+                    <cfsavecontent variable="markup">
+                    <!DOCTYPE html><html lang="pt-br"><cfinclude template="/new/includes/estrutura/head.cfm"/>
+                    <body data-mdb-theme="dark" class="bg-dark-subtle">
+                      <main class="container-fluid px-4">
+                        <cfinclude template="/new/ads/includes/workspace_admin_vouchers.cfm"/>
+                      </main>
+                    </body></html>
+                    </cfsavecontent>
+                    """);
+                file(out,admin?"new/adsGlobal.html":"new/adsRestricted.html",String.valueOf(engine.get("markup")));
             }
             System.exit(0);
         }catch(Throwable e){e.printStackTrace();System.exit(1);}

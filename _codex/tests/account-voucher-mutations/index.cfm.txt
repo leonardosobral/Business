@@ -1,0 +1,36 @@
+<cfscript>
+businessAccountsTablesReady=true;
+businessAccountVoucherColumnsReady=true;
+businessAccountContextCsrf=repeatString('A',64);
+businessAccountsCanAdminAll=!!val(url.globalAdmin ?: 1);
+businessAccountsSimulationActive=!!val(url.simulation ?: 0);
+businessAccountSimulationActive=businessAccountsSimulationActive;
+businessEffectiveIsAdmin=businessAccountsCanAdminAll;
+adsAccessCanAdminVouchers=businessAccountsCanAdminAll;
+adsV1CanAdminVoucherMutate=adsAccessCanAdminVouchers;
+adsV1Error='';
+session.adsV1CanonicalCsrf=repeatString('B',64);
+accountUserPapelList='OWNER,ADMIN,OPERADOR,MEDICO,VISUALIZADOR';
+accountsVoucherSaveErrorMessage='';
+url.busca='Org';
+url.pagina=3;
+accountsPage=3;
+request.businessIdentity={id:val(url.actor ?: 9)};
+qPerfil=queryNew('id','Integer',[[url.profile ?: request.businessIdentity.id]]);
+if(structKeyExists(url,'context'))request.businessAccessContext={accessMode:url.context,actorId:request.businessIdentity.id};
+if(structKeyExists(url,'issue')){
+    qBusinessAccountEdit=queryExecute('SELECT id_conta FROM tb_contas WHERE id_conta=:acct',
+        {acct:{value:url.conta_id,cfsqltype:'cf_sql_bigint'}});
+    if(structKeyExists(url,'ads'))variables.voucherContext='ads';
+    include 'administracao/contas/includes/voucher_create_ticket.cfm';
+    if(structKeyExists(url,'expire'))
+        session.runProVoucherTickets[arrayLen(session.runProVoucherTickets)].expires=dateAdd('n',-1,now());
+    writeOutput(variables.voucherCreateToken);
+}else if(structKeyExists(url,'ads')){
+    include 'ads/includes/backend.cfm';
+    writeOutput(variables.adsV1Error);
+}else{
+    include 'administracao/contas/includes/account_voucher_mutations.cfm';
+    writeOutput(variables.accountsVoucherSaveErrorMessage);
+}
+</cfscript>

@@ -4,6 +4,70 @@
 <cfparam name="URL.ads_campaign" default=""/>
 <cfparam name="URL.ads_period" default="30"/>
 <cfparam name="URL.view" default="overview"/>
+<cfinclude template="access.cfm"/>
+
+<!--- Ads voucher form guard --->
+<!--- Assess the original body before applying any defaults (particularly the suggested credit). --->
+<cfset VARIABLES.adsAccessCanAdminVouchers = VARIABLES.adsAccessCanAdminVouchers
+    AND (VARIABLES.businessEffectiveIsAdmin ?: false)
+    AND NOT (VARIABLES.businessAccountSimulationActive ?: false)
+    AND NOT structKeyExists(REQUEST,"businessAccessContext")
+    AND isDefined("REQUEST.businessIdentity.id")
+    AND structKeyExists(VARIABLES,"qPerfil") AND qPerfil.recordcount
+    AND compare(REQUEST.businessIdentity.id,qPerfil.id[1]) EQ 0/>
+<cfif VARIABLES.adsAccessCanAdminVouchers>
+    <cfheader name="Cache-Control" value="no-store, private"/>
+</cfif>
+<cfset VARIABLES.adsVoucherPost = structKeyExists(FORM,"voucher_create_token")
+    OR structKeyExists(URL,"voucher_create_token")
+    OR (structKeyExists(FORM,"ads_v1_action") AND (NOT isSimpleValue(FORM.ads_v1_action)
+        OR findNoCase("create_admin_voucher",FORM.ads_v1_action)))
+    OR (structKeyExists(URL,"ads_v1_action") AND (NOT isSimpleValue(URL.ads_v1_action)
+        OR findNoCase("create_admin_voucher",URL.ads_v1_action)))/>
+<cfif VARIABLES.adsVoucherPost>
+    <cfif compareNoCase(CGI.request_method,"POST") NEQ 0>
+        <cfheader statuscode="405"/><cfheader name="Allow" value="POST"/>
+        <cfcontent type="text/html; charset=utf-8" reset="true"/>
+        <p>Use o formulário de <a href="/ads/?view=vouchers">vouchers</a>.</p><cfabort/>
+    </cfif>
+    <cfif NOT VARIABLES.adsAccessCanAdminVouchers
+        OR NOT structKeyExists(SESSION,"adsV1CanonicalCsrf") OR NOT len(trim(SESSION.adsV1CanonicalCsrf))
+        OR NOT structKeyExists(FORM,"ads_v1_csrf") OR NOT isSimpleValue(FORM.ads_v1_csrf)
+        OR NOT createObject("java","java.security.MessageDigest").isEqual(
+            charsetDecode(SESSION.adsV1CanonicalCsrf,"UTF-8"),charsetDecode(FORM.ads_v1_csrf,"UTF-8"))>
+        <cfheader statuscode="403"/>
+        <cfcontent type="text/html; charset=utf-8" reset="true"/>
+        <p>Não foi possível autorizar a criação. Reabra a área de <a href="/ads/?view=vouchers">vouchers</a>.</p><cfabort/>
+    </cfif>
+    <cfset VARIABLES.adsVoucherRequired = "ads_v1_action,ads_v1_csrf,voucher_create_token,voucher_scope,voucher_amount,voucher_redemption_role"/>
+    <cfset VARIABLES.adsVoucherFields = VARIABLES.adsVoucherRequired & ",voucher_code,voucher_account_id,voucher_expires_on,voucher_note,fieldnames"/>
+    <cfset VARIABLES.adsVoucherValid = true/>
+    <cfloop list="#VARIABLES.adsVoucherRequired#" index="adsVoucherField">
+        <cfif NOT structKeyExists(FORM,adsVoucherField)><cfset VARIABLES.adsVoucherValid = false/></cfif>
+    </cfloop>
+    <cfloop collection="#FORM#" item="adsVoucherField">
+        <cfif NOT listFindNoCase(VARIABLES.adsVoucherFields,adsVoucherField) OR NOT isSimpleValue(FORM[adsVoucherField])>
+            <cfset VARIABLES.adsVoucherValid = false/>
+        </cfif>
+    </cfloop>
+    <cfloop collection="#URL#" item="adsVoucherField">
+        <cfif listFindNoCase(VARIABLES.adsVoucherFields,adsVoucherField) OR reFindNoCase("action$",adsVoucherField)>
+            <cfset VARIABLES.adsVoucherValid = false/>
+        </cfif>
+    </cfloop>
+    <cfif NOT VARIABLES.adsVoucherValid OR compare(FORM.ads_v1_action,"create_admin_voucher") NEQ 0
+        OR NOT listFind("PROMOTIONAL,ACCOUNT",FORM.voucher_scope)
+        OR (FORM.voucher_scope EQ "PROMOTIONAL" AND structKeyExists(FORM,"voucher_account_id") AND len(FORM.voucher_account_id))
+        OR (FORM.voucher_scope EQ "ACCOUNT" AND (NOT structKeyExists(FORM,"voucher_account_id")
+            OR NOT reFind("^[1-9][0-9]{0,18}$",FORM.voucher_account_id) OR reFind("[^0-9]",FORM.voucher_account_id)
+            OR (len(FORM.voucher_account_id) EQ 19 AND compare(FORM.voucher_account_id,"9223372036854775807") GT 0)))>
+        <cfheader statuscode="400"/>
+        <cfcontent type="text/html; charset=utf-8" reset="true"/>
+        <p>Dados inválidos. Reabra o <a href="/ads/?view=vouchers">formulário de vouchers</a>.</p><cfabort/>
+    </cfif>
+</cfif>
+<!--- End Ads voucher form guard --->
+
 <cfparam name="FORM.ads_v1_action" default=""/>
 <cfparam name="FORM.ads_v1_csrf" default=""/>
 <cfparam name="FORM.voucher_code" default=""/>
@@ -13,8 +77,6 @@
 <cfparam name="FORM.voucher_expires_on" default=""/>
 <cfparam name="FORM.voucher_redemption_role" default="OWNER"/>
 <cfparam name="FORM.voucher_note" default=""/>
-
-<cfinclude template="access.cfm"/>
 
 <cfscript>
 function adsV1IsUuid(required any value) {
@@ -1335,61 +1397,29 @@ function adsV1FormList(required any value) {
 
         <cfswitch expression="#VARIABLES.adsV1Action#">
             <cfcase value="create_admin_voucher">
-                <cfset VARIABLES.adsV1AdminVoucherScope = uCase(trim(FORM.voucher_scope & ""))/>
-                <cfset VARIABLES.adsV1AdminVoucherAccountId = isNumeric(FORM.voucher_account_id) ? val(FORM.voucher_account_id) : 0/>
-                <cfset VARIABLES.adsV1AdminVoucherCode = uCase(trim(FORM.voucher_code & ""))/>
-                <cfset VARIABLES.adsV1AdminVoucherAmount = adsV1MoneyValue(FORM.voucher_amount)/>
-                <cfset VARIABLES.adsV1AdminVoucherExpiresOn = trim(FORM.voucher_expires_on & "")/>
-                <cfset VARIABLES.adsV1AdminVoucherRole = uCase(trim(FORM.voucher_redemption_role & ""))/>
-                <cfset VARIABLES.adsV1AdminVoucherNote = trim(FORM.voucher_note & "")/>
-
-                <cfif NOT listFind("PROMOTIONAL,ACCOUNT", VARIABLES.adsV1AdminVoucherScope)>
-                    <cfthrow type="AdsV1.Validation" message="Escolha se o voucher é promocional ou restrito a uma conta."/>
+                <cfif NOT VARIABLES.adsVoucherPost OR NOT VARIABLES.adsV1CanAdminVoucherMutate>
+                    <cfthrow type="AdsV1.Validation" message="A criação de vouchers está indisponível. Reabra a área de publicidade."/>
                 </cfif>
-                <cfif VARIABLES.adsV1AdminVoucherScope EQ "ACCOUNT"
-                    AND VARIABLES.adsV1AdminVoucherAccountId LTE 0>
-                    <cfthrow type="AdsV1.Validation" message="Escolha a conta do voucher restrito."/>
+                <cfset VARIABLES.adsV1Notice = ""/>
+                <cfset VARIABLES.voucherInput = {
+                    actor=REQUEST.businessIdentity.id, context="ads", scope=FORM.voucher_scope,
+                    account=FORM.voucher_account_id, code=FORM.voucher_code, amount=FORM.voucher_amount,
+                    expires=FORM.voucher_expires_on, role=FORM.voucher_redemption_role, note=FORM.voucher_note,
+                    ticket=FORM.voucher_create_token
+                }/>
+                <cftry>
+                    <cfinclude template="../../administracao/contas/includes/voucher_create.cfm"/>
+                    <cfcatch type="RunPro.Voucher">
+                        <cfset VARIABLES.adsV1Error = cfcatch.message/>
+                    </cfcatch>
+                    <cfcatch type="any">
+                        <cflog file="business_ads_v1" type="error" text="voucher_create actor=#REQUEST.businessIdentity.id# type=#cfcatch.type#"/>
+                        <cfset VARIABLES.adsV1Error = "Não foi possível criar o voucher. Confira os vouchers recentes antes de tentar novamente."/>
+                    </cfcatch>
+                </cftry>
+                <cfif NOT len(VARIABLES.adsV1Error)>
+                    <cflocation addtoken="false" url="./?view=vouchers&success=voucher-created##admin-vouchers"/>
                 </cfif>
-                <cfif VARIABLES.adsV1AdminVoucherScope EQ "PROMOTIONAL">
-                    <cfset VARIABLES.adsV1AdminVoucherAccountId = 0/>
-                </cfif>
-                <cfif NOT len(VARIABLES.adsV1AdminVoucherCode)>
-                    <cfset VARIABLES.adsV1AdminVoucherCode = "RUNPRO-" & left(uCase(hash(createUUID(), "SHA-256")), 10)/>
-                </cfif>
-                <cfif len(VARIABLES.adsV1AdminVoucherCode) LT 3
-                    OR len(VARIABLES.adsV1AdminVoucherCode) GT 80
-                    OR NOT reFind("^[A-Z0-9-]+$", VARIABLES.adsV1AdminVoucherCode)>
-                    <cfthrow type="AdsV1.Validation" message="Informe um código com letras, números e hífen."/>
-                </cfif>
-                <cfif VARIABLES.adsV1AdminVoucherAmount LTE 0>
-                    <cfthrow type="AdsV1.Validation" message="Informe um crédito maior que zero."/>
-                </cfif>
-                <cfif len(VARIABLES.adsV1AdminVoucherExpiresOn)
-                    AND NOT isDate(VARIABLES.adsV1AdminVoucherExpiresOn)>
-                    <cfthrow type="AdsV1.Validation" message="Informe uma validade correta."/>
-                </cfif>
-                <cfif NOT listFind("OWNER,ADMIN,OPERADOR,VISUALIZADOR", VARIABLES.adsV1AdminVoucherRole)>
-                    <cfthrow type="AdsV1.Validation" message="Escolha um papel válido para o resgate."/>
-                </cfif>
-                <cfif len(VARIABLES.adsV1AdminVoucherNote) GT 500>
-                    <cfthrow type="AdsV1.Validation" message="A observação deve ter no máximo 500 caracteres."/>
-                </cfif>
-
-                <cfquery name="qAdsV1AdminVoucherCreate" datasource="runnerhub">
-                    SELECT *
-                    FROM ads.create_voucher(
-                        CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.adsV1AdminVoucherScope#"/> AS text),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.adsV1AdminVoucherAccountId#" null="#VARIABLES.adsV1AdminVoucherScope EQ 'PROMOTIONAL'#"/> AS bigint),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.adsV1AdminVoucherCode#" maxlength="80"/> AS text),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_decimal" value="#VARIABLES.adsV1AdminVoucherAmount#" scale="2"/> AS numeric),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_date" value="#VARIABLES.adsV1AdminVoucherExpiresOn#" null="#NOT len(VARIABLES.adsV1AdminVoucherExpiresOn)#"/> AS date),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.adsV1AdminVoucherRole#"/> AS text),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.adsV1AdminVoucherNote#" null="#NOT len(VARIABLES.adsV1AdminVoucherNote)#"/> AS text),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.adsV1ActorId#"/> AS integer)
-                    )
-                </cfquery>
-
-                <cflocation addtoken="false" url="./?view=vouchers&amp;success=voucher-created##admin-vouchers"/>
             </cfcase>
 
             <cfcase value="approve_campaign_review,request_campaign_changes,cancel_campaign_review">
@@ -1780,4 +1810,9 @@ function adsV1FormList(required any value) {
 <cfif NOT len(VARIABLES.adsV1CreditIdempotencyKey)>
     <cfset VARIABLES.adsV1CreditIdempotencyKey = "business:manual-credit:"
         & VARIABLES.adsV1AccountId & ":" & adsV1NewIdempotencyToken()/>
+</cfif>
+
+<cfif VARIABLES.adsV1CanAdminVoucherMutate AND (trim(URL.view) EQ "vouchers" OR VARIABLES.adsVoucherPost)>
+    <cfset VARIABLES.voucherContext = "ads"/>
+    <cfinclude template="../../administracao/contas/includes/voucher_create_ticket.cfm"/>
 </cfif>

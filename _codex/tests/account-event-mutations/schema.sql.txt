@@ -1,0 +1,3 @@
+CREATE TABLE tb_usuarios(id integer PRIMARY KEY, is_admin boolean NOT NULL);
+CREATE TABLE tb_evento_corridas(id_evento integer PRIMARY KEY, ativo boolean NOT NULL);
+CREATE_SCHEMA

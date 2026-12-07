@@ -1,0 +1,27 @@
+<cffunction name="setupQuery" output="false">
+ <cfargument name="sql" type="string" required="true"/>
+ <cfquery name="local.result" datasource="fixture">#preserveSingleQuotes(arguments.sql)#</cfquery>
+ <cfif structKeyExists(local,"result")><cfreturn local.result/></cfif>
+</cffunction>
+<cfscript>
+if(cgi.request_method=='POST'){
+ transaction {
+  if(setupQuery("SELECT current_user AS actor").actor[1]!='runpro_fixture')throw(message='Private fixture required.');
+  if(!setupQuery("SELECT to_regclass('public.tb_contas') IS NOT NULL AS ready").ready[1]){
+   pw=trim(fileRead(getDirectoryFromPath(getCurrentTemplatePath())&"../secret"));
+   if(!reFind('^[a-f0-9]{64}$',pw))throw(message='Invalid fixture credentials.');
+   setupQuery("CREATE USER runnerhub PASSWORD '" & pw & "'");
+   for(s in listToArray(fileRead(expandPath('schema.sql')),';'))if(len(trim(s)))setupQuery(s);
+   for(i=0;i<3;i++)setupQuery(fileRead(expandPath('function'&i&'.sql')));
+   for(s in listToArray(fileRead(expandPath('functions.sql')),';'))if(len(trim(s)))setupQuery(s);
+  }
+  for(s in listToArray(fileRead(expandPath('fixture.sql')),';'))if(len(trim(s)))setupQuery(s);
+ }
+ if(queryExecute("SELECT current_user != 'runnerhub' OR has_table_privilege('ads.tb_ad_vouchers','INSERT,UPDATE,DELETE')
+                  OR has_table_privilege('ads.voucher_reservations','INSERT,UPDATE,DELETE')
+                  OR has_table_privilege('ads.credit_ledger','INSERT,UPDATE,DELETE') AS unsafe").unsafe[1])
+   throw(message='Invalid fixture grants.');
+}
+writeOutput(queryExecute("SELECT json_agg(q ORDER BY id_ad_voucher)::text AS rows
+    FROM (SELECT v.*,v.xmin::text AS voucher_version FROM ads.tb_ad_vouchers v) q").rows[1]);
+</cfscript>

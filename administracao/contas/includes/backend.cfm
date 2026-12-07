@@ -208,7 +208,7 @@
 <cfset qBusinessAccountEdit = QueryNew("id_conta,nome_conta,tipo_titular,documento,nome_titular,email_principal,telefone_principal,status,data_criacao,data_atualizacao,total_usuarios,usuarios_ativos,total_eventos,eventos_ativos")/>
 <cfset qBusinessAccountUsers = QueryNew("id_conta_usuario,id_conta,id_usuario,papel,status,data_convite,data_aceite,data_criacao,data_atualizacao,name,email,is_admin,is_partner")/>
 <cfset qBusinessAccountUserSearch = QueryNew("id,name,email,is_admin,is_partner,papel,status")/>
-<cfset qBusinessAccountEvents = QueryNew("id_conta_evento,id_conta,id_evento,status,data_criacao,data_atualizacao,nome_evento,tag,data_inicial,data_final,cidade,estado")/>
+<cfset qBusinessAccountEvents = QueryNew("id_conta_evento,event_version,id_conta,id_evento,status,data_criacao,data_atualizacao,nome_evento,tag,data_inicial,data_final,cidade,estado")/>
 <cfset qBusinessAccountEventSearch = QueryNew("id_evento,nome_evento,tag,data_inicial,data_final,cidade,estado,status")/>
 <cfset qBusinessAccountRegistrationRequests = QueryNew("id_solicitacao,nome_empresa,tipo_titular,documento,nome_responsavel,email_responsavel,telefone_responsavel,site,cidade,estado,tipo_prestador,mensagem,id_usuario,id_conta,status,status_conta,data_criacao,nome_conta,usuario_nome,id_ad_voucher,voucher_codigo,voucher_credito,voucher_status,voucher_conta_id")/>
 <cfset qBusinessMedicalAccessRequests = QueryNew("id_solicitacao,id_evento,id_conta,id_usuario_solicitante,papel_solicitado,status,mensagem,data_criacao,nome_conta,nome_evento,usuario_nome,usuario_email")/>
@@ -237,6 +237,14 @@
     <cfset VARIABLES.accountsSaveErrorMessage = "As tabelas tb_contas, tb_conta_usuarios e tb_conta_eventos ainda nao foram encontradas no banco. Aplique a DDL antes de usar este CRUD."/>
 <cfelseif NOT VARIABLES.businessAccountsCanAccess>
     <cflocation addtoken="false" url="/"/>
+</cfif>
+
+<cfif structKeyExists(FORM,"account_voucher_action") OR structKeyExists(URL,"account_voucher_action")>
+    <cfinclude template="account_voucher_mutations.cfm"/>
+</cfif>
+
+<cfif structKeyExists(FORM,"account_event_action") OR structKeyExists(URL,"account_event_action")>
+    <cfinclude template="account_event_mutations.cfm"/>
 </cfif>
 
 <cfif structKeyExists(FORM, "account_registration_action") OR structKeyExists(URL, "account_registration_action")
@@ -465,271 +473,6 @@
         </cftry>
     <cfelse>
         <cfset VARIABLES.accountsSaveErrorMessage = arrayToList(VARIABLES.accountSaveErrors, " ")/>
-    </cfif>
-</cfif>
-
-<cfif VARIABLES.businessAccountsTablesReady
-    AND VARIABLES.businessAccountVoucherColumnsReady
-    AND isDefined("FORM.account_voucher_action")
-    AND FORM.account_voucher_action EQ "salvar">
-
-    <cfset VARIABLES.accountVoucherAccountId = isDefined("FORM.id_conta") ? trim(FORM.id_conta) : ""/>
-    <cfset VARIABLES.accountVoucherCode = isDefined("FORM.codigo") ? uCase(trim(FORM.codigo)) : ""/>
-    <cfset VARIABLES.accountVoucherCode = REReplace(VARIABLES.accountVoucherCode, "[^A-Z0-9-]", "", "all")/>
-    <cfset VARIABLES.accountVoucherCredit = isDefined("FORM.credito") ? val(REReplace(FORM.credito, ",", ".", "all")) : 0/>
-    <cfset VARIABLES.accountVoucherExpiration = isDefined("FORM.data_expiracao") ? trim(FORM.data_expiracao) : ""/>
-    <cfset VARIABLES.accountVoucherPapel = isDefined("FORM.papel_resgate") ? uCase(trim(FORM.papel_resgate)) : "OWNER"/>
-    <cfset VARIABLES.accountVoucherObservation = isDefined("FORM.observacao") ? trim(FORM.observacao) : ""/>
-    <cfset VARIABLES.accountVoucherErrors = []/>
-
-    <cfif NOT VARIABLES.businessAccountsCanAdminAll>
-        <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Apenas administradores internos podem criar vouchers.")/>
-    </cfif>
-
-    <cfif NOT len(VARIABLES.accountVoucherAccountId) OR NOT isNumeric(VARIABLES.accountVoucherAccountId)>
-        <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Conta invalida para o voucher.")/>
-    </cfif>
-
-    <cfif NOT len(VARIABLES.accountVoucherCode)>
-        <cfset VARIABLES.accountVoucherCode = "RUNPRO-" & left(uCase(hash(createUUID(), "SHA-256")), 10)/>
-    </cfif>
-
-    <cfif VARIABLES.accountVoucherCredit LTE 0>
-        <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Informe um credito maior que zero.")/>
-    </cfif>
-
-    <cfif NOT listFindNoCase(VARIABLES.accountUserPapelList, VARIABLES.accountVoucherPapel)>
-        <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Informe um papel valido para o resgate.")/>
-    </cfif>
-
-    <cfif len(VARIABLES.accountVoucherExpiration) AND NOT isDate(VARIABLES.accountVoucherExpiration)>
-        <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Informe uma data de expiracao valida.")/>
-    </cfif>
-
-    <cfif NOT arrayLen(VARIABLES.accountVoucherErrors)>
-        <cfquery name="qBusinessAccountVoucherAccountCheck">
-            SELECT id_conta
-            FROM tb_contas
-            WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.accountVoucherAccountId#"/>
-            LIMIT 1
-        </cfquery>
-
-        <cfif NOT qBusinessAccountVoucherAccountCheck.recordcount>
-            <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Conta nao encontrada para o voucher.")/>
-        </cfif>
-
-        <cfquery name="qBusinessAccountVoucherDuplicate" datasource="runnerhub">
-            SELECT id_ad_voucher
-            FROM ads.tb_ad_vouchers
-            WHERE lower(codigo) = lower(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.accountVoucherCode#"/>)
-            LIMIT 1
-        </cfquery>
-
-        <cfif qBusinessAccountVoucherDuplicate.recordcount>
-            <cfset arrayAppend(VARIABLES.accountVoucherErrors, "Ja existe um voucher com este codigo.")/>
-        </cfif>
-    </cfif>
-
-    <cfif NOT arrayLen(VARIABLES.accountVoucherErrors)>
-        <cftry>
-            <cfquery name="qBusinessAccountVoucherCreate" datasource="runnerhub">
-                SELECT *
-                FROM ads.create_voucher(
-                    CAST(<cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.accountVoucherAccountId#"/> AS bigint),
-                    CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.accountVoucherCode#" maxlength="80"/> AS text),
-                    CAST(<cfqueryparam cfsqltype="cf_sql_decimal" value="#VARIABLES.accountVoucherCredit#" scale="2"/> AS numeric),
-                    CAST(<cfqueryparam cfsqltype="cf_sql_date" value="#VARIABLES.accountVoucherExpiration#" null="#NOT len(VARIABLES.accountVoucherExpiration)#"/> AS date),
-                    CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.accountVoucherPapel#"/> AS text),
-                    CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.accountVoucherObservation#" null="#NOT len(VARIABLES.accountVoucherObservation)#"/> AS text),
-                    CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/> AS integer)
-                )
-            </cfquery>
-
-            <cflocation addtoken="false" url="./?conta_id=#VARIABLES.accountVoucherAccountId#&tab=vouchers&sucesso=voucher##conta-gerenciamento"/>
-            <cfcatch type="any">
-                <cfset VARIABLES.accountsVoucherSaveErrorMessage = "Nao foi possivel salvar o voucher. " & cfcatch.message/>
-            </cfcatch>
-        </cftry>
-    <cfelse>
-        <cfset VARIABLES.accountsVoucherSaveErrorMessage = arrayToList(VARIABLES.accountVoucherErrors, " ")/>
-    </cfif>
-</cfif>
-
-<cfif VARIABLES.businessAccountsTablesReady
-    AND VARIABLES.businessAccountVoucherColumnsReady
-    AND isDefined("URL.account_voucher_action")
-    AND listFindNoCase("cancelar,reativar", URL.account_voucher_action)
-    AND isDefined("URL.conta_id")
-    AND len(trim(URL.conta_id))
-    AND isNumeric(URL.conta_id)
-    AND isDefined("URL.id_ad_voucher")
-    AND len(trim(URL.id_ad_voucher))
-    AND isNumeric(URL.id_ad_voucher)>
-
-    <cfif NOT VARIABLES.businessAccountsCanAdminAll>
-        <cfset VARIABLES.accountsVoucherSaveErrorMessage = "Apenas administradores internos podem alterar vouchers."/>
-    <cfelse>
-        <cftry>
-            <cfset VARIABLES.accountVoucherNewStatus = URL.account_voucher_action EQ "reativar" ? 1 : 3/>
-
-            <cfquery name="qBusinessAccountVoucherStatusCheck" datasource="runnerhub">
-                SELECT id_ad_voucher,
-                       status,
-                       id_usuario_resgate
-                FROM ads.tb_ad_vouchers
-                WHERE id_ad_voucher = <cfqueryparam cfsqltype="cf_sql_integer" value="#URL.id_ad_voucher#"/>
-                  AND id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#URL.conta_id#"/>
-                LIMIT 1
-            </cfquery>
-
-            <cfif NOT qBusinessAccountVoucherStatusCheck.recordcount>
-                <cfset VARIABLES.accountsVoucherSaveErrorMessage = "Voucher nao encontrado para esta conta."/>
-            <cfelseif len(trim(qBusinessAccountVoucherStatusCheck.id_usuario_resgate))>
-                <cfset VARIABLES.accountsVoucherSaveErrorMessage = "Voucher ja resgatado nao pode ser cancelado ou reativado por esta tela."/>
-            <cfelse>
-                <cfquery name="qBusinessAccountVoucherStatusResult" datasource="runnerhub">
-                    SELECT *
-                    FROM ads.change_voucher_status(
-                        CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#URL.id_ad_voucher#"/> AS integer),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_bigint" value="#URL.conta_id#"/> AS bigint),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.accountVoucherNewStatus#"/> AS integer),
-                        CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/> AS integer)
-                    )
-                </cfquery>
-
-                <cflocation addtoken="false" url="./?conta_id=#URL.conta_id#&tab=vouchers&sucesso=voucher##conta-gerenciamento"/>
-            </cfif>
-
-            <cfcatch type="any">
-                <cfset VARIABLES.accountsVoucherSaveErrorMessage = "Nao foi possivel alterar o voucher. " & cfcatch.message/>
-            </cfcatch>
-        </cftry>
-    </cfif>
-</cfif>
-
-<cfif VARIABLES.businessAccountsTablesReady
-    AND isDefined("URL.account_event_action")
-    AND URL.account_event_action EQ "remover"
-    AND isDefined("URL.conta_id")
-    AND len(trim(URL.conta_id))
-    AND isNumeric(URL.conta_id)
-    AND isDefined("URL.id_evento")
-    AND len(trim(URL.id_evento))
-    AND isNumeric(URL.id_evento)>
-
-    <cfif NOT VARIABLES.businessAccountsCanManageEvents>
-        <cfset VARIABLES.accountsEventSaveErrorMessage = "Apenas administradores internos podem remover vinculos de eventos."/>
-    <cfelse>
-        <cftry>
-            <cfquery>
-                DELETE FROM tb_conta_eventos
-                WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#URL.conta_id#"/>
-                  AND id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#URL.id_evento#"/>
-            </cfquery>
-
-            <cflocation addtoken="false" url="./?conta_id=#URL.conta_id#&tab=eventos&sucesso=evento_removido##conta-gerenciamento"/>
-            <cfcatch type="any">
-                <cfset VARIABLES.accountsEventSaveErrorMessage = "Nao foi possivel remover o vinculo de evento. " & cfcatch.message/>
-            </cfcatch>
-        </cftry>
-    </cfif>
-</cfif>
-
-<cfif VARIABLES.businessAccountsTablesReady
-    AND isDefined("FORM.account_event_action")
-    AND FORM.account_event_action EQ "salvar">
-
-    <cfset VARIABLES.accountEventAccountId = isDefined("FORM.id_conta") ? trim(FORM.id_conta) : ""/>
-    <cfset VARIABLES.accountEventIdRaw = isDefined("FORM.id_evento") ? trim(FORM.id_evento) : ""/>
-    <cfset VARIABLES.accountEventIdList = ""/>
-    <cfset VARIABLES.accountEventStatus = isDefined("FORM.status") ? uCase(trim(FORM.status)) : ""/>
-    <cfset VARIABLES.accountEventSaveErrors = []/>
-
-    <cfif NOT VARIABLES.businessAccountsCanManageEvents>
-        <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Apenas administradores internos podem salvar vinculos de eventos.")/>
-    </cfif>
-
-    <cfif NOT len(VARIABLES.accountEventAccountId) OR NOT isNumeric(VARIABLES.accountEventAccountId)>
-        <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Conta invalida para o vinculo de evento.")/>
-    </cfif>
-
-    <cfloop list="#VARIABLES.accountEventIdRaw#" item="accountEventIdItem">
-        <cfset VARIABLES.accountEventIdItem = trim(accountEventIdItem)/>
-        <cfif len(VARIABLES.accountEventIdItem) AND isNumeric(VARIABLES.accountEventIdItem)>
-            <cfif NOT listFind(VARIABLES.accountEventIdList, VARIABLES.accountEventIdItem)>
-                <cfset VARIABLES.accountEventIdList = listAppend(VARIABLES.accountEventIdList, VARIABLES.accountEventIdItem)/>
-            </cfif>
-        <cfelseif len(VARIABLES.accountEventIdItem)>
-            <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Evento invalido para o vinculo.")/>
-        </cfif>
-    </cfloop>
-
-    <cfif NOT len(VARIABLES.accountEventIdList)>
-        <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Selecione pelo menos um evento para vincular.")/>
-    </cfif>
-
-    <cfif NOT listFindNoCase(VARIABLES.accountEventStatusList, VARIABLES.accountEventStatus)>
-        <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Informe um status valido para o evento.")/>
-    </cfif>
-
-    <cfif NOT arrayLen(VARIABLES.accountEventSaveErrors)>
-        <cfquery name="qBusinessAccountEventAccountCheck">
-            SELECT id_conta
-            FROM tb_contas
-            WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.accountEventAccountId#"/>
-            LIMIT 1
-        </cfquery>
-
-        <cfif NOT qBusinessAccountEventAccountCheck.recordcount>
-            <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Conta nao encontrada.")/>
-        </cfif>
-
-        <cfquery name="qBusinessAccountEventCheck">
-            SELECT id_evento
-            FROM tb_evento_corridas
-            WHERE id_evento IN (<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.accountEventIdList#" list="true"/>)
-        </cfquery>
-
-        <cfif qBusinessAccountEventCheck.recordcount NEQ listLen(VARIABLES.accountEventIdList)>
-            <cfset arrayAppend(VARIABLES.accountEventSaveErrors, "Um ou mais eventos selecionados nao foram encontrados.")/>
-        </cfif>
-    </cfif>
-
-    <cfif NOT arrayLen(VARIABLES.accountEventSaveErrors)>
-        <cftry>
-            <cfquery>
-                INSERT INTO tb_conta_eventos
-                (
-                    id_conta,
-                    id_evento,
-                    status,
-                    usuario_cadastro
-                )
-                SELECT
-                    <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.accountEventAccountId#"/>,
-                    evt.id_evento,
-                    CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.accountEventStatus#"/> AS status_conta_evento),
-                    <cfif isDefined("COOKIE.id") AND isNumeric(COOKIE.id)>
-                        <cfqueryparam cfsqltype="cf_sql_bigint" value="#COOKIE.id#"/>
-                    <cfelse>
-                        NULL
-                    </cfif>
-                FROM tb_evento_corridas evt
-                WHERE evt.id_evento IN (<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.accountEventIdList#" list="true"/>)
-                ON CONFLICT (id_conta, id_evento)
-                DO UPDATE SET
-                    status = EXCLUDED.status,
-                    data_atualizacao = now()
-            </cfquery>
-
-            <cfset VARIABLES.accountEventRedirectSearch = len(trim(URL.evento_busca)) ? "&evento_busca=#urlEncodedFormat(URL.evento_busca)#" : ""/>
-            <cflocation addtoken="false" url="./?conta_id=#VARIABLES.accountEventAccountId#&tab=eventos#VARIABLES.accountEventRedirectSearch#&sucesso=evento##conta-gerenciamento"/>
-            <cfcatch type="any">
-                <cfset VARIABLES.accountsEventSaveErrorMessage = "Nao foi possivel salvar o vinculo de evento. " & cfcatch.message/>
-            </cfcatch>
-        </cftry>
-    <cfelse>
-        <cfset VARIABLES.accountsEventSaveErrorMessage = arrayToList(VARIABLES.accountEventSaveErrors, " ")/>
     </cfif>
 </cfif>
 
@@ -966,18 +709,6 @@
     <cfset VARIABLES.accountsEditId = trim(URL.conta_id)/>
 <cfelseif isDefined("FORM.account_action")
     AND FORM.account_action EQ "salvar"
-    AND isDefined("FORM.id_conta")
-    AND len(trim(FORM.id_conta))
-    AND isNumeric(FORM.id_conta)>
-    <cfset VARIABLES.accountsEditId = trim(FORM.id_conta)/>
-<cfelseif isDefined("FORM.account_event_action")
-    AND FORM.account_event_action EQ "salvar"
-    AND isDefined("FORM.id_conta")
-    AND len(trim(FORM.id_conta))
-    AND isNumeric(FORM.id_conta)>
-    <cfset VARIABLES.accountsEditId = trim(FORM.id_conta)/>
-<cfelseif isDefined("FORM.account_voucher_action")
-    AND FORM.account_voucher_action EQ "salvar"
     AND isDefined("FORM.id_conta")
     AND len(trim(FORM.id_conta))
     AND isNumeric(FORM.id_conta)>
@@ -1234,7 +965,7 @@
             </cfif>
 
             <cfquery name="qBusinessAccountEvents">
-                SELECT ce.id_conta_evento,
+                SELECT ce.id_conta_evento, ce.xmin::text AS event_version,
                        ce.id_conta,
                        ce.id_evento,
                        ce.status::text AS status,
@@ -1258,32 +989,11 @@
                 evt.nome_evento
             </cfquery>
 
-            <cfif VARIABLES.businessAccountVoucherColumnsReady>
-                <cfquery name="qBusinessAccountVouchers" datasource="runnerhub">
-                    SELECT vou.id_ad_voucher,
-                           vou.codigo,
-                           coalesce(vou.credito, 0) AS credito,
-                           coalesce(vou.credito_disponivel, vou.credito, 0) AS credito_disponivel,
-                           vou.status,
-                           vou.data_criacao,
-                           vou.data_expiracao,
-                           vou.data_resgate,
-                           vou.papel_resgate::text AS papel_resgate,
-                           vou.observacao,
-                           vou.id_usuario_resgate,
-                           usr.name AS usuario_resgate_nome,
-                           usr.email AS usuario_resgate_email
-                    FROM ads.tb_ad_vouchers vou
-                    LEFT JOIN tb_usuarios usr ON usr.id = vou.id_usuario_resgate
-                    WHERE vou.id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qBusinessAccountEdit.id_conta#"/>
-                    ORDER BY CASE vou.status
-                        WHEN 1 THEN 1
-                        WHEN 2 THEN 2
-                        ELSE 3
-                    END,
-                    vou.data_criacao DESC,
-                    vou.id_ad_voucher DESC
-                </cfquery>
+            <cfif VARIABLES.businessAccountVoucherColumnsReady AND VARIABLES.businessAccountsCanAdminAll>
+                <cfset VARIABLES.voucherStateAccount = qBusinessAccountEdit.id_conta[1]/>
+                <cfset VARIABLES.voucherStateId = ""/>
+                <cfinclude template="voucher_state.cfm"/>
+                <cfinclude template="voucher_create_ticket.cfm"/>
             </cfif>
 
             <cfif VARIABLES.businessAccountsCanManageEvents AND len(trim(URL.evento_busca))>
@@ -1314,6 +1024,7 @@
                     ORDER BY evt.data_final DESC NULLS LAST, evt.nome_evento
                     LIMIT 50
                 </cfquery>
+                <cfinclude template="event_batch.cfm"/>
             </cfif>
         </cfif>
     </cfif>

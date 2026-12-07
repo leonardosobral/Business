@@ -1,0 +1,13 @@
+<cfscript>
+if(cgi.request_method=='POST'){
+ transaction {
+  if(queryExecute("SELECT current_user AS actor").actor[1]!='runpro_fixture')throw(message='Private fixture required.');
+  if(!queryExecute("SELECT to_regclass('public.tb_conta_eventos') IS NOT NULL AS ready").ready[1]){
+   for (s in listToArray(fileRead(expandPath('schema.sql')),';'))if(len(trim(s)))queryExecute(s);
+  }
+  for (s in listToArray(fileRead(expandPath('fixture.sql')),';'))if(len(trim(s)))queryExecute(s);
+ }
+}
+writeOutput(queryExecute("SELECT json_agg(q ORDER BY id_conta_evento)::text AS rows
+    FROM (SELECT ce.*,ce.xmin::text AS event_version FROM tb_conta_eventos ce) q").rows[1]);
+</cfscript>
