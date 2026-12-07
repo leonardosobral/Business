@@ -1,60 +1,36 @@
 <cfif Len(trim(URL.id_evento))>
 
-    <div class="col-md-6 events-editor-column">
-
+    <div class="events-editor-column">
         <div class="card">
-
-            <div class="card-header pb-0">
-                <h6 class="float-start"><cfif qEvento.recordcount><cfoutput>#qEvento.nome_evento#</cfoutput><cfelse>NOVO EVENTO</cfif></h6>
-                <h5 class="float-end"><a href="<cfoutput>#VARIABLES.template#?periodo=#URL.periodo#&preset=#URL.preset#&busca=#URL.busca#&regiao=#URL.regiao#&estado=#URL.estado#&cidade=#URL.cidade#&id_agrega_evento=#URL.id_agrega_evento#&agregador_tag=#URL.agregador_tag#</cfoutput>">X</a></h5>
-            </div>
-
-            <div class="card-body p-3 g-3">
-
-                <!--- ABAS --->
-
-                <cfif Len(trim(URL.id_evento)) and URL.id_evento NEQ 0>
-
-                    <ul class="nav nav-tabs mb-3" id="ex1" role="tablist">
-                        <li class="nav-item" role="presentation">
-                            <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "dados">active</cfif> px-3" id="ex1-tab-1" href="#ex1-tabs-1" role="tab" aria-controls="ex1-tabs-1" aria-selected="true">Dados</a>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "forncedores">active</cfif> px-3" id="ex1-tab-2" href="#ex1-tabs-2" role="tab" aria-controls="ex1-tabs-2" aria-selected="false">Fornecedores</a>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "conteudo">active</cfif> px-3" id="ex1-tab-3" href="#ex1-tabs-3" role="tab" aria-controls="ex1-tabs-3" aria-selected="false">Conteúdo</a>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "percursos">active</cfif> px-3" id="ex1-tab-4" href="#ex1-tabs-4" role="tab" aria-controls="ex1-tabs-4" aria-selected="false">Percursos</a>
-                        </li>
-                        <li class="nav-item" role="presentation">
-                            <cfset eventConversionsTabUrl="/eventos/?id_evento=" & val(URL.id_evento) & "&sessao=conversoes"/>
-                            <cfloop list="preset,periodo,busca,regiao,cidade,estado,id_agrega_evento,agregador_tag,mostrar" index="eventConversionsFilter">
-                                <cfif len(URL[eventConversionsFilter] ?: "")><cfset eventConversionsTabUrl &= "&" & eventConversionsFilter & "=" & encodeForURL(URL[eventConversionsFilter])/></cfif>
-                            </cfloop>
-                            <a class="nav-link <cfif URL.sessao EQ 'conversoes'>active</cfif> px-3" id="evento-conversoes-tab"
-                                href="<cfoutput>#encodeForHTMLAttribute(eventConversionsTabUrl)#</cfoutput>"
-                                <cfif URL.sessao EQ 'conversoes'>aria-current="page"</cfif>>Conversões</a>
-                        </li>
-                        <cfif VARIABLES.adminIsAdmin>
-                            <li class="nav-item" role="presentation">
-                                <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "fontes">active</cfif> px-3" id="ex1-tab-8" href="#ex1-tabs-8" role="tab" aria-controls="ex1-tabs-8" aria-selected="<cfoutput>#URL.sessao EQ 'fontes' ? 'true' : 'false'#</cfoutput>">Fontes e revisões</a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "inscricoes">active</cfif> px-3" id="ex1-tab-7" href="#ex1-tabs-7" role="tab" aria-controls="ex1-tabs-7" aria-selected="<cfoutput>#URL.sessao EQ 'inscricoes' ? 'true' : 'false'#</cfoutput>">Inscrições</a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "configuracoes">active</cfif> px-3" id="ex1-tab-5" href="#ex1-tabs-5" role="tab" aria-controls="ex1-tabs-5" aria-selected="false">Configurações</a>
-                            </li>
-                            <li class="nav-item" role="presentation">
-                                <a data-mdb-tab-init class="nav-link <cfif URL.sessao EQ "or">active</cfif> px-3" id="ex1-tab-6" href="#ex1-tabs-6" role="tab" aria-controls="ex1-tabs-6" aria-selected="false">OR</a>
-                            </li>
-                        </cfif>
-                    </ul>
-
+            <div class="card-body">
+                <cfset rpSections = [
+                    {key="dados",label="Dados",num=1},
+                    {key="fornecedores",label="Fornecedores",num=2},
+                    {key="conteudo",label="Conteúdo",num=3},
+                    {key="percursos",label="Percursos",num=4},
+                    {key="conversoes",label="Conversões",num=0}
+                ]/>
+                <cfif VARIABLES.adminIsAdmin>
+                    <cfset arrayAppend(rpSections,{key="fontes",label="Fontes e revisões",num=8})/>
+                    <cfset arrayAppend(rpSections,{key="inscricoes",label="Inscrições",num=7})/>
+                    <cfset arrayAppend(rpSections,{key="configuracoes",label="Configurações",num=5})/>
+                    <cfset arrayAppend(rpSections,{key="or",label="Open Results",num=6})/>
                 </cfif>
-
+                <cfset rpSectionKey = "dados"/>
+                <cfif val(URL.id_evento) NEQ 0>
+                    <cfloop array="#rpSections#" index="rpSection">
+                        <cfif URL.sessao EQ rpSection.key><cfset rpSectionKey = rpSection.key/></cfif>
+                    </cfloop>
+                    <cfset rpSectionBase = (VARIABLES.rpEditorReturn ?: "/eventos/?periodo=") & "&id_evento=" & val(URL.id_evento) & "&sessao="/>
+                    <nav class="rp-editor-tabs" id="ex1" aria-label="Seções do evento">
+                        <cfoutput><cfloop array="#rpSections#" index="rpSection">
+                            <cfset rpSectionTab = rpSection.num ? "ex1-tab-" & rpSection.num : "evento-conversoes-tab"/>
+                            <cfset rpSectionPanel = rpSection.num ? "ex1-tabs-" & rpSection.num : "evento-conversoes"/>
+                            <a href="#encodeForHTMLAttribute(rpSectionBase & rpSection.key)#" id="#rpSectionTab#"
+                               data-editor-panel="#rpSectionPanel#"<cfif rpSection.key EQ rpSectionKey> aria-current="page"</cfif>>#rpSection.label#</a>
+                        </cfloop></cfoutput>
+                    </nav>
+                </cfif>
 
                 <!--- CONTEUDO DAS ABAS --->
 
@@ -63,7 +39,7 @@
 
                     <!--- DADOS PRINCIPAIS --->
 
-	                    <div class="tab-pane fade <cfif URL.sessao EQ "dados">show active</cfif>" id="ex1-tabs-1" role="tabpanel" aria-labelledby="ex1-tab-1" tabindex="0">
+	                    <div class="tab-pane fade <cfif rpSectionKey EQ "dados">show active</cfif>" id="ex1-tabs-1" role="tabpanel" <cfif val(URL.id_evento) NEQ 0>aria-labelledby="ex1-tab-1"<cfelse>aria-label="Dados"</cfif> tabindex="0">
 
 	                        <cfif isDefined("VARIABLES.adminEventoTagAdjusted") AND VARIABLES.adminEventoTagAdjusted>
 	                            <div class="alert alert-warning">
@@ -120,6 +96,7 @@
                         <form class="form" method="post">
         <fieldset <cfif structKeyExists(REQUEST,"businessAccessContext") AND REQUEST.businessAccessContext.accessMode EQ "DELEGATED" AND NOT arrayFind(REQUEST.businessAccessContext.capabilities,"events.manage")>disabled</cfif>>
         <cfinclude template="../includes/parts/business_delegation_form.cfm"/>
+                                <h2 class="rp-editor-heading">Identificação da prova</h2>
 
                             <div class="row">
 
@@ -130,44 +107,45 @@
                                             <option value="trail" <cfif qEvento.tipo_corrida EQ "trail">selected</cfif>>Trail</option>
                                             <option value="treino" <cfif qEvento.tipo_corrida EQ "treino">selected</cfif>>Treino</option>
                                         </select>
-                                        <label class="form-label select-label">Tipo de Corrida</label>
+                                        <label class="form-label select-label" for="selectTipoCorrida">Tipo de corrida</label>
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" class="form-control" id="dataInicial" name="data_inicial" placeholder="aaaa-mm-dd" value="<cfoutput>#qEvento.data_inicial#</cfoutput>" />
-                                        <label for="dataInicial" class="form-label">Data Inicial</label>
+                                        <input type="text" class="form-control" id="dataInicial" name="data_inicial" placeholder="aaaa-mm-dd" value="<cfoutput>#encodeForHTMLAttribute(qEvento.data_inicial & '')#</cfoutput>" />
+                                        <label for="dataInicial" class="form-label">Início (aaaa-mm-dd)</label>
                                     </div>
                                 </div>
 
                                 <div class="col-md-4 mb-3">
                                     <div class="form-outline" data-mdb-input-init>
-                                        <input type="text" class="form-control" id="dataFinal" name="data_final" placeholder="aaaa-mm-dd" value="<cfoutput>#qEvento.data_final#</cfoutput>" />
-                                        <label for="dataFinal" class="form-label">Data Final</label>
+                                        <input type="text" class="form-control" id="dataFinal" name="data_final" placeholder="aaaa-mm-dd" value="<cfoutput>#encodeForHTMLAttribute(qEvento.data_final & '')#</cfoutput>" />
+                                        <label for="dataFinal" class="form-label">Fim (aaaa-mm-dd)</label>
                                     </div>
                                 </div>
 
                             </div>
 
                             <div data-mdb-input-init class="form-outline mb-3">
-                                <input type="text" class="form-control pt-3" maxlength="128" id="txtNomeEvento" name="nome_evento" value="<cfoutput>#qEvento.nome_evento#</cfoutput>" <cfif NOT VARIABLES.eventBasicDelegated>onblur="getTag()"</cfif>/>
+                                <input type="text" class="form-control pt-3" maxlength="128" id="txtNomeEvento" name="nome_evento" value="<cfoutput>#encodeForHTMLAttribute(qEvento.nome_evento & '')#</cfoutput>" <cfif NOT VARIABLES.eventBasicDelegated>onblur="getTag()"</cfif>/>
                                 <label class="form-label" for="txtNomeEvento">Nome do Evento</label>
                             </div>
 
                             <div class="input-group mb-3">
                                   <div data-mdb-input-init class="form-outline">
-                                    <input type="text" class="form-control pt-3" maxlength="512" id="txtTagEvento" name="tag" value="<cfoutput>#qEvento.tag#</cfoutput>"/>
+                                    <input type="text" class="form-control pt-3" maxlength="512" id="txtTagEvento" name="tag" value="<cfoutput>#encodeForHTMLAttribute(qEvento.tag & '')#</cfoutput>"/>
                                     <label class="form-label" for="txtTagEvento">Tag</label>
                                 </div>
                                 <cfif len(trim(qEvento.tag))>
-                                    <a target="_blank" href="https://roadrunners.run/evento/<cfoutput>#qEvento.tag#</cfoutput>/" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
+                                    <a target="_blank" rel="noopener" href="https://roadrunners.run/evento/<cfoutput>#encodeForURL(qEvento.tag)#</cfoutput>/" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
                                         Abrir Link
                                     </a>
                                 </cfif>
                             </div>
 
-                            <cfinclude template="includes/event_location_fields.cfm">
+                            <h2 class="rp-editor-heading">Localização</h2>
+                                <cfinclude template="includes/event_location_fields.cfm">
 
                             <div class="row">
 
@@ -188,7 +166,7 @@
                             </div>
 
                             <cfinclude template="includes/localizacoes_confirmadas.cfm">
-                            <hr class="mt-0"/>
+                            <h2 class="rp-editor-heading">Inscrições e site oficial</h2>
 
                             <div class="input-group mb-3">
                                   <div data-mdb-input-init class="form-outline">
@@ -214,11 +192,11 @@
 
                             <div class="input-group mb-3">
                                   <div data-mdb-input-init class="form-outline">
-                                    <input type="text" class="form-control pt-3" maxlength="512" id="txtUrlWebsite" name="url_hotsite" value="<cfoutput>#qEvento.url_hotsite#</cfoutput>"/>
+                                    <input type="text" class="form-control pt-3" maxlength="512" id="txtUrlWebsite" name="url_hotsite" value="<cfoutput>#encodeForHTMLAttribute(qEvento.url_hotsite & '')#</cfoutput>"/>
                                     <label class="form-label" for="txtUrlWebsite">URL do Site Oficial</label>
                                 </div>
-                                <cfif len(trim(qEvento.url_hotsite))>
-                                    <a target="_blank" href="<cfoutput>#qEvento.url_hotsite#</cfoutput>" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
+                                <cfif reFindNoCase("^https?://",trim(qEvento.url_hotsite & ""))>
+                                    <a target="_blank" rel="noopener" href="<cfoutput>#encodeForHTMLAttribute(qEvento.url_hotsite)#</cfoutput>" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
                                         Abrir Link
                                     </a>
                                 </cfif>

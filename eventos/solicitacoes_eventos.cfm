@@ -83,7 +83,10 @@
   </div>
 </cfif>
 
-<script src="/assets/js/event-request-panel.js" defer></script>
+<!--- The workspace manages hash changes and focus across its tabs. --->
+<cfif NOT structKeyExists(URL,"id_evento") OR len(trim(URL.id_evento))>
+  <script src="/assets/js/event-request-panel.js" defer></script>
+</cfif>
 
 <cfif len(trim(VARIABLES.eventoSolicitacaoErrorMessage))>
   <div class="alert alert-danger mb-3" role="alert">
@@ -123,7 +126,7 @@
         <div class="col-12 <cfif VARIABLES.eventoSolicitacaoCanReview>col-xl-7<cfelse>col-xl-12</cfif>">
           <div class="d-flex flex-column flex-lg-row justify-content-between gap-2 mb-3">
             <div>
-              <h5 class="mb-1">Solicitar vínculo de evento</h5>
+              <h2 class="h5 mb-1">Solicitar vínculo de evento</h2>
               <p class="event-request-meta mb-0">Busque pelo link do RoadRunners, tag, ID ou nome da prova.</p>
             </div>
           </div>
@@ -133,8 +136,8 @@
               <div class="row g-2 align-items-end">
                 <cfif qEventoSolicitacaoContas.recordcount GT 1>
                   <div class="col-12 col-lg-4">
-                    <label class="form-label">Conta</label>
-                    <select class="form-select" name="id_conta_solicitacao">
+                    <label class="form-label" for="rp-request-account">Conta</label>
+                    <select id="rp-request-account" class="form-select" name="id_conta_solicitacao">
                       <cfloop query="qEventoSolicitacaoContas">
                         <option value="#qEventoSolicitacaoContas.id_conta#" <cfif VARIABLES.eventoSolicitacaoSelectedAccountId EQ qEventoSolicitacaoContas.id_conta>selected</cfif>>#encodeForHTML(qEventoSolicitacaoContas.nome_conta)#</option>
                       </cfloop>
@@ -145,8 +148,8 @@
                 </cfif>
 
                 <div class="col-12 <cfif qEventoSolicitacaoContas.recordcount GT 1>col-lg-6<cfelse>col-lg-10</cfif>">
-                  <label class="form-label">Evento</label>
-                  <input class="form-control" type="text" name="evento_referencia" value="#encodeForHTMLAttribute(VARIABLES.eventoSolicitacaoReferencia)#" placeholder="https://roadrunners.run/evento/nome-da-prova/"/>
+                  <label class="form-label" for="rp-request-event">Evento</label>
+                  <input id="rp-request-event" class="form-control" type="text" name="evento_referencia" value="#encodeForHTMLAttribute(VARIABLES.eventoSolicitacaoReferencia)#" placeholder="<cfif structKeyExists(URL,'id_evento') AND len(trim(URL.id_evento))>https://roadrunners.run/evento/nome-da-prova/<cfelse>Nome ou link da prova</cfif>"/>
                 </div>
                 <div class="col-12 col-lg-2">
                   <button class="btn btn-outline-warning w-100" type="submit">Buscar</button>
@@ -163,16 +166,16 @@
 
           <cfif qEventoSolicitacaoBusca.recordcount>
             <div class="table-responsive">
-              <table class="table table-sm table-dark table-hover event-request-table mb-0">
-                <thead>
-                  <tr>
-                    <th>Evento</th>
-                    <th>Data</th>
-                    <th>Status</th>
-                    <th class="text-end">Ação</th>
+              <table role="table" aria-label="Resultados da busca para vínculo" class="table table-sm table-dark table-hover event-request-table mb-0">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader">Evento</th>
+                    <th role="columnheader">Data</th>
+                    <th role="columnheader">Status</th>
+                    <th role="columnheader" class="text-end">Ação</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                   <cfoutput query="qEventoSolicitacaoBusca">
                     <cfset VARIABLES.eventoSolicitacaoResultBlocked = false/>
                     <cfset VARIABLES.eventoSolicitacaoResultStatus = "Disponível"/>
@@ -192,21 +195,25 @@
                     <cfif qEventoSolicitacaoBusca.status_vinculo EQ "ATIVO" OR qEventoSolicitacaoBusca.status_solicitacao EQ "PENDENTE">
                       <cfset VARIABLES.eventoSolicitacaoResultBlocked = true/>
                     </cfif>
-                    <tr>
-                      <td>
+                    <tr role="row">
+                      <td role="cell">
                         <div class="fw-semibold">#encodeForHTML(qEventoSolicitacaoBusca.nome_evento)#</div>
                         <div class="event-request-meta">#encodeForHTML(qEventoSolicitacaoBusca.cidade)#/#encodeForHTML(qEventoSolicitacaoBusca.estado)# - #encodeForHTML(qEventoSolicitacaoBusca.tag)#</div>
                       </td>
-                      <td>
+                      <td role="cell" data-label="Data">
                         <cfif isDate(qEventoSolicitacaoBusca.data_inicial)>#dateFormat(qEventoSolicitacaoBusca.data_inicial, "dd/mm/yyyy")#</cfif>
                         <cfif isDate(qEventoSolicitacaoBusca.data_final) AND qEventoSolicitacaoBusca.data_final NEQ qEventoSolicitacaoBusca.data_inicial>
                           <span class="event-request-meta">até #dateFormat(qEventoSolicitacaoBusca.data_final, "dd/mm/yyyy")#</span>
                         </cfif>
                       </td>
-                      <td><span class="badge badge-#VARIABLES.eventoSolicitacaoResultBadge#">#encodeForHTML(VARIABLES.eventoSolicitacaoResultStatus)#</span></td>
-                      <td class="text-end">
-                        <form method="post" action="/eventos/" class="d-inline-block">
-        <cfinclude template="../includes/parts/business_delegation_form.cfm"/>
+                      <td role="cell"><span class="badge badge-#VARIABLES.eventoSolicitacaoResultBadge#">#encodeForHTML(VARIABLES.eventoSolicitacaoResultStatus)#</span></td>
+                      <td role="cell" class="text-end">
+                        <form method="post" action="/eventos/" class="d-inline-block" aria-label="Solicitar vínculo de #encodeForHTMLAttribute(qEventoSolicitacaoBusca.nome_evento)#">
+                          <cfinclude template="../includes/parts/business_delegation_form.cfm"/>
+                          <cfif NOT eventDelegationActive()>
+                            <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
+                          </cfif>
+                          <input type="hidden" name="event_previous_request" value="#encodeForHTMLAttribute(qEventoSolicitacaoBusca.previous_request)#"/>
                           <input type="hidden" name="evento_solicitacao_action" value="solicitar"/>
                           <input type="hidden" name="id_conta_solicitacao" value="#encodeForHTMLAttribute(VARIABLES.eventoSolicitacaoSelectedAccountId)#"/>
                           <input type="hidden" name="id_evento" value="#qEventoSolicitacaoBusca.id_evento#"/>
@@ -222,29 +229,29 @@
           </cfif>
 
           <cfif qEventoMinhasSolicitacoes.recordcount>
-            <h6 class="mt-4 mb-2">Minhas solicitações</h6>
+            <h3 class="h6 mt-4 mb-2">Minhas solicitações</h3>
             <cfif VARIABLES.eventoMinhasSolicitacoesPendentes GT 0>
               <div class="table-responsive event-request-scroll mb-3">
-                <table class="table table-sm table-dark table-striped mb-0">
-                  <thead>
-                    <tr>
-                      <th>Evento</th>
-                      <th>Conta</th>
-                      <th>Status</th>
-                      <th>Solicitado em</th>
+                <table role="table" aria-label="Minhas solicitações pendentes" class="table table-sm table-dark table-striped mb-0">
+                  <thead role="rowgroup">
+                    <tr role="row">
+                      <th role="columnheader">Evento</th>
+                      <th role="columnheader">Conta</th>
+                      <th role="columnheader">Status</th>
+                      <th role="columnheader">Solicitado em</th>
                     </tr>
                   </thead>
-                  <tbody>
+                  <tbody role="rowgroup">
                     <cfoutput query="qEventoMinhasSolicitacoes">
                       <cfif compareNoCase(qEventoMinhasSolicitacoes.status, "PENDENTE") EQ 0>
-                        <tr>
-                          <td>
+                        <tr role="row">
+                          <td role="cell">
                             <div class="fw-semibold">#encodeForHTML(qEventoMinhasSolicitacoes.nome_evento)#</div>
                             <div class="event-request-meta">#encodeForHTML(qEventoMinhasSolicitacoes.cidade)#/#encodeForHTML(qEventoMinhasSolicitacoes.estado)# - #encodeForHTML(qEventoMinhasSolicitacoes.tag)#</div>
                           </td>
-                          <td>#encodeForHTML(qEventoMinhasSolicitacoes.nome_conta)#</td>
-                          <td><span class="badge badge-warning">#encodeForHTML(qEventoMinhasSolicitacoes.status)#</span></td>
-                          <td><cfif isDate(qEventoMinhasSolicitacoes.data_criacao)>#dateFormat(qEventoMinhasSolicitacoes.data_criacao, "dd/mm/yyyy")#</cfif></td>
+                          <td role="cell" data-label="Conta">#encodeForHTML(qEventoMinhasSolicitacoes.nome_conta)#</td>
+                          <td role="cell"><span class="badge badge-warning">#encodeForHTML(qEventoMinhasSolicitacoes.status)#</span></td>
+                          <td role="cell" data-label="Solicitado em"><cfif isDate(qEventoMinhasSolicitacoes.data_criacao)>#dateFormat(qEventoMinhasSolicitacoes.data_criacao, "dd/mm/yyyy")#</cfif></td>
                         </tr>
                       </cfif>
                     </cfoutput>
@@ -259,26 +266,26 @@
                   <cfoutput>#VARIABLES.eventoMinhasSolicitacoesHistorico# solicitações revisadas no histórico</cfoutput>
                 </summary>
                 <div class="table-responsive event-request-scroll">
-                  <table class="table table-sm table-dark table-striped mb-0">
-                    <thead>
-                      <tr>
-                        <th>Evento</th>
-                        <th>Conta</th>
-                        <th>Status</th>
-                        <th>Solicitado em</th>
+                  <table role="table" aria-label="Histórico das minhas solicitações" class="table table-sm table-dark table-striped mb-0">
+                    <thead role="rowgroup">
+                      <tr role="row">
+                        <th role="columnheader">Evento</th>
+                        <th role="columnheader">Conta</th>
+                        <th role="columnheader">Status</th>
+                        <th role="columnheader">Solicitado em</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                       <cfoutput query="qEventoMinhasSolicitacoes">
                         <cfif compareNoCase(qEventoMinhasSolicitacoes.status, "PENDENTE") NEQ 0>
-                          <tr>
-                            <td>
+                          <tr role="row">
+                            <td role="cell">
                               <div class="fw-semibold">#encodeForHTML(qEventoMinhasSolicitacoes.nome_evento)#</div>
                               <div class="event-request-meta">#encodeForHTML(qEventoMinhasSolicitacoes.cidade)#/#encodeForHTML(qEventoMinhasSolicitacoes.estado)# - #encodeForHTML(qEventoMinhasSolicitacoes.tag)#</div>
                             </td>
-                            <td>#encodeForHTML(qEventoMinhasSolicitacoes.nome_conta)#</td>
-                            <td><span class="badge badge-secondary">#encodeForHTML(qEventoMinhasSolicitacoes.status)#</span></td>
-                            <td><cfif isDate(qEventoMinhasSolicitacoes.data_criacao)>#dateFormat(qEventoMinhasSolicitacoes.data_criacao, "dd/mm/yyyy")#</cfif></td>
+                            <td role="cell" data-label="Conta">#encodeForHTML(qEventoMinhasSolicitacoes.nome_conta)#</td>
+                            <td role="cell"><span class="badge badge-secondary">#encodeForHTML(qEventoMinhasSolicitacoes.status)#</span></td>
+                            <td role="cell" data-label="Solicitado em"><cfif isDate(qEventoMinhasSolicitacoes.data_criacao)>#dateFormat(qEventoMinhasSolicitacoes.data_criacao, "dd/mm/yyyy")#</cfif></td>
                           </tr>
                         </cfif>
                       </cfoutput>
@@ -295,7 +302,7 @@
         <div class="col-12 <cfif VARIABLES.eventoSolicitacaoCanRequest>col-xl-5<cfelse>col-xl-12</cfif>">
           <div class="d-flex justify-content-between align-items-start gap-2 mb-3">
             <div>
-              <h5 class="mb-1">Solicitações pendentes</h5>
+              <h2 class="h5 mb-1">Solicitações pendentes</h2>
               <p class="event-request-meta mb-0">Aprovação libera o evento para a conta.</p>
             </div>
             <span class="badge badge-warning"><cfoutput>#qEventoSolicitacoesPendentes.recordcount#</cfoutput></span>
@@ -306,7 +313,7 @@
               Nenhuma solicitação pendente.
             </div>
           <cfelse>
-            <div class="d-flex flex-column gap-3">
+            <div class="rp-request-reviews d-flex flex-column gap-3">
               <cfoutput query="qEventoSolicitacoesPendentes">
                 <div class="border rounded p-3">
                   <div class="fw-semibold mb-1">#encodeForHTML(qEventoSolicitacoesPendentes.nome_evento)#</div>
@@ -321,13 +328,16 @@
                   <cfif len(trim(qEventoSolicitacoesPendentes.url_informada))>
                     <div class="event-request-meta mb-2">Origem: #encodeForHTML(qEventoSolicitacoesPendentes.url_informada)#</div>
                   </cfif>
-                  <form method="post" action="/eventos/">
-        <cfinclude template="../includes/parts/business_delegation_form.cfm"/>
+                  <form method="post" action="/eventos/" aria-label="Revisar #encodeForHTMLAttribute(qEventoSolicitacoesPendentes.nome_evento)# para #encodeForHTMLAttribute(qEventoSolicitacoesPendentes.nome_conta)#">
+                    <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
+                    <input type="hidden" name="event_request_version" value="#encodeForHTMLAttribute(qEventoSolicitacoesPendentes.request_version)#"/>
+                    <input type="hidden" name="event_link_version" value="#encodeForHTMLAttribute(qEventoSolicitacoesPendentes.link_version)#"/>
                     <input type="hidden" name="id_solicitacao" value="#qEventoSolicitacoesPendentes.id_solicitacao#"/>
                     <div class="mb-2">
-                      <input class="form-control form-control-sm" type="text" name="observacao_revisor" placeholder="Observação opcional"/>
+                      <label class="visually-hidden" for="rp-review-#qEventoSolicitacoesPendentes.id_solicitacao#">Observação opcional</label>
+                      <input class="form-control form-control-sm" id="rp-review-#qEventoSolicitacoesPendentes.id_solicitacao#" type="text" name="observacao_revisor" placeholder="Observação opcional"/>
                     </div>
-                    <div class="d-flex gap-2 justify-content-end">
+                    <div class="rp-request-review-actions d-flex gap-2 justify-content-end">
                       <button class="btn btn-sm btn-outline-danger" type="submit" name="evento_solicitacao_action" value="negar">Negar</button>
                       <button class="btn btn-sm btn-warning" type="submit" name="evento_solicitacao_action" value="aprovar">Aprovar</button>
                     </div>

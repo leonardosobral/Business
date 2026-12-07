@@ -1,0 +1,158 @@
+.rp-editor { max-width: 1250px; }
+.rp-editor .rp-events-hero h1 { font-size: clamp(1.7rem, 2.4vw, 2.4rem); }
+.rp-editor .rp-editor-back, .rp-editor .rp-editor-new, .rp-editor-neighbors a {
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 44px;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.rp-editor .rp-editor-back {
+    flex-shrink: 0;
+    padding: .55rem 1rem;
+    background: var(--business-field);
+    border: 1px solid var(--business-ui-border-strong);
+    border-radius: 6px;
+}
+.rp-editor-neighbors {
+    display: grid;
+    align-items: center;
+    grid-template-columns: 1fr auto 1fr;
+    color: var(--business-muted);
+    font-size: .8rem;
+}
+.rp-editor-neighbors > span { grid-column: 2; }
+.rp-editor-neighbors [rel=prev] { justify-self: start; }
+.rp-editor-neighbors [rel=next] { justify-self: end; }
+.rp-editor .rp-editor-current > td { background: var(--business-panel); }
+.rp-editor a[aria-current=page], .rp-editor a:hover { color: var(--business-accent); }
+.rp-editor-tool { border-bottom: 1px solid var(--business-ui-border-strong); }
+.rp-editor-tool > summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding: 10px 2px;
+    font-size: .9rem;
+    font-weight: 700;
+}
+.rp-editor-tool > summary::marker, .rp-editor .rp-editor-new { color: var(--business-accent); }
+.rp-editor-tool[open] { padding-bottom: 1rem; }
+.rp-editor .events-editor-column { margin-top: 1rem; }
+.rp-editor .events-editor-column .card {
+    color: inherit;
+    border: 1px solid var(--business-ui-border-strong);
+    background: #191919;
+    border-radius: 8px;
+    box-shadow: none;
+}
+.rp-editor .events-editor-column > .card > .card-body { padding: var(--rp-events-pad); }
+.rp-editor-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: stretch;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--business-ui-border-strong);
+    margin-bottom: 12px;
+}
+.rp-editor-menu, .rp-editor-tabs a {
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    padding: .65rem .8rem;
+    min-height: 44px;
+    font: 700 .9rem/1.25 RunProBody, sans-serif;
+    color: #ddd;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    text-align: center;
+}
+.rp-editor-menu { display: none; }
+.rp-editor-menu, .rp-editor-tabs a[aria-current=page] {
+    border-color: var(--business-accent);
+    color: var(--business-accent);
+}
+.rp-editor-tabs a:hover, .rp-editor-menu { background-color: var(--business-field); }
+.rp-editor-heading {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.23rem;
+    font-weight: 750;
+}
+.rp-editor-heading ~ .rp-editor-heading {
+    border-top: 1px solid var(--business-ui-border-strong);
+    padding-top: 1rem;
+}
+.rp-editor :is(fieldset,.input-group,.row > *, .form-outline) { min-width: 0; }
+.rp-editor #ex1-content :is(.form-label, .form-text) { font-size: .86rem; }
+.rp-editor #ex1-content .form-label { color: #eee; font-weight: 650; }
+.rp-editor #ex1-content .form-outline { display: flex; flex-direction: column; }
+.rp-editor #ex1-content .form-outline > .form-label {
+    position: static;
+    transform: none;
+    order: -1;
+    white-space: normal;
+    margin: 0 0 .45rem !important;
+    padding: 0;
+    pointer-events: auto;
+}
+.rp-editor #ex1-content .form-outline .form-notch { display: none; }
+.rp-editor #ex1-content :is(.form-control, .form-select) {
+    background-color: var(--business-field);
+    color: #fafafa;
+    border: 1px solid #727272;
+    border-radius: 6px !important;
+    min-height: 44px;
+    font-size: 1rem;
+    line-height: 1.5;
+    padding-top: 9px !important;
+    padding-bottom: 9px;
+}
+.rp-editor #ex1-content .form-control:focus { border-color: var(--business-accent); }
+.rp-editor #ex1-content .form-control:disabled { color: var(--business-muted); }
+.rp-editor #ex1-content .input-group { gap: 6px; align-items: end; }
+.rp-editor #ex1-content .input-group > .form-outline { flex: 1 1 210px; }
+.rp-editor #ex1-content .btn {
+    min-height: 44px;
+    border-radius: 6px !important;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .4rem;
+    white-space: normal;
+    padding-inline: .85rem;
+    text-transform: none;
+    font-size: .9rem;
+    font-weight: 700;
+    box-shadow: none;
+}
+.rp-editor #ex1-content .btn-primary { background: var(--business-accent); color: #111; }
+.rp-editor #ex1-content :is(.btn-outline-primary, .btn-outline-secondary) {
+    border: 1px solid #777;
+    color: white;
+}
+.rp-editor #ex1-content .btn:hover { filter: brightness(1.13); }
+.rp-editor #ex1-content a:not(.btn) { color: var(--business-accent); }
+.rp-editor #ex1-content pre { white-space: pre-wrap; }
+.rp-editor #ex1-content :is(img,iframe) { max-width: 100%; }
+@media (max-width: 800px) {
+    .rp-editor-menu { display: flex; width: 100%; margin-bottom: 10px; justify-content: space-between; }
+    .rp-editor-menu::after { content: "▾"; }
+    .rp-editor-menu[aria-expanded=true]::after { transform: rotate(180deg); }
+    .rp-editor-menu[aria-expanded=false] + .rp-editor-tabs { display: none; }
+    .rp-editor-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(128px, 100%), 1fr)); }
+    .rp-editor-tabs a { padding-inline: .25rem; }
+    .rp-editor #ex1-content .d-flex { flex-wrap: wrap; }
+    .rp-editor #ex1-content .input-group > .btn { flex: auto; }
+}
+.rp-editor #ex1-content .form-outline .select-arrow { top: auto; bottom: 14px; }
+.rp-editor #ex1-content :is(.datepicker-toggle-button, .timepicker-toggle-button) { top: calc(100% - 22px); }
+.rp-editor #ex1-content input[type=checkbox] { accent-color: var(--business-accent); }
+.rp-editor #ex1-content .form-outline > input[type=checkbox] { width: 20px; height: 20px; }
+.rp-editor #ex1-content :is([data-mdb-datepicker-init],[data-mdb-timepicker-init]) .form-control { padding-right: 38px; }
+@media (min-width: 768px) and (max-width: 1199px) {
+    .rp-editor #ex1-tabs-4 .col-md-3 { width: 33.333%; }
+    .rp-editor #ex1-tabs-4 .col-md-2 { width: 33.333%; }
+}

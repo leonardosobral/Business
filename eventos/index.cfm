@@ -12,6 +12,16 @@
 
 <cfinclude template="../includes/backend/backend_login.cfm"/>
 
+<!--- Validate link actions before any event editor can consume the same request. --->
+<cfheader name="Cache-Control" value="no-store, private"/>
+<cfset VARIABLES.eventLinkReviewer = (VARIABLES.businessRealIsAdmin ?: false)
+    AND (VARIABLES.businessEffectiveIsAdmin ?: false)
+    AND NOT (VARIABLES.businessAccountSimulationActive ?: false)
+    AND NOT structKeyExists(REQUEST,"businessAccessContext")/>
+<cfif structKeyExists(FORM,"evento_solicitacao_action") OR structKeyExists(URL,"evento_solicitacao_action")>
+    <cfinclude template="includes/backend/event_link_review.cfm"/>
+</cfif>
+
 <!--- Processar ações antes de enviar o HTML: o cabeçalho pode esgotar o buffer e impedir os redirecionamentos. --->
 <cfinclude template="includes/variaveis.cfm"/>
 <cftry>

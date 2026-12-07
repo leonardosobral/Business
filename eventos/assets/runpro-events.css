@@ -1,0 +1,111 @@
+@font-face {
+    font-family: RunProDisplay;
+    src: url("/assets/fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: RunProBody;
+    src: url("/assets/fonts/runpro-public/body.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: swap;
+}
+.rp-events {
+    --rp-events-pad: clamp(14px, 2vw, 24px);
+    color: white;
+    color-scheme: dark;
+    font-family: RunProBody, Arial, sans-serif;
+    overflow-wrap: anywhere;
+    margin: 0 auto 2rem;
+    max-width: 1600px;
+}
+.rp-events [hidden] { display: none !important; }
+.rp-events :is([id],a,input,button,select,summary) {
+    scroll-margin-top: calc(var(--business-navbar-height, 64px) + 16px);
+}
+.rp-events :focus-visible {
+    outline: 3px solid var(--business-accent) !important;
+    outline-offset: 3px;
+}
+.rp-events-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: var(--rp-events-pad);
+    border: 1px solid var(--business-ui-border-strong);
+    border-radius: 8px;
+    background: linear-gradient(110deg, #101010 50%, #211d14);
+}
+.rp-events-hero > div { min-width: 0; }
+.rp-events-context {
+    color: var(--business-accent);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    margin: 0 0 .45rem;
+}
+.rp-events-hero h1 {
+    margin: 0;
+    font: 800 clamp(2rem, 3.2vw, 3rem)/1.05 RunProDisplay, sans-serif;
+    text-transform: uppercase;
+}
+.rp-events .rp-events-primary,
+.rp-events-tabs a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: .55rem;
+    padding: .7rem 1.15rem;
+    min-height: 44px;
+    text-decoration: none;
+    font-size: .94rem;
+    font-weight: 750;
+    line-height: 1.25;
+    text-align: center;
+}
+.rp-events .rp-events-primary {
+    flex-shrink: 0;
+    background: var(--business-accent);
+    color: #111;
+    border-radius: 6px;
+}
+.rp-events .rp-events-primary:hover { background: #ffc84c; }
+.rp-events-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--business-ui-border-strong);
+    margin-top: .6rem;
+}
+.rp-events-tabs a {
+    min-width: 0;
+    color: var(--business-muted);
+    border-bottom: 3px solid transparent;
+}
+.rp-events-tabs a:hover { background: var(--business-ui-surface-strong); color: white; }
+.rp-events-tabs a[aria-selected="true"] {
+    color: var(--business-accent);
+    border-bottom-color: currentColor;
+}
+.rp-events-count {
+    border-radius: 1rem;
+    background: var(--business-accent);
+    color: #111;
+    font-size: .76rem;
+    min-width: 1.5rem;
+    padding: .2rem .4rem;
+}
+.rp-events-pane { margin-top: 1rem; }
+.rp-events-empty {
+    background: var(--business-field);
+    border: 1px solid var(--business-ui-border);
+    border-radius: 8px;
+    padding: var(--rp-events-pad);
+}
+.rp-events-empty h2 { font-size: 1.25rem; font-weight: 700; }
+.rp-events-empty p { margin-bottom: 0; color: var(--business-muted); }
+@media (max-width: 575px) {
+    main.events-page > .container-fluid:has(> .rp-events) { padding-inline: 12px !important; }
+    .rp-events-hero { align-items: stretch; flex-direction: column; }
+    .rp-events-tabs a { flex: 1; padding-inline: .35rem; gap: .3rem; font-size: .87rem; flex-wrap: wrap; }
+}

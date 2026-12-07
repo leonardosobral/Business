@@ -11,7 +11,7 @@
                         <option value="estadual" <cfif qEvento.destaque EQ "estadual">selected</cfif>>Estadual</option>
                         <option value="" <cfif Len(trim(qEvento.destaque)) EQ 0>selected</cfif>>Não</option>
                     </select>
-                    <label class="form-label select-label">Evento em Destaque no RR</label>
+                    <label class="form-label select-label" for="selectDestaque">Evento em Destaque no RR</label>
                 </div>
             </div>
 
@@ -21,7 +21,7 @@
                         <option value="1" <cfif qEvento.ativo EQ true>selected</cfif>>Sim</option>
                         <option value="0" <cfif qEvento.ativo EQ false>selected</cfif>>Não</option>
                     </select>
-                    <label class="form-label select-label">Evento Ativo</label>
+                    <label class="form-label select-label" for="selectAtivo">Evento Ativo</label>
                 </div>
             </div>
 
@@ -35,7 +35,7 @@
             <div class="col-md-6 mb-3">
                 <div data-mdb-input-init class="form-outline">
                     <input type="text" class="form-control pt-3" maxlength="128" id="txtStatusEvento" name="status_evento" value="<cfoutput>#qEvento.status_evento#</cfoutput>"/>
-                    <label class="form-label" for="txtInfoDuplicadoo">Status do Evento (cancelado, adiado)</label>
+                    <label class="form-label" for="txtStatusEvento">Status do Evento (cancelado, adiado)</label>
                 </div>
             </div>
 
@@ -49,7 +49,7 @@
                             <option value="#qAgrega.id_agrega_evento#" <cfif qEvento.id_agrega_evento EQ qAgrega.id_agrega_evento>selected</cfif>>#uCase(qAgrega.tipo_agregacao)# - #qAgrega.nome_evento_agregado#</option>
                         </cfoutput>
                     </select>
-                    <label class="form-label select-label">Edições da mesma prova</label>
+                    <label class="form-label select-label" for="selectAgrega">Edições da mesma prova</label>
                 </div>
             </div>
 
@@ -60,7 +60,7 @@
                             <option value="#qTema.id_tema#" <cfif qEvento.id_tema EQ qTema.id_tema>selected</cfif>>#uCase(qTema.logo)#</option>
                         </cfoutput>
                     </select>
-                    <label class="form-label select-label">Tema</label>
+                    <label class="form-label select-label" for="selectTema">Tema</label>
                 </div>
             </div>
 
@@ -120,7 +120,7 @@
             <div class="row mb-3">
 
                 <div class="col-md-12">
-                    <select class="form-select" name="agregador_tag" id="selectAgregadorTag">
+                    <select class="form-select" name="agregador_tag" id="selectAgregadorTag" aria-label="Agregador">
                         <option value="">Selecionar agregador ou circuito</option>
                         <cfoutput query="qListaFornecedores">
                             <option value="#qListaFornecedores.agregador_tag#" <cfif item.agregador_tag EQ qListaFornecedores.agregador_tag>selected</cfif>>#qListaFornecedores.agregador_nome#</option>
@@ -150,9 +150,9 @@
     <div class="row">
 
         <div class="col-md-12">
-            <form class="form" method="post">
+            <form class="form" method="post" onsubmit="return confirm('Excluir permanentemente este evento?')">
                 <p class="text-danger-emphasis">ATENÇÃO: A exclusão do evento é permanente.</p>
-                <input type="checkbox" name="aceite" value="true"/> &nbsp; Desejo também excluir dados de resultados do evento
+                <label><input type="checkbox" name="aceite" value="true"/> Excluir também os resultados da prova</label>
                 <br/>
                 <br/>
                 <input type="hidden" name="action" value="excluir_evento"/>

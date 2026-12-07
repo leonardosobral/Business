@@ -52,8 +52,9 @@
             <div class="row mb-3">
 
                 <div class="col-md-12">
-                    <div class="row">
+                    <div class="row gy-2">
                         <div class="col-md-6">
+                            <label class="form-label" for="selectIdFornecedor<cfoutput>#fornecedorIndex#</cfoutput>">Empresa <cfoutput>#fornecedorIndex#</cfoutput></label>
                             <select class="form-select" name="fornecedor_<cfoutput>#fornecedorIndex#</cfoutput>" id="selectIdFornecedor<cfoutput>#fornecedorIndex#</cfoutput>">
                                 <option value="">Empresa</option>
                                 <cfoutput query="qListaFornecedores">
@@ -62,6 +63,7 @@
                             </select>
                         </div>
                         <div class="col-md-6">
+                            <label class="form-label" for="selectIdTipoFornecedor<cfoutput>#fornecedorIndex#</cfoutput>">Tipo de fornecedor <cfoutput>#fornecedorIndex#</cfoutput></label>
                             <select class="form-select" name="fornecedor_tipo_<cfoutput>#fornecedorIndex#</cfoutput>" id="selectIdTipoFornecedor<cfoutput>#fornecedorIndex#</cfoutput>">
                                 <option value="">Tipo</option>
                                 <cfoutput query="qListaTipoFornecedores">

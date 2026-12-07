@@ -1,0 +1,69 @@
+<cfscript>
+setLocale("pt_BR");
+template="/eventos/";
+adminIsAdmin=left(state,6)=="global";
+adminRestrictByConta=!adminIsAdmin;
+businessEffectiveIsAdmin=adminIsAdmin;
+businessPendingWorkspace=state=="pending";
+firstEvent=listFind("first,firstViewer,pending",state)>0;
+adminEventosContaIds=firstEvent ? "0" : "1,2";
+structDelete(request,"businessAccessContext");
+if(state=="delegated") request.businessAccessContext={accessMode:"DELEGATED",accountId:12};
+eventDelegationActive=function(){return state=="delegated";};
+businessAccountContextCsrf="fixture&token";
+longLabel=repeatString("Organização",14) & '<script>unexpected()</script>';
+accountName=state=="longName" ? longLabel : "Maratona das Pontes";
+businessCurrentAccountName=accountName;
+businessPendingAccountName=businessPendingWorkspace ? accountName : "";
+businessActiveAccountName=adminIsAdmin || businessPendingWorkspace ? "" : accountName;
+businessCurrentAccountRole=listFind("viewer,firstViewer,delegated",state) ? "VISUALIZADOR" : "OWNER";
+mockUrl={regiao:"",estado:"",cidade:"",preset:listFind("future,globalMany",state) ? "futuros" : "",periodo:adminIsAdmin ? "2026" : "",busca:"",mostrar:state=="all" ? "todos" : "",sessao:"dados",id_evento:"",agregador_tag:"",id_agrega_evento:"",evento_referencia:"",id_conta_solicitacao:"",solicitacao:""};
+if(listFind("filtered,many",state)){
+    mockUrl.busca='Prova & "teste"';
+    mockUrl.estado="SC"; mockUrl.regiao="Sul"; mockUrl.cidade="São José"; mockUrl.periodo="2026";
+    mockUrl.id_agrega_evento="7"; mockUrl.agregador_tag="circuito";
+}
+qEstados=queryNew("estado","varchar",[{estado:"RJ"},{estado:"SC"}]);
+qEventos=queryNew("data_inicial,data_final,estado,cidade,endereco,descricao,categorias,url_inscricao,id_evento,nome_evento,tag,total");
+rowCount=firstEvent || state=="filtered" ? 0 : (state=="globalMany" ? 151 : (listFind("many,all",state) ? 81 : 2));
+for(i=1;i<=rowCount;i++){
+    queryAddRow(qEventos,{data_inicial:createDate(2026,11,9),data_final:createDate(2026,11,10),estado:"SC",cidade:"São José",endereco:"Av. Brasil",
+        descricao:i==2 ? "" : "Corrida",categorias:"5 km, 10 km, 21 km",url_inscricao:i==2 ? (listFind("owner,global",state) ? "" : "javascript:unexpected()") : "https://example.test/inscricoes",
+        id_evento:i,nome_evento:state=="longName" ? longLabel : ("Circuito da Orla " & i),tag:"circuito-da-orla-" & i,total:i==2 ? 0 : 1293});
+}
+for(key in listToArray("qStatsInsc,qStatsEnd,qStatsConteudo,qStatsDistancias,qStatsResultados")) {
+    variables[key]=queryNew("id");
+    // Deliberately exceed the available result set to reproduce maxrows drift.
+    if(rowCount) queryAddRow(variables[key],rowCount+1);
+}
+eventoSolicitacaoNoticeMessage=state=="notice" ? "Solicitação enviada." : "";
+eventoSolicitacaoErrorMessage="";
+eventoSolicitacaoCanReview=adminIsAdmin;
+eventoSolicitacaoCanRequest=!adminIsAdmin && businessCurrentAccountRole=="OWNER";
+eventoSolicitacaoTablesReady=state!="unavailable";
+eventoSolicitacaoSelectedAccountId=12;
+eventoSolicitacaoReferencia=state=="results" ? "Circuito" : "";
+mockUrl.evento_referencia=eventoSolicitacaoReferencia;
+qEventoSolicitacaoContas=queryNew("id_conta,nome_conta");
+if(eventoSolicitacaoCanRequest) queryAddRow(qEventoSolicitacaoContas,{id_conta:12,nome_conta:accountName});
+qEventoSolicitacaoBusca=queryNew("id_evento,nome_evento,cidade,estado,tag,data_inicial,data_final,status_vinculo,status_solicitacao,previous_request");
+if(state=="results"){
+    queryAddRow(qEventoSolicitacaoContas,{id_conta:13,nome_conta:"Circuito das Serras"});
+    for(i=1;i<=3;i++) queryAddRow(qEventoSolicitacaoBusca,{id_evento:80+i,nome_evento:"Circuito " & i,cidade:"São José",estado:"SC",tag:"circuito-" & i,
+        data_inicial:createDate(2026,11,9),data_final:createDate(2026,11,9),status_vinculo:i==3 ? "ATIVO" : "",status_solicitacao:i==2 ? "PENDENTE" : "",previous_request:"0"});
+}
+qEventoMinhasSolicitacoes=queryNew("nome_conta,nome_evento,cidade,estado,tag,data_criacao,status");
+eventoMinhasSolicitacoesPendentes=listFind("pending,longName",state) ? 1 : 0;
+eventoMinhasSolicitacoesHistorico=state=="longName" ? 1 : 0;
+for(i=1;i<=eventoMinhasSolicitacoesPendentes+eventoMinhasSolicitacoesHistorico;i++)
+    queryAddRow(qEventoMinhasSolicitacoes,{nome_conta:accountName,nome_evento:"Prova da Orla",cidade:"São José",estado:"SC",tag:"prova-da-orla",data_criacao:createDate(2026,11,9),status:i==1 ? "PENDENTE" : "NEGADO"});
+qEventoSolicitacoesPendentes=queryNew("id_solicitacao,nome_conta,nome_evento,cidade,estado,tag,usuario_solicitante,email_solicitante,url_informada,request_version,link_version");
+if(state=="global") queryAddRow(qEventoSolicitacoesPendentes,{id_solicitacao:81,nome_conta:accountName,nome_evento:"Prova da Orla",cidade:"São José",estado:"SC",tag:"prova-da-orla",usuario_solicitante:"Pessoa de teste",email_solicitante:"orcamento@example.test",url_informada:"prova-da-orla",request_version:"91",link_version:"0"});
+</cfscript>
+<cfsavecontent variable="markup">
+<!DOCTYPE html><html lang="pt-br"><cfinclude template="/includes/estrutura/head.cfm"/>
+<body data-mdb-theme="dark" class="bg-dark-subtle">
+<link rel="stylesheet" href="/eventos/assets/events-workspace.css"/>
+<main class="events-page"><div class="container-fluid px-4"><cfinclude template="/eventos/home.cfm"/></div></main>
+</body></html>
+</cfsavecontent>

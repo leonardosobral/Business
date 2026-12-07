@@ -306,115 +306,109 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
     </cfif>
     <cfset arguments.state.eventoSolicitacaoUsingPendingAccount=false/>
 </cfif>
-                <cfquery name="qEventoSolicitacaoEvento" datasource="#arguments.fresh.datasource#">
-                    SELECT id_evento,
-                           nome_evento,
-                           tag
-                    FROM tb_evento_corridas
-                    WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
-                      AND ativo = true
-                    LIMIT 1 FOR UPDATE
-                </cfquery>
-
-                <cfquery name="qEventoSolicitacaoVinculoAtual" datasource="#arguments.fresh.datasource#">
-                    SELECT status::text AS status
-                    FROM tb_conta_eventos
-                    WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>
-                      AND id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
-                      <cfif arguments.state.eventoSolicitacaoUsingPendingAccount>
-                        AND usuario_cadastro = <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>
-                      </cfif>
-                    LIMIT 1 FOR UPDATE
-                </cfquery>
-
-                <cfif NOT qEventoSolicitacaoEvento.recordcount>
-                    <cfthrow type="BusinessDelegation.NotFound" message="Evento não encontrado ou inativo."/>
-                <cfelseif qEventoSolicitacaoVinculoAtual.recordcount AND qEventoSolicitacaoVinculoAtual.status EQ "ATIVO">
-                    <cfthrow type="BusinessDelegation.Validation" message="Este evento já está vinculado à conta selecionada."/>
-                <cfelse>
-                    <cfquery datasource="#arguments.fresh.datasource#">
-                        INSERT INTO tb_conta_eventos
-                        (
-                            id_conta,
-                            id_evento,
-                            status,
-                            usuario_cadastro
-                        )
-                        VALUES
-                        (
-                            <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>,
-                            <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>,
-                            'PENDENTE'::status_conta_evento,
-                            <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>
-                        )
-                        ON CONFLICT (id_conta, id_evento)
-                        DO UPDATE SET
-                            status = CASE
-                                WHEN tb_conta_eventos.status = 'ATIVO'::status_conta_evento THEN tb_conta_eventos.status
-                                ELSE 'PENDENTE'::status_conta_evento
-                            END,
-                            data_atualizacao = now()
-                    </cfquery>
-
-                    <cfquery name="qEventoSolicitacaoPendenteAtual" datasource="#arguments.fresh.datasource#">
-                        SELECT id_solicitacao
-                        FROM tb_conta_evento_solicitacoes
-                        WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>
-                          AND id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
-                          AND status = <cfqueryparam cfsqltype="cf_sql_varchar" value="PENDENTE"/>
-                          <cfif arguments.state.eventoSolicitacaoUsingPendingAccount>
-                            AND id_usuario_solicitante = <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>
-                          </cfif>
-                        ORDER BY data_criacao DESC
-                        LIMIT 1
-                    </cfquery>
-
-                    <cfif qEventoSolicitacaoPendenteAtual.recordcount>
-                        <cfquery datasource="#arguments.fresh.datasource#">
-                            UPDATE tb_conta_evento_solicitacoes
-                            SET id_usuario_solicitante = <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>,
-                                url_informada = <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoReferencia#" null="#NOT len(trim(arguments.state.eventoSolicitacaoReferencia))#"/>,
-                                tag_informada = <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoTag#" null="#NOT len(trim(arguments.state.eventoSolicitacaoTag))#"/>,
-                                mensagem = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#FORM.mensagem#" null="#NOT len(trim(FORM.mensagem))#"/>
-                            WHERE id_solicitacao = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoPendenteAtual.id_solicitacao#"/>
-                        </cfquery>
-                    <cfelse>
-                        <cfquery datasource="#arguments.fresh.datasource#">
-                            INSERT INTO tb_conta_evento_solicitacoes
-                            (
-                                id_conta,
-                                id_evento,
-                                id_usuario_solicitante,
-                                url_informada,
-                                tag_informada,
-                                mensagem,
-                                status
-                            )
-                            VALUES
-                            (
-                                <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoReferencia#" null="#NOT len(trim(arguments.state.eventoSolicitacaoReferencia))#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoTag#" null="#NOT len(trim(arguments.state.eventoSolicitacaoTag))#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#FORM.mensagem#" null="#NOT len(trim(FORM.mensagem))#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="PENDENTE"/>
-                            )
-                        </cfquery>
-                    </cfif>
-
-                    <cfquery datasource="#arguments.fresh.datasource#">
-                        INSERT INTO tb_log
-                        (log_item, log_item_id, log_user, site)
-                        VALUES
-                        (
-                            <cfqueryparam cfsqltype="cf_sql_varchar" value="solicitar_evento_conta"/>,
-                            <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoSelectedAccountId#,#FORM.id_evento#"/>,
-                            <cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>,
-                            <cfqueryparam cfsqltype="cf_sql_varchar" value="RH"/>
-                        )
-                    </cfquery>
-
-
+    <!--- The delegation service locks and validates delegated authority. For direct
+          requests, recheck membership under the same account lock as admin edits. --->
+    <cfquery name="local.requestAccount" datasource="#arguments.fresh.datasource#">
+        SELECT status FROM tb_contas
+        WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>
+        FOR NO KEY UPDATE
+    </cfquery>
+    <cfif NOT local.requestAccount.recordcount>
+        <cfthrow type="BusinessDelegation.Forbidden" message="Conta indisponível."/>
+    </cfif>
+    <cfif NOT structKeyExists(arguments.fresh,"accessMode") OR arguments.fresh.accessMode NEQ "DELEGATED">
+        <cfquery name="local.requestAuthority" datasource="#arguments.fresh.datasource#">
+            <cfif arguments.state.businessAccountSimulationActive ?: false>
+                SELECT id FROM tb_usuarios
+                WHERE id = <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/> AND is_admin = true
+            <cfelse>
+                SELECT id_usuario FROM tb_conta_usuarios
+                WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>
+                  AND id_usuario = <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>
+                  AND status = 'ATIVO'
+                <cfif arguments.state.eventoSolicitacaoUsingPendingAccount>
+                  AND papel = 'OWNER'
+                <cfelseif len(arguments.state.businessCurrentAccountRole ?: "")>
+                  AND papel::text = <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.businessCurrentAccountRole#"/>
                 </cfif>
+            </cfif>
+            FOR SHARE
+        </cfquery>
+        <cfif NOT local.requestAuthority.recordcount OR (NOT (arguments.state.businessAccountSimulationActive ?: false)
+            AND local.requestAccount.status NEQ (arguments.state.eventoSolicitacaoUsingPendingAccount ? "PENDENTE" : "ATIVA"))>
+            <cfthrow type="BusinessDelegation.Forbidden" message="Seu acesso a esta conta mudou."/>
+        </cfif>
+    </cfif>
+    <cfquery name="local.requestEvent" datasource="#arguments.fresh.datasource#">
+        SELECT id_evento FROM tb_evento_corridas
+        WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/> AND ativo = true
+        FOR SHARE
+    </cfquery>
+    <cfif NOT local.requestEvent.recordcount>
+        <cfthrow type="BusinessDelegation.NotFound" message="Evento não encontrado ou inativo."/>
+    </cfif>
+    <cfquery name="local.requestHistory" datasource="#arguments.fresh.datasource#">
+        SELECT id_solicitacao::text AS previous_id, status
+        FROM tb_conta_evento_solicitacoes
+        WHERE id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>
+          AND id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
+        ORDER BY (status = 'PENDENTE') DESC, id_solicitacao DESC LIMIT 1
+    </cfquery>
+    <cfset local.previousId = local.requestHistory.recordcount ? local.requestHistory.previous_id[1] : "0"/>
+    <cfif (local.requestHistory.recordcount AND local.requestHistory.status EQ "PENDENTE")
+        OR compare(local.previousId,FORM.event_previous_request ?: "0") NEQ 0>
+        <cfthrow type="BusinessDelegation.Conflict" message="A solicitação mudou ou já está em análise. Atualize a página."/>
+    </cfif>
+    <cfquery name="local.pendingLink" datasource="#arguments.fresh.datasource#">
+        INSERT INTO tb_conta_eventos (id_conta,id_evento,status,usuario_cadastro)
+        VALUES (
+            <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>,
+            <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>,
+            'PENDENTE'::status_conta_evento,
+            <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>
+        )
+        ON CONFLICT (id_conta,id_evento) DO UPDATE
+            SET status = 'PENDENTE'::status_conta_evento, data_atualizacao = now()
+            WHERE tb_conta_eventos.status <> 'ATIVO'::status_conta_evento
+            <cfif arguments.state.eventoSolicitacaoUsingPendingAccount>
+              AND tb_conta_eventos.usuario_cadastro = excluded.usuario_cadastro
+            </cfif>
+        RETURNING id_evento
+    </cfquery>
+    <cfif local.pendingLink.recordcount NEQ 1>
+        <cfthrow type="BusinessDelegation.Conflict" message="O vínculo já existe. Atualize a página."/>
+    </cfif>
+    <cfquery datasource="#arguments.fresh.datasource#">
+        INSERT INTO tb_conta_evento_solicitacoes
+        (
+            id_conta,
+            id_evento,
+            id_usuario_solicitante,
+            url_informada,
+            tag_informada,
+            mensagem,
+            status
+        )
+        VALUES
+        (
+            <cfqueryparam cfsqltype="cf_sql_bigint" value="#arguments.state.eventoSolicitacaoSelectedAccountId#"/>,
+            <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>,
+            <cfqueryparam cfsqltype="cf_sql_bigint" value="#REQUEST.businessIdentity.id#"/>,
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoReferencia#" null="#NOT len(trim(arguments.state.eventoSolicitacaoReferencia))#"/>,
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoTag#" null="#NOT len(trim(arguments.state.eventoSolicitacaoTag))#"/>,
+            <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#FORM.mensagem#" null="#NOT len(trim(FORM.mensagem))#"/>,
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="PENDENTE"/>
+        )
+    </cfquery>
+    <cfquery datasource="#arguments.fresh.datasource#">
+        INSERT INTO tb_log
+        (log_item, log_item_id, log_user, site)
+        VALUES
+        (
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="solicitar_evento_conta"/>,
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="#arguments.state.eventoSolicitacaoSelectedAccountId#,#FORM.id_evento#"/>,
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>,
+            <cfqueryparam cfsqltype="cf_sql_varchar" value="RH"/>
+        )
+    </cfquery>
 <cfreturn true/></cffunction>

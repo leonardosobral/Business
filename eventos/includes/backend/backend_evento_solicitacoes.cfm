@@ -31,11 +31,7 @@
 <cfset qEventoSolicitacoesPendentes = QueryNew("id_solicitacao,id_conta,id_evento,id_usuario_solicitante,url_informada,tag_informada,mensagem,status,data_criacao,nome_conta,nome_evento,tag,data_inicial,data_final,cidade,estado,usuario_solicitante,email_solicitante")/>
 <cfset qEventoMinhasSolicitacoes = QueryNew("id_solicitacao,id_conta,id_evento,status,data_criacao,data_revisao,nome_conta,nome_evento,tag,cidade,estado,observacao_revisor")/>
 
-<cfif isDefined("VARIABLES.businessRealIsAdmin")>
-    <cfset VARIABLES.eventoSolicitacaoCanReview = VARIABLES.businessRealIsAdmin/>
-<cfelseif isDefined("qPerfil") AND qPerfil.recordcount AND isDefined("qPerfil.is_admin") AND qPerfil.is_admin>
-    <cfset VARIABLES.eventoSolicitacaoCanReview = true/>
-</cfif>
+<cfset VARIABLES.eventoSolicitacaoCanReview = (VARIABLES.eventLinkReviewer ?: false)/>
 
 <cfif isDefined("VARIABLES.businessEffectiveAccountIds")
     AND len(trim(VARIABLES.businessEffectiveAccountIds))
@@ -152,122 +148,15 @@
 
             <cfif NOT VARIABLES.eventoSolicitacaoCanRequest>
                 <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Seu usuário não possui uma conta disponível para solicitar vínculos de eventos."/>
-            <cfelseif NOT len(trim(VARIABLES.eventoSolicitacaoSelectedAccountId))>
+            <cfelseif NOT (VARIABLES.eventLinkRequestValidated ?: false)
+                OR NOT len(trim(VARIABLES.eventoSolicitacaoSelectedAccountId))
+                OR compare(FORM.id_conta_solicitacao,VARIABLES.eventoSolicitacaoSelectedAccountId) NEQ 0>
                 <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Selecione uma conta para solicitar o vínculo."/>
             <cfelseif NOT isDefined("FORM.id_evento") OR NOT isNumeric(FORM.id_evento)>
                 <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Evento inválido para solicitação."/>
             <cfelse>
                 <cfset eventDelegationMutation(FORM,"events.links.request",{type="EVENT_REQUEST",id=FORM.id_evento},eventMutationRequest,VARIABLES)/>
                 <cflocation addtoken="false" url="/eventos/?solicitacao=pedido"/>
-            </cfif>
-        </cfif>
-
-        <cfif isDefined("FORM.evento_solicitacao_action")
-            AND ListFindNoCase("aprovar,negar", FORM.evento_solicitacao_action)
-            AND len(trim(VARIABLES.eventoSolicitacaoErrorMessage)) EQ 0>
-
-            <cfif NOT VARIABLES.eventoSolicitacaoCanReview>
-                <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Apenas administradores podem revisar solicitações de vínculo."/>
-            <cfelseif NOT isDefined("FORM.id_solicitacao") OR NOT isNumeric(FORM.id_solicitacao)>
-                <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Solicitação inválida."/>
-            <cfelse>
-                <cfquery name="qEventoSolicitacaoRevisao">
-                    SELECT id_solicitacao,
-                           id_conta,
-                           id_evento,
-                           status
-                    FROM tb_conta_evento_solicitacoes
-                    WHERE id_solicitacao = <cfqueryparam cfsqltype="cf_sql_bigint" value="#FORM.id_solicitacao#"/>
-                    LIMIT 1
-                </cfquery>
-
-                <cfif NOT qEventoSolicitacaoRevisao.recordcount>
-                    <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Solicitação não encontrada."/>
-                <cfelseif qEventoSolicitacaoRevisao.status NEQ "PENDENTE">
-                    <cfset VARIABLES.eventoSolicitacaoErrorMessage = "Esta solicitação já foi revisada."/>
-                <cfelseif FORM.evento_solicitacao_action EQ "aprovar">
-                    <cfquery>
-                        INSERT INTO tb_conta_eventos
-                        (
-                            id_conta,
-                            id_evento,
-                            status,
-                            usuario_cadastro
-                        )
-                        VALUES
-                        (
-                            <cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoRevisao.id_conta#"/>,
-                            <cfqueryparam cfsqltype="cf_sql_integer" value="#qEventoSolicitacaoRevisao.id_evento#"/>,
-                            'ATIVO'::status_conta_evento,
-                            <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>
-                        )
-                        ON CONFLICT (id_conta, id_evento)
-                        DO UPDATE SET
-                            status = 'ATIVO'::status_conta_evento,
-                            usuario_cadastro = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>,
-                            data_atualizacao = now()
-                    </cfquery>
-
-                    <cfquery>
-                        UPDATE tb_conta_evento_solicitacoes
-                        SET status = <cfqueryparam cfsqltype="cf_sql_varchar" value="APROVADA"/>,
-                            id_usuario_revisor = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>,
-                            observacao_revisor = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#FORM.observacao_revisor#" null="#NOT len(trim(FORM.observacao_revisor))#"/>,
-                            data_revisao = now()
-                        WHERE id_solicitacao = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoRevisao.id_solicitacao#"/>
-                    </cfquery>
-
-                    <cfquery name="qEventoSolicitacaoCampaignRefreshApproved" datasource="runnerhub">
-                        SELECT ads.refresh_campaign_review_prerequisites(
-                            CAST(<cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoRevisao.id_conta#"/> AS bigint),
-                            CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#qEventoSolicitacaoRevisao.id_evento#"/> AS integer),
-                            CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/> AS integer)
-                        ) AS changed_count
-                    </cfquery>
-
-                    <cflocation addtoken="false" url="/eventos/?solicitacao=aprovada"/>
-                <cfelse>
-                    <cfquery>
-                        INSERT INTO tb_conta_eventos
-                        (
-                            id_conta,
-                            id_evento,
-                            status,
-                            usuario_cadastro
-                        )
-                        VALUES
-                        (
-                            <cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoRevisao.id_conta#"/>,
-                            <cfqueryparam cfsqltype="cf_sql_integer" value="#qEventoSolicitacaoRevisao.id_evento#"/>,
-                            'INATIVO'::status_conta_evento,
-                            <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>
-                        )
-                        ON CONFLICT (id_conta, id_evento)
-                        DO UPDATE SET
-                            status = 'INATIVO'::status_conta_evento,
-                            usuario_cadastro = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>,
-                            data_atualizacao = now()
-                    </cfquery>
-
-                    <cfquery>
-                        UPDATE tb_conta_evento_solicitacoes
-                        SET status = <cfqueryparam cfsqltype="cf_sql_varchar" value="NEGADA"/>,
-                            id_usuario_revisor = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>,
-                            observacao_revisor = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#FORM.observacao_revisor#" null="#NOT len(trim(FORM.observacao_revisor))#"/>,
-                            data_revisao = now()
-                        WHERE id_solicitacao = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoRevisao.id_solicitacao#"/>
-                    </cfquery>
-
-                    <cfquery name="qEventoSolicitacaoCampaignRefreshDenied" datasource="runnerhub">
-                        SELECT ads.refresh_campaign_review_prerequisites(
-                            CAST(<cfqueryparam cfsqltype="cf_sql_bigint" value="#qEventoSolicitacaoRevisao.id_conta#"/> AS bigint),
-                            CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#qEventoSolicitacaoRevisao.id_evento#"/> AS integer),
-                            CAST(<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/> AS integer)
-                        ) AS changed_count
-                    </cfquery>
-
-                    <cflocation addtoken="false" url="/eventos/?solicitacao=negada"/>
-                </cfif>
             </cfif>
         </cfif>
 
@@ -294,7 +183,8 @@
                        evt.cidade,
                        evt.estado,
                        ce.status::text AS status_vinculo,
-                       sol.status AS status_solicitacao
+                       sol.status AS status_solicitacao,
+                       coalesce(sol.id_solicitacao,0)::text AS previous_request
                 FROM tb_evento_corridas evt
                 LEFT JOIN tb_conta_eventos ce
                     ON ce.id_evento = evt.id_evento
@@ -303,14 +193,14 @@
                     AND ce.usuario_cadastro = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>
                    </cfif>
                 LEFT JOIN LATERAL (
-                    SELECT req.status
+                    SELECT req.id_solicitacao,req.status
                     FROM tb_conta_evento_solicitacoes req
                     WHERE req.id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.eventoSolicitacaoSelectedAccountId#"/>
                       AND req.id_evento = evt.id_evento
                       <cfif VARIABLES.eventoSolicitacaoUsingPendingAccount>
                         AND req.id_usuario_solicitante = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#"/>
                       </cfif>
-                    ORDER BY req.data_criacao DESC
+                    ORDER BY req.id_solicitacao DESC
                     LIMIT 1
                 ) sol ON true
                 WHERE evt.ativo = true
@@ -396,11 +286,14 @@
                        evt.cidade,
                        evt.estado,
                        usr.name AS usuario_solicitante,
-                       usr.email AS email_solicitante
+                       usr.email AS email_solicitante,
+                       sol.xmin::text AS request_version,
+                       coalesce(ce.xmin::text,'0') AS link_version
                 FROM tb_conta_evento_solicitacoes sol
                 INNER JOIN tb_contas cont ON cont.id_conta = sol.id_conta
                 INNER JOIN tb_evento_corridas evt ON evt.id_evento = sol.id_evento
                 LEFT JOIN tb_usuarios usr ON usr.id = sol.id_usuario_solicitante
+                LEFT JOIN tb_conta_eventos ce ON ce.id_conta = sol.id_conta AND ce.id_evento = sol.id_evento
                 WHERE sol.status = <cfqueryparam cfsqltype="cf_sql_varchar" value="PENDENTE"/>
                 ORDER BY sol.data_criacao ASC
                 LIMIT 100

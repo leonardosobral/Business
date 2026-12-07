@@ -5,7 +5,7 @@
         WHERE prc.id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#qEvento.id_evento#"/>
     </cfquery>
 
-    <form class="form" method="post" action="/eventos/?<cfoutput>busca=#URL.busca#&estado=#URL.estado#&id_evento=#URL.id_evento#&id_agrega_evento=#URL.id_agrega_evento#&preset=#URL.preset#&sessao=percursos</cfoutput>">
+    <form class="form" method="post" action="/eventos/?<cfoutput>busca=#encodeForURL(URL.busca)#&estado=#encodeForURL(URL.estado)#&id_evento=#encodeForURL(URL.id_evento)#&id_agrega_evento=#encodeForURL(URL.id_agrega_evento)#&preset=#encodeForURL(URL.preset)#&sessao=percursos</cfoutput>">
         <fieldset <cfif structKeyExists(REQUEST,"businessAccessContext") AND REQUEST.businessAccessContext.accessMode EQ "DELEGATED" AND NOT arrayFind(REQUEST.businessAccessContext.capabilities,"events.manage")>disabled</cfif>>
         <cfinclude template="../includes/parts/business_delegation_form.cfm"/>
 
@@ -49,7 +49,7 @@
 
                     <div class="card-body p-3 pb-0 g-3">
 
-                        <form class="form" method="post" action="/eventos/?<cfoutput>busca=#URL.busca#&estado=#URL.estado#&id_evento=#URL.id_evento#&id_agrega_evento=#URL.id_agrega_evento#&preset=#URL.preset#&sessao=percursos</cfoutput>">
+                        <form class="form" method="post" action="/eventos/?<cfoutput>busca=#encodeForURL(URL.busca)#&estado=#encodeForURL(URL.estado)#&id_evento=#encodeForURL(URL.id_evento)#&id_agrega_evento=#encodeForURL(URL.id_agrega_evento)#&preset=#encodeForURL(URL.preset)#&sessao=percursos</cfoutput>">
         <fieldset <cfif structKeyExists(REQUEST,"businessAccessContext") AND REQUEST.businessAccessContext.accessMode EQ "DELEGATED" AND NOT arrayFind(REQUEST.businessAccessContext.capabilities,"events.manage")>disabled</cfif>>
         <cfinclude template="../includes/parts/business_delegation_form.cfm"/>
 
@@ -61,7 +61,7 @@
                                             <option value="rua" <cfif qModalidades.tipo_corrida EQ "rua">selected</cfif>>Rua</option>
                                             <option value="trail" <cfif qModalidades.tipo_corrida EQ "trail">selected</cfif>>Trail</option>
                                         </select>
-                                        <label class="form-label select-label">Tipo</label>
+                                        <label class="form-label select-label" for="selectTipoCorrida<cfoutput>#qModalidades.id_evento_percurso#</cfoutput>">Tipo</label>
                                     </div>
                                 </div>
 
@@ -98,21 +98,21 @@
                                     <div class="col-md-1 pe-0">
                                         <div class="form-outline" data-mdb-input-init>
                                             <!---img src="/assets/badgets/badget_<cfoutput>#qBadges.badge#</cfoutput>.png" class="float-start mt-1 me-2" height="16px"--->
-                                            <input type="checkbox" class="form-check-inline" id="<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" name="<cfoutput>#qBadges.badge#</cfoutput>" <cfif len(qBadges.percurso)>checked</cfif> />
+                                            <input type="checkbox" aria-label="Ativar <cfoutput>#encodeForHTMLAttribute(qBadges.badge)#</cfoutput>" class="form-check-inline" id="<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" name="<cfoutput>#qBadges.badge#</cfoutput>" <cfif len(qBadges.percurso)>checked</cfif> />
                                         </div>
                                     </div>
 
                                     <div class="col-md-5">
                                         <div class="form-outline" data-mdb-input-init>
-                                            <input type="text" class="form-control" id="<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" name="<cfoutput>#qBadges.badge#_valor_badge</cfoutput>" value="<cfoutput>#qBadges.valor_badge#</cfoutput>" />
-                                            <label for="<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" class="form-label"><cfoutput>#qBadges.badge#</cfoutput></label>
+                                            <input type="text" class="form-control" id="valor-<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" name="<cfoutput>#qBadges.badge#_valor_badge</cfoutput>" value="<cfoutput>#qBadges.valor_badge#</cfoutput>" />
+                                            <label for="valor-<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" class="form-label"><cfoutput>#qBadges.badge#</cfoutput></label>
                                         </div>
                                     </div>
 
                                     <div class="col-md-6">
                                         <div class="form-outline" data-mdb-input-init>
-                                            <input type="text" class="form-control" id="<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" name="<cfoutput>#qBadges.badge#_complemento_badge</cfoutput>" value="<cfoutput>#qBadges.complemento_badge#</cfoutput>" />
-                                            <label for="<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" class="form-label">complemento</label>
+                                            <input type="text" class="form-control" id="complemento-<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" name="<cfoutput>#qBadges.badge#_complemento_badge</cfoutput>" value="<cfoutput>#qBadges.complemento_badge#</cfoutput>" />
+                                            <label for="complemento-<cfoutput>#qBadges.badge#-#qModalidades.id_evento_percurso#</cfoutput>" class="form-label">Complemento</label>
                                         </div>
                                     </div>
 
