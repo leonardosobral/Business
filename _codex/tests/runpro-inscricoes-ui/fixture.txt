@@ -33,6 +33,9 @@ for(k in counts) {
 <cfsavecontent variable="markup">
 <!DOCTYPE html><html lang="pt-br"><cfinclude template="/head.cfm"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
-<main><div class="container px-4"><cfinclude template="/home.cfm"/></div></main>
+<link rel="stylesheet" href="/assets/css/runpro-main-width.css">
+<link rel="stylesheet" href="/assets/css/runpro-module-width.css">
+<header class="business-shell-header"><nav id="main-sidenav"></nav></header>
+<main><div class="runpro-main-content"><cfinclude template="/home.cfm"/></div></main>
 </body></html>
 </cfsavecontent>

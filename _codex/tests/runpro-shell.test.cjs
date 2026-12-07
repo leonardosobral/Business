@@ -1,3 +1,4 @@
+const { readLayout, assertLayout } = require('./runpro-main-width/layout.cjs');
 // Generate HTML with RunProShellPreview.java. Set SHELL_FIXTURE to its output directory.
 // SHELL_ROOT and SHELL_FALLBACK can supply staged assets before the working copy.
 const {test} = require('node:test');
@@ -72,6 +73,11 @@ async function check(page,width,state) {
         await page.locator("#main-navbar [data-mdb-target]").first().click({trial:true});
     }
     await page.evaluate(()=>document.fonts.ready);
+    assertLayout(await page.evaluate(readLayout), state+' '+width);
+    if (!state.startsWith('delegate')) {
+        assert.equal(await page.locator('#main-navbar > .runpro-navbar-inner').count(), 1);
+        await inBounds(page, '#main-navbar > .runpro-navbar-inner', width);
+    }
     await shot('header');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
     if(state.startsWith('delegate')){
@@ -163,7 +169,7 @@ test('RunPro authenticated navigation', {skip:!root}, async t=>{
         }
         await p.close();
     }
-    for(const width of [390,1440,320,768,1200]){
+    for(const width of [390,1440,320,768,1200,2160]){
         const p=await browser.newPage({viewport:{width,height:844},hasTouch:width<1200});
         await p.route('**/*',serve);
         p.setDefaultTimeout(2500);

@@ -1,3 +1,4 @@
+const { readLayout, assertLayout } = require('../runpro-main-width/layout.cjs');
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -6,7 +7,7 @@ const { chromium } = require("playwright");
 const dir = process.argv[2];
 const states = ["globalNew", "owner", "delegated", "longName", "global", "globalConversion"];
 const origin = "https://events.test";
-const widths = [320, 390, 768, 1440];
+const widths = [320, 390, 768, 1440, 2160];
 const writes = [];
 
 async function serve(route) {
@@ -50,6 +51,7 @@ async function check(page, state, width) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(origin + "/eventos/?fixture=" + state + "&id_evento=" + id + "&busca=test");
     await page.evaluate(() => document.fonts.ready);
+    assertLayout(await page.evaluate(readLayout), state+' '+width);
     await fits(page);
     assert.ok(await get("#rp-editor-title").isVisible());
     assert.equal(await get(".rp-events-hero script").count(), 0);

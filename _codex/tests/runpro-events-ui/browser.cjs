@@ -1,3 +1,4 @@
+const { readLayout, assertLayout } = require('../runpro-main-width/layout.cjs');
 // From the repo root with Chrome and Playwright installed:
 // node _codex/tests/runpro-events-ui/browser.cjs /tmp/events-preview [320 390 768 1440]
 const assert = require("node:assert/strict");
@@ -5,7 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
 const dir = process.argv[2];
-const widths = process.argv.length > 3 ? process.argv.slice(3).map(Number) : [320,390,768,1440];
+const widths = process.argv.length > 3 ? process.argv.slice(3).map(Number) : [320,390,768,1440,2160];
 const states = "owner viewer delegated global first firstViewer pending results filtered longName many globalMany all future unavailable notice".split(" ");
 
 async function serve(route){
@@ -34,6 +35,7 @@ async function check(page,state,width){
     const get=sel=>page.locator(sel);
     const base="https://events.test/eventos/?fixture="+state;
     await page.goto(base);
+    assertLayout(await page.evaluate(readLayout), state+' '+width);
     assert.equal(await get(".rp-events h1").textContent(),"Eventos");
     await fits(page);
     const stripe=await get(".runpro-stripes").evaluate(el=>{

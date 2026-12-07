@@ -1,3 +1,4 @@
+const {readLayout, assertLayout} = require('./runpro-main-width/layout.cjs');
 // From the project root, using Chrome, Playwright and local Lucee:
 // java -cp "$HOME/.CommandBox/lib/*" _codex/tests/RunProPendingPreview.java /tmp/runpro-pending
 // PENDING_FIXTURE=/tmp/runpro-pending node --test _codex/tests/runpro-pending.test.cjs
@@ -77,7 +78,7 @@ test("RunPro pending accounts", {skip: !fixture && "Set PENDING_FIXTURE to rende
     const {chromium} = require("playwright-core");
     const browser = await chromium.launch({channel:"chrome"});
     t.after(() => browser.close());
-    for (const [width,height] of [[320,568], [390,844], [768,1024], [1440,900]]) {
+    for (const [width,height] of [[320,568], [390,844], [768,1024], [1440,900],[2160,1000]]) {
         await t.test(width + " × " + height, async t => {
             const page = await browser.newPage({viewport:{width,height}, locale:"pt-BR", isMobile:width<=768, hasTouch:width<=768});
             t.after(() => page.close());
@@ -97,6 +98,17 @@ test("RunPro pending accounts", {skip: !fixture && "Set PENDING_FIXTURE to rende
             });
             for (const state of [...statusStates, ...workspaceStates]) {
                 await page.goto("http://localhost/" + state + ".html");
+                if (await page.locator('.business-shell-header').count()) {
+                    assertLayout(await page.evaluate(readLayout), state+" "+width);
+                } else {
+                    const edges = await page.evaluate(() => {
+                        const container = document.querySelector('main.container, main > .container');
+                        const content = container.getBoundingClientRect();
+                        return [content.left, document.documentElement.clientWidth-content.right];
+                    });
+                    assert.ok(Math.abs(edges[0]-edges[1]) <= 1 && edges.every(offset => offset >= 0 && offset <= 48),
+                        state+' public main gutters '+edges);
+                }
                 await page.evaluate(() => document.fonts.ready);
                 if (process.env.PENDING_SCREENSHOTS && [390,1440].includes(width)
                     && ["new", "pending", "provisional", "provisionalEvent", "existing", "agency"].includes(state)) {

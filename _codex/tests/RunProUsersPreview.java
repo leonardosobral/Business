@@ -150,7 +150,7 @@ public class RunProUsersPreview {
                 file(stage,"includes/backend/backend_login.cfm",LOGIN);
                 file(stage,base+"includes/backend.cfm",roles+DATA);
                 file(stage,base+"includes/perfil_publico.cfm","<p>Sem dados públicos.</p>");
-                file(stage,"includes/estrutura/header.cfm","<!--users-fixture-header-->");
+                file(stage,"includes/estrutura/header.cfm",version.equals("new") ? "<link rel=\"stylesheet\" href=\"/assets/css/runpro-main-width.css\"><!--users-fixture-header--><header class=\"business-shell-header\"><nav id=\"main-sidenav\"></nav></header>" : "<!--users-fixture-header-->");
                 for(String state:STATES){
                     engine.eval("<cfapplication name='runproUsers'><cfset state='"+state+"'/>"+
                         "<cfsavecontent variable='markup'><cfinclude template='/"+version+"/"+base+"index.cfm'/></cfsavecontent>"+
@@ -176,9 +176,11 @@ public class RunProUsersPreview {
                     <cfsavecontent variable="markup">
                     <!DOCTYPE html><html lang="pt-br"><cfinclude template="/new/includes/estrutura/head.cfm"/>
                     <body data-mdb-theme="dark" class="bg-dark-subtle">
-                      <main class="container-fluid px-4">
+                      <link rel="stylesheet" href="/assets/css/runpro-main-width.css">
+                      <header class="business-shell-header"><nav id="main-sidenav"></nav></header>
+                      <main><div class="runpro-main-content">
                         <cfinclude template="/new/ads/includes/workspace_admin_vouchers.cfm"/>
-                      </main>
+                      </div></main>
                     </body></html>
                     </cfsavecontent>
                     """);

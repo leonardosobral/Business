@@ -65,6 +65,9 @@
     ["administracao/teams/home", "h1", "administracao/teams/index.cfm"],
     ["administracao/usuarios/home", "h3", "administracao/usuarios/index.cfm"],
     ["administracao/vicky/home", "h1", "administracao/vicky/index.cfm"],
+    ["ads/gorunners/gestao_workspace", "h1", "administracao/gorunners/zonas.cfm"],
+    ["ads/gorunners/gestao_workspace", "h1", "ads/gorunners/gestao.cfm"],
+    ["ads/gorunners/pedido-piloto", "h1", "ads/gorunners/pedido-piloto.cfm"],
     ["ads/gorunners/demo", "header:has(h1),h1", "ads/gorunners/demo.cfm"],
     ["ads/gorunners/index", "header:has(h1),h1", "ads/gorunners/index.cfm"],
     ["ads/home", "h1", "ads/index.cfm"],
@@ -153,7 +156,7 @@
   "independent": [
     "estudo/anual/index.cfm"
   ],
-  "externalView": [
-    ["administracao/gorunners/zonas.cfm", "ads/gorunners/gestao_workspace.cfm"]
+  "sharedView": [
+    ["ads/gorunners/gestao_workspace.cfm", "ads/gorunners/zonas_no_jogo.cfm"]
   ]
 }

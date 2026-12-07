@@ -1,3 +1,4 @@
+const {readLayout, assertLayout} = require('./runpro-main-width/layout.cjs');
 // Run after RunProAccountPreview.java. Set ACCOUNT_BASELINE=1 to compare old and new rendered HTML.
 // ACCOUNT_FIXTURE=/tmp/runpro-account ACCOUNT_BASELINE=1 ACCOUNT_SCREENSHOTS=1 node --test _codex/tests/runpro-account.test.cjs
 const assert = require("node:assert/strict");
@@ -55,6 +56,7 @@ async function checkTab(page,index) {
 async function checkState(page,state,width) {
     const url = "http://localhost/current-" + state + ".html";
     await page.goto(url);
+    assertLayout(await page.evaluate(readLayout), state+" "+width);
     await page.evaluate(() => document.fonts.ready);
     const current = await page.evaluate(operations);
     if (process.env.ACCOUNT_BASELINE) {
@@ -140,7 +142,7 @@ test("RunPro direct account dashboard", {skip: !dir && "Set ACCOUNT_FIXTURE to t
     const {chromium} = require("playwright-core");
     const browser = await chromium.launch({channel:"chrome"});
     t.after(() => browser.close());
-    for (const [width,height] of [[320,568],[390,844],[768,1024],[1440,900]]) {
+    for (const [width,height] of [[320,568],[390,844],[768,1024],[1440,900],[2160,1000]]) {
         await t.test(width + " × " + height,async t => {
             const page = await browser.newPage({viewport:{width,height},locale:"pt-BR",
                 isMobile:width<=768,hasTouch:width<=768,reducedMotion:"reduce",serviceWorkers:"block"});

@@ -47,11 +47,11 @@ def prepare(web):
     for name, head in (("bi",INCLUDES[0]), ("stats",INCLUDES[1])):
         (web / f"{name}.cfm").write_text(f"""<!doctype html>
 <html data-mdb-theme="dark"><head><meta name="viewport" content="width=device-width, initial-scale=1">
-<cfinclude template="{head}"/></head><body><div class="container-fluid mt-3">
+<cfinclude template="{head}"/></head><body><main class="rp-bi-main px-3 mt-3">
 <div class="card bg-warning text-white py-2 px-3">2026</div>
 <label>Prova<input class="form-control" value="Maratona da Orla"></label>
 <div class="table-responsive"><table style="width:950px"><tr><td>Dados</td></tr></table></div>
-</div></body></html>""")
+</main></body></html>""")
 
 if __name__ == "__main__":
     with TemporaryDirectory() as folder:

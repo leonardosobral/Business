@@ -76,8 +76,10 @@ public class RunProPendingPreview {
             <link rel="stylesheet" href="/assets/css/cores_admin.css">
             <link rel="stylesheet" href="/assets/css/business-ui.css">
             <link rel="stylesheet" href="/assets/css/business-shell.css">
+            <link rel="stylesheet" href="/assets/css/runpro-main-width.css">
             </head><body class="bg-dark-subtle" data-mdb-theme="dark">
-            <main><div class="container"><div class="row g-3"><div class="col-12">
+            <header class="business-shell-header"><nav id="main-sidenav"></nav></header>
+            <main><div class="runpro-main-content"><div class="row g-3"><div class="col-12">
             """ + view + "</div></div></div></main></body></html>";
     }
 

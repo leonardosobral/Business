@@ -60,7 +60,10 @@ conversionUrl="/eventos/?id_evento=1&sessao=conversoes";conversionError="";conve
 <cfsavecontent variable="markup">
 <!DOCTYPE html><html lang="pt-br"><cfinclude template="/includes/estrutura/head.cfm"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
+<link rel="stylesheet" href="/assets/css/runpro-main-width.css">
 <link rel="stylesheet" href="/eventos/assets/events-workspace.css"/>
-<main class="events-page"><div class="container-fluid px-4"><cfinclude template="/eventos/home.cfm"/></div></main>
+<link rel="stylesheet" href="/assets/css/runpro-module-width.css">
+<header class="business-shell-header"><cfif state NEQ "delegated"><nav id="main-sidenav"></nav></cfif></header>
+<main class="events-page"><div class="runpro-main-content"><cfinclude template="/eventos/home.cfm"/></div></main>
 <script src="/assets/js/mdb.umd.min.js"></script></body></html>
 </cfsavecontent>

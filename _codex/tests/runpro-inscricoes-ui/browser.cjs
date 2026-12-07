@@ -1,3 +1,4 @@
+const { readLayout, assertLayout } = require('../runpro-main-width/layout.cjs');
 // node _codex/tests/runpro-inscricoes-ui/browser.cjs /tmp/insc-preview
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
@@ -18,6 +19,7 @@ async function serve(route){
 }
 async function test(page,state,width){
     await page.goto(base+'?state='+state);
+    assertLayout(await page.evaluate(readLayout), state+' '+width);
     const get=s=>page.locator(s);
     const fits=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), true);
     await fits();
@@ -40,7 +42,7 @@ async function test(page,state,width){
     assert.ok((await get('option:checked').textContent()).includes('Maratona'));
     const row=get('#ex1-pills-1 tr[data-insc-coupon]').first();
     const percent=i=>get('#ex1-pills-'+i+' td[data-label="Participação"]').first();
-    assert.equal(await row.evaluate(el=>getComputedStyle(el).display),width===1440?'table-row':'grid');
+    assert.equal(await row.evaluate(el=>getComputedStyle(el).display),width>=1440?'table-row':'grid');
     assert.equal(await percent(1).innerText(),'60,0%');
     assert.equal(await get('#ex1-pills-1 .rp-insc-edit').count(),state==='operatorEdit'?1:0);
     if(state==='admin' && [390,1440].includes(width))await page.screenshot({path:dir+'/'+width+'.png',fullPage:true});
@@ -63,7 +65,7 @@ async function test(page,state,width){
 (async()=>{
     const browser=await chromium.launch({channel:'chrome'});
     try{
-        for(const width of [320,390,768,1440]){
+        for(const width of [320,390,768,1440,2160]){
             const page=await browser.newPage({viewport:{width,height:860}});
             await page.route('**/*',serve);
             for(const state of states)await test(page,state,width);
@@ -74,6 +76,6 @@ async function test(page,state,width){
         await page.goto(base+'?state=account');
         assert.equal(await page.locator('.rp-insc-report:visible').count(),3);
         assert.ok(await page.getByRole('button',{name:'Consultar'}).isVisible());
-        console.log('PASS 28 states and no-script fallback');
+        console.log('PASS 35 states and no-script fallback');
     }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});

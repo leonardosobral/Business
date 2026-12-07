@@ -1,3 +1,4 @@
+const {readLayout, assertLayout} = require('./runpro-main-width/layout.cjs');
 // Generate users-test with RunProUsersPreview.java, then
 // USERS_FIXTURE=/tmp/users-test node --test _codex/tests/runpro-users.test.cjs
 // USERS_SHELL may point to an optional directory of RunProShellPreview output HTML.
@@ -28,7 +29,7 @@ async function serve(route){
             const source=fs.readFileSync(path.join(process.env.USERS_SHELL,shell+'.html'),'utf8');
             const start=source.indexOf('<link rel="stylesheet" href="/assets/css/business-shell.css');
             assert.ok(start>=0);
-            body=body.replace('<!--users-fixture-header-->',()=>source.slice(start,source.indexOf('<main ')));
+            body=body.replace(/<!--users-fixture-header-->(?:<header class="business-shell-header"><nav id="main-sidenav"><\/nav><\/header>)?/,()=>source.slice(start,source.indexOf('<main ')));
         }
         return route.fulfill({contentType:'text/html; charset=utf-8',body});
     }
@@ -353,6 +354,7 @@ async function check(p,state,width){
     };
     const url='http://localhost/administracao/contas/?fixture='+state;
     await p.goto(url);
+    assertLayout(await p.evaluate(readLayout), state+" "+width);
     await p.evaluate(()=>document.fonts.ready);
     if(detail)await p.locator('#accountDetailModal.show').waitFor();
     else if(width<1200 && process.env.USERS_SHELL) await p.locator('#main-navbar [data-mdb-target]').first().click({trial:true});
@@ -506,7 +508,7 @@ test('RunPro users and requests',{skip:!dir},async t=>{
         });
     }
     await comparator.close();
-    for(const width of [390,1440,320,768]){
+    for(const width of [390,1440,320,768,2160]){
         const p=await browser.newPage({viewport:{width,height:844},hasTouch:width<1000,reducedMotion:'reduce'});
         await p.route('**/*',serve);
         await p.addInitScript(()=>document.addEventListener('submit',e=>{

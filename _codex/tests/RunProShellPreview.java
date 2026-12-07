@@ -100,7 +100,7 @@ public class RunProShellPreview {
             <cfinclude template="includes/estrutura/head.cfm"/>
             <body data-mdb-theme="dark" class="bg-dark-subtle">
                 <cfinclude template="includes/estrutura/header.cfm"/>
-                <main style="margin-top:-55px"><div class="container"><h1>Eventos da conta</h1></div></main>
+                <main style="margin-top:-55px"><div class="runpro-main-content"><h1>Eventos da conta</h1></div></main>
                 <cfinclude template="includes/estrutura/footer.cfm"/>
             </body></html>
             """);
@@ -109,6 +109,9 @@ public class RunProShellPreview {
         try {
             Path dir=Path.of(args[0]).toAbsolutePath(), root=dir.resolve("fixture");
             Files.createDirectories(root);
+            Files.createDirectories(root.resolve("services"));
+            Files.writeString(root.resolve("services/BusinessAccountBranding.cfc"),
+                "component { function logos(ids){return {};} }");
             Files.copy(Path.of("services/BusinessAccountDelegation.cfc"),root.resolve("Service.cfc"),StandardCopyOption.REPLACE_EXISTING);
             System.setProperty("lucee.cli.contextRoot", root.toString());
             System.setProperty("lucee.base.dir", dir.resolve("engine").toString());

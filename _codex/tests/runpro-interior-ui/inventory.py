@@ -40,8 +40,9 @@ exempt = re.search(r'NOT listFindNoCase\("([^"]+)",\s*VARIABLES.template',shell,
 for view, selector, entry in inventory["shell"]:
     register(entry)
     s = source(entry)
-    start = s.index('estrutura/header.cfm')
-    assert '<main' in s[start:], entry
+    layout = s if 'estrutura/header.cfm' in s else source(view + '.cfm')
+    start = layout.index('estrutura/header.cfm')
+    assert '<main' in layout[start:], entry
     setting = re.search(r'<cfset\s+VARIABLES.template\s*=\s*([^>]+)>',s,re.I)
     values = re.findall(r"""['"](/[^'"]*)['"]""",setting[1])
     assert values and not set(values).intersection(exempt), entry
@@ -57,10 +58,10 @@ for entry, target in inventory["alias"]:
     register(entry)
     expected_url = "/" + target.removesuffix("index.cfm")
     assert expected_url in source(entry) or related(entry,target), (entry,target)
-for entry, target in inventory["externalView"]:
+for entry, target in inventory["sharedView"]:
     register(entry)
     assert related(entry,target), (entry,target)
-    print("View outside the local suite:", target)
+    assert any(related(route,entry) for _, _, route in inventory["shell"]), entry
 for directory in ROOT.iterdir():
     if not directory.is_dir() or directory.name.startswith('.') or directory.name in ignored:
         continue

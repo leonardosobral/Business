@@ -1,6 +1,7 @@
 // Run at the repo root with Playwright and Chrome:
 // node _codex/tests/runpro-interior-ui/browser.cjs [320 390 768 1440]
 const fs = require('node:fs');
+const {readLayout,assertLayout} = require('../runpro-main-width/layout.cjs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 const {chromium} = require('playwright');
@@ -97,7 +98,7 @@ async function fragment(page, file, selector, entry){
         if(!content.matches?.('main')){
             const source=base.querySelector('main');
             const main=source?.cloneNode(false)||doc.createElement('main');
-            if(source?.firstElementChild?.matches('.container,.container-fluid,.px-2')){
+            if(source?.firstElementChild?.matches('.runpro-main-content')){
                 const wrapper=source.firstElementChild.cloneNode(false);
                 main.appendChild(wrapper);
                 wrapper.appendChild(content);
@@ -115,7 +116,7 @@ async function fragment(page, file, selector, entry){
     if(file.includes('pesquisas'))links.push('/administracao/pesquisas/assets/pesquisas.css');
     return {content,styles,links};
 }
-const standard=['mdb.min','style','cores_admin','business-ui','business-shell','runpro-navbar','runpro-sidenav'];
+const standard=['mdb.min','style','cores_admin','business-ui','business-shell','runpro-navbar','runpro-sidenav','runpro-main-width','runpro-module-width'];
 function doc(fixture,enhance=true){
     const css=standard.map(f=>'/assets/css/'+f+'.css');
     const link=f=>'<link rel="stylesheet" href="'+f+'">';
@@ -123,7 +124,7 @@ function doc(fixture,enhance=true){
         +css.map(link).join('')+'</head><body data-mdb-theme="dark" class="bg-dark-subtle">'
         + (enhance ? link('/assets/css/runpro-stripes.css')+'<link class="rp-interior-style" rel="stylesheet" href="/assets/css/runpro-interior.css"><script defer src="/assets/js/runpro-interior.js"></script>' : '')
         +(fixture.links||[]).filter(f=>fs.existsSync('.'+f)).map(link).join('')+(fixture.styles||'')
-        +'<header class="business-shell-header"><a href="/menu">Menu</a></header>'+fixture.content+'</body></html>';
+        +'<header class="business-shell-header"><nav id="main-sidenav" aria-label="Menu principal"></nav><a href="/menu">Menu</a></header>'+fixture.content+'</body></html>';
 }
 const documents=new Map();
 const cache=new Map();
@@ -181,6 +182,11 @@ async function families(context,widths,js){
             for(const width of widths){
                 await page.setViewportSize({width,height:900});
                 const now=await snapshot(page);
+                if(phase==='current'){
+                    const layout=await page.evaluate(readLayout);
+                    try {assertLayout(layout,file+' '+width); }
+                    catch(e){ problems.push(e.message); }
+                }
                 if(phase==='base'){baseline[width]=now;continue;}
                 const prior=baseline[width], why=[file,width,js?'JS':'no JS'].join(' ');
                 try {
@@ -213,7 +219,7 @@ async function families(context,widths,js){
     await page.close();
     return problems;
 }
-const controls = `<main><div class="container-fluid px-4">
+const controls = `<main><div class="runpro-main-content">
 <div role="dialog" hidden><h1>Detalhes</h1></div>
 <header class="business-page-header">
 <h1>Relatórios da conta</h1>
@@ -298,7 +304,7 @@ async function keyboard(context,js){
     await page.close();
 }
 (async()=>{
-    const widths=process.argv.length>2?process.argv.slice(2).map(Number):[320,390,768,1440];
+    const widths=process.argv.length>2?process.argv.slice(2).map(Number):[320,390,768,1440,2160];
     const browser=await chromium.launch({channel:'chrome'});
     try{
         let failed=false;
