@@ -1,0 +1,66 @@
+<cfscript>
+setLocale("pt_BR");
+template="/eventos/";
+adminIsAdmin=left(state,6)=="global";
+adminRestrictByConta=!adminIsAdmin;
+businessEffectiveIsAdmin=adminIsAdmin;
+businessPendingWorkspace=false;
+adminEventosContaIds="1,2";
+structDelete(request,"businessAccessContext");
+if(state=="delegated") request.businessAccessContext={accessMode:"DELEGATED",accountId:12};
+eventDelegationActive=function(){return state=="delegated";};
+businessAccountContextCsrf="fixture&token";
+longLabel=repeatString("Organização",14) & '<script>unexpected()</script>';
+accountName=state=="longName" ? longLabel : "Maratona das Pontes";
+businessActiveAccountName=adminIsAdmin ? "" : accountName;
+mockUrl={regiao:"",estado:"",cidade:"",preset:"",periodo:adminIsAdmin ? "2026" : "",mostrar:"",
+         agregador_tag:"",id_agrega_evento:"",evento_referencia:"",id_conta_solicitacao:"",solicitacao:""};
+qEstados=queryNew("estado","varchar",[{estado:"RJ"},{estado:"SC"}]);
+qEventos=queryNew("data_inicial,data_final,estado,cidade,endereco,descricao,categorias,url_inscricao,id_evento,nome_evento,tag,total");
+rowCount=2;
+for(i=1;i<=rowCount;i++){
+    queryAddRow(qEventos,{data_inicial:createDate(2026,11,9),data_final:createDate(2026,11,10),estado:"SC",cidade:"São José",endereco:"Av. Brasil",
+        descricao:i==2 ? "" : "Corrida",categorias:"5 km, 10 km, 21 km",url_inscricao:i==2 ? (listFind("owner,global",state) ? "" : "javascript:unexpected()") : "https://example.test/inscricoes",
+        id_evento:i,nome_evento:state=="longName" ? longLabel : ("Circuito da Orla " & i),tag:"circuito-da-orla-" & i,total:i==2 ? 0 : 1293});
+}
+eventoSolicitacaoNoticeMessage="";
+eventoSolicitacaoErrorMessage="";
+eventoSolicitacaoCanReview=adminIsAdmin;
+eventoSolicitacaoCanRequest=!adminIsAdmin && state!="delegated";
+eventoSolicitacaoTablesReady=true;
+eventoSolicitacaoSelectedAccountId=12;
+eventoSolicitacaoReferencia="";
+qEventoSolicitacaoContas=queryNew("id_conta,nome_conta");
+if(eventoSolicitacaoCanRequest) queryAddRow(qEventoSolicitacaoContas,{id_conta:12,nome_conta:accountName});
+qEventoSolicitacaoBusca=queryNew("id_evento,nome_evento,cidade,estado,tag,data_inicial,data_final,status_vinculo,status_solicitacao,previous_request");
+qEventoMinhasSolicitacoes=queryNew("nome_conta,nome_evento,cidade,estado,tag,data_criacao,status");
+eventoMinhasSolicitacoesPendentes=state=="longName" ? 1 : 0;
+eventoMinhasSolicitacoesHistorico=state=="longName" ? 1 : 0;
+for(i=1;i<=eventoMinhasSolicitacoesPendentes+eventoMinhasSolicitacoesHistorico;i++)
+    queryAddRow(qEventoMinhasSolicitacoes,{nome_conta:accountName,nome_evento:"Prova da Orla",cidade:"São José",estado:"SC",tag:"prova-da-orla",data_criacao:createDate(2026,11,9),status:i==1 ? "PENDENTE" : "NEGADO"});
+qEventoSolicitacoesPendentes=queryNew("id_solicitacao,nome_conta,nome_evento,cidade,estado,tag,usuario_solicitante,email_solicitante,url_informada,request_version,link_version");
+if(state=="global") queryAddRow(qEventoSolicitacoesPendentes,{id_solicitacao:81,nome_conta:accountName,nome_evento:"Prova da Orla",cidade:"São José",estado:"SC",tag:"prova-da-orla",usuario_solicitante:"Pessoa de teste",email_solicitante:"orcamento@example.test",url_informada:"prova-da-orla",request_version:"91",link_version:"0"});
+
+qEvento=queryNew("ativo,categorias,cidade,cod_cidade,coordenadas,data_final,data_inicial,descricao,descricao_original,destaque,endereco,estado,homologado,id_agrega_evento,id_evento,id_tema,id_tenis,info_duplicado,inscricao_disponibilidade,localizacoes,nome_evento,obs_homologacao,obs_resultado,organizador,pais,ranking,resumo,status_evento,tag,tipo_corrida,url_hotsite,url_imagem,url_imagem_listagem,url_inscricao,url_resultado,url_wiclax,urls_inscricao_adicionais");
+mockUrl.id_evento = state EQ "globalNew" ? 0 : 1;
+mockUrl.busca="Corrida & outra";
+mockUrl.sessao = state=="globalConversion" ? "conversoes" : (state=="owner" ? "fornecedores" : "dados");
+if(state=="delegated") request.businessAccessContext.capabilities=[];
+if(state!="globalNew") {
+ queryAddRow(qEvento,{id_evento:1, nome_evento:state=="longName" ? longLabel : "Circuito da Orla", cidade:"São José", estado:"SC", cod_cidade:"1", pais:"BR", tag:"circuito", url_inscricao:"https://example.test/evento", tipo_corrida:"rua",data_inicial:"2026-12-01",data_final:"2026-12-01"});
+}
+modalidades=queryNew("data_percurso,hora_largada,id_evento_percurso,percurso_evento,tipo_corrida,unidade_de_medida");
+queryAddRow(modalidades,{percurso_evento:10,unidade_de_medida:"KM",id_evento_percurso:30,tipo_corrida:"rua"});
+qAgrega=queryNew('id');qTema=queryNew("id");
+eventoApiTokenParam="";
+inscricaoSaved=false;inscricaoError="";
+factReviewError="";factReviewRevoked=false;factReviewSaved=false;factReviewPublication="";
+conversionUrl="/eventos/?id_evento=1&sessao=conversoes";conversionError="";conversionPlatforms={ticketSports:false,movNow:false};
+</cfscript>
+<cfsavecontent variable="markup">
+<!DOCTYPE html><html lang="pt-br"><cfinclude template="/includes/estrutura/head.cfm"/>
+<body data-mdb-theme="dark" class="bg-dark-subtle">
+<link rel="stylesheet" href="/eventos/assets/events-workspace.css"/>
+<main class="events-page"><div class="container-fluid px-4"><cfinclude template="/eventos/home.cfm"/></div></main>
+<script src="/assets/js/mdb.umd.min.js"></script></body></html>
+</cfsavecontent>
