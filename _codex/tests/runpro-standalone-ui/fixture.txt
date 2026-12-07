@@ -1,0 +1,30 @@
+<cfscript>
+request=structNew();
+longName="Maratona internacional " & repeatString("Jardim",18);
+inviteCsrf='test';
+inviteMessage=state=='denied' ? 'Este convite não está mais disponível.' : '';
+inviteHttpStatus=state=='denied' ? 410 : 200;
+inviteProjection={type:'TITULAR',clientAccountName:longName,clientAccountId:1,managerAccountName:'Time',clientAccountStatus:'PENDENTE',capabilities:['events.links.request'],expiresAt:createDate(2026,12,5),version:1};
+inviteReturn={pendingToken:function(s){return 'test';}};
+supportError="";supportToken="token";supportActive=state=="active";supportTarget={name:longName,id:1,email:'membro@example.test'};
+if(supportActive) request.businessSupportContext={ended:false,identity:supportTarget,expiresAt:createDate(2026,12,5),stopToken:"test"};
+saudeSchemaReady=true;saudeIsMedical=false;saudeCsrfToken="abc";saudeRefreshSeconds=30;saudeSelectedCourseLabel="10km";saudeCanOperate=true;pageDistance=10;
+qSaudeEvento=queryNew("id_evento,nome_evento,nome_operacao,diretor_medico,local_atendimento,instrucoes");
+if (state!="unavailable")queryAddRow(qSaudeEvento,{id_evento:1,nome_evento:longName,nome_operacao:'Teste',diretor_medico:'',local_atendimento:'',instrucoes:''});
+qSaudeEventos=duplicate(qSaudeEvento);
+if(state=='live')queryAddRow(qSaudeEventos,{id_evento:2,nome_evento:longName & 'B'});
+qSaudePercursos=queryNew("percurso_evento,unidade_de_medida","",[{percurso_evento:10,unidade_de_medida:'km'}]);
+saudeAccessError="";saudeRequestedEventId=1;saudeAccessRequestAllowed=true;saudeAccessSchemaReady=true;saudeReturnUrl='/saude-eventos/central/';
+qSaudeAccessRequester={email:'membro@example.test'};
+qSaudeAccessEventAccounts=queryNew("id_conta,nome_conta,nome_evento,data_inicial,cidade,estado");
+for(i=1;i<=2;i++)queryAddRow(qSaudeAccessEventAccounts,{id_conta:i,nome_conta:longName & i,nome_evento:longName,data_inicial:createDate(2026,12,5),cidade:'Canoas',estado:'RS'});
+qSaudeAccessPending=queryNew('id');
+if(state=='waiting'){
+    qSaudeAccessPending=queryNew("id_solicitacao,nome_conta,data_criacao","",[{id_solicitacao:1,nome_conta:longName,data_criacao:createDate(2026,12,5)}]);
+    saudeAccessCreated=false;
+}
+teamTitle="Teams";teamUser={id:1};teamCsrf="test";teamError="";teamSuccess="";teamReady=true;inviteToken="test";
+files={bi:'bi.cfm',invitation:'teams/convites/index.cfm',waiting:'saude-eventos/central/access-request.cfm',active:'suporte/acesso/index.cfm',invite:'convites/home.cfm',denied:'convites/home.cfm',support:'suporte/acesso/index.cfm',access:'saude-eventos/central/access-request.cfm',team:'team.cfm',stats:'stats.cfm'};
+target=(files[state] ?: 'saude-eventos/central/index.cfm');
+</cfscript>
+<cfsavecontent variable="markup"><cfinclude template="/#target#"></cfsavecontent>
