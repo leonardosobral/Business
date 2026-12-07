@@ -34,6 +34,9 @@
 .cadastro-step.is-current, .cadastro-step.is-done span { color: var(--yellow); }
 .cadastro-step.is-current span { color: var(--ink); background: var(--yellow); font-weight: 800; }
 .cadastro-panel {
+    width: 100%;
+    max-width: 52rem;
+    justify-self: center;
     padding: clamp(28px,3.5vw,52px);
     background: #191919;
     border: 1px solid #525252;
@@ -117,7 +120,7 @@
     .site-header .cadastro-nav a { padding: 8px 15px; }
     .site-header .cadastro-nav .login-button { display: flex; border-color: var(--yellow); }
     .site-header .cadastro-nav .cadastro-back { border: 0; }
-    .cadastro-layout { grid-template-columns: minmax(0,1fr); max-width: 620px; gap: 28px; padding-block: 38px; }
+    .cadastro-layout { grid-template-columns: minmax(0,1fr); gap: 28px; padding-block: 38px; }
     .has-form .cadastro-intro { position: static; }
     .cadastro-intro h1 { font-size: clamp(2.2rem,7vw,3.5rem); text-wrap: initial; }
     .cadastro-intro h1 em { display: inline; white-space: nowrap; }

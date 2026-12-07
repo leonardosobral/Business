@@ -114,7 +114,7 @@
 
     <cfelse>
 
-        <div class="container-fluid mt-3">
+        <main class="rp-bi-main px-3 mt-3">
 
 
             <!--- HEADER --->
@@ -127,7 +127,7 @@
             <cfinclude template="backend_treinao.cfm"/>
             <cfinclude template="treinao.cfm"/>
 
-        </div>
+        </main>
 
     </cfif>
 

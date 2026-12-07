@@ -31,7 +31,7 @@
 
     <cfelse>
 
-        <div class="container-fluid mt-3">
+        <main class="rp-bi-main px-3 mt-3">
 
 
             <!--- HEADER --->
@@ -626,7 +626,7 @@
 
             </div>
 
-        </div>
+        </main>
 
     </cfif>
 

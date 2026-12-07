@@ -101,9 +101,9 @@
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="/assets/css/business-ui.css"/>
-    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261206-3"/>
-    <link rel="stylesheet" href="/assets/css/runpro-registration.css?v=20261206"/>
-    <link rel="stylesheet" href="/assets/css/runpro-status.css?v=20261206"/>
+    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261207-1"/>
+    <link rel="stylesheet" href="/assets/css/runpro-registration.css?v=20261207-1"/>
+    <link rel="stylesheet" href="/assets/css/runpro-status.css?v=20261207-1"/>
 </head>
 <body class="runpro-registration-body">
     <a href="#solicitacao" class="skip-link">Ir para a solicitação</a>

@@ -44,7 +44,7 @@ button { border: 0; padding: 0; background: none; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; }
 [hidden] { display: none !important; }
 img, svg { display: block; max-width: 100%; }
-.container { width: min(90%, 1280px); margin-inline: auto; }
+.container { width: calc(100% - 2 * clamp(18px, 4vw, 48px)); margin-inline: auto; }
 .skip-link { position: fixed; z-index: 20; top: -100px; background: #fff; padding: 12px; color: #111; }
 .skip-link:focus { top: 5px; }
 .site-header {
@@ -213,7 +213,7 @@ body.modal-open { overflow: hidden; }
     .site-header nav.is-open { display: block; }
     .site-header nav a { display: block; padding: 14px 5%; border-top: 1px solid var(--line); }
     .hero-grid, .profile, .faq-grid { grid-template-columns: minmax(0,1fr); gap: 36px; }
-    .hero-grid { padding-block: 46px; max-width: 620px; }
+    .hero-grid { padding-block: 46px; }
     .hero::before { mask-image: linear-gradient(transparent 24%,black); }
     h1 { font-size: clamp(2.5rem,12vw,5.5rem); }
     .screen { justify-self: start; }

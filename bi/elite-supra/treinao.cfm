@@ -282,7 +282,7 @@
                             <div class="col-2">Provas que fará</div><div class="col-4">#dados.provas#</div>
                             <div class="col-2">Inscrito Desafio</div><div class="col-4">#qStatsEvento.data_inscricao#</div>
                         </div>
-                        <footer class="container-fluid text-center text-lg-start">
+                        <footer class="px-3 text-center text-lg-start">
                             <div id="sticky-stop" class="row my-3">
                                 <div class="col-lg-6 text-center text-lg-start"><img src="/assets/rh_grafite.png" class="w-100px" alt="Logo do RunnerHub"></div>
                                 <div class="col-lg-6 small text-center text-lg-end">

@@ -4,7 +4,7 @@
 <cfelse>
     <cfset VARIABLES.footer_logo = "333333"/>
 </cfif>
-<footer class="container-fluid text-center text-lg-start d-print-none">
+<footer class="px-3 text-center text-lg-start d-print-none">
     <div id="sticky-stop" class="row my-3">
         <div class="col-lg-6 text-center text-lg-start">
             <a href="https://runnerhub.run/" target="_blank">

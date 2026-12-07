@@ -37,7 +37,7 @@
     margin: 0;
     padding: clamp(12px, 4vh, 44px) 12px;
 }
-.rp-access main {
+.rp-access-card {
     --inset: clamp(16px, 4vw, 28px);
     margin: auto;
     max-width: 42rem;
@@ -96,6 +96,7 @@
     min-height: 44px;
     font-weight: 700;
 }
+.saude-app .saude-main, [data-teams-theme="business"] .teams-shell { width: 100%; max-width: none; box-sizing: border-box; }
 [data-teams-theme="business"] .teams-skip { color: #111; }
 [data-teams-theme="business"] :is(.teams-panel, .teams-stat) {
     background: var(--business-field);

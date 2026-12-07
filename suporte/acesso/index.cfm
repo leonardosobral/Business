@@ -28,8 +28,8 @@ catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente 
 </cfscript>
 <!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acesso de suporte | RunPro</title>
 <link rel="stylesheet" href="/assets/css/business-ui.css?v=rr-neutral-20261026">
-<link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261206-1">
-</head><body class="rp-access"><main>
+<link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261207-1">
+</head><body class="rp-access"><main><div class="rp-access-card">
 <header class="rp-access-intro runpro-stripes">
     <a href="/" aria-label="Início do RunPro"><img src="/lib/images/runpro.svg" alt="RunPro" width="116" height="34"></a>
     <h1>Acesso de suporte</h1>
@@ -44,4 +44,4 @@ catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente 
 <form method="post" action="/suporte/acesso/"><input type="hidden" name="action" value="start"><input type="hidden" name="csrf" value="#encodeForHTMLAttribute(supportToken)#"><input type="hidden" name="user_id" value="#supportTarget.id#">
 <label><input type="checkbox" name="confirmed" value="1" required>Confirmo o acesso de suporte a este usuário.</label><button type="submit">Entrar como #encodeForHTML(supportTarget.name)#</button></form>
 <p><a href="/administracao/usuarios/?user_id=#supportTarget.id#">Cancelar e voltar</a></p>
-</cfoutput></cfif></div></main><cfinclude template="../../includes/estrutura/business_support_banner.cfm"></body></html>
+</cfoutput></cfif></div></div></main><cfinclude template="../../includes/estrutura/business_support_banner.cfm"></body></html>

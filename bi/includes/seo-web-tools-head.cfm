@@ -15,4 +15,4 @@
 
 <!--- GOOGLE --->
 <meta name="google-signin-client_id" content="921450846888-qa9a1alk06v6i0ao4jbiihdfrn8j7528.apps.googleusercontent.com">
-<link rel="stylesheet" data-rp-bi media="screen" href="/assets/css/runpro-standalone.css?v=20261206-1">
+<link rel="stylesheet" data-rp-bi media="screen" href="/assets/css/runpro-standalone.css?v=20261207-1">

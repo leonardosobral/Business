@@ -28,7 +28,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Escolher conta · RunPro</title>
     <link rel="stylesheet" href="/assets/css/business-ui.css">
-    <link rel="stylesheet" href="/assets/css/runpro-account-picker.css?v=20261206-3">
+    <link rel="stylesheet" href="/assets/css/runpro-account-picker.css?v=20261207-1">
     <script src="/assets/js/runpro-account-picker.js?v=20261206" defer></script>
     </head>
     <body class="runpro-picker-page">

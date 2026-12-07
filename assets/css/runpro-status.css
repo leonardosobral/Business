@@ -1,4 +1,4 @@
-.pending-status-workspace { flex: 1; max-width: 1120px; padding-block: clamp(22px,3vw,42px); }
+.pending-status-workspace { flex: 1; padding-block: clamp(22px,3vw,42px); }
 .business-pending-page .actions { margin-top: 32px; }
 .business-pending-card { text-align: left; }
 .business-pending-detail {

@@ -2,8 +2,8 @@
 <!doctype html>
 <html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite de acesso | RunPro</title>
 <link rel="stylesheet" href="/assets/css/business-ui.css?v=rr-neutral-20261026">
-<link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261206-1">
-</head><body class="rp-access"><main>
+<link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261207-1">
+</head><body class="rp-access"><main><div class="rp-access-card">
 <header class="rp-access-intro runpro-stripes">
     <a href="/" aria-label="Início do RunPro"><img src="/lib/images/runpro.svg" alt="RunPro" width="116" height="34"></a>
     <h1>Convite de acesso</h1>
@@ -29,4 +29,4 @@
     </form>
 </cfif>
 <p><a href="/">Voltar ao início</a></p>
-</div></main></body></html>
+</div></div></main></body></html>
