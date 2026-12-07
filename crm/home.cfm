@@ -126,6 +126,26 @@
   }
 </style>
 
+<div class="rp-interior-heading runpro-stripes d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
+  <div>
+    <h1 class="rp-interior-title mb-1">CRM de inscritos</h1>
+    <p class="text-muted mb-0">Leads importados de APIs e arquivos de organizadores, agrupados por versões do mesmo evento.</p>
+  </div>
+  <div class="text-lg-end">
+    <cfif VARIABLES.crmTablesReady AND VARIABLES.crmEffectiveIsAdmin AND NOT VARIABLES.crmInImportPreview>
+      <form method="post" action="./" class="d-flex flex-column flex-sm-row gap-2 justify-content-lg-end">
+        <input type="hidden" name="acao" value="sync_ticketsports"/>
+        <input type="hidden" name="cod_evento" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.crmCodEvento)#</cfoutput>"/>
+        <button class="btn btn-sm btn-outline-warning" type="submit">
+          Sincronizar TicketSports<cfoutput><cfif len(VARIABLES.crmCodEvento)> #encodeForHTML(VARIABLES.crmCodEvento)#</cfif></cfoutput>
+        </button>
+      </form>
+    <cfelse>
+      <span class="badge badge-primary">Importador CRM</span>
+    </cfif>
+  </div>
+</div>
+
 <cfif NOT VARIABLES.crmInImportPreview>
 <section class="mb-4">
   <div class="row gx-xl-3">
@@ -170,26 +190,6 @@
     <div class="col-lg-12 mb-4 mb-lg-0 h-100">
       <div class="card shadow-0">
         <div class="card-body">
-
-          <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
-            <div>
-              <h3 class="mb-1">CRM de inscritos</h3>
-              <p class="text-muted mb-0">Leads importados de APIs e arquivos de organizadores, agrupados por versões do mesmo evento.</p>
-            </div>
-            <div class="text-lg-end">
-              <cfif VARIABLES.crmTablesReady AND VARIABLES.crmEffectiveIsAdmin AND NOT VARIABLES.crmInImportPreview>
-                <form method="post" action="./" class="d-flex flex-column flex-sm-row gap-2 justify-content-lg-end">
-                  <input type="hidden" name="acao" value="sync_ticketsports"/>
-                  <input type="hidden" name="cod_evento" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.crmCodEvento)#</cfoutput>"/>
-                  <button class="btn btn-sm btn-outline-warning" type="submit">
-                    Sincronizar TicketSports<cfoutput><cfif len(VARIABLES.crmCodEvento)> #encodeForHTML(VARIABLES.crmCodEvento)#</cfif></cfoutput>
-                  </button>
-                </form>
-              <cfelse>
-                <span class="badge badge-primary">Importador CRM</span>
-              </cfif>
-            </div>
-          </div>
 
           <cfif NOT VARIABLES.crmTablesReady>
             <div class="alert alert-warning mb-4">

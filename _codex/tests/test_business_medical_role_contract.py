@@ -1,4 +1,5 @@
 from pathlib import Path
+import re
 import unittest
 
 
@@ -19,8 +20,19 @@ class BusinessMedicalRoleContract(unittest.TestCase):
         self.assertIn('MEDICO = "Médico"', backend)
         self.assertIn('VISUALIZADOR = "Auditor"', backend)
         self.assertIn('OWNER = "Dono"', backend)
-        self.assertIn('option value="MEDICO"', page)
-        self.assertIn("accountUserPapelLabels[accountPapelOption]", page)
+        # Account roles are rendered from the permitted list. Voucher redemption
+        # has its own role selector and cannot grant medical access.
+        self.assertIn("accountUserAssignablePapelList = VARIABLES.accountUserPapelList", backend)
+        self.assertIn('accountUserAssignablePapelList = "ADMIN,OPERADOR,MEDICO,VISUALIZADOR"', backend)
+        selectors = re.findall(r'<select\b[^>]*name="papel"[^>]*>(.*?)</select>', page, re.S)
+        self.assertEqual(len(selectors), 3)  # invite, link, edit
+        for selector in selectors:
+            self.assertIn('list="#VARIABLES.accountUserAssignablePapelList#"', selector)
+            self.assertIn('option value="#accountPapelOption#"', selector)
+            self.assertIn("accountUserPapelLabels[accountPapelOption]", selector)
+        voucher = re.search(r'<select\b[^>]*name="papel_resgate"[^>]*>(.*?)</select>', page, re.S)
+        self.assertIsNotNone(voucher)
+        self.assertNotIn('value="MEDICO"', voucher.group(1))
 
     def test_medical_accounts_are_restricted_to_health_routes(self):
         context = (ROOT / "includes/backend/business_account_context.cfm").read_text(encoding="utf-8")

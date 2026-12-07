@@ -1,4 +1,11 @@
-<div class="row g-3">
+<header class="rp-interior-heading runpro-stripes">
+    <h1 class="rp-interior-title">Painéis de dados</h1>
+    <p class="mb-0 text-muted">Escolha um dos painéis disponíveis para a sua conta.</p>
+</header>
+<cfif NOT qPermissoes.recordcount>
+    <p class="alert alert-secondary">Nenhum painel disponível para esta conta.</p>
+</cfif>
+<div class="rp-bi-directory row g-3">
 
     <cfoutput query="qPermissoes" group="tipo">
 

@@ -5,6 +5,7 @@
     position: relative;
     isolation: isolate;
 }
+.rp-interior-heading.runpro-stripes::before,
 .runpro-stripes::before,
 .hero:where(#inicio, .cadastro-main, .delegated-context)::after,
 .business-account-dashboard .account-hero::before,

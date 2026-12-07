@@ -31,11 +31,14 @@
             OR len(URL.regiao) OR len(URL.estado) OR len(URL.cidade) OR len(URL.preset)) ? "participantes" : "resumo"/>
     </cfif>
 
-    <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Painel do Desafio Foco">
+    <header class="rp-interior-heading runpro-stripes d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <h1 class="rp-interior-title mb-0">Desafio Foco Radical</h1>
+    <nav class="d-flex flex-wrap gap-2" aria-label="Painel do Desafio Foco">
         <a class="btn btn-sm <cfif URL.tela EQ 'resumo'>btn-warning<cfelse>btn-outline-secondary</cfif>" href="/desafios/foco/?tela=resumo"<cfif URL.tela EQ 'resumo'> aria-current="page"</cfif>>Resumo</a>
         <a class="btn btn-sm <cfif URL.tela EQ 'participantes'>btn-warning<cfelse>btn-outline-secondary</cfif>" href="/desafios/foco/?tela=participantes"<cfif URL.tela EQ 'participantes'> aria-current="page"</cfif>>Atletas</a>
         <a class="btn btn-sm <cfif URL.tela EQ 'pontos'>btn-warning<cfelse>btn-outline-secondary</cfif>" href="/desafios/foco/?tela=pontos"<cfif URL.tela EQ 'pontos'> aria-current="page"</cfif>>Pontos</a>
     </nav>
+    </header>
 </cfif>
 
 <cfif VARIABLES.challengeIsFoco AND URL.tela EQ "pontos">
@@ -94,6 +97,23 @@
     <cfinclude template="includes/brasil_gigante_panel.cfm"/>
 <cfelse>
 
+
+<cfif NOT VARIABLES.challengeIsFoco>
+    <cfset VARIABLES.rpChallengeTitle = "Desafios"/>
+    <cfif URL.desafio EQ "todosantodia">
+        <cfset VARIABLES.rpChallengeTitle = "Todo Santo Dia 2026"/>
+    <cfelseif structKeyExists(VARIABLES, "qDesafiosBusinessAtivos")>
+        <cfloop query="qDesafiosBusinessAtivos">
+            <cfif qDesafiosBusinessAtivos.tag EQ URL.desafio>
+                <cfset VARIABLES.rpChallengeTitle = qDesafiosBusinessAtivos.titulo/>
+                <cfbreak/>
+            </cfif>
+        </cfloop>
+    </cfif>
+    <header class="rp-interior-heading runpro-stripes">
+        <h1 class="rp-interior-title mb-0"><cfoutput>#encodeForHTML(VARIABLES.rpChallengeTitle)#</cfoutput></h1>
+    </header>
+</cfif>
 
 <!--- WIDGETS TEMPORAIS --->
 

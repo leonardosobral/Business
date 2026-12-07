@@ -2,7 +2,15 @@
 
 <cfinclude template="includes/backend.cfm"/>
 
-<!--- WIDGETS --->
+<header class="rp-interior-heading runpro-stripes d-flex flex-wrap gap-3 justify-content-between align-items-center">
+  <h1 class="rp-interior-title mb-0">Histórico de notificações</h1>
+<nav aria-label="Áreas de notificações" class="d-flex flex-wrap gap-2">
+  <a class="btn btn-warning <cfif VARIABLES.template EQ "/notificacoes/">active</cfif>" href="/notificacoes/">Histórico</a>
+  <a class="btn btn-outline-secondary <cfif VARIABLES.template EQ "/notificacoes/templates/">active</cfif>" href="/notificacoes/templates/">Templates</a>
+  <a class="btn btn-outline-secondary <cfif VARIABLES.template EQ "/notificacoes/envio/">active</cfif>" href="/notificacoes/envio/">Envio</a>
+</nav>
+
+</header>
 
 <nav class="nav nav-pills flex-wrap gap-2 mb-3" aria-label="Público das notificações">
   <cfoutput><cfloop list="usuarios,admins,todos" item="notificaAudienceTab">
@@ -19,7 +27,7 @@
   “Lidas” significa leitura registrada, não entrega de push nem clique comprovado.
 </p>
 
-<section class="mb-4">
+<section class="rp-history-counts mb-4">
 
   <div class="row gx-xl-3">
 
@@ -98,23 +106,6 @@
       <div class="card shadow-0">
 
         <div class="card-body">
-
-          <div class="d-flex flex-wrap gap-2 mb-4">
-            <a class="btn btn-warning <cfif VARIABLES.template EQ "/notificacoes/">active</cfif>" href="/notificacoes/">Histórico de Notificações</a>
-            <a class="btn btn-outline-secondary <cfif VARIABLES.template EQ "/notificacoes/templates/">active</cfif>" href="/notificacoes/templates/">Templates</a>
-            <a class="btn btn-outline-secondary <cfif VARIABLES.template EQ "/notificacoes/envio/">active</cfif>" href="/notificacoes/envio/">Envio</a>
-          </div>
-
-          <div class="row">
-            <div class="col">
-                <h3>Histórico de Notificações</h3>
-            </div>
-            <div class="col text-end">
-                <!---a href="fila.cfm" target="_blank"><button class="btn btn-outline-danger">Enviar Fila</button></a--->
-            </div>
-          </div>
-
-          <hr/>
 
           <form method="get" action="./" class="mb-4">
             <input type="hidden" name="pagina" value="1"/>

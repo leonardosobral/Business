@@ -1,0 +1,213 @@
+@font-face {
+    font-family: RunProDisplay;
+    src: url("../fonts/runpro-public/display.woff2") format("woff2");
+    font-weight: 800;
+    font-display: swap;
+}
+/* The shell already loads RunProBody. These rules never target the menu,
+   generated PDFs, print layouts, stand-alone apps or the public site. */
+@media screen {
+    .rp-interior-style ~ main {
+        --rp-gutter: clamp(12px, 1.8vw, 24px);
+        --rp-inset: clamp(14px, 1.6vw, 22px);
+        --rp-radius: 8px;
+        --rp-line: var(--business-ui-border-strong);
+        --rp-gold: var(--business-accent);
+        --rp-ink: var(--business-field);
+        font-family: RunProBody, Arial, sans-serif;
+        padding-bottom: 1.5rem;
+        min-width: 0;
+    }
+    .rp-interior-style ~ main > :is(.container,.container-fluid) {
+        padding-inline: var(--rp-gutter) !important;
+        min-width: 0;
+    }
+    main.rp-interior :where(.row > *, .card-body, .business-panel, .tab-content, .tab-pane, .nav-item) {
+        min-width: 0;
+    }
+    .rp-skip {
+        position: fixed;
+        z-index: 1100;
+        top: 8px;
+        left: 8px;
+        transform: translateY(-150%);
+        background: var(--business-accent);
+        color: #111;
+        border: 2px solid #111;
+        border-radius: 6px;
+        font: 700 1rem RunProBody, sans-serif;
+        padding: .75rem 1rem;
+    }
+    .rp-skip:focus { transform: none; }
+    .rp-interior-style ~ main :where([id], a, input, button, select, textarea, summary, [tabindex]) {
+        scroll-margin-top: calc(var(--business-navbar-height, 64px) + 16px);
+    }
+    .rp-interior-style ~ main :focus-visible, .rp-skip:focus-visible {
+        outline: 3px solid var(--business-accent) !important;
+        outline-offset: 2px;
+    }
+    .rp-interior-style ~ main .rp-interior-heading {
+        background: linear-gradient(110deg, #101010 50%, #211d14);
+        border: 1px solid var(--rp-line);
+        border-radius: var(--rp-radius);
+        padding: var(--rp-inset) !important;
+        margin-bottom: 1rem !important;
+        color: #fff;
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        box-shadow: none;
+    }
+    .rp-interior-heading.runpro-stripes::before { opacity: .11; border-radius: inherit; }
+    main.rp-interior .rp-interior-heading > * { min-width: 0; max-width: 100%; }
+    main.rp-interior .geo-hero.rp-interior-heading > .card-body { padding: 0; }
+    main.rp-interior .rp-interior-heading:has(.dropdown-menu.show) { z-index: 20; overflow: visible; }
+    .rp-interior-style ~ main .rp-interior-title {
+        font: 800 clamp(1.8rem, 2.65vw, 2.55rem)/1.1 RunProDisplay, Arial, sans-serif;
+        text-transform: uppercase;
+        letter-spacing: normal;
+        color: #fff;
+        overflow-wrap: anywhere;
+    }
+    .rp-interior-title :is(.badge,small) {
+        font: 700 .82rem/1.35 RunProBody, sans-serif;
+        vertical-align: middle;
+    }
+    main.rp-interior .rp-interior-heading p { max-width: 78ch; line-height: 1.5; }
+    main.rp-interior .rp-interior-heading :is(.text-muted,.text-body-secondary) { color: #d2d2d2 !important; }
+    main.rp-interior .rp-interior-heading :is(.business-label,.ads-v1-eyebrow,.ou-eyebrow,.admin-suite-eyebrow) {
+        color: var(--rp-gold);
+        font-size: .76rem;
+        font-weight: 800;
+        letter-spacing: .06em;
+    }
+    main.rp-interior .card.shadow-0:not([class*="bg-"],[style*="background"]) {
+        --mdb-card-bg: var(--rp-ink);
+        border: 1px solid var(--business-ui-border);
+        border-radius: var(--rp-radius);
+    }
+    main.rp-interior .card:has(> .card-body > .rp-interior-heading) {
+        background: transparent;
+        border-color: transparent;
+    }
+    main.rp-interior .card-body:has(> .rp-interior-heading) { padding: 0; }
+    main.rp-interior :is(.business-panel,.business-kpi,.cm-card,.ca-card,.ou-panel,.ou-card,.agenda-panel,.banner-panel,.banner-kpi,.audience-panel,.ei-panel,.ei-kpi,.cp-panel,.yt-panel,.research-admin-panel,.status-card,.study-card,.user-manager-panel,.sd-card,.config-form-card,.content-panel,.saude-config-card) {
+        min-width: 0;
+        border-radius: var(--rp-radius);
+        background-color: var(--rp-ink);
+    }
+    main.rp-interior :is(.business-kpi,.banner-kpi,.ei-kpi,.status-kpi,.ou-value,.helpdesk-stat-card,.support-stat-card) {
+        font-variant-numeric: tabular-nums;
+        overflow-wrap: anywhere;
+    }
+    main.rp-interior :is(.business-kpi-value,.ou-value) {
+        font-weight: 800;
+        letter-spacing: 0;
+    }
+    main.rp-interior :is(.business-page-actions,.ads-workspace-nav,.business-tabs,.nav-pills,.nav-tabs) {
+        max-width: 100%;
+        min-width: 0;
+    }
+    main.rp-interior :is(.nav-tabs,.nav-pills) .nav-link,
+    main.rp-interior .ads-workspace-nav a {
+        line-height: 1.35;
+        min-height: 42px;
+        font-weight: 700;
+        text-transform: none;
+        letter-spacing: normal;
+    }
+    main.rp-interior :is(.nav-tabs .nav-link.active, .ads-workspace-nav a.active) {
+        color: var(--rp-gold);
+        background-color: #1b1b1b;
+        border-bottom: 2px solid var(--rp-gold);
+    }
+    main.rp-interior .nav-pills .nav-link.active {
+        background-color: var(--rp-gold);
+        color: #111;
+    }
+    main.rp-interior .btn { text-transform: none; letter-spacing: normal; font-weight: 700; }
+    main.rp-interior .btn:not(.btn-floating,.btn-link,.dropdown-toggle-split) { border-radius: 6px; }
+    main.rp-interior .btn-group > .btn:not(:first-child) { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    main.rp-interior .btn-group > .btn:not(:last-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    main.rp-interior :is(.btn-primary,.btn-warning,.rp-interior-heading .btn-info):not(:disabled,.disabled) {
+        background: var(--rp-gold);
+        color: #111;
+        border-color: var(--rp-gold);
+        box-shadow: none;
+    }
+    main.rp-interior :is(.btn-primary,.btn-warning,.rp-interior-heading .btn-info):not(:disabled,.disabled):hover { background: #ffc84c; }
+    main.rp-interior :is(.btn-outline-primary,.btn-outline-warning) { color: var(--rp-gold); border-color: currentColor; }
+    main.rp-interior :is(.btn-outline-primary,.btn-outline-warning):hover { background: #332b19; }
+    main.rp-interior .btn-outline-secondary { color: #ddd; border-color: #777; }
+    main.rp-interior .rp-interior-heading .btn { white-space: normal; min-height: 40px; }
+    main.rp-interior label.form-label:not(.form-outline *) { font-weight: 650; }
+    main.rp-interior :is(.form-control,.form-select):not(.form-outline *,[readonly],:disabled,.is-invalid,.is-valid,[type=color]) {
+        background-color: var(--rp-ink);
+        color: #fff;
+        border-color: #737373;
+    }
+    main.rp-interior .form-control::placeholder { color: var(--business-muted); }
+    .rp-interior-style ~ main .table-wrapper-l { max-width: 100%; overflow-x: auto; }
+    main.rp-interior .table-responsive {
+        max-width: 100%;
+        min-width: 0;
+        scrollbar-color: #888 var(--rp-ink);
+    }
+    main.rp-interior .table-responsive:focus-visible { outline-offset: -3px; }
+    main.rp-interior .table > thead > tr > th { font-weight: 750; }
+    main.rp-interior .table > tbody > tr > td { font-variant-numeric: tabular-nums; }
+    main.rp-interior .pagination { flex-wrap: wrap; row-gap: .35rem; }
+    main.rp-interior .page-item.active .page-link { background: var(--rp-gold); color: #111; }
+    .rp-history-counts .col { flex: 1 0 min(165px,100%); }
+    .rp-bi-directory .btn-group { flex-wrap: wrap; }
+    .rp-bi-directory .card-body img { width: auto; object-fit: contain; }
+}
+@media screen and (max-width: 767px) {
+    main.rp-interior .rp-interior-heading { flex-wrap: wrap; gap: .8rem; }
+    main.rp-interior .rp-interior-heading .d-flex:not(.input-group) { flex-wrap: wrap; }
+    main.rp-interior .rp-interior-heading :is(.btn,a) { max-width: 100%; }
+    main.rp-interior :is(.card-body,.business-page-body) { --mdb-card-spacer-x: var(--rp-inset); }
+    main.rp-interior .business-kpi-grid { grid-template-columns: repeat(auto-fit,minmax(min(134px,100%),1fr)); }
+    main.rp-interior .rp-history-counts .col { flex-basis: 50%; }
+    main.rp-interior .rp-history-counts h4 { font-size: 1.12rem; overflow-wrap: anywhere; }
+    main.rp-interior :is(.rp-interior-heading,.business-page-actions,form[method=get i]) .btn:not(.btn-floating) {
+        min-height: 44px;
+        padding-inline: .78rem;
+        white-space: normal;
+    }
+    main.rp-interior form[method=get i] :is(.form-select,.form-control):not(.form-outline *,[type=color],[type=file]) {
+        min-height: 44px;
+        font-size: 1rem;
+        max-width: 100%;
+        min-width: 0;
+    }
+    main.rp-interior :is(.nav-tabs,.nav-pills) .nav-link,
+    main.rp-interior .ads-workspace-nav a { padding-inline: .78rem; min-height: 44px; }
+    main.rp-interior .nav-item { max-width: 100%; }
+    main.rp-interior .form-label { overflow-wrap: anywhere; }
+    main.rp-interior .btn-group.w-100:not(.btn-group-vertical) { flex-wrap: wrap; }
+    main.rp-interior :is(.crm-map-editor,.ads-performance-kpis) { grid-template-columns: repeat(auto-fit,minmax(min(145px,100%),1fr)); }
+}
+@media print {
+    .rp-skip,.rp-interior-heading.runpro-stripes::before { display: none; }
+}
+@media screen {
+    /* Keep visually hidden column labels inside the scrolling table. */
+    .rp-interior-style ~ main .table-responsive .visually-hidden { inset-inline-start: 0; }
+    .rp-interior-style ~ main .business-page-title { overflow-wrap: anywhere; }
+    .rp-interior-style ~ main .result-import-summary :is(.result-import-kpi-heading,.result-import-kpi-pair) {
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+    .rp-interior-style ~ main .result-import-summary .result-import-kpi-pair a { white-space: normal; }
+}
+@media screen {
+    .rp-interior-style ~ main .ou-panel { min-width: 0; }
+}
+@media screen and (max-width: 767px) {
+    .rp-interior-style ~ main .media-kpis { grid-template-columns: repeat(auto-fit,minmax(min(134px,100%),1fr)); }
+}
+@media screen and (min-width: 768px) {
+    .rp-interior-style ~ main form[method=get i] .col-md-1:has(>button[type=submit]) { min-width: fit-content; }
+}
