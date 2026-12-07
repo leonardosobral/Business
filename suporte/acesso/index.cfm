@@ -26,16 +26,22 @@ try {
 }catch(BusinessSupport.Forbidden e){supportError=e.message;cfheader(statuscode=403);}
 catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente novamente.';cfheader(statuscode=503);writeLog(file='business_auth',type='error',text='Business support transition rejected: ' & e.type);}
 </cfscript>
-<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logar como no Business</title>
-<style>body{margin:0;background:#242424;color:#f7f7f7;font:16px/1.6 system-ui,sans-serif}main{max-width:680px;margin:60px auto;padding:28px;background:#333;border:1px solid #555;border-radius:12px}h1{font-size:28px}a{color:#ffc340}button{display:block;margin-top:24px;background:#fab120;color:#202020;border:0;border-radius:5px;padding:12px 20px;font:inherit;font-weight:bold;cursor:pointer}label{display:flex;gap:10px;align-items:flex-start}input{margin-top:7px}@media(max-width:720px){main{margin:16px;padding:20px}}</style></head><body><main>
-<h1>Logar como no Business</h1>
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acesso de suporte | RunPro</title>
+<link rel="stylesheet" href="/assets/css/business-ui.css?v=rr-neutral-20261026">
+<link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261206-1">
+</head><body class="rp-access"><main>
+<header class="rp-access-intro runpro-stripes">
+    <a href="/" aria-label="Início do RunPro"><img src="/lib/images/runpro.svg" alt="RunPro" width="116" height="34"></a>
+    <h1>Acesso de suporte</h1>
+</header>
+<div class="rp-access-body">
 <cfif len(supportError)><p role="alert"><cfoutput>#encodeForHTML(supportError)#</cfoutput></p><p><a href="/selecionar-conta/">Escolher meu acesso</a></p>
 <cfelseif supportActive><p>A sessão de suporte já está ativa. Use o botão abaixo para voltar ao administrador.</p>
 <cfelse><cfoutput>
 <p>Você vai acessar como <strong>#encodeForHTML(supportTarget.name)#</strong><br>#encodeForHTML(supportTarget.email)#</p>
-<p>Durante 30 minutos, o Business usará somente as permissões desse usuário. Suas ações serão registradas como suporte realizado pelo seu administrador.</p>
-<p>A troca vale para todas as abas do Business neste perfil do navegador. Alterações afetam os dados reais do usuário.</p>
+<p>Durante 30 minutos, o RunPro usará somente as permissões desse usuário. Suas ações serão registradas como suporte realizado pelo seu administrador.</p>
+<p role="note">A troca vale para todas as abas do RunPro neste perfil do navegador. Alterações afetam os dados reais do usuário.</p>
 <form method="post" action="/suporte/acesso/"><input type="hidden" name="action" value="start"><input type="hidden" name="csrf" value="#encodeForHTMLAttribute(supportToken)#"><input type="hidden" name="user_id" value="#supportTarget.id#">
 <label><input type="checkbox" name="confirmed" value="1" required>Confirmo o acesso de suporte a este usuário.</label><button type="submit">Entrar como #encodeForHTML(supportTarget.name)#</button></form>
 <p><a href="/administracao/usuarios/?user_id=#supportTarget.id#">Cancelar e voltar</a></p>
-</cfoutput></cfif></main><cfinclude template="../../includes/estrutura/business_support_banner.cfm"></body></html>
+</cfoutput></cfif></div></main><cfinclude template="../../includes/estrutura/business_support_banner.cfm"></body></html>

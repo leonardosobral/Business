@@ -179,18 +179,19 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="robots" content="noindex,nofollow"/>
-    <title>Solicitar acesso médico · Road Runners Business</title>
+    <title>Solicitar acesso médico · RunPro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
     <link rel="stylesheet" href="/saude-eventos/central/assets/saude-panel.css?v=rr-neutral-20261026"/>
+    <link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261206-1">
 </head>
 <body>
 <main class="saude-access-page">
-    <section class="saude-access-card">
+    <section class="saude-access-card runpro-stripes">
         <div class="saude-brand-mark"><i class="fa-solid fa-kit-medical"></i></div>
-        <span class="saude-eyebrow">Road Runners Business · Saúde</span>
+        <span class="saude-eyebrow">RunPro · Saúde</span>
 
         <cfif qSaudeAccessEventAccounts.recordcount>
             <h1><cfoutput>#encodeForHTML(qSaudeAccessEventAccounts.nome_evento[1])#</cfoutput></h1>
@@ -257,7 +258,7 @@
         </cfif>
 
         <div class="saude-access-actions">
-            <a href="/"><i class="fa-solid fa-arrow-left"></i>Voltar ao Business</a>
+            <a href="/"><i class="fa-solid fa-arrow-left"></i>Voltar ao RunPro</a>
             <a href="/logout.cfm" class="is-secondary"><i class="fa-solid fa-right-from-bracket"></i>Entrar com outra conta</a>
         </div>
     </section>

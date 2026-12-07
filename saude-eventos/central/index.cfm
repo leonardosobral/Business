@@ -84,25 +84,26 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="robots" content="noindex,nofollow"/>
-    <title>Central de Saúde · Road Runners Business</title>
+    <title>Central de Saúde · RunPro</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
     <link rel="stylesheet" href="/saude-eventos/central/assets/saude-panel.css?v=rr-neutral-20261026"/>
+    <link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261206-1">
 </head>
 
 <body>
 <cfif NOT VARIABLES.saudeSchemaReady OR NOT qSaudeEvento.recordcount>
     <main class="saude-unavailable">
-        <div class="saude-unavailable__card">
+        <div class="saude-unavailable__card runpro-stripes">
             <div class="saude-brand-mark"><i class="fa-solid fa-kit-medical"></i></div>
-            <span class="saude-eyebrow">Road Runners Business · Saúde</span>
+            <span class="saude-eyebrow">RunPro · Saúde</span>
             <h1>Nenhuma operação disponível</h1>
             <p><cfif VARIABLES.saudeSchemaReady>Nenhuma operação de saúde ativa está vinculada à conta selecionada. Configure um evento em <strong>Gestão do evento → Operação de saúde</strong>.<cfelse>A configuração da central de saúde ainda não foi concluída no servidor.</cfif></p>
             <div class="saude-unavailable__actions">
                 <cfif NOT VARIABLES.saudeIsMedical><a href="/saude-eventos/"><i class="fa-solid fa-sliders"></i>Gerenciar operações</a></cfif>
-                <a href="/" class="is-secondary"><i class="fa-solid fa-arrow-left"></i>Voltar ao Business</a>
+                <a href="/" class="is-secondary"><i class="fa-solid fa-arrow-left"></i>Voltar ao RunPro</a>
             </div>
         </div>
     </main>
@@ -112,7 +113,7 @@
         <div class="saude-brand">
             <div class="saude-brand-mark"><i class="fa-solid fa-kit-medical"></i></div>
             <div>
-                <span>Road Runners Business</span>
+                <span>RunPro</span>
                 <strong>Central de Saúde</strong>
             </div>
         </div>
