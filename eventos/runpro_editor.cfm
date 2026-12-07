@@ -27,7 +27,7 @@
     </cfloop>
 </cfif>
 <link rel="stylesheet" href="/assets/css/runpro-stripes.css?v=20261206-1"/>
-<link rel="stylesheet" href="/eventos/assets/runpro-events.css?v=20261206-1"/>
+<link rel="stylesheet" href="/eventos/assets/runpro-events.css?v=20261207-1"/>
 <link rel="stylesheet" href="/eventos/assets/runpro-events-list.css?v=20261206-1"/>
 <link rel="stylesheet" href="/eventos/assets/runpro-events-panels.css?v=20261206-1"/>
 <link rel="stylesheet" href="/eventos/assets/runpro-editor.css?v=20261206-1"/>

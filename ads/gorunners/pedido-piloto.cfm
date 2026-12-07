@@ -55,7 +55,7 @@ try {
 <cfinclude template="../../includes/estrutura/head.cfm"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
-<main><div class="container-fluid px-3 px-md-4 pb-5">
+<main><div class="runpro-main-content pb-5">
     <header class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
         <h1 class="h4 mb-0">Confirmar pedido de zona patrocinada</h1>
         <a class="btn btn-sm btn-outline-light" href="/administracao/gorunners/zonas.cfm">Zonas patrocinadas</a>

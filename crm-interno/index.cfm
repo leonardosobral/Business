@@ -7,7 +7,7 @@
 <!doctype html><html lang="pt-BR"><cfinclude template="../includes/estrutura/head.cfm">
 <link rel="stylesheet" href="/crm-interno/crm.css?v=20">
 <body data-mdb-theme="dark" class="bg-dark-subtle crm-workspace"><cfinclude template="../includes/estrutura/header.cfm">
-<main id="crmApp" class="crm-app container-fluid px-3 px-lg-4" data-csrf="<cfoutput>#encodeForHTMLAttribute(SESSION.crmInternalCsrf)#</cfoutput>">
+<main id="crmApp" class="crm-app runpro-main-content" data-csrf="<cfoutput>#encodeForHTMLAttribute(SESSION.crmInternalCsrf)#</cfoutput>">
  <div class="crm-heading"><div><div class="crm-eyebrow">RELACIONAMENTO · ADMINISTRAÇÃO</div><h1>CRM interno</h1><p>Encontre públicos, prepare a mensagem e revise antes de ativar.</p></div><span id="crmAvailability" class="crm-tag">Conectando…</span></div>
  <div id="crmMessage" role="status" aria-live="polite" hidden></div>
  <nav class="crm-tabs" aria-label="Áreas do CRM"><button data-tab="audiences" aria-current="page">Públicos</button><button data-tab="opportunities">Oportunidades</button><button data-tab="planning">Planejamento</button><button data-tab="campaigns">Campanhas</button><button data-tab="sources">Dados disponíveis</button></nav>

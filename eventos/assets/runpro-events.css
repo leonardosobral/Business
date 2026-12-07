@@ -17,7 +17,7 @@
     font-family: RunProBody, Arial, sans-serif;
     overflow-wrap: anywhere;
     margin: 0 auto 2rem;
-    max-width: 1600px;
+    min-width: 0;
 }
 .rp-events [hidden] { display: none !important; }
 .rp-events :is([id],a,input,button,select,summary) {
@@ -105,7 +105,6 @@
 .rp-events-empty h2 { font-size: 1.25rem; font-weight: 700; }
 .rp-events-empty p { margin-bottom: 0; color: var(--business-muted); }
 @media (max-width: 575px) {
-    main.events-page > .container-fluid:has(> .rp-events) { padding-inline: 12px !important; }
     .rp-events-hero { align-items: stretch; flex-direction: column; }
     .rp-events-tabs a { flex: 1; padding-inline: .35rem; gap: .3rem; font-size: .87rem; flex-wrap: wrap; }
 }

@@ -10,6 +10,6 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <noscript><style>@media(max-width:1199.98px){#main-sidenav{display:none!important}}</style></noscript>
 <cfinclude template="../includes/estrutura/header.cfm"/>
-<main class="container px-4 business-workspace" id="conteudo"><cfinclude template="home.cfm"/></main>
+<main class="runpro-main-content business-workspace" id="conteudo"><cfinclude template="home.cfm"/></main>
 <cfinclude template="../includes/estrutura/footer.cfm"/>
 </body></html>

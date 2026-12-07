@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/administracao/ai-mails/assets/ai-mails.css?v=rr-neutral-20261026"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
-<main class="container-fluid px-3 px-lg-4 business-page admin-suite-page admin-suite-main ai-mails" id="aiMails" data-csrf="<cfoutput>#encodeForHtmlAttribute(session.aiMailCsrf)#</cfoutput>">
+<main class="runpro-main-content business-page admin-suite-page admin-suite-main ai-mails" id="aiMails" data-csrf="<cfoutput>#encodeForHtmlAttribute(session.aiMailCsrf)#</cfoutput>">
     <header class="admin-suite-header">
         <div class="admin-suite-heading"><span class="admin-suite-heading-icon" aria-hidden="true"><i class="fa-solid fa-envelope-open-text"></i></span><div class="admin-suite-heading-copy"><div class="admin-suite-kicker">Ferramentas administrativas</div><h1 class="admin-suite-title">AI-mails</h1><p class="admin-suite-subtitle">Menos ruído. Mais atenção ao que importa. · contato@runnerhub.run</p></div></div>
         <cfinclude template="../../includes/estrutura/admin_suite_nav.cfm"/>

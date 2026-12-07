@@ -42,7 +42,7 @@ if (showPrizes) {
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
-        <div class="business-page container-fluid px-3 px-md-4">
+        <div class="business-page runpro-main-content">
             <cfoutput>
                 <header class="business-page-header d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                     <div>

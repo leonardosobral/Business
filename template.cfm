@@ -29,7 +29,7 @@
 
     <main id="" class="" style="margin-top: -55px;">
 
-      <div class="container">
+      <div class="runpro-main-content">
 
         <cfinclude template="home_logado.cfm">
 

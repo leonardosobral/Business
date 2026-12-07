@@ -16,7 +16,7 @@
 }/>
 
 <cfoutput>
-<section class="container-fluid px-2 px-md-3 pb-4" aria-labelledby="tsd-2027-title">
+<section class="pb-4" aria-labelledby="tsd-2027-title">
     <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
         <div>
             <h1 class="h3 mb-1" id="tsd-2027-title">Todo Santo Dia 2027</h1>

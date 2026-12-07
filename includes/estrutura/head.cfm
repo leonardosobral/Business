@@ -26,7 +26,7 @@
     <meta name="google-signin-client_id" content="921450846888-qa9a1alk06v6i0ao4jbiihdfrn8j7528.apps.googleusercontent.com">
 
     <!--- CUSTOM STYLES --->
-    <link rel="stylesheet" href="/assets/css/style.css?2026062704" />
+    <link rel="stylesheet" href="/assets/css/style.css?v=20261207-1" />
     <link rel="stylesheet" href="/assets/css/cores_admin.css?202512062" />
     <link rel="stylesheet" href="/assets/css/business-ui.css?v=rr-neutral-20261026" />
 
@@ -45,7 +45,7 @@
     </cfif>
 
     <cfif isDefined("VARIABLES.template") AND VARIABLES.template EQ "/administracao/pesquisas/">
-        <link rel="stylesheet" href="/administracao/pesquisas/assets/pesquisas.css?v=20260824-7" />
+        <link rel="stylesheet" href="/administracao/pesquisas/assets/pesquisas.css?v=20260824-8" />
     </cfif>
 
 </head>

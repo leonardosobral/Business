@@ -35,7 +35,7 @@ grNamingPage=grNamingPath & (isHonorees ? "?aba=homenagens" : "?q=" & encodeForU
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top:-55px;">
-        <div class="container-fluid px-3 px-md-4 business-page">
+        <div class="runpro-main-content business-page">
             <header class="business-page-header d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
                 <h1 class="business-page-title mb-0">Direitos de nome</h1>
                 <a class="btn btn-sm btn-outline-light" href="https://gorunners.roadrunners.run/admin/comercial/naming-rights" target="_blank" rel="noopener noreferrer">Abrir gestão no GoRunners</a>

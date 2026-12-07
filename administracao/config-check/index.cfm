@@ -539,7 +539,7 @@ for (secretRef in configCheckExpectedSecrets) {
   <cfinclude template="../../includes/estrutura/header.cfm"/>
 
   <main style="margin-top: -55px;">
-    <div class="container-fluid px-4">
+    <div class="runpro-main-content">
       <section class="py-5">
         <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-3 mb-4">
           <div>

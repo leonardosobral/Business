@@ -9,7 +9,7 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../includes/estrutura/header.cfm"/>
     <main class="saude-eventos-main">
-        <div class="container-fluid px-3 px-xl-4">
+        <div class="runpro-main-content">
             <cfinclude template="home.cfm"/>
         </div>
     </main>

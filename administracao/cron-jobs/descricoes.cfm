@@ -11,7 +11,7 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main style="margin-top:-55px;">
-  <div class="container-fluid px-4 py-4">
+  <div class="runpro-main-content py-4">
     <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
       <div>
         <h1 class="h3 mb-2">Descrições dos eventos</h1>

@@ -192,7 +192,7 @@ if (!structIsEmpty(pricing) && isStruct(pricing.zone.duration_discount ?: "")) {
 <cfinclude template="../../includes/estrutura/head.cfm"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
-<main><div class="container-fluid px-4 pb-5">
+<main><div class="runpro-main-content pb-5">
     <header class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
         <div><h1 class="h4 mb-1">Preços do GoRunners</h1>
             <cfif !structIsEmpty(pricing)><p class="text-muted small mb-0">GoRunners · Tabela vigente · Versão <cfoutput>#int(pricing.version)#</cfoutput></p></cfif>

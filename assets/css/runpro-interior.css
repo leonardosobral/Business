@@ -18,10 +18,6 @@
         padding-bottom: 1.5rem;
         min-width: 0;
     }
-    .rp-interior-style ~ main > :is(.container,.container-fluid) {
-        padding-inline: var(--rp-gutter) !important;
-        min-width: 0;
-    }
     main.rp-interior :where(.row > *, .card-body, .business-panel, .tab-content, .tab-pane, .nav-item) {
         min-width: 0;
     }

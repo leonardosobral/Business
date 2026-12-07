@@ -43,7 +43,7 @@ try {
     .zone-sales-table td::before{content:attr(data-label);display:block;font-size:.8rem;color:var(--mdb-secondary-color,currentColor)}
 }
 </style>
-<main><div class="container-fluid px-3 px-md-4 pb-5">
+<main><div class="runpro-main-content pb-5">
     <header class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
         <div>
             <h1 class="h4 mb-1"><cfif allAccounts>Gestão de zonas patrocinadas<cfelse>Zonas patrocinadas da conta</cfif></h1>

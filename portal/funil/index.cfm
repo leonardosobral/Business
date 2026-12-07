@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/portal/funil/assets/funil.css?v=20261204-movimento-selo"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
-    <main style="margin-top:-55px"><div class="container-fluid px-4">
+    <main style="margin-top:-55px"><div class="runpro-main-content">
         <cfinclude template="home.cfm"/>
     </div></main>
     <cfinclude template="../../includes/estrutura/footer.cfm"/>

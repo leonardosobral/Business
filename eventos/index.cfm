@@ -56,7 +56,7 @@
 
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 
-    <link rel="stylesheet" href="/eventos/assets/events-workspace.css?v=20261117-1"/>
+    <link rel="stylesheet" href="/eventos/assets/events-workspace.css?v=20261207-1"/>
 
     <!--- HEADER --->
 
@@ -66,7 +66,7 @@
 
     <main class="events-page" style="margin-top: -55px;">
 
-      <div class="container-fluid px-4">
+      <div class="runpro-main-content">
 
         <cfinclude template="../includes/estrutura/pending_workspace_return.cfm">
 

@@ -22,7 +22,7 @@
 
     <!--- CONTEUDO --->
     <main class="" style="margin-top: -55px;">
-      <div class="container-fluid px-4">
+      <div class="runpro-main-content">
         <cfinclude template="home.cfm">
       </div>
     </main>

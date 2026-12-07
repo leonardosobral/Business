@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
-<main class="container-fluid px-3 px-lg-4 business-page agenda-page admin-suite-page admin-suite-main" id="googleAgenda" data-csrf="<cfoutput>#encodeForHtmlAttribute(session.agendaCsrf)#</cfoutput>">
+<main class="runpro-main-content business-page agenda-page admin-suite-page admin-suite-main" id="googleAgenda" data-csrf="<cfoutput>#encodeForHtmlAttribute(session.agendaCsrf)#</cfoutput>">
     <header class="admin-suite-header">
         <div class="admin-suite-heading">
             <span class="admin-suite-heading-icon" aria-hidden="true"><i class="fa-regular fa-calendar"></i></span>

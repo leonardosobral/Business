@@ -23,7 +23,7 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
-        <div class="container-fluid px-3 px-md-4 business-page">
+        <div class="runpro-main-content business-page">
             <header class="business-page-header d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
                 <h1 class="business-page-title mb-0">Saúde das importações</h1>
                 <div class="business-page-actions">

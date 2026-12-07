@@ -47,7 +47,7 @@
 
     <main class="" style="margin-top: -55px;">
 
-      <div class="container px-4">
+      <div class="runpro-main-content">
 
         <cfif isdefined("URL.action") and URL.action EQ "compose">
 

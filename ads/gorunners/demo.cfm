@@ -16,7 +16,7 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main id="zone-demo">
-  <div class="container-fluid px-4 pb-5">
+  <div class="runpro-main-content pb-5">
     <header class="zone-demo-head">
         <div><h1 class="h3">Simular zona patrocinada</h1><p class="text-muted">Seleção e cotação com dados fictícios.</p></div>
         <a href="/ads/gorunners/" class="text-muted">Voltar às zonas</a>

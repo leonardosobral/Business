@@ -10,7 +10,7 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
   <cfinclude template="../../includes/estrutura/header.cfm" />
   <main style="margin-top: -55px;">
-    <div class="container-fluid px-4">
+    <div class="runpro-main-content">
       <cfinclude template="home.cfm" />
     </div>
   </main>

@@ -47,7 +47,7 @@ if (grAudit.status NEQ "ready") cfheader(statuscode=grAuditMessages[grAudit.stat
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
-        <div class="business-page container-fluid px-3 px-md-4">
+        <div class="business-page runpro-main-content">
             <header class="business-page-header d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
                 <h1 class="business-page-title mb-0">Auditoria do GoRunners</h1>
                 <a class="btn btn-sm btn-outline-light" href="https://gorunners.roadrunners.run/admin/audit"

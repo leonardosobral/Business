@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
-<main class="container-fluid px-3 px-lg-4 business-page drive-page admin-suite-page admin-suite-main" id="googleDrive"
+<main class="runpro-main-content business-page drive-page admin-suite-page admin-suite-main" id="googleDrive"
       data-csrf="<cfoutput>#encodeForHtmlAttribute(session.driveCsrf)#</cfoutput>"
       data-picker-client-id="<cfoutput>#encodeForHtmlAttribute(VARIABLES.drivePickerClientId)#</cfoutput>"
       data-picker-api-key="<cfoutput>#encodeForHtmlAttribute(VARIABLES.drivePickerApiKey)#</cfoutput>"

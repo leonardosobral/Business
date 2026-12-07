@@ -250,7 +250,7 @@ if (zoneAdminWorkspace && !pilot) {
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main>
-  <div class="container-fluid px-4 pb-5">
+  <div class="runpro-main-content pb-5">
     <cfif pilot>
         <header class="d-flex align-items-center justify-content-between gap-2 flex-wrap mb-3">
             <div>

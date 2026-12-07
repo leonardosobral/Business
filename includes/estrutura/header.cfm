@@ -6,14 +6,16 @@
 </cfif>
 
 <link rel="stylesheet" href="/assets/css/business-shell.css?v=20261024-1"/>
-<link rel="stylesheet" href="/assets/css/runpro-navbar.css?v=20261206"/>
+<link rel="stylesheet" href="/assets/css/runpro-navbar.css?v=20261207-1"/>
 <link rel="stylesheet" href="/assets/css/runpro-sidenav.css?v=20261206"/>
+<link rel="stylesheet" href="/assets/css/runpro-main-width.css?v=20261207-1"/>
+<link rel="stylesheet" href="/assets/css/runpro-module-width.css?v=20261207-1"/>
 <!--- Dedicated workspaces have their own layout. Limit the shared styling to
       internal screens inside the authenticated shell. --->
 <cfif structKeyExists(VARIABLES,"template") AND len(VARIABLES.template)
     AND NOT listFindNoCase("/,/cadastro/,/selecionar-conta/,/eventos/,/inscricoes/,/administracao/contas/",VARIABLES.template)>
     <link rel="stylesheet" href="/assets/css/runpro-stripes.css?v=20261206-2"/>
-    <link rel="stylesheet" class="rp-interior-style" href="/assets/css/runpro-interior.css?v=20261206-2"/>
+    <link rel="stylesheet" class="rp-interior-style" href="/assets/css/runpro-interior.css?v=20261207-1"/>
     <script src="/assets/js/runpro-interior.js?v=20261206-1" defer></script>
 </cfif>
 <header class="business-shell-header">

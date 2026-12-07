@@ -23,7 +23,7 @@
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
-        <div class="container-fluid business-page px-3 px-md-4 py-4">
+        <div class="runpro-main-content business-page py-4">
             <cfinclude template="home.cfm"/>
         </div>
     </main>

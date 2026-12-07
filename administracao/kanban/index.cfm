@@ -17,7 +17,7 @@
     <cfinclude template="../../includes/estrutura/header.cfm"/>
 
     <main class="admin-suite-main">
-        <div class="container-fluid px-3 px-lg-4">
+        <div class="runpro-main-content">
             <cfinclude template="home.cfm"/>
         </div>
     </main>

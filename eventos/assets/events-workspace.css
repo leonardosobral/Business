@@ -1,8 +1,3 @@
-main.events-page > .container-fluid {
-    width: 100%;
-    max-width: none;
-}
-
 .events-workspace {
     display: grid;
     grid-template-columns: minmax(0, 1fr);

@@ -50,7 +50,7 @@
 
     <main class="" style="margin-top: -80px;">
 
-      <div class="px-2">
+      <div class="runpro-main-content">
 
         <cfif VARIABLES.isTsd2027Dashboard>
             <cfinclude template="includes/todosantodia_2027.cfm"/>

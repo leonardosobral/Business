@@ -22,7 +22,13 @@ body:has(> .business-shell-header #main-navbar) {
     box-shadow: none;
     padding-block: 0;
 }
-#main-navbar > .container-fluid {
+#main-navbar > .runpro-navbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
     min-height: 63px;
     flex-wrap: nowrap;
     gap: 12px;
@@ -177,7 +183,7 @@ body > .business-shell-header:has(> .runpro-client-account) ~ main { --business-
 }
 @media (max-width: 767.98px) {
     body:has(> .business-shell-header #main-navbar) { --business-navbar-height: 106px; }
-    #main-navbar > .container-fluid {
+    #main-navbar > .runpro-navbar-inner {
         display: grid;
         grid-template-columns: auto minmax(0,1fr) auto;
         gap: 0 4px;

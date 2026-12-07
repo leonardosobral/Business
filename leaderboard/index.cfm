@@ -232,7 +232,7 @@
 
 <body>
 
-<div class="container-fluid gx-0">
+<div class="gx-0">
 
     <div class="row main-row gx-0">
 

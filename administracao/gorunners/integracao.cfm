@@ -34,7 +34,7 @@ try {
 <body data-mdb-theme="dark" class="bg-dark-subtle">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
-        <div class="business-page container-fluid px-3 px-md-4">
+        <div class="business-page runpro-main-content">
             <header class="business-page-header mb-3 d-flex flex-wrap align-items-start justify-content-between gap-2">
                 <h1 class="business-page-title mb-0">Integração comercial</h1>
                 <div class="d-flex flex-wrap gap-2">

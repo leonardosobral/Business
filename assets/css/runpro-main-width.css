@@ -1,0 +1,33 @@
+/* Workspace width is defined once, by the main box. Inner modules must not
+   reserve space for the sidebar a second time. */
+@media screen {
+    body > .business-shell-header ~ main {
+        --runpro-main-gutter: clamp(12px, 1.8vw, 24px);
+        box-sizing: border-box;
+        width: auto !important;
+        min-width: 0;
+        max-width: none;
+        margin-inline: 0 !important;
+    }
+
+    body > .business-shell-header ~ main.runpro-main-content,
+    body > .business-shell-header ~ main > .runpro-main-content {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: none;
+        padding-inline: var(--runpro-main-gutter) !important;
+    }
+
+    /* A block child fills its parent, including non-sidebar and delegated
+       workspaces. A main that is itself the wrapper needs no extra element. */
+    body > .business-shell-header ~ main > .runpro-main-content {
+        width: 100%;
+        margin-inline: 0;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    body > .business-shell-header:has(#main-sidenav) ~ main {
+        margin-inline-start: var(--business-sidebar-width, 216px) !important;
+    }
+}

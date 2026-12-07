@@ -182,7 +182,7 @@
 
 <nav id="main-navbar" class="navbar navbar-expand-lg fixed-top" aria-label="Conta e notificações">
     <!-- Container wrapper -->
-    <div class="container-fluid">
+    <div class="runpro-navbar-inner">
         <!-- Toggler -->
         <button data-mdb-toggle="sidenav" data-mdb-target="#main-sidenav"
                 class="runpro-toggle d-xl-none"

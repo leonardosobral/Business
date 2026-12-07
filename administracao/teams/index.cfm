@@ -8,6 +8,6 @@
 <link rel="stylesheet" href="/administracao/teams/assets/manager.css?v=1">
 <script src="/teams/assets/teams.js?v=1" defer></script>
 <cfinclude template="../../includes/estrutura/header.cfm">
-<main style="margin-top:-55px"><div class="container px-4"><cfinclude template="home.cfm"></div></main>
+<main style="margin-top:-55px"><div class="runpro-main-content"><cfinclude template="home.cfm"></div></main>
 <cfinclude template="../../includes/estrutura/footer.cfm">
 </body></html>

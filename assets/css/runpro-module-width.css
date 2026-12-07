@@ -1,0 +1,20 @@
+/* Operational panels follow the width allocated by the application shell. */
+@media screen {
+    .business-shell-header ~ main.crm-app,
+    .business-shell-header ~ main :is(
+        .study-page,
+        .saude-eventos-shell,
+        .rp-editor,
+        .verified-page,
+        .yt-manager,
+        .audience-page,
+        .event-interest,
+        .ou-page,
+        .comparador-admin,
+        .awin-admin,
+        .geo-guide
+    ) {
+        max-width: none;
+        min-width: 0;
+    }
+}

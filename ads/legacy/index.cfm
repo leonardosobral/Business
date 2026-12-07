@@ -19,8 +19,8 @@
         <link rel="stylesheet" href="/assets/css/mdb.min.css"/>
     </head>
     <body data-mdb-theme="dark" class="bg-dark-subtle">
-        <main class="container py-5">
-            <div class="card shadow-0">
+        <main class="runpro-main-content px-3 py-5">
+            <div class="card shadow-0 mx-auto" style="max-width: 42rem;">
                 <div class="card-body">
                     <h1 class="h4 mb-2">Acesso restrito</h1>
                     <p class="text-muted mb-4">O historico anterior esta disponivel somente para administradores internos.</p>
@@ -40,7 +40,7 @@
     <cfinclude template="../../includes/estrutura/header.cfm"/>
 
     <main style="margin-top: -55px;">
-        <div class="container-fluid px-4">
+        <div class="runpro-main-content">
             <cfinclude template="includes/home.cfm"/>
         </div>
     </main>

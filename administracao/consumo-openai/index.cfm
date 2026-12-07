@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="./assets/usage.css?v=rr-neutral-20261026">
 <body data-mdb-theme="dark" class="bg-dark-subtle">
 <cfinclude template="../../includes/estrutura/header.cfm">
-<main style="margin-top:-55px"><div class="container-fluid px-4 py-4 ou-page"><cfinclude template="includes/view.cfm"></div></main>
+<main style="margin-top:-55px"><div class="runpro-main-content py-4 ou-page"><cfinclude template="includes/view.cfm"></div></main>
 <cfinclude template="../../includes/estrutura/footer.cfm">
 <script src="./assets/usage.js?v=20261023-1"></script>
 </body></html>
