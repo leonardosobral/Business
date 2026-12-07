@@ -1,0 +1,38 @@
+<cfscript>
+setLocale("pt_BR");
+template="/inscricoes/";
+businessActiveAccountName=state=="admin" ? "" : "Associação da Orla";
+cuponsEffectiveIsAdmin=state=="admin";
+cuponsRestrictByConta=!cuponsEffectiveIsAdmin;
+cuponsCanOperate=state=="admin" || state=="operatorEdit";
+cuponsEventosContaIds=state=="unlinked" ? "0" : "72611,500";
+inscricoesEventos="88278,72611,37071,72266,70020,72357";
+cuponsTicketSportsCodEvento=72611;
+hasData=!listFind("unlinked,noData",state);
+qCuponsBase=queryNew("titulocupom,pedidos,vendas,repasse,ticket_medio,ticket_medio_repasse,cashback");
+qCuponsInflu=duplicate(qCuponsBase);
+qCuponsAssessoria=duplicate(qCuponsBase);
+coupon="Treinão da Orla";
+if(hasData) {
+    a={titulocupom:"Clube Ágil · Influ cashback <wbr>", pedidos:6, vendas:1200, repasse:1080, ticket_medio:200, ticket_medio_repasse:180, cashback:108};
+    b={titulocupom:coupon, pedidos:4, vendas:800,repasse:720,ticket_medio:200, ticket_medio_repasse:180, cashback:72};
+    queryAddRow(qCuponsBase,a);
+    queryAddRow(qCuponsBase,b);
+    queryAddRow(qCuponsInflu,a);
+    if(state!="emptyGroup")queryAddRow(qCuponsAssessoria,b);
+}
+mockUrl=listFind("viewerEdit,operatorEdit",state) ? {acao:"editar",campanha:coupon} : {};
+mockLabels=queryNew("cod_evento_externo,nome");
+if(state!="noData")queryAddRow(mockLabels,{cod_evento_externo:"72611",nome:"2026 · Meia Maratona da Orla"});
+counts={qAdCountViews:10,qAdValorTotal:2000,qAdValorMedio:200,qCountCuponsInflu:6,qCountCuponsAssessoria:4,qEventosAds:10};
+for(k in counts) {
+    variables[k]=queryNew("total");
+    if(hasData)queryAddRow(variables[k],{total:counts[k]});
+}
+</cfscript>
+<cfsavecontent variable="markup">
+<!DOCTYPE html><html lang="pt-br"><cfinclude template="/head.cfm"/>
+<body data-mdb-theme="dark" class="bg-dark-subtle">
+<main><div class="container px-4"><cfinclude template="/home.cfm"/></div></main>
+</body></html>
+</cfsavecontent>
