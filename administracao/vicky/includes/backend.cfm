@@ -60,53 +60,98 @@
         <cfset VARIABLES.vickySection="interacoes"/><cfset VARIABLES.vickyErrorStep="preferências do administrador de teste"/><cfset VARIABLES.testWhatsapp=structKeyExists(FORM,"test_whatsapp")/>
         <cfquery datasource="runner_dba">INSERT INTO tb_vicky_notificacao_preferencia (id_usuario,web_enabled,whatsapp_enabled,agenda_enabled,results_enabled,whatsapp_consented_at,whatsapp_consent_source,revoked_at) VALUES (<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,(<cfqueryparam cfsqltype="cf_sql_integer" value="#structKeyExists(FORM,'test_web')?1:0#"/> = 1),(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.testWhatsapp?1:0#"/> = 1),(<cfqueryparam cfsqltype="cf_sql_integer" value="#structKeyExists(FORM,'test_agenda')?1:0#"/> = 1),(<cfqueryparam cfsqltype="cf_sql_integer" value="#structKeyExists(FORM,'test_results')?1:0#"/> = 1),CASE WHEN <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.testWhatsapp?1:0#"/> = 1 THEN now() ELSE NULL END,'business_admin_test',NULL) ON CONFLICT (id_usuario) DO UPDATE SET web_enabled=EXCLUDED.web_enabled,whatsapp_enabled=EXCLUDED.whatsapp_enabled,agenda_enabled=EXCLUDED.agenda_enabled,results_enabled=EXCLUDED.results_enabled,whatsapp_consented_at=EXCLUDED.whatsapp_consented_at,whatsapp_consent_source=EXCLUDED.whatsapp_consent_source,revoked_at=NULL,updated_at=now()</cfquery>
         <cfset VARIABLES.vickyMessage="Preferências de teste atualizadas para o seu usuário."/>
-      <cfelseif FORM.action EQ "save_meta_whatsapp">
-        <cfset VARIABLES.vickySection="canais"/><cfset VARIABLES.vickyErrorStep="configuração do WhatsApp Cloud API"/>
-        <cfif NOT structKeyExists(FORM,"csrf_token") OR compare(FORM.csrf_token&"",VARIABLES.vickyAdminCsrfToken) NEQ 0><cfthrow type="Vicky.InvalidCsrf" message="A sessão de segurança expirou. Recarregue a página e tente novamente."/></cfif>
-        <cfset VARIABLES.metaMode=listFindNoCase("disabled,pilot,public",FORM.channel_mode&"")?lCase(FORM.channel_mode&""):"pilot"/>
-        <cfset VARIABLES.metaEnabled=VARIABLES.metaMode NEQ "disabled"/><cfset VARIABLES.metaPilotOnly=VARIABLES.metaMode NEQ "public"/>
-        <cfset VARIABLES.metaLabel=left(trim(FORM.account_label&""),120)/><cfset VARIABLES.metaAttempts=min(max(val(FORM.max_attempts),1),10)/>
-        <cfset VARIABLES.metaHourlyLimit=min(max(val(FORM.max_messages_per_hour),1),300)/><cfset VARIABLES.metaRetention=min(max(val(FORM.retention_days),1),730)/>
-        <cfif NOT len(VARIABLES.metaLabel)><cfthrow type="Vicky.MetaValidation" message="O nome do canal é obrigatório."/></cfif>
-        <cfif VARIABLES.metaMode EQ "public" AND NOT structKeyExists(FORM,"public_confirmed")><cfthrow type="Vicky.MetaValidation" message="Confirme que o piloto foi validado antes de liberar o canal ao público."/></cfif>
-        <cfquery name="qVickyMetaAgentGate" datasource="runner_dba">SELECT enabled,beta_only,authenticated_only FROM tb_vicky_config WHERE id_config=1</cfquery>
-        <cfif VARIABLES.metaMode EQ "public" AND (NOT qVickyMetaAgentGate.recordCount OR NOT qVickyMetaAgentGate.enabled OR qVickyMetaAgentGate.beta_only OR NOT qVickyMetaAgentGate.authenticated_only)><cfthrow type="Vicky.MetaValidation" message="Para liberar o WhatsApp ao público, habilite a Vicky em produção e mantenha o acesso restrito a usuários autenticados."/></cfif>
+      <cfelseif listFindNoCase("save_meta_whatsapp,save_meta_instagram",FORM.action)>
+        <cfset VARIABLES.vickySection="canais"/>
+        <cfset VARIABLES.channelName=FORM.action EQ "save_meta_whatsapp" ? "whatsapp" : "instagram"/>
+        <cfset VARIABLES.channelProvider=VARIABLES.channelName EQ "whatsapp" ? "meta_cloud" : "meta_instagram"/>
+        <cfset VARIABLES.vickyErrorStep="configuração do canal #VARIABLES.channelName#"/>
+        <cfif NOT structKeyExists(FORM,"csrf_token") OR compare(FORM.csrf_token&"",VARIABLES.vickyAdminCsrfToken) NEQ 0>
+          <cfthrow type="Vicky.InvalidCsrf" message="A sessão de segurança expirou. Recarregue a página e tente novamente."/>
+        </cfif>
+        <cfif NOT structKeyExists(FORM,"channel_mode") OR NOT listFindNoCase("disabled,pilot,verified_team,public",FORM.channel_mode)>
+          <cfthrow type="Vicky.ChannelValidation" message="Selecione uma disponibilidade válida."/>
+        </cfif>
+        <cfset VARIABLES.channelMode=lCase(FORM.channel_mode)/>
+        <cfset VARIABLES.channelEnabled=VARIABLES.channelMode NEQ "disabled"/>
+        <cfset VARIABLES.channelPilotOnly=listFind("disabled,pilot",VARIABLES.channelMode) GT 0/>
+        <cfset VARIABLES.channelBadgeOnly=VARIABLES.channelMode EQ "verified_team"/>
+        <cfset VARIABLES.channelLabel=left(trim(FORM.account_label&""),120)/>
+        <cfset VARIABLES.channelAttempts=min(max(val(FORM.max_attempts),1),10)/>
+        <cfset VARIABLES.channelHourlyLimit=min(max(val(FORM.max_messages_per_hour),1),300)/>
+        <cfset VARIABLES.channelRetention=min(max(val(FORM.retention_days),1),730)/>
+        <cfif NOT len(VARIABLES.channelLabel)><cfthrow type="Vicky.ChannelValidation" message="O nome do canal é obrigatório."/></cfif>
+
         <cftransaction>
-          <cfquery name="qVickyMetaPrevious" datasource="runner_dba">SELECT enabled,pilot_only,account_label,max_attempts,max_messages_per_hour,retention_days FROM tb_vicky_channel_config WHERE provider='meta_cloud' AND channel='whatsapp' LIMIT 1 FOR UPDATE</cfquery>
-          <cfif NOT qVickyMetaPrevious.recordCount><cfthrow type="Vicky.MetaMissing" message="A configuração do WhatsApp Cloud API não foi instalada."/></cfif>
-          <cfset VARIABLES.metaPreviousMode=NOT qVickyMetaPrevious.enabled?"disabled":(qVickyMetaPrevious.pilot_only?"pilot":"public")/>
-          <cfset VARIABLES.metaPreviousConfig={enabled=qVickyMetaPrevious.enabled?true:false,pilotOnly=qVickyMetaPrevious.pilot_only?true:false,accountLabel=qVickyMetaPrevious.account_label&"",maxAttempts=val(qVickyMetaPrevious.max_attempts),maxMessagesPerHour=val(qVickyMetaPrevious.max_messages_per_hour),retentionDays=val(qVickyMetaPrevious.retention_days)}/>
-          <cfset VARIABLES.metaNewConfig={enabled=VARIABLES.metaEnabled,pilotOnly=VARIABLES.metaPilotOnly,accountLabel=VARIABLES.metaLabel,maxAttempts=VARIABLES.metaAttempts,maxMessagesPerHour=VARIABLES.metaHourlyLimit,retentionDays=VARIABLES.metaRetention}/>
-          <cfquery datasource="runner_dba">UPDATE tb_vicky_channel_config SET enabled=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.metaEnabled?1:0#"/> = 1),pilot_only=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.metaPilotOnly?1:0#"/> = 1),account_label=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.metaLabel#"/>,max_attempts=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.metaAttempts#"/>,max_messages_per_hour=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.metaHourlyLimit#"/>,retention_days=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.metaRetention#"/>,updated_by=<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,updated_at=now() WHERE provider='meta_cloud' AND channel='whatsapp'</cfquery>
-          <cfquery datasource="runner_dba">INSERT INTO tb_vicky_channel_config_audit (provider,channel,previous_mode,new_mode,previous_config,new_config,id_operador) VALUES ('meta_cloud','whatsapp',<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.metaPreviousMode#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.metaMode#"/>,CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#serializeJSON(VARIABLES.metaPreviousConfig)#"/> AS jsonb),CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#serializeJSON(VARIABLES.metaNewConfig)#"/> AS jsonb),<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>)</cfquery>
+          <cfif NOT VARIABLES.channelPilotOnly>
+            <cfif NOT structKeyExists(FORM,"public_confirmed")>
+              <cfthrow type="Vicky.ChannelValidation" message="Confirme a validação do piloto para disponibilizar este atendimento."/>
+            </cfif>
+            <cfquery name="qVickyChannelGate" datasource="runner_dba">
+              SELECT enabled,beta_only,authenticated_only FROM tb_vicky_config WHERE id_config=1 FOR SHARE
+            </cfquery>
+            <cfif NOT qVickyChannelGate.recordCount OR NOT qVickyChannelGate.enabled OR qVickyChannelGate.beta_only OR NOT qVickyChannelGate.authenticated_only>
+              <cfthrow type="Vicky.ChannelValidation" message="Habilite a Vicky em produção e mantenha o acesso restrito a usuários autenticados para disponibilizar este atendimento."/>
+            </cfif>
+          </cfif>
+          <cfquery name="qVickyChannelPrevious" datasource="runner_dba">
+            SELECT enabled,pilot_only,badge_only,account_label,max_attempts,max_messages_per_hour,retention_days,
+                   CASE WHEN NOT enabled THEN 'disabled' WHEN pilot_only THEN 'pilot' WHEN badge_only THEN 'verified_team' ELSE 'public' END AS channel_mode
+            FROM tb_vicky_channel_config
+            WHERE provider=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelProvider#"/>
+              AND channel=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelName#"/> FOR UPDATE
+          </cfquery>
+          <cfif NOT qVickyChannelPrevious.recordCount>
+            <cfthrow type="Vicky.ChannelValidation" message="A configuração deste canal ainda não foi instalada."/>
+          </cfif>
+          <cfif structKeyExists(FORM,"previous_channel_mode")>
+            <cfif compare(FORM.previous_channel_mode&"",qVickyChannelPrevious.channel_mode&"") NEQ 0>
+              <cfthrow type="Vicky.ChannelValidation" message="A disponibilidade foi alterada por outro administrador. Recarregue a página antes de salvar."/>
+            </cfif>
+          <cfelseif qVickyChannelPrevious.badge_only>
+            <cfthrow type="Vicky.ChannelValidation" message="Recarregue a página para confirmar o público deste canal."/>
+          </cfif>
+          <cfset VARIABLES.channelPreviousConfig={enabled=qVickyChannelPrevious.enabled?true:false,pilotOnly=qVickyChannelPrevious.pilot_only?true:false,accountLabel=qVickyChannelPrevious.account_label&"",maxAttempts=val(qVickyChannelPrevious.max_attempts),maxMessagesPerHour=val(qVickyChannelPrevious.max_messages_per_hour),retentionDays=val(qVickyChannelPrevious.retention_days)}/>
+          <cfset VARIABLES.channelPreviousConfig["badge_only"]=qVickyChannelPrevious.badge_only?true:false/>
+          <cfset VARIABLES.channelNewConfig={enabled=VARIABLES.channelEnabled,pilotOnly=VARIABLES.channelPilotOnly,accountLabel=VARIABLES.channelLabel,maxAttempts=VARIABLES.channelAttempts,maxMessagesPerHour=VARIABLES.channelHourlyLimit,retentionDays=VARIABLES.channelRetention}/>
+          <cfset VARIABLES.channelNewConfig["badge_only"]=VARIABLES.channelBadgeOnly/>
+          <cfquery datasource="runner_dba">
+            UPDATE tb_vicky_channel_config SET
+              enabled=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.channelEnabled?1:0#"/> = 1),
+              pilot_only=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.channelPilotOnly?1:0#"/> = 1),
+              badge_only=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.channelBadgeOnly?1:0#"/> = 1),
+              account_label=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelLabel#"/>,
+              max_attempts=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.channelAttempts#"/>,
+              max_messages_per_hour=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.channelHourlyLimit#"/>,
+              retention_days=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.channelRetention#"/>,
+              updated_by=<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,updated_at=now()
+            WHERE provider=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelProvider#"/>
+              AND channel=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelName#"/>
+          </cfquery>
+          <cfquery datasource="runner_dba">
+            INSERT INTO tb_vicky_channel_config_audit (provider,channel,previous_mode,new_mode,previous_config,new_config,id_operador)
+            VALUES (<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelProvider#"/>,
+                    <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelName#"/>,
+                    <cfqueryparam cfsqltype="cf_sql_varchar" value="#qVickyChannelPrevious.channel_mode#"/>,
+                    <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.channelMode#"/>,
+                    CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#serializeJSON(VARIABLES.channelPreviousConfig)#"/> AS jsonb),
+                    CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#serializeJSON(VARIABLES.channelNewConfig)#"/> AS jsonb),
+                    <cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>)
+          </cfquery>
         </cftransaction>
-        <cfset VARIABLES.vickyMessage="Canal direto da Meta atualizado para o modo "&(VARIABLES.metaMode EQ "public"?"Público":(VARIABLES.metaMode EQ "pilot"?"Piloto":"Desativado"))&". A alteração foi registrada na auditoria."/>
-      <cfelseif FORM.action EQ "save_meta_instagram">
-        <cfset VARIABLES.vickySection="canais"/><cfset VARIABLES.vickyErrorStep="configuração do Instagram Messaging API"/>
-        <cfif NOT structKeyExists(FORM,"csrf_token") OR compare(FORM.csrf_token&"",VARIABLES.vickyAdminCsrfToken) NEQ 0><cfthrow type="Vicky.InvalidCsrf" message="A sessão de segurança expirou. Recarregue a página e tente novamente."/></cfif>
-        <cfset VARIABLES.instagramMode=listFindNoCase("disabled,pilot,public",FORM.channel_mode&"")?lCase(FORM.channel_mode&""):"pilot"/>
-        <cfset VARIABLES.instagramEnabled=VARIABLES.instagramMode NEQ "disabled"/><cfset VARIABLES.instagramPilotOnly=VARIABLES.instagramMode NEQ "public"/>
-        <cfset VARIABLES.instagramLabel=left(trim(FORM.account_label&""),120)/><cfset VARIABLES.instagramAttempts=min(max(val(FORM.max_attempts),1),10)/>
-        <cfset VARIABLES.instagramHourlyLimit=min(max(val(FORM.max_messages_per_hour),1),300)/><cfset VARIABLES.instagramRetention=min(max(val(FORM.retention_days),1),730)/>
-        <cfif NOT len(VARIABLES.instagramLabel)><cfthrow type="Vicky.InstagramValidation" message="O nome do canal é obrigatório."/></cfif>
-        <cfif VARIABLES.instagramMode EQ "public" AND NOT structKeyExists(FORM,"public_confirmed")><cfthrow type="Vicky.InstagramValidation" message="Confirme que o piloto foi validado antes de liberar o Instagram ao público."/></cfif>
-        <cfquery name="qVickyInstagramAgentGate" datasource="runner_dba">SELECT enabled,beta_only,authenticated_only FROM tb_vicky_config WHERE id_config=1</cfquery>
-        <cfif VARIABLES.instagramMode EQ "public" AND (NOT qVickyInstagramAgentGate.recordCount OR NOT qVickyInstagramAgentGate.enabled OR qVickyInstagramAgentGate.beta_only OR NOT qVickyInstagramAgentGate.authenticated_only)><cfthrow type="Vicky.InstagramValidation" message="Para liberar o Instagram ao público, habilite a Vicky em produção e mantenha o acesso restrito a usuários autenticados."/></cfif>
-        <cftransaction>
-          <cfquery name="qVickyInstagramPrevious" datasource="runner_dba">SELECT enabled,pilot_only,account_label,max_attempts,max_messages_per_hour,retention_days FROM tb_vicky_channel_config WHERE provider='meta_instagram' AND channel='instagram' LIMIT 1 FOR UPDATE</cfquery>
-          <cfif NOT qVickyInstagramPrevious.recordCount><cfthrow type="Vicky.InstagramMissing" message="A configuração do Instagram Messaging API não foi instalada."/></cfif>
-          <cfset VARIABLES.instagramPreviousMode=NOT qVickyInstagramPrevious.enabled?"disabled":(qVickyInstagramPrevious.pilot_only?"pilot":"public")/>
-          <cfset VARIABLES.instagramPreviousConfig={enabled=qVickyInstagramPrevious.enabled?true:false,pilotOnly=qVickyInstagramPrevious.pilot_only?true:false,accountLabel=qVickyInstagramPrevious.account_label&"",maxAttempts=val(qVickyInstagramPrevious.max_attempts),maxMessagesPerHour=val(qVickyInstagramPrevious.max_messages_per_hour),retentionDays=val(qVickyInstagramPrevious.retention_days)}/>
-          <cfset VARIABLES.instagramNewConfig={enabled=VARIABLES.instagramEnabled,pilotOnly=VARIABLES.instagramPilotOnly,accountLabel=VARIABLES.instagramLabel,maxAttempts=VARIABLES.instagramAttempts,maxMessagesPerHour=VARIABLES.instagramHourlyLimit,retentionDays=VARIABLES.instagramRetention}/>
-          <cfquery datasource="runner_dba">UPDATE tb_vicky_channel_config SET enabled=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.instagramEnabled?1:0#"/> = 1),pilot_only=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.instagramPilotOnly?1:0#"/> = 1),account_label=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.instagramLabel#"/>,max_attempts=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.instagramAttempts#"/>,max_messages_per_hour=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.instagramHourlyLimit#"/>,retention_days=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.instagramRetention#"/>,updated_by=<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,updated_at=now() WHERE provider='meta_instagram' AND channel='instagram'</cfquery>
-          <cfquery datasource="runner_dba">INSERT INTO tb_vicky_channel_config_audit (provider,channel,previous_mode,new_mode,previous_config,new_config,id_operador) VALUES ('meta_instagram','instagram',<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.instagramPreviousMode#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.instagramMode#"/>,CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#serializeJSON(VARIABLES.instagramPreviousConfig)#"/> AS jsonb),CAST(<cfqueryparam cfsqltype="cf_sql_longvarchar" value="#serializeJSON(VARIABLES.instagramNewConfig)#"/> AS jsonb),<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>)</cfquery>
-        </cftransaction>
-        <cfset VARIABLES.vickyMessage="Canal Instagram atualizado para o modo "&(VARIABLES.instagramMode EQ "public"?"Público":(VARIABLES.instagramMode EQ "pilot"?"Piloto":"Desativado"))&". A alteração foi registrada na auditoria."/>
+        <cfset VARIABLES.vickyMessage="Configuração do canal atualizada e registrada na auditoria."/>
       <cfelseif FORM.action EQ "save_manychat">
         <cfset VARIABLES.vickySection="canais"/><cfset VARIABLES.vickyErrorStep="configuração do Manychat"/>
+        <cfif NOT structKeyExists(FORM,"csrf_token") OR compare(FORM.csrf_token&"",VARIABLES.vickyAdminCsrfToken) NEQ 0>
+          <cfthrow type="Vicky.InvalidCsrf" message="A sessão de segurança expirou. Recarregue a página e tente novamente."/>
+        </cfif>
+        <cfif structKeyExists(FORM,"manychat_audience") AND NOT listFindNoCase("all,verified_team",FORM.manychat_audience)>
+          <cfthrow type="Vicky.ManychatValidation" message="Selecione um público válido para o atendimento."/>
+        </cfif>
         <cfset VARIABLES.manychatEnabled=structKeyExists(FORM,"manychat_enabled")/><cfset VARIABLES.manychatLabel=left(trim(FORM.account_label&""),120)/><cfset VARIABLES.manychatTrigger=left(trim(FORM.trigger_name&""),120)/><cfset VARIABLES.manychatAttempts=min(max(val(FORM.max_attempts),1),10)/>
         <cfif NOT len(VARIABLES.manychatLabel) OR NOT len(VARIABLES.manychatTrigger)><cfthrow type="Vicky.ManychatValidation" message="Nome da conta e trigger são obrigatórios."/></cfif>
-        <cfquery datasource="runner_dba">UPDATE tb_vicky_manychat_config SET enabled=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.manychatEnabled ? 1 : 0#"/> = 1),account_label=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.manychatLabel#"/>,trigger_name=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.manychatTrigger#"/>,max_attempts=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.manychatAttempts#"/>,updated_by=<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,updated_at=now() WHERE id_config=1</cfquery>
+        <cfquery datasource="runner_dba">UPDATE tb_vicky_manychat_config SET
+          <cfif structKeyExists(FORM,"manychat_audience")>badge_only=(<cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.manychat_audience EQ 'verified_team'?1:0#"/> = 1),</cfif>
+          enabled=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.manychatEnabled ? 1 : 0#"/> = 1),account_label=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.manychatLabel#"/>,trigger_name=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.manychatTrigger#"/>,max_attempts=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.manychatAttempts#"/>,updated_by=<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,updated_at=now() WHERE id_config=1</cfquery>
         <cfset VARIABLES.vickyMessage="Configuração do canal atualizada. Segredos permanecem protegidos no ambiente do Road Runners."/>
       <cfelseif FORM.action EQ "rebuild_knowledge_index">
         <cfinclude template="knowledge_rebuild.cfm"/>
@@ -134,16 +179,16 @@
   <cfquery name="qVickyConfig" datasource="runner_dba">SELECT * FROM tb_vicky_config WHERE id_config=1</cfquery>
   <cfif VARIABLES.vickySection EQ "canais">
     <cfset VARIABLES.vickyErrorStep="verificação do canal Meta"/>
-    <cfquery name="qVickyMetaSchema" datasource="runner_dba">SELECT (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('tb_vicky_channel_config','tb_vicky_channel_link','tb_vicky_channel_queue','tb_vicky_channel_message','tb_vicky_channel_config_audit','tb_vicky_channel_maintenance')) AS tables_ready,(SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='tb_vicky_channel_config' AND column_name IN ('max_messages_per_hour','retention_days')) AS columns_ready</cfquery>
-    <cfset VARIABLES.vickyMetaSchemaReady=val(qVickyMetaSchema.tables_ready) EQ 6 AND val(qVickyMetaSchema.columns_ready) EQ 2/>
+    <cfquery name="qVickyMetaSchema" datasource="runner_dba">SELECT (SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_name IN ('tb_vicky_channel_config','tb_vicky_channel_link','tb_vicky_channel_queue','tb_vicky_channel_message','tb_vicky_channel_config_audit','tb_vicky_channel_maintenance')) AS tables_ready,(SELECT count(*) FROM information_schema.columns WHERE table_schema='public' AND table_name='tb_vicky_channel_config' AND column_name IN ('max_messages_per_hour','retention_days','badge_only')) AS columns_ready</cfquery>
+    <cfset VARIABLES.vickyMetaSchemaReady=val(qVickyMetaSchema.tables_ready) EQ 6 AND val(qVickyMetaSchema.columns_ready) EQ 3/>
     <cfif VARIABLES.vickyMetaSchemaReady>
       <cfset VARIABLES.vickyErrorStep="leitura do canal Meta"/>
-      <cfquery name="qVickyMetaConfig" datasource="runner_dba">SELECT *,CASE WHEN NOT enabled THEN 'disabled' WHEN pilot_only THEN 'pilot' ELSE 'public' END AS channel_mode FROM tb_vicky_channel_config WHERE provider='meta_cloud' AND channel='whatsapp' LIMIT 1</cfquery>
+      <cfquery name="qVickyMetaConfig" datasource="runner_dba">SELECT *,CASE WHEN NOT enabled THEN 'disabled' WHEN pilot_only THEN 'pilot' WHEN badge_only THEN 'verified_team' ELSE 'public' END AS channel_mode FROM tb_vicky_channel_config WHERE provider='meta_cloud' AND channel='whatsapp' LIMIT 1</cfquery>
       <cfquery name="qVickyMetaSummary" datasource="runner_dba">SELECT count(*) AS total,count(*) FILTER (WHERE status='active') AS active,count(*) FILTER (WHERE status='pending') AS pending,count(*) FILTER (WHERE status='revoked') AS revoked FROM tb_vicky_channel_link WHERE provider='meta_cloud' AND channel='whatsapp'</cfquery>
       <cfquery name="qVickyMetaQueue" datasource="runner_dba">SELECT id_vicky_channel_queue,RIGHT(external_contact_id,6) AS contact_suffix,status,attempts,error_code,created_at,completed_at FROM tb_vicky_channel_queue WHERE provider='meta_cloud' AND channel='whatsapp' ORDER BY id_vicky_channel_queue DESC LIMIT 100</cfquery>
       <cfquery name="qVickyMetaAudit" datasource="runner_dba">SELECT a.*,u.name AS operator_name FROM tb_vicky_channel_config_audit a LEFT JOIN tb_usuarios u ON u.id=a.id_operador WHERE a.provider='meta_cloud' AND a.channel='whatsapp' ORDER BY a.id_vicky_channel_config_audit DESC LIMIT 20</cfquery>
       <cfset VARIABLES.vickyErrorStep="leitura do canal Instagram"/>
-      <cfquery name="qVickyInstagramConfig" datasource="runner_dba">SELECT *,CASE WHEN NOT enabled THEN 'disabled' WHEN pilot_only THEN 'pilot' ELSE 'public' END AS channel_mode FROM tb_vicky_channel_config WHERE provider='meta_instagram' AND channel='instagram' LIMIT 1</cfquery>
+      <cfquery name="qVickyInstagramConfig" datasource="runner_dba">SELECT *,CASE WHEN NOT enabled THEN 'disabled' WHEN pilot_only THEN 'pilot' WHEN badge_only THEN 'verified_team' ELSE 'public' END AS channel_mode FROM tb_vicky_channel_config WHERE provider='meta_instagram' AND channel='instagram' LIMIT 1</cfquery>
       <cfset VARIABLES.vickyInstagramSchemaReady=qVickyInstagramConfig.recordCount GT 0/>
       <cfif VARIABLES.vickyInstagramSchemaReady>
         <cfquery name="qVickyInstagramSummary" datasource="runner_dba">SELECT count(*) AS total,count(*) FILTER (WHERE status='active') AS active,count(*) FILTER (WHERE status='pending') AS pending,count(*) FILTER (WHERE status='revoked') AS revoked FROM tb_vicky_channel_link WHERE provider='meta_instagram' AND channel='instagram'</cfquery>
