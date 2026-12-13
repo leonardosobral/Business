@@ -438,7 +438,7 @@
                                 </a>
                               </cfif>
                             </cfif>
-                            <a class="btn btn-sm btn-outline-secondary" href="<cfoutput>#encodeForHTMLAttribute(VARIABLES.contentAdminBaseUrl)#/admin/content_edit?id=#qContents.id#</cfoutput>" target="_blank" rel="noopener">
+                            <a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(reReplace(VARIABLES.contentAdminBaseUrl, "/+$", "") & "/admin/content_edit?id=" & qContents.id)#" target="_blank" rel="noopener">
                               Editar
                             </a>
                           </div>
