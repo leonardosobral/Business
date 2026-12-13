@@ -29,9 +29,10 @@ component output=false {
         if(isArray(value)){var values=[];for(var item in value)arrayAppend(values,wire(item));return values;}
         return value;
     }
-    public boolean function observe(required string module,required string operation,required string model,required struct response,numeric durationMs=0){
+    public boolean function observe(required string module,required string operation,required string model,required struct response,numeric durationMs=0,string edition=""){
         try{
             var event=normalize(module,operation,model,response,durationMs);
+            if(module EQ "news-digest" AND reFind("^(0[1-9]|[1-4][0-9]|5[0-3])/(20[0-9]{2}|teste)$",edition))event.edition=edition;
             if(!directoryExists(variables.directory))throw(type="OpenAIUsage.Storage",message="Storage unavailable.");
             var line=serializeJSON(wire(event)) & chr(10);
             if(len(line) GT 3000)throw(type="OpenAIUsage.Storage",message="Event too large.");

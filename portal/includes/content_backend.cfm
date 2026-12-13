@@ -59,7 +59,8 @@
 
 <cfquery name="qContentSummarySchema">
     SELECT to_regclass('news.tb_article_summary_jobs') IS NOT NULL AS jobs_ready,
-           to_regclass('news.tb_content_imports') IS NOT NULL AS imports_ready
+           to_regclass('news.tb_content_imports') IS NOT NULL AS imports_ready,
+           to_regclass('news.tb_weekly_digest_runs') IS NOT NULL AS weekly_ready
 </cfquery>
 
 <cfset VARIABLES.contentColumns = ValueList(qContentColumns.column_name)/>
@@ -243,6 +244,51 @@ function contentReimportProcess(required numeric contentId) {
 }
 </cfscript>
 
+<cfif structKeyExists(FORM,"weekly_cover")>
+    <cfif CGI.request_method NEQ "POST" OR NOT isDefined("qPerfil") OR NOT qPerfil.recordcount
+        OR NOT qPerfil.is_admin OR NOT qContentSummarySchema.weekly_ready
+        OR compare(trim(FORM.content_summary_csrf ?: ""), VARIABLES.contentSummaryCsrf) NEQ 0
+        OR NOT reFind("^[1-9][0-9]{0,8}:[0-9]{1,10}$",FORM.weekly_cover)>
+        <cfheader statuscode="403"/><cfabort/>
+    </cfif>
+    <cfscript>
+    VARIABLES.coverResultType="warning";
+    VARIABLES.coverNotice="Não foi possível confirmar a nova capa. Confira a versão atual e o prazo antes de repetir.";
+    try {
+        VARIABLES.coverEndpoint=reReplace(VARIABLES.contentAdminBaseUrl,"/+$","") &
+            "/api/admin/jobs/weekly_digest.cfm?phase=cover&content_id=" & listFirst(FORM.weekly_cover,":") &
+            "&revision=" & listLast(FORM.weekly_cover,":") & "&reviewer=" & int(qPerfil.id);
+        cfhttp(url=VARIABLES.coverEndpoint,method="post",result="coverResponse",timeout=92,throwOnError=false,redirect=false) {
+            cfhttpparam(type="header",name="X-API-Key",value=APPLICATION.cronJobs.secrets.conteudo_internal);
+            cfhttpparam(type="header",name="Accept",value="application/json");
+        }
+        if (val(coverResponse.statusCode) EQ 200 AND isJSON(coverResponse.fileContent)) {
+            VARIABLES.coverReply=deserializeJSON(coverResponse.fileContent);
+            if (VARIABLES.coverReply.ok AND VARIABLES.coverReply.result.status EQ "review") {
+                VARIABLES.coverResultType="success";
+                VARIABLES.coverNotice=VARIABLES.coverReply.result.cover_origin EQ "ai"
+                    ? "Nova capa gerada. Confira a imagem antes de aprovar."
+                    : "Capa montada com foto de reserva. Confira a imagem antes de aprovar.";
+            }
+        }
+    } catch (any coverError) {}
+    </cfscript>
+    <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.coverResultType#&summary_notice=#urlEncodedFormat(VARIABLES.coverNotice)#"/>
+</cfif>
+
+<cfif structKeyExists(FORM,"weekly_approval")>
+    <cfif CGI.request_method NEQ "POST" OR NOT isDefined("qPerfil") OR NOT qPerfil.recordcount
+        OR NOT qPerfil.is_admin OR NOT qContentSummarySchema.weekly_ready
+        OR compare(trim(FORM.content_summary_csrf ?: ""), VARIABLES.contentSummaryCsrf) NEQ 0>
+        <cfheader statuscode="403"/><cfabort/>
+    </cfif>
+    <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approve(FORM.weekly_approval,qPerfil.id)/>
+    <cfset VARIABLES.contentWeeklyNotice = VARIABLES.weeklyApproved
+        ? "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília desta sexta-feira."
+        : "Não foi possível aprovar. Confira o prazo, o status e a versão da matéria."/>
+    <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.weeklyApproved ? 'success' : 'warning'#&summary_notice=#urlEncodedFormat(VARIABLES.contentWeeklyNotice)#"/>
+</cfif>
+
 <cfif isDefined("FORM.reimport_content_id")
     AND isDefined("qPerfil")
     AND qPerfil.recordcount
@@ -355,6 +401,9 @@ function contentReimportProcess(required numeric contentId) {
             WHERE id IN (
                 <cfqueryparam cfsqltype="cf_sql_integer" value="#arrayToList(VARIABLES.contentBulkIds)#" list="true"/>
             )
+            <cfif qContentSummarySchema.weekly_ready>
+                AND NOT EXISTS (SELECT 1 FROM news.tb_weekly_digest_runs r WHERE r.content_id=content_row.id AND NOT r.is_test)
+            </cfif>
         </cfquery>
     </cfif>
 
@@ -417,6 +466,9 @@ function contentReimportProcess(required numeric contentId) {
                 id = id
             </cfif>
         WHERE id = <cfqueryparam cfsqltype="cf_sql_integer" value="#URL.content_id#"/>
+        <cfif VARIABLES.contentTogglePublished AND qContentSummarySchema.weekly_ready>
+            AND NOT EXISTS (SELECT 1 FROM news.tb_weekly_digest_runs r WHERE r.content_id=content_row.id AND NOT r.is_test)
+        </cfif>
     </cfquery>
 
     <cflocation addtoken="false" url="./?pagina=#VARIABLES.contentPage#&busca=#urlEncodedFormat(URL.busca)#&canal=#urlEncodedFormat(URL.canal)#&status=#urlEncodedFormat(VARIABLES.contentStatusFilter)#&destaque=#urlEncodedFormat(VARIABLES.contentFeaturedFilter)#"/>
@@ -611,6 +663,16 @@ function contentReimportProcess(required numeric contentId) {
 
 <cfquery name="qContents">
     SELECT cnt.id,
+           <cfif qContentSummarySchema.weekly_ready>
+             wk.id IS NOT NULL AS is_weekly,
+             CAST(cnt.xmin AS text) AS weekly_revision,
+             to_char(timezone('America/Sao_Paulo',wk.due_at),'DD/MM HH24:MI') AS weekly_due,
+             COALESCE(wk.status='draft' AND wk.scheduled AND statement_timestamp()>=wk.period_end+interval '5 minutes'
+                      AND statement_timestamp()<wk.due_at,false) AS weekly_open,
+             COALESCE(wk.approved_revision=CAST(cnt.xmin AS text),false) AS weekly_valid,
+           <cfelse>
+             false AS is_weekly, '' AS weekly_revision, '' AS weekly_due, false AS weekly_open, false AS weekly_valid,
+           </cfif>
            cnt.slug,
            cnt.title,
            <cfif VARIABLES.contentHasExcerpt>cnt.excerpt<cfelse>NULL::text AS excerpt</cfif>,
@@ -647,6 +709,15 @@ function contentReimportProcess(required numeric contentId) {
              false AS summary_source_available
            </cfif>
     FROM news.tb_content cnt
+    <cfif qContentSummarySchema.weekly_ready>
+        LEFT JOIN LATERAL (
+            SELECT r.id,r.status,r.period_end,r.source_ids->>'schedule'='friday_v1' AS scheduled,
+                   r.period_end+CASE WHEN r.source_ids->>'schedule'='sunday_v1' THEN interval '3 hours' ELSE interval '2 hours' END AS due_at,
+                   r.source_ids->>'approved_revision' AS approved_revision
+            FROM news.tb_weekly_digest_runs r WHERE r.content_id=cnt.id AND NOT r.is_test
+            ORDER BY r.id DESC LIMIT 1
+        ) wk ON true
+    </cfif>
     LEFT JOIN news.tb_content_types typ ON typ.id = cnt.content_type_id
     LEFT JOIN news.tb_categories cat ON cat.id = cnt.category_id
     LEFT JOIN news.tb_users usr ON usr.id = cnt.author_id

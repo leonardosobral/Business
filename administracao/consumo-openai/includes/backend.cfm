@@ -20,6 +20,6 @@ function usageLink(required string tab,numeric page=1){
     for(var key in fields)arrayAppend(pairs,encodeForURL(key) & "=" & encodeForURL(fields[key]));return "?" & arrayToList(pairs,"&");
 }
 function usageNumber(required numeric value){var formatter=createObject("java","java.text.NumberFormat").getNumberInstance(createObject("java","java.util.Locale").forLanguageTag("pt-BR"));formatter.setMaximumFractionDigits(0);return formatter.format(javacast("double",value)) & "";}
-function usageMoney(required numeric value){var formatter=createObject("java","java.text.NumberFormat").getNumberInstance(createObject("java","java.util.Locale").forLanguageTag("pt-BR"));var digits=value GT 0 AND value LT 0.01 ? 6 : 2;formatter.setMinimumFractionDigits(digits);formatter.setMaximumFractionDigits(digits);return "US$ " & formatter.format(javacast("double",value));}
+function usageMoney(required numeric value){var formatter=createObject("java","java.text.NumberFormat").getNumberInstance(createObject("java","java.util.Locale").forLanguageTag("pt-BR"));var digits=value GT 0 AND value LT 1 ? 6 : 2;formatter.setMinimumFractionDigits(digits);formatter.setMaximumFractionDigits(digits);return "US$ " & formatter.format(javacast("double",value));}
 function usageTime(required numeric value){return createObject("java","java.time.Instant").ofEpochMilli(javacast("long",value)).atZone(createObject("java","java.time.ZoneId").of("America/Sao_Paulo")).format(createObject("java","java.time.format.DateTimeFormatter").ofPattern("dd/MM/yyyy HH:mm:ss")) & "";}
 </cfscript>

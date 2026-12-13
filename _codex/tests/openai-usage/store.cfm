@@ -15,5 +15,18 @@ usageAssert(usageDailyTokens EQ r.summary.tokens AND abs(usageDailyCost-r.summar
 usageAssert(rows[1].day EQ f.start AND r.days[1].tokens EQ 110,"Agrupar pelo dia local ISO, nunca pelo builtin day() do ColdFusion.");
 rows[1].estimated_usd=1.2E-8;r=s.summarize(rows,f);usageAssert(abs(r.summary.usd-1.2E-8) LT 1E-12,"Custos pequenos em notação científica não podem ser truncados por val().");
 f.module="ai-mails";r=s.summarize(rows,f);usageAssert(r.summary.records EQ 0,"Aplicar filtros antes de agregar.");
+f.module="news-digest";
+digestRows=[];
+for(step in ["generate","verify","cover","cover"]){
+  usageRow=duplicate(rows[1]);usageRow.module="news-digest";usageRow.edition="51/2026";usageRow.operation=step;
+  usageRow.estimated_usd=0.005;usageRow.id=createUUID();arrayAppend(digestRows,usageRow);
+}
+arrayAppend(digestRows,duplicate(digestRows[1]));
+old=duplicate(digestRows[1]);structDelete(old,"edition");old.at_ms--;old.id="old";arrayAppend(digestRows,old);
+r=s.summarize(digestRows,f);
+usageAssert(r.totalRows EQ 5 AND arrayLen(r.weekly) EQ 2 AND r.weekly[1].cover.requests EQ 2 AND r.weekly[2].label EQ "Sem edição informada","Agrupar tentativas por edição sem duplicar o diário.");
+usageAssert(abs(r.weekly[1].total.usd-0.02) LT 1E-10 AND abs(r.summary.usd-0.025) LT 1E-10,"Totais da edição e do período.");
+f.model="gpt-image-2.6-sunburst";
+usageAssert(!arrayLen(s.summarize(digestRows,f).weekly),"Aplicar filtros antes dos totais por edição.");
 writeOutput("GEO_STORE_PASSED");
 </cfscript>

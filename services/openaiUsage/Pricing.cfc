@@ -1,5 +1,5 @@
 component output=false {
-    public string function version(){return "2026-10-23-standard-v1";}
+    public string function version(){return "2026-12-13-standard-v2";}
     private numeric function count(required any value){
         if(!isSimpleValue(value) OR !isNumeric(value) OR value LT 0 OR value GT 1000000000 OR fix(value) NEQ value)throw(type="OpenAIUsage.Invalid",message="Invalid token count.");
         return value+0;
@@ -24,14 +24,38 @@ component output=false {
         }catch(any invalid){}
         return m;
     }
+    // Direct Images API, raster output only. Do not bill the input total a second time.
+    private struct function imageEstimate(required struct result,required struct usage,required string tier){
+        var m=result.meter;
+        if(!listFind("default,auto,batch",tier)){result.reason="tier_unpriced";return result;}
+        result.reason="image_usage_incomplete";
+        if(m.cached OR m.write30 OR m.write12 OR m.output LTE 0)return result;
+        try{
+            var details=usage.input_tokens_details;
+            var textIn=count(details.text_tokens);
+            var imageIn=count(details.image_tokens);
+            if(textIn+imageIn NEQ m.input)return result;
+            if(structKeyExists(usage,"output_tokens_details")){
+                var generated=usage.output_tokens_details;
+                if(count(generated.image_tokens) NEQ m.output OR (structKeyExists(generated,"text_tokens") AND count(generated.text_tokens) NEQ 0))return result;
+            }
+            if(structKeyExists(usage,"total_tokens") AND count(usage.total_tokens) NEQ m.input+m.output)return result;
+            result.usd=(textIn*5+imageIn*8+m.output*30)*(tier EQ "batch" ? 0.5 : 1)/1000000;
+            result.known=true;
+            result.partial=false;
+            result.reason="estimated";
+        }catch(any invalid){}
+        return result;
+    }
     public struct function estimate(required string model,required struct usage,string tier="default"){
         var m=meter(usage);var out={known=false,usd=0,meter=m,version=version(),reason="usage_missing",partial=true};
         if(!m.known)return out;
         var name=reReplace(lCase(trim(model)),"-\d{4}-\d{2}-\d{2}$","");
-        var prices={"gpt-6-astra"=[10,50,1],"gpt-6.1-sol"=[2,10,0.1],"gpt-6-sol"=[2,10,0.2],"gpt-6-luna"=[0.1,0.5,0.01],"gpt-5.6-sol"=[4,20,0.4],"gpt-5.6-terra"=[2,12,0.2],"gpt-5.6-luna"=[0.2,1.2,0.02],"gpt-4.1-mini"=[0.4,1.6,0.1]};
+        var mode=len(trim(tier)) ? lCase(trim(tier)) : "default";
+        if(listFind("gpt-image-2,gpt-image-2.6-sunburst",name))return imageEstimate(out,usage,mode);
+        var prices={"gpt-6.1-terra"=[1,5,0.05],"gpt-6-astra"=[10,50,1],"gpt-6.1-sol"=[2,10,0.1],"gpt-6-sol"=[2,10,0.2],"gpt-6-luna"=[0.1,0.5,0.01],"gpt-5.6-sol"=[4,20,0.4],"gpt-5.6-terra"=[2,12,0.2],"gpt-5.6-luna"=[0.2,1.2,0.02],"gpt-4.1-mini"=[0.4,1.6,0.1]};
         if(!structKeyExists(prices,name)){out.reason="model_unpriced";return out;}
         var rate=duplicate(prices[name]);var modern=name NEQ "gpt-4.1-mini";
-        var mode=len(trim(tier)) ? lCase(trim(tier)) : "default";
         if(!listFind("default,auto,flex,batch,priority,ultrafast",mode)){out.reason="tier_unpriced";return out;}
         if(!modern AND !listFind("default,auto,priority,batch",mode)){out.reason="tier_unpriced";return out;}
         if(mode EQ "ultrafast" AND name NEQ "gpt-6-astra"){out.reason="tier_unpriced";return out;}

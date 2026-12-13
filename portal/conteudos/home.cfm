@@ -321,7 +321,9 @@
                       </cfif>
                       <tr>
                         <td>
-                          <input class="form-check-input content-bulk-checkbox" type="checkbox" name="content_ids" value="#qContents.id#" aria-label="Selecionar #encodeForHTMLAttribute(qContents.title)#"/>
+                          <cfif NOT qContents.is_weekly>
+                            <input class="form-check-input content-bulk-checkbox" type="checkbox" name="content_ids" value="#qContents.id#" aria-label="Selecionar #encodeForHTMLAttribute(qContents.title)#"/>
+                          </cfif>
                         </td>
                         <td class="content-thumb-cell">
                           <button type="button" class="content-preview-trigger"
@@ -358,8 +360,11 @@
                         <td class="content-cell">
                           <div class="mb-1">
                             <span class="badge <cfif VARIABLES.contentPublished>badge-success<cfelseif VARIABLES.contentEditorialStatus EQ "review">badge-warning text-dark<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">badge-secondary<cfelse>badge-danger</cfif>">
-                              <cfif VARIABLES.contentPublished>Exibido<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">Rejeitado<cfelseif VARIABLES.contentEditorialStatus EQ "review">Pendente de curadoria<cfelse>Oculto</cfif>
+                              <cfif VARIABLES.contentPublished>Exibido<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">Rejeitado<cfelseif qContents.is_weekly AND NOT qContents.weekly_open>Prazo encerrado<cfelseif qContents.is_weekly AND VARIABLES.contentEditorialStatus EQ "approved"><cfif qContents.weekly_valid>Aprovado e agendado<cfelse>Revisar novamente</cfif><cfelseif VARIABLES.contentEditorialStatus EQ "review">Pendente de curadoria<cfelse>Oculto</cfif>
                             </span>
+                            <cfif qContents.is_weekly AND NOT VARIABLES.contentPublished>
+                              <div class="small">Fechamento semanal · #encodeForHTML(qContents.weekly_due)# (Brasília)</div>
+                            </cfif>
                           </div>
                           <cfif VARIABLES.contentFeatured>
                             <div><span class="badge badge-warning text-dark"><i class="fa-solid fa-star me-1"></i>Destaque na home</span></div>
@@ -405,14 +410,23 @@
                                 <i class="fa-solid fa-wand-magic-sparkles me-1"></i><cfif len(trim(qContents.excerpt & "")) GT 0 OR qContents.summary_status EQ "done">Reprocessar resumo<cfelse>Processar resumo</cfif>
                               </button>
                             </cfif>
+                            <cfif qContents.is_weekly AND NOT VARIABLES.contentPublished>
+                              <cfif qContents.weekly_open AND VARIABLES.contentEditorialStatus EQ "review">
+                                <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-approve
+                                  name="weekly_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar para sexta-feira às 20h</button>
+                                <button class="btn btn-sm btn-outline-secondary" type="submit" formnovalidate data-weekly-cover
+                                  name="weekly_cover" value="#qContents.id#:#qContents.weekly_revision#">Gerar outra capa</button>
+                              </cfif>
+                            <cfelse>
                             <a class="btn btn-sm <cfif VARIABLES.contentPublished>btn-outline-danger<cfelse>btn-outline-success</cfif>" href="./?acao=pub_status&content_id=#qContents.id#&published=#NOT VARIABLES.contentPublished#&pagina=#VARIABLES.contentPage#&busca=#urlEncodedFormat(URL.busca)#&canal=#urlEncodedFormat(URL.canal)#&status=#urlEncodedFormat(VARIABLES.contentStatusFilter)#&destaque=#urlEncodedFormat(VARIABLES.contentFeaturedFilter)#">
                               <cfif VARIABLES.contentPublished>Ocultar<cfelse>Exibir</cfif>
                             </a>
+                            </cfif>
                             <cfif VARIABLES.contentEditorialStatus EQ "review">
                               <a class="btn btn-sm btn-outline-danger" href="./?acao=editorial_status&content_id=#qContents.id#&editorial_status=rejected&pagina=#VARIABLES.contentPage#&busca=#urlEncodedFormat(URL.busca)#&canal=#urlEncodedFormat(URL.canal)#&status=#urlEncodedFormat(VARIABLES.contentStatusFilter)#&destaque=#urlEncodedFormat(VARIABLES.contentFeaturedFilter)#" onclick="return confirm('Rejeitar este conteúdo e mantê-lo oculto?');">
                                 Rejeitar
                               </a>
-                            <cfelseif NOT VARIABLES.contentPublished AND listFindNoCase("rejected,draft", VARIABLES.contentEditorialStatus)>
+                            <cfelseif NOT VARIABLES.contentPublished AND (listFindNoCase("rejected,draft", VARIABLES.contentEditorialStatus) OR (qContents.is_weekly AND VARIABLES.contentEditorialStatus EQ "approved"))>
                               <a class="btn btn-sm btn-outline-warning" href="./?acao=editorial_status&content_id=#qContents.id#&editorial_status=review&pagina=#VARIABLES.contentPage#&busca=#urlEncodedFormat(URL.busca)#&canal=#urlEncodedFormat(URL.canal)#&status=#urlEncodedFormat(VARIABLES.contentStatusFilter)#&destaque=#urlEncodedFormat(VARIABLES.contentFeaturedFilter)#">
                                 Retornar à curadoria
                               </a>
@@ -552,6 +566,19 @@
 
     if (bulkForm) {
       bulkForm.addEventListener('submit', function (event) {
+        if (event.submitter && event.submitter.matches('[data-weekly-cover]')) {
+          if (bulkForm.dataset.rendering || !window.confirm('Substituir a capa por uma nova imagem? A IA terá novo custo. O texto não será alterado.')) {
+            event.preventDefault();
+            return;
+          }
+          bulkForm.dataset.rendering = 'true';
+          event.submitter.textContent = 'Gerando capa…';
+          return;
+        }
+        if (event.submitter && event.submitter.matches('[data-weekly-approve]')) {
+          if (!window.confirm('Aprovar esta versão para publicação nesta sexta-feira às 20h de Brasília?')) event.preventDefault();
+          return;
+        }
         const summaryButton = event.submitter && event.submitter.matches('[data-summary-action]')
           ? event.submitter
           : null;

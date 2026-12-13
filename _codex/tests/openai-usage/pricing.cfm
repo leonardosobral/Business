@@ -10,5 +10,15 @@ usageAssert(!p.estimate("not-a-priced-model",sample,"default").known,"Modelo des
 usageAssert(!p.estimate("gpt-6-astra",{},"default").known,"Uso ausente não pode parecer zero.");
 usageAssert(!p.estimate("gpt-6-astra",{input_tokens=10,output_tokens=2,input_tokens_details={cached_tokens=20}},"default").known,"Rejeitar decomposição impossível.");
 usageAssert(!p.estimate("gpt-6-astra",sample,"unknown-tier").known,"Tier não reconhecido precisa continuar desconhecido.");
+r=p.estimate("gpt-6.1-terra-2026-10-26",sample);
+usageAssert(r.known AND !r.partial AND abs(r.usd-0.01995) LT 1E-10,"Terra: não somar cache e raciocínio novamente.");
+r=p.estimate("gpt-6.1-terra",{input_tokens=300000,output_tokens=1000});
+usageAssert(r.known AND r.partial AND abs(r.usd-0.6075) LT 1E-10,"Contexto longo e dados parciais.");
+photo={input_tokens=120,output_tokens=1100,input_tokens_details={text_tokens=100,image_tokens=20},total_tokens=1220};
+r=p.estimate("gpt-image-2.6-sunburst",photo);
+usageAssert(r.known AND !r.partial AND abs(r.usd-0.03366) LT 1E-10,"Capa: discriminar texto, imagem e saída.");
+usageAssert(!p.estimate("gpt-image-2.6-sunburst",{input_tokens=100,output_tokens=1000}).known,"Sem detalhamento não estimar custo da capa.");
+photo.input_tokens_details.image_tokens=10;
+usageAssert(!p.estimate("gpt-image-2.6-sunburst",photo).known,"Entrada inconsistente.");
 writeOutput("GEO_PRICING_PASSED");
 </cfscript>

@@ -6,7 +6,7 @@ component output=false {
         "helpdesk"={label="Help Desk",url="/helpdesk/"},
         "vicky"={label="Vicky · conversas",url="/administracao/vicky/?secao=auditoria"},
         "news-summaries"={label="Resumos de notícias",url="/portal/conteudos/"},
-        "news-digest"={label="Resumo semanal",url="/portal/conteudos/"},
+        "news-digest"={label="Fechamento semanal",url="/portal/conteudos/"},
         "news-audio"={label="Áudio de notícias",url="/portal/conteudos/"}
     };}
 }

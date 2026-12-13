@@ -79,8 +79,22 @@ component output=false {
         if(row.tokens_known){total.measured++;total.input+=row.input_tokens;total.output+=row.output_tokens;total.tokens+=row.input_tokens+row.output_tokens;total.cached+=row.cached_tokens;total.write30+=row.write_30m_tokens;total.write12+=row.write_12h_tokens;}else total.unknown++;
         if(row.cost_known){total.usd+=row.estimated_usd;if(row.partial_cost)total.partial++;}else total.unpriced++;
     }
+    private void function addWeekly(required struct groups,required struct row){
+        var edition=structKeyExists(row,"edition") AND isSimpleValue(row.edition) ? row.edition : "";
+        if(!reFind("^(0[1-9]|[1-4][0-9]|5[0-3])/(20[0-9]{2}|teste)$",edition))edition="";
+        var key=len(edition) ? edition : "unknown";
+        row.weeklyLabel=!len(edition) ? "Sem edição informada" : (listLast(edition,"/") EQ "teste" ? "Teste de produção" : edition);
+        if(!structKeyExists(groups,key)){
+            groups[key]={label=row.weeklyLabel,lastMs=0,generate=empty(),verify=empty(),cover=empty(),total=empty()};
+        }
+        var group=groups[key];
+        group.lastMs=max(group.lastMs,row.at_ms);
+        add(group.total,row);
+        if(listFindNoCase("generate,verify,cover",row.operation))add(group[row.operation],row);
+    }
     public struct function summarize(required array rows,required struct f){
-        var out={summary=empty(),modules=[],days=[],history=[],models=[],totalRows=0,hasNext=false};var modules={};var days={};var selected=[];var seen={};var modelSet={};var catalog=new services.openaiUsage.Catalog().modules();
+        var weeklyGroups={};
+        var out={summary=empty(),weekly=[],modules=[],days=[],history=[],models=[],totalRows=0,hasNext=false};var modules={};var days={};var selected=[];var seen={};var modelSet={};var catalog=new services.openaiUsage.Catalog().modules();
         for(var key in catalog){modules[key]=empty();modules[key].id=key;modules[key].label=catalog[key].label;modules[key].url=catalog[key].url;}
         for(var row in rows){
             if(!structKeyExists(modules,row.module) OR row.at_ms LT f.fromMs OR row.at_ms GTE f.toMs)continue;
@@ -89,10 +103,13 @@ component output=false {
             modelSet[row.model]=true;
             if((f.module NEQ "all" AND row.module NEQ f.module) OR (len(f.model) AND row.model NEQ f.model) OR (f.status NEQ "all" AND row.status NEQ f.status))continue;
             row.day=localDateKey(row.at_ms);row.label=modules[row.module].label;
+            if(row.module EQ "news-digest")addWeekly(weeklyGroups,row);
             add(out.summary,row);add(modules[row.module],row);
             if(!structKeyExists(days,row.day)){days[row.day]=empty();days[row.day].day=row.day;}
             add(days[row.day],row);arrayAppend(selected,row);
         }
+        for(key in weeklyGroups)arrayAppend(out.weekly,weeklyGroups[key]);
+        arraySort(out.weekly,function(a,b){return a.lastMs EQ b.lastMs ? compare(a.label,b.label) : (a.lastMs GT b.lastMs ? -1 : 1);});
         for(key in modules)if(f.module EQ "all" OR f.module EQ key)arrayAppend(out.modules,modules[key]);
         arraySort(out.modules,function(a,b){if(a.usd NEQ b.usd)return a.usd GT b.usd ? -1 : 1;if(a.tokens NEQ b.tokens)return a.tokens GT b.tokens ? -1 : 1;return compareNoCase(a.label,b.label);});
         var cursor=createObject("java","java.time.LocalDate").parse(f.start);var finish=createObject("java","java.time.LocalDate").parse(f.end);

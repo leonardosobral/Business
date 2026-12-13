@@ -21,3 +21,21 @@ Business: geolocalização/enriquecimento, reescritas/traduções, AI-mails e lo
 ## Verificação e publicação
 
 Testar cálculo, cache, ausência de uso, erros 429/timeout, privacidade, concorrência, filtros/datas, deduplicação, agregação e acesso. Fixtures nativas ColdFusion e consultas legadas somente leitura; sem geração paga. Conferir hashes do servidor, manter backup recuperável, aplicar somente escopo com comparação antes de cada troca, validar rotas e interface autenticada e preservar hashes de guardas. Não declarar coleta de um módulo publicada sem verificar o wrapper real desse módulo.
+
+## Fechamento semanal · 13/12/2026
+
+Em `/administracao/consumo-openai/?module=news-digest`, a visão geral separa
+redação, verificação factual e capa por edição ISO. Contabiliza cada chamada,
+inclusive tentativas repetidas, após deduplicação por evento e aplicação dos
+filtros. O campo opcional `edition` não exige conversão do diário. Eventos
+anteriores permanecem sem edição se a identificação estiver ausente. As
+verificações reais com identificação `SS/teste` aparecem como teste de produção.
+
+A tabela `2026-12-13-standard-v2` mantém as tarifas anteriores e passa a
+reconhecer GPT-6.1 Terra (US$ 1 / 5 por milhão de tokens de entrada / saída;
+leitura US$ 0,05 e escrita US$ 1,25 ou 2,50) e capas PNG da Images API com
+GPT-Image-2.6 Sunburst (US$ 5 por milhão de tokens de texto, 8 por milhão de
+tokens de imagem na entrada e 30 por milhão de tokens de imagem gerados).
+Valores padrão conforme a [tabela da OpenAI](https://developers.openai.com/api/docs/pricing).
+O News calcula a estimativa ao gravar. O Business não reprecifica o diário.
+Manter Pricing, Observer e Catalog sincronizados nos dois projetos.
