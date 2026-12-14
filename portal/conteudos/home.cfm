@@ -363,7 +363,7 @@
                               <cfif VARIABLES.contentPublished>Exibido<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">Rejeitado<cfelseif qContents.is_weekly AND NOT qContents.weekly_open>Prazo encerrado<cfelseif qContents.is_weekly AND VARIABLES.contentEditorialStatus EQ "approved"><cfif qContents.weekly_valid>Aprovado e agendado<cfelse>Revisar novamente</cfif><cfelseif VARIABLES.contentEditorialStatus EQ "review">Pendente de curadoria<cfelse>Oculto</cfif>
                             </span>
                             <cfif qContents.is_weekly AND NOT VARIABLES.contentPublished>
-                              <div class="small">Fechamento semanal · #encodeForHTML(qContents.weekly_due)# (Brasília)</div>
+                              <div class="small"><cfif qContents.weekly_retro>Edição retroativa<cfelse>Fechamento semanal</cfif> · #encodeForHTML(qContents.weekly_due)# (Brasília)</div>
                             </cfif>
                           </div>
                           <cfif VARIABLES.contentFeatured>
@@ -412,10 +412,15 @@
                             </cfif>
                             <cfif qContents.is_weekly AND NOT VARIABLES.contentPublished>
                               <cfif qContents.weekly_open AND VARIABLES.contentEditorialStatus EQ "review">
+                                <cfif qContents.weekly_retro>
+                                <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-retro
+                                  name="weekly_retro_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar e publicar com data de 11/12 às 20h</button>
+                                <cfelse>
                                 <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-approve
                                   name="weekly_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar para sexta-feira às 20h</button>
                                 <button class="btn btn-sm btn-outline-secondary" type="submit" formnovalidate data-weekly-cover
                                   name="weekly_cover" value="#qContents.id#:#qContents.weekly_revision#">Gerar outra capa</button>
+                                </cfif>
                               </cfif>
                             <cfelse>
                             <a class="btn btn-sm <cfif VARIABLES.contentPublished>btn-outline-danger<cfelse>btn-outline-success</cfif>" href="./?acao=pub_status&content_id=#qContents.id#&published=#NOT VARIABLES.contentPublished#&pagina=#VARIABLES.contentPage#&busca=#urlEncodedFormat(URL.busca)#&canal=#urlEncodedFormat(URL.canal)#&status=#urlEncodedFormat(VARIABLES.contentStatusFilter)#&destaque=#urlEncodedFormat(VARIABLES.contentFeaturedFilter)#">
@@ -573,6 +578,10 @@
           }
           bulkForm.dataset.rendering = 'true';
           event.submitter.textContent = 'Gerando capa…';
+          return;
+        }
+        if (event.submitter && event.submitter.matches('[data-weekly-retro]')) {
+          if (!window.confirm('Aprovar e publicar esta edição agora com data de 11/12/2026 às 20h de Brasília?')) event.preventDefault();
           return;
         }
         if (event.submitter && event.submitter.matches('[data-weekly-approve]')) {

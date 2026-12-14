@@ -276,15 +276,21 @@ function contentReimportProcess(required numeric contentId) {
     <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.coverResultType#&summary_notice=#urlEncodedFormat(VARIABLES.coverNotice)#"/>
 </cfif>
 
-<cfif structKeyExists(FORM,"weekly_approval")>
+<cfif structKeyExists(FORM,"weekly_approval") OR structKeyExists(FORM,"weekly_retro_approval")>
     <cfif CGI.request_method NEQ "POST" OR NOT isDefined("qPerfil") OR NOT qPerfil.recordcount
         OR NOT qPerfil.is_admin OR NOT qContentSummarySchema.weekly_ready
         OR compare(trim(FORM.content_summary_csrf ?: ""), VARIABLES.contentSummaryCsrf) NEQ 0>
         <cfheader statuscode="403"/><cfabort/>
     </cfif>
-    <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approve(FORM.weekly_approval,qPerfil.id)/>
+    <cfset VARIABLES.weeklyRetro = structKeyExists(FORM,"weekly_retro_approval")/>
+    <cfif VARIABLES.weeklyRetro>
+        <cfset VARIABLES.weeklyApproved = NOT structKeyExists(FORM,"weekly_approval") AND new portal.services.weekly_approval().approveRetro(FORM.weekly_retro_approval,qPerfil.id)/>
+    <cfelse>
+        <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approve(FORM.weekly_approval,qPerfil.id)/>
+    </cfif>
     <cfset VARIABLES.contentWeeklyNotice = VARIABLES.weeklyApproved
-        ? "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília desta sexta-feira."
+        ? (VARIABLES.weeklyRetro ? "Edição aprovada e publicada com data de 11/12/2026 às 20h de Brasília."
+           : "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília desta sexta-feira.")
         : "Não foi possível aprovar. Confira o prazo, o status e a versão da matéria."/>
     <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.weeklyApproved ? 'success' : 'warning'#&summary_notice=#urlEncodedFormat(VARIABLES.contentWeeklyNotice)#"/>
 </cfif>
@@ -666,12 +672,13 @@ function contentReimportProcess(required numeric contentId) {
            <cfif qContentSummarySchema.weekly_ready>
              wk.id IS NOT NULL AS is_weekly,
              CAST(cnt.xmin AS text) AS weekly_revision,
+             COALESCE(wk.retro,false) AS weekly_retro,
              to_char(timezone('America/Sao_Paulo',wk.due_at),'DD/MM HH24:MI') AS weekly_due,
-             COALESCE(wk.status='draft' AND wk.scheduled AND statement_timestamp()>=wk.period_end+interval '5 minutes'
-                      AND statement_timestamp()<wk.due_at,false) AS weekly_open,
+             COALESCE(wk.status='draft' AND ((wk.scheduled AND statement_timestamp()>=wk.period_end+interval '5 minutes'
+                      AND statement_timestamp()<wk.due_at) OR (wk.retro AND statement_timestamp()>=wk.due_at)),false) AS weekly_open,
              COALESCE(wk.approved_revision=CAST(cnt.xmin AS text),false) AS weekly_valid,
            <cfelse>
-             false AS is_weekly, '' AS weekly_revision, '' AS weekly_due, false AS weekly_open, false AS weekly_valid,
+             false AS is_weekly, '' AS weekly_revision, '' AS weekly_due, false AS weekly_open, false AS weekly_valid, false AS weekly_retro,
            </cfif>
            cnt.slug,
            cnt.title,
@@ -712,6 +719,9 @@ function contentReimportProcess(required numeric contentId) {
     <cfif qContentSummarySchema.weekly_ready>
         LEFT JOIN LATERAL (
             SELECT r.id,r.status,r.period_end,r.source_ids->>'schedule'='friday_v1' AS scheduled,
+                   (r.id=36 AND r.content_id=3199 AND r.edition='50/2026' AND r.source_ids->>'schedule'='friday_retro_v1'
+                    AND r.period_start=TIMESTAMPTZ '2026-12-04 18:00:00-03' AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03'
+                    AND r.source_ids->>'approved_revision' IS NULL AND r.source_ids->>'cover_id'=CAST(cnt.featured_media_id AS text)) AS retro,
                    r.period_end+CASE WHEN r.source_ids->>'schedule'='sunday_v1' THEN interval '3 hours' ELSE interval '2 hours' END AS due_at,
                    r.source_ids->>'approved_revision' AS approved_revision
             FROM news.tb_weekly_digest_runs r WHERE r.content_id=cnt.id AND NOT r.is_test
