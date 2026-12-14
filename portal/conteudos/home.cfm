@@ -414,7 +414,7 @@
                               <cfif qContents.weekly_open AND VARIABLES.contentEditorialStatus EQ "review">
                                 <cfif qContents.weekly_retro>
                                 <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-retro
-                                  name="weekly_retro_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar e publicar com data de 11/12 às 20h</button>
+                                  name="weekly_retro_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar e publicar com data de #encodeForHTML(qContents.weekly_due)#</button>
                                 <cfelse>
                                 <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-approve
                                   name="weekly_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar para sexta-feira às 20h</button>
@@ -581,7 +581,7 @@
           return;
         }
         if (event.submitter && event.submitter.matches('[data-weekly-retro]')) {
-          if (!window.confirm('Aprovar e publicar esta edição agora com data de 11/12/2026 às 20h de Brasília?')) event.preventDefault();
+          if (!window.confirm(event.submitter.textContent.trim() + ' (horário de Brasília)?')) event.preventDefault();
           return;
         }
         if (event.submitter && event.submitter.matches('[data-weekly-approve]')) {

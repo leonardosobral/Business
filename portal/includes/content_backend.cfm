@@ -289,7 +289,7 @@ function contentReimportProcess(required numeric contentId) {
         <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approve(FORM.weekly_approval,qPerfil.id)/>
     </cfif>
     <cfset VARIABLES.contentWeeklyNotice = VARIABLES.weeklyApproved
-        ? (VARIABLES.weeklyRetro ? "Edição aprovada e publicada com data de 11/12/2026 às 20h de Brasília."
+        ? (VARIABLES.weeklyRetro ? "Edição aprovada e publicada com a data da sexta-feira da edição às 20h de Brasília."
            : "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília desta sexta-feira.")
         : "Não foi possível aprovar. Confira o prazo, o status e a versão da matéria."/>
     <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.weeklyApproved ? 'success' : 'warning'#&summary_notice=#urlEncodedFormat(VARIABLES.contentWeeklyNotice)#"/>
@@ -719,9 +719,14 @@ function contentReimportProcess(required numeric contentId) {
     <cfif qContentSummarySchema.weekly_ready>
         LEFT JOIN LATERAL (
             SELECT r.id,r.status,r.period_end,r.source_ids->>'schedule'='friday_v1' AS scheduled,
-                   (r.id=36 AND r.content_id=3199 AND r.edition='50/2026' AND r.source_ids->>'schedule'='friday_retro_v1'
-                    AND r.period_start=TIMESTAMPTZ '2026-12-04 18:00:00-03' AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03'
-                    AND r.source_ids->>'approved_revision' IS NULL AND r.source_ids->>'cover_id'=CAST(cnt.featured_media_id AS text)) AS retro,
+                   (((r.id=36 AND r.content_id=3199 AND r.edition='50/2026' AND r.source_ids->>'schedule'='friday_retro_v1'
+                    AND r.period_start=TIMESTAMPTZ '2026-12-04 18:00:00-03' AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03')
+                    OR (r.source_ids->>'schedule'='friday_archive_2026_v1' AND r.status='draft'
+                    AND r.period_end BETWEEN TIMESTAMPTZ '2026-01-02 18:00-03' AND TIMESTAMPTZ '2026-12-04 18:00-03'
+                    AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
+                    AND r.period_start=r.period_end-interval '7 days' AND r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY')))
+                    AND r.source_ids->>'approved_revision' IS NULL AND (r.source_ids->>'cover_id'=CAST(cnt.featured_media_id AS text)
+                    OR r.source_ids->'cover_id'=to_jsonb(cnt.featured_media_id))) AS retro,
                    r.period_end+CASE WHEN r.source_ids->>'schedule'='sunday_v1' THEN interval '3 hours' ELSE interval '2 hours' END AS due_at,
                    r.source_ids->>'approved_revision' AS approved_revision
             FROM news.tb_weekly_digest_runs r WHERE r.content_id=cnt.id AND NOT r.is_test

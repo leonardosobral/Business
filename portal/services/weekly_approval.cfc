@@ -1,7 +1,7 @@
 component output="false" {
-    // One historical edition only. Neither the date nor the schedule comes from the browser.
+    // Dates are derived from the stored Friday, never from the browser.
     public boolean function approveRetro(required string selection, required numeric reviewer) {
-        if (!reFind("^3199:[0-9]{1,10}$", selection) OR reviewer LTE 0) return false;
+        if (!reFind("^[1-9][0-9]{0,8}:[0-9]{1,10}$", selection) OR reviewer LTE 0) return false;
         var receipt = queryExecute("
             WITH published AS (
                 UPDATE news.tb_content c
@@ -9,14 +9,20 @@ component output="false" {
                        published_at=timezone('America/Sao_Paulo',r.period_end+interval '2 hours'),
                        updated_at=timezone('America/Sao_Paulo',statement_timestamp())
                   FROM news.tb_weekly_digest_runs r
-                 WHERE c.id=3199 AND CAST(c.xmin AS text)=:revision
+                 WHERE c.id=:id AND CAST(c.xmin AS text)=:revision
                    AND c.editorial_status='review' AND NOT c.published AND c.published_at IS NULL
-                   AND r.id=36 AND r.content_id=c.id AND NOT r.is_test AND r.status='draft'
-                   AND r.source_ids->>'schedule'='friday_retro_v1' AND r.edition='50/2026'
+                   AND r.content_id=c.id AND NOT r.is_test AND r.status='draft'
+                   AND ((c.id=3199 AND r.id=36 AND r.source_ids->>'schedule'='friday_retro_v1' AND r.edition='50/2026'
                    AND r.period_start=TIMESTAMPTZ '2026-12-04 18:00:00-03'
-                   AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03'
+                   AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03')
+                   OR (r.source_ids->>'schedule'='friday_archive_2026_v1'
+                   AND r.period_end BETWEEN TIMESTAMPTZ '2026-01-02 18:00-03' AND TIMESTAMPTZ '2026-12-04 18:00-03'
+                   AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
+                   AND r.period_start=r.period_end-interval '7 days'
+                   AND r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY')))
                    AND statement_timestamp()>=r.period_end+interval '2 hours'
-                   AND r.source_ids->>'cover_id'=CAST(c.featured_media_id AS text)
+                   AND (r.source_ids->>'cover_id'=CAST(c.featured_media_id AS text)
+                        OR r.source_ids->'cover_id'=to_jsonb(c.featured_media_id))
                    AND r.source_ids->>'approved_revision' IS NULL
                 RETURNING r.id AS run_id, CAST(c.xmin AS text) AS revision
             )
@@ -26,6 +32,7 @@ component output="false" {
                    'reviewed_revision',CAST(:revision AS text),'approved_revision',p.revision,
                    'published_at_actual',statement_timestamp())
               FROM published p WHERE r.id=p.run_id RETURNING r.id", {
+            id={value=listFirst(selection,":"),cfsqltype="cf_sql_integer"},
             revision={value=listLast(selection,":"),cfsqltype="cf_sql_varchar"},
             reviewer={value=reviewer,cfsqltype="cf_sql_integer"}
         });
