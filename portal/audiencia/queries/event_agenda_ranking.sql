@@ -1,6 +1,6 @@
 WITH clock AS (
     SELECT now() AS until_at, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS today
-), bounds AS (
+), bounds AS NOT MATERIALIZED (
     SELECT *, (today - (:days - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo' AS since_at
     FROM clock
 ), saved AS MATERIALIZED (
@@ -31,8 +31,10 @@ WITH clock AS (
     FROM counts n JOIN public.tb_evento_corridas c USING(id_evento)
 ), selected AS MATERIALIZED (
     SELECT * FROM catalog ORDER BY athletes DESC,data_inicial,content_id LIMIT 50 OFFSET :offset
-), measured AS MATERIALIZED (
-    SELECT DISTINCT ON (e.page_view_id) e.page_view_id,e.content_id,e.visitor_id,e.session_id,e.page_family,e.content_type
+), measured AS (
+    -- Keep only IDs and the eligibility flag in the sort. A duplicate may belong to a different page.
+    SELECT DISTINCT ON (e.page_view_id) e.content_id,e.visitor_id,e.session_id,
+           (e.page_family='event' AND e.content_type='event') AS is_event_page
     FROM audience.events e CROSS JOIN bounds b
     WHERE e.environment='prod' AND e.site_host IN ('roadrunners.run','www.roadrunners.run')
       AND (:include_internal OR NOT e.is_internal) AND e.event_kind='page_view'
@@ -41,8 +43,9 @@ WITH clock AS (
 ), audience_counts AS (
     SELECT e.content_id,count(*) AS pageviews,count(DISTINCT e.visitor_id) AS visitors,
            count(DISTINCT e.session_id) AS sessions
-    FROM measured e JOIN selected s USING(content_id)
-    WHERE e.page_family='event' AND e.content_type='event' GROUP BY e.content_id
+    FROM measured e
+    WHERE e.is_event_page AND e.content_id IN (SELECT content_id FROM selected)
+    GROUP BY e.content_id
 ), ranking AS (
     SELECT s.content_id,s.event_name,s.tag,s.city,s.uf,coalesce(s.event_date,'Sem data') AS event_date,
            coalesce(s.event_year,0) AS event_year,s.athletes,s.missing_fields,

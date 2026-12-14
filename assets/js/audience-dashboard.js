@@ -59,6 +59,39 @@
     root.addEventListener('popstate', restoreFormat);
     restoreFormat();
   }
+  // Fragments on older shared links never reach the server. Reuse the filtered
+  // local link and keep the original fragment for nested reports and regional formats.
+  function mountPages(page) {
+    const navigation = page.querySelector('[data-audience-pages]');
+    if (!navigation) return;
+    const items = Array.from(navigation.querySelectorAll('a[data-section]'));
+    const aliases = {
+      regioes:'regions', capacidade:'capacity', inventario:'positions', conteudo:'content',
+      aquisicao:'acquisition', campanhas:'campaigns', 'jornada-live':'campaigns',
+      cobertura:'coverage', 'cobertura-pastas':'coverage', 'verified-entries-title':'acquisition'
+    };
+    function followHash() {
+      let id;
+      try { id = decodeURIComponent(root.location.hash.slice(1)); } catch (_) { return; }
+      if (!id || root.document.getElementById(id)) return;
+      let section = Object.hasOwn(aliases,id) ? aliases[id] : '';
+      if (id.startsWith('regioes-')) section = 'regions';
+      if (id.startsWith('audience-')) section = id.slice('audience-'.length);
+      const link = items.find(item => item.dataset.section === section);
+      if (!link || link.getAttribute('aria-current') === 'page') return;
+      const next = new URL(link.href);
+      next.hash = root.location.hash;
+      root.location.replace(next.href);
+    }
+    items.forEach((link,index) => link.addEventListener('keydown', event => {
+      const positions = {ArrowRight:(index+1)%items.length, ArrowLeft:(index+items.length-1)%items.length, Home:0, End:items.length-1};
+      if (!Object.hasOwn(positions,event.key)) return;
+      event.preventDefault();
+      items[positions[event.key]].focus();
+    }));
+    root.addEventListener('hashchange', followHash);
+    followHash();
+  }
   function mountTabs(page, refreshCharts) {
     const navigation = page.querySelector('[data-audience-tabs]');
     if (!navigation) return;
@@ -122,6 +155,18 @@
         const owner = panels.findIndex(panel => panel.contains(form));
         const index = owner < 0 ? active : owner;
         const hash = indexForHash(root.location.hash) === index ? root.location.hash : '#' + panels[index].id;
+        // Send the active tab with a switch from the seven-day view to a long window.
+        const period = form.querySelector('[name="dias"]');
+        if (period && (period.value === '30' || period.value === '90')) {
+          let input = form.querySelector('[name="aba"]');
+          if (!input) {
+            input = root.document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'aba';
+            form.appendChild(input);
+          }
+          input.value = panels[index].id.slice('audience-'.length);
+        }
         form.setAttribute('action', (form.getAttribute('action') || '').split('#')[0] + hash);
       });
     });
@@ -154,6 +199,7 @@
       // MDB's responsive charts listen for size changes after their panel is shown.
       root.requestAnimationFrame(() => root.dispatchEvent(new Event('resize')));
     }
+    mountPages(page);
     mountRegionFormats(page);
     mountTabs(page, refreshCharts);
     refreshCharts();

@@ -306,7 +306,7 @@ O painel nao grava segredos reais no banco. Cada job guarda apenas `secret_ref`.
 O importador automatizado usa um endpoint separado da pagina manual:
 
 - endpoint: `POST https://runnerhub.run/api/ticketsports/jobs/import.cfm`
-- autenticacao: `X-API-Key` (`auth_mode = api_key_header`)
+- autenticacao: `Authorization: Bearer` (`auth_mode = bearer`)
 - secret ref no Business: `runnerhub_ticketsports`
 - token correspondente no RunnerHub: campo `jobToken` de `ticketsports.local.cfm`
 - schema de estado no RunnerHub: `/api/ticketsports/jobs/ticketsports_job_schema.sql`
@@ -315,6 +315,25 @@ O importador automatizado usa um endpoint separado da pagina manual:
 O job nasce inativo e em `dryRun`. Depois de validar a resposta, altere `dryRun`
 para `false`, execute uma pagina manualmente e somente entao ative o agendamento.
 O cursor e salvo por evento, portanto o corpo do cron nao precisa informar a pagina.
+
+#### Webhook de Floripa 2027
+
+O [painel do webhook](https://business.roadrunners.run/administracao/cron-jobs/ticketsports.cfm)
+exige administração global, sem conta selecionada, simulação ou sessão de suporte.
+O painel e o receptor do RunnerHub usam o mesmo diretório privado no servidor,
+`/var/lib/runnerhub/ticketsports-webhook/88278`. Em outro servidor será
+necessário compartilhar esse armazenamento com acesso restrito.
+
+1. Copie a URL completa no painel. Trate-a como segredo.
+2. No painel do organizador da Ticket Sports, abra Integração, informe a URL do
+   post e salve para gerar a chave de validação.
+3. Salve a chave no Business. Volte à Ticket, valide a URL, ative e salve.
+4. Atualize o painel do Business. Uma resposta à validação indica que o
+   receptor devolveu a chave. A confirmação da ativação é feita na Ticket.
+
+A contagem informa quantas entregas distintas do evento 88278 foram
+arquivadas. Um mesmo pedido pode ter mais de uma entrega se mudar de status.
+O webhook não liga o cron, não importa o histórico e não altera o painel de vendas.
 
 ### Vinculacao de eventos da Foco Radical
 

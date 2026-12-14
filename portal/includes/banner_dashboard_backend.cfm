@@ -27,18 +27,18 @@
             ORDER BY lower(campaign.name), campaign.campaign_id
         </cfquery>
         <cfset VARIABLES.bannerDashboardFilter = bannerDashboardFilters(URL,qBannerDashboardChoices)/>
-        <cfif NOT VARIABLES.bannerDashboardFilter.invalidBanner>
+        <cfif NOT VARIABLES.bannerDashboardFilter.invalidBanner AND NOT VARIABLES.bannerDashboardFilter.invalidPeriod>
             <cfquery name="qBannerDashboardDaily" datasource="runnerhub">
                 WITH days AS (
-                    SELECT generate_series(current_date - (<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.bannerDashboardFilter.days - 1#"/> * interval '1 day'), current_date, interval '1 day')::date AS metric_date
+                    SELECT generate_series(CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.bannerDashboardFilter.fromDate#"/> AS date), CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.bannerDashboardFilter.toDate#"/> AS date), interval '1 day')::date AS metric_date
                 ), metrics AS (
                     SELECT metric.metric_date, sum(metric.viewable_impression_count)::bigint AS impressions,
                            sum(metric.valid_click_count)::bigint AS clicks
                     FROM ads.daily_metrics metric
                     WHERE metric.account_id = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.bannerOwnerAccountId#"/>
                       AND metric.billing_model = 'HOUSE' AND metric.ad_type = 'BANNER'
-                      AND metric.metric_date >= current_date - (<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.bannerDashboardFilter.days - 1#"/> * interval '1 day')
-                      AND metric.metric_date <= current_date
+                      AND metric.metric_date >= CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.bannerDashboardFilter.fromDate#"/> AS date)
+                      AND metric.metric_date <= CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.bannerDashboardFilter.toDate#"/> AS date)
                     <cfif qBannerDashboardChoices.recordcount>
                       AND metric.campaign_id::text IN (<cfqueryparam cfsqltype="cf_sql_varchar" value="#len(VARIABLES.bannerDashboardFilter.banner) ? VARIABLES.bannerDashboardFilter.banner : valueList(qBannerDashboardChoices.id_banner)#" list="true"/>)
                     <cfelse>

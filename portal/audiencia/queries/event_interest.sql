@@ -1,7 +1,7 @@
 WITH clock AS (
     SELECT now() AS until_at, (now() AT TIME ZONE 'America/Sao_Paulo')::date AS today,
            CASE WHEN :days >= 30 THEN 30 ELSE 7 END AS trend_days
-), bounds AS (
+), bounds AS NOT MATERIALIZED (
     SELECT *, (today - (:days - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo' AS since_at,
            (today - (trend_days - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo' AS recent_at,
            (today - (2 * trend_days - 1))::timestamp AT TIME ZONE 'America/Sao_Paulo' AS previous_at,
@@ -9,7 +9,11 @@ WITH clock AS (
                AT TIME ZONE 'America/Sao_Paulo' AS previous_until
     FROM clock
 ), measured AS MATERIALIZED (
-    SELECT DISTINCT ON (e.page_view_id) e.*
+    -- Deduplicate across the whole site before identifying event pages.
+    SELECT DISTINCT ON (e.page_view_id)
+           e.page_view_id,e.occurred_at,e.received_at,e.visitor_id,e.session_id,
+           (e.page_family = 'event' AND e.content_type = 'event') AS is_event_page,
+           e.content_id,e.source,e.medium,e.campaign,e.referrer_host,e.device_class,e.visitor_uf
     FROM audience.events e CROSS JOIN bounds b
     WHERE e.environment = 'prod' AND e.site_host IN ('roadrunners.run','www.roadrunners.run')
       AND (:include_internal OR NOT e.is_internal)
@@ -17,14 +21,20 @@ WITH clock AS (
       AND e.occurred_at >= least(b.since_at,b.previous_at - interval '1 day')
       AND e.occurred_at <= b.until_at
     ORDER BY e.page_view_id,e.occurred_at,e.event_key
+), observed_days AS (
+    SELECT (occurred_at AT TIME ZONE 'America/Sao_Paulo')::date AS observed_day,
+           min(occurred_at) AS first_at
+    FROM measured GROUP BY 1
 ), coverage AS (
-    SELECT min(e.occurred_at) AS first_observed,
-           coalesce(min(e.occurred_at) < max(b.previous_at)
-             AND count(DISTINCT (e.occurred_at AT TIME ZONE 'America/Sao_Paulo')::date)
-                 FILTER (WHERE e.occurred_at >= b.previous_at) = 2 * max(b.trend_days),false) AS comparison_ready
-    FROM measured e CROSS JOIN bounds b
+    SELECT min(e.first_at) AS first_observed,
+           coalesce(min(e.first_at) < max(b.previous_at)
+             AND count(*) FILTER (WHERE e.first_at >= b.previous_at) = 2 * max(b.trend_days),false) AS comparison_ready
+    FROM observed_days e CROSS JOIN bounds b
 ), event_pages AS MATERIALIZED (
-    SELECT * FROM measured WHERE page_family = 'event' AND content_type = 'event'
+    SELECT page_view_id,occurred_at,received_at,visitor_id,session_id,content_id,
+           coalesce(nullif(source,''),nullif(referrer_host,''),'Não identificada') AS source,
+           medium,campaign,device_class,visitor_uf
+    FROM measured WHERE is_event_page
 ), catalog AS MATERIALIZED (
     SELECT ids.content_id, c.nome_evento,c.tag,c.cidade,c.estado,c.data_inicial,c.data_final,c.ativo,
            c.id_evento IS NULL AS catalog_missing,
@@ -41,12 +51,16 @@ WITH clock AS (
         CASE WHEN ids.content_id ~ '^[1-9][0-9]{0,9}$'
              THEN CASE WHEN ids.content_id::bigint <= 2147483647 THEN ids.content_id::integer END END
     CROSS JOIN bounds b
-), filtered AS MATERIALIZED (
-    SELECT e.* FROM event_pages e JOIN catalog c USING(content_id) CROSS JOIN bounds b
-    WHERE (:term = '' OR position(lower(:term) in lower(concat_ws(' ',e.content_id,c.nome_evento,c.tag,c.cidade,c.estado))) > 0)
+), eligible AS MATERIALIZED (
+    -- Evaluate the text and date filters once per event, not per view.
+    SELECT c.content_id
+    FROM catalog c CROSS JOIN bounds b
+    WHERE (:term = '' OR position(lower(:term) in lower(concat_ws(' ',c.content_id,c.nome_evento,c.tag,c.cidade,c.estado))) > 0)
       AND (:uf = '' OR upper(c.estado) = :uf)
-      AND (:event_id = '' OR e.content_id = :event_id)
+      AND (:event_id = '' OR c.content_id = :event_id)
       AND (:stage = 'all' OR (:stage = 'future' AND c.data_final >= b.today) OR (:stage = 'past' AND c.data_final < b.today))
+), filtered AS MATERIALIZED (
+    SELECT e.* FROM event_pages e WHERE e.content_id IN (SELECT content_id FROM eligible)
 ), period_pages AS MATERIALIZED (
     SELECT e.* FROM filtered e CROSS JOIN bounds b WHERE e.occurred_at >= b.since_at
 ), counts AS (
@@ -75,17 +89,20 @@ WITH clock AS (
 ), gaps AS (
     SELECT * FROM event_rows WHERE pageviews > 0 AND cardinality(missing_fields) > 0
     ORDER BY upcoming DESC,pageviews DESC,visitors DESC,content_id LIMIT 20
+), daily_counts AS (
+    SELECT (occurred_at AT TIME ZONE 'America/Sao_Paulo')::date AS local_day,
+           count(page_view_id) AS pageviews
+    FROM period_pages GROUP BY 1
 ), daily AS (
-    SELECT to_char(d.day,'DD/MM') AS day,count(p.page_view_id) AS pageviews
+    SELECT to_char(d.day,'DD/MM') AS day,coalesce(p.pageviews,0) AS pageviews
     FROM bounds b CROSS JOIN LATERAL generate_series(b.today - (:days - 1),b.today,interval '1 day') d(day)
-    LEFT JOIN period_pages p ON (p.occurred_at AT TIME ZONE 'America/Sao_Paulo')::date = d.day::date
-    GROUP BY d.day ORDER BY d.day
+    LEFT JOIN daily_counts p ON p.local_day=d.day::date ORDER BY d.day
 ), sources AS (
-    SELECT coalesce(nullif(source,''),nullif(referrer_host,''),'Não identificada') AS source,
+    SELECT source,
            count(*) AS pageviews,count(DISTINCT visitor_id) AS visitors,count(DISTINCT session_id) AS sessions
     FROM period_pages GROUP BY 1 ORDER BY pageviews DESC,source LIMIT 30
 ), campaigns AS (
-    SELECT coalesce(nullif(source,''),nullif(referrer_host,''),'Não identificada') AS source,
+    SELECT source,
            coalesce(medium,'') AS medium,coalesce(campaign,'') AS campaign,
            count(*) AS pageviews,count(DISTINCT visitor_id) AS visitors,count(DISTINCT session_id) AS sessions
     FROM period_pages GROUP BY 1,2,3 ORDER BY pageviews DESC,source,medium,campaign LIMIT 30
@@ -99,17 +116,22 @@ WITH clock AS (
     SELECT e.content_id,e.session_id,
            lag(e.content_id) OVER (PARTITION BY e.session_id ORDER BY e.occurred_at,e.page_view_id) AS previous_id
     FROM event_pages e CROSS JOIN bounds b WHERE e.occurred_at >= b.since_at
-), flow_counts AS (
+), flow_counts AS MATERIALIZED (
+    -- The filter applies to the destination only. Its ID determines eligibility for all sessions.
+    SELECT s.previous_id,s.content_id,count(*) AS transitions,count(DISTINCT s.session_id) AS sessions
+    FROM sequenced s
+    WHERE s.previous_id <> s.content_id
+      AND s.session_id IS NOT NULL
+      AND s.content_id IN (SELECT content_id FROM eligible)
+    GROUP BY s.previous_id,s.content_id
+), top_flows AS MATERIALIZED (
+    SELECT * FROM flow_counts ORDER BY transitions DESC,previous_id,content_id LIMIT 20
+), flows AS (
     SELECT coalesce(a.nome_evento,'Evento ' || s.previous_id) AS from_event,
            coalesce(z.nome_evento,'Evento ' || s.content_id) AS to_event,
-           count(*) AS transitions,count(DISTINCT s.session_id) AS sessions
-    FROM sequenced s JOIN catalog a ON a.content_id=s.previous_id JOIN catalog z ON z.content_id=s.content_id
-    WHERE s.previous_id <> s.content_id
-      AND EXISTS (SELECT 1 FROM period_pages f WHERE f.session_id=s.session_id AND f.content_id=s.content_id)
-    GROUP BY s.previous_id,s.content_id,a.nome_evento,z.nome_evento
-    ORDER BY transitions DESC,s.previous_id,s.content_id
-), flows AS (
-    SELECT * FROM flow_counts LIMIT 20
+           s.transitions,s.sessions
+    FROM top_flows s JOIN catalog a ON a.content_id=s.previous_id JOIN catalog z ON z.content_id=s.content_id
+    ORDER BY s.transitions DESC,s.previous_id,s.content_id
 )
 SELECT json_build_object(
     'meta', (SELECT json_build_object('since',to_char(since_at AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI'),

@@ -107,19 +107,34 @@ VARIABLES.audienceParams = {
     "page_family" = {value=VARIABLES.audienceFamily, cfsqltype="cf_sql_varchar"},
     "device_class" = {value=VARIABLES.audienceDevice, cfsqltype="cf_sql_varchar"}
 };
+// A long report loads only the selected section. The URL never supplies a file name.
+VARIABLES.audienceSectionQueries = {
+    "overview"=["summary","regions","daily"], "regions"=["regions"], "capacity"=[],
+    "positions"=["inventory"], "content"=["content"], "acquisition"=["origins"],
+    "campaigns"=["acquisition"], "advertisers"=[], "coverage"=["summary","coverage"]
+};
+VARIABLES.audienceSection = lCase(audienceInput("aba"));
+if (!len(VARIABLES.audienceSection) OR !structKeyExists(VARIABLES.audienceSectionQueries,VARIABLES.audienceSection)) {
+    VARIABLES.audienceSection = "overview";
+}
+VARIABLES.audiencePaged = VARIABLES.audienceDays GT 7;
+VARIABLES.audienceRequired = VARIABLES.audiencePaged ? VARIABLES.audienceSectionQueries[VARIABLES.audienceSection]
+    : ["summary","inventory","regions","content","origins","acquisition","daily","coverage"];
 try {
     VARIABLES.audienceSchema = queryExecute("SELECT to_regclass('audience.events') IS NOT NULL AS ready, to_regclass('audience.maintenance_state') IS NOT NULL AS retention_ready", {}, {datasource="runnerhub", timeout=10});
     VARIABLES.audienceReady = VARIABLES.audienceSchema.ready[1];
     if (VARIABLES.audienceReady) {
         VARIABLES.audienceQueryDirectory = getDirectoryFromPath(getCurrentTemplatePath()) & "../audiencia/queries/";
         VARIABLES.audienceFilterSql = fileRead(VARIABLES.audienceQueryDirectory & "filter.sql", "UTF-8");
-        for (VARIABLES.audienceQueryName in ["summary","inventory","regions","content","origins","acquisition","daily","coverage"]) {
+        for (VARIABLES.audienceQueryName in VARIABLES.audienceRequired) {
             VARIABLES.audienceSql = replace(fileRead(VARIABLES.audienceQueryDirectory & VARIABLES.audienceQueryName & ".sql", "UTF-8"), "/* AUDIENCE_FILTER */", VARIABLES.audienceFilterSql);
             VARIABLES.audienceQueries[VARIABLES.audienceQueryName] = queryExecute(VARIABLES.audienceSql, VARIABLES.audienceParams, {datasource="runnerhub", timeout=15, cachedwithin=createTimeSpan(0,0,1,0)});
         }
         VARIABLES.audienceSummary = {first_event="", last_received=""};
-        structAppend(VARIABLES.audienceSummary, queryGetRow(VARIABLES.audienceQueries.summary, 1), true);
-        if (VARIABLES.audienceFamily EQ "verified") {
+        if (structKeyExists(VARIABLES.audienceQueries,"summary")) {
+            structAppend(VARIABLES.audienceSummary, queryGetRow(VARIABLES.audienceQueries.summary, 1), true);
+        }
+        if ((NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "acquisition") AND VARIABLES.audienceFamily EQ "verified") {
             try {
                 VARIABLES.audienceEntrySql = replace(fileRead(VARIABLES.audienceQueryDirectory & "verified_entries.sql", "UTF-8"), "/* AUDIENCE_FILTER */", VARIABLES.audienceFilterSql);
                 VARIABLES.audienceQueries.verifiedEntries = queryExecute(VARIABLES.audienceEntrySql, VARIABLES.audienceParams, {datasource="runnerhub", timeout=15, cachedwithin=createTimeSpan(0,0,1,0)});
@@ -127,38 +142,44 @@ try {
                 writeLog(file="audience_measurement", type="error", text="Business verified offer entries unavailable: " & left(audienceEntryReadError.type & "", 100));
             }
         }
-        // Observed occupancy supports diagnostic filters and fails independently of existing reports.
-        try {
-            VARIABLES.audienceOccupancySql = audienceOccupancyStatement("occupancy");
-            VARIABLES.audienceOccupancyResult = queryExecute(VARIABLES.audienceOccupancySql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
-            audienceValidateOccupancy(VARIABLES.audienceOccupancyResult);
-            VARIABLES.audienceOccupancyQuery = VARIABLES.audienceOccupancyResult;
-            VARIABLES.audienceOccupancyStatus = "ready";
-        } catch(any audienceOccupancyReadError) {
-            writeLog(file="audience_measurement",type="error",text="Business audience occupancy unavailable: " & left(audienceOccupancyReadError.type & "",100));
+        if (NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "overview") {
+            // Observed occupancy supports diagnostic filters and fails independently of existing reports.
+            try {
+                VARIABLES.audienceOccupancySql = audienceOccupancyStatement("occupancy");
+                VARIABLES.audienceOccupancyResult = queryExecute(VARIABLES.audienceOccupancySql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
+                audienceValidateOccupancy(VARIABLES.audienceOccupancyResult);
+                VARIABLES.audienceOccupancyQuery = VARIABLES.audienceOccupancyResult;
+                VARIABLES.audienceOccupancyStatus = "ready";
+            } catch(any audienceOccupancyReadError) {
+                writeLog(file="audience_measurement",type="error",text="Business audience occupancy unavailable: " & left(audienceOccupancyReadError.type & "",100));
+            }
         }
-        // Detail failures never zero or hide the already available headline and reports.
-        try {
-            VARIABLES.audienceRegionOccupancySql = audienceOccupancyStatement("occupancy_regions");
-            VARIABLES.audienceRegionOccupancyResult = queryExecute(VARIABLES.audienceRegionOccupancySql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
-            audienceValidateOccupancy(VARIABLES.audienceRegionOccupancyResult,true);
-            VARIABLES.audienceRegionOccupancyQuery = VARIABLES.audienceRegionOccupancyResult;
-            VARIABLES.audienceRegionOccupancyStatus = "ready";
-        } catch(any audienceRegionOccupancyReadError) {
-            writeLog(file="audience_measurement",type="error",text="Business regional occupancy unavailable: " & left(audienceRegionOccupancyReadError.type & "",100));
+        if (NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "regions") {
+            // Detail failures never zero or hide the already available headline and reports.
+            try {
+                VARIABLES.audienceRegionOccupancySql = audienceOccupancyStatement("occupancy_regions");
+                VARIABLES.audienceRegionOccupancyResult = queryExecute(VARIABLES.audienceRegionOccupancySql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
+                audienceValidateOccupancy(VARIABLES.audienceRegionOccupancyResult,true);
+                VARIABLES.audienceRegionOccupancyQuery = VARIABLES.audienceRegionOccupancyResult;
+                VARIABLES.audienceRegionOccupancyStatus = "ready";
+            } catch(any audienceRegionOccupancyReadError) {
+                writeLog(file="audience_measurement",type="error",text="Business regional occupancy unavailable: " & left(audienceRegionOccupancyReadError.type & "",100));
+            }
         }
-        try {
-            VARIABLES.audienceCoveragePathsSql = replace(fileRead(VARIABLES.audienceQueryDirectory & "coverage_paths.sql","UTF-8"),"/* AUDIENCE_FILTER */",VARIABLES.audienceFilterSql);
-            VARIABLES.audienceCoveragePathsResult = queryExecute(VARIABLES.audienceCoveragePathsSql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
-            audienceValidateCoveragePaths(VARIABLES.audienceCoveragePathsResult);
-            VARIABLES.audienceCoveragePathsQuery = VARIABLES.audienceCoveragePathsResult;
-            VARIABLES.audienceCoveragePathsStatus = "ready";
-        } catch(any audienceCoveragePathsReadError) {
-            writeLog(file="audience_measurement",type="error",text="Business coverage paths unavailable: " & left(audienceCoveragePathsReadError.type & "",100));
+        if (NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "coverage") {
+            try {
+                VARIABLES.audienceCoveragePathsSql = replace(fileRead(VARIABLES.audienceQueryDirectory & "coverage_paths.sql","UTF-8"),"/* AUDIENCE_FILTER */",VARIABLES.audienceFilterSql);
+                VARIABLES.audienceCoveragePathsResult = queryExecute(VARIABLES.audienceCoveragePathsSql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
+                audienceValidateCoveragePaths(VARIABLES.audienceCoveragePathsResult);
+                VARIABLES.audienceCoveragePathsQuery = VARIABLES.audienceCoveragePathsResult;
+                VARIABLES.audienceCoveragePathsStatus = "ready";
+            } catch(any audienceCoveragePathsReadError) {
+                writeLog(file="audience_measurement",type="error",text="Business coverage paths unavailable: " & left(audienceCoveragePathsReadError.type & "",100));
+            }
         }
         // Optional read: a missing template or query failure cannot hide the existing counters.
         // Commercial scenarios never use internal tests, nonproduction or origin-UF filters.
-        if (VARIABLES.audienceDimension EQ "market" AND VARIABLES.audienceEnvironment EQ "prod" AND NOT VARIABLES.audienceIncludeInternal) {
+        if ((NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "capacity") AND VARIABLES.audienceDimension EQ "market" AND VARIABLES.audienceEnvironment EQ "prod" AND NOT VARIABLES.audienceIncludeInternal) {
             try {
                 VARIABLES.audienceCapacitySql = fileRead(VARIABLES.audienceQueryDirectory & "capacity.sql","UTF-8");
                 VARIABLES.audienceCapacityQuery = queryExecute(VARIABLES.audienceCapacitySql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
@@ -168,32 +189,36 @@ try {
                 writeLog(file="audience_measurement",type="error",text="Business audience capacity unavailable: " & left(audienceCapacityReadError.type & "",100));
             }
         }
-        // Catalog lookup and the new report are optional: failure cannot hide existing audience data.
-        try {
-            VARIABLES.audienceLiveParams = duplicate(VARIABLES.audienceParams);
-            structAppend(VARIABLES.audienceLiveParams, {
-                "live_source"={value=VARIABLES.audienceLiveSource,cfsqltype="cf_sql_varchar"},
-                "live_campaign"={value=VARIABLES.audienceLiveCampaign,cfsqltype="cf_sql_varchar"},
-                "live_city"={value=VARIABLES.audienceLiveCity,cfsqltype="cf_sql_varchar"},
-                "live_event"={value=VARIABLES.audienceLiveEvent,cfsqltype="cf_sql_varchar"}
-            });
-            VARIABLES.audienceLiveSql = replace(fileRead(VARIABLES.audienceQueryDirectory & "live_journey.sql","UTF-8"),"/* AUDIENCE_FILTER */",VARIABLES.audienceFilterSql);
-            VARIABLES.audienceLiveQuery = queryExecute(VARIABLES.audienceLiveSql,VARIABLES.audienceLiveParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
-        } catch(any audienceLiveReadError) {
-            VARIABLES.audienceLiveUnavailable = true;
-            writeLog(file="audience_measurement",type="error",text="Business LIVE journey report unavailable: " & left(audienceLiveReadError.type & "",100));
+        if (NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "campaigns") {
+            // Catalog lookup and the new report are optional: failure cannot hide existing audience data.
+            try {
+                VARIABLES.audienceLiveParams = duplicate(VARIABLES.audienceParams);
+                structAppend(VARIABLES.audienceLiveParams, {
+                    "live_source"={value=VARIABLES.audienceLiveSource,cfsqltype="cf_sql_varchar"},
+                    "live_campaign"={value=VARIABLES.audienceLiveCampaign,cfsqltype="cf_sql_varchar"},
+                    "live_city"={value=VARIABLES.audienceLiveCity,cfsqltype="cf_sql_varchar"},
+                    "live_event"={value=VARIABLES.audienceLiveEvent,cfsqltype="cf_sql_varchar"}
+                });
+                VARIABLES.audienceLiveSql = replace(fileRead(VARIABLES.audienceQueryDirectory & "live_journey.sql","UTF-8"),"/* AUDIENCE_FILTER */",VARIABLES.audienceFilterSql);
+                VARIABLES.audienceLiveQuery = queryExecute(VARIABLES.audienceLiveSql,VARIABLES.audienceLiveParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
+            } catch(any audienceLiveReadError) {
+                VARIABLES.audienceLiveUnavailable = true;
+                writeLog(file="audience_measurement",type="error",text="Business LIVE journey report unavailable: " & left(audienceLiveReadError.type & "",100));
+            }
         }
-        // Read-only linkage by delivery UUID; never writes Ads/billing or estimates missing attribution.
-        VARIABLES.audienceAdvertiserUnavailable = false;
-        try {
-            VARIABLES.audienceAdvertiserSql = replace(fileRead(VARIABLES.audienceQueryDirectory & "advertiser_acquisition.sql","UTF-8"),"/* AUDIENCE_FILTER */",VARIABLES.audienceFilterSql);
-            VARIABLES.audienceAdvertiserQuery = queryExecute(VARIABLES.audienceAdvertiserSql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
-        } catch(any advertiserReadError) {
-            VARIABLES.audienceAdvertiserUnavailable = true;
-            writeLog(file="audience_measurement",type="error",text="Business advertiser acquisition report unavailable: " & left(advertiserReadError.type & "",100));
+        if (NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "advertisers") {
+            // Read-only linkage by delivery UUID; never writes Ads/billing or estimates missing attribution.
+            VARIABLES.audienceAdvertiserUnavailable = false;
+            try {
+                VARIABLES.audienceAdvertiserSql = replace(fileRead(VARIABLES.audienceQueryDirectory & "advertiser_acquisition.sql","UTF-8"),"/* AUDIENCE_FILTER */",VARIABLES.audienceFilterSql);
+                VARIABLES.audienceAdvertiserQuery = queryExecute(VARIABLES.audienceAdvertiserSql,VARIABLES.audienceParams,{datasource="runnerhub",timeout=15,cachedwithin=createTimeSpan(0,0,1,0)});
+            } catch(any advertiserReadError) {
+                VARIABLES.audienceAdvertiserUnavailable = true;
+                writeLog(file="audience_measurement",type="error",text="Business advertiser acquisition report unavailable: " & left(advertiserReadError.type & "",100));
+            }
         }
         // Optional operational state must never make the audience report unavailable.
-        if (VARIABLES.audienceSchema.retention_ready[1]) {
+        if ((NOT VARIABLES.audiencePaged OR VARIABLES.audienceSection EQ "coverage") AND VARIABLES.audienceSchema.retention_ready[1]) {
             try {
                 VARIABLES.audienceRetentionQuery = queryExecute("SELECT last_status, last_success_at, (last_success_at IS NULL OR last_success_at < now()-interval '2 hours') AS stale, has_more FROM audience.maintenance_state WHERE task_name='events_retention'", {}, {datasource="runnerhub",timeout=5});
                 if (VARIABLES.audienceRetentionQuery.recordcount) {

@@ -25,15 +25,15 @@ function bannerManagementStatusLabel(required string value) {return value;}
 function bannerManagementTargetLabel(required boolean value) {return value ? 'Nova aba' : 'Mesma janela';}
 VARIABLES.bannerManagementCsrf='test-csrf';
 savecontent variable='html' { include root & 'portal/includes/banner_dashboard_list.cfm'; }
-check(find('A &lt;banner&gt;',html)>0 AND find('q=&lt;test&gt;',html)>0,'real details escape stored fields');
+check(find('A &lt;banner&gt;',html)>0 AND find(encodeForHTML('q=<test>'),html)>0,'real details escape stored fields');
 check(find('<details class="banner-operation"',html)>0 AND find('<summary',html)>0 AND find('Ver detalhes',html)>0,'native keyboard-operable collapsed rows');
-check(find('name="banner_csrf" value="test-csrf"',html)>0 AND find('value="PAUSED"',html)>0,'status actions preserve CSRF and active pause');
+check(find('name="banner_csrf" value="' & encodeForHTMLAttribute('test-csrf') & '"',html)>0 AND find('value="PAUSED"',html)>0,'status actions preserve CSRF and active pause');
 check(find('banner_editar=',html)==0,'active banner cannot bypass pause-before-edit');
 check(find('CTR indisponível sem impressões',html)>0,'no misleading zero CTR when impressions missing');
 querySetCell(qBannerManagementList,'status','PAUSED',1);
 querySetCell(qBannerManagementList,'banner_metadata','{"banner_scope_v1":{"regions_mode":"SELECTED","regions":["SC"],"pages_mode":"SELECTED","pages":["event"]}}',1);
 savecontent variable='html' { include root & 'portal/includes/banner_dashboard_list.cfm'; }
-check(find('banner_editar=',html)>0 AND find('value="ACTIVE"',html)>0 AND find('SC',html)>0 AND find('Página de evento',html)>0,'paused banner edit and friendly targeting details preserved');
+check(find('banner_editar=',html)>0 AND find('value="ACTIVE"',html)>0 AND find('SC',html)>0 AND find(encodeForHTML('Página de evento'),html)>0,'paused banner edit and friendly targeting details preserved');
 qBannerManagementList=queryNew('id_banner');
 savecontent variable='html' { include root & 'portal/includes/banner_dashboard_list.cfm'; }
 check(find('Nenhum banner encontrado',html)>0,'empty listing is explicit');

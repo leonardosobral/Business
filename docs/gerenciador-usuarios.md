@@ -39,6 +39,23 @@ A exclusão administrativa:
 - preserva dados esportivos e vínculos para auditoria;
 - pode ser restaurada por um operador autorizado.
 
+## Vínculos Strava
+
+O filtro **Strava precisa reconectar** lista vínculos com escopo insuficiente
+para ler atividades, credenciais ausentes ou falha de autorização registrada pela
+fila. O aviso **Usuários com Strava bloqueado**, em **Precisa da sua atenção** na
+página inicial administrativa, conta as contas ativas com o mesmo filtro e abre
+essa lista. A ficha mostra o estado em **Conta → Integrações protegidas**.
+
+**Desvincular Strava** retira as credenciais e os dados do perfil Strava e limpa
+a espera na fila para o usuário selecionado. As atividades já importadas ficam
+armazenadas. O atleta pode voltar a autorizar a mesma conta no Road Runners e
+conceder a permissão de leitura de atividades.
+
+A ação existente exige confirmação e CSRF, usa a trava por atleta da fila e
+grava a desvinculação e a auditoria na mesma transação. Quando a tabela de
+tentativas não está instalada, a ficha e o filtro usam os campos do vínculo.
+
 ## Banco de dados
 
 Antes de liberar as ações do módulo, aplique:

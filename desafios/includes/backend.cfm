@@ -717,8 +717,20 @@
                             nullif(trim(act.type), ''), 'SemTipo') AS modalidade
             FROM atletas atleta
             CROSS JOIN LATERAL generate_series(atleta.dia_inicial, atleta.dia_final, interval '1 day') dia(data)
-            JOIN tb_strava_activities act
-                ON act.activity_date = dia.data::date AND act.athlete_id = atleta.strava_id
+            <cfif VARIABLES.challengeIsFoco>
+                <!--- Preserve the lookup by both columns of the activity_date, athlete_id index.
+                      Without the lateral boundary PostgreSQL can scan all Strava activities first. --->
+                CROSS JOIN LATERAL (
+                    SELECT activity_date, distance, total_elevation_gain, strava_raw, type,
+                           activity_source, resource_state
+                    FROM tb_strava_activities
+                    WHERE activity_date = dia.data::date AND athlete_id = atleta.strava_id
+                    OFFSET 0
+                ) act
+            <cfelse>
+                JOIN tb_strava_activities act
+                    ON act.activity_date = dia.data::date AND act.athlete_id = atleta.strava_id
+            </cfif>
             WHERE act.activity_source = 'strava'
               AND act.resource_state >= 2
               AND act.strava_raw->>'aspect_type' IS DISTINCT FROM 'delete'

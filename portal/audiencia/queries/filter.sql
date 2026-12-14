@@ -26,15 +26,20 @@ WITH regional AS NOT MATERIALIZED (
       -- For the offer, content_id names the entry point, not a distinct destination.
       AND content_type IS DISTINCT FROM 'verified_offer'
     GROUP BY page_view_id
-), page_metrics AS (
-    SELECT f.page_view_id, visitor_id, session_id, page_family, page_path,
-           coalesce(i.page_content_type, '') AS page_content_type,
-           coalesce(i.page_content_id, '') AS page_content_id,
+), page_signals AS (
+    -- Collapse passive and advertising signals first. page_identity is unique per
+    -- page_view_id and still resolves the original opening before the UF filter.
+    SELECT page_view_id, visitor_id, session_id, page_family, page_path,
            source, medium, campaign, creative,
            bool_or(event_kind = 'page_view') AS has_view,
            coalesce(max(active_ms) FILTER (WHERE event_kind = 'page_engagement'), 0) AS active_ms
-    FROM filtered f LEFT JOIN page_identity i ON i.page_view_id = f.page_view_id
-    GROUP BY f.page_view_id, visitor_id, session_id, page_family, page_path,
-             i.page_content_type, i.page_content_id,
+    FROM filtered
+    GROUP BY page_view_id, visitor_id, session_id, page_family, page_path,
              source, medium, campaign, creative
+), page_metrics AS (
+    SELECT f.page_view_id, f.visitor_id, f.session_id, f.page_family, f.page_path,
+           coalesce(i.page_content_type, '') AS page_content_type,
+           coalesce(i.page_content_id, '') AS page_content_id,
+           f.source, f.medium, f.campaign, f.creative, f.has_view, f.active_ms
+    FROM page_signals f LEFT JOIN page_identity i ON i.page_view_id = f.page_view_id
 )

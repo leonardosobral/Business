@@ -546,17 +546,25 @@ function userManagerDateInput(any value = "") {
                 <div class="row g-3 small">
                   <div class="col-12 col-md-4">
                     <div class="text-muted">Strava</div>
-                    <div class="fw-semibold"><cfif userManagerBoolean(qUserManagerUser.strava_conectado)><cfoutput>Ativo<cfif val(qUserManagerUser.strava_id) GT 0> · atleta ## #qUserManagerUser.strava_id#</cfif></cfoutput><cfelse>Não conectado</cfif></div>
+                    <div class="fw-semibold">
+                      <cfswitch expression="#qUserManagerUser.strava_status#">
+                        <cfcase value="sem_permissao"><span class="text-warning">Sem permissão de leitura de atividades</span></cfcase>
+                        <cfcase value="reconectar"><span class="text-warning">Precisa reconectar</span></cfcase>
+                        <cfcase value="ativo">Vinculado</cfcase>
+                        <cfdefaultcase>Não conectado</cfdefaultcase>
+                      </cfswitch>
+                      <cfif val(qUserManagerUser.strava_id) GT 0><cfoutput> · atleta ## #qUserManagerUser.strava_id#</cfoutput></cfif>
+                    </div>
                     <cfif userManagerBoolean(qUserManagerUser.strava_conectado)
                         AND VARIABLES.userManagerCanMutateDetail
                         AND NOT VARIABLES.userManagerFormIsDeleted
                         AND VARIABLES.userManagerSchemaReady>
-                      <form method="post" action="./" class="mt-2" data-confirm="Desvincular o Strava deste usuário? As credenciais e os dados protegidos da integração serão removidos.">
+                      <form method="post" action="./" class="mt-2" data-confirm="Desvincular o Strava deste usuário? As credenciais e os dados do perfil Strava serão removidos. As atividades já importadas serão preservadas. O atleta poderá autorizar a conexão novamente no Road Runners.">
                         <input type="hidden" name="user_manager_action" value="desvincular_strava"/>
                         <input type="hidden" name="user_manager_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.userManagerCsrf)#</cfoutput>"/>
                         <input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/>
                         <input type="hidden" name="return_tab" value="conta"/>
-                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-link-slash me-2"></i>Desvincular</button>
+                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-link-slash me-2"></i>Desvincular Strava</button>
                       </form>
                     </cfif>
                   </div>
@@ -743,7 +751,18 @@ function userManagerDateInput(any value = "") {
           <div class="row g-3 align-items-end">
             <div class="col-12 col-lg-6"><label class="form-label">Buscar usuário</label><div class="input-group"><span class="input-group-text"><i class="fa-solid fa-magnifying-glass"></i></span><input class="form-control" name="busca" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.userManagerSearch)#</cfoutput>" placeholder="Nome, e-mail, username ou ID"/></div></div>
             <div class="col-6 col-lg-2"><label class="form-label">Status</label><select class="form-select" name="status"><option value="ativos" <cfif VARIABLES.userManagerStatus EQ "ativos">selected</cfif>>Ativos</option><option value="inativos" <cfif VARIABLES.userManagerStatus EQ "inativos">selected</cfif>>Inativos</option><option value="excluidos" <cfif VARIABLES.userManagerStatus EQ "excluidos">selected</cfif>>Excluídos</option><option value="todos" <cfif VARIABLES.userManagerStatus EQ "todos">selected</cfif>>Todos</option></select></div>
-            <div class="col-6 col-lg-2"><label class="form-label">Perfil</label><select class="form-select" name="papel"><option value="todos">Todos</option><option value="admin" <cfif VARIABLES.userManagerRole EQ "admin">selected</cfif>>ADMIN</option><option value="dev" <cfif VARIABLES.userManagerRole EQ "dev">selected</cfif>>DEV</option><option value="partner" <cfif VARIABLES.userManagerRole EQ "partner">selected</cfif>>PARTNER</option><option value="com_strava" <cfif VARIABLES.userManagerRole EQ "com_strava">selected</cfif>>Com Strava</option><option value="sem_pagina" <cfif VARIABLES.userManagerRole EQ "sem_pagina">selected</cfif>>Sem página</option></select></div>
+            <div class="col-6 col-lg-2">
+              <label class="form-label" for="user-manager-role">Perfil</label>
+              <select class="form-select" id="user-manager-role" name="papel">
+                <option value="todos">Todos</option>
+                <option value="admin" <cfif VARIABLES.userManagerRole EQ "admin">selected</cfif>>ADMIN</option>
+                <option value="dev" <cfif VARIABLES.userManagerRole EQ "dev">selected</cfif>>DEV</option>
+                <option value="partner" <cfif VARIABLES.userManagerRole EQ "partner">selected</cfif>>PARTNER</option>
+                <option value="com_strava" <cfif VARIABLES.userManagerRole EQ "com_strava">selected</cfif>>Com Strava</option>
+                <option value="strava_reconectar" <cfif VARIABLES.userManagerRole EQ "strava_reconectar">selected</cfif>>Strava precisa reconectar</option>
+                <option value="sem_pagina" <cfif VARIABLES.userManagerRole EQ "sem_pagina">selected</cfif>>Sem página</option>
+              </select>
+            </div>
             <div class="col-12 col-lg-2"><button class="btn btn-outline-warning w-100" type="submit">Aplicar filtros</button></div>
           </div>
         </form>
@@ -756,7 +775,25 @@ function userManagerDateInput(any value = "") {
                 <cfset VARIABLES.userManagerListAvatar = userManagerDisplayValue(qUserManagerUsers.imagem_usuario, userManagerDisplayValue(qUserManagerUsers.strava_profile, "/assets/user.png"))/>
                 <tr>
                   <td class="user-manager-id" data-label="ID">#qUserManagerUsers.id#</td>
-                  <td data-label="Usuário"><div class="d-flex align-items-center gap-2"><img class="user-manager-avatar-sm" src="#encodeForHTMLAttribute(VARIABLES.userManagerListAvatar)#" alt="" onerror="this.onerror=null;this.src='/assets/user.png';"/><div><div class="fw-semibold">#encodeForHTML(qUserManagerUsers.name)#</div><div class="small text-muted">#encodeForHTML(qUserManagerUsers.email)#</div><div class="d-flex flex-wrap gap-1 mt-1"><cfif userManagerBoolean(qUserManagerUsers.is_admin)><span class="badge badge-warning">ADMIN</span></cfif><cfif userManagerBoolean(qUserManagerUsers.is_dev)><span class="badge badge-info">DEV</span></cfif><cfif userManagerBoolean(qUserManagerUsers.is_partner)><span class="badge badge-primary">PARTNER</span></cfif></div></div></div></td>
+                  <td data-label="Usuário">
+                    <div class="d-flex align-items-center gap-2">
+                      <img class="user-manager-avatar-sm" src="#encodeForHTMLAttribute(VARIABLES.userManagerListAvatar)#" alt="" onerror="this.onerror=null;this.src='/assets/user.png';"/>
+                      <div>
+                        <div class="fw-semibold">#encodeForHTML(qUserManagerUsers.name)#</div>
+                        <div class="small text-muted">#encodeForHTML(qUserManagerUsers.email)#</div>
+                        <div class="d-flex flex-wrap gap-1 mt-1">
+                          <cfif userManagerBoolean(qUserManagerUsers.is_admin)><span class="badge badge-warning">ADMIN</span></cfif>
+                          <cfif userManagerBoolean(qUserManagerUsers.is_dev)><span class="badge badge-info">DEV</span></cfif>
+                          <cfif userManagerBoolean(qUserManagerUsers.is_partner)><span class="badge badge-primary">PARTNER</span></cfif>
+                          <cfif qUserManagerUsers.strava_status EQ "sem_permissao">
+                            <span class="badge badge-warning">Strava sem permissão</span>
+                          <cfelseif qUserManagerUsers.strava_status EQ "reconectar">
+                            <span class="badge badge-warning">Reconectar Strava</span>
+                          </cfif>
+                        </div>
+                      </div>
+                    </div>
+                  </td>
                   <td data-label="Status"><div class="d-flex align-items-center gap-2"><span class="user-manager-status-dot <cfif userManagerBoolean(qUserManagerUsers.gestao_excluido)>is-deleted<cfelseif NOT userManagerBoolean(qUserManagerUsers.gestao_ativo)>is-inactive</cfif>"></span><span><cfif userManagerBoolean(qUserManagerUsers.gestao_excluido)>Excluído<cfelseif userManagerBoolean(qUserManagerUsers.gestao_ativo)>Ativo<cfelse>Inativo</cfif></span></div></td>
                   <td data-label="Perfis"><div class="fw-semibold">#LSNumberFormat(qUserManagerUsers.total_paginas)#</div><cfif len(trim(qUserManagerUsers.pagina_principal & ""))><div class="small text-muted">#encodeForHTML(qUserManagerUsers.pagina_principal)#</div></cfif></td>
                   <td data-label="Resultados">#LSNumberFormat(qUserManagerUsers.total_resultados)#</td>

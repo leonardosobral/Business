@@ -1,6 +1,8 @@
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
 <link rel="stylesheet" href="/assets/css/audience-dashboard.css?v=rr-neutral-20261026"/>
-<script defer src="/assets/js/audience-dashboard.js?v=20260913-regions1"></script>
+<script defer src="/assets/js/audience-dashboard.js?v=20261213-pages1"></script>
+<cfset audPaged = structKeyExists(VARIABLES,"audiencePaged") AND VARIABLES.audiencePaged/>
+<cfset audSection = audPaged ? VARIABLES.audienceSection : "all"/>
 <div class="audience-page">
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
         <div><div class="audience-eyebrow">ROADRUNNERS / BUSINESS</div>
@@ -10,7 +12,8 @@
         <div class="d-flex gap-2 flex-wrap"><a href="?dias=30&amp;uf=SC&amp;regiao=market" class="btn btn-outline-warning btn-sm">Ver piloto SC</a><a href="/ads/" class="btn btn-outline-secondary btn-sm">Campanhas Ads</a></div>
     </div>
 
-    <form method="get" class="audience-panel" aria-label="Filtros de audiência">
+    <form method="get" <cfif audPaged>action="#audience-<cfoutput>#audSection#</cfoutput>"</cfif> class="audience-panel" aria-label="Filtros de audiência">
+        <cfif audPaged><input type="hidden" name="aba" value="<cfoutput>#audSection#</cfoutput>"/></cfif>
         <cfset audRegionLabels = {"market"="Contexto comercial","visitor"="UF do acesso","profile"="UF do perfil","context"="UF da página / busca"}/>
         <details class="audience-filter-details" <cfif VARIABLES.audienceEnvironment NEQ "prod" OR VARIABLES.audienceIncludeInternal>open</cfif>>
         <summary><span class="audience-filter-heading">Filtros <span class="audience-filter-edit">· editar recorte</span></span><span class="audience-filter-scope"><cfoutput>#VARIABLES.audienceDays# dias · #encodeForHtml(audRegionLabels[VARIABLES.audienceDimension])# · <cfif NOT len(VARIABLES.audienceUf)>Todas as UFs<cfelseif VARIABLES.audienceUf EQ "--">UF desconhecida<cfelse>#encodeForHtml(VARIABLES.audienceUf)#</cfif> · <cfif len(VARIABLES.audienceFamily)>#encodeForHtml(audienceLabel(VARIABLES.audienceFamily))#<cfelse>Todas as páginas</cfif> · <cfif len(VARIABLES.audienceDevice)>#encodeForHtml(audienceLabel(VARIABLES.audienceDevice))#<cfelse>Todos os dispositivos</cfif> · #encodeForHtml(VARIABLES.audienceEnvironment)#<cfif VARIABLES.audienceIncludeInternal> · inclui internos</cfif></cfoutput></span></summary>
@@ -48,12 +51,39 @@
         <p class="audience-meta mt-3 mb-0"><strong>Contexto comercial:</strong> buscar provas em SC conta para SC, mesmo com acesso de SP. As UFs de origem, perfil e contexto permanecem separadas.</p>
     </form>
 
+    <cfif audPaged>
+        <cfscript>
+            // Build ordinary GET links from normalized filters. Keep links usable on data failures.
+            audNavItems = [["overview","Visão geral"],["regions","Regiões"],["capacity","Capacidade"],
+                ["positions","Posições"],["content","Conteúdo"],["acquisition","Origem"],
+                ["campaigns","Campanha"],["advertisers","Retorno aos anunciantes"],["coverage","Cobertura"]];
+            audNavQuery = "?dias=" & VARIABLES.audienceDays;
+            for (audParam in [["regiao",VARIABLES.audienceDimension],["uf",VARIABLES.audienceUf],
+                    ["pagina",VARIABLES.audienceFamily],["dispositivo",VARIABLES.audienceDevice],
+                    ["ambiente",VARIABLES.audienceEnvironment],["internos",VARIABLES.audienceIncludeInternal ? "1" : ""],
+                    ["live_origem",VARIABLES.audienceLiveSource],["live_campanha",VARIABLES.audienceLiveCampaign],
+                    ["live_cidade",VARIABLES.audienceLiveCity],["live_prova",VARIABLES.audienceLiveEvent]]) {
+                if (len(audParam[2])) audNavQuery &= "&" & audParam[1] & "=" & encodeForURL(audParam[2]);
+            }
+            audNavQuery &= "&aba=";
+        </cfscript>
+        <nav class="audience-nav" id="audience-pages" data-audience-pages aria-label="Seções do relatório">
+            <cfoutput><cfloop array="#audNavItems#" index="audTab">
+                <a href="#encodeForHtmlAttribute(audNavQuery & audTab[1])###audience-pages" data-section="#audTab[1]#"<cfif audSection EQ audTab[1]> aria-current="page" class="text-warning border-warning fw-bold"</cfif>>#audTab[2]#</a>
+            </cfloop></cfoutput>
+        </nav>
+        <p class="audience-meta">Cada seção carrega separadamente e mantém os filtros. Os totais e a ocupação estão na Visão geral.</p>
+    </cfif>
+
     <cfif VARIABLES.audienceUnavailable>
         <div class="alert alert-warning" role="status">Não foi possível consultar a medição agora. Os dados estão indisponíveis; isso não significa ausência de acessos. Tente novamente após verificar a coleta.</div>
     <cfelseif NOT VARIABLES.audienceReady>
         <div class="audience-panel py-5 text-center"><i class="fa-solid fa-chart-simple fa-2x text-warning mb-3" aria-hidden="true"></i><h2 class="h5">Medição aguardando instalação</h2><p class="text-muted mb-0">A base de audiência ainda não está disponível. Após a instalação e ativação da coleta no RoadRunners, os acessos e as posições aparecerão aqui.</p></div>
     <cfelse>
-        <cfset audStats = VARIABLES.audienceSummary/>
+        <cfif NOT audPaged OR audSection EQ "overview" OR audSection EQ "coverage">
+            <cfset audStats = VARIABLES.audienceSummary/>
+        </cfif>
+        <cfif NOT audPaged OR audSection EQ "overview">
         <cfset audDaily = VARIABLES.audienceQueries.daily/>
         <cfset audRegions = VARIABLES.audienceQueries.regions/>
         <cfscript>
@@ -76,9 +106,11 @@
         <cfinclude template="occupancy.cfm"/>
         <div class="audience-health"><cfoutput><span class="audience-pill">#encodeForHtml(VARIABLES.audienceEnvironment)# · #VARIABLES.audienceDays# dias<cfif len(VARIABLES.audienceUf)> · #encodeForHtml(VARIABLES.audienceUf)#</cfif></span><span class="audience-meta">Última recepção: #audienceDate(audStats.last_received)# · Brasília · cache de até 1 minuto</span></cfoutput></div>
         <p class="audience-reading-guide audience-meta"><strong>Cenários futuros:</strong> estimativas na aba Capacidade, condicionadas ao histórico; não são garantia de entrega.</p>
+        <cfif NOT audPaged>
         <nav class="audience-nav" data-audience-tabs aria-label="Seções do relatório">
             <a href="#audience-overview">Visão geral</a><a href="#audience-regions">Regiões</a><a href="#audience-capacity">Capacidade</a><a href="#audience-positions">Posições</a><a href="#audience-content">Conteúdo</a><a href="#audience-acquisition">Origem</a><a href="#audience-campaigns">Campanha</a><a href="#audience-advertisers">Retorno aos anunciantes</a><a href="#audience-coverage">Cobertura</a>
         </nav>
+        </cfif>
 
         <div class="audience-tab-panel" data-audience-panel id="audience-overview">
         <div class="audience-chart-grid">
@@ -91,7 +123,8 @@
             <section class="audience-panel" aria-labelledby="audience-region-title"><h2 id="audience-region-title" class="audience-section-title">Posições visíveis por UF</h2><p class="audience-meta">Até 6 UFs com mais exposições · dimensão regional selecionada no filtro.</p>
                 <div class="audience-chart-frame" data-audience-chart hidden><canvas id="audience-region-chart" role="img" aria-label="Posições visíveis por UF; valores completos em Regiões"></canvas></div>
                 <cfif NOT val(audStats.slot_views)><p class="audience-meta py-4">Ainda sem exposições visíveis confirmadas neste recorte.</p></cfif>
-                <a href="#regioes" class="audience-meta">Ver ocupação e audiência em Regiões →</a>
+                <cfif audPaged><cfoutput><a href="#encodeForHtmlAttribute(audNavQuery & 'regions')###regioes" class="audience-meta">Ver ocupação e audiência em Regiões →</a></cfoutput>
+                <cfelse><a href="#regioes" class="audience-meta">Ver ocupação e audiência em Regiões →</a></cfif>
             </section>
         </div>
 
@@ -101,16 +134,22 @@
             <p><strong>UF comercial não é origem</strong><br>A busca por SC conta para SC. Uma mesma página pode ter atividade em mais de uma UF; visitantes, sessões e páginas regionais não devem ser somados.</p>
         </div></details>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "regions">
         <div class="audience-tab-panel" data-audience-panel id="audience-regions">
             <cfinclude template="regions.cfm"/>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "capacity">
         <div class="audience-tab-panel" data-audience-panel id="audience-capacity">
             <cfif structKeyExists(VARIABLES,"audienceCapacityStatus")><cfinclude template="capacity.cfm"/>
             <cfelse><section class="audience-panel" id="capacidade"><h2 class="h5">Capacidade em exposições</h2><p class="audience-meta mb-0" role="status">A capacidade está indisponível nesta consulta; isso não significa audiência zero.</p></section></cfif>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "positions">
         <div class="audience-tab-panel" data-audience-panel id="audience-positions">
         <section class="audience-panel" id="inventario"><h2 class="h5">Inventário por posição e página</h2><p class="audience-meta">Uma posição vazia ou colapsada pode ser registrada sem renderização nem exposição. “A confirmar” indica carregamento assíncrono sem estado final recebido, não espaço comprovadamente vazio. Entrega do servidor não comprova que o anúncio apareceu na tela.</p>
             <div class="table-responsive audience-table-scroll" tabindex="0" role="region" aria-label="Inventário por posição; detalhes de entrega em cada linha"><table class="table table-sm mb-0 audience-inventory-table"><thead><tr><th scope="col">Posição / página</th><th scope="col">Registradas</th><th scope="col">Montadas</th><th scope="col">Visíveis</th><th scope="col">Anúncios</th><th scope="col">Entrega e estados</th></tr></thead><tbody>
@@ -124,10 +163,12 @@
                 </dl></details></td>
             </tr></cfoutput>
             <cfif NOT audInventory.recordcount><tr><td colspan="6" class="text-muted">Ainda sem posições registradas neste recorte.</td></tr></cfif>
-            </tbody></table></div><cfif audInventory.recordcount GT 200><p class="audience-meta mt-2 mb-0">Exibindo as 200 combinações com mais registros. Os indicadores superiores usam o período inteiro.</p></cfif>
+            </tbody></table></div><cfif audInventory.recordcount GT 200><p class="audience-meta mt-2 mb-0">Exibindo as 200 combinações com mais registros.<cfif NOT audPaged> Os indicadores superiores usam o período inteiro.</cfif></p></cfif>
         </section>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "content">
         <div class="audience-tab-panel" data-audience-panel id="audience-content">
         <section class="audience-panel" id="conteudo">
             <h2 class="h5">Conteúdo individual</h2>
@@ -147,7 +188,9 @@
             <cfif audContent.recordcount GT 100><p class="audience-meta mt-2 mb-0">Exibindo os 100 conteúdos com mais páginas, aberturas ou exposições qualificadas, incluindo itens apenas expostos.</p></cfif>
         </section>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "acquisition">
         <div class="audience-tab-panel" data-audience-panel id="audience-acquisition">
         <cfif VARIABLES.audienceFamily EQ "verified">
         <section class="audience-panel" aria-labelledby="verified-entries-title">
@@ -182,18 +225,24 @@
             <cfif audOrigins.recordcount GT 100><p class="audience-meta">Exibindo as 100 origens com mais páginas.</p></cfif>
         </section>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "campaigns">
         <div class="audience-tab-panel" data-audience-panel id="audience-campaigns">
         <section class="audience-panel" id="campanhas"><h2 class="h5">Campanhas e links</h2><p class="audience-meta">Compare “Ache sua corrida” e “Monte seu histórico” por campanha e variante UTM. Sessão qualificada: 30 segundos ativos ou duas páginas distintas neste recorte. Sem gasto importado, não há custo de aquisição calculado.</p><div class="table-responsive audience-table-scroll" tabindex="0" role="region" aria-label="Aquisição por origem e campanha"><table class="table table-sm"><thead><tr><th scope="col">Origem / meio</th><th scope="col">Campanha / variante</th><th scope="col">Público</th><th scope="col">Sessões / qualificadas</th><th scope="col">Uso ativo</th></tr></thead><tbody>
             <cfset audAcquisition = VARIABLES.audienceQueries.acquisition/><cfoutput query="audAcquisition" maxrows="100"><tr><td class="audience-text">#encodeForHtml(source)#<div class="audience-meta">#encodeForHtml(medium)#</div></td><td class="audience-text"><cfif len(trim(campaign))>#encodeForHtml(campaign)#<cfelse>Sem campanha</cfif><div class="audience-meta">Criativo / variante: <cfif len(trim(creative))>#encodeForHtml(creative)#<cfelse>—</cfif></div></td><td>#audienceCount(visitors)# visitantes<div class="audience-meta">#audienceCount(active_pages)# páginas com atividade</div></td><td>#audienceCount(sessions)# sessões<div class="audience-meta">#audienceCount(engaged_sessions)# qualificadas · #audienceRate(engaged_sessions,sessions)#</div></td><td>#audienceCount(int(val(active_ms)/60000))# min</td></tr></cfoutput><cfif NOT audAcquisition.recordcount><tr><td colspan="5" class="text-muted">Ainda sem sessões identificadas neste recorte.</td></tr></cfif></tbody></table></div><cfif audAcquisition.recordcount GT 100><p class="audience-meta">Exibindo as 100 combinações com mais páginas.</p></cfif></section>
 
         <cfif structKeyExists(VARIABLES,"audienceLiveUnavailable")><cfinclude template="live_journey.cfm"/></cfif>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "advertisers">
         <div class="audience-tab-panel" data-audience-panel id="audience-advertisers">
             <cfinclude template="advertiser_acquisition.cfm"/>
         </div>
+        </cfif>
 
+        <cfif NOT audPaged OR audSection EQ "coverage">
         <div class="audience-tab-panel" data-audience-panel id="audience-coverage">
         <section class="audience-panel" id="cobertura"><h2 class="h5">Cobertura observada</h2><p class="audience-meta">Mostra somente as famílias que enviaram eventos. A ausência de uma família pode indicar falta de acesso ou instrumentação; não comprova audiência zero. Totais sem amostragem de linhas.</p><div class="table-responsive"><table class="table table-sm"><thead><tr><th>Página</th><th>Páginas vistas</th><th>Páginas com posições</th><th>Posições</th><th>Visíveis</th><th>Última recepção</th></tr></thead><tbody>
             <cfset audCoverage = VARIABLES.audienceQueries.coverage/><cfoutput query="audCoverage"><tr><td>#encodeForHtml(audienceLabel(page_family))#</td><td>#audienceCount(pageviews)#</td><td>#audienceCount(pages_with_slots)#</td><td>#audienceCount(opportunities)#</td><td>#audienceCount(slot_views)#</td><td>#audienceDate(last_received)#</td></tr></cfoutput><cfif NOT audCoverage.recordcount><tr><td colspan="6" class="text-muted">Sem cobertura observada no recorte.</td></tr></cfif></tbody></table></div>
@@ -215,5 +264,6 @@
             </div>
         </section>
         </div>
+        </cfif>
     </cfif>
 </div>

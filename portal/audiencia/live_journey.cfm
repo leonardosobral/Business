@@ -4,6 +4,7 @@
     <p class="audience-meta">Campanhas identificadas por UTM: chegada ao Road Runners, visita à prova e clique de saída para a LIVE!. Saída é um encaminhamento; não confirma carregamento no parceiro, inscrição paga ou receita.</p>
     <form method="get" action="/portal/audiencia/#jornada-live" aria-label="Filtros da jornada LIVE!" class="mb-3">
         <cfoutput>
+            <cfif structKeyExists(VARIABLES,"audiencePaged") AND VARIABLES.audiencePaged><input type="hidden" name="aba" value="campaigns"/></cfif>
             <input type="hidden" name="dias" value="#VARIABLES.audienceDays#"/>
             <input type="hidden" name="regiao" value="#encodeForHtmlAttribute(VARIABLES.audienceDimension)#"/>
             <input type="hidden" name="uf" value="#encodeForHtmlAttribute(VARIABLES.audienceUf)#"/>

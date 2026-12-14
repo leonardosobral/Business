@@ -37,6 +37,8 @@
 <cfset VARIABLES.businessAdminHomeAthleteReviewPendingTotal = 0/>
 <cfset VARIABLES.businessAdminHomeMedicalAccessPendingTotal = 0/>
 <cfset VARIABLES.businessAdminHomeCrmPendingTotal = 0/>
+<cfset VARIABLES.businessAdminHomeStravaReconnectTotal = 0/>
+<cfset VARIABLES.businessAdminHomeStravaReconnectLoaded = false/>
 <cfset VARIABLES.businessAdminHomeStravaPendingTotal = 0/>
 <cfset VARIABLES.businessAdminHomeStravaReviewTotal = 0/>
 <cfset VARIABLES.businessAdminHomeStravaErrorTotal = 0/>
@@ -109,6 +111,10 @@
               <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_conta_evento_solicitacoes"/>,
               <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_evento_corridas"/>,
               <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_usuarios"/>,
+              <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_usuarios_gestao"/>,
+              <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_paginas_gestao"/>,
+              <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_usuarios_gestao_auditoria"/>,
+              <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_strava_batch_attempts"/>,
               <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_log"/>,
               <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_busca_log"/>,
               <cfqueryparam cfsqltype="cf_sql_varchar" value="tb_foco_event_match_state"/>,
@@ -420,6 +426,33 @@
             <cfset VARIABLES.businessAdminHomeCrmPendingLoaded = true/>
             <cfcatch type="any">
                 <cfset VARIABLES.businessAdminHomeCrmPendingTotal = 0/>
+            </cfcatch>
+        </cftry>
+    </cfif>
+
+    <cfif ListFindNoCase(VARIABLES.businessAdminHomeTableNames, "tb_usuarios")>
+        <cftry>
+            <cfset VARIABLES.businessStravaHasBatchTable = ListFindNoCase(VARIABLES.businessAdminHomeTableNames, "tb_strava_batch_attempts") GT 0/>
+            <cfset VARIABLES.businessAdminHomeHasUserManagerSchema = ListFindNoCase(VARIABLES.businessAdminHomeTableNames, "tb_usuarios_gestao")
+                AND ListFindNoCase(VARIABLES.businessAdminHomeTableNames, "tb_paginas_gestao")
+                AND ListFindNoCase(VARIABLES.businessAdminHomeTableNames, "tb_usuarios_gestao_auditoria")/>
+            <cfinclude template="../backend/business_strava_status_sql.cfm"/>
+            <cfquery name="qBusinessAdminHomeStravaReconnect" timeout="3">
+                SELECT count(*) AS total
+                FROM public.tb_usuarios usr
+                <cfif VARIABLES.businessAdminHomeHasUserManagerSchema>
+                    LEFT JOIN public.tb_usuarios_gestao gest ON gest.id_usuario = usr.id
+                </cfif>
+                WHERE usr.strava_id > 0
+                  AND (#preserveSingleQuotes(VARIABLES.businessStravaStatusSql)#) IN ('sem_permissao', 'reconectar')
+                <cfif VARIABLES.businessAdminHomeHasUserManagerSchema>
+                    AND coalesce(gest.ativo, true) = true AND coalesce(gest.excluido, false) = false
+                </cfif>
+            </cfquery>
+            <cfset VARIABLES.businessAdminHomeStravaReconnectTotal = val(qBusinessAdminHomeStravaReconnect.total)/>
+            <cfset VARIABLES.businessAdminHomeStravaReconnectLoaded = true/>
+            <cfcatch type="any">
+                <cflog file="business-home" type="warning" text="strava_reconnect_count_unavailable"/>
             </cfcatch>
         </cftry>
     </cfif>
@@ -951,6 +984,7 @@ for (VARIABLES.businessHomeQueueSignal in VARIABLES.businessAdminHomeQueue) {
 }
 arrayAppend(VARIABLES.businessHomeSignals,{kind="Infraestrutura",label="Rotinas com falha",description="Última execução terminou com erro",value=VARIABLES.businessAdminHomeCronErrors,loaded=VARIABLES.businessAdminHomeCronLoaded,href="/administracao/cron-jobs/?status=erro",icon="fa-clock",priority=5});
 arrayAppend(VARIABLES.businessHomeSignals,{kind="Infraestrutura",label="Rotinas atrasadas",description="Aguardando execução há mais de 15 min",value=VARIABLES.businessAdminHomeCronOverdue,loaded=VARIABLES.businessAdminHomeCronLoaded,href="/administracao/cron-jobs/?status=vencidos",icon="fa-clock",priority=10});
+arrayAppend(VARIABLES.businessHomeSignals,{kind="Integrações",label="Usuários com Strava bloqueado",description="Vínculos sem acesso à leitura de atividades",value=VARIABLES.businessAdminHomeStravaReconnectTotal,loaded=VARIABLES.businessAdminHomeStravaReconnectLoaded,href="/administracao/usuarios/?papel=strava_reconectar",icon="fa-link-slash",priority=15});
 if (VARIABLES.uptimeStatus.configured) {
     arrayAppend(VARIABLES.businessHomeSignals,{kind="Infraestrutura",label="Serviços indisponíveis",description="Monitores fora do ar ou instáveis",value=VARIABLES.uptimeStatus.down + VARIABLES.uptimeStatus.warning,loaded=VARIABLES.uptimeStatus.loaded,href="/administracao/status/",icon="fa-server",priority=1});
 }
