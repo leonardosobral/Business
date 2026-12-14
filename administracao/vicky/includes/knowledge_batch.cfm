@@ -2,28 +2,9 @@
 <cfif NOT structKeyExists(FORM,"csrf_token") OR compare(FORM.csrf_token&"",VARIABLES.vickyAdminCsrfToken) NEQ 0>
   <cfthrow type="Vicky.InvalidCsrf" message="A sessão de segurança expirou. Recarregue a página e tente novamente."/>
 </cfif>
-<cfif NOT structKeyExists(APPLICATION,"vickyKnowledge") OR NOT APPLICATION.vickyKnowledge.configured>
-  <cfthrow type="Vicky.KnowledgeNotConfigured" message="OPENAI_API_KEY não configurada no Business."/>
-</cfif>
-
-<cfquery name="qVickyKnowledgeBatchConfig" datasource="runner_dba">
-  SELECT openai_vector_store_id
-  FROM tb_vicky_knowledge_config
-  WHERE id_config=1
-</cfquery>
-<cfset VARIABLES.vectorStoreId=qVickyKnowledgeBatchConfig.recordCount?trim(qVickyKnowledgeBatchConfig.openai_vector_store_id&""):""/>
-<cfif NOT len(VARIABLES.vectorStoreId)>
-  <cfthrow type="Vicky.KnowledgeNotConfigured" message="O índice documental ainda não foi configurado."/>
-</cfif>
-<cfhttp method="get" url="https://api.openai.com/v1/vector_stores/#urlEncodedFormat(VARIABLES.vectorStoreId)#" result="vickyKnowledgeStoreResponse" timeout="30" throwonerror="false">
-  <cfhttpparam type="header" name="Authorization" value="Bearer #APPLICATION.vickyKnowledge.apiKey#"/>
-  <cfhttpparam type="header" name="OpenAI-Beta" value="assistants=v2"/>
-</cfhttp>
-<cfset VARIABLES.knowledgeStoreHttp=val(left(vickyKnowledgeStoreResponse.statusCode&"",3))/>
-<cfif VARIABLES.knowledgeStoreHttp EQ 404>
-  <cfthrow type="Vicky.KnowledgeIndexMissing" message="O índice documental configurado não existe mais na OpenAI. Use “Reparar índice” para reaproveitar os arquivos já enviados."/>
-<cfelseif VARIABLES.knowledgeStoreHttp LT 200 OR VARIABLES.knowledgeStoreHttp GTE 300>
-  <cfthrow type="Vicky.OpenAI" message="Não foi possível validar o índice documental na OpenAI (HTTP #VARIABLES.knowledgeStoreHttp#). Tente novamente em alguns instantes."/>
+<cfinclude template="knowledge_index_status.cfm"/>
+<cfif VARIABLES.vickyKnowledgeIndexState NEQ "ready">
+  <cfexit method="exittemplate"/>
 </cfif>
 
 <cfif FORM.action EQ "refresh_documents_batch">

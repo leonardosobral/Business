@@ -6,6 +6,7 @@
 <cfif NOT structKeyExists(SESSION,"vickyAdminCsrfToken") OR NOT len(trim(SESSION.vickyAdminCsrfToken&""))><cfset SESSION.vickyAdminCsrfToken=lCase(hash(createUUID()&":"&createUUID()&":"&getTickCount(),"SHA-256"))/></cfif>
 <cfset VARIABLES.vickyAdminCsrfToken=SESSION.vickyAdminCsrfToken/>
 <cfset VARIABLES.vickyErrorStep="verificação da estrutura"/>
+<cfset VARIABLES.vickyKnowledgeIndexState="unchecked"/>
 <cfset qVickyConfig=queryNew("")/><cfset qVickySummary=queryNew("")/><cfset qVickyTimeline=queryNew("")/><cfset qVickyTools=queryNew("")/><cfset qVickyRuns=queryNew("")/><cfset qVickyAudit=queryNew("")/><cfset qVickyInteraction=queryNew("")/><cfset qVickyDocuments=queryNew("")/><cfset qVickyDocumentSummary=queryNew("")/><cfset qVickyManychatConfig=queryNew("")/><cfset qVickyManychatSummary=queryNew("")/><cfset qVickyManychatQueue=queryNew("")/>
 <cfset qVickyMetaConfig=queryNew("")/><cfset qVickyMetaSummary=queryNew("")/><cfset qVickyMetaQueue=queryNew("")/><cfset qVickyMetaAudit=queryNew("")/><cfset VARIABLES.vickyMetaSchemaReady=false/>
 <cfset qVickyInstagramConfig=queryNew("")/><cfset qVickyInstagramSummary=queryNew("")/><cfset qVickyInstagramQueue=queryNew("")/><cfset qVickyInstagramAudit=queryNew("")/><cfset VARIABLES.vickyInstagramSchemaReady=false/>
@@ -154,7 +155,20 @@
           enabled=(<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.manychatEnabled ? 1 : 0#"/> = 1),account_label=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.manychatLabel#"/>,trigger_name=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.manychatTrigger#"/>,max_attempts=<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.manychatAttempts#"/>,updated_by=<cfqueryparam cfsqltype="cf_sql_integer" value="#qPerfil.id#"/>,updated_at=now() WHERE id_config=1</cfquery>
         <cfset VARIABLES.vickyMessage="Configuração do canal atualizada. Segredos permanecem protegidos no ambiente do Road Runners."/>
       <cfelseif FORM.action EQ "rebuild_knowledge_index">
-        <cfinclude template="knowledge_rebuild.cfm"/>
+        <cftry>
+          <cfinclude template="knowledge_rebuild.cfm"/>
+          <cfcatch type="Vicky.KnowledgeRepair">
+            <cfset VARIABLES.vickyMessage=cfcatch.message/>
+            <cfset VARIABLES.vickyMessageType="warning"/>
+          </cfcatch>
+          <cfcatch type="Vicky.InvalidCsrf"><cfrethrow/></cfcatch>
+          <cfcatch type="any">
+            <cflog type="error" text="Vicky: reparação do índice interrompida (#cfcatch.type#)."/>
+            <cfset VARIABLES.vickyMessage="A reparação foi interrompida. Confira o estado dos documentos e tente novamente."/>
+            <cfset VARIABLES.vickyMessageType="warning"/>
+            <cfset VARIABLES.vickyKnowledgeIndexState="unchecked"/>
+          </cfcatch>
+        </cftry>
       <cfelseif listFindNoCase("upload_documents_batch,refresh_documents_batch",FORM.action&"")>
         <cfinclude template="knowledge_batch.cfm"/>
       <cfelseif FORM.action EQ "document_status">
@@ -163,8 +177,39 @@
         <cfquery datasource="runner_dba">UPDATE tb_vicky_documento SET status=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.documentStatus#"/>,updated_at=now() WHERE id_vicky_documento=<cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.documentId#"/> AND status IN ('active','inactive')</cfquery><cfset VARIABLES.vickyMessage="Status do documento atualizado."/>
       <cfelseif FORM.action EQ "refresh_document">
         <cfset VARIABLES.vickySection="conhecimento"/>
-        <cfset VARIABLES.vickyErrorStep="verificação do processamento"/><cfquery name="qVickyRefresh" datasource="runner_dba">SELECT d.id_vicky_documento,d.openai_file_id,k.openai_vector_store_id FROM tb_vicky_documento d CROSS JOIN tb_vicky_knowledge_config k WHERE d.id_vicky_documento=<cfqueryparam cfsqltype="cf_sql_bigint" value="#val(FORM.document_id)#"/> LIMIT 1</cfquery>
-        <cfif qVickyRefresh.recordCount><cfhttp method="get" url="https://api.openai.com/v1/vector_stores/#urlEncodedFormat(qVickyRefresh.openai_vector_store_id)#/files/#urlEncodedFormat(qVickyRefresh.openai_file_id)#" result="vickyStatusResponse" timeout="30"><cfhttpparam type="header" name="Authorization" value="Bearer #APPLICATION.vickyKnowledge.apiKey#"/></cfhttp><cfset VARIABLES.remoteStatus=val(left(vickyStatusResponse.statusCode&"",3)) GTE 200 AND val(left(vickyStatusResponse.statusCode&"",3)) LT 300?lCase(deserializeJSON(vickyStatusResponse.fileContent).status&""):"failed"/><cfset VARIABLES.localStatus=VARIABLES.remoteStatus EQ "completed"?"inactive":(VARIABLES.remoteStatus EQ "failed"?"failed":"processing")/><cfquery datasource="runner_dba">UPDATE tb_vicky_documento SET status=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.localStatus#"/>,updated_at=now() WHERE id_vicky_documento=<cfqueryparam cfsqltype="cf_sql_bigint" value="#qVickyRefresh.id_vicky_documento#"/></cfquery><cfset VARIABLES.vickyMessage="Processamento verificado: "&VARIABLES.localStatus&"."/></cfif>
+        <cfset VARIABLES.vickyErrorStep="verificação do processamento"/>
+        <cfinclude template="knowledge_index_status.cfm"/>
+        <cfif VARIABLES.vickyKnowledgeIndexState EQ "ready">
+          <cfquery name="qVickyRefresh" datasource="runner_dba">
+            SELECT id_vicky_documento,openai_file_id FROM tb_vicky_documento
+            WHERE id_vicky_documento=<cfqueryparam cfsqltype="cf_sql_bigint" value="#val(FORM.document_id)#"/> AND status='processing'
+          </cfquery>
+          <cfif qVickyRefresh.recordCount>
+            <cfset VARIABLES.remoteStatus=""/>
+            <cftry>
+              <cfhttp method="get" url="https://api.openai.com/v1/vector_stores/#urlEncodedFormat(VARIABLES.vectorStoreId)#/files/#urlEncodedFormat(qVickyRefresh.openai_file_id)#"
+                      result="vickyStatusResponse" timeout="15" throwonerror="false" redirect="false">
+                <cfhttpparam type="header" name="Authorization" value="Bearer #APPLICATION.vickyKnowledge.apiKey#"/>
+              </cfhttp>
+              <cfif val(vickyStatusResponse.statusCode&"") EQ 200>
+                <cfset VARIABLES.remoteStatus=deserializeJSON(vickyStatusResponse.fileContent).status/>
+              </cfif>
+              <cfcatch type="any"><!--- Only a confirmed processing result changes the document. ---></cfcatch>
+            </cftry>
+            <cfif listFindNoCase("completed,failed,cancelled",VARIABLES.remoteStatus)>
+              <cfset VARIABLES.localStatus=VARIABLES.remoteStatus EQ "completed" ? "inactive" : "failed"/>
+              <cfquery datasource="runner_dba">
+                UPDATE tb_vicky_documento SET status=<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.localStatus#"/>,updated_at=now()
+                WHERE id_vicky_documento=<cfqueryparam cfsqltype="cf_sql_bigint" value="#qVickyRefresh.id_vicky_documento#"/>
+                  AND openai_file_id=<cfqueryparam cfsqltype="cf_sql_varchar" value="#qVickyRefresh.openai_file_id#"/> AND status='processing'
+              </cfquery>
+              <cfset VARIABLES.vickyMessage=VARIABLES.localStatus EQ "inactive" ? "Documento pronto para ativação." : "A indexação do documento falhou."/>
+            <cfelse>
+              <cfset VARIABLES.vickyMessage="O documento continua aguardando confirmação do processamento."/>
+              <cfset VARIABLES.vickyMessageType="info"/>
+            </cfif>
+          </cfif>
+        </cfif>
       <cfelse>
         <cfset VARIABLES.vickySection="configuracao"/>
         <cfset VARIABLES.vickyErrorStep="atualização da configuração"/>
@@ -202,6 +247,9 @@
     <cfquery name="qVickyManychatQueue" datasource="runner_dba">SELECT id_vicky_manychat_queue,channel,subscriber_id,status,attempts,error_code,created_at,completed_at FROM tb_vicky_manychat_queue ORDER BY id_vicky_manychat_queue DESC LIMIT 100</cfquery>
   </cfif>
   <cfif VARIABLES.vickySection EQ "conhecimento">
+    <cfif VARIABLES.vickyKnowledgeIndexState EQ "unchecked">
+      <cfinclude template="knowledge_index_status.cfm"/>
+    </cfif>
     <cfset VARIABLES.vickyErrorStep="listagem da base de conhecimento"/>
     <cfquery name="qVickyDocuments" datasource="runner_dba">SELECT * FROM tb_vicky_documento ORDER BY updated_at DESC,id_vicky_documento DESC</cfquery>
     <cfquery name="qVickyDocumentSummary" datasource="runner_dba">SELECT count(*) AS total,count(*) FILTER (WHERE status='active') AS active,count(*) FILTER (WHERE status='processing') AS processing,count(*) FILTER (WHERE status='failed') AS failed FROM tb_vicky_documento</cfquery>

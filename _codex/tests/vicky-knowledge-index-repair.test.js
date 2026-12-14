@@ -11,35 +11,64 @@ const page = fs.readFileSync(path.join(root, 'administracao/vicky/home.cfm'), 'u
 const upload = fs.readFileSync(path.join(root, 'administracao/vicky/includes/knowledge_batch.cfm'), 'utf8');
 const repair = fs.readFileSync(path.join(root, 'administracao/vicky/includes/knowledge_rebuild.cfm'), 'utf8');
 
-test('exposes a CSRF-protected repair action only when documents failed', () => {
-  assert.match(backend, /FORM\.action EQ "rebuild_knowledge_index"[\s\S]*knowledge_rebuild\.cfm/);
-  assert.match(page, /qVickyDocumentSummary\.failed GT 0[\s\S]*name="action" value="rebuild_knowledge_index"/);
-  assert.match(page, /name="csrf_token"/);
+const health = fs.readFileSync(path.join(root, 'administracao/vicky/includes/knowledge_index_status.cfm'), 'utf8');
+
+test('the knowledge page can offer an authenticated repair independently of failed document counts', () => {
+  assert.match(backend, /rebuild_knowledge_index/);
+  assert.match(backend, /knowledge_index_status\.cfm/);
+  const form = page.match(/<form\b[^>]*\bdata-vicky-repair-form\b[^>]*>[\s\S]*?<\/form>/i)?.[0];
+  assert.ok(form, 'the repair action must be available on the knowledge page');
+  assert.match(form, /method="post"/i);
+  assert.match(form, /name="action" value="rebuild_knowledge_index"/);
+  assert.match(form, /name="csrf_token"[^>]*>[\s\S]*?vickyAdminCsrfToken/);
   assert.match(page, /data-vicky-repair-form[\s\S]*button\.disabled=true/);
   assert.match(repair, /compare\(FORM\.csrf_token&"",VARIABLES\.vickyAdminCsrfToken\)/);
+  const section = page.slice(page.indexOf('Base de conhecimento'), page.indexOf(form));
+  assert.match(section, /vickyKnowledgeIndexState NEQ "ready" OR qVickyDocumentSummary\.failed GT 0/);
+  assert.match(section, /listFindNoCase\("ready,missing,expired",VARIABLES\.vickyKnowledgeIndexState\)/);
 });
 
-test('reuses a healthy index and recreates only a missing index', () => {
-  assert.match(repair, /method="get" url="https:\/\/api\.openai\.com\/v1\/vector_stores\/#urlEncodedFormat\(VARIABLES\.previousVectorStoreId\)#"/);
-  assert.match(repair, /VARIABLES\.storeHttp NEQ 404[\s\S]*Nenhuma configuração foi alterada/);
-  assert.match(repair, /<cfif NOT VARIABLES\.vectorStoreAvailable>[\s\S]*method="post" url="https:\/\/api\.openai\.com\/v1\/vector_stores"/);
-  assert.match(repair, /SET openai_vector_store_id=<cfqueryparam/);
+test('index health checks use a read-only request and distinguish absence, expiration and temporary failure', () => {
+  assert.match(health, /method="get" url="https:\/\/api\.openai\.com\/v1\/vector_stores\//i);
+  assert.doesNotMatch(health, /method="(?:post|put|patch|delete)"|\b(?:INSERT INTO|UPDATE tb_|DELETE FROM)\b/i);
+  assert.match(health, /knowledgeStoreHttp EQ 404>[\s\S]*?vickyKnowledgeIndexState="missing"/);
+  assert.match(health, /status EQ "expired">[\s\S]*?vickyKnowledgeIndexState="expired"/);
+  assert.match(health, /vickyKnowledgeIndexState="unavailable"/);
+  assert.match(health, /compare\(VARIABLES\.knowledgeStorePayload\.id,VARIABLES\.vectorStoreId\) EQ 0/);
 });
 
-test('rebuilds the missing index and recovers changed OpenAI file ids', () => {
-  assert.match(repair, /status IN \(<cfif VARIABLES\.vectorStoreCreated>'active','processing','failed'/);
-  assert.match(repair, /v1\/files\?purpose=assistants&limit=100/);
-  assert.match(repair, /val\(rebuildCandidateFile\.bytes\) EQ val\(qVickyRebuildDocuments\.tamanho_bytes\)/);
-  assert.match(repair, /arrayLen\(VARIABLES\.rebuildExactMatches\) EQ 1/);
-  assert.match(repair, /SET openai_file_id=<cfqueryparam/);
-  assert.match(repair, /VARIABLES\.rebuildAttachPayload\["file_id"\]=VARIABLES\.rebuildFileId/);
-  assert.match(repair, /vector_stores\/#urlEncodedFormat\(VARIABLES\.targetVectorStoreId\)#\/files/);
-  assert.match(repair, /status='processing'/);
-  assert.match(repair, /O arquivo não existe mais na OpenAI; reenvie o PDF/);
+test('uses registered OpenAI file IDs to rebuild a missing or expired index', () => {
+  const check = repair.indexOf('knowledge_index_status.cfm');
+  const registeredFile = repair.indexOf('https://api.openai.com/v1/files/#urlEncodedFormat(VARIABLES.rebuildFileId)#');
+  const create = repair.indexOf('method="post" url="https://api.openai.com/v1/vector_stores"');
+  assert.ok(check >= 0 && check < registeredFile && registeredFile < create);
+  assert.match(repair, /compare\(VARIABLES\.rebuildFile\.id,VARIABLES\.rebuildFileId\) EQ 0/);
+  assert.match(repair, /createStorePayload\["file_ids"\]/);
+  assert.doesNotMatch(repair, /v1\/files\?purpose=|rebuildSizeMatches/);
+});
+
+test('reuses an unambiguous existing Vicky store with the same file IDs before considering creation', () => {
+  const list = repair.indexOf('result="vickyRebuildCatalogResponse"');
+  const reuse = repair.indexOf('rebuildTargetStoreId=VARIABLES.rebuildExistingStoreId');
+  const create = repair.indexOf('method="post" url="https://api.openai.com/v1/vector_stores"');
+  assert.ok(list >= 0 && list < reuse && reuse < create);
+  assert.match(repair, /arrayFind\(VARIABLES\.rebuildCatalogCursors,VARIABLES\.rebuildCatalogPage\.last_id\)/);
+  assert.match(repair, /NOT arrayFind\(VARIABLES\.rebuildCandidateMembers,qVickyLockedDocuments\.openai_file_id/);
+});
+
+test('compares and locks the configured store before publishing, then checks membership before attachment', () => {
+  const lock = repair.indexOf('WHERE id_config=1 FOR UPDATE');
+  const publish = repair.indexOf('SET openai_vector_store_id=');
+  assert.ok(lock >= 0 && lock < publish);
+  assert.match(repair, /WHERE id_config=1 AND trim\(coalesce\(openai_vector_store_id,''\)\)=<cfqueryparam/);
+  const membership = repair.indexOf('method="get" url="#VARIABLES.rebuildFilesUrl#/');
+  const attach = repair.indexOf('method="post" url="#VARIABLES.rebuildFilesUrl#');
+  assert.ok(membership >= 0 && membership < attach);
+  assert.match(repair.slice(membership,attach), /rebuildMemberHttp EQ 404/);
 });
 
 test('validates the index before uploading and preserves a file when attachment fails', () => {
-  const validation = upload.indexOf('result="vickyKnowledgeStoreResponse"');
+  const validation = upload.indexOf('knowledge_index_status.cfm');
   const localUpload = upload.indexOf('<cffile action="uploadAll"');
   const persist = upload.indexOf('<cfset VARIABLES.documentPersisted=true/>');
   const attach = upload.indexOf('result="vickyAttachResponse"');
