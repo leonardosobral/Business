@@ -8,6 +8,8 @@ WITH regional AS NOT MATERIALIZED (
         - (CAST(:days AS integer) - 1) * interval '1 day') AT TIME ZONE 'America/Sao_Paulo'
       AND e.occurred_at <= now()
       AND e.environment = :environment
+      -- The authenticated recap measures modal openings, not additional page visits.
+      AND e.page_family <> 'retrospective'
       AND (:include_internal = true OR e.is_internal = false)
       AND (:page_family <> 'verified' OR (e.page_family = 'other' AND e.page_path = '/verificado/'))
 ), filtered AS NOT MATERIALIZED (

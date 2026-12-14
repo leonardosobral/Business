@@ -3,7 +3,7 @@
         <div><div class="funnel-eyebrow">Marketing e audiência / Audiência e relacionamento</div>
             <h1 id="funnel-title" class="business-page-title mb-2">Funil</h1>
             <p class="funnel-muted mb-0">Do cadastro à compra e à vigência por produto.</p>
-        </div><span class="funnel-tag">MVP · dados do Business</span>
+        </div><a class="btn btn-outline-warning" href="/portal/funil/retrospectiva/"><i class="fa-solid fa-film me-2" aria-hidden="true"></i>Retrospectiva na Corrida</a>
     </div>
     <form id="funnel-filters" class="business-panel funnel-filters mb-3">
         <label>Público<select name="publico"><option value="athletes">Usuários / atletas</option><option value="organizers">Donos de contas / organizadores</option></select></label>
