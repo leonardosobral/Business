@@ -72,7 +72,10 @@ component output=false {
         var products=rows(db("SELECT p.id,p.codigo,p.titulo,p.tipo,p.ano,p.status,CAST(p.periodo_inicio AS text) AS periodo_inicio,CAST(p.periodo_fim AS text) AS periodo_fim,
             (p.status='ACTIVE' AND p.publicacao_id IS NOT NULL AND (:admin OR EXISTS(SELECT 1 FROM estudo.acessos a WHERE a.usuario_id=:u AND a.produto_id=p.id AND a.status='ACTIVE'))) AS can_read
             FROM estudo.produtos p ORDER BY p.id",params));
-        for(var product in products) product["allowed"]=product.can_read;
+        for(var product in products) {
+            if(product.codigo=="previa-anual-2026" && product.can_read && !partnerReady()) product["can_read"]=false;
+            product["allowed"]=product.can_read;
+        }
         return {"user":user,"products":products,
             "accesses":rows(db("SELECT a.id,a.produto_id,p.codigo AS produto_codigo,p.titulo,a.status,CAST(a.concedido_em AS text) AS concedido_em FROM estudo.acessos a JOIN estudo.produtos p ON p.id=a.produto_id WHERE a.usuario_id=:u ORDER BY a.id DESC",{u=idp(actorId)})),
             "requests":rows(db("SELECT id,kind,empresa,perfil,mensagem,status,CAST(criado_em AS text) AS criado_em FROM estudo.solicitacoes WHERE usuario_id=:u ORDER BY id DESC",{u=idp(actorId)})),
@@ -268,7 +271,7 @@ component output=false {
             } else {
                 if(voucher.status!="READY" || !voucher.valid) throw(type="StudyAccess.Access",message="Este convite não está disponível ou já expirou.");
                 var campaign=one(db("SELECT c.id,c.produto_id,c.beneficio_percentual,c.beneficio_produto_id,
-                    (c.status='ACTIVE' AND (c.inicio_em IS NULL OR c.inicio_em<=clock_timestamp()) AND (c.fim_em IS NULL OR c.fim_em>clock_timestamp()) AND p.status='ACTIVE' AND p.publicacao_id IS NOT NULL) AS available
+                    (p.codigo<>'previa-2026-q3' AND c.status='ACTIVE' AND (c.inicio_em IS NULL OR c.inicio_em<=clock_timestamp()) AND (c.fim_em IS NULL OR c.fim_em>clock_timestamp()) AND p.status='ACTIVE' AND p.publicacao_id IS NOT NULL) AS available
                     FROM estudo.campanhas c JOIN estudo.produtos p ON p.id=c.produto_id WHERE c.id=:id FOR SHARE OF c,p",{id=idp(voucher.campanha_id)}));
                 if(!campaign.available) throw(type="StudyAccess.Access",message="A campanha deste convite ainda não está disponível para resgate.");
                 db("UPDATE estudo.vouchers SET status='REDEEMED',resgatado_por=:u,resgatado_em=clock_timestamp() WHERE id=:v",{u=idp(actorId),v=idp(voucher.id)});
@@ -311,30 +314,127 @@ component output=false {
         return {"interest":result};
     }
 
-    // Launch validations share the existing immutable commercial audit, independently
-    // of notebook queries, grants, voucher campaigns and legal contract acceptance.
+    // Keep the earlier checklist immutable. Moving an entry into the partnership
+    // track changes the progress calculation only, never access or commercial terms.
+    private string function launchReleaseKey() {
+        return "anual-2026-20261216";
+    }
     private array function launchStepDefinitions() {
         return [
-            {"key":"organizar","date":"09 NOV · SEG","title":"Fechar e organizar","description":"Validar recorte e peças, nomear responsáveis e selecionar leitores e criadores."},
-            {"key":"piloto","date":"10–11 NOV · TER–QUA","title":"Pilotar o acesso","description":"Testar login, voucher e leitura com 5–10 leitores. Conferir convites e posts."},
-            {"key":"contrato-abraceo","date":"ATÉ 12 NOV · QUI","title":"Aprovar contrato com a ABRACEO","description":"Concluir a revisão e obter a aprovação das partes para o contrato e a comunicação da parceria."},
-            {"key":"liberacao","date":"12 NOV · QUI","title":"Conferir e liberar","description":"Resolver bloqueios e conferir links, peças, destinatários, contrato e comunicação antes de divulgar."},
-            {"key":"lancamento","date":"13 NOV · SEX","title":"Colocar na rua","description":"Publicar post principal e stories, disponibilizar o kit e realizar a primeira onda de convites autorizados."},
-            {"key":"continuidade","date":"14–20 NOV","title":"Dar continuidade","description":"Acompanhar dúvidas, feedback, entrevistas, pautas e reviews que surgirem."},
-            {"key":"venda-anual","date":"NOV–DEZ","title":"Preparar a venda","description":"Validar oferta, licença e relacionamento. Testar o checkout antes do recesso."},
-            {"key":"edicao-anual","date":"06 / 11 JAN 2027 · PROPOSTA","title":"Antecipado / geral","description":"Confirmar datas e oferta da edição anual. Preço e desconto seguem em validação comercial."}
+            {
+                "key":"base-anual","track":"anual","day":"16–18","period":"DEZ 2026","title":"Conferir a carga provisória",
+                "description":"Para validar, confira a data de corte, a cobertura mensal e os totais por prova no notebook.",
+                "actions":[
+                    "• Controle mensal congelado no notebook (execução 360). Em 16/12, 6.876.963 participações de 2026, com resultados até 13/12. Conferir a carga física e o recibo antes de validar.",
+                    "• Reprocessar desde janeiro. Na consulta de 16/12, o mesmo período da prévia antiga ganhou 451.641 participações. Não somar apenas o último trimestre.",
+                    "• Conferir resultados repetidos e provas que entraram ou saíram da base. Registrar o último dia com resultados e as lacunas de dezembro."
+                ]
+            },
+            {
+                "key":"leitura-anual","track":"anual","day":"19–23","period":"DEZ 2026","title":"Revisar o estudo e a prévia pública",
+                "description":"Usar a mesma fonte do notebook para o estudo completo e os destaques gratuitos do ano.",
+                "actions":[
+                    "• Revisar recortes de idade em 31/12, gerações, distâncias, calendário, geografia, porte e perfil.",
+                    "• Conferir os 20 eventos com resultados de 42 km sem percurso correspondente na consulta de 16/12, a importação de Floripa e as faixas Corrida no Ar.",
+                    "• Conferir a mediana do menor preço da categoria geral por prova, a cobertura da amostra, os kits e os lotes.",
+                    "• Adaptar títulos, gráficos e filtros ao ano inteiro. Selecionar chamadas percentuais para a prévia pública sem expor as tabelas completas."
+                ]
+            },
+            {
+                "key":"oferta-anual","track":"anual","day":"21–23","period":"DEZ 2026","title":"Testar compra e acessos de imprensa",
+                "description":"Registrar os testes com contas comuns e os critérios para liberar a leitura.",
+                "actions":[
+                    "• Definir preço, licença, condições de compra antecipada e suporte. Conferir o desconto de 50% para as contas elegíveis.",
+                    "• Testar pagamento aprovado ou recusado, repetição da confirmação e liberação da leitura após novo login.",
+                    "• Revisar o acesso temporariamente aberto da imprensa. Testar convites nominais, contas sem permissão e revogação para a edição anual.",
+                    "• Conferir no celular e no computador o que cada perfil pode ler ou exportar."
+                ]
+            },
+            {
+                "key":"ensaio-anual","track":"anual","day":"26–30","period":"DEZ 2026","title":"Ensaiar a divulgação e revisar as peças",
+                "description":"Deixar textos, imagens e destinatários prontos para receber os dados finais.",
+                "actions":[
+                    "• Revisar o hotsite, a biblioteca, os gráficos e as tabelas em telas grandes e pequenas.",
+                    "• Preparar release, convite, legendas, artes para Instagram e YouTube e guia de citação. Reservar os números até a aprovação editorial.",
+                    "• Selecionar jornalistas e criadores. Definir regras de embargo, horário de publicação, canais, responsáveis pelo envio e suporte."
+                ]
+            },
+            {
+                "key":"fechamento-anual","track":"anual","day":"01–03","period":"JAN 2027","title":"Fechar os dados até 31/12",
+                "description":"Conferir a cobertura de dezembro antes de congelar as consultas do ano inteiro.",
+                "actions":[
+                    "• Buscar as últimas provas de dezembro, inclusive as do dia 31. Registrar ausências e a data de coleta de cada bloco.",
+                    "• Recalcular os 12 meses de 2025 e de 2026 com critérios equivalentes. Separar calendário cadastrado, resultados coletados e pares da mesma prova.",
+                    "• Conferir totais, faixas e exclusões. Registrar no notebook as versões usadas no estudo, na prévia pública e nas peças."
+                ]
+            },
+            {
+                "key":"aprovacao-anual","track":"anual","day":"04–05","period":"JAN 2027","title":"Aprovar números, textos e condições",
+                "description":"Registrar a decisão editorial e comercial, inclusive eventuais mudanças de data.",
+                "actions":[
+                    "• Conferir os destaques com as fontes congeladas. Validar períodos, denominadores, arredondamentos e limites das comparações.",
+                    "• Conferir leitura, exportações e links. Gerar PDF somente após aprovar a versão web e confirmar a entrega.",
+                    "• Confirmar preço, licença, datas, horário e destinatários. Se a cobertura exigir nova coleta, revisar o cronograma antes dos envios."
+                ]
+            },
+            {
+                "key":"antecipacao-anual","track":"anual","day":"06","period":"JAN 2027","title":"Abrir compra antecipada e acesso editorial",
+                "description":"Data proposta, sujeita ao fechamento do ano, à aprovação das peças e ao teste de pagamento.",
+                "actions":[
+                    "• Conferir a lista de contas elegíveis e testar o preço com desconto antes de abrir a compra antecipada.",
+                    "• Liberar a leitura editorial aos convidados autorizados e informar a data e a hora de fim do embargo.",
+                    "• Testar os acessos após novo login e acompanhar falhas de compra ou de leitura."
+                ]
+            },
+            {
+                "key":"divulgacao-anual","track":"anual","day":"07–10","period":"JAN 2027","title":"Apoiar jornalistas e criadores",
+                "description":"Preparar a cobertura e conferir os últimos ajustes antes da abertura geral.",
+                "actions":[
+                    "• Atender dúvidas sobre população, cobertura, distâncias e comparação entre edições. Oferecer entrevistas e fontes para citação.",
+                    "• Revisar a versão final das artes e testar os downloads do kit. Conferir os horários combinados antes de programar as publicações.",
+                    "• Testar a jornada da prévia pública à compra e combinar a escala de suporte."
+                ]
+            },
+            {
+                "key":"abertura-anual","track":"anual","day":"11","period":"JAN 2027","title":"Publicar a prévia e abrir a venda geral",
+                "description":"Data proposta. Validar a etapa depois de conferir os destinos publicados e a compra completa.",
+                "actions":[
+                    "• Após aprovação, publicar a prévia pública do ano e o kit, conferir a indexação do hotsite e encerrar o embargo.",
+                    "• Abrir a venda geral no Business. Testar preço, pagamento e leitura com uma conta sem privilégios.",
+                    "• Acompanhar vendas, acessos, dúvidas e matérias publicadas. Registrar incidentes e correções aqui."
+                ]
+            },
+            {
+                "key":"acordo-abraceo","track":"abraceo","day":"01","period":"CONTRATO","title":"Aprovar contrato e comunicação",
+                "description":"Validar quando as duas partes confirmarem os termos e a comunicação da parceria.",
+                "actions":[
+                    "• Registrar a aprovação, os contatos das duas equipes e os materiais autorizados.",
+                    "• Combinar uma janela exclusiva para a ABRACEO conhecer a prévia pública da edição anual antes de qualquer outro público.",
+                    "• Alinhar os critérios do desconto de 50% na compra do estudo anual completo. Definir condições e prazo com a associação."
+                ]
+            },
+            {
+                "key":"acesso-abraceo","track":"abraceo","day":"02","period":"ACESSO","title":"Preparar o primeiro acesso dos associados",
+                "description":"Manter os recursos de primeiro acesso prontos. Emitir novos convites somente após aprovação do contrato.",
+                "actions":[
+                    "• Landing mantida. Nova campanha em rascunho. Conferir pré-cadastros e representantes. Os 95 vouchers do lote anterior venceram sem resgate.",
+                    "• Testar o acesso antecipado à prévia pública antes dos demais públicos. Conferir o desconto de 50% na compra do anual completo e a liberação após pagamento.",
+                    "• Após o acordo, confirmar a janela e os destinatários, emitir novos convites nominais e acompanhar os resgates."
+                ]
+            }
         ];
     }
     private struct function launchChecklistState() {
         var steps=launchStepDefinitions();
+        var releaseKey=launchReleaseKey();
         var latest=db("SELECT DISTINCT ON (a.detalhes->>'step') a.id,a.detalhes->>'step' AS step,
             coalesce((a.detalhes->>'completed')::boolean,false) AS completed,coalesce(u.name,'Administrador') AS author,
             to_char(a.criado_em AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS changed_at
             FROM estudo.auditoria_comercial a JOIN public.tb_usuarios u ON u.id=a.ator_id
             WHERE a.entidade='launch_checklist' AND a.acao='LAUNCH_STEP_VALIDATION'
-              AND a.entidade_id=(SELECT id FROM estudo.produtos WHERE codigo='previa-2026-q3')
-              AND a.detalhes->>'release'='2026-q3-20261113'
-            ORDER BY a.detalhes->>'step',a.id DESC");
+              AND a.entidade_id=(SELECT id FROM estudo.produtos WHERE codigo='anual-2026')
+              AND a.detalhes->>'release'=:releaseKey
+            ORDER BY a.detalhes->>'step',a.id DESC",{releaseKey=p(releaseKey)});
         var known={};
         for(var i=1;i<=latest.recordCount;i++) known[latest.step[i]]={"version":toString(latest.id[i]),"completed":latest.completed[i]?true:false,"author":latest.author[i],"changed_at":latest.changed_at[i]};
         var details=db("SELECT DISTINCT ON (a.detalhes->>'step') a.id,a.detalhes->>'step' AS step,
@@ -343,48 +443,61 @@ component output=false {
             to_char(a.criado_em AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS changed_at
             FROM estudo.auditoria_comercial a JOIN public.tb_usuarios u ON u.id=a.ator_id
             WHERE a.entidade='launch_checklist' AND a.acao='LAUNCH_STEP_DETAILS'
-              AND a.entidade_id=(SELECT id FROM estudo.produtos WHERE codigo='previa-2026-q3')
-              AND a.detalhes->>'release'='2026-q3-20261113'
-            ORDER BY a.detalhes->>'step',a.id DESC");
+              AND a.entidade_id=(SELECT id FROM estudo.produtos WHERE codigo='anual-2026')
+              AND a.detalhes->>'release'=:releaseKey
+            ORDER BY a.detalhes->>'step',a.id DESC",{releaseKey=p(releaseKey)});
         var knownDetails={};
         for(var j=1;j<=details.recordCount;j++) knownDetails[details.step[j]]={"details_version":toString(details.id[j]),"responsible":details.responsible[j],"notes":details.notes[j],"details_author":details.author[j],"details_changed_at":details.changed_at[j]};
-        var completed=0;
+        var completed=0;var total=0;var partnerCompleted=0;var partnerTotal=0;
         for(var step in steps) {
             var state=structKeyExists(known,step.key)?known[step.key]:{"version":"0","completed":false,"author":"","changed_at":""};
             structAppend(step,state,true);
-            var detailsState=structKeyExists(knownDetails,step.key)?knownDetails[step.key]:{"details_version":"0","responsible":"","notes":"","details_author":"","details_changed_at":""};
+            var detailsState=structKeyExists(knownDetails,step.key)?knownDetails[step.key]:{"details_version":"0","responsible":"Leo e Carlos","notes":arrayToList(step.actions,chr(10)),"details_author":"","details_changed_at":""};
             structAppend(step,detailsState,true);
-            if(step.completed) completed++;
+            structDelete(step,"actions");
+            if(step.track=="anual") {
+                total++;
+                if(step.completed) completed++;
+            } else {
+                partnerTotal++;
+                if(step.completed) partnerCompleted++;
+            }
         }
-        return {"release":"2026-q3-20261113","steps":steps,"completed":completed,"total":arrayLen(steps)};
+        return {"release":releaseKey,"steps":steps,"completed":completed,"total":total,
+            "partner_completed":partnerCompleted,"partner_total":partnerTotal};
     }
     public struct function adminLaunchChecklist(required any actorId) {
         actor(actorId,true);
         return launchChecklistState();
     }
-    public struct function adminValidateLaunchStep(required any actorId,required string stepKey,required boolean completed,required string expectedVersion) {
+    public struct function adminValidateLaunchStep(required any actorId,required string stepKey,required boolean completed,required string expectedVersion,required string releaseKey) {
         actor(actorId,true);
+        if(compare(releaseKey,launchReleaseKey())!=0) throw(type="StudyAccess.Validation",message="O cronograma mudou. Recarregue a página.");
         var allowed=false;
         for(var definition in launchStepDefinitions()) if(compare(definition.key,stepKey)==0) allowed=true;
         if(!allowed || !reFind("^(0|[1-9][0-9]{0,17})$",expectedVersion)) throw(type="StudyAccess.Validation",message="Etapa ou versão inválida.");
         transaction {
             actor(actorId,true);
-            db("SELECT pg_advisory_xact_lock(20261113,hashtext(:step))",{step=p(stepKey)});
+            db("SELECT pg_advisory_xact_lock(20261216,hashtext(:step))",{step=p(stepKey)});
             var current=launchChecklistState();var prior={};
             for(var step in current.steps) if(compare(step.key,stepKey)==0) prior=step;
             if(compare(prior.version,expectedVersion)!=0) throw(type="StudyAccess.Conflict",message="Outro administrador atualizou esta etapa. Confira o estado atual antes de validar novamente.");
             if(prior.completed!=completed) {
-                var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='previa-2026-q3'"));
+                // The draft, earlier checks, partner track and reopening a step stay independent.
+                if(completed && listFind("aprovacao-anual,antecipacao-anual,abertura-anual",stepKey))
+                    new estudo.includes.StudyMaintenance().requireClear();
+                var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='anual-2026'"));
                 audit(actorId,"LAUNCH_STEP_VALIDATION","launch_checklist",product.id,
-                    {"release":"2026-q3-20261113","step":stepKey,"completed":completed,"previous_version":prior.version});
+                    {"release":current.release,"step":stepKey,"completed":completed,"previous_version":prior.version});
             }
             var result=launchChecklistState();
         }
         return result;
     }
 
-    public struct function adminUpdateLaunchStepDetails(required any actorId,required string stepKey,required string responsible,required string notes,required string expectedVersion) {
+    public struct function adminUpdateLaunchStepDetails(required any actorId,required string stepKey,required string responsible,required string notes,required string expectedVersion,required string releaseKey) {
         actor(actorId,true);
+        if(compare(releaseKey,launchReleaseKey())!=0) throw(type="StudyAccess.Validation",message="O cronograma mudou. Recarregue a página.");
         limitText(responsible,120);limitText(notes,2000);
         var allowed=false;
         for(var definition in launchStepDefinitions()) if(compare(definition.key,stepKey)==0) allowed=true;
@@ -392,14 +505,14 @@ component output=false {
         var owner=trim(responsible);var observations=trim(notes);
         transaction {
             actor(actorId,true);
-            db("SELECT pg_advisory_xact_lock(20261113,hashtext(:step))",{step=p(stepKey)});
+            db("SELECT pg_advisory_xact_lock(20261216,hashtext(:step))",{step=p(stepKey)});
             var current=launchChecklistState();var prior={};
             for(var step in current.steps) if(compare(step.key,stepKey)==0) prior=step;
             if(compare(prior.details_version,expectedVersion)!=0) throw(type="StudyAccess.Conflict",message="Outro administrador alterou as informações desta etapa. Seu rascunho foi preservado; confira a versão salva abaixo.");
             if(compare(prior.responsible,owner)!=0 || compare(prior.notes,observations)!=0) {
-                var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='previa-2026-q3'"));
+                var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='anual-2026'"));
                 audit(actorId,"LAUNCH_STEP_DETAILS","launch_checklist",product.id,
-                    {"release":"2026-q3-20261113","step":stepKey,"responsible":owner,"notes":observations,"previous_version":prior.details_version});
+                    {"release":current.release,"step":stepKey,"responsible":owner,"notes":observations,"previous_version":prior.details_version});
             }
             var result=launchChecklistState();
         }
@@ -414,12 +527,45 @@ component output=false {
             "accesses":rows(db("SELECT a.id,a.usuario_id,u.name AS name,u.email,a.produto_id,p.titulo,a.status,a.voucher_id,CAST(a.concedido_em AS text) AS concedido_em FROM estudo.acessos a JOIN public.tb_usuarios u ON u.id=a.usuario_id JOIN estudo.produtos p ON p.id=a.produto_id ORDER BY a.id DESC LIMIT 200")),
             "metrics":one(db("SELECT (SELECT count(*) FROM estudo.solicitacoes WHERE status='PENDING') AS pending_requests,(SELECT count(*) FROM estudo.vouchers WHERE status='READY' AND expira_em>clock_timestamp()) AS ready_vouchers,(SELECT count(DISTINCT usuario_id) FROM estudo.acessos WHERE status='ACTIVE') AS active_readers,(SELECT count(DISTINCT usuario_id) FROM estudo.interesses WHERE kind='ANUAL' AND status='ACTIVE') AS annual_interests"))};
     }
+    // The partner sees only the approved public extract. The paid reader has its own product.
+    public boolean function partnerReady() {
+        var q=db("SELECT c.id FROM estudo.campanhas c
+            JOIN estudo.produtos p ON p.id=c.produto_id
+            JOIN estudo.produtos annual ON annual.id=c.beneficio_produto_id AND annual.codigo='anual-2026'
+            JOIN estudo.web_publicacoes w ON w.id=p.publicacao_id AND w.ano=p.ano
+            JOIN estudo.notebook_runs r ON r.id=w.run_id AND r.frozen AND r.status='ok' AND NOT r.truncated
+            WHERE c.codigo='abraceo-anual-2026' AND c.beneficio_percentual=50
+              AND p.codigo='previa-anual-2026' AND p.status='ACTIVE' AND p.tipo='PREVIA'
+              AND w.payload->>'edicao'='previa-anual-2026' AND w.payload->>'periodo_inicio'='2026-01-01'
+              AND w.payload->>'periodo_fim'='2026-12-31' AND jsonb_typeof(w.payload->'indicadores')='array'
+              AND r.row_count=1 AND w.payload=r.result->'rows'->0->'payload'
+              AND CASE WHEN jsonb_typeof(w.payload->'indicadores')='array' THEN
+                jsonb_array_length(w.payload->'indicadores')>0
+                AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(w.payload->'indicadores') AS items(item)
+                  WHERE nullif(btrim(item->>'rotulo'),'') IS NULL OR nullif(btrim(item->>'descricao'),'') IS NULL
+                    OR jsonb_typeof(item->'rotulo')<>'string' OR jsonb_typeof(item->'descricao')<>'string'
+                    OR coalesce(item->>'percentual','') !~ '^[+-]?[0-9]{1,4}([,.][0-9]{1,2})?%$')
+              ELSE false END
+              AND (SELECT a.detalhes->>'completed' FROM estudo.auditoria_comercial a
+                WHERE a.entidade='launch_checklist' AND a.entidade_id=annual.id AND a.acao='LAUNCH_STEP_VALIDATION'
+                AND a.detalhes->>'release'=:release AND a.detalhes->>'step'='acordo-abraceo' ORDER BY a.id DESC LIMIT 1)='true'",
+            {release=p(launchReleaseKey())});
+        return q.recordCount==1;
+    }
     public struct function adminCampaign(required any actorId,required any campaignId,required string status,required numeric expectedVersion,required string note) {
         actor(actorId,true);idp(campaignId);limitText(note,1000,true);
         if(!listFind("ACTIVE,PAUSED",status) || expectedVersion<1 || expectedVersion!=int(expectedVersion)) throw(type="StudyAccess.Validation",message="Estado ou versão da campanha inválidos.");
         var result={};
         transaction {
             actor(actorId,true);
+            if(status=="ACTIVE"){
+                var setup=one(db("SELECT c.codigo,p.codigo AS produto,p.status,p.publicacao_id FROM estudo.campanhas c
+                    JOIN estudo.produtos p ON p.id=c.produto_id WHERE c.id=:id FOR SHARE OF p",{id=idp(campaignId)}));
+                if(setup.produto=="previa-2026-q3") throw(type="StudyAccess.Conflict",message="A distribuição desta edição foi encerrada.");
+                if(setup.status!="ACTIVE" || !len(setup.publicacao_id)) throw(type="StudyAccess.Conflict",message="Publique primeiro o conteúdo autorizado para esta campanha.");
+                if(setup.codigo=="abraceo-anual-2026" && !partnerReady())
+                    throw(type="StudyAccess.Conflict",message="Confira a aprovação do contrato e a versão dos destaques públicos antes de ativar a campanha.");
+            }
             var changed=db("UPDATE estudo.campanhas SET status=:s,version=version+1,atualizado_por=:a,atualizado_em=clock_timestamp() WHERE id=:id AND version=:v AND status<>'CLOSED' RETURNING id,codigo,status,version",
                 {s=p(status),a=idp(actorId),id=idp(campaignId),v=p(expectedVersion,"cf_sql_integer")});
             if(!changed.recordCount) throw(type="StudyAccess.Conflict",message="A campanha mudou. Atualize a tela antes de continuar.");
@@ -437,8 +583,8 @@ component output=false {
         var voucher={};
         transaction {
             actor(actorId,true);
-            var campaign=one(db("SELECT id,produto_id,status FROM estudo.campanhas WHERE id=:id FOR SHARE",{id=idp(campaignId)}));
-            if(campaign.status!="ACTIVE") throw(type="StudyAccess.Conflict",message="Ative a campanha antes de emitir um convite.");
+            var campaign=one(db("SELECT c.id,c.produto_id,c.status,p.codigo AS produto FROM estudo.campanhas c JOIN estudo.produtos p ON p.id=c.produto_id WHERE c.id=:id FOR SHARE OF c,p",{id=idp(campaignId)}));
+            if(campaign.produto=="previa-2026-q3" || campaign.status!="ACTIVE") throw(type="StudyAccess.Conflict",message="Ative a campanha antes de emitir um convite.");
             var expiration=one(db("SELECT (CAST((CAST(:d AS date)+1) AS timestamp) AT TIME ZONE 'America/Sao_Paulo')>clock_timestamp() AS valid",{d=p(expiresOn)}));
             if(!expiration.valid) throw(type="StudyAccess.Validation",message="O prazo de resgate já terminou.");
             if(toString(requestId)!="0") {

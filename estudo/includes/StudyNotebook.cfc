@@ -27,8 +27,8 @@ component output=false {
     }
     public array function sections(required any bookId){return rows(db("SELECT notebook_id AS id,notebook_title AS title,version,tag,call_order FROM estudo.notebooks WHERE caderno_id=:id AND NOT archived ORDER BY call_order,notebook_id",{id=idp(bookId)}));}
     public struct function getNotebook(required any id){
-        var section=one(db("SELECT notebook_id AS id,notebook_title AS title,caderno_id,version FROM estudo.notebooks WHERE notebook_id=:id AND NOT archived",{id=idp(id)}));
-        section["cells"]=rows(db("SELECT id,cell_order,cell_type,coalesce(lang,'') AS lang,content,version,CAST(updated_at AS text),updated_by,CAST(origem AS text) AS origin_json FROM estudo.notebook_cells WHERE notebook_id=:id AND NOT archived ORDER BY cell_order,id",{id=idp(id)}));
+        var section=one(db("SELECT notebook_id AS id,notebook_title AS title,caderno_id,version,source_key FROM estudo.notebooks WHERE notebook_id=:id AND NOT archived",{id=idp(id)}));
+        section["cells"]=rows(db("SELECT id,cell_order,cell_type,source_key,coalesce(lang,'') AS lang,content,version,CAST(updated_at AS text),updated_by,CAST(origem AS text) AS origin_json FROM estudo.notebook_cells WHERE notebook_id=:id AND NOT archived ORDER BY cell_order,id",{id=idp(id)}));
         return section;
     }
     public struct function createBook(required string title,required numeric year,required any actor){
@@ -93,11 +93,34 @@ component output=false {
     public array function runs(required any notebookId){
         return rows(db("SELECT r.id,r.cell_id,r.cell_version,r.status,r.row_count,r.truncated,r.frozen,r.title,r.note,r.executed_by,CAST(r.started_at AS text),CAST(r.frozen_at AS text),r.duration_ms,r.error_message FROM estudo.notebook_runs r JOIN estudo.notebook_cells c ON c.id=r.cell_id WHERE c.notebook_id=:id ORDER BY r.id DESC LIMIT 100",{id=idp(notebookId)}));
     }
+    // Preserva o JSON gerado pelo PostgreSQL (inclusive null, IDs e contagens).
+    // Só campos textuais do diagnóstico podem carregar contatos copiados da origem.
+    private string function protectMaintenance(required string raw){
+        if(!len(arguments.raw))return arguments.raw;
+        var pattern=createObject("java","java.util.regex.Pattern");
+        var fields=pattern.compile('(?i)(?<!\\)("(?:organizador|categoria|fornecedor|padrao_bi|sugestao|prova|prova_a|prova_b|cidade|cidade_por_codigo|cidade_por_id|tag)"\s*:\s*)("(?:[^"\\]++|\\.)*+")');
+        var sensitive=pattern.compile('(?i)@|[?&](?:access_token|token|signature|fbclid|authorization|key|email)=|(?:[0-9][\s()+./-]*+){10,}|(?:tel|fone|whats(?:app)?|celular)\s*[:.]?\s*(?:[0-9][\s()+.-]*+){8,}');
+        var scan=fields.matcher(arguments.raw);
+        var buffer=createObject("java","java.lang.StringBuffer").init();
+        var quote=createObject("java","java.util.regex.Matcher");
+        while(scan.find()){
+            var value=scan.group(2);
+            if(find(chr(92),value))value=deserializeJSON(value);
+            if(sensitive.matcher(value).find()){
+                scan.appendReplacement(buffer,quote.quoteReplacement(scan.group(1)&'"[dado protegido]"'));
+            }
+        }
+        scan.appendTail(buffer);
+        return buffer.toString();
+    }
     public struct function getRun(required any runId){
-        return one(db("SELECT id,cell_id,cell_version,sql_text,sql_sha256,executed_by,CAST(started_at AS text),CAST(finished_at AS text),duration_ms,status,CAST(result AS text) AS result_json,row_count,truncated,error_message,frozen,CAST(frozen_at AS text),frozen_by,title,note FROM estudo.notebook_runs WHERE id=:id",{id=idp(runId)}));
+        var item=one(db("SELECT id,cell_id,cell_version,sql_text,sql_sha256,executed_by,CAST(started_at AS text),CAST(finished_at AS text),duration_ms,status,CAST(result AS text) AS result_json,row_count,truncated,error_message,frozen,CAST(frozen_at AS text),frozen_by,title,note,EXISTS(SELECT FROM estudo.notebook_cells c JOIN estudo.notebooks n USING(notebook_id) WHERE c.id=rr.cell_id AND n.source_key LIKE 'bqc-manutencao-%') AS maintenance FROM estudo.notebook_runs rr WHERE id=:id",{id=idp(runId)}));
+        if(item.maintenance)item.result_json=protectMaintenance(item.result_json);
+        structDelete(item,"maintenance");
+        return item;
     }
     public struct function execute(required any cellId,required numeric version,required string sql,required any actor){
-        var cell=one(db("SELECT id,content,version,cell_type,lang FROM estudo.notebook_cells WHERE id=:id AND NOT archived",{id=idp(cellId)}));
+        var cell=one(db("SELECT id,content,version,cell_type,lang,EXISTS(SELECT FROM estudo.notebooks n WHERE n.notebook_id=c.notebook_id AND n.source_key LIKE 'bqc-manutencao-%') AS maintenance FROM estudo.notebook_cells c WHERE id=:id AND NOT archived",{id=idp(cellId)}));
         if(cell.version!=version)throw(type="Study.Conflict",message="A célula mudou. Recarregue antes de executar.");
         if(cell.cell_type!="code" || cell.lang!="sql")throw(type="Study.Validation",message="Execute uma célula SQL.");
         var selected=trim(sql);
@@ -130,6 +153,7 @@ component output=false {
                 for(i=1;i<=min(data.recordCount,1000);i++){if(!len(data.row_json[i])){truncated=true;break;}arrayAppend(payload,data.row_json[i]);}
                 count=arrayLen(payload);
                 resultJSON='{"columns":'&serializeJSON(columns)&',"rows":['&arrayToList(payload,",")&']}';
+                if(cell.maintenance)resultJSON=protectMaintenance(resultJSON);
             }
         }catch(any e){
             if(findNoCase("Study.",e.type)==1)errorMessage=e.message;

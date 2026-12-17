@@ -5,44 +5,158 @@
   const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
   function notice(message,error=false){status.textContent=message;status.className='status visible'+(error?' error':'');}
   async function api(action,fields={}){const response=await fetch('api.cfm',{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({action,csrf:$('#csrf').value,...fields})});let result;try{result=await response.json()}catch{throw Error('O serviço está indisponível. Recarregue a página e tente novamente.')};if(!response.ok||!result.ok)throw Error(result.message||'Não foi possível concluir.');return result.data;}
-  function bind(id,action,fields,done){$(id).addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,button=form.querySelector('button');button.disabled=true;try{const values=Object.fromEntries(new FormData(form));const result=await api(action,fields?fields(values,form):values);if(done)done(result,form);await refresh();}catch(err){notice(err.message,true)}finally{button.disabled=false}})}
   const row=(title,detail)=>{const n=el('div',undefined,'row');n.append(el('strong',title),el('small',detail));return n};
   const actionButton=(text,action,fields)=>{const b=el('button',text,'secondary');b.type='button';b.addEventListener('click',async()=>{b.disabled=true;try{await api(action,fields);notice('Alteração registrada.');await refresh()}catch(err){notice(err.message,true);b.disabled=false}});return b};
-  let current;
-  let canRead=false;
-  const initialIntro={title:$('.intro h1').innerHTML,copy:$('.intro p').textContent};
-  const panes=['biblioteca','convite','anual','gestao'];
-  function defaultTab(){return document.body.dataset.intent==='anual'?'anual':document.body.dataset.intent==='editorial'?'convite':canRead||current?.user.is_admin?'biblioteca':'convite';}
-  function selectTab(){let active=location.hash.slice(1);if(!panes.includes(active)||(active==='gestao'&&!current?.user.is_admin))active=defaultTab();for(const id of panes){$('#'+id).hidden=id!==active;const link=$('.tabs a[href="#'+id+'"]');link.setAttribute('role','tab');link.setAttribute('aria-controls',id);link.setAttribute('aria-selected',String(id===active));link.tabIndex=id===active?0:-1;$('#'+id).setAttribute('role','tabpanel')} }
-  $('.tabs').setAttribute('role','tablist');
-  for(const link of document.querySelectorAll('.tabs a')){link.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'',link.hash);selectTab()});link.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const links=[...document.querySelectorAll('.tabs a')].filter(a=>!a.hidden);const i=links.indexOf(link);const next=e.key==='Home'?links[0]:e.key==='End'?links.at(-1):links[(i+(e.key==='ArrowRight'?1:links.length-1))%links.length];next.click();next.focus()})}
-  window.addEventListener('hashchange',selectTab);
-  for(const link of document.querySelectorAll('[data-access-form]'))link.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#convite');selectTab();$('#'+link.dataset.accessForm+' input, #'+link.dataset.accessForm+' select').focus()});
 
-  async function refresh(){current=await api('dashboard');$('#identity').textContent='Conta pessoal · '+current.user.name+' · '+current.user.email;
-    const product=(current.products||[]).find(p=>p.codigo==='previa-2026-q3');const granted=Boolean(product?.allowed ?? product?.can_read ?? false);
-    canRead=granted;const needsAccess=!granted&&!current.user.is_admin;document.body.classList.toggle('needs-access',needsAccess);$('.intro h1').innerHTML=needsAccess?'Acesse a prévia do estudo.':initialIntro.title;$('.intro p').textContent=needsAccess?'Já tem um convite? Resgate seu voucher. Se ainda não recebeu, solicite acesso à prévia profissional de janeiro a setembro de 2026.':initialIntro.copy;$('#access-actions').hidden=granted;
-    $('#read-link').hidden=!granted;$('#business-next').hidden=!granted;$('#access-status').textContent=granted?'Leitura liberada para sua conta.':'Sua conta ainda não tem acesso a esta prévia. Escolha uma das opções para continuar.';
-    $('#requests').replaceChildren(...(current.requests||[]).map(r=>el('p','Pedido #'+r.id+' · '+(labels[r.status]||r.status))));
-    $('#interest input').checked=(current.interests||[]).some(i=>i.kind==='ANUAL'&&i.status==='ACTIVE');
-    const active=(current.benefits||[]).filter(b=>b.status==='ELIGIBLE');$('#benefits').replaceChildren();if(active.length){const note=el('div',undefined,'benefit');note.append(el('b','Seu benefício: 50% de desconto na compra antecipada'),el('p','Elegibilidade registrada para a edição anual de 2026. A prévia não inclui leitura gratuita do anual. Datas, prazo de uso e compra serão informados quando o lançamento estiver confirmado.'));$('#benefits').append(note)}
-    $('#admin-link').hidden=!current.user.is_admin;$('#gestao').hidden=!current.user.is_admin;if(current.user.is_admin)await renderAdmin();selectTab();
+  const archivedCode='previa-2026-q3', annualPreviewCode='previa-anual-2026';
+  const tabs=[...document.querySelectorAll('.tabs a')];
+  const truth=value=>value===true || value===1 || value==='1' || value==='true';
+  const canRead=product=>product?.status==='ACTIVE' && truth(product.can_read ?? product.allowed);
+
+  function selectTab() {
+    const active=tabs.find(link=>!link.hidden && link.hash===location.hash) || $('#annual-link');
+    for(const link of tabs) {
+      const selected=link===active;
+      $(link.hash).hidden=!selected;
+      link.setAttribute('aria-selected',String(selected));
+      link.tabIndex=selected?0:-1;
+    }
+    $('#partner').hidden=active.id!=='annual-link';
   }
-  async function renderAdmin(){const data=await api('adminOverview');const campaigns=data.campaigns||[];const requests=data.requests||[];const vouchers=data.vouchers||[];const accesses=data.accesses||[];
-    $('#metrics').replaceChildren(...[['Pedidos em análise',data.metrics.pending_requests],['Convites disponíveis',data.metrics.ready_vouchers],['Leitores com acesso',data.metrics.active_readers],['Interesse no anual',data.metrics.annual_interests]].map(([t,v])=>{const m=el('div',undefined,'metric');m.append(el('b',v),el('span',t));return m}));
-    $('#campaigns').replaceChildren(...campaigns.map(c=>{const r=row(c.titulo,(labels[c.status]||c.status)+' · Benefício anual: '+(Number(c.beneficio_percentual)?'50% na compra antecipada':'sem desconto automático'));const active=c.status==='ACTIVE';r.append(actionButton(active?'Pausar emissão e resgate':'Ativar campanha','adminCampaign',{campaignId:c.id,status:active?'PAUSED':'ACTIVE',expectedVersion:c.version,note:'Alteração pela gestão de convites do lançamento Q3.'}));return r}));
-    const available=campaigns.filter(c=>c.status==='ACTIVE');const select=$('#campaign-select');const previous=select.value;select.replaceChildren(...available.map(c=>{const o=el('option',c.titulo);o.value=c.id;return o}));if(available.some(c=>String(c.id)===previous))select.value=previous;$('#issue button').disabled=!available.length;
-    if(!available.length){const o=el('option','Ative uma campanha acima para emitir convites');o.value='';select.append(o)}
-    $('#admin-requests').replaceChildren(...requests.map(q=>{const r=row('#'+q.id+' · '+(q.name||q.nome||q.email||''),(labels[q.status]||q.status)+' · '+(labels[q.kind]||q.kind)+' · '+q.empresa+' · '+q.perfil);r.append(el('p',q.email||''),el('p',q.mensagem||''));if(q.status==='PENDING'){const actions=el('div',undefined,'actions');const use=el('button','Preparar convite','secondary');use.type='button';use.addEventListener('click',()=>{$('#issue [name=email]').value=q.email||'';$('#issue [name=requestId]').value=q.id;const desired=campaigns.find(c=>c.codigo===(q.kind==='EDITORIAL'?'editorial':'piloto')&&c.status==='ACTIVE');if(desired)select.value=desired.id;$('#issue [name=note]').value='Convite preparado para o pedido #'+q.id;$('#issue').scrollIntoView({behavior:'smooth',block:'center'});$('#issue [name=email]').focus()});actions.append(use,actionButton('Encerrar sem convite','adminDeclineRequest',{requestId:q.id,note:'Pedido encerrado pela revisão administrativa.'}));r.append(actions)}return r}));if(!requests.length)$('#admin-requests').append(el('p','Nenhum pedido recebido.','muted'));
-    $('#admin-vouchers').replaceChildren(...vouchers.map(v=>{const r=row('Voucher #'+v.id+' · '+v.email_destinatario,(labels[v.status]||v.status)+' · '+(v.campanha||v.campanha_titulo||'Campanha #'+v.campanha_id)+' · Prazo: '+(v.expira_em||''));if(v.status!=='REVOKED')r.append(actionButton('Revogar convite e benefício','adminRevokeVoucher',{voucherId:v.id,note:'Revogado pela gestão de convites.'}));return r}));if(!vouchers.length)$('#admin-vouchers').append(el('p','Nenhum voucher emitido.','muted'));
-    $('#admin-accesses').replaceChildren(...accesses.map(a=>{const r=row('Acesso #'+a.id+' · '+(a.email||a.usuario_id),(labels[a.status]||a.status));if(a.status==='ACTIVE')r.append(actionButton('Revogar leitura e benefício','adminRevokeAccess',{accessId:a.id,note:'Revogado pela gestão de convites.'}));return r}));
+
+  $('.tabs').setAttribute('role','tablist');
+  for(const link of tabs) {
+    link.setAttribute('role','tab');
+    link.setAttribute('aria-controls',link.hash.slice(1));
+    $(link.hash).setAttribute('role','tabpanel');
+    $(link.hash).setAttribute('aria-labelledby',link.id);
+    link.addEventListener('click',event=>{
+      event.preventDefault();
+      if(link.hidden)return;
+      history.replaceState(null,'',link.hash);
+      selectTab();
+    });
+    link.addEventListener('keydown',event=>{
+      if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
+      event.preventDefault();
+      const available=tabs.filter(a=>!a.hidden),i=available.indexOf(link);
+      const next=event.key==='Home'?available[0]:event.key==='End'?available.at(-1):
+        available[(i+(event.key==='ArrowRight'?1:available.length-1))%available.length];
+      next.click();
+      next.focus();
+    });
   }
-  bind('#redeem','redeem',null,(_,f)=>{f.reset();history.replaceState(null,'','#biblioteca');notice('Convite resgatado. Sua leitura foi liberada.')});
-  bind('#request','requestAccess',null,()=>notice('Solicitação registrada. A equipe fará a avaliação do seu pedido.'));
-  bind('#interest','interest',(v,f)=>({kind:'ANUAL',enabled:String(f.querySelector('input').checked)}),()=>notice('Preferência de contato atualizada.'));
-  bind('#issue','adminCreateVoucher',null,(data,f)=>{if(!data.code_once)throw Error('Código não retornado; confira a emissão antes de tentar de novo.');$('#new-code').hidden=false;$('#new-code output').textContent=data.code_once;notice('Voucher criado. Copie o código agora e envie manualmente ao destinatário.');f.reset();setExpiry()});
-  $('#copy-code').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#new-code output').textContent);notice('Código copiado.')}catch{notice('Selecione e copie o código exibido.')}});
-  function setExpiry(){const d=new Date();d.setDate(d.getDate()+30);$('#issue [name=expiresOn]').value=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
-  setExpiry();if(document.body.dataset.intent==='editorial')$('#request [name=kind]').value='EDITORIAL';
+  window.addEventListener('hashchange',selectTab);
+
+  function setReader(selector,allowed,target) {
+    const link=$(selector);
+    link.hidden=!allowed;
+    if(allowed)link.href=target;
+    else link.removeAttribute('href');
+  }
+
+  async function refresh() {
+    const current=await api('dashboard');
+    const admin=truth(current.user.is_admin);
+    $('#identity').textContent='Conta pessoal · '+current.user.name+' · '+current.user.email;
+
+    const products=current.products||[];
+    const archive=products.find(p=>p.codigo===archivedCode);
+    $('#archive-link').hidden=!canRead(archive);
+    setReader('#read-link',canRead(archive),'/estudos/leitor/?ano=2026');
+
+    const preview=products.find(p=>p.codigo===annualPreviewCode);
+    const granted=(current.accesses||[]).some(a=>a.produto_codigo===annualPreviewCode && a.status==='ACTIVE');
+    $('#preview-panel').hidden=!granted && !canRead(preview);
+    $('#preview-status').textContent=canRead(preview)
+      ?'A prévia está disponível para sua conta. O estudo completo é vendido separadamente.'
+      :'Seu acesso está registrado. Você poderá abrir a prévia aqui assim que ela for publicada.';
+    setReader('#preview-link',canRead(preview),'/estudos/previa-anual/');
+
+    $('#interest input').checked=(current.interests||[]).some(i=>i.kind==='ANUAL' && i.status==='ACTIVE');
+    const benefit=(current.benefits||[]).find(b=>b.status==='ELIGIBLE' && b.produto_codigo==='anual-2026' && Number(b.percentual)===50);
+    $('#benefits').replaceChildren();
+    if(benefit) {
+      const note=el('div',undefined,'benefit');
+      note.append(el('b','Você tem 50% de desconto na compra do anual.'),
+        el('p','Seu benefício está registrado para a edição anual de 2026. A leitura completa depende da compra. As datas e o prazo de uso serão divulgados quando confirmados.'));
+      $('#benefits').append(note);
+    }
+
+    $('#admin-link').hidden=!admin;
+    selectTab();
+    if(admin)await renderAdmin(products);
+  }
+
+  async function renderAdmin(products) {
+    const data=await api('adminOverview');
+    const campaigns=data.campaigns||[],requests=data.requests||[],vouchers=data.vouchers||[],accesses=data.accesses||[];
+    const metrics=[['Interesse no anual',data.metrics.annual_interests],['Leitores com acesso',data.metrics.active_readers],
+      ['Pedidos em análise',data.metrics.pending_requests],['Vouchers dentro do prazo',data.metrics.ready_vouchers]];
+    $('#metrics').replaceChildren(...metrics.map(([title,value])=>{
+      const block=el('div',undefined,'metric');
+      block.append(el('b',value),el('span',title));
+      return block;
+    }));
+
+    $('#campaigns').replaceChildren();
+    $('#archived-campaigns').replaceChildren();
+    for(const c of campaigns) {
+      const archived=c.produto_codigo===archivedCode;
+      const active=c.status==='ACTIVE';
+      const benefit=Number(c.beneficio_percentual);
+      const r=row(c.titulo,(labels[c.status]||c.status)+' · '+(benefit?benefit+'% na compra do anual':'Sem desconto automático'));
+      // Admins have dashboard read permission only for published, active products.
+      const published=canRead(products.find(p=>p.codigo===c.produto_codigo));
+      if(archived) {
+        r.append(el('p','Edição arquivada. Emissão de convites e novos resgates encerrados.','muted'));
+      } else if(c.codigo==='abraceo-anual-2026') {
+        r.append(el('p','Convites por empresa no primeiro acesso. A parceria segue uma agenda própria.','muted'));
+      }
+      if(!archived && !published)r.append(el('p','Aguardando publicação da leitura.','muted'));
+      if(active || (!archived && published && c.status!=='CLOSED')) {
+        r.append(actionButton(active?'Pausar campanha':'Ativar campanha','adminCampaign',{
+          campaignId:c.id,status:active?'PAUSED':'ACTIVE',expectedVersion:c.version,note:'Alteração pela gestão de estudos.'
+        }));
+      }
+      $(archived?'#archived-campaigns':'#campaigns').append(r);
+    }
+    if(!$('#campaigns').childElementCount)$('#campaigns').append(el('p','Nenhuma campanha anual cadastrada.','muted'));
+
+    $('#admin-requests').replaceChildren(...requests.map(q=>{
+      const r=row('#'+q.id+' · '+(q.name||q.nome||q.email||''),(labels[q.status]||q.status)+' · '+(labels[q.kind]||q.kind)+' · '+q.empresa+' · '+q.perfil);
+      r.append(el('p',q.email||''),el('p',q.mensagem||''));
+      if(q.status==='PENDING')r.append(actionButton('Encerrar sem convite','adminDeclineRequest',{requestId:q.id,note:'Pedido encerrado pela revisão administrativa.'}));
+      return r;
+    }));
+    if(!requests.length)$('#admin-requests').append(el('p','Nenhum pedido recebido.','muted'));
+    $('#admin-vouchers').replaceChildren(...vouchers.map(v=>{
+      const state=v.status==='READY' && truth(v.expired)?'Vencido':labels[v.status]||v.status;
+      const r=row('Voucher #'+v.id+' · '+v.email_destinatario,state+' · '+(v.campanha||v.campanha_titulo||'Campanha #'+v.campanha_id)+' · Prazo '+(v.expira_em||''));
+      if(v.status!=='REVOKED')r.append(actionButton('Revogar convite e benefício','adminRevokeVoucher',{voucherId:v.id,note:'Revogado pela gestão de convites.'}));
+      return r;
+    }));
+    if(!vouchers.length)$('#admin-vouchers').append(el('p','Nenhum voucher emitido.','muted'));
+    $('#admin-accesses').replaceChildren(...accesses.map(a=>{
+      const r=row('Acesso #'+a.id+' · '+(a.email||a.usuario_id),[a.titulo,labels[a.status]||a.status].filter(Boolean).join(' · '));
+      if(a.status==='ACTIVE')r.append(actionButton('Revogar leitura e benefício','adminRevokeAccess',{accessId:a.id,note:'Revogado pela gestão de convites.'}));
+      return r;
+    }));
+    if(!accesses.length)$('#admin-accesses').append(el('p','Nenhum acesso registrado.','muted'));
+  }
+
+  $('#interest').addEventListener('submit',async event=>{
+    event.preventDefault();
+    const input=$('#interest input'),button=$('#interest button');
+    button.disabled=input.disabled=true;
+    try {
+      await api('interest',{kind:'ANUAL',enabled:String(input.checked)});
+      notice(input.checked?'Interesse registrado. Você receberá o aviso de lançamento.':'Preferência atualizada. Você não receberá o aviso.');
+    } catch(err) {
+      notice(err.message,true);
+    } finally {
+      button.disabled=input.disabled=false;
+    }
+  });
   refresh().catch(err=>notice(err.message,true));
 })();

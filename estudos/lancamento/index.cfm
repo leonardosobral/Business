@@ -1,102 +1,160 @@
+<cfprocessingdirective pageencoding="utf-8"/>
 <cfinclude template="_admin.cfm"/>
 <cfset launchChecklist=studyService.adminLaunchChecklist(studyActor)/>
+<cftry>
+  <cfset launchMaintenance=new estudo.includes.StudyMaintenance().summary()/>
+  <cfcatch type="any"><cfset launchMaintenance={complete=false,ready=false,blocked=0,final_cut=false}/></cfcatch>
+</cftry>
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Central do lançamento · Brasil que Corre Provas 2026</title><link rel="stylesheet" href="lancamento.css?v=20261104-faixa-compacta"></head>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Central de lançamento · Brasil que Corre Provas 2026</title>
+<link rel="stylesheet" href="/assets/css/business-ui.css">
+<link rel="stylesheet" href="lancamento.css?v=anual-20261216">
+<script src="checklist.js?v=anual-20261216" defer></script>
+</head>
 <body>
-<header><div class="wrap top"><a href="/estudos/#gestao" class="brand">ROAD RUNNERS <small>BUSINESS</small></a><a href="/estudos/#gestao">← Gestão de convites</a></div></header>
+<header><div class="wrap top">
+<a href="/estudos/" class="brand">ROAD RUNNERS <small>BUSINESS</small></a>
+<a href="/estudos/#gestao">← Gestão de convites</a>
+</div></header>
 <main class="wrap">
-<section class="intro launch-intro"><div><p class="eyebrow">CENTRAL DA EQUIPE · 2026</p><h1>Lançamento da prévia Jan–Set.</h1><p><b>Sexta-feira, 13 de novembro de 2026.</b> Acompanhe e valide as etapas abaixo.</p></div><a class="button" href="arquivo.cfm?doc=resumo">Resumo de 1 página ↓</a></section>
-<nav class="jump" aria-label="Nesta página"><a href="#cronograma">Cronograma e validação</a><a href="#escopo-q3">Escopo Jan–Set</a><a href="#no-ar">O que está no ar</a><a href="#textos">Textos para divulgação</a><a href="#pdfs">PDFs</a><a href="#decisoes">Próximos passos</a></nav>
-<section id="cronograma" aria-labelledby="cronograma-title"><div class="section-title"><span>01</span><h2 id="cronograma-title">Cronograma e validação</h2></div>
-<p class="note">Use “Expandir” à direita para consultar e editar o plano da etapa. Data, responsável e validação ficam sempre visíveis; as observações salvas continuam compartilhadas com a equipe.</p>
-<div class="launch-progress"><div><strong id="launch-progress-label"><cfoutput>#launchChecklist.completed# de #launchChecklist.total# etapas validadas</cfoutput></strong><span>Preparação: 9–12/11 · Divulgação: 13/11 · Acompanhamento: 14–20/11</span></div><progress id="launch-progress" value="<cfoutput>#launchChecklist.completed#</cfoutput>" max="<cfoutput>#launchChecklist.total#</cfoutput>" aria-labelledby="launch-progress-label"></progress></div>
-<p class="contract-note" id="contract-status"><cfif launchChecklist.steps[3].completed>Contrato com a ABRACEO: etapa validada. Confira o alinhamento da comunicação antes da divulgação.<cfelse><b>Pendente: aprovação do contrato com a ABRACEO.</b> Concluir antes da comunicação conjunta da parceria.</cfif></p>
+<div class="launch-intro">
+  <div><p class="eyebrow">CENTRAL DE LANÇAMENTO · BRASIL QUE CORRE PROVAS</p>
+    <h1>Edição anual 2026</h1>
+    <p>Meta de lançamento em <strong>11 de janeiro de 2027</strong>, sujeita ao fechamento dos dados e à aprovação da oferta.</p>
+  </div>
+  <a class="button" href="/estudo/anual/carga.cfm">Conferir a carga anual →</a>
+</div>
+<nav class="jump" aria-label="Nesta central">
+  <a href="#cronograma">Cronograma</a>
+  <a href="/estudo/?caderno=6&amp;secao=70">Manutenção da base ↗</a>
+  <a href="#materiais">Estudo e divulgação</a>
+  <a href="#abraceo">ABRACEO</a>
+</nav>
 <input type="hidden" id="launch-csrf" value="<cfoutput>#encodeForHTMLAttribute(SESSION.businessStudyCsrf)#</cfoutput>">
-<p id="launch-feedback" class="checklist-feedback" role="status" aria-live="polite"></p><noscript><p>Ative o JavaScript para registrar a validação das etapas.</p></noscript>
-<div class="launch-checklist launch-list launch-compact"><cfoutput><cfloop array="#launchChecklist.steps#" index="launchStep">
-<cfset launchPreview=listFirst(replace(launchStep.notes,chr(13),'','all'),chr(10))/>
-<cfif len(launchPreview) GT 260><cfset launchPreview=left(launchPreview,257) & '…'/></cfif>
-<cfset launchDateText=trim(launchStep.date)/><cfset launchDatePrefix=''/>
-<cfif left(launchDateText,4) EQ 'ATÉ '><cfset launchDatePrefix='ATÉ'/><cfset launchDateText=trim(removeChars(launchDateText,1,4))/></cfif>
-<cfif reFind('^[0-9]{2} / [0-9]{2} ',launchDateText)><cfset launchDay=left(launchDateText,7)/><cfset launchDateCaption=trim(removeChars(launchDateText,1,7))/><cfelse><cfset launchDay=listFirst(launchDateText,' ')/><cfset launchDateCaption=trim(removeChars(launchDateText,1,len(launchDay)))/></cfif>
-<cfif NOT len(launchDateCaption)><cfset launchDateCaption='2026'/></cfif>
-<article id="etapa-#encodeForHTMLAttribute(launchStep.key)#" class="launch-step<cfif launchStep.key EQ 'lancamento'> launch</cfif><cfif launchStep.key EQ 'contrato-abraceo'> contract</cfif><cfif launchStep.completed> is-complete</cfif>">
-<div class="step-row-header"><time class="step-date" aria-label="#encodeForHTMLAttribute(launchStep.date)#"><cfif len(launchDatePrefix)><span class="step-date-prefix">#encodeForHTML(launchDatePrefix)#</span></cfif><strong class="step-date-day<cfif NOT reFind('^[0-9]',launchDay)> is-period<cfelseif len(launchDay) GT 5> is-long<cfelseif len(launchDay) GT 3> is-range</cfif>">#encodeForHTML(launchDay)#</strong><span class="step-date-caption">#encodeForHTML(launchDateCaption)#</span></time><div class="step-title-wrap"><h3>#encodeForHTML(launchStep.title)#</h3><span class="draft-badge" data-draft-badge hidden>Alterações não salvas</span></div><div class="step-assignee"><span>Responsável</span><strong data-responsible-summary><cfif len(trim(launchStep.responsible))>#encodeForHTML(launchStep.responsible)#<cfelse>A definir</cfif></strong></div>
-<div class="step-completion"><label class="step-validation"><input type="checkbox" data-launch-step="#encodeForHTMLAttribute(launchStep.key)#" data-version="#encodeForHTMLAttribute(launchStep.version)#" aria-label="Validar: #encodeForHTMLAttribute(launchStep.title)#"<cfif launchStep.completed> checked</cfif> disabled><span data-step-label><cfif launchStep.completed>Etapa validada<cfelse>Validar etapa</cfif></span></label>
-<p class="step-history" data-step-history><cfif len(launchStep.author)><cfif launchStep.completed>Validado<cfelse>Reaberto</cfif> por #encodeForHTML(launchStep.author)# · #encodeForHTML(launchStep.changed_at)#<cfelse>Aguardando validação.</cfif></p></div><button class="step-toggle" type="button" data-toggle-step aria-expanded="false" aria-controls="painel-#encodeForHTMLAttribute(launchStep.key)#" aria-label="Expandir etapa: #encodeForHTMLAttribute(launchStep.title)#" disabled><span data-toggle-label>Expandir</span><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-<details class="step-editor" id="painel-#encodeForHTMLAttribute(launchStep.key)#"><summary hidden>Detalhes da etapa</summary><div class="step-editor-body">
-<p class="step-notes-preview" data-notes-preview><cfif len(trim(launchPreview))>#encodeForHTML(launchPreview)#<cfelse>Observações ainda não preenchidas.</cfif></p>
-<p class="step-description">#encodeForHTML(launchStep.description)#</p>
-<form class="step-details" data-step-details="#encodeForHTMLAttribute(launchStep.key)#" data-version="#encodeForHTMLAttribute(launchStep.details_version)#">
-<div class="step-owner-field"><label for="responsavel-#encodeForHTMLAttribute(launchStep.key)#">Responsável</label><input id="responsavel-#encodeForHTMLAttribute(launchStep.key)#" name="responsible" type="text" value="#encodeForHTMLAttribute(launchStep.responsible)#" maxlength="120" placeholder="Nome ou equipe" autocomplete="off" disabled></div>
-<div class="step-notes-field"><label for="observacoes-#encodeForHTMLAttribute(launchStep.key)#">Observações · o que falta</label><textarea id="observacoes-#encodeForHTMLAttribute(launchStep.key)#" name="notes" rows="10" maxlength="2000" placeholder="O que está pronto, pendências e próximos passos" disabled>#encodeForHTML(launchStep.notes)#</textarea></div>
-<div class="step-detail-actions"><button type="submit" data-save-details disabled>Salvar informações</button><p class="details-history" data-details-history><cfif len(launchStep.details_author)>Atualizado por #encodeForHTML(launchStep.details_author)# · #encodeForHTML(launchStep.details_changed_at)#<cfelse>Informações ainda não preenchidas.</cfif></p><p class="details-feedback" data-details-feedback role="status" aria-live="polite"></p></div>
-<aside class="details-conflict" data-details-conflict hidden><b>Versão salva pela equipe</b><p data-saved-author></p><span>Responsável</span><p data-saved-responsible></p><span>Observações</span><p data-saved-notes></p><div><button type="button" data-use-saved>Usar versão salva</button><button type="button" data-reapply-draft>Salvar meu rascunho</button></div></aside>
-</form></div></details></article></cfloop></cfoutput></div>
-<p class="note">Horários de Brasília. A marcação registra a conferência da equipe; não assina o contrato nem envia divulgação. Datas de janeiro e preços seguem como propostas. Prazo de resgate dos vouchers ABRACEO: 24/11.</p></section>
-<section id="escopo-q3" aria-labelledby="escopo-q3-title"><div class="section-title"><span>ESCOPO</span><h2 id="escopo-q3-title">O que entra no lançamento de 13/11</h2></div><p class="note">Fechamento de conteúdo de 09/11. Eventos de janeiro a setembro de 2026; comparativos usam o mesmo período de 2025. Coleta de referência dos destaques: 09/11/2026. Notebook: snapshot 42/run 351; narrativa pública 420/run 352. Os congelamentos e as datas de cada bloco ficam identificados no notebook.</p><details class="text-material"><summary><span>Público, profissional e anual</span><small>Consulte o escopo de cada edição e os critérios de fechamento.</small></summary><div class="text-body"><h3>Prévia pública</h3><p>Três comparativos de 2025–2026 e seis destaques percentuais. A chamada principal reúne <b>+2,2% nos concluintes das mesmas provas</b> e <b>+38,7% no calendário cadastrado</b>, com universos diferentes e influência da coleta. Hotsite e kit encaminham o leitor à prévia profissional.</p><h3>Prévia profissional Jan–Set</h3><p>Panorama; mapeamento e coleta; idades; gerações; distâncias; ritmo de 5 km, 10 km e meia maratona; geografia; calendário; porte; dez maiores maratonas elegíveis; perfil Road Runners; fontes e exportações agregadas. Os comparativos do lançamento usam as fontes congeladas do notebook.</p><p>Participações não são pessoas únicas. Cadastro não comprova realização, e a captura não isola o crescimento real do mercado. Idades desconhecidas permanecem nas bases; atributos atuais de perfis não representam crescimento entre anos.</p><h3>Em preparação para o anual</h3><p>Preços e descontos, kits e lotes; CNA; ritmo nacional dos 42 km; revisão do cadastro de maratonas; quarto trimestre. Estes temas permanecem no rascunho interno e não bloqueiam a prévia. A edição anual será um produto separado.</p><h3>Maratonas detalhado</h3><p>Apoio editorial separado do estudo principal, em revisão na web. O capítulo de maratonas da prévia principal permanece incluído; o vertical não é anunciado como PDF final ou entrega anual pronta.</p><p class="note">A conclusão técnica não valida o contrato, os convites ou o piloto real. Essas etapas continuam no cronograma e exigem conferência da equipe.</p></div></details></section>
-<section id="no-ar"><div class="section-title"><span>02</span><h2>Pronto para usar</h2></div><div class="cards three">
-<a class="card destination" href="https://roadrunners.run/brasilquecorreprovas/2026/"><span class="tag public">PÚBLICO</span><h3>Hotsite do estudo ↗</h3><p>Três comparativos de 2025–2026, seis destaques percentuais e caminhos para solicitar acesso.</p><strong>Abrir panorama</strong></a>
-<a class="card destination" href="https://business.roadrunners.run/estudos/"><span class="tag reserved">POR CONVITE</span><h3>Prévia profissional ↗</h3><p>37 páginas, recortes revisados, fontes e CSVs. Conta pessoal no Business e voucher nominal.</p><strong>Abrir biblioteca</strong></a>
-<a class="card destination" href="https://roadrunners.run/brasilquecorreprovas/2026/kit/"><span class="tag public">PÚBLICO</span><h3>Kit de divulgação ↗</h3><p>Cinco pautas, dez artes e PDF de sete páginas. Comparativo +2,2% / +38,7%, release e convite curto prontos para 13/11.</p><strong>Abrir kit</strong></a>
-</div><div class="utility"><a href="/estudos/#gestao">Gestão de campanhas e vouchers →</a><a href="/estudo/">Notebook: queries e resultados congelados →</a></div><p class="note">Hotsite e kit estão acessíveis por link; a divulgação editorial será coordenada pela equipe. Os PDFs desta central são internos e exigem conta de administrador.</p></section>
-<section id="textos"><div class="section-title"><span>03</span><h2>Textos para divulgação</h2></div><p class="note">Textos e coleta de referência atualizados em 09/11/2026 para o lançamento de 13/11. Abra o material para ler e copiar. Personalize o nome no convite antes do envio.</p><details class="text-material" id="texto-release"><summary><span>Release para imprensa</span><small>Texto completo com chamadas, contexto dos números e links.</small></summary><div class="text-body"><label class="text-label" for="copy-release">Release para imprensa · texto para copiar</label><textarea id="copy-release" class="copy-text" readonly rows="17">Calendário cadastrado: +38,7%; nas mesmas provas: +2,2%
-
-Em 13 de novembro de 2026, o Road Runners apresenta a prévia de O Brasil que Corre Provas. Na comparação de janeiro a setembro de 2025 e 2026, a variação foi de +38,7% no calendário cadastrado e +2,2% nos concluintes das edições pareadas com resultados nos dois anos.
-
-São recortes distintos. O calendário inclui cadastros inativos ou cancelados e não comprova realização. A coorte acompanha apenas as edições pareadas; não representa todas as provas brasileiras. Diferenças na captura dos resultados afetam as duas leituras, que não isolam crescimento real do mercado nem explicam causas.
-
-Nos mesmos nove meses, os resultados registrados variaram +29,3%. As mulheres representaram 52,5% das participações elegíveis em 2025 e 53,8% em 2026. No recorte de rua de 2026, 61,4% das participações com distância elegível ocorreram em percursos positivos abaixo de 6 km; 48,0% das participações do recorte de rua ocorreram fora das capitais, considerando o local da prova.
-
-A leitura profissional de janeiro a setembro reúne 37 páginas, com gráficos, tabelas, exportações agregadas e fontes. Jornalistas e criadores podem solicitar acesso editorial. A edição anual de 2026 segue como produto separado, em preparação.
-
-Sobre os dados
-São participações, não pessoas únicas: um corredor pode concluir várias provas. Cada indicador tem critérios próprios. A coleta de referência fornecida para os destaques é de 09/11/2026. A base observada não constitui um censo de todas as provas brasileiras.
-Célula 420 / congelamento 352 | Origem: publicação 42 / congelamento 351.
-Fonte fornecida e revisada para esta versão.
-
-Prévia pública: https://roadrunners.run/brasilquecorreprovas/2026/
-Kit com artes, legendas e fontes: https://roadrunners.run/brasilquecorreprovas/2026/kit/
-Solicitação de acesso editorial: https://business.roadrunners.run/estudos/?interesse=editorial
-</textarea><div class="copy-actions"><button class="button" type="button" data-copy="copy-release">Copiar release</button><span role="status" aria-live="polite" id="status-copy-release"></span></div></div></details><details class="text-material" id="texto-convite"><summary><span>Convite para influenciadores</span><small>Mensagem curta para apresentar o estudo e solicitar acesso editorial.</small></summary><div class="text-body"><label class="text-label" for="copy-convite">Convite para influenciadores · texto para copiar</label><textarea id="copy-convite" class="copy-text" readonly rows="12">Oi, [nome]! A prévia do Brasil que Corre Provas compara janeiro a setembro de 2025 e 2026: +38,7% no calendário cadastrado e +2,2% nos concluintes das edições pareadas. São universos distintos, sujeitos à cobertura da coleta.
-
-O lançamento editorial está marcado para 13/11/2026. O kit reúne artes para Instagram e YouTube, legendas, fontes e contexto:
-https://roadrunners.run/brasilquecorreprovas/2026/kit/
-
-Para conhecer a leitura profissional de 37 páginas e solicitar acesso editorial:
-https://business.roadrunners.run/estudos/?interesse=editorial
-
-O acesso é uma cortesia editorial, sem obrigação de publicar ou avaliar positivamente. Sua análise é livre. Os números não isolam crescimento real do mercado.
-Coleta de referência fornecida: 09/11/2026. Fonte fornecida e revisada para esta versão.
-</textarea><div class="copy-actions"><button class="button" type="button" data-copy="copy-convite">Copiar convite</button><span role="status" aria-live="polite" id="status-copy-convite"></span></div></div></details><p class="note">Material interno de apoio. Copiar não envia mensagens nem concede acesso. <a href="https://roadrunners.run/brasilquecorreprovas/2026/kit/">Abrir artes e legendas do kit público →</a></p></section>
-<section id="maratonas"><div class="section-title"><span>NOVO</span><h2>Maratonas do Brasil · apoio editorial separado</h2></div><div class="card"><span class="tag reserved">BRASIL GIGANTE · 19/10/2026</span><h3>2025, prévia 2026 e comparação de edições</h3><p>Versão web em revisão: prévia de janeiro a setembro de 2026, referência de 2025 e comparação das mesmas provas. Fichas das dez maiores, perfil por faixas de dez anos e auditoria de idades por prova. Tudo baseado nos congelamentos da seção 66 do notebook; o PDF será atualizado depois da validação.</p><p><a class="button" href="maratonas.cfm?ano=2026">Abrir apoio editorial web de 2026</a> · <a href="maratonas.cfm?ano=2025">Referência de 2025</a> · <a href="arquivo.cfm?doc=maratonas-idades">Auditoria de idades · CSV</a></p></div></section><section id="pdfs"><div class="section-title"><span>04</span><h2>Os PDFs, sem perder as versões</h2></div><div class="card documents">
-<a href="arquivo.cfm?doc=resumo"><div><span class="tag public">COMECE AQUI · 1 PÁGINA</span><h3>Guia rápido do lançamento</h3><p>Este mapa de materiais e cronograma, com links clicáveis.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=execucao-v7"><div><span class="tag current">PLANO ATUAL · 8 TELAS</span><h3>Execução do lançamento · v7</h3><p>Fonte renovada em 09/11: +2,2% em 615 pares e +38,7% no calendário cadastrado. Escopo Jan–Set e preparação para 13/11. ABRACEO em negociação contratual.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=execucao-v6"><div><span class="tag archive">HISTÓRICO · 8 TELAS</span><h3>Execução do lançamento · v6</h3><p>Fechamento editorial anterior de 09/11, preservado. Para conteúdo, materiais e próximos passos, use a v7.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=execucao-v5"><div><span class="tag archive">HISTÓRICO · 8 TELAS</span><h3>Execução do lançamento · v5</h3><p>Calendário preservado. Para conteúdo, materiais e próximos passos, use a v7.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=execucao-v4"><div><span class="tag archive">HISTÓRICO · 8 TELAS</span><h3>Execução do lançamento · v4</h3><p>Calendário anterior, preservado para referência. Para datas e próximos passos, use a v7.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=execucao-v3"><div><span class="tag archive">HISTÓRICO · 8 TELAS</span><h3>Execução do lançamento · v3</h3><p>Plano anterior, preservado para referência. Para datas e próximos passos, use a v7.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=conselho-v2"><div><span class="tag reserved">CONSELHEIROS · 11 TELAS</span><h3>Estratégia visual · v2</h3><p>Contexto da proposta comercial e exemplos de conteúdo público e reservado. Para o cronograma, vale a v7.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=conselho-v1"><div><span class="tag archive">HISTÓRICO · 6 TELAS</span><h3>Primeira proposta visual · v1</h3><p>Versão preservada para referência, anterior ao detalhamento da estratégia.</p></div><b>PDF ↓</b></a>
-<a href="arquivo.cfm?doc=estrategia-inicial"><div><span class="tag archive">HISTÓRICO · 10 PÁGINAS</span><h3>Estratégia comercial inicial</h3><p>Registro textual das hipóteses. Não usar seus estados antigos como checklist do lançamento atual.</p></div><b>PDF ↓</b></a>
-</div></section>
-<section class="strategy"><div class="section-title"><span>05</span><h2>A estratégia em uma leitura</h2></div><div class="cards two">
-<article class="card"><h3>Novembro abre a relação.</h3><p>Conteúdo público gera descoberta. Organizadores, marcas e criadores selecionados recebem convite, criam conta no Business e exploram a prévia profissional.</p><p><b>ABRACEO:</b> parceria em negociação; pode ampliar a distribuição depois. A negociação contratual motivou o adiamento; conferir o alinhamento com a associação até 12/11.</p></article>
-<article class="card"><h3>Janeiro vende o anual.</h3><p>Quem resgata um voucher válido ganha elegibilidade à <b>compra antecipada com 50% de desconto</b>. O anual será comprado separadamente.</p><p><b>Criadores:</b> kit, acesso editorial e apoio para YouTube/Instagram. Cortesia com liberdade de opinião; não exige review positivo.</p></article>
-</div><div class="scope"><b>Em preparação para o anual:</b> preços de inscrição, kits/lotes, CNA, ritmo nacional de 42 km e o quarto trimestre. Esses temas não atrasam a prévia; a composição final depende da revisão das fontes.</div></section>
-<section id="decisoes" class="next"><span class="eyebrow">O QUE PRECISA SER DECIDIDO AGORA</span><h2>Pessoas e primeira onda.</h2><div class="cards three"><div><b>01 · Responsáveis</b><p>Confirmar dono do lançamento de 13/11 e suporte.</p></div><div><b>02 · Destinatários</b><p>Escolher os 5–10 leitores de piloto e os primeiros 5–8 criadores; autorizar contatos.</p></div><div><b>03 · Condições</b><p>Definir prazos do lote de convites; alinhar ABRACEO e oferta anual em paralelo.</p></div></div><p>Até 12/11: conferir o contrato e a comunicação da parceria, os acessos e os materiais. O fechamento do anual segue em preparação.</p></section>
-<footer>ROAD RUNNERS · CENTRAL INTERNA DO LANÇAMENTO · REVISÃO 09/11/2026<br><a href="arquivo.cfm?doc=resumo">Guardar o resumo em PDF</a> · <a href="/estudos/#gestao">Voltar à gestão</a></footer>
-</main><script src="checklist.js?v=20261104-faixa-compacta" defer></script><script>
-(function(){
- document.querySelectorAll('[data-copy]').forEach(function(button){
-  button.addEventListener('click',async function(){
-   var target=document.getElementById(button.dataset.copy);
-   var status=document.getElementById('status-'+button.dataset.copy);
-   try {await navigator.clipboard.writeText(target.value);status.textContent='Texto copiado.';}
-   catch(error){target.focus();target.select();status.textContent='Texto selecionado. Use Ctrl+C ou ⌘C para copiar.';}
-  });
- });
- function openTextFromHash(){var el=document.getElementById(location.hash.slice(1));if(el&&el.matches('details.text-material'))el.open=true;}
- window.addEventListener('hashchange',openTextFromHash);openTextFromHash();
-})();
-</script></body></html>
+<input type="hidden" id="launch-release" value="<cfoutput>#encodeForHTMLAttribute(launchChecklist.release)#</cfoutput>">
+<p id="launch-feedback" class="checklist-feedback" role="status" aria-live="polite"></p>
+<noscript><p>Ative o JavaScript para editar as observações e validar as etapas.</p></noscript>
+<cfloop list="anual,abraceo" index="launchTrack">
+<cfif launchTrack EQ "anual">
+<section id="cronograma" class="launch-panel" aria-labelledby="cronograma-title">
+  <p class="note"><a href="/estudo/?caderno=6&amp;secao=70"><strong>Manutenção da base</strong></a> ·
+    <cfif NOT launchMaintenance.complete>Conferência pendente. Rode a verificação para o corte atual.
+    <cfelseif NOT launchMaintenance.ready><cfoutput>#val(launchMaintenance.blocked)#</cfoutput> regras com bloqueios. Corrija a origem e rode a verificação novamente.
+    <cfelseif NOT launchMaintenance.final_cut>Corte parcial sem bloqueios. Repetir após fechar dezembro.
+    <cfelse>Sem bloqueios técnicos. Revise as ressalvas antes da aprovação.</cfif>
+    A aprovação, a antecipação e a abertura anual exigem a conferência completa com os bloqueios zerados.</p>
+  <div class="launch-progress">
+    <div><h2 id="cronograma-title">Cronograma do anual</h2>
+      <p>Dezembro de 2026 a janeiro de 2027 · Horário de Brasília</p>
+    </div>
+    <div class="progress-status">
+      <strong id="launch-progress-label"><cfoutput>#launchChecklist.completed# de #launchChecklist.total# etapas validadas</cfoutput></strong>
+      <progress id="launch-progress" value="<cfoutput>#launchChecklist.completed#</cfoutput>" max="<cfoutput>#launchChecklist.total#</cfoutput>" aria-labelledby="launch-progress-label"></progress>
+    </div>
+  </div>
+<cfelse>
+<section id="abraceo" class="launch-panel" aria-labelledby="abraceo-title">
+  <div class="launch-progress">
+    <div><h2 id="abraceo-title">Parceria com a ABRACEO</h2>
+      <p>A parceria segue em paralelo. O lançamento anual independe do contrato.</p>
+    </div>
+    <div class="progress-status">
+      <strong id="partner-progress-label"><cfoutput>#launchChecklist.partner_completed# de #launchChecklist.partner_total# etapas validadas</cfoutput></strong>
+      <progress id="partner-progress" value="<cfoutput>#launchChecklist.partner_completed#</cfoutput>" max="<cfoutput>#launchChecklist.partner_total#</cfoutput>" aria-labelledby="partner-progress-label"></progress>
+    </div>
+  </div>
+  <aside class="partner-offer">
+    <h3>Proposta para os associados</h3>
+    <p>Receber <strong>a prévia pública do anual antes de todos os outros públicos</strong> e ter <strong>50% de desconto na compra do estudo anual completo</strong>. A equipe deverá combinar o período exclusivo com a associação após a aprovação do contrato.</p>
+    <div class="utility"><a href="/estudos/primeiro-acesso/">Página de primeiro acesso ↗</a><a href="/estudos/primeiro-acesso/#gestao">Vouchers e representantes ↗</a></div>
+  </aside>
+</cfif>
+<div class="launch-checklist">
+<cfoutput><cfloop array="#launchChecklist.steps#" index="launchStep">
+<cfif launchStep.track EQ launchTrack>
+<cfset stepKey=encodeForHTMLAttribute(launchStep.key)/>
+<article id="etapa-#stepKey#" class="launch-step<cfif launchStep.key EQ 'abertura-anual'> launch</cfif><cfif launchStep.completed> is-complete</cfif>">
+  <div class="step-row-header">
+    <div class="step-date">
+      <strong class="step-date-day<cfif len(launchStep.day) GT 2> is-range</cfif>">#encodeForHTML(launchStep.day)#</strong>
+      <span class="step-date-caption">#encodeForHTML(launchStep.period)#</span>
+    </div>
+    <div class="step-title-wrap">
+      <h3>#encodeForHTML(launchStep.title)#</h3>
+      <span class="draft-badge" data-draft-badge hidden>Alterações não salvas</span>
+    </div>
+    <div class="step-assignee"><span>Responsável</span>
+      <strong data-responsible-summary><cfif len(trim(launchStep.responsible))>#encodeForHTML(launchStep.responsible)#<cfelse>A definir</cfif></strong>
+    </div>
+    <div class="step-completion">
+      <label class="step-validation"><input type="checkbox" data-launch-step="#stepKey#" data-version="#encodeForHTMLAttribute(launchStep.version)#" aria-label="Validar #encodeForHTMLAttribute(launchStep.title)#"<cfif launchStep.completed> checked</cfif> disabled>
+        <span data-step-label><cfif launchStep.completed>Etapa validada<cfelse>Validar etapa</cfif></span>
+      </label>
+      <p class="step-history" data-step-history><cfif len(launchStep.author)><cfif launchStep.completed>Validado<cfelse>Reaberto</cfif> por #encodeForHTML(launchStep.author)# · #encodeForHTML(launchStep.changed_at)#<cfelse>Aguardando validação.</cfif></p>
+    </div>
+    <button class="step-toggle" type="button" data-toggle-step aria-expanded="false" aria-controls="painel-#stepKey#" aria-label="Expandir etapa #encodeForHTMLAttribute(launchStep.title)#" disabled>
+      <span data-toggle-label>Expandir</span>
+      <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <details class="step-editor" id="painel-#stepKey#">
+    <summary>Detalhes da etapa</summary>
+    <div class="step-editor-body">
+      <p class="step-description">#encodeForHTML(launchStep.description)#</p>
+      <form class="step-details" data-step-details="#stepKey#" data-version="#encodeForHTMLAttribute(launchStep.details_version)#">
+        <div class="step-owner-field">
+          <label for="responsavel-#stepKey#">Responsável</label>
+          <input id="responsavel-#stepKey#" name="responsible" type="text" value="#encodeForHTMLAttribute(launchStep.responsible)#" maxlength="120" placeholder="Nome ou equipe" autocomplete="off" disabled>
+        </div>
+        <div class="step-notes-field">
+          <label for="observacoes-#stepKey#">Observações e próximos passos</label>
+          <textarea id="observacoes-#stepKey#" name="notes" rows="8" maxlength="2000" placeholder="Registre decisões e o que ainda falta" disabled>#encodeForHTML(launchStep.notes)#</textarea>
+        </div>
+        <div class="step-detail-actions">
+          <button type="submit" data-save-details disabled>Salvar informações</button>
+          <p class="details-history" data-details-history><cfif len(launchStep.details_author)>Atualizado por #encodeForHTML(launchStep.details_author)# · #encodeForHTML(launchStep.details_changed_at)#<cfelse>Plano inicial de 16/12 · Edite para atualizar a equipe.</cfif></p>
+          <p class="details-feedback" data-details-feedback role="status" aria-live="polite"></p>
+        </div>
+        <aside class="details-conflict" data-details-conflict hidden>
+          <b>Versão salva pela equipe</b><p data-saved-author></p>
+          <span>Responsável</span><p data-saved-responsible></p><span>Observações</span><p data-saved-notes></p>
+          <div><button type="button" data-use-saved>Usar versão salva</button><button type="button" data-reapply-draft>Salvar meu rascunho</button></div>
+        </aside>
+      </form>
+    </div>
+  </details>
+</article>
+</cfif>
+</cfloop></cfoutput>
+</div>
+<cfif launchTrack EQ "anual">
+<p class="note">Expanda uma etapa para editar o responsável e as observações. A validação registra a conferência da equipe. Publicação, envio de convites e abertura das vendas exigem ações separadas.</p>
+<cfelse>
+<p class="note">Os 95 vouchers do lote anterior venceram sem resgate. Emitir novos convites somente após aprovação do contrato. A validação aqui registra o acompanhamento interno e mantém a campanha inalterada.</p>
+</cfif>
+</section>
+</cfloop>
+<section class="launch-panel" id="materiais" aria-labelledby="materiais-title">
+  <h2 id="materiais-title">Estudo e divulgação</h2>
+  <p class="note">Materiais em preparação. A equipe precisa conferir as saídas do notebook até 31/12 antes de aprovar as chamadas e o conteúdo final.</p>
+  <div class="cards">
+    <a class="card" href="/estudo/anual/carga.cfm"><span>01 · DADOS</span><h3>Carga anual</h3><p>Conferir o corte da carga provisória, os meses disponíveis e as pendências de coleta.</p><strong>Ver conferência →</strong></a>
+    <a class="card" href="/estudo/?caderno=6&amp;secao=69"><span>02 · FONTES</span><h3>Notebook</h3><p>Revisar consultas e resultados congelados do estudo. Comparar as mesmas datas em 2025 e 2026.</p><strong>Abrir notebook →</strong></a>
+    <a class="card" href="/estudo/anual/?ano=2026"><span>03 · INTERNO</span><h3>Estudo completo</h3><p>Validar a leitura, os períodos e o conteúdo de cada capítulo. O rascunho pode ter dados parciais.</p><strong>Revisar rascunho →</strong></a>
+    <a class="card" href="https://roadrunners.run/brasilquecorreprovas/2026/"><span>04 · PÚBLICO</span><h3>Hotsite</h3><p>Preparar a prévia pública simplificada do anual, com percentuais, comparações e acesso à oferta.</p><strong>Conferir página ↗</strong></a>
+    <a class="card" href="https://roadrunners.run/brasilquecorreprovas/imprensa/"><span>05 · EDITORIAL</span><h3>Imprensa e criadores</h3><p>Conferir a área de consulta antes do envio. Preparar convites, release, legendas, artes e fontes do anual.</p><strong>Conferir área de imprensa ↗</strong></a>
+    <a class="card" href="/estudos/"><span>06 · COMERCIAL</span><h3>Biblioteca</h3><p>Conferir o interesse pelo anual e testar a compra, o benefício de 50% e a liberação do estudo após o pagamento.</p><strong>Revisar biblioteca →</strong></a>
+  </div>
+  <details class="archive" id="historico"><summary>Histórico interno</summary>
+    <p>A edição dos três primeiros trimestres foi encerrada. O histórico de validações e os congelamentos permanecem preservados. Somente o plano anual orienta os novos envios.</p>
+    <a href="arquivo.cfm?doc=execucao-v7">Consultar plano anterior em PDF · arquivo administrativo</a>
+  </details>
+</section>
+<footer>ROAD RUNNERS · CENTRAL INTERNA DO LANÇAMENTO</footer>
+</main>
+</body></html>

@@ -26,11 +26,11 @@ function canLeave(){if(state.pending){notice('Aguarde a operação em andamento.
 function dirtyUI(){ $('discard').hidden=!dirty(); }
 function selectOptions(select,items,label){select.replaceChildren();items.forEach(item=>{const o=el('option','',item[label]);o.value=item.id;select.append(o);});}
 function date(value){if(!value)return '';const parsed=new Date(value);return Number.isNaN(parsed.valueOf())?value:parsed.toLocaleString('pt-BR');}
-async function loadBooks(preferred){
+async function loadBooks(preferred,section){
  const books=await api('list');selectOptions($('study-book'),books,'titulo');
  state.book=books.find(b=>String(b.id)===String(preferred)||String(b.merged_ids||'').split(',').includes(String(preferred)))||books[0];
  if(!state.book){notice('Crie o primeiro caderno.');return;}
- $('study-book').value=state.book.id;await loadSections();
+ $('study-book').value=state.book.id;await loadSections(section);
 }
 async function loadSections(preferred){
  const sections=await api('sections',{bookId:state.book.id});selectOptions($('study-section'),sections,'title');
@@ -45,7 +45,23 @@ async function loadSection(id){
  $('study-runs').replaceChildren();$('study-run-detail').replaceChildren();
  const url=new URL(location.href);url.searchParams.set('caderno',state.book.id);url.searchParams.set('secao',id);history.replaceState(null,'',url);
  notice('Células carregadas. Nenhuma query foi executada ao abrir.');
+ if(data.source_key==='bqc-manutencao-2026'){
+  const box=el('div');box.id='study-maintenance';
+  $('study-cells').prepend(box);
+  for(const c of state.cells){
+   if(!c.source_key?.startsWith('mnt-2026-'))continue;
+   const fold=el('details','study-maintenance-code'),summary=el('summary','',c.content.split('\n',1)[0].replace(/^--\s*/, '').split('|')[0]+' · SQL '+c.id);
+   c.card.before(fold);fold.append(summary,c.card);
+   fold.addEventListener('toggle',()=>{if(fold.open)c.editor.refresh();});
+  }
+  await refreshMaintenance();
+ }
  if(!$('panel-runs').hidden)await loadRuns();
+}
+async function refreshMaintenance(){
+ const box=$('study-maintenance');
+ if(!box || state.section?.source_key!=='bqc-manutencao-2026')return;
+ await StudyMaintenance.mount({box,cells:state.cells,api,dirty,busy,pending:()=>state.pending,notice,refresh:refreshMaintenance});
 }
 function compose(title,fields,submit){
  const holder=$('study-composer');holder.replaceChildren();holder.hidden=false;
@@ -70,12 +86,12 @@ function renderCell(c){
  const card=el('article','study-card');card.dataset.cell=c.id;c.card=card;
  const head=el('div','study-cell-head'),label=el('strong','study-kind',c.lang==='sql'?'SQL':c.lang==='html'?'HTML histórico':'Texto');
  c.badge=el('span','study-meta');const actions=el('div','study-actions');
- actions.append(button('Salvar',()=>save(c),'btn btn-outline-warning btn-sm'));
+ actions.append(button('Salvar',async()=>{await save(c);if(c.lang==='sql')await refreshMaintenance();},'btn btn-outline-warning btn-sm'));
  if(c.lang==='sql')actions.append(button('Executar',async b=>{
    const selection=c.editor.getSelection(),sql=selection||c.editor.getValue();await save(c);
    b.textContent='Executando…';notice('Executando '+(selection?'a seleção':'a célula')+' '+c.id+'…');
    try{const run=await api('run',{cellId:c.id,version:c.version,sql});renderResult(run,c.result);notice(run.status==='ok'?'Consulta concluída. Confira a tabela antes de congelar.':'A consulta retornou um erro.',run.status!=='ok');}
-   finally{b.textContent='Executar';}
+   finally{b.textContent='Executar';await refreshMaintenance();}
  },'btn btn-warning btn-sm'));
  else actions.append(button('Visualizar',()=>preview(c)));
  actions.append(button('Revisões',()=>showRevisions(c)));
@@ -116,7 +132,7 @@ function renderResult(run,target){
  else if(!run.truncated){
    const freezeArea=el('div','study-freeze');const title=el('input','form-control');title.placeholder='Título do resultado';title.value=(state.section?.title||'Resultado')+' · célula '+run.cell_id;title.maxLength=200;title.setAttribute('aria-label','Título do congelamento');
    const note=el('textarea','form-control');note.placeholder='Recorte, filtros e ressalvas desta coleta';note.maxLength=10000;note.setAttribute('aria-label','Notas do congelamento');
-   freezeArea.append(title,note,button('Congelar resultado',async()=>{const frozen=await api('freeze',{id:run.id,title:title.value,note:note.value});renderResult(frozen,target);notice('Resultado congelado. SQL e dados preservados sem reexecutar.');},'btn btn-warning btn-sm'));target.append(freezeArea);
+   freezeArea.append(title,note,button('Congelar resultado',async()=>{const frozen=await api('freeze',{id:run.id,title:title.value,note:note.value});renderResult(frozen,target);await refreshMaintenance();notice('Resultado congelado. SQL e dados preservados sem reexecutar.');},'btn btn-warning btn-sm'));target.append(freezeArea);
  }
 }
 async function showRevisions(c){
@@ -134,12 +150,12 @@ async function loadRuns(){
 async function loadEditions(){
  const c=await api('editionCatalog'),box=$('edition-cards');box.replaceChildren();
  const items=[
-  ['PÚBLICA · JAN–SET','Seis destaques percentuais.','https://roadrunners.run/brasilquecorreprovas/2026/','Abrir prévia pública','Publicação #'+c.publicacao_q3+' · congelamento #'+c.run_q3],
-  ['PROFISSIONAL · JAN–SET','37 páginas por convite, com os recortes revisados.','/estudos/leitor/?ano=2026','Abrir prévia profissional','Mesma publicação #'+c.publicacao_q3+'; sem temas adiados'],
-  ['ANUAL · EM PREPARAÇÃO','Rascunho interno com a base integral e as pendências de cada tema.','/estudo/anual/?ano=2026','Abrir rascunho anual','Congelamento #'+(c.anual_run||'—')+' · o corte real continua explícito']
+  ['BASE ANUAL · 2026','Compare os meses de 2025 e 2026 e confira a carga física.','/estudo/anual/carga.cfm','Conferir carga anual','Eventos ativos · controle mensal até 16/12'],
+  ['LEITOR · RASCUNHO INTERNO','Revisar as fontes de cada capítulo antes de fechar o ano.','/estudo/anual/?ano=2026','Revisar rascunho','Congelamento #'+(c.anual_run||'—')+' · confira o corte da base'],
+  ['LANÇAMENTO · JANEIRO','Prévia pública, venda anual, imprensa e acompanhamento separado da ABRACEO.','/estudos/lancamento/','Abrir central','Janeiro a setembro permanece no arquivo']
  ];
  for(const [title,desc,href,cta,meta] of items){const card=el('article','study-card');card.append(el('h3','h6',title),el('p','',desc),el('p','study-meta',meta));const a=el('a','btn btn-warning btn-sm',cta);a.href=href;card.append(a);box.append(card);}
- const links=el('p','study-edition-links');for(const [name,section] of [['Mapa das três edições',c.mapa],['Saída anual e pendências',c.anual_secao]]){const a=el('a','btn btn-outline-light btn-sm',name);a.href='/estudo/?caderno=6&secao='+section;links.append(a);}box.append(links);
+ const links=el('p','study-edition-links');for(const [name,section] of [['Manutenção da base',70],['Fechamento anual',69],['Arquivo de janeiro a setembro',c.mapa],['Saída anual e pendências',c.anual_secao]]){const a=el('a','btn btn-outline-light btn-sm',name);a.href='/estudo/?caderno=6&secao='+section;links.append(a);}box.append(links);
 }
 
 let webCatalog=[],webChecked=null;
@@ -149,7 +165,7 @@ function chooseWebYear(){
  clearWebPreview();const d=webChoice();if(!d)return;
  selectOptions($('web-run'),d.runs.map(r=>({...r,label:'#'+r.id+' · '+r.title+' · revisão '+r.cell_version})),'label');
  if(d.runs.some(r=>String(r.id)===String(d.run_atual)))$('web-run').value=d.run_atual;
- $('web-current').textContent=d.publicacao_id?'No ar: versão '+d.versao+' · congelamento #'+d.run_atual+' · '+date(d.publicado_em):'Edição ainda não conectada à web.';
+ $('web-current').textContent=d.publicacao_id?'Base técnica · versão '+d.versao+' · congelamento #'+d.run_atual+' · '+date(d.publicado_em):'Edição ainda não conectada à web.';
  $('web-notebook').href='/estudo/?caderno='+d.caderno_id+'&secao='+d.notebook_id;
  $('web-live').href=Number(d.ano)===2026?'/estudo/anual/?ano=2026':'https://roadrunners.run/brasilquecorreprovas/web/?ano=2025';
  $('web-live').textContent=Number(d.ano)===2026?'Abrir rascunho anual':'Abrir histórico dinâmico';
@@ -199,5 +215,5 @@ $('discard').addEventListener('click',()=>{if(state.pending)return;state.cells.f
 $('close-revisions').addEventListener('click',()=>$('revision-dialog').close());
 $('refresh-runs').addEventListener('click',()=>loadRuns().catch(e=>notice(e.message,true)));
 window.addEventListener('beforeunload',e=>{if(dirty()||state.pending){e.preventDefault();e.returnValue='';}});
-(async()=>{busy(1);try{const params=new URLSearchParams(location.search);await loadBooks(params.get('caderno'));if(params.get('secao'))await loadSections(params.get('secao'));}catch(e){notice(e.message,true);}finally{busy(-1);}})();
+(async()=>{busy(1);try{const params=new URLSearchParams(location.search);await loadBooks(params.get('caderno'),params.get('secao'));}catch(e){notice(e.message,true);}finally{busy(-1);}})();
 })();

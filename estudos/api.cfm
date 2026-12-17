@@ -8,12 +8,17 @@ try {
     param name='FORM.action' default='dashboard';
     switch(FORM.action) {
         case 'dashboard': result=studyService.dashboard(studyActor); break;
-        case 'redeem': result=studyService.redeem(studyActor,FORM.code); break;
-        case 'requestAccess': result=studyService.requestAccess(studyActor,FORM.company,FORM.role,FORM.message,FORM.kind); break;
+        // Stale forms must not distribute the archived edition. Company vouchers
+        // for the annual preview require the verified first-access workflow.
+        case 'redeem':
+            throw(type='StudyAccess.Conflict',message='O resgate da edição anterior foi encerrado. Para convites da ABRACEO, use o primeiro acesso da empresa.');
+        case 'adminCreateVoucher':
+            throw(type='StudyAccess.Conflict',message='Para emitir um convite da ABRACEO, selecione a empresa na gestão do primeiro acesso.');
+        case 'requestAccess':
+            throw(type='StudyAccess.Conflict',message='Os pedidos para a edição anterior foram encerrados. Você pode registrar interesse no estudo anual.');
         case 'interest': result=studyService.interest(studyActor,FORM.kind,FORM.enabled=='true'); break;
         case 'adminOverview': result=studyService.adminOverview(studyActor); break;
         case 'adminCampaign': result=studyService.adminCampaign(studyActor,FORM.campaignId,FORM.status,FORM.expectedVersion,FORM.note); break;
-        case 'adminCreateVoucher': result=studyService.adminCreateVoucher(studyActor,FORM.campaignId,FORM.email,FORM.expiresOn,FORM.note,FORM.requestId); break;
         case 'adminDeclineRequest': result=studyService.adminDeclineRequest(studyActor,FORM.requestId,FORM.note); break;
         case 'adminRevokeVoucher': result=studyService.adminRevokeVoucher(studyActor,FORM.voucherId,FORM.note); break;
         case 'adminRevokeAccess': result=studyService.adminRevokeAccess(studyActor,FORM.accessId,FORM.note); break;

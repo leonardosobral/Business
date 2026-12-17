@@ -8,12 +8,12 @@ try {
     if(!structKeyExists(FORM,'csrf') || !isSimpleValue(FORM.csrf) || compare(FORM.csrf,SESSION.businessStudyCsrf)!=0) {cfheader(statuscode=403);writeOutput('{"ok":false,"message":"Recarregue a página para continuar."}');abort;}
     param name='FORM.operation' default='validate';
     if(!isSimpleValue(FORM.operation) || !listFind('validate,details',FORM.operation)) throw(type='StudyAccess.Validation',message='Operação inválida.');
-    requiredFields=FORM.operation=='details'?['step','responsible','notes','expectedVersion']:['step','completed','expectedVersion'];
+    requiredFields=FORM.operation=='details'?['release','step','responsible','notes','expectedVersion']:['release','step','completed','expectedVersion'];
     for(field in requiredFields) if(!structKeyExists(FORM,field) || !isSimpleValue(FORM[field])) throw(type='StudyAccess.Validation',message='Informe os dados da etapa.');
-    if(FORM.operation=='details') result=studyService.adminUpdateLaunchStepDetails(studyActor,toString(FORM.step),toString(FORM.responsible),toString(FORM.notes),toString(FORM.expectedVersion));
+    if(FORM.operation=='details') result=studyService.adminUpdateLaunchStepDetails(studyActor,toString(FORM.step),toString(FORM.responsible),toString(FORM.notes),toString(FORM.expectedVersion),toString(FORM.release));
     else {
         if(!listFind('true,false',FORM.completed)) throw(type='StudyAccess.Validation',message='Estado inválido.');
-        result=studyService.adminValidateLaunchStep(studyActor,toString(FORM.step),FORM.completed=='true',toString(FORM.expectedVersion));
+        result=studyService.adminValidateLaunchStep(studyActor,toString(FORM.step),FORM.completed=='true',toString(FORM.expectedVersion),toString(FORM.release));
     }
     writeOutput(serializeJSON({'ok':true,'data':result}));
 } catch(any err) {

@@ -61,7 +61,7 @@
   $('copy-voucher').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('issued-code').textContent);status('Voucher copiado.');}catch{status('Selecione o código e copie manualmente.',true);}});
   window.addEventListener('hashchange',()=>{showTab();if(selection && location.hash==='#representante')$('representative-title').focus();});
   api('overview').then(data=>{
-    admin=Boolean(data.user.is_admin);$('identity').textContent=`${data.user.name} · ${data.user.email}`;$('admin-tab').hidden=!admin;
+    admin=Boolean(data.user.is_admin);$('lookup-panel').hidden=!data.available;$('issue').hidden=!data.available||!admin;$('identity').textContent=`${data.user.name} · ${data.user.email}`;$('admin-tab').hidden=!admin;
     for(const c of data.companies){const o=document.createElement('option');o.value=c.id_conta;o.textContent=`${c.name} · ${c.cnpj || 'CNPJ pendente'}`;$('company-options').append(o);}
     if(!data.representatives.length)$('representatives').textContent='Nenhum representante declarado por este fluxo ainda.';
     for(const r of data.representatives){const row=document.createElement('article');row.className='rep-row';for(const text of [`${r.company} · ${r.name}`,`${r.email} · ${r.role} · ${r.method} · ${r.status}`,r.corrections?`Correções informadas: ${r.corrections}`:'']){if(!text)continue;const p=document.createElement('p');p.textContent=text;row.append(p);}$('representatives').append(row);}

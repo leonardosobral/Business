@@ -1,8 +1,8 @@
 <cfoutput><div id="study-app" class="business-page study-page" data-csrf="#encodeForHTMLAttribute(SESSION.estudoCsrf)#">
 <div class="business-page-card">
   <div class="business-page-header">
-    <div><div class="study-eyebrow">ADMINISTRAÇÃO · PESQUISA E DADOS</div><h1 class="business-page-title">Estudo</h1><p class="text-muted mb-0">2026: prévia pública, prévia profissional Jan–Set e anual em preparação. Consultas e congelamentos no mesmo caderno.</p></div>
-    <div class="study-actions"><button type="button" class="btn btn-link btn-sm" id="rename-book">Renomear caderno</button><button type="button" class="btn btn-outline-warning btn-sm" id="new-book">Novo caderno</button></div>
+    <div><div class="study-eyebrow">ADMINISTRAÇÃO · PESQUISA E DADOS</div><h1 class="business-page-title">Estudo</h1><p class="text-muted mb-0">Edição anual de 2026 em preparação. Consultas, conferência e resultados congelados no mesmo caderno.</p></div>
+    <div class="study-actions"><a href="/estudo/bases/" class="btn btn-outline-light btn-sm">Bases e espaço</a><button type="button" class="btn btn-link btn-sm" id="rename-book">Renomear caderno</button><button type="button" class="btn btn-outline-warning btn-sm" id="new-book">Novo caderno</button></div>
   </div>
   <div class="study-selectors">
     <label>Caderno<select id="study-book" class="form-select" aria-label="Caderno"></select></label>
@@ -35,8 +35,8 @@
 </section>
 <section id="panel-web" role="tabpanel" aria-labelledby="tab-web" hidden>
  <div class="study-card">
-  <h2 class="h5">Três edições. Uma base de consultas.</h2><div id="edition-cards" class="study-edition-grid"></div><hr><h3 class="h6">Pacotes técnicos e histórico dinâmico</h3>
-  <p>O Q3 público e profissional permanece fixado na publicação liberada. O rascunho anual usa sua própria saída congelada do notebook. <strong>Atualizar a base técnica abaixo não muda o produto Q3 nem publica o anual.</strong></p>
+  <h2 class="h5">Fechamento do ano e lançamento.</h2><div id="edition-cards" class="study-edition-grid"></div><hr><h3 class="h6">Pacotes técnicos e histórico dinâmico</h3>
+  <p>A distribuição da prévia trimestral foi encerrada. <strong>Atualizar a base técnica não publica o anual.</strong> O rascunho interno e os destaques para divulgação exigem conferência e congelamentos próprios.</p>
   <p>Cada edição combina resultados congelados identificados nas fontes. Um indicador pode ter população e data de coleta próprias; atualizar um recorte não recalcula automaticamente os totais ou comparativos. Confira as fontes antes de substituir uma versão.</p>
   <div class="study-selectors"><label>Edição<select id="web-year" class="form-select" aria-label="Edição para web"></select></label><label>Resultado congelado<select id="web-run" class="form-select" aria-label="Congelamento para web"></select></label><button type="button" id="web-refresh" class="btn btn-outline-light btn-sm">Atualizar versões</button></div>
   <p id="web-current" class="study-meta"></p><div class="study-actions"><a id="web-notebook" class="btn btn-outline-light btn-sm">Abrir query de saída</a><a id="web-live" class="btn btn-outline-light btn-sm" target="_blank" rel="noopener">Abrir versão no ar</a><button type="button" id="web-preview" class="btn btn-warning btn-sm">Conferir pacote</button></div>
@@ -47,7 +47,7 @@
 
 <section id="panel-guide" role="tabpanel" aria-labelledby="tab-guide" hidden>
   <div class="study-card study-guide">
-    <h2 class="h5">Da consulta ao resultado preservado</h2><p>Use o caderno <strong>Brasil que Corre Provas — Estudo e publicação</strong>. Comece pela seção <strong>2026 — Comece aqui — três edições</strong>. A seção anual reúne a saída e as pendências com links às consultas originais. 2025 permanece como referência e comparação dinâmica; a reprodução estática não está mais no plano.</p><p>Depois de corrigir uma consulta e congelar o resultado, atualize a referência no SQL que monta o pacote técnico e confira a saída. Na seção <strong>2026 — Anual — saída e pendências</strong>, use esse congelamento como fonte e congele a saída anual. A aba <strong>Edições de 2026</strong> reúne os três destinos; a liberação do Q3 continua separada.</p>
+    <h2 class="h5">Da consulta ao resultado preservado</h2><p>Use o caderno <strong>Brasil que Corre Provas — Estudo e publicação</strong>. Comece pela seção <strong>2026 — Fechamento anual · carga e conferência</strong>. A seção anual reúne a saída e as pendências com links às consultas originais. 2025 permanece como referência e comparação dinâmica; a reprodução estática não está mais no plano.</p><p>Depois de corrigir uma consulta e congelar o resultado, atualize a referência no SQL que monta o pacote técnico e confira a saída. Na seção <strong>2026 — Anual — saída e pendências</strong>, use esse congelamento como fonte e congele a saída anual. A aba <strong>Edições de 2026</strong> reúne a conferência, o rascunho e a central de lançamento.</p>
     <ol><li>Escolha um caderno e uma seção. Use células SQL para consultas e Texto para metodologia e observações.</li><li>Salve suas alterações. Cada salvamento cria uma revisão com data e autor. Se outra pessoa salvar antes, seu texto permanece no editor para comparação.</li><li>Execute a célula SQL inteira ou selecione uma única consulta. O botão salva a revisão antes de executar.</li><li>Confira a tabela e clique em <strong>Congelar resultado</strong>. Dê um título e registre o recorte e as ressalvas. O resultado exibido será preservado, sem nova consulta.</li></ol>
     <p>Consultas de leitura: até 45 segundos, 1.000 linhas, 100 colunas e 5 MB por execução. Resultados incompletos ficam identificados e precisam ser refinados antes do congelamento. Funções administrativas ou não habilitadas são recusadas.</p>
     <h3 class="h6">Acervo de 2025</h3><p>As células do editor antigo foram preservadas. Seus blocos HTML são resultados colados manualmente e podem corresponder a uma versão anterior da query. Eles não equivalem a um congelamento verificado.</p>

@@ -3,6 +3,7 @@
   var inputs = Array.from(document.querySelectorAll('[data-launch-step]'));
   var forms = Array.from(document.querySelectorAll('[data-step-details]'));
   var feedback = document.getElementById('launch-feedback');
+  var release = document.getElementById('launch-release').value;
   var conflicts = new WeakMap();
   var busy = false;
   if (!inputs.length || !feedback) return;
@@ -10,11 +11,9 @@
   function updateSummary(form, step) {
     var row = form.closest('.launch-step');
     row.querySelector('[data-responsible-summary]').textContent = step.responsible.trim() || 'A definir';
-    var first = step.notes.split(/\r?\n/).find(function (line) { return line.trim(); }) || 'Observações ainda não preenchidas.';
-    row.querySelector('[data-notes-preview]').textContent = first.length > 260 ? first.slice(0, 257) + '…' : first;
   }
   function resizeNotes(form) {
-    if (!form.closest('.step-editor').open) return;
+    if (form.closest('.launch-panel').hidden || !form.closest('.step-editor').open) return;
     var field = form.elements.notes;
     field.style.height = 'auto';
     field.style.height = Math.min(560, Math.max(230, field.scrollHeight + 2)) + 'px';
@@ -29,11 +28,12 @@
     resizeNotes(form);
     form.querySelector('[data-details-history]').textContent = step.details_author
       ? 'Atualizado por ' + step.details_author + ' · ' + step.details_changed_at
-      : 'Informações ainda não preenchidas.';
+      : 'Plano inicial de 16/12 · Edite para atualizar a equipe.';
     form.querySelector('[data-details-conflict]').hidden = true;
     conflicts.delete(form);
   }
   function apply(data, savedForm) {
+    if (data.release !== release) throw new Error('O cronograma mudou. Recarregue a página.');
     data.steps.forEach(function (step) {
       var input = inputs.find(function (candidate) { return candidate.dataset.launchStep === step.key; });
       if (!input) return;
@@ -51,10 +51,8 @@
     });
     document.getElementById('launch-progress-label').textContent = data.completed + ' de ' + data.total + ' etapas validadas';
     document.getElementById('launch-progress').value = data.completed;
-    var contract = data.steps.find(function (step) { return step.key === 'contrato-abraceo'; });
-    document.getElementById('contract-status').textContent = contract.completed
-      ? 'Contrato com a ABRACEO: etapa validada. Confira o alinhamento da comunicação antes da divulgação.'
-      : 'Pendente: aprovação do contrato com a ABRACEO. Concluir antes da comunicação conjunta da parceria.';
+    document.getElementById('partner-progress-label').textContent = data.partner_completed + ' de ' + data.partner_total + ' etapas validadas';
+    document.getElementById('partner-progress').value = data.partner_completed;
   }
   function setBusy(value, activeForm) {
     busy = value;
@@ -65,6 +63,7 @@
     if (activeForm) activeForm.querySelectorAll('input,textarea').forEach(function (field) { field.disabled = value; });
   }
   async function send(values) {
+    values.release = release;
     values.csrf = document.getElementById('launch-csrf').value;
     var response = await fetch('checklist.cfm', {method: 'POST', credentials: 'same-origin', headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'}, body: new URLSearchParams(values).toString()});
     var result = await response.json();
@@ -115,6 +114,7 @@
       toggle.querySelector('[data-toggle-label]').textContent = label;
       resizeNotes(form);
     }
+    editor.querySelector('summary').hidden = true;
     toggle.disabled = false;
     toggle.addEventListener('click', function () { editor.open = !editor.open; syncExpanded(); });
     editor.addEventListener('toggle', syncExpanded);
@@ -165,10 +165,25 @@
       form.requestSubmit();
     });
   });
-  function openLinkedStep() {
-    var row = document.getElementById(location.hash.slice(1));
-    if (row && row.matches('.launch-step')) row.querySelector('.step-editor').open = true;
+  // Links remain usable without JavaScript. With JS, changing panels keeps
+  // the DOM (including any unsaved notes) and supports deep links to a step.
+  var nav = document.querySelector('.jump');
+  var links = Array.from(nav.querySelectorAll('a'));
+  var panels = Array.from(document.querySelectorAll('.launch-panel'));
+  function showPanel(scroll) {
+    var target = document.getElementById(location.hash.slice(1));
+    var active = target && target.closest('.launch-panel') || document.getElementById('cronograma');
+    panels.forEach(function (panel) { panel.hidden = panel !== active; });
+    links.forEach(function (link) {
+      if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    var row = target && target.closest('.launch-step');
+    if (row) row.querySelector('.step-editor').open = true;
+    if (target && target.matches('details')) target.open = true;
+    forms.forEach(resizeNotes);
+    if (scroll) (row || target || active).scrollIntoView({block: 'start'});
   }
-  window.addEventListener('hashchange', openLinkedStep);
-  openLinkedStep();
+  window.addEventListener('hashchange', function () { showPanel(true); });
+  showPanel(Boolean(location.hash));
 })();

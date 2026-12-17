@@ -51,7 +51,7 @@ component output=false {
         // Exact endpoints and parameter allowlists also exclude global Application actions.
         var studyPage=listFind('/estudos/,/estudos/index.cfm',targetPath)>0;
         var studyApi=targetPath=='/estudos/api.cfm';
-        var studyReader=listFind('/estudos/leitor/,/estudos/leitor/index.cfm,/estudos/leitor/dados.cfm',targetPath)>0;
+        var studyReader=listFind('/estudos/previa-anual/,/estudos/previa-anual/index.cfm,/estudos/leitor/,/estudos/leitor/index.cfm,/estudos/leitor/dados.cfm',targetPath)>0;
         var studyLaunch=listFind('/estudos/lancamento/,/estudos/lancamento/index.cfm,/estudos/lancamento/arquivo.cfm',targetPath)>0;
         var firstAccessPage=listFind('/estudos/primeiro-acesso/,/estudos/primeiro-acesso/index.cfm',targetPath)>0;
         var firstAccessApi=targetPath=='/estudos/primeiro-acesso/api.cfm';

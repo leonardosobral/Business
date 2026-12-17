@@ -44,13 +44,16 @@ component output=false {
         for(var key in fields) result[key]=structKeyExists(source,fields[key])?source[fields[key]]:'';
         return result;
     }
-    private void function available() {
+    public boolean function isOpen() {
         var q=db("SELECT c.id FROM estudo.campanhas c JOIN estudo.produtos p ON p.id=c.produto_id
-            WHERE c.codigo='abraceo-primeiro-acesso' AND c.status='ACTIVE'
+            WHERE c.codigo='abraceo-anual-2026' AND c.status='ACTIVE'
               AND (c.inicio_em IS NULL OR c.inicio_em<=clock_timestamp())
               AND (c.fim_em IS NULL OR c.fim_em>clock_timestamp())
-              AND p.codigo='previa-2026-q3' AND p.status='ACTIVE' AND p.publicacao_id IS NOT NULL");
-        if(!q.recordCount) throw(type='StudyAccess.Access',message='O primeiro acesso à prévia está temporariamente indisponível.');
+              AND p.codigo='previa-anual-2026' AND p.status='ACTIVE' AND p.publicacao_id IS NOT NULL");
+        return q.recordCount==1 && variables.study.partnerReady();
+    }
+    private void function available() {
+        if(!isOpen()) throw(type='StudyAccess.Access',message='O acesso antecipado da ABRACEO ainda não está aberto.');
     }
     public struct function lookup(required any actorId,required string mode,required string value) {
         var u=user(actorId);available();
@@ -61,7 +64,7 @@ component output=false {
             if(!reFind('^BQ26-[A-F0-9]{32}$',code)) throw(type='StudyAccess.Validation',message='Informe o código completo do voucher.');
             var q=db("SELECT c.id_conta FROM estudo.vouchers v JOIN estudo.primeiro_acesso_convites x ON x.voucher_id=v.id
                 JOIN public.tb_contas c ON c.id_conta=x.id_conta JOIN estudo.campanhas camp ON camp.id=v.campanha_id
-                WHERE v.codigo_hash=:h AND v.email_destinatario=:email AND camp.codigo='abraceo-primeiro-acesso'
+                WHERE v.codigo_hash=:h AND v.email_destinatario=:email AND camp.codigo='abraceo-anual-2026'
                   AND ((v.status='READY' AND v.expira_em>clock_timestamp())
                     OR (v.status='REDEEMED' AND v.resgatado_por=:u AND EXISTS(SELECT 1 FROM estudo.acessos a WHERE a.voucher_id=v.id AND a.status='ACTIVE')))",
                 {h=p(lCase(hash(code,'SHA-256','UTF-8'))),email=p(u.email),u=p(u.id,'cf_sql_bigint')});
@@ -74,20 +77,22 @@ component output=false {
         db('INSERT INTO estudo.auditoria_comercial(ator_id,acao,entidade,entidade_id,detalhes) VALUES(:u,:a,:e,:i,CAST(:d AS jsonb))',
             {u=p(actorId,'cf_sql_bigint'),a=p(action),e=p(entity),i=p(entityId,'cf_sql_bigint'),d=p(serializeJSON(details),'cf_sql_longvarchar')});
     }
-    private struct function cnpjGrant(required struct u) {
+    private struct function cnpjGrant(required struct u,required any companyId) {
         // Caller holds the user row lock. Both new and nominal READY invitations are
         // redeemed by explicit CNPJ declaration under the same campaign rules.
         var q=db("SELECT v.id,v.status,v.resgatado_por,(v.expira_em>clock_timestamp()) AS valid
             FROM estudo.vouchers v JOIN estudo.campanhas c ON c.id=v.campanha_id
-            WHERE c.codigo='abraceo-primeiro-acesso' AND v.email_destinatario=:email ORDER BY v.id DESC LIMIT 1 FOR UPDATE OF v",{email=p(u.email)});
+            WHERE c.codigo='abraceo-anual-2026' AND v.email_destinatario=:email ORDER BY v.id DESC LIMIT 1 FOR UPDATE OF v",{email=p(u.email)});
         var camp=db("SELECT c.id,c.produto_id FROM estudo.campanhas c JOIN estudo.produtos p ON p.id=c.produto_id
-            WHERE c.codigo='abraceo-primeiro-acesso' AND c.status='ACTIVE' AND c.beneficio_percentual IN (0,50)
+            WHERE c.codigo='abraceo-anual-2026' AND c.status='ACTIVE' AND c.beneficio_percentual=50
               AND (c.inicio_em IS NULL OR c.inicio_em<=clock_timestamp()) AND (c.fim_em IS NULL OR c.fim_em>clock_timestamp())
-              AND p.codigo='previa-2026-q3' AND p.status='ACTIVE' AND p.publicacao_id IS NOT NULL FOR SHARE OF c,p");
+              AND p.codigo='previa-anual-2026' AND p.status='ACTIVE' AND p.publicacao_id IS NOT NULL FOR SHARE OF c,p");
         if(!camp.recordCount) throw(type='StudyAccess.Access',message='A prévia não está disponível para novo acesso.');
         var voucherId=0;
         if(q.recordCount) {
             voucherId=q.id[1];
+            var binding=db("SELECT id_conta FROM estudo.primeiro_acesso_convites WHERE voucher_id=:v",{v=p(voucherId,'cf_sql_bigint')});
+            if(binding.recordCount && binding.id_conta[1]!=companyId) throw(type='StudyAccess.Access',message='Confira a empresa vinculada ao seu convite.');
             if(q.status[1]=='REVOKED') throw(type='StudyAccess.Access',message='Este acesso foi revogado. Procure a equipe do Business.');
             if(q.status[1]=='REDEEMED') {
                 var existing=db("SELECT id,status FROM estudo.acessos WHERE voucher_id=:v AND usuario_id=:u",{v=p(voucherId,'cf_sql_bigint'),u=p(u.id,'cf_sql_bigint')});
@@ -102,6 +107,7 @@ component output=false {
                 VALUES(:c,:h,:email,clock_timestamp()+interval '1 day',:u,'Primeiro acesso por CNPJ e autodeclaração; sem acesso operacional')
                 RETURNING id",{c=p(camp.id[1],'cf_sql_bigint'),h=p(lCase(hash(secret,'SHA-256','UTF-8'))),email=p(u.email),u=p(u.id,'cf_sql_bigint')});
             voucherId=created.id[1];
+            db('INSERT INTO estudo.primeiro_acesso_convites(voucher_id,id_conta) VALUES(:v,:c)',{v=p(voucherId,'cf_sql_bigint'),c=p(companyId,'cf_sql_bigint')});
         }
         db("UPDATE estudo.vouchers SET status='REDEEMED',resgatado_por=:u,resgatado_em=clock_timestamp() WHERE id=:v AND status='READY'",{u=p(u.id,'cf_sql_bigint'),v=p(voucherId,'cf_sql_bigint')});
         var grant=db('INSERT INTO estudo.acessos(usuario_id,produto_id,voucher_id) VALUES(:u,:p,:v) RETURNING id',
@@ -129,14 +135,16 @@ component output=false {
                 var redemption=variables.study.redeem(actorId,value);
                 access=redemption.access;annualBenefit=redemption.benefit;
             } else {
-                access=cnpjGrant(u);
+                access=cnpjGrant(u,c.id_conta);
                 annualBenefit=variables.study.ensureAnnualBenefit(actorId,access.id).benefit;
             }
-            var saved=db("INSERT INTO estudo.primeiro_acesso_representantes(id_conta,usuario_id,acesso_id,metodo,nome,email,funcao,observacoes)
-                VALUES(:c,:u,:a,:m,:n,:e,:f,:o) ON CONFLICT(id_conta,usuario_id) DO NOTHING RETURNING id",
+            if(!structKeyExists(annualBenefit,'status') || annualBenefit.status!='ELIGIBLE' || annualBenefit.percentual!=50 || annualBenefit.produto_codigo!='anual-2026')
+                throw(type='StudyAccess.Conflict',message='A equipe precisa conferir o benefício antes de concluir o acesso.');
+            var saved=db("INSERT INTO estudo.primeiro_acesso_representantes(id_conta,usuario_id,acesso_id,metodo,nome,email,funcao,observacoes,declaracao_versao)
+                VALUES(:c,:u,:a,:m,:n,:e,:f,:o,'abraceo-anual-2026-v1') ON CONFLICT(id_conta,usuario_id) DO NOTHING RETURNING id",
                 {c=p(c.id_conta,'cf_sql_bigint'),u=p(u.id,'cf_sql_bigint'),a=p(access.id,'cf_sql_bigint'),m=p(uCase(mode)),n=p(left(u.name,200)),e=p(u.email),f=p(trim(role)),o=p(trim(corrections))});
-            if(saved.recordCount) audit(u.id,'REPRESENTATIVE_DECLARED','first_access',saved.id[1],{'account_id':c.id_conta,'method':uCase(mode),'version':'abraceo-20261011-v1'});
-            result={'status':'ACTIVE','company':c.nome_empresa,'reader_url':'/estudos/leitor/?ano=2026','benefit':annualBenefit,'operational_access_granted':false};
+            if(saved.recordCount) audit(u.id,'REPRESENTATIVE_DECLARED','first_access',saved.id[1],{'account_id':c.id_conta,'method':uCase(mode),'version':'abraceo-anual-2026-v1'});
+            result={'status':'ACTIVE','company':c.nome_empresa,'reader_url':'/estudos/previa-anual/','benefit':annualBenefit,'operational_access_granted':false};
         }
         return result;
     }
@@ -145,7 +153,7 @@ component output=false {
         if(len(trim(companyId)) && len(trim(cnpj))) throw(type='StudyAccess.Validation',message='Selecione a empresa uma única vez.');
         var c=len(trim(companyId))?company('',trim(companyId)):company(document(cnpj));available();var result={};
         transaction {
-            var campaign=db("SELECT id FROM estudo.campanhas WHERE codigo='abraceo-primeiro-acesso'");
+            var campaign=db("SELECT id FROM estudo.campanhas WHERE codigo='abraceo-anual-2026'");
             result=variables.study.adminCreateVoucher(actorId,campaign.id[1],email,expiresOn,'Primeiro acesso ABRACEO · conta ' & c.id_conta);
             db('INSERT INTO estudo.primeiro_acesso_convites(voucher_id,id_conta) VALUES(:v,:c)',{v=p(result.voucher.id,'cf_sql_bigint'),c=p(c.id_conta,'cf_sql_bigint')});
             audit(actorId,'COMPANY_VOUCHER','voucher',result.voucher.id,{'account_id':c.id_conta});
@@ -153,7 +161,7 @@ component output=false {
         return result;
     }
     public struct function overview(required any actorId) {
-        var u=user(actorId);var result={'user':u,'companies':[],'representatives':[]};
+        var u=user(actorId);var result={'user':u,'companies':[],'representatives':[],'available':isOpen()};
         if(u.is_admin) {
             var companies=db("SELECT c.id_conta,coalesce(c.documento,'') AS documento,c.nome_conta FROM estudo.primeiro_acesso_empresas e JOIN public.tb_contas c USING(id_conta) WHERE e.ativo AND c.status IN ('PENDENTE','ATIVA') ORDER BY c.nome_conta");
             for(var c in companies) arrayAppend(result.companies,{'id_conta':toString(c.id_conta),'cnpj':c.documento,'name':c.nome_conta});
