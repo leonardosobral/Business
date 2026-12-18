@@ -360,10 +360,10 @@
                         <td class="content-cell">
                           <div class="mb-1">
                             <span class="badge <cfif VARIABLES.contentPublished>badge-success<cfelseif VARIABLES.contentEditorialStatus EQ "review">badge-warning text-dark<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">badge-secondary<cfelse>badge-danger</cfif>">
-                              <cfif VARIABLES.contentPublished>Exibido<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">Rejeitado<cfelseif qContents.is_weekly AND NOT qContents.weekly_open>Prazo encerrado<cfelseif qContents.is_weekly AND VARIABLES.contentEditorialStatus EQ "approved"><cfif qContents.weekly_valid>Aprovado e agendado<cfelse>Revisar novamente</cfif><cfelseif VARIABLES.contentEditorialStatus EQ "review">Pendente de curadoria<cfelse>Oculto</cfif>
+                              <cfif VARIABLES.contentPublished>Exibido<cfelseif VARIABLES.contentEditorialStatus EQ "rejected">Rejeitado<cfelseif qContents.weekly_late>Aguardando aprovação tardia<cfelseif qContents.is_weekly AND NOT qContents.weekly_open>Prazo encerrado<cfelseif qContents.is_weekly AND VARIABLES.contentEditorialStatus EQ "approved"><cfif qContents.weekly_valid>Aprovado e agendado<cfelse>Revisar novamente</cfif><cfelseif VARIABLES.contentEditorialStatus EQ "review">Pendente de curadoria<cfelse>Oculto</cfif>
                             </span>
                             <cfif qContents.is_weekly AND NOT VARIABLES.contentPublished>
-                              <div class="small"><cfif qContents.weekly_retro>Edição retroativa<cfelse>Fechamento semanal</cfif> · #encodeForHTML(qContents.weekly_due)# (Brasília)</div>
+                              <div class="small"><cfif qContents.weekly_late>Data editorial<cfelseif qContents.weekly_retro>Edição retroativa<cfelse>Fechamento semanal</cfif> · #encodeForHTML(qContents.weekly_due)# (Brasília)</div>
                             </cfif>
                           </div>
                           <cfif VARIABLES.contentFeatured>
@@ -412,7 +412,11 @@
                             </cfif>
                             <cfif qContents.is_weekly AND NOT VARIABLES.contentPublished>
                               <cfif qContents.weekly_open AND VARIABLES.contentEditorialStatus EQ "review">
-                                <cfif qContents.weekly_retro>
+                                <cfif qContents.weekly_late>
+                                <button class="btn btn-sm btn-success" type="submit" formnovalidate
+                                  data-weekly-late="#encodeForHTMLAttribute(qContents.weekly_due)#"
+                                  name="weekly_late_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar e publicar agora</button>
+                                <cfelseif qContents.weekly_retro>
                                 <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-retro
                                   name="weekly_retro_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar e publicar com data de #encodeForHTML(qContents.weekly_due)#</button>
                                 <cfelse>
@@ -578,6 +582,11 @@
           }
           bulkForm.dataset.rendering = 'true';
           event.submitter.textContent = 'Gerando capa…';
+          return;
+        }
+        if (event.submitter && event.submitter.matches('[data-weekly-late]')) {
+          const due = event.submitter.dataset.weeklyLate;
+          if (!window.confirm('Aprovar esta versão e publicar agora? A data editorial será ' + due + ' (horário de Brasília).')) event.preventDefault();
           return;
         }
         if (event.submitter && event.submitter.matches('[data-weekly-retro]')) {

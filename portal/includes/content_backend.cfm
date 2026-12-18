@@ -244,6 +244,15 @@ function contentReimportProcess(required numeric contentId) {
 }
 </cfscript>
 
+<cfset VARIABLES.weeklyActions = 0/>
+<cfloop list="weekly_approval,weekly_late_approval,weekly_retro_approval,weekly_cover" index="weeklyAction">
+    <cfif structKeyExists(FORM,weeklyAction)>
+        <cfset VARIABLES.weeklyActions = VARIABLES.weeklyActions + 1/>
+    </cfif>
+</cfloop>
+<cfif VARIABLES.weeklyActions GT 1>
+    <cfheader statuscode="400"/><cfabort/>
+</cfif>
 <cfif structKeyExists(FORM,"weekly_cover")>
     <cfif CGI.request_method NEQ "POST" OR NOT isDefined("qPerfil") OR NOT qPerfil.recordcount
         OR NOT qPerfil.is_admin OR NOT qContentSummarySchema.weekly_ready
@@ -276,22 +285,25 @@ function contentReimportProcess(required numeric contentId) {
     <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.coverResultType#&summary_notice=#urlEncodedFormat(VARIABLES.coverNotice)#"/>
 </cfif>
 
-<cfif structKeyExists(FORM,"weekly_approval") OR structKeyExists(FORM,"weekly_retro_approval")>
+<cfif VARIABLES.weeklyActions EQ 1>
     <cfif CGI.request_method NEQ "POST" OR NOT isDefined("qPerfil") OR NOT qPerfil.recordcount
         OR NOT qPerfil.is_admin OR NOT qContentSummarySchema.weekly_ready
         OR compare(trim(FORM.content_summary_csrf ?: ""), VARIABLES.contentSummaryCsrf) NEQ 0>
         <cfheader statuscode="403"/><cfabort/>
     </cfif>
     <cfset VARIABLES.weeklyRetro = structKeyExists(FORM,"weekly_retro_approval")/>
-    <cfif VARIABLES.weeklyRetro>
-        <cfset VARIABLES.weeklyApproved = NOT structKeyExists(FORM,"weekly_approval") AND new portal.services.weekly_approval().approveRetro(FORM.weekly_retro_approval,qPerfil.id)/>
+    <cfset VARIABLES.weeklyLate = structKeyExists(FORM,"weekly_late_approval")/>
+    <cfif VARIABLES.weeklyLate>
+        <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approveLate(FORM.weekly_late_approval,qPerfil.id)/>
+    <cfelseif VARIABLES.weeklyRetro>
+        <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approveRetro(FORM.weekly_retro_approval,qPerfil.id)/>
     <cfelse>
         <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approve(FORM.weekly_approval,qPerfil.id)/>
     </cfif>
     <cfset VARIABLES.contentWeeklyNotice = VARIABLES.weeklyApproved
-        ? (VARIABLES.weeklyRetro ? "Edição aprovada e publicada com a data da sexta-feira da edição às 20h de Brasília."
+        ? ((VARIABLES.weeklyRetro OR VARIABLES.weeklyLate) ? "Edição aprovada e publicada com a data da sexta-feira da edição às 20h de Brasília."
            : "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília desta sexta-feira.")
-        : "Não foi possível aprovar. Confira o prazo, o status e a versão da matéria."/>
+        : "Não foi possível aprovar. Confira a versão e o status na lista atualizada. Após as 20h, use Aprovar e publicar agora."/>
     <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.weeklyApproved ? 'success' : 'warning'#&summary_notice=#urlEncodedFormat(VARIABLES.contentWeeklyNotice)#"/>
 </cfif>
 
@@ -673,12 +685,13 @@ function contentReimportProcess(required numeric contentId) {
              wk.id IS NOT NULL AS is_weekly,
              CAST(cnt.xmin AS text) AS weekly_revision,
              COALESCE(wk.retro,false) AS weekly_retro,
-             to_char(timezone('America/Sao_Paulo',wk.due_at),'DD/MM HH24:MI') AS weekly_due,
+             COALESCE(wk.late,false) AS weekly_late,
+             to_char(timezone('America/Sao_Paulo',wk.due_at),'DD/MM/YYYY HH24:MI') AS weekly_due,
              COALESCE(wk.status='draft' AND ((wk.scheduled AND statement_timestamp()>=wk.period_end+interval '5 minutes'
-                      AND statement_timestamp()<wk.due_at) OR (wk.retro AND statement_timestamp()>=wk.due_at)),false) AS weekly_open,
+                      AND statement_timestamp()<wk.due_at) OR wk.late OR (wk.retro AND statement_timestamp()>=wk.due_at)),false) AS weekly_open,
              COALESCE(wk.approved_revision=CAST(cnt.xmin AS text),false) AS weekly_valid,
            <cfelse>
-             false AS is_weekly, '' AS weekly_revision, '' AS weekly_due, false AS weekly_open, false AS weekly_valid, false AS weekly_retro,
+             false AS is_weekly, '' AS weekly_revision, '' AS weekly_due, false AS weekly_open, false AS weekly_valid, false AS weekly_retro, false AS weekly_late,
            </cfif>
            cnt.slug,
            cnt.title,
@@ -719,6 +732,13 @@ function contentReimportProcess(required numeric contentId) {
     <cfif qContentSummarySchema.weekly_ready>
         LEFT JOIN LATERAL (
             SELECT r.id,r.status,r.period_end,r.source_ids->>'schedule'='friday_v1' AS scheduled,
+                   (r.source_ids->>'schedule'='friday_v1' AND r.status='draft'
+                    AND statement_timestamp()>=r.period_end+interval '2 hours'
+                    AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
+                    AND r.period_start=r.period_end-interval '7 days'
+                    AND r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY')
+                    AND cnt.editorial_status='review' AND NOT cnt.published AND cnt.published_at IS NULL
+                    AND cnt.featured_media_id>0) AS late,
                    (((r.id=36 AND r.content_id=3199 AND r.edition='50/2026' AND r.source_ids->>'schedule'='friday_retro_v1'
                     AND r.period_start=TIMESTAMPTZ '2026-12-04 18:00:00-03' AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03')
                     OR (r.source_ids->>'schedule'='friday_archive_2026_v1' AND r.status='draft'
