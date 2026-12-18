@@ -25,12 +25,22 @@
     <cfset hdMessage=trim(FORM.ticket_mensagem ?: "")/>
     <cfset hdNextStatus=lCase(trim(FORM.ticket_status ?: ""))/>
     <cfset hdLastMessage=structKeyExists(FORM,"ticket_last_message") ? FORM.ticket_last_message : ""/>
+    <cfset hdCloseReason=""/>
+    <cfset hdCloseOption={}/>
     <cfif hdActionClose>
-      <cfset hdMessage="Este chamado foi encerrado pela equipe de atendimento por falta de interação. Se ainda precisar de ajuda, responda a este chamado para continuar o atendimento."/>
+      <cfset hdCloseReason=structKeyExists(FORM,"ticket_close_reason") ? FORM.ticket_close_reason : "sem_interacao"/>
+      <cfif isSimpleValue(hdCloseReason)>
+        <cfloop array="#hdCloseReasons()#" item="hdReason">
+          <cfif hdReason.value EQ hdCloseReason><cfset hdCloseOption=hdReason/><cfbreak/></cfif>
+        </cfloop>
+      </cfif>
+      <cfset hdMessage=hdCloseOption.message ?: ""/>
       <cfset hdNextStatus="fechado"/>
     </cfif>
     <cfif NOT reFind("^[0-9]{1,9}$",FORM.ticket_id ?: "") OR (hdActionClose AND NOT reFind("^[0-9]{1,12}$",hdLastMessage))>
       <cfset hdError="Selecione um chamado válido e recarregue a conversa antes de tentar novamente."/>
+    <cfelseif hdActionClose AND structIsEmpty(hdCloseOption)>
+      <cfset hdError="Selecione um motivo de encerramento válido."/>
     <cfelseif NOT hdActionClose AND (NOT reFind("^[0-9]{1,9}$",FORM.ticket_setor_id ?: "") OR NOT listFindNoCase("aberto,cliente_respondeu,em_atendimento,aguardando_cliente,resolvido,fechado",hdNextStatus))>
       <cfset hdError="Selecione um chamado, um setor e um status válidos."/>
     <cfelseif hdActionReply AND (FORM.message_kind ?: '') EQ 'nota'>
@@ -83,7 +93,7 @@
         <cfif hdActionReply OR hdActionClose><cftry><cfset helpdeskNotifyTicketOwner(val(FORM.ticket_id),val(qPerfil.id))/><cfcatch type="any"></cfcatch></cftry></cfif>
         <cfset hdSavedAction="status"/>
         <cfif hdActionClose>
-          <cfset hdSavedAction="fechado"/>
+          <cfset hdSavedAction=hdCloseOption.value EQ "repetido" ? "fechado_repetido" : "fechado"/>
         <cfelseif hdActionReply>
           <cfset hdSavedAction="resposta"/>
         <cfelseif hdForwarding>

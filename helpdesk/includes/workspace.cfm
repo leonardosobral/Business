@@ -1,5 +1,5 @@
 <cfif NOT structKeyExists(VARIABLES,"helpdeskCanManage") OR NOT VARIABLES.helpdeskCanManage><cfheader statuscode="403"/><cfabort/></cfif>
-<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261203-1"/>
+<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261217-8cc322d4"/>
 <section class="hd-workspace" aria-label="Central de atendimento">
 <cfoutput>
   <cfset hdSectorsView=val(URL.gestao ?: 0) OR val(URL.setor_novo ?: 0) OR val(URL.setor_id ?: 0)/>
@@ -25,8 +25,9 @@
     <cfif (URL.salvo ?: '') EQ 'nota'><div class="alert alert-success" role="status">Nota interna salva. Visível somente à equipe. Nenhuma notificação foi enviada ao usuário.</div></cfif>
     <cfif (URL.salvo ?: "") EQ "resposta"><div class="alert alert-success" role="status">Resposta registrada no chamado.</div><cfelseif (URL.salvo ?: "") EQ "status"><div class="alert alert-success" role="status">Status e setor atualizados. Nenhuma mensagem foi enviada.</div></cfif>
     <cfif (URL.salvo ?: "") EQ "encaminhado"><div class="alert alert-success" role="status">Chamado encaminhado ao setor selecionado.</div></cfif>
-    <cfif (URL.salvo ?: "") EQ "fechado"><div class="alert alert-success" role="status">Chamado fechado. A mensagem de encerramento foi registrada na conversa.</div></cfif>
+    <cfif (URL.salvo ?: "") EQ "fechado"><div class="alert alert-success" role="status">Chamado fechado. A mensagem de encerramento foi registrada na conversa.</div><cfelseif (URL.salvo ?: "") EQ "fechado_repetido"><div class="alert alert-success" role="status">Chamado repetido encerrado. A orientação para continuar no chamado original foi registrada na conversa.</div></cfif>
     <cfset hdQueueNames={pendentes="A responder",meus="Meus setores",triagem="Triagem",sem_atualizacao="Sem atualização há 48 h"}/>
+    <cfset hdOwnerFilter=hdFilters.usuario_id ?: 0/>
     <cfset hdQueueName=len(hdFilters.fila) ? hdQueueNames[hdFilters.fila] : "Todos os chamados"/>
     <cfset hdFilterCount=(len(hdFilters.status) ? 1 : 0) + (hdFilters.setor ? 1 : 0) + (hdFilters.ordem NEQ "prioridade" ? 1 : 0)/>
     <cfset hdNextId=0/>
@@ -49,6 +50,7 @@
           </div>
           <form method="get" action="./" class="hd-row" role="search">
             <input type="hidden" name="fila" value="#encodeForHTMLAttribute(hdFilters.fila)#"/>
+            <cfif hdOwnerFilter><input type="hidden" name="usuario_id" value="#hdOwnerFilter#"/></cfif>
             <div class="hd-search"><label class="visually-hidden" for="hd-search">Buscar por assunto, protocolo, nome ou e-mail</label><input type="search" class="form-control" id="hd-search" name="busca" value="#encodeForHTMLAttribute(hdFilters.busca)#" maxlength="160" placeholder="Buscar" title="Assunto, protocolo, nome ou e-mail"/><button class="hd-icon" type="submit" aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button></div>
             <details class="hd-pop">
               <summary class="btn btn-outline-secondary"><i class="fa-solid fa-sliders" aria-hidden="true"></i> Filtros<cfif hdFilterCount> (#hdFilterCount#)</cfif></summary>
@@ -61,7 +63,13 @@
               </div>
             </details>
           </form>
-          <cfif hdFilterCount OR len(hdFilters.busca)><div class="hd-filter-summary"><span><cfif len(hdFilters.status)>#hdStatus(hdFilters.status)# </cfif><cfif hdFilters.setor><cfloop query="qHelpdeskSetores"><cfif hdFilters.setor EQ qHelpdeskSetores.id_setor>#encodeForHTML(qHelpdeskSetores.nome_setor)# </cfif></cfloop></cfif><cfif hdFilters.ordem EQ 'antigos'>Abertura mais antiga<cfelseif hdFilters.ordem EQ 'recentes'>Atualização recente</cfif></span><a href="#encodeForHTMLAttribute(hdUrl({pagina=1,status='',setor=0,busca='',ordem='prioridade'}))#">Limpar filtros</a></div></cfif>
+          <cfif hdOwnerFilter>
+            <div class="hd-owner-filter">
+              <span><i class="fa-solid fa-user" aria-hidden="true"></i> <cfif qHelpdeskChamados.recordcount>#encodeForHTML(qHelpdeskChamados.nome_usuario[1])#<cfelse>Usuário #hdOwnerFilter#</cfif></span>
+              <a href="#encodeForHTMLAttribute(hdUrl({usuario_id=0,pagina=1}))#" aria-label="Remover filtro de usuário"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
+            </div>
+          </cfif>
+          <cfif hdFilterCount OR len(hdFilters.busca)><div class="hd-filter-summary"><span><cfif len(hdFilters.status)>#hdStatus(hdFilters.status)# </cfif><cfif hdFilters.setor><cfloop query="qHelpdeskSetores"><cfif hdFilters.setor EQ qHelpdeskSetores.id_setor>#encodeForHTML(qHelpdeskSetores.nome_setor)# </cfif></cfloop></cfif><cfif hdFilters.ordem EQ 'antigos'>Abertura mais antiga<cfelseif hdFilters.ordem EQ 'recentes'>Atualização recente</cfif></span><a href="#encodeForHTMLAttribute(hdUrl({pagina=1,status='',setor=0,usuario_id=0,busca='',ordem='prioridade'}))#">Limpar filtros</a></div></cfif>
         </div>
         <div class="hd-queue-list">
         <cfif NOT qHelpdeskChamados.recordcount><div class="hd-empty"><i class="fa-regular fa-circle-check" aria-hidden="true"></i><h3>Nenhum chamado nesta seleção</h3><p>Altere os filtros ou limpe a busca para consultar outros chamados.</p><a href="./">Ver todos os chamados</a></div></cfif>
@@ -116,36 +124,49 @@
               <cfelseif hdFirstOther><a href="#encodeForHTMLAttribute(hdUrl({ticket_id=hdFirstOther}))###hd-conversa">Primeiro da página ↑</a></cfif>
             </div>
             <h2>#encodeForHTML(qHelpdeskTicketEdit.assunto)#</h2>
-            <div class="hd-row hd-person">
-              <span><strong>#encodeForHTML(qHelpdeskTicketEdit.nome_usuario)#</strong> · #encodeForHTML(qHelpdeskTicketEdit.nome_setor)#</span>
-              <cfset hdApplePosted=listFindNoCase("conferir_revogacao_apple,revogar_acesso_apple",FORM.helpdesk_action ?: "") GT 0/>
-              <details class="hd-pop" <cfif hdApplePosted>open</cfif>>
-                <summary>Detalhes <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
-                <div class="hd-float">
-                  <strong>#encodeForHTML(qHelpdeskTicketEdit.nome_usuario)#</strong>
-                  <span>#encodeForHTML(qHelpdeskTicketEdit.email_usuario)#</span>
-            <div class="hd-contact-actions" aria-label="Atalhos do usuário">
-              <cfif len(hdPublicProfileUrl)><a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(hdPublicProfileUrl)#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Perfil público no RR</a></cfif>
-              <a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(hdUserManagementUrl)#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Editar conta no Business</a>
+            <div class="hd-person">
+              <strong>#encodeForHTML(qHelpdeskTicketEdit.nome_usuario)#</strong>
+              <cfif len(trim(qHelpdeskTicketEdit.email_usuario))><span>#encodeForHTML(qHelpdeskTicketEdit.email_usuario)#</span></cfif>
             </div>
-            <div class="hd-detail-meta"><span>Aberto em #dateTimeFormat(qHelpdeskTicketEdit.created_at,'dd/mm/yyyy HH:nn')#</span><span>Setor: #encodeForHTML(qHelpdeskTicketEdit.nome_setor)#</span><span>Responsável do setor: #len(trim(qHelpdeskTicketEdit.nome_responsavel)) ? encodeForHTML(qHelpdeskTicketEdit.nome_responsavel) : 'Não definido'#</span></div>
-            <cfif qHelpdeskTicketEdit.status NEQ "fechado">
-              <details class="mt-3">
-                <summary class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-circle-check me-1" aria-hidden="true"></i> Fechar por falta de interação</summary>
-                <form method="post" action="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskTicketEdit.id_chamado}))###hd-conversa" class="mt-2">
-                  <input type="hidden" name="helpdesk_action" value="fechar_ticket"/>
-                  <input type="hidden" name="helpdesk_csrf" value="#encodeForHTMLAttribute(SESSION.helpdeskCsrf)#"/>
-                  <input type="hidden" name="ticket_id" value="#qHelpdeskTicketEdit.id_chamado#"/>
-                  <input type="hidden" name="ticket_revision" value="#encodeForHTMLAttribute(qHelpdeskTicketEdit.revision)#"/>
-                  <input type="hidden" name="ticket_last_message" value="#qHelpdeskTicketEdit.last_message_id#"/>
-                  <p class="small mb-2">O usuário receberá esta mensagem na conversa.</p><p class="small">“Este chamado foi encerrado pela equipe de atendimento por falta de interação. Se ainda precisar de ajuda, responda a este chamado para continuar o atendimento.”</p>
-                  <button type="submit" class="btn btn-sm btn-warning">Fechar e enviar mensagem</button>
-                </form>
-              </details>
-            </cfif>
-                  <cfif (hdAppleAvailable ?: false) OR (hdAppleRevokeAvailable ?: false)>
-                    <details class="hd-account-tools" <cfif hdApplePosted>open</cfif>>
-                      <summary>Acesso Apple</summary>
+            <div class="hd-detail-meta">
+              <span>Setor <strong>#encodeForHTML(qHelpdeskTicketEdit.nome_setor)#</strong></span>
+              <span>Responsável <strong>#len(trim(qHelpdeskTicketEdit.nome_responsavel)) ? encodeForHTML(qHelpdeskTicketEdit.nome_responsavel) : 'Não definido'#</strong></span>
+              <span>Aberto em <time datetime="#dateTimeFormat(qHelpdeskTicketEdit.created_at,"yyyy-mm-dd'T'HH:nn:ss")#">#dateTimeFormat(qHelpdeskTicketEdit.created_at,'dd/mm/yyyy HH:nn')#</time></span>
+            </div>
+            <div class="hd-contact-actions" aria-label="Atalhos do chamado">
+              <a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(hdUrl({usuario_id=qHelpdeskTicketEdit.id_usuario,pagina=1,fila='',busca='',status='',setor=0,ordem='recentes'}))###hd-fila"><i class="fa-solid fa-list" aria-hidden="true"></i> Chamados deste usuário</a>
+              <a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(hdUserManagementUrl)#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-user-pen" aria-hidden="true"></i> Editar conta</a>
+              <cfif len(hdPublicProfileUrl)>
+                <a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(hdPublicProfileUrl)#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Perfil público</a>
+              </cfif>
+              <cfif qHelpdeskTicketEdit.status NEQ "fechado">
+                <details class="hd-pop hd-header-menu hd-close-menu">
+                  <summary class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Encerrar chamado <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                  <div class="hd-float">
+                    <form method="post" action="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskTicketEdit.id_chamado}))###hd-conversa">
+                      <input type="hidden" name="helpdesk_action" value="fechar_ticket"/>
+                      <input type="hidden" name="helpdesk_csrf" value="#encodeForHTMLAttribute(SESSION.helpdeskCsrf)#"/>
+                      <input type="hidden" name="ticket_id" value="#qHelpdeskTicketEdit.id_chamado#"/>
+                      <input type="hidden" name="ticket_revision" value="#encodeForHTMLAttribute(qHelpdeskTicketEdit.revision)#"/>
+                      <input type="hidden" name="ticket_last_message" value="#qHelpdeskTicketEdit.last_message_id#"/>
+                      <fieldset>
+                        <legend>Mensagem que o usuário receberá</legend>
+                        <cfloop array="#hdCloseReasons()#" item="hdReason">
+                          <div class="hd-close-option">
+                            <p>“#encodeForHTML(hdReason.message)#”</p>
+                            <button class="btn btn-sm btn-outline-secondary" type="submit" name="ticket_close_reason" value="#hdReason.value#">Encerrar por #lCase(hdReason.label)#</button>
+                          </div>
+                        </cfloop>
+                      </fieldset>
+                    </form>
+                  </div>
+                </details>
+              </cfif>
+              <cfif (hdAppleAvailable ?: false) OR (hdAppleRevokeAvailable ?: false)>
+                <cfset hdApplePosted=listFindNoCase("conferir_revogacao_apple,revogar_acesso_apple",FORM.helpdesk_action ?: "") GT 0/>
+                <details class="hd-pop hd-header-menu hd-account-tools" <cfif hdApplePosted>open</cfif>>
+                  <summary class="btn btn-sm btn-outline-secondary">Acesso Apple <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
+                  <div class="hd-float">
           <cfif hdAppleAvailable ?: false>
             <form method="post" action="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskTicketEdit.id_chamado}))###hd-apple-readiness" class="hd-editor" id="hd-apple-readiness">
               <h3>Entrar com a Apple</h3>
@@ -174,10 +195,9 @@
               <cfif len(hdAppleRevokeFeedback)><p role="status">#encodeForHTML(hdAppleRevokeFeedback)#</p></cfif>
             </form>
           </cfif>
-                    </details>
-                  </cfif>
-                </div>
-              </details>
+                  </div>
+                </details>
+              </cfif>
             </div>
             <a class="visually-hidden-focusable" href="##hd-editor">Ir para a resposta</a>
           </header>

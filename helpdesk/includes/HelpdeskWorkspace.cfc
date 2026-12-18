@@ -1,10 +1,12 @@
 component output="false" {
   public struct function filters(required struct input) {
-    var f = {busca=left(trim(arguments.input.busca ?: ""),160), status=lCase(trim(arguments.input.status ?: "")), setor=0, fila=lCase(trim(arguments.input.fila ?: "")), ordem=lCase(trim(arguments.input.ordem ?: "prioridade")), pagina=1};
+    var f = {busca=left(trim(arguments.input.busca ?: ""),160), status=lCase(trim(arguments.input.status ?: "")), setor=0, usuario_id=0, fila=lCase(trim(arguments.input.fila ?: "")), ordem=lCase(trim(arguments.input.ordem ?: "prioridade")), pagina=1};
     if (!listFindNoCase("aberto,cliente_respondeu,em_atendimento,aguardando_cliente,resolvido,fechado",f.status)) f.status="";
     if (!listFindNoCase("pendentes,sem_atualizacao,meus,triagem",f.fila)) f.fila="";
     if (!listFindNoCase("prioridade,recentes,antigos",f.ordem)) f.ordem="prioridade";
     if (reFind("^[0-9]{1,9}$",trim(arguments.input.setor ?: ""))) f.setor=val(arguments.input.setor);
+    var owner=arguments.input.usuario_id ?: "";
+    if (isSimpleValue(owner) && reFind("^[1-9][0-9]{0,9}$",owner) && val(owner) LTE 2147483647) f.usuario_id=val(owner);
     if (reFind("^[0-9]{1,6}$",trim(arguments.input.pagina ?: ""))) f.pagina=max(1,val(arguments.input.pagina));
     return f;
   }
@@ -13,6 +15,10 @@ component output="false" {
     var f=arguments.filters;
     var triage=new services.HelpdeskTriage();
     var p={sql=" WHERE " & triage.staffScope(),params={helpdesk_actor={value=arguments.userId,cfsqltype="cf_sql_integer"}}};
+    if ((f.usuario_id ?: 0) GT 0) {
+      p.sql &= " AND cham.id_usuario=:usuario_id";
+      p.params.usuario_id={value=f.usuario_id,cfsqltype="cf_sql_integer"};
+    }
     if (len(f.busca)) {
       p.sql &= " AND (cham.protocolo ILIKE :busca ESCAPE '!' OR cham.assunto ILIKE :busca ESCAPE '!' OR usr.name ILIKE :busca ESCAPE '!' OR usr.email ILIKE :busca ESCAPE '!')";
       p.params.busca={value="%" & replace(replace(replace(f.busca,"!","!!","all"),"%","!%","all"),"_","!_","all") & "%",cfsqltype="cf_sql_varchar"};

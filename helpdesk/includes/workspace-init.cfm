@@ -14,10 +14,24 @@ function hdUrl(struct changes={}) {
   if(val(URL.respostas ?: 0) EQ 1 AND !val(arguments.changes.ticket_novo ?: 0) AND reFind('^[0-9]{1,9}$',URL.ticket_id ?: '')) values.ticket_id=val(URL.ticket_id);
   structAppend(values,arguments.changes,true);
   var pairs=[];
-  for (var key in ["busca","status","setor","fila","ordem","pagina","ticket_id","ticket_novo","setor_id","setor_novo","gestao","salvo","respostas","resposta_id"]) {
+  for (var key in ["busca","status","setor","usuario_id","fila","ordem","pagina","ticket_id","ticket_novo","setor_id","setor_novo","gestao","salvo","respostas","resposta_id"]) {
     if (structKeyExists(values,key) AND len(values[key] & "") AND values[key] NEQ "0") arrayAppend(pairs,encodeForURL(key) & "=" & encodeForURL(values[key] & ""));
   }
   return "./?" & arrayToList(pairs,"&");
+}
+function hdCloseReasons() {
+  return [
+    {
+      value="sem_interacao",
+      label="Falta de interação",
+      message="Este chamado foi encerrado pela equipe de atendimento por falta de interação. Se ainda precisar de ajuda, responda a este chamado para continuar o atendimento."
+    },
+    {
+      value="repetido",
+      label="Chamado repetido",
+      message="Encerramos este chamado porque já existe outro sobre a mesma solicitação. Abra apenas um chamado por solicitação e continue o atendimento no chamado original."
+    }
+  ];
 }
 function hdStatus(required string value) {
   var labels={aberto="Aberto",cliente_respondeu="Usuário respondeu",em_atendimento="Em atendimento",aguardando_cliente="Aguardando usuário",resolvido="Resolvido",fechado="Fechado"};
