@@ -1,5 +1,6 @@
 <cfscript>
 VARIABLES.sgStatusLabels={active="Ativo",draft="Rascunho",paused="Pausado",archived="Arquivado"};
+VARIABLES.sgStatistics=uCase(CGI.REQUEST_METHOD) EQ "GET" && structKeyExists(URL,"aba") && URL.aba EQ "estatisticas";
 function sgAudienceLabel(required struct policy) {
     if (structKeyExists(arguments.policy,"audience") && arguments.policy.audience EQ "open") return "Sem pré-requisitos";
     if (!structKeyExists(arguments.policy,"criteria") || !arrayLen(arguments.policy.criteria)) return "Regras de participação";
@@ -13,14 +14,22 @@ function sgAudienceLabel(required struct policy) {
 }
 </cfscript>
 <link rel="stylesheet" href="/administracao/chat/grupos-especiais/assets/manager.css?v=rr-neutral-20261026"/>
+<link rel="stylesheet" href="/administracao/chat/grupos-especiais/assets/statistics.css?v=20261217-1"/>
 <section class="communities py-4 py-lg-5">
   <header class="cm-hero mb-4">
     <span class="cm-hero-icon"><i class="fa-solid fa-comments"></i></span>
     <div class="flex-grow-1"><div class="cm-eyebrow">Administração · Comunicação</div><h1>Grupos e canais</h1><p>Comunidades do Road Runners, com público e entrada sob seu controle.</p></div>
     <div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-light btn-sm" href="/administracao/chat/">Uso do chat</a><a class="btn btn-warning btn-sm" href="./#configuracao"><i class="fa-solid fa-plus me-2"></i>Nova comunidade</a></div>
   </header>
+  <nav class="sg-tabs" aria-label="Grupos e canais">
+    <a href="./" data-sg-tab="comunidades" <cfif NOT VARIABLES.sgStatistics>aria-current="page"</cfif>><i class="fa-solid fa-users" aria-hidden="true"></i>Comunidades</a>
+    <a href="?aba=estatisticas" data-sg-tab="estatisticas" <cfif VARIABLES.sgStatistics>aria-current="page"</cfif>><i class="fa-solid fa-chart-column" aria-hidden="true"></i>Estatísticas</a>
+  </nav>
   <cfif len(VARIABLES.specialGroupsFeedback)><cfoutput><div class="alert alert-#VARIABLES.specialGroupsFeedbackType#" role="status">#encodeForHtml(VARIABLES.specialGroupsFeedback)#</div></cfoutput></cfif>
   <cfif NOT VARIABLES.specialGroupsReady><div class="alert alert-warning">Gerenciador indisponível. <cfoutput>#encodeForHtml(structKeyExists(VARIABLES.specialGroupsData,'message') ? VARIABLES.specialGroupsData.message : 'Confira a integração com o Road Runners.')#</cfoutput></div></cfif>
+  <cfif VARIABLES.sgStatistics>
+    <cfinclude template="includes/statistics.cfm"/>
+  <cfelse>
   <div class="cm-stats mb-4"><cfoutput>
     <div><i class="fa-solid fa-user-group"></i><strong>#VARIABLES.specialGroupsStats.groups#</strong><span>Grupos de conversa</span></div>
     <div><i class="fa-solid fa-bullhorn"></i><strong>#VARIABLES.specialGroupsStats.channels#</strong><span>Canais de publicação</span></div>
@@ -38,7 +47,9 @@ function sgAudienceLabel(required struct policy) {
         <td><div class="cm-name"><span class="cm-type-icon"><i class="fa-solid #VARIABLES.sgMode EQ 'channel' ? 'fa-bullhorn' : 'fa-user-group'#"></i></span><div><strong>#encodeForHtml(VARIABLES.groupItem.nome)#</strong><small>#VARIABLES.sgMode EQ 'channel' ? 'Canal' : 'Grupo'#<cfif structKeyExists(VARIABLES.groupItem,'official_event_name') AND len(VARIABLES.groupItem.official_event_name)> · <span class="text-warning">Oficial</span> · #encodeForHtml(VARIABLES.groupItem.official_event_name)#</cfif></small></div></div></td>
         <td>#encodeForHtml(VARIABLES.sgAudience)#<small class="cm-muted d-block">#specialGroupsBoolean(VARIABLES.groupItem.associacao_automatica) ? 'Inclusão automática' : 'Entrada voluntária / inclusão pelo admin'#</small></td>
         <td><span class="cm-pill cm-status-#encodeForHtmlAttribute(VARIABLES.groupItem.status)#">#encodeForHtml(VARIABLES.sgStatusLabels[VARIABLES.groupItem.status])#</span></td><td class="text-end fw-semibold">#numberFormat(val(VARIABLES.groupItem.member_count),'_,___')#</td>
-        <td><div class="cm-actions"><a class="btn btn-sm btn-outline-light" href="?editar=#val(VARIABLES.groupItem.id_chat_grupo)###configuracao" title="Configurar" aria-label="Configurar #encodeForHtmlAttribute(VARIABLES.groupItem.nome)#"><i class="fa-solid fa-sliders"></i></a><a class="btn btn-sm btn-outline-light" href="https://roadrunners.run/mensagens/#VARIABLES.sgMode EQ 'channel' ? 'canais' : 'grupos'#/?grupo=#val(VARIABLES.groupItem.id_chat_grupo)#" target="_blank" rel="noopener" title="Abrir no Road Runners" aria-label="Abrir no Road Runners"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        <td><div class="cm-actions">
+          <a class="btn btn-sm btn-outline-light" href="?aba=estatisticas&amp;grupo=#val(VARIABLES.groupItem.id_chat_grupo)#&amp;periodo=all" title="Estatísticas" aria-label="Estatísticas de #encodeForHtmlAttribute(VARIABLES.groupItem.nome)#"><i class="fa-solid fa-chart-column" aria-hidden="true"></i></a>
+          <a class="btn btn-sm btn-outline-light" href="?editar=#val(VARIABLES.groupItem.id_chat_grupo)###configuracao" title="Configurar" aria-label="Configurar #encodeForHtmlAttribute(VARIABLES.groupItem.nome)#"><i class="fa-solid fa-sliders"></i></a><a class="btn btn-sm btn-outline-light" href="https://roadrunners.run/mensagens/#VARIABLES.sgMode EQ 'channel' ? 'canais' : 'grupos'#/?grupo=#val(VARIABLES.groupItem.id_chat_grupo)#" target="_blank" rel="noopener" title="Abrir no Road Runners" aria-label="Abrir no Road Runners"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
           <form method="post" data-confirm="Sincronizar os participantes conforme o público e a configuração de inclusão desta comunidade?"><input type="hidden" name="special_groups_csrf" value="#VARIABLES.specialGroupsCsrf#"/><input type="hidden" name="manager_request_id" value="#lCase(hash(createUUID(),'SHA-256'))#"/><input type="hidden" name="manager_action" value="sync"/><input type="hidden" name="group_id" value="#val(VARIABLES.groupItem.id_chat_grupo)#"/><button class="btn btn-sm btn-outline-info" title="Sincronizar participantes" aria-label="Sincronizar participantes" <cfif VARIABLES.groupItem.status NEQ 'active' OR val(VARIABLES.groupItem.id_chat_grupo_especial) LTE 0>disabled</cfif>><i class="fa-solid fa-arrows-rotate"></i></button></form>
           <form method="post"><input type="hidden" name="special_groups_csrf" value="#VARIABLES.specialGroupsCsrf#"/><input type="hidden" name="manager_request_id" value="#lCase(hash(createUUID(),'SHA-256'))#"/><input type="hidden" name="manager_action" value="status"/><input type="hidden" name="group_id" value="#val(VARIABLES.groupItem.id_chat_grupo)#"/><input type="hidden" name="group_status" value="#VARIABLES.groupItem.status EQ 'active' ? 'paused' : 'active'#"/><button class="btn btn-sm btn-outline-warning" title="#VARIABLES.groupItem.status EQ 'active' ? 'Pausar' : 'Ativar'#" aria-label="#VARIABLES.groupItem.status EQ 'active' ? 'Pausar' : 'Ativar'#"><i class="fa-solid #VARIABLES.groupItem.status EQ 'active' ? 'fa-pause' : 'fa-play'#"></i></button></form>
         </div></td>
@@ -78,6 +89,10 @@ function sgAudienceLabel(required struct policy) {
       <cfif structKeyExists(VARIABLES.specialGroupsPreview,'eligible_count')><div class="cm-card mt-3"><h3 class="h6">Simulação do público</h3><strong class="cm-simulation-count"><cfoutput>#numberFormat(VARIABLES.specialGroupsPreview.eligible_count,'_,___')#</cfoutput></strong><p class="cm-muted small">Usuários elegíveis. Nenhum participante foi adicionado pela simulação.</p><cfif structKeyExists(VARIABLES.specialGroupsPreview,'sample')><ul class="cm-sample"><cfloop array="#VARIABLES.specialGroupsPreview.sample#" item="VARIABLES.sampleUser"><li><cfoutput>#encodeForHtml(VARIABLES.sampleUser.nome)#</cfoutput></li></cfloop></ul></cfif></div></cfif>
     </aside>
   </div>
+  </cfif>
 </section>
+<cfif NOT VARIABLES.sgStatistics>
 <script type="application/json" id="communityBootstrap"><cfoutput>#replace(serializeJSON({policy=VARIABLES.specialGroupsForm.regra,editing=VARIABLES.specialGroupsEditing}),'<','\u003c','all')#</cfoutput></script>
 <script src="/administracao/chat/grupos-especiais/assets/manager.js?v=20261002" defer></script>
+</cfif>
+<script src="/administracao/chat/grupos-especiais/assets/tabs.js?v=20261217" defer></script>

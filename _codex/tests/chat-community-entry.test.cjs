@@ -11,7 +11,7 @@ async function enter(action,folder){
   thread={...empty,dataset:{threadKind:'group',groupId:'42',folder,currentUrl:'/mensagens/'+folder+'/'}};
   const shell={dataset:{threadKind:'group',groupId:'42',folder,channelListPath:'/mensagens/canais/',groupListPath:'/mensagens/grupos/'},closest(){return null;},classList:{add(){},remove(){},toggle(){}},querySelector(selector){return selector==='[data-chat-thread]' ? thread : selector==='.rr-chat-contact-list' ? list : null;},querySelectorAll(){return [];},addEventListener(type,callback){if(type==='click')click=callback;}};
   const document={querySelector(selector){return selector==='[data-chat-shell]'?shell:null;},addEventListener(){},dispatchEvent(){}};
-  const window={matchMedia(){return {matches:true};},addEventListener(){},setTimeout(){return 1;},clearTimeout(){}};
+  const window={requestAnimationFrame(callback){callback();return 1;},matchMedia(){return {matches:true};},addEventListener(){},setTimeout(){return 1;},clearTimeout(){}};
   const location={pathname:'/mensagens/'+folder+'/',search:'',href:'https://roadrunners.run/mensagens/'+folder+'/'};
   const fetch=async(url,options={})=>{calls.push({url:String(url),options});return {ok:true,json:async()=>({}),text:async()=>''};};
   const context={window,document,location,history:{state:{},replaceState(){}},fetch,URL,AbortController,CustomEvent:class{},DOMParser:class{parseFromString(){return {querySelector(selector){return selector==='[data-chat-thread]'?thread:list;}};}},setInterval(){},alert(message){throw new Error(message);}};
