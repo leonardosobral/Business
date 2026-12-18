@@ -1,0 +1,44 @@
+.reports-bar {
+    background: var(--business-panel, #262626);
+    color: white;
+    font: 14px/1.4 system-ui, sans-serif;
+}
+.reports-bar-inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+.reports-bar a {
+    display: flex;
+    align-items: center;
+    min-height: 56px;
+    color: inherit;
+    text-decoration: none;
+    padding: 10px 14px;
+}
+.reports-bar a:first-child {
+    padding-left: 0;
+}
+.reports-bar img { display: block; width: auto; height: 36px }
+.reports-bar a[aria-current] { color: var(--business-accent, #f4b120) }
+.reports-bar a + a { font-weight: 600 }
+.reports-bar a + a::before {
+    content: "";
+    width: 1px;
+    height: 16px;
+    background: #626262;
+    margin: 0 20px 0 -8px;
+}
+.reports-bar a:hover { background: #383838 }
+.reports-bar a:focus-visible { outline: 2px solid var(--business-accent, #f4b120); outline-offset: -3px }
+@media (max-width: 760px) {
+    .reports-bar a { min-height: 48px; padding: 8px }
+    .reports-bar img { height: 29px }
+    .reports-bar a + a::before { margin: 0 12px 0 -4px }
+}
+@media (max-width: 380px) {
+    .reports-bar { font-size: 13px }
+}
+@media print {
+    .reports-bar { display: none }
+}
