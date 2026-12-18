@@ -148,7 +148,7 @@ public class RunProUsersPreview {
                     file(stage,rel,code.replace("URL.","VARIABLES.mockUrl."));
                 }
                 file(stage,"includes/backend/backend_login.cfm",LOGIN);
-                file(stage,base+"includes/backend.cfm",roles+DATA);
+                file(stage,base+"includes/backend.cfm",roles.replace("URL.user_busca","VARIABLES.mockUrl.user_busca")+DATA);
                 file(stage,base+"includes/perfil_publico.cfm","<p>Sem dados públicos.</p>");
                 file(stage,"includes/estrutura/header.cfm",version.equals("new") ? "<link rel=\"stylesheet\" href=\"/assets/css/runpro-main-width.css\"><!--users-fixture-header--><header class=\"business-shell-header\"><nav id=\"main-sidenav\"></nav></header>" : "<!--users-fixture-header-->");
                 for(String state:STATES){

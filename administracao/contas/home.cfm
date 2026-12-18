@@ -1694,24 +1694,21 @@
                       </div>
 
                       <div class="col-12 col-xl-6">
-                        <details class="accounts-collapsible" <cfif len(trim(URL.user_busca))>open</cfif>>
+                        <details class="accounts-collapsible" <cfif len(VARIABLES.accountUserSearchTerm)>open</cfif>>
                           <summary>
                             <span>
                               <span class="fw-semibold d-block">Vincular usuário existente</span>
-                              <span class="small text-muted">Busque por nome, e-mail ou ID.</span>
+                              <span class="small text-muted">Busque por nome, ID ou e-mail completo. O e-mail não aparece nos resultados.</span>
                             </span>
                             <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
                           </summary>
                           <div class="accounts-collapsible-body">
                             <cfoutput>
-                              <form method="get" action="./##conta-gerenciamento">
-                                <input type="hidden" name="conta_id" value="#qBusinessAccountEdit.id_conta#"/>
-                                <input type="hidden" name="busca" value="#encodeForHTMLAttribute(URL.busca)#"/>
-                                <input type="hidden" name="tab" value="usuarios"/>
+                              <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&amp;busca=#urlEncodedFormat(URL.busca)#&amp;tab=usuarios##conta-gerenciamento">
                                 <div class="row g-2 align-items-end">
                                   <div class="col-12 col-lg-8">
                                     <label class="form-label" for="team-lookup">Buscar usuário</label>
-                                    <input id="team-lookup" class="form-control" type="text" name="user_busca" value="#encodeForHTMLAttribute(URL.user_busca)#" placeholder="Nome, e-mail ou ID"/>
+                                    <input id="team-lookup" class="form-control" type="text" name="user_busca" value="#encodeForHTMLAttribute(VARIABLES.accountUserSearchDisplay)#" maxlength="256" autocomplete="off" placeholder="Nome, ID ou e-mail completo"/>
                                   </div>
                                   <div class="col-12 col-lg-4">
                                     <button class="btn btn-outline-warning w-100" type="submit">Buscar</button>
@@ -1724,10 +1721,10 @@
                       </div>
                     </div>
 
-                    <cfif len(trim(URL.user_busca))>
+                    <cfif len(VARIABLES.accountUserSearchTerm)>
                       <cfif qBusinessAccountUserSearch.recordcount>
                         <cfoutput>
-                          <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&tab=usuarios&user_busca=#urlEncodedFormat(URL.user_busca)###conta-gerenciamento" class="accounts-panel p-3 mb-3">
+                          <form method="post" action="./?conta_id=#qBusinessAccountEdit.id_conta#&amp;tab=usuarios&amp;user_busca=#urlEncodedFormat(VARIABLES.accountUserSearchDisplay)###conta-gerenciamento" class="accounts-panel p-3 mb-3">
                             <input type="hidden" name="account_user_action" value="vincular"/>
                             <input type="hidden" name="business_account_access_csrf" value="#encodeForHTMLAttribute(VARIABLES.businessAccountContextCsrf)#"/>
                             <input type="hidden" name="id_conta" value="#qBusinessAccountEdit.id_conta#"/>
@@ -1738,7 +1735,7 @@
                         </cfoutput>
                                   <cfoutput query="qBusinessAccountUserSearch">
                                     <option value="#qBusinessAccountUserSearch.id#">
-                                      ## #qBusinessAccountUserSearch.id# - #encodeForHTML(qBusinessAccountUserSearch.name)# - #encodeForHTML(qBusinessAccountUserSearch.email)#<cfif len(trim(qBusinessAccountUserSearch.status))> - vínculo atual: #encodeForHTML(VARIABLES.accountUserPapelLabels[qBusinessAccountUserSearch.papel])#/#qBusinessAccountUserSearch.status#</cfif>
+                                      ## #qBusinessAccountUserSearch.id# - #encodeForHTML(qBusinessAccountUserSearch.name)#<cfif len(trim(qBusinessAccountUserSearch.status))> - vínculo atual: #encodeForHTML(VARIABLES.accountUserPapelLabels[qBusinessAccountUserSearch.papel])#/#qBusinessAccountUserSearch.status#</cfif>
                                     </option>
                                   </cfoutput>
                         <cfoutput>
@@ -1784,7 +1781,7 @@
                       <cfif qBusinessAccountUsers.recordcount GTE 5>
                         <div class="team-filter" hidden>
                           <label for="team-filter-input">Filtrar equipe</label>
-                          <input class="form-control" type="search" id="team-filter-input" data-team-filter autocomplete="off" placeholder="Nome, e-mail, ID, perfil ou status"/>
+                          <input class="form-control" type="search" id="team-filter-input" data-team-filter autocomplete="off" placeholder="Nome, <cfif VARIABLES.businessAccountsCanAdminAll>e-mail, </cfif>ID, perfil ou status"/>
                           <span data-team-count aria-live="polite" aria-atomic="true"></span>
                         </div>
                       </cfif>
@@ -1798,7 +1795,7 @@
 
                             <div class="accounts-cell">
                               <div class="fw-bold">#encodeForHTML(qBusinessAccountUsers.name)#</div>
-                              <div class="small text-muted">ID #qBusinessAccountUsers.id_usuario# · #encodeForHTML(qBusinessAccountUsers.email)#</div>
+                              <div class="small text-muted">ID #qBusinessAccountUsers.id_usuario#<cfif VARIABLES.businessAccountsCanAdminAll> · #encodeForHTML(qBusinessAccountUsers.email)#</cfif></div>
                               <div class="small text-muted">
                                 <cfif qBusinessAccountUsers.is_admin>Administração global</cfif><cfif qBusinessAccountUsers.is_admin AND qBusinessAccountUsers.is_partner> / </cfif><cfif qBusinessAccountUsers.is_partner>Parceiro</cfif>
                               </div>
@@ -1831,7 +1828,7 @@
                           <div class="accounts-user-row">
                             <div class="accounts-cell">
                               <div class="fw-bold">#encodeForHTML(qBusinessAccountUsers.name)#</div>
-                              <div class="small text-muted">ID #qBusinessAccountUsers.id_usuario# · #encodeForHTML(qBusinessAccountUsers.email)#</div>
+                              <div class="small text-muted">ID #qBusinessAccountUsers.id_usuario#<cfif VARIABLES.businessAccountsCanAdminAll> · #encodeForHTML(qBusinessAccountUsers.email)#</cfif></div>
                             </div>
                             <div>
                               <span class="accounts-status">#encodeForHTML(qBusinessAccountUsers.papel EQ "OWNER" ? "Titular" : VARIABLES.accountUserPapelLabels[qBusinessAccountUsers.papel])#</span>
@@ -2164,7 +2161,7 @@
                       <form method="get" action="./##conta-gerenciamento" class="mb-3">
                         <input type="hidden" name="conta_id" value="#qBusinessAccountEdit.id_conta#"/>
                         <input type="hidden" name="busca" value="#encodeForHTMLAttribute(URL.busca)#"/>
-                        <input type="hidden" name="user_busca" value="#encodeForHTMLAttribute(URL.user_busca)#"/>
+                        <input type="hidden" name="user_busca" value="#encodeForHTMLAttribute(VARIABLES.accountUserSearchDisplay)#"/>
                         <input type="hidden" name="tab" value="eventos"/>
                         <div class="row g-2 align-items-end">
                           <div class="col-12 col-lg-8">

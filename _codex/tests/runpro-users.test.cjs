@@ -54,6 +54,22 @@ function contract({markup,baseline}){
     // Validate changed fields before normalizing the two contracts for comparison.
     // All other actions, controls, role options and links must still match.
     for(const f of Array.from(doc.forms)){
+        if(f.querySelector('#team-lookup')){
+            // Search terms may contain private addresses. Compare account context
+            // across the old GET form and the POST lookup without weakening action checks.
+            const target=new URL(f.getAttribute('action'),'https://localhost/administracao/contas/');
+            if(f.method==='post'){
+                if(target.searchParams.has('user_busca') || target.searchParams.get('conta_id')!=='12' ||
+                    target.searchParams.get('tab')!=='usuarios' || target.hash!=='#conta-gerenciamento')
+                    throw new Error('Unexpected lookup target');
+                for(const name of ['conta_id','busca','tab']){
+                    const field=doc.createElement('input');
+                    field.type='hidden';field.name=name;field.value=target.searchParams.get(name);
+                    f.insertBefore(field,f.querySelector('.row'));
+                }
+                f.method='get';f.setAttribute('action','./#conta-gerenciamento');
+            }else if(!baseline) throw new Error('Search term must not be submitted in the URL');
+        }
         const voucher=f.querySelector('[name=account_voucher_action]');
         if(voucher){
             if(f.method!=='post' || f.querySelector('[formmethod],[formaction]'))
@@ -423,6 +439,7 @@ async function check(p,state,width){
     await team.waitFor();
     const rows=team.locator('.accounts-user-row');
     assert.equal(await rows.count(),state==='empty'?0:5);
+    if(!global) assert.doesNotMatch((await rows.allTextContents()).join(' '),/@/);
     const changing=team.locator('form.accounts-user-row');
     assert.equal(await changing.count(),restricted||state==='empty'?0:global?5:4);
     if(!global)assert.equal(await changing.locator('input[name=id_usuario][value="101"]').count(),0);
@@ -473,7 +490,13 @@ async function check(p,state,width){
     }
     if(state==='search'){
         const select=team.locator('select[name=id_usuario]');
+        assert.equal(await team.locator('#team-lookup').evaluate(el=>el.form.method),'post');
+        assert.doesNotMatch(view('new',state),/paula(?:@|&\#(?:64|x40);|%40)example/i);
         await select.selectOption('201');
+        assert.match(await select.innerText(),/201\s*-\s*Paula Reis/);
+        assert.doesNotMatch(await select.innerHTML(),/@|example\.test/);
+        assert.match(await team.locator('#team-match-text').innerText(),/Paula Reis/);
+        assert.doesNotMatch(await team.locator('#team-match-text').innerText(),/@/);
         const fields=await submit(p,team.locator('form:has(select[name=id_usuario]) button[type=submit]'));
         assert.deepEqual([fields.account_user_action,fields.id_conta,fields.id_usuario,fields.business_account_access_csrf],
             ['vincular','12','201','demo&csrf']);

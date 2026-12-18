@@ -14,6 +14,12 @@
 <cfparam name="VARIABLES.accountsMedicalAccessErrorMessage" default=""/>
 <cfparam name="VARIABLES.accountsNoticeMessage" default=""/>
 
+<!--- Keep older name/ID links working. Never echo an email into HTML or a follow-up URL. --->
+<cfset VARIABLES.accountUserSearchTerm = structKeyExists(FORM, "user_busca") ? FORM.user_busca : URL.user_busca/>
+<cfset VARIABLES.accountUserSearchTerm = isSimpleValue(VARIABLES.accountUserSearchTerm) ? trim(VARIABLES.accountUserSearchTerm) : ""/>
+<cfset VARIABLES.accountUserSearchByEmail = find("@", VARIABLES.accountUserSearchTerm) GT 0/>
+<cfset VARIABLES.accountUserSearchDisplay = VARIABLES.accountUserSearchByEmail ? "" : VARIABLES.accountUserSearchTerm/>
+
 <cfset VARIABLES.accountsPage = max(1, int(URL.pagina))/>
 <cfset VARIABLES.accountsPerPage = 25/>
 <cfset VARIABLES.accountTipoTitularList = "PF,PJ"/>
@@ -207,7 +213,7 @@
 <cfset qBusinessAccountList = QueryNew("id_conta,nome_conta,tipo_titular,documento,nome_titular,email_principal,telefone_principal,status,data_criacao,data_atualizacao,total_usuarios,usuarios_ativos,total_eventos,eventos_ativos")/>
 <cfset qBusinessAccountEdit = QueryNew("id_conta,nome_conta,tipo_titular,documento,nome_titular,email_principal,telefone_principal,status,data_criacao,data_atualizacao,total_usuarios,usuarios_ativos,total_eventos,eventos_ativos")/>
 <cfset qBusinessAccountUsers = QueryNew("id_conta_usuario,id_conta,id_usuario,papel,status,data_convite,data_aceite,data_criacao,data_atualizacao,name,email,is_admin,is_partner")/>
-<cfset qBusinessAccountUserSearch = QueryNew("id,name,email,is_admin,is_partner,papel,status")/>
+<cfset qBusinessAccountUserSearch = QueryNew("id,name,papel,status")/>
 <cfset qBusinessAccountEvents = QueryNew("id_conta_evento,event_version,id_conta,id_evento,status,data_criacao,data_atualizacao,nome_evento,tag,data_inicial,data_final,cidade,estado")/>
 <cfset qBusinessAccountEventSearch = QueryNew("id_evento,nome_evento,tag,data_inicial,data_final,cidade,estado,status")/>
 <cfset qBusinessAccountRegistrationRequests = QueryNew("id_solicitacao,nome_empresa,tipo_titular,documento,nome_responsavel,email_responsavel,telefone_responsavel,site,cidade,estado,tipo_prestador,mensagem,id_usuario,id_conta,status,status_conta,data_criacao,nome_conta,usuario_nome,id_ad_voucher,voucher_codigo,voucher_credito,voucher_status,voucher_conta_id")/>
@@ -874,6 +880,9 @@
         </cfquery>
 
         <cfif qBusinessAccountEdit.recordcount>
+            <cfset VARIABLES.businessAccountsCanManageUsers = VARIABLES.businessAccountsCanAdminAll
+                OR listFind(VARIABLES.businessAccountsManageUserAccountIds, qBusinessAccountEdit.id_conta[1]) GT 0/>
+            <!--- A manager can link a user directly. Linking must not disclose their private address. --->
             <cfquery name="qBusinessAccountUsers">
                 SELECT cu.id_conta_usuario,
                        cu.id_conta,
@@ -884,8 +893,12 @@
                        cu.data_aceite,
                        cu.data_criacao,
                        cu.data_atualizacao,
-                       usr.name,
-                       usr.email,
+                       <cfif VARIABLES.businessAccountsCanAdminAll>
+                           usr.name, usr.email,
+                       <cfelse>
+                           CASE WHEN strpos(usr.name, '@') > 0 THEN 'Usuário'
+                                ELSE coalesce(nullif(btrim(usr.name), ''), 'Usuário') END AS name,
+                       </cfif>
                        coalesce(usr.is_admin, false) AS is_admin,
                        coalesce(usr.is_partner, false) AS is_partner
                 FROM tb_conta_usuarios cu
@@ -898,18 +911,16 @@
                     WHEN 'MEDICO'::papel_usuario_conta THEN 4
                     ELSE 5
                 END,
-                usr.name,
-                usr.email
+                name, cu.id_usuario
             </cfquery>
 
-            <cfif VARIABLES.businessAccountsCanManageUsers AND len(trim(URL.user_busca))>
-                <cfset VARIABLES.accountUserSearchTerm = trim(URL.user_busca)/>
+            <cfif VARIABLES.businessAccountsCanManageUsers AND len(VARIABLES.accountUserSearchTerm)
+                AND len(VARIABLES.accountUserSearchTerm) LTE 256
+                AND (NOT VARIABLES.accountUserSearchByEmail OR isValid("email", VARIABLES.accountUserSearchTerm))>
                 <cfquery name="qBusinessAccountUserSearch">
                     SELECT usr.id,
-                           usr.name,
-                           usr.email,
-                           coalesce(usr.is_admin, false) AS is_admin,
-                           coalesce(usr.is_partner, false) AS is_partner,
+                           CASE WHEN strpos(usr.name, '@') > 0 THEN 'Usuário'
+                                ELSE coalesce(nullif(btrim(usr.name), ''), 'Usuário') END AS name,
                            cu.papel::text AS papel,
                            cu.status::text AS status
                     FROM tb_usuarios usr
@@ -917,13 +928,17 @@
                         ON cu.id_usuario = usr.id
                        AND cu.id_conta = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qBusinessAccountEdit.id_conta#"/>
                     WHERE
-                        <cfif isNumeric(VARIABLES.accountUserSearchTerm)>
-                            usr.id = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.accountUserSearchTerm#"/>
-                            OR
+                        <cfif VARIABLES.accountUserSearchByEmail>
+                            lower(btrim(usr.email)) = lower(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.accountUserSearchTerm#"/>)
+                        <cfelse>
+                            <cfif reFind("^[0-9]{1,18}$", VARIABLES.accountUserSearchTerm)>
+                                usr.id = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.accountUserSearchTerm#"/>
+                                OR
+                            </cfif>
+                            (strpos(usr.name, '@') = 0 AND strpos(unaccent(upper(usr.name)),
+                                unaccent(upper(<cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.accountUserSearchTerm#"/>))) > 0)
                         </cfif>
-                        unaccent(upper(coalesce(usr.name, ''))) LIKE unaccent(upper(<cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.accountUserSearchTerm#%"/>))
-                        OR unaccent(upper(coalesce(usr.email, ''))) LIKE unaccent(upper(<cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.accountUserSearchTerm#%"/>))
-                    ORDER BY usr.name, usr.email
+                    ORDER BY name, usr.id
                     LIMIT 50
                 </cfquery>
             </cfif>
