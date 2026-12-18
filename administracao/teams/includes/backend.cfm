@@ -13,7 +13,7 @@
 <cfif structIsEmpty(teamUser) OR NOT teamUser.is_admin><cfheader statuscode="403"><cfoutput><p>Acesso restrito à administração global.</p></cfoutput><cfabort></cfif>
 <cfif NOT listFind('GET,POST',CGI.request_method)><cfheader statuscode="405"><cfheader name="Allow" value="GET, POST"><cfabort></cfif>
 <cfscript>
-teamCreate=false;teamId=0;teamTab='cadastro';teamSearch='';teamPage=1;teamStatus='';teamType='';teamUf='';teamWorkspace={};teamGlobal={};teamPostOperation='';teamCanWrite=true;teamAthleteSearch='';teamAthletePage=1;teamExistingSearch='';teamCandidateRows=queryNew('id,name,email');
+teamCreate=false;teamId=0;teamTab='cadastro';teamSearch='';teamPage=1;teamStatus='';teamType='';teamUf='';teamWorkspace={};teamGlobal={};teamPostOperation='';teamCanWrite=true;teamAthleteSearch='';teamAthletePage=1;teamExistingSearch='';teamCandidateRows=queryNew('id,name');
 teamGlobalTabs={cadastro='Cadastro',responsavel='Responsável técnico',revisao='Revisão',equipe='Equipe administrativa',atletas='Atletas',historico='Histórico'};
 teamGlobalTabOrder=['cadastro','responsavel','revisao','equipe','atletas','historico'];
 function teamAuditLabel(required string event) {
@@ -29,12 +29,12 @@ function teamAdminUrl(numeric selectedTeam=0,string selectedTab='cadastro',numer
 }
 try {
  teamCreate=teamBoundary.number(URL,'novo')==1;teamId=teamBoundary.number(URL,'team');if(teamCreate&&teamId>0)throw(type='Teams.Validation',message='Abra um novo cadastro sem selecionar um Team existente.');teamTab=teamBoundary.text(URL,'tab','cadastro');if(!structKeyExists(teamGlobalTabs,teamTab))teamTab='cadastro';
- teamSearch=left(teamBoundary.text(URL,'q'),100);teamPage=max(1,teamBoundary.number(URL,'page',1));teamStatus=uCase(teamBoundary.text(URL,'status'));teamType=uCase(teamBoundary.text(URL,'type'));teamUf=uCase(teamBoundary.text(URL,'uf'));teamAthleteSearch=left(teamBoundary.text(URL,'aq'),100);teamAthletePage=max(1,teamBoundary.number(URL,'apage',1));teamExistingSearch=left(teamBoundary.text(URL,'user_busca'),100);
+ teamSearch=left(teamBoundary.text(URL,'q'),100);teamPage=max(1,teamBoundary.number(URL,'page',1));teamStatus=uCase(teamBoundary.text(URL,'status'));teamType=uCase(teamBoundary.text(URL,'type'));teamUf=uCase(teamBoundary.text(URL,'uf'));teamAthleteSearch=left(teamBoundary.text(URL,'aq'),100);teamAthletePage=max(1,teamBoundary.number(URL,'apage',1));teamExistingSearch=teamSvc.adminSearchLabel(teamBoundary.text(URL,'user_busca'));
  if(!teamReady)throw(type='Teams.Validation',message='A estrutura de Teams não está disponível.');
  // The service validates all filter enums and checks the actor again.
  teamGlobal=teamSvc.globalTeams(teamUser.id,teamSearch,teamStatus,teamType,teamUf,teamPage);teamPage=teamGlobal.page;
  if(teamId>0){teamWorkspace=teamSvc.workspace(teamUser.id,teamId,teamAthleteSearch,teamAthletePage);tt=teamWorkspace.team;tw=teamWorkspace;}
- if(teamId>0&&teamTab=='equipe')teamCandidateRows=teamSvc.adminCandidates(teamUser.id,teamId,teamExistingSearch);
+ if(len(teamExistingSearch)&&teamId>0&&teamTab=='equipe')teamCandidateRows=teamSvc.adminCandidates(teamUser.id,teamId,teamExistingSearch);
  if(CGI.request_method=='POST'){
   teamPostOperation=teamBoundary.text(FORM,'operation');teamPost();
   if(teamPostOperation=='create'){
@@ -45,6 +45,10 @@ try {
   }
   if(teamId<=0||teamBoundary.number(FORM,'team')!=teamId)throw(type='Teams.Validation',message='Selecione novamente o Team antes de registrar a alteração.');
   switch(teamPostOperation){
+   case 'search_admin':
+    if(teamTab!='equipe')throw(type='Teams.Validation',message='Abra a equipe para buscar usuários.');
+    teamExistingSearch=teamSvc.adminSearchLabel(teamBoundary.text(FORM,'user_busca'));
+    teamCandidateRows=teamSvc.adminCandidates(teamUser.id,teamId,teamBoundary.text(FORM,'user_busca'));break;
    case 'review':
     teamTab='revisao';
     if(teamBoundary.text(FORM,'decision')=='APPROVE'&&teamBoundary.text(FORM,'cref_active')!='yes')throw(type='Teams.Validation',message='Confirme a consulta do CREF ativo.');
@@ -59,7 +63,7 @@ try {
    case 'unblock_athlete':teamTab='atletas';teamSvc.unblockAthlete(teamUser.id,teamId,teamBoundary.number(FORM,'athlete'));break;
    default:throw(type='Teams.Validation',message='Operação inválida.');
   }
-  location(url=teamAdminUrl(teamId,teamTab) & '&saved=1',statuscode=303,addtoken=false);
+  if(teamPostOperation!='search_admin')location(url=teamAdminUrl(teamId,teamTab) & '&saved=1',statuscode=303,addtoken=false);
  }
  if(structKeyExists(URL,'created'))teamSuccess='Team cadastrado. Confira o CREF na aba Revisão para liberar as adesões.';
  if(structKeyExists(URL,'saved'))teamSuccess='Alteração registrada.';

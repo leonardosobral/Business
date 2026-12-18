@@ -40,6 +40,9 @@ component output=false {
         if(listFind('/teams/,/teams/index.cfm,/teams/cadastro/,/teams/cadastro/index.cfm,/teams/convites/,/teams/convites/index.cfm,/teams/mail-worker.cfm',targetPath)) {
             var allowedQuery='team,tab,q,page,saved,accepted,token,user_busca,updated,invited';
             var allowedForm='csrf,operation,team,athlete,member,invite,version,name,type,document,ownerName,technicalName,cref,crefUf,email,phone,whatsapp,city,uf,attendance,description,website,confirm,role,decision,note,evidence,cref_active,token,expected_role';
+            if(listFind('/teams/,/teams/index.cfm',targetPath) && uCase(method)=='POST'
+                && structKeyExists(arguments.form,'operation') && isSimpleValue(arguments.form.operation)
+                && arguments.form.operation=='search_admin') allowedForm='csrf,operation,team,user_busca';
             var valid=!len(pathInfo) && multipartValid && variables.policy.uniqueParameters(rawQuery) && variables.policy.uniqueParameters(rawBody) && listFind('GET,POST',uCase(method));
             for(var key in arguments.query)if(!listFindNoCase(allowedQuery,key)||!isSimpleValue(arguments.query[key]))valid=false;
             for(var key in arguments.form)if(key!='FIELDNAMES' && (!listFindNoCase(allowedForm,key)||!isSimpleValue(arguments.form[key])))valid=false;

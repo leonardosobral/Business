@@ -1,11 +1,11 @@
 <cfinclude template="includes/start.cfm">
 <cfscript>
 teamId=teamBoundary.number(URL,'team');teamTab=teamBoundary.text(URL,'tab','visao');teamSearch=left(teamBoundary.text(URL,'q'),100);teamPage=max(1,teamBoundary.number(URL,'page',1));
-teamExistingSearch=left(teamBoundary.text(URL,'user_busca'),100);teamCandidateRows=queryNew('id,name,email');teamPostOperation='';
+teamExistingSearch=teamSvc.adminSearchLabel(teamBoundary.text(URL,'user_busca'));teamCandidateRows=queryNew('id,name');teamPostOperation='';
 teamTabs={visao='Visão geral',atletas='Atletas',resultados='Resultados',divulgacao='Divulgação',equipe='Equipe administrativa',cadastro='Cadastro'};
 teamTabOrder=['visao','atletas','resultados','divulgacao','equipe','cadastro'];if(!structKeyExists(teamTabs,teamTab))teamTab='visao';
 function teamOwnerUrl(required numeric selectedTeam,string selectedTab='equipe'){
- return '/teams/?team=' & selectedTeam & '&tab=' & urlEncodedFormat(selectedTab) & '&q=' & urlEncodedFormat(teamSearch) & '&page=' & teamPage & '&user_busca=' & urlEncodedFormat(teamExistingSearch);
+ return '/teams/?team=' & selectedTeam & '&tab=' & urlEncodedFormat(selectedTab) & '&q=' & urlEncodedFormat(teamSearch) & '&page=' & teamPage & (len(teamExistingSearch)?'&user_busca=' & urlEncodedFormat(teamExistingSearch):'');
 }
 if(!structIsEmpty(teamUser)&&teamUser.is_admin){
  if(CGI.request_method!='GET'){cfheader(statuscode=403);writeOutput('As alterações globais devem ser feitas na Gestão de Teams.');abort;}
@@ -30,9 +30,13 @@ try {
   if(teamId>0){teamWorkspace=teamSvc.workspace(teamUser.id,teamId,teamSearch,teamPage);teamTitle=teamWorkspace.team.name;}
   else teamList=teamSvc.ownedTeams(teamUser.id,teamSearch,teamPage);
  }
- if(!structIsEmpty(teamWorkspace)&&teamTab=='equipe'&&len(teamWorkspace.adminPolicy.roles))teamCandidateRows=teamSvc.adminCandidates(teamUser.id,teamId,teamExistingSearch);
+ if(len(teamExistingSearch)&&!structIsEmpty(teamWorkspace)&&teamTab=='equipe'&&len(teamWorkspace.adminPolicy.roles))teamCandidateRows=teamSvc.adminCandidates(teamUser.id,teamId,teamExistingSearch);
  if(CGI.request_method=='POST'){
   switch(teamPostOperation){
+   case 'search_admin':
+    if(teamTab!='equipe'||structIsEmpty(teamWorkspace)||!len(teamWorkspace.adminPolicy.roles))throw(type='Teams.Forbidden',message='A busca requer acesso à gestão da equipe.');
+    teamExistingSearch=teamSvc.adminSearchLabel(teamBoundary.text(FORM,'user_busca'));
+    teamCandidateRows=teamSvc.adminCandidates(teamUser.id,teamId,teamBoundary.text(FORM,'user_busca'));break;
    case 'review':throw(type='Teams.Forbidden',message='A revisão é exclusiva da Gestão de Teams.');
    case 'save':teamSvc.updateTeam(teamUser.id,teamId,FORM,teamBoundary.number(FORM,'version'));break;
    case 'remove_athlete':teamSvc.removeAthlete(teamUser.id,teamId,teamBoundary.number(FORM,'athlete'));break;
@@ -44,7 +48,7 @@ try {
    case 'revoke_invite':teamTab='equipe';teamSvc.revokeInvite(teamUser.id,teamId,teamBoundary.number(FORM,'invite'));break;
    default:throw(type='Teams.Validation',message='Operação inválida.');
   }
-  location(url=teamOwnerUrl(teamId,teamTab) & (teamPostOperation=='invite_admin'?'&invited=1':'&updated=1'),statuscode=303,addtoken=false);
+  if(teamPostOperation!='search_admin')location(url=teamOwnerUrl(teamId,teamTab) & (teamPostOperation=='invite_admin'?'&invited=1':'&updated=1'),statuscode=303,addtoken=false);
  }
 }catch(Teams.Validation failed){teamError=failed.message;cfheader(statuscode=400);}
 catch(Teams.Forbidden failed){teamError=failed.message;cfheader(statuscode=403);}

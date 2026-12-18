@@ -4,7 +4,7 @@ ROOT=pathlib.Path(__file__).resolve().parents[2];WORK=ROOT/'_codex/teams/global'
 for parent in ['administracao/teams','teams','services/teams']:
  for path in (ROOT/parent).rglob('*'):
   if path.is_file():files[str(path.relative_to(ROOT))]=base64.b64encode(path.read_bytes()).decode()
-for rel in ['assets/css/mdb.min.css','assets/css/business-ui.css']:
+for rel in ['assets/css/mdb.min.css','assets/css/business-ui.css','includes/backend/business_internal_privileges.cfm','includes/estrutura/business_support_banner.cfm']:
  files[rel]=base64.b64encode((ROOT/rel).read_bytes()).decode()
 seed=(ROOT/'_codex/tests/teams/http-seed.cfm').read_text()
 REMOTE=r'''
@@ -118,6 +118,19 @@ try:
  status,body,h=request(tenant,'owner');check('tenant_owner_shared_ui',status==200 and 'team-add-user-title' in body and 'Salvar papel' in body and 'name="user_busca"' in body and '<option value="OWNER"' not in body,body);owner_csrf=token(body);previews['tenant-owner']=body
  status,body,h=request(tenant,'viewer',scenario='tenant-admin');check('tenant_admin_limited_ui',status==200 and 'team-add-user-title' in body and '<option value="ADMIN"' not in body and '<option value="OWNER"' not in body and 'Salvar papel' not in body and 'Remover acesso' not in body,body);admin_csrf=token(body);previews['tenant-admin']=body
  status,body,h=request(tenant,'viewer');check('tenant_viewer_readonly',status==200 and 'team-add-user-title' not in body and 'Salvar papel' not in body and 'name="user_busca"' not in body and 'Enviar convite' not in body,body);previews['tenant-viewer']=body
+ for route,who,csrf in [(path,'global',existing_csrf),('teams/','owner',owner_csrf)]:
+  route+='?team=10001&tab=equipe'
+  lookup={'operation':'search_admin','team':10001,'csrf':csrf,'user_busca':actors['other']}
+  status,body,h=request(route,who,lookup)
+  options=re.search(r'<select name="member" required>(.*?)</select>',html.unescape(body),re.S)
+  check(who+'_private_lookup',status==200 and options and '@' not in options[1] and ('value="'+str(actors['other'])+'"') in options[1] and 'name="operation" value="search_admin"' in body,body)
+  if who=='owner':
+   row_contacts=re.findall(r'<div class="teams-admin-person">(.*?)</div>',html.unescape(body),re.S)
+   check('tenant_member_privacy',row_contacts and all('ID ' in row and '@' not in row for row in row_contacts),body)
+  status,body,h=request(route,who,{**lookup,'user_busca':'sensitive-fixture@example.invalid'})
+  check(who+'_private_email',status==200 and 'sensitive-fixture' not in html.unescape(body+h) and 'Nenhum usuário ativo' in body,body)
+  status,body,h=request(route,who,{**lookup,'csrf':'invalid'})
+  check(who+'_lookup_csrf',status==403 and '<select name="member"' not in body,body)
  owner_add={'operation':'add_existing_admin','team':10001,'member':actors['other'],'role':'ADMIN','csrf':owner_csrf}
  status,body,h=request(tenant,'owner',owner_add);check('tenant_owner_add_prg',status==303 and 'updated=1' in h and 'user_busca='+str(actors['other']) in h,body)
  status,body,h=request(tenant,'owner',{**owner_add,'role':'OWNER'});check('tenant_owner_cannot_grant_owner',status==403,body)

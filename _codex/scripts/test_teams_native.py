@@ -8,6 +8,8 @@ remote=remote.replace("raw[-5000:]","raw if mode=='render' else raw[-5000:]")
 remote=remote.replace('user_acquisition_','teams_').replace('business-user-acquisition-test-','rr-teams-test-').replace('USER_ACQUISITION_','TEAMS_')
 remote=remote.replace("body=body.replace('new services.UserAcquisitionMetrics','new _codex.'+name+'.services.UserAcquisitionMetrics')", "body=body.replace('new services.teams.Service','new _codex.'+name+'.services.teams.Service').replace('new services.teams.Mailer','new _codex.'+name+'.services.teams.Mailer').replace('new services.teams.EmailTransport','new _codex.'+name+'.services.teams.EmailTransport').replace('__TEAMS_COMPONENT__','_codex.'+name+'.services.teams.Service').replace('__PROTOCOL__','_codex.'+name+'.tests.Protocol').replace('__FAKE_ACCOUNTS__','_codex.'+name+'.tests.FakeAccounts').replace('__ACCOUNT_BOUNDARY__','_codex.'+name+'.services.accountDelegation.RequestBoundary').replace('__FAKE_SENDER__','_codex.'+name+'.tests.FakeSender')")
 payload={'mode':mode}
+for rel in ['includes/backend/business_internal_privileges.cfm','includes/estrutura/business_support_banner.cfm']:
+ payload[rel]=(ROOT/rel).read_text()
 payload['services/accountDelegation/RequestBoundary.cfc']=(ROOT/'services/accountDelegation/RequestBoundary.cfc').read_text()
 payload['services/TransactionalMail.cfc']=(ROOT/'services/TransactionalMail.cfc').read_text()
 payload['tests/Protocol.cfc']=(ROOT.parent/'RoadRunners/services/ComparadorIdentityProtocol.cfc').read_text()

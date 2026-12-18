@@ -217,16 +217,34 @@ component output=false {
         var acquisition=first(q("WITH acquired AS (SELECT f.user_id,f.created_at,u.fonte_lead FROM {s}.funnel f JOIN public.tb_usuarios u ON u.id=f.user_id WHERE f.team_id=:team AND f.event='JOIN' AND NOT EXISTS(SELECT 1 FROM {s}.funnel older WHERE older.user_id=f.user_id AND older.event='JOIN' AND older.id_event<f.id_event)) SELECT count(*) FILTER(WHERE fonte_lead='rr_teams') new_users,count(*) FILTER(WHERE fonte_lead IS DISTINCT FROM 'rr_teams') existing_users,count(*) FILTER(WHERE acquired.created_at<=CURRENT_TIMESTAMP-interval '30 days') retention_eligible,count(*) FILTER(WHERE acquired.created_at<=CURRENT_TIMESTAMP-interval '30 days' AND EXISTS(SELECT 1 FROM {s}.funnel ret WHERE ret.user_id=acquired.user_id AND ret.team_id=:team AND ret.event='RETURN' AND ret.created_at>=acquired.created_at+interval '30 days')) retained_users FROM acquired",{team=access.id_team}));
         structAppend(stats,acquisition,true);
         return {team=access,role=access.role,adminPolicy=adminPolicy(access.role),athletes=athletes,results=results,stats=stats,
-            admins=q('SELECT a.user_id,u.name,u.email,a.role FROM {s}.admin a JOIN public.tb_usuarios u ON u.id=a.user_id WHERE team_id=:team ORDER BY a.role,u.name',{team=access.id_team}),
+            admins=q("SELECT a.user_id,CASE WHEN strpos(u.name,'@')>0 THEN 'Usuário' ELSE u.name END AS name,a.role"
+                & (access.role=='GLOBAL'?',u.email':'')
+                & " FROM {s}.admin a JOIN public.tb_usuarios u ON u.id=a.user_id WHERE team_id=:team ORDER BY a.role,name,a.user_id",{team=access.id_team}),
             invites=q('SELECT id_invite,email,role,expires_at,accepted_at,revoked_at FROM {s}.admin_invite WHERE team_id=:team ORDER BY id_invite DESC LIMIT 30',{team=access.id_team}),
             exclusions=q('SELECT e.user_id,u.name FROM {s}.exclusion e JOIN public.tb_usuarios u ON u.id=e.user_id WHERE team_id=:team ORDER BY e.created_at DESC LIMIT 50',{team=access.id_team}),
             audit=q('SELECT event,created_at,detail FROM {s}.audit WHERE team_id=:team ORDER BY id_audit DESC LIMIT 30',{team=access.id_team})};
     }
+    // Only names and IDs can be retained in links and form values.
+    public string function adminSearchLabel(required string term) {
+        return find('@',term)||len(term)>100?'':trim(term);
+    }
     public query function adminCandidates(required any userId,required any teamId,string search='') {
         var access=authority(userId,teamId,true);
-        var term=left(trim(search),100);var idSearch=reFind('^[1-9][0-9]{0,14}$',term)>0;
-        if(len(term)<2&&!idSearch)return queryNew('id,name,email');
-        return q("SELECT u.id,u.name,u.email FROM public.tb_usuarios u WHERE NOT EXISTS(SELECT 1 FROM public.tb_usuarios_gestao g WHERE g.id_usuario=u.id AND (NOT coalesce(g.ativo,true) OR coalesce(g.excluido,false))) AND NOT EXISTS(SELECT 1 FROM {s}.admin a WHERE a.team_id=:team AND a.user_id=u.id) AND (u.id=:subjectId OR u.name ILIKE :term OR u.email ILIKE :term) ORDER BY CASE WHEN u.id=:subjectId THEN 0 ELSE 1 END,lower(u.name),u.id LIMIT 25",{team=access.id_team,subjectId=idSearch?val(term):0,term='%' & term & '%'});
+        var term=trim(search);var params={team=access.id_team};var predicate='';
+        if(reFind('^[1-9][0-9]{0,14}$',term)){
+            predicate='u.id=:subjectId';params.subjectId=val(term);
+        }else if(find('@',term)){
+            if(len(term)>254||!isValid('email',term))return queryNew('id,name');
+            predicate='lower(btrim(u.email))=lower(:term)';params.term=term;
+        }else{
+            if(len(term)<2||len(term)>100)return queryNew('id,name');
+            predicate="strpos(u.name,'@')=0 AND strpos(lower(u.name),lower(:term))>0";params.term=term;
+        }
+        return q("SELECT u.id,CASE WHEN strpos(u.name,'@')>0 THEN 'Usuário' ELSE u.name END AS name
+            FROM public.tb_usuarios u WHERE " & predicate & "
+            AND NOT EXISTS(SELECT 1 FROM public.tb_usuarios_gestao g WHERE g.id_usuario=u.id AND (NOT coalesce(g.ativo,true) OR coalesce(g.excluido,false)))
+            AND NOT EXISTS(SELECT 1 FROM {s}.admin a WHERE a.team_id=:team AND a.user_id=u.id)
+            ORDER BY lower(u.name),u.id LIMIT 25",params);
     }
     public void function addExistingAdmin(required any userId,required any teamId,required any memberId,required string role) {
         var user=actor(userId);var id=ident(teamId);var member=ident(memberId);var selected=uCase(trim(role));
