@@ -70,3 +70,25 @@
     .contributor-action[open] summary{float:none;margin:0 0 12px}
     .contributor-title img{width:26px;height:26px}
 }
+
+/* Revogação individual no detalhe da concessão permanente. */
+.verified-revoke,.verified-revoke-history,.verified-protection{margin:0 0 18px;overflow-wrap:anywhere}
+.verified-revoke summary{list-style:none;cursor:pointer}
+.verified-revoke summary::-webkit-details-marker{display:none}
+.verified-revoke[open] summary span:first-child,.verified-revoke:not([open]) summary span:last-child{display:none}
+.verified-revoke[open]{padding:18px;border:1px solid var(--business-ui-border-strong);border-radius:8px;background:var(--business-field)}
+.verified-revoke[open] summary{float:right;margin:0 0 10px 14px;color:var(--business-muted);border-color:var(--business-ui-border-strong)}
+.verified-revoke form{max-width:680px}
+.verified-revoke h3{font-size:1.1rem;font-weight:700}
+.verified-revoke p,.verified-revoke-history,.verified-protection{font-size:.9rem}
+.verified-revoke textarea{resize:vertical}
+.verified-page .verified-revoke-confirm{display:flex;align-items:flex-start;gap:10px;margin:16px 0}
+.verified-revoke-confirm input{margin-top:3px;accent-color:var(--business-accent)}
+.verified-protection{background:var(--business-ui-surface);padding:12px 16px;border-left:3px solid var(--business-accent);border-radius:4px}
+.verified-revoke-history summary{cursor:pointer;font-weight:650}
+@media(max-width:767px){
+    .verified-revoke,.verified-revoke-history,.verified-protection{margin-top:16px}
+    .verified-revoke[open]{padding:14px}
+    .verified-revoke[open] summary{float:none;margin:0 0 14px}
+    .verified-revoke button{width:100%}
+}

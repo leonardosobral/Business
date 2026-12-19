@@ -95,7 +95,11 @@ component output=false {
         var search=left(trim(arguments.filters.search ?: ""),120);
         var page=max(1,int(val(arguments.filters.page ?: 1)));
         var classification=ready ? "LEFT JOIN LATERAL (SELECT category,reason,revision FROM rr_verified.admin_classifications WHERE profile_id=pg.id_pagina ORDER BY revision DESC LIMIT 1) cl ON true" : "LEFT JOIN LATERAL (SELECT 'nao_informado'::text AS category,''::text AS reason,0::bigint AS revision) cl ON true";
-        var base=sourceSql() & ", latest_purchase AS (
+        var base=sourceSql() & ", revocations AS (
+            SELECT id_pagina_alvo AS profile_id,max(data_criacao) AS revoked_on
+            FROM public.tb_usuarios_gestao_auditoria
+            WHERE acao='atleta_verificado_revogar' AND id_pagina_alvo IS NOT NULL GROUP BY id_pagina_alvo
+        ), latest_purchase AS (
             SELECT DISTINCT ON (profile_id) profile_id,paid_at,amount_cents,buyer_name,starts_at,
                    count(*) OVER (PARTITION BY profile_id) AS sales,
                    CASE WHEN revoked_at IS NULL THEN ends_at END AS valid_until
@@ -104,7 +108,8 @@ component output=false {
             SELECT pg.id_pagina AS profile_id,coalesce(nullif(pg.nome,''),u.name,'Perfil sem nome') AS name,
                    coalesce(pg.tag,'') AS tag,coalesce(u.email,'') AS email,coalesce(u.id,0) AS user_id,
                    coalesce(u.is_admin,false) AS is_admin,coalesce(u.is_dev,false) AS is_dev,coalesce(u.is_partner,false) AS is_partner,
-                   st.active,st.permanent,st.status,
+                   st.active,st.permanent,st.status,rv.revoked_on,
+                   coalesce(to_char(rv.revoked_on,'DD/MM/YYYY HH24:MI'),'') AS revoked_label,
                    coalesce(lp.sales,0) AS direct_sales,lp.paid_at AS direct_order_sort,
                    coalesce(to_char(lp.paid_at AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI'),'') AS direct_last_paid_at,
                    coalesce(lp.amount_cents,0) AS direct_last_amount_cents,coalesce(lp.buyer_name,'') AS direct_last_buyer,
@@ -128,7 +133,9 @@ component output=false {
                    EXISTS (SELECT 1 FROM confirmed_registrations x WHERE x.profile_id=pg.id_pagina AND x.cancellation_note) AS registration_alert,
                    EXISTS (SELECT 1 FROM confirmed_registrations x WHERE x.profile_id=pg.id_pagina AND NOT EXISTS (
                      SELECT 1 FROM rr_verified.challenge_orders co WHERE co.profile_id=x.profile_id AND (co.product_code=x.product_code OR x.product_code='todosantodiavip' AND co.product_code='todosantodiaupg'))) AS registration_review
-              FROM candidates c JOIN public.tb_paginas pg ON pg.id_pagina=c.profile_id
+              FROM (SELECT profile_id FROM candidates UNION SELECT profile_id FROM revocations) c
+              JOIN public.tb_paginas pg ON pg.id_pagina=c.profile_id
+              LEFT JOIN revocations rv ON rv.profile_id=c.profile_id
               CROSS JOIN LATERAL rr_verified.profile_status(pg.id_pagina) st
               LEFT JOIN LATERAL (SELECT usr.id,usr.name,usr.email,usr.is_admin,usr.is_dev,usr.is_partner
                 FROM public.tb_paginas_usuarios pu JOIN public.tb_usuarios usr ON usr.id=pu.id_usuario
@@ -145,6 +152,7 @@ component output=false {
                 FROM profile_data) ";
         if(status=="active")where&=" AND active ";
         else if(status=="inactive")where&=" AND NOT active ";
+        else if(status=="revoked")where&=" AND NOT active AND revoked_on IS NOT NULL ";
         else if(status=="unclassified")where&=" AND needs_classification ";
         else if(status=="reconcile")where&=" AND reconciliation_pending ";
         else if(status=="divergent")where&=" AND vip_review ";
@@ -177,7 +185,7 @@ component output=false {
         }
         if(arrayLen(rules))where&=" AND (" & arrayToList(rules,(arguments.filters.logic ?: "any")=="all" ? " AND " : " OR ") & ")";
         params.page={value=page,cfsqltype="cf_sql_integer"};
-        var orderBy=(origin=="direct_buyer" ? "direct_order_sort DESC NULLS LAST," : "") & "upper(name),profile_id";
+        var orderBy=(status=="revoked" ? "revoked_on DESC," : "") & (origin=="direct_buyer" ? "direct_order_sort DESC NULLS LAST," : "") & "upper(name),profile_id";
         var result=queryExecute(base & ", filtered AS MATERIALIZED (SELECT * FROM profiles" & where & "),
             summary AS (SELECT count(*) FILTER(WHERE active) AS active,count(*) FILTER(WHERE permanent) AS permanent,
                 (SELECT count(DISTINCT user_id) FROM direct_orders WHERE direct_sale) AS direct_buyers,

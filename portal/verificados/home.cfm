@@ -1,7 +1,7 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfif NOT structKeyExists(VARIABLES,"verifiedContributors") OR NOT VARIABLES.requireAdminAllowed><cfheader statuscode="403"/><cfabort/></cfif>
 <link rel="stylesheet" href="/assets/css/business-ui.css"/>
-<link rel="stylesheet" href="/portal/verificados/verified.css?v=colaboradores-1"/>
+<link rel="stylesheet" href="/portal/verificados/verified.css?v=revogacao-1"/>
 <section class="business-page verified-page" aria-labelledby="verified-title">
     <nav class="verified-tabs badge-sections" aria-label="Gerenciar selos">
         <a href="/portal/verificados/" <cfif NOT verifiedContributors>aria-current="page"</cfif>>Atletas Verificados</a>
@@ -39,8 +39,10 @@
         <a class="business-kpi verified-kpi-attention" href="#encodeForHTMLAttribute(verifiedUrl({filter_evidence='',filter_status='unclassified',filter_origin='',pagina=1,user_busca=''}))#"><small>Motivo a classificar</small><strong>#verifiedData.totals.unclassified#</strong></a>
     </div>
     <nav class="verified-tabs" aria-label="Situação do selo">
-        <cfloop array="#[{key='active',label='Ativos'},{key='unclassified',label='A classificar'},{key='divergent',label='Divergências VIP (' & verifiedData.totals.divergent & ')'},{key='reconcile',label='Conferir VIP'},{key='inactive',label='Inativos'},{key='all',label='Todos / histórico'}]#" index="tabItem">
-            <a <cfif verifiedFilters.status EQ tabItem.key>aria-current="page"</cfif> href="#encodeForHTMLAttribute(verifiedUrl({filter_status=tabItem.key,filter_evidence='',pagina=1,page_id=''}))#">#tabItem.label#</a>
+        <cfloop array="#[{key='active',label='Ativos'},{key='unclassified',label='A classificar'},{key='divergent',label='Divergências VIP (' & verifiedData.totals.divergent & ')'},{key='reconcile',label='Conferir VIP'},{key='inactive',label='Inativos'},{key='revoked',label='Revogados'},{key='all',label='Todos / histórico'}]#" index="tabItem">
+            <cfset tabFilters={filter_status=tabItem.key,filter_evidence='',pagina=1,page_id=''}/>
+            <cfif tabItem.key EQ "revoked"><cfset tabFilters.filter_origin=""/></cfif>
+            <a <cfif verifiedFilters.status EQ tabItem.key>aria-current="page"</cfif> href="#encodeForHTMLAttribute(verifiedUrl(tabFilters))#">#tabItem.label#</a>
         </cfloop>
     </nav>
     <cfif verifiedFilters.status EQ 'unclassified'>
@@ -79,7 +81,9 @@
     </form>
     <cfif structKeyExists(verifiedDetail,"profile")>
         <cfset selectedProfile=verifiedDetail.profile/>
+        <cfset revocation=verifiedDetail.revocation/>
         <article class="business-panel verified-detail" id="detalhes" aria-labelledby="verified-detail-title">
+            <cfif verifiedRevoked><div class="alert alert-success" role="status">Selo de Atleta Verificado revogado. A alteração foi registrada no histórico do perfil.</div></cfif>
             <div class="verified-detail-heading"><div><p class="verified-eyebrow">ORIGENS DO SELO · PERFIL #selectedProfile.profile_id#</p><h2 id="verified-detail-title">#encodeForHTML(selectedProfile.name)#</h2>
                 <p><cfif selectedProfile.permanent><span class="verified-pill">Sem vencimento</span><cfelseif selectedProfile.active><span class="verified-pill">Ativo até #selectedProfile.valid_until#</span><cfelse><span class="verified-pill is-muted">Selo inativo</span></cfif> <a href="#encodeForHTMLAttribute(verifiedProfileUrl(selectedProfile))#" target="_blank" rel="noopener">Abrir perfil ↗</a></p></div>
                 <div class="d-flex flex-wrap gap-2">
@@ -87,6 +91,36 @@
                     <a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl())#">Fechar detalhes</a>
                 </div></div>
             <cfif arrayLen(verifiedDetail.vipReview)><div class="alert alert-warning"><strong>Revisão VIP pendente</strong><p>#encodeForHTML(verifiedReviewReasons[verifiedDetail.vipReview[1].reason_code] ?: 'Divergência financeira a revisar')#.</p><p>Este perfil ficou fora da conciliação. O selo anterior foi preservado.</p></div></cfif>
+            <cfif revocation.eligible>
+                <details class="verified-revoke">
+                    <summary class="btn btn-sm btn-outline-danger"><span>Revogar selo</span><span>Cancelar</span></summary>
+                    <form method="post" action="#encodeForHTMLAttribute(verifiedUrl({page_id=selectedProfile.profile_id}))#">
+                        <input type="hidden" name="verified_action" value="revoke_permanent"/>
+                        <input type="hidden" name="verified_csrf" value="#encodeForHTMLAttribute(verifiedCsrf)#"/>
+                        <input type="hidden" name="profile_id" value="#selectedProfile.profile_id#"/>
+                        <input type="hidden" name="revoke_token" value="#encodeForHTMLAttribute(revocation.signature)#"/>
+                        <h3>Revogar o selo de #encodeForHTML(selectedProfile.name)#?</h3>
+                        <p>O perfil perderá a verificação permanente e os benefícios vinculados a ela. Os demais selos serão mantidos.</p>
+                        <label for="verified-revoke-reason">Motivo da revogação</label>
+                        <textarea id="verified-revoke-reason" class="form-control" name="reason" rows="3" minlength="5" maxlength="1000" required aria-describedby="verified-revoke-hint"></textarea>
+                        <small id="verified-revoke-hint" class="verified-email">Use de 5 a 1.000 caracteres. O motivo e seu nome ficarão no histórico administrativo.</small>
+                        <label class="verified-revoke-confirm"><input type="checkbox" name="confirm_revoke" value="1" required/>
+                            <span>Confirmo a revogação para o perfil #selectedProfile.profile_id#<cfif len(selectedProfile.tag)> (@#encodeForHTML(selectedProfile.tag)#)</cfif>.</span>
+                        </label>
+                        <button type="submit" class="btn btn-danger btn-sm">Confirmar revogação</button>
+                    </form>
+                </details>
+            <cfelseif selectedProfile.active>
+                <p class="verified-protection"><strong>Revogação bloqueada.</strong> #encodeForHTML(revocation.blocked)#</p>
+            </cfif>
+            <cfif arrayLen(revocation.history)>
+                <details class="verified-revoke-history" <cfif NOT selectedProfile.active>open</cfif>>
+                    <summary>Histórico de revogações (#arrayLen(revocation.history)#)</summary>
+                    <ol class="verified-audit"><cfloop array="#revocation.history#" index="entry">
+                        <li><strong>#encodeForHTML(entry.actor)#</strong> · #encodeForHTML(entry.recorded_at)#<p>#encodeForHTML(entry.reason)#</p></li>
+                    </cfloop></ol>
+                </details>
+            </cfif>
             <div class="verified-source-grid">
                 <cfloop array="#verifiedDetail.sources#" index="sourceItem">
                     <section class="verified-source"><h3>#encodeForHTML(verifiedOrigins[sourceItem.kind])#</h3>
@@ -96,7 +130,7 @@
                         <cfelse><dl><cfif sourceItem.kind EQ 'annual' AND len(sourceItem.buyer_name)><dt>Comprador</dt><dd>#encodeForHTML(sourceItem.buyer_name)#</dd></cfif><dt>Pagamento</dt><dd>#encodeForHTML(len(sourceItem.paid_at) ? sourceItem.paid_at : 'Ainda não confirmado')#</dd><dt>Valor</dt><dd>R$ #replace(numberFormat(sourceItem.amount_cents/100,'0.00'),'.',',')#</dd><cfif sourceItem.kind EQ 'annual' AND len(sourceItem.starts_at)><dt>Início da vigência</dt><dd>#encodeForHTML(sourceItem.starts_at)#</dd></cfif><dt>Válido até</dt><dd>#encodeForHTML(len(sourceItem.ends_at) ? sourceItem.ends_at : 'Ainda não concedida')#</dd><dt>Pedido</dt><dd class="verified-order">#encodeForHTML(len(sourceItem.order_id) ? sourceItem.order_id : 'Ainda não criado')#</dd></dl><cfif sourceItem.source_state EQ 'refunded'><p class="text-muted small">Este pagamento foi estornado e não mantém o selo ativo.</p></cfif></cfif>
                     </section>
                 </cfloop>
-                <cfif NOT arrayLen(verifiedDetail.sources)><p class="text-muted">Não há concessão ou compra de selo registrada para este perfil.</p></cfif>
+                <cfif NOT arrayLen(verifiedDetail.sources) AND NOT arrayLen(revocation.history)><p class="text-muted">Não há concessão ou compra de selo registrada para este perfil.</p></cfif>
             </div>
             <cfif arrayLen(verifiedDetail.registrations)>
                 <section class="verified-classification" aria-label="Vínculos confirmados no cadastro"><h3>Vínculos Todo Santo Dia</h3>
@@ -151,6 +185,10 @@
                 <cfif len(rowContext.profile.instagram)><small class="verified-email">Instagram público: #encodeForHTML(rowContext.profile.instagram)#</small></cfif>
             </td>
             <td><div class="verified-origin-list">
+                <cfif NOT profileItem.active AND len(profileItem.revoked_label)>
+                    <span class="verified-pill is-muted">Concessão revogada</span>
+                    <small class="text-muted">#encodeForHTML(profileItem.revoked_label)#</small>
+                </cfif>
                 <cfif profileItem.direct_sales GT 0>
                     <div class="verified-direct-purchase">
                         <strong>Atleta Verificado · compra direta</strong>
