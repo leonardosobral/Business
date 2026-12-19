@@ -1,11 +1,18 @@
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfif NOT isDefined("verifiedData")><cfheader statuscode="403"/><cfabort/></cfif>
+<cfif NOT structKeyExists(VARIABLES,"verifiedContributors") OR NOT VARIABLES.requireAdminAllowed><cfheader statuscode="403"/><cfabort/></cfif>
+<link rel="stylesheet" href="/assets/css/business-ui.css"/>
+<link rel="stylesheet" href="/portal/verificados/verified.css?v=colaboradores-1"/>
+<section class="business-page verified-page" aria-labelledby="verified-title">
+    <nav class="verified-tabs badge-sections" aria-label="Gerenciar selos">
+        <a href="/portal/verificados/" <cfif NOT verifiedContributors>aria-current="page"</cfif>>Atletas Verificados</a>
+        <a href="/portal/verificados/?aba=colaboradores" <cfif verifiedContributors>aria-current="page"</cfif>>Atletas Colaboradores</a>
+    </nav>
+<cfif verifiedContributors>
+    <cfinclude template="colaboradores.cfm"/>
+<cfelse>
 <cfset verifiedSelectionCategories=verifiedService.selectionCategories()/>
 <cfoutput>
-<link rel="stylesheet" href="/assets/css/business-ui.css"/>
-<link rel="stylesheet" href="/portal/verificados/verified.css?v=20261126-vendas"/>
-<script src="/portal/verificados/verified.js?v=20261124" defer></script>
-<section class="business-page verified-page" aria-labelledby="verified-title">
+    <script src="/portal/verificados/verified.js?v=20261124" defer></script>
     <header class="verified-heading">
         <div><p class="verified-eyebrow">PORTAL · ROAD RUNNERS</p><h1 id="verified-title">Selos verificados</h1><p class="text-muted">Veja por que cada pessoa tem o selo, até quando ele vale e o histórico de cada origem.</p></div>
         <div class="d-flex align-items-center flex-wrap gap-2"><a class="btn btn-outline-secondary btn-sm" href="/portal/audiencia/?dias=7&amp;pagina=verified##audience-acquisition">Ver audiência da oferta</a><span class="verified-readonly">Classificar um motivo não altera o selo</span></div>
@@ -75,7 +82,10 @@
         <article class="business-panel verified-detail" id="detalhes" aria-labelledby="verified-detail-title">
             <div class="verified-detail-heading"><div><p class="verified-eyebrow">ORIGENS DO SELO · PERFIL #selectedProfile.profile_id#</p><h2 id="verified-detail-title">#encodeForHTML(selectedProfile.name)#</h2>
                 <p><cfif selectedProfile.permanent><span class="verified-pill">Sem vencimento</span><cfelseif selectedProfile.active><span class="verified-pill">Ativo até #selectedProfile.valid_until#</span><cfelse><span class="verified-pill is-muted">Selo inativo</span></cfif> <a href="#encodeForHTMLAttribute(verifiedProfileUrl(selectedProfile))#" target="_blank" rel="noopener">Abrir perfil ↗</a></p></div>
-                <a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl())#">Fechar detalhes</a></div>
+                <div class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-warning" href="/portal/verificados/?aba=colaboradores&amp;user_busca=#selectedProfile.profile_id#">Gerenciar selo de colaborador</a>
+                    <a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl())#">Fechar detalhes</a>
+                </div></div>
             <cfif arrayLen(verifiedDetail.vipReview)><div class="alert alert-warning"><strong>Revisão VIP pendente</strong><p>#encodeForHTML(verifiedReviewReasons[verifiedDetail.vipReview[1].reason_code] ?: 'Divergência financeira a revisar')#.</p><p>Este perfil ficou fora da conciliação. O selo anterior foi preservado.</p></div></cfif>
             <div class="verified-source-grid">
                 <cfloop array="#verifiedDetail.sources#" index="sourceItem">
@@ -174,5 +184,6 @@
     <a id="verified-bulk-jump" class="verified-bulk-jump" href="##verified-bulk-form" hidden>Voltar à classificação do lote ↑</a>
     <nav class="verified-pagination" aria-label="Páginas da lista"><span>Página #verifiedData.page# de #verifiedData.pages#</span><div><cfif verifiedData.page GT 1><a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl({pagina=verifiedData.page-1}))#">Anterior</a></cfif><cfif verifiedData.page LT verifiedData.pages><a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl({pagina=verifiedData.page+1}))#">Próxima</a></cfif></div></nav>
     <p class="text-muted small">VIP/upgrade confirmado no cadastro identifica o vínculo e sai da fila de motivos desconhecidos. Pagamento e validade dependem da conciliação financeira. Estornos ficam no histórico. Datas de pagamento no horário de Brasília.</p>
-</section>
 </cfoutput>
+</cfif>
+</section>

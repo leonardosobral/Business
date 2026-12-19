@@ -5,6 +5,60 @@
 </cfif>
 <cfinclude template="../../includes/backend/require_real_platform_context.cfm"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
+<cfset verifiedContributors=(URL.aba ?: "") EQ "colaboradores"/>
+<cflock scope="session" type="exclusive" timeout="5">
+    <cfif NOT structKeyExists(SESSION,"verifiedAdminCsrfSeed")><cfset SESSION.verifiedAdminCsrfSeed=generateSecretKey("AES",256)/></cfif>
+    <cfset verifiedCsrf=hmac(qPerfil.id & (verifiedContributors ? ":atleta-colaborador" : ":verified-origins"),SESSION.verifiedAdminCsrfSeed,"HmacSHA256")/>
+</cflock>
+<cfscript>
+function verifiedProfileUrl(required struct profile) {
+    return len(arguments.profile.tag) ? "https://roadrunners.run/atleta/" & urlEncodedFormat(arguments.profile.tag) & "/" : "https://roadrunners.run/atleta/?id=" & arguments.profile.profile_id;
+}
+</cfscript>
+<cfif verifiedContributors>
+    <cfset contributorService=new services.ContributorAdmin()/>
+    <cfset contributorSearch=left(trim(URL.user_busca ?: ""),120)/>
+    <cfset contributorPage=reFind("^[1-9][0-9]{0,5}$",URL.pagina ?: "") ? int(URL.pagina) : 1/>
+    <cfset contributorUrl="/portal/verificados/?aba=colaboradores&user_busca=" & urlEncodedFormat(contributorSearch) & "&pagina="/>
+    <cfset contributorError=""/>
+    <cfset contributorNotice=""/>
+    <cfif CGI.request_method EQ "POST">
+        <cfset contributorAction=FORM.contributor_action ?: ""/>
+        <cfif compare(FORM.verified_csrf ?: "",verifiedCsrf) NEQ 0>
+            <cfset contributorError="Sua sessão mudou. Atualize a página e tente novamente."/><cfheader statuscode="403"/>
+        <cfelseif NOT listFind("conceder,revogar",contributorAction)
+            OR NOT reFind("^[1-9][0-9]{0,8}$",FORM.profile_id ?: "")
+            OR NOT reFind("^[1-9][0-9]{0,8}$",FORM.user_id ?: "")
+            OR NOT reFind("^[0-9]{1,9}$",FORM.badge_id ?: "")
+            OR NOT reFind("^[0-9]{1,18}$",FORM.revision ?: "")>
+            <cfset contributorError="Ação ou perfil inválido. Confira os dados e tente novamente."/><cfheader statuscode="400"/>
+        <cfelse>
+            <cftry>
+                <cfset contributorName=contributorService.change(contributorAction,FORM.profile_id,FORM.user_id,FORM.badge_id,FORM.revision,qPerfil.id,trim(FORM.note ?: ""))/>
+                <cflock scope="session" type="exclusive" timeout="5">
+                    <cfset SESSION.contributorNotice=contributorName & (contributorAction EQ "conceder" ? " recebeu o selo Atleta Colaborador." : " teve o selo Atleta Colaborador removido.")/>
+                </cflock>
+                <cflocation addtoken="false" statuscode="303" url="#contributorUrl & contributorPage#"/>
+                <cfcatch type="ContributorAdmin.Invalid">
+                    <cfset contributorError=cfcatch.message/><cfheader statuscode="400"/>
+                </cfcatch>
+                <cfcatch type="ContributorAdmin.Conflict">
+                    <cfset contributorError=cfcatch.message/><cfheader statuscode="409"/>
+                </cfcatch>
+                <cfcatch type="database">
+                    <cflog type="error" file="application" text="Falha ao alterar o selo Atleta Colaborador do perfil #FORM.profile_id# (SQLSTATE #cfcatch.sqlState ?: 'n/a'#)."/>
+                    <cfset contributorError="Não foi possível registrar a alteração. Confira o estado do selo e tente novamente."/><cfheader statuscode="500"/>
+                </cfcatch>
+            </cftry>
+        </cfif>
+    <cfelse>
+        <cflock scope="session" type="exclusive" timeout="5">
+            <cfset contributorNotice=SESSION.contributorNotice ?: ""/>
+            <cfset structDelete(SESSION,"contributorNotice")/>
+        </cflock>
+    </cfif>
+    <cfset contributorData=contributorService.overview(contributorSearch,contributorPage)/>
+<cfelse>
 <cfscript>
 verifiedService=new services.VerifiedAdmin();
 verifiedCategories=verifiedService.categories();
@@ -32,14 +86,7 @@ function verifiedUrl(struct changes={}) {
     for(var key in values)if(len(values[key] & ""))arrayAppend(parts,urlEncodedFormat(key)&"="&urlEncodedFormat(values[key] & ""));
     return "/portal/verificados/?" & arrayToList(parts,"&");
 }
-function verifiedProfileUrl(required struct profile) {
-    return len(arguments.profile.tag) ? "https://roadrunners.run/atleta/" & urlEncodedFormat(arguments.profile.tag) & "/" : "https://roadrunners.run/atleta/?id=" & arguments.profile.profile_id;
-}
 </cfscript>
-<cflock scope="session" type="exclusive" timeout="5">
-    <cfif NOT structKeyExists(SESSION,"verifiedAdminCsrfSeed")><cfset SESSION.verifiedAdminCsrfSeed=generateSecretKey("AES",256)/></cfif>
-    <cfset verifiedCsrf=hmac(qPerfil.id & ":verified-origins",SESSION.verifiedAdminCsrfSeed,"HmacSHA256")/>
-</cflock>
 <cfif CGI.request_method EQ "POST">
     <cfif NOT listFind("classify,quick",FORM.verified_action ?: "")>
         <cfset verifiedError="Esta tela agora registra os motivos dos selos. Ativação e validade seguem as concessões e os pagamentos de cada perfil."/>
@@ -83,3 +130,4 @@ function verifiedProfileUrl(required struct profile) {
     FROM desafios des LEFT JOIN desafios_produtos dp ON dp.codigo_produto=des.produto
     WHERE trim(coalesce(des.produto,''))<>'' GROUP BY des.desafio,des.produto ORDER BY des.desafio,nome_produto
 </cfquery>
+</cfif>

@@ -47,3 +47,26 @@
     .verified-sales-summary { padding: 16px; }
     .verified-sales-totals { flex: 1 1 100%; }
 }
+
+/* Navegação dos selos e confirmação por atleta. */
+.verified-page .badge-sections{gap:clamp(12px,3vw,32px);font-weight:650;overflow:visible}
+.verified-page .badge-sections a{display:flex;align-items:center;white-space:normal}
+.contributor-title{display:flex;align-items:center;gap:10px}
+.contributor-list{padding:20px}
+.contributor-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(180px,1fr) minmax(175px,auto);gap:12px;align-items:center;padding:16px 0;border-top:1px solid var(--business-ui-border);overflow-wrap:anywhere}
+.contributor-row:last-child{padding-bottom:0}
+.contributor-action{text-align:right}
+.contributor-action summary{list-style:none;cursor:pointer}
+.contributor-action summary::-webkit-details-marker{display:none}
+.contributor-action[open] summary span:first-child,.contributor-action:not([open]) summary span:nth-child(2){display:none}
+.contributor-action[open]{grid-column:1/-1;text-align:left;padding:16px;background:var(--business-field);border:1px solid var(--business-ui-border);border-radius:8px}
+.contributor-action[open] summary{float:right;margin:0 0 10px 12px}
+.contributor-action textarea{clear:both;resize:vertical}
+@media(max-width:767px){
+    .verified-page .badge-sections{font-size:.85rem}
+    .contributor-list{padding:16px}
+    .contributor-row{grid-template-columns:minmax(0,1fr);gap:8px}
+    .contributor-action{text-align:left}
+    .contributor-action[open] summary{float:none;margin:0 0 12px}
+    .contributor-title img{width:26px;height:26px}
+}
