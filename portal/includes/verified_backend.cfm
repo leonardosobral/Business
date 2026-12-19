@@ -27,13 +27,16 @@ function verifiedProfileUrl(required struct profile) {
     <cfset contributorNotice=""/>
     <cfif CGI.request_method EQ "POST">
         <cfset contributorAction=FORM.contributor_action ?: ""/>
+        <!--- Na primeira concessão, badge_id e revision valem 0. O operador ?: converte esse valor em vazio. --->
         <cfif compare(FORM.verified_csrf ?: "",verifiedCsrf) NEQ 0>
             <cfset contributorError="Sua sessão mudou. Atualize a página e tente novamente."/><cfheader statuscode="403"/>
         <cfelseif NOT listFind("conceder,revogar",contributorAction)
             OR NOT reFind("^[1-9][0-9]{0,8}$",FORM.profile_id ?: "")
             OR NOT reFind("^[1-9][0-9]{0,8}$",FORM.user_id ?: "")
-            OR NOT reFind("^[0-9]{1,9}$",FORM.badge_id ?: "")
-            OR NOT reFind("^[0-9]{1,18}$",FORM.revision ?: "")>
+            OR NOT structKeyExists(FORM,"badge_id") OR NOT isSimpleValue(FORM.badge_id)
+            OR NOT reFind("^[0-9]{1,9}$",FORM.badge_id & "")
+            OR NOT structKeyExists(FORM,"revision") OR NOT isSimpleValue(FORM.revision)
+            OR NOT reFind("^[0-9]{1,18}$",FORM.revision & "")>
             <cfset contributorError="Ação ou perfil inválido. Confira os dados e tente novamente."/><cfheader statuscode="400"/>
         <cfelse>
             <cftry>
