@@ -158,6 +158,17 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 </cfif>
 <cfset VARIABLES.userManagerCsrf = SESSION.businessUserManagerCsrf/>
 
+<cfset VARIABLES.userManagerContributors = {}/>
+<cfset VARIABLES.userManagerCanManageContributor = false/>
+<cfif VARIABLES.userManagerTab EQ "paginas" AND VARIABLES.userManagerUserId GT 0 AND VARIABLES.userManagerActorIsAdmin AND VARIABLES.userManagerSchemaReady>
+    <cfinclude template="../../../includes/backend/business_internal_privileges.cfm"/>
+    <cfset VARIABLES.userManagerCanManageContributor = VARIABLES.businessInternalPrivilegesAllowed
+        AND (NOT structKeyExists(VARIABLES,"businessEffectiveIsAdmin") OR userManagerBoolean(VARIABLES.businessEffectiveIsAdmin))/>
+    <cfif VARIABLES.userManagerCanManageContributor>
+        <cfset VARIABLES.userContributorService = new services.ContributorAdmin()/>
+    </cfif>
+</cfif>
+
 <cfif structKeyExists(FORM, "user_manager_action") AND len(trim(FORM.user_manager_action & ""))>
     <cfset VARIABLES.userManagerAction = lCase(trim(FORM.user_manager_action & ""))/>
     <cfset VARIABLES.userManagerPostedToken = userManagerFormValue("user_manager_csrf")/>
@@ -176,6 +187,33 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
     <cftry>
         <cfswitch expression="#VARIABLES.userManagerAction#">
+            <cfcase value="selo_colaborador">
+                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerCanManageContributor
+                    OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
+                    OR VARIABLES.userManagerActionUserId NEQ VARIABLES.userManagerUserId>
+                    <cfheader statuscode="403"/><cfabort/>
+                </cfif>
+                <cftry>
+                    <cfset VARIABLES.userContributorService.submit(FORM,VARIABLES.userManagerActorId,VARIABLES.userManagerUserId)/>
+                    <cfset VARIABLES.contributorFeedback = "sucesso"/>
+                    <cfset VARIABLES.contributorMessage = (FORM.contributor_action EQ "conceder" ? "Selo Atleta Colaborador concedido gratuitamente." : "Selo Atleta Colaborador revogado.") & " A alteração foi registrada no histórico."/>
+                    <cfcatch type="ContributorAdmin.Forbidden">
+                        <cfheader statuscode="403"/><cfabort/>
+                    </cfcatch>
+                    <cfcatch type="ContributorAdmin">
+                        <cfset VARIABLES.contributorFeedback = "erro"/>
+                        <cfset VARIABLES.contributorMessage = cfcatch.message/>
+                    </cfcatch>
+                    <cfcatch type="any">
+                        <cflog type="error" file="application" text="Falha ao alterar o selo Atleta Colaborador em Usuários (#cfcatch.type#)."/>
+                        <cfset VARIABLES.contributorFeedback = "erro"/>
+                        <cfset VARIABLES.contributorMessage = "Não foi possível atualizar o selo. Confira o perfil e tente novamente."/>
+                    </cfcatch>
+                </cftry>
+                <cfset VARIABLES.contributorPageId = reFind("^[1-9][0-9]{0,9}$",userManagerFormValue("profile_id")) ? userManagerFormValue("profile_id") : "0"/>
+                <cflocation addtoken="false" statuscode="303" url="./?user_id=#VARIABLES.userManagerUserId#&aba=paginas&colaborador=#VARIABLES.contributorPageId#&feedback=#VARIABLES.contributorFeedback#&mensagem=#urlEncodedFormat(VARIABLES.contributorMessage)#"/>
+            </cfcase>
+
             <cfcase value="mesclar_usuarios">
                 <cfset VARIABLES.userManagerMergeKeepId = val(userManagerFormValue("keep_user_id", "0"))/>
                 <cfset VARIABLES.userManagerMergeSourceId = val(userManagerFormValue("source_user_id", "0"))/>
@@ -1244,6 +1282,10 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
             WHERE pu.id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerUserId#"/>
             ORDER BY <cfif VARIABLES.userManagerSchemaReady>coalesce(gest.excluido, false), coalesce(gest.ativo, true) DESC,</cfif> pag.id_pagina
         </cfquery>
+
+        <cfif VARIABLES.userManagerCanManageContributor AND qUserManagerPages.recordcount>
+            <cfset VARIABLES.userManagerContributors = VARIABLES.userContributorService.forUser(VARIABLES.userManagerUserId)/>
+        </cfif>
 
         <cfif VARIABLES.userManagerTab EQ "agendas" AND VARIABLES.userManagerHasAgendas>
             <cfquery name="qUserManagerAgendas">

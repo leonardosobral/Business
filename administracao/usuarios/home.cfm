@@ -138,16 +138,16 @@ function userManagerDateInput(any value = "") {
     color: var(--bs-secondary-color);
   }
 
-  .user-manager-page-card summary {
+  .user-manager-page-card > summary {
     cursor: pointer;
     list-style: none;
   }
 
-  .user-manager-page-card summary::-webkit-details-marker {
+  .user-manager-page-card > summary::-webkit-details-marker {
     display: none;
   }
 
-  .user-manager-page-card[open] summary {
+  .user-manager-page-card[open] > summary {
     border-bottom: 1px solid var(--um-border);
   }
 
@@ -605,6 +605,9 @@ function userManagerDateInput(any value = "") {
         </cfif>
 
         <cfif VARIABLES.userManagerShowingDetail AND VARIABLES.userManagerTab EQ "paginas">
+          <cfif VARIABLES.userManagerCanManageContributor>
+            <link rel="stylesheet" href="/assets/css/contributor-actions.css?v=1"/>
+          </cfif>
           <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
             <div><h5 class="mb-1">Páginas vinculadas</h5><p class="small text-muted mb-0">Edite perfis, privacidade, redes e estado administrativo separadamente.</p></div>
           </div>
@@ -622,7 +625,9 @@ function userManagerDateInput(any value = "") {
           <cfif qUserManagerPages.recordcount>
             <cfloop query="qUserManagerPages">
               <cfset VARIABLES.userManagerPageRow = queryGetRow(qUserManagerPages, qUserManagerPages.currentRow)/>
-              <details class="user-manager-page-card mb-3">
+              <cfset VARIABLES.userManagerShowContributor = VARIABLES.userManagerCanManageContributor AND structKeyExists(VARIABLES.userManagerContributors, qUserManagerPages.id_pagina & "")/>
+              <cfset VARIABLES.userManagerShowBadgeHistory = VARIABLES.userManagerShowContributor AND val(URL.colaborador ?: 0) EQ qUserManagerPages.id_pagina/>
+              <details class="user-manager-page-card mb-3" <cfif VARIABLES.userManagerShowBadgeHistory OR (VARIABLES.userManagerShowContributor AND qUserManagerPages.recordcount EQ 1)>open</cfif>>
                 <cfoutput>
                 <summary class="p-3 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
                   <div class="d-flex align-items-center gap-3">
@@ -634,12 +639,32 @@ function userManagerDateInput(any value = "") {
                   </div>
                   <div class="d-flex flex-wrap gap-2">
                     <a class="btn btn-sm btn-outline-secondary" target="_blank" rel="noopener" href="https://roadrunners.run/#urlEncodedFormat(qUserManagerPages.tag_prefix)#/#urlEncodedFormat(qUserManagerPages.tag)#/"><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                    <cfif VARIABLES.userManagerShowContributor>
+                      <cfif VARIABLES.userManagerContributors[qUserManagerPages.id_pagina & ""].badge_id GT 0>
+                        <span class="badge badge-warning">Atleta Colaborador</span>
+                      <cfelse>
+                        <span class="badge badge-secondary">Sem selo de colaborador</span>
+                      </cfif>
+                    </cfif>
                     <span class="badge <cfif userManagerBoolean(qUserManagerPages.verificado)>badge-success<cfelse>badge-secondary</cfif>"><cfif userManagerBoolean(qUserManagerPages.verificado)>Verificada<cfelse>Não verificada</cfif></span>
                     <span class="badge <cfif userManagerBoolean(qUserManagerPages.gestao_ativo) AND NOT userManagerBoolean(qUserManagerPages.gestao_excluido)>badge-info<cfelse>badge-secondary</cfif>"><cfif userManagerBoolean(qUserManagerPages.gestao_excluido)>Excluída<cfelseif userManagerBoolean(qUserManagerPages.gestao_ativo)>Ativa<cfelse>Inativa</cfif></span>
                   </div>
                 </summary>
                 </cfoutput>
                 <div class="p-3">
+                  <cfif VARIABLES.userManagerShowContributor>
+                    <section class="rr-contributor rr-contributor-user" aria-label="Selo de Atleta Colaborador">
+                      <div><strong>Atleta Colaborador</strong><small>Selo gratuito para este perfil</small></div>
+                      <cfset contributorPanel={
+                        athlete=VARIABLES.userManagerContributors[qUserManagerPages.id_pagina & ""],
+                        token=VARIABLES.userManagerCsrf,linkedUserId=VARIABLES.userManagerUserId,
+                        url="/administracao/usuarios/?user_id=" & VARIABLES.userManagerUserId & "&aba=paginas",
+                        canChange=VARIABLES.userManagerFormIsActive AND NOT VARIABLES.userManagerFormIsDeleted AND NOT userManagerBoolean(qUserManagerPages.gestao_excluido),
+                        showHistory=VARIABLES.userManagerShowBadgeHistory
+                      }/>
+                      <cfinclude template="../../includes/estrutura/contributor_actions.cfm"/>
+                    </section>
+                  </cfif>
                   <cfif VARIABLES.userManagerCanMutateDetail AND NOT userManagerBoolean(qUserManagerPages.gestao_excluido)>
                     <cfinclude template="includes/page_form.cfm"/>
                   <cfelse>

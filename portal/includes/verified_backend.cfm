@@ -19,34 +19,30 @@ function verifiedProfileUrl(required struct profile) {
 }
 </cfscript>
 <cfif verifiedContributors>
+    <cfinclude template="../../includes/backend/business_internal_privileges.cfm"/>
+    <cfif NOT VARIABLES.businessInternalPrivilegesAllowed><cfheader statuscode="403"/><cfabort/></cfif>
     <cfset contributorService=new services.ContributorAdmin()/>
     <cfset contributorSearch=left(trim(URL.user_busca ?: ""),120)/>
+    <cfset contributorHistoryOnly=(URL.historico ?: "") EQ "1"/>
     <cfset contributorPage=reFind("^[1-9][0-9]{0,5}$",URL.pagina ?: "") ? int(URL.pagina) : 1/>
-    <cfset contributorUrl="/portal/verificados/?aba=colaboradores&user_busca=" & urlEncodedFormat(contributorSearch) & "&pagina="/>
+    <cfset contributorUrl="/portal/verificados/?aba=colaboradores" & (contributorHistoryOnly ? "&historico=1" : "") & "&user_busca=" & urlEncodedFormat(contributorSearch) & "&pagina="/>
     <cfset contributorError=""/>
     <cfset contributorNotice=""/>
     <cfif CGI.request_method EQ "POST">
-        <cfset contributorAction=FORM.contributor_action ?: ""/>
-        <!--- Na primeira concessão, badge_id e revision valem 0. O operador ?: converte esse valor em vazio. --->
-        <cfif compare(FORM.verified_csrf ?: "",verifiedCsrf) NEQ 0>
+        <cfif NOT isSimpleValue(FORM.verified_csrf ?: "") OR compare(FORM.verified_csrf ?: "",verifiedCsrf) NEQ 0>
             <cfset contributorError="Sua sessão mudou. Atualize a página e tente novamente."/><cfheader statuscode="403"/>
-        <cfelseif NOT listFind("conceder,revogar",contributorAction)
-            OR NOT reFind("^[1-9][0-9]{0,8}$",FORM.profile_id ?: "")
-            OR NOT reFind("^[1-9][0-9]{0,8}$",FORM.user_id ?: "")
-            OR NOT structKeyExists(FORM,"badge_id") OR NOT isSimpleValue(FORM.badge_id)
-            OR NOT reFind("^[0-9]{1,9}$",FORM.badge_id & "")
-            OR NOT structKeyExists(FORM,"revision") OR NOT isSimpleValue(FORM.revision)
-            OR NOT reFind("^[0-9]{1,18}$",FORM.revision & "")>
-            <cfset contributorError="Ação ou perfil inválido. Confira os dados e tente novamente."/><cfheader statuscode="400"/>
         <cfelse>
             <cftry>
-                <cfset contributorName=contributorService.change(contributorAction,FORM.profile_id,FORM.user_id,FORM.badge_id,FORM.revision,qPerfil.id,trim(FORM.note ?: ""))/>
+                <cfset contributorName=contributorService.submit(FORM,qPerfil.id)/>
                 <cflock scope="session" type="exclusive" timeout="5">
-                    <cfset SESSION.contributorNotice=contributorName & (contributorAction EQ "conceder" ? " recebeu o selo Atleta Colaborador." : " teve o selo Atleta Colaborador removido.")/>
+                    <cfset SESSION.contributorNotice=contributorName & (FORM.contributor_action EQ "conceder" ? " recebeu gratuitamente o selo Atleta Colaborador." : " teve o selo Atleta Colaborador revogado.")/>
                 </cflock>
                 <cflocation addtoken="false" statuscode="303" url="#contributorUrl & contributorPage#"/>
                 <cfcatch type="ContributorAdmin.Invalid">
                     <cfset contributorError=cfcatch.message/><cfheader statuscode="400"/>
+                </cfcatch>
+                <cfcatch type="ContributorAdmin.Forbidden">
+                    <cfset contributorError=cfcatch.message/><cfheader statuscode="403"/>
                 </cfcatch>
                 <cfcatch type="ContributorAdmin.Conflict">
                     <cfset contributorError=cfcatch.message/><cfheader statuscode="409"/>
@@ -63,7 +59,7 @@ function verifiedProfileUrl(required struct profile) {
             <cfset structDelete(SESSION,"contributorNotice")/>
         </cflock>
     </cfif>
-    <cfset contributorData=contributorService.overview(contributorSearch,contributorPage)/>
+    <cfset contributorData=contributorService.overview(contributorSearch,contributorPage,contributorHistoryOnly)/>
 <cfelse>
 <cfscript>
 verifiedService=new services.VerifiedAdmin();
