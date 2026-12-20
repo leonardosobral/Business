@@ -4,8 +4,11 @@
     <cfheader statuscode="403"/><cfabort/>
 </cfif>
 <cfinclude template="../../includes/backend/require_real_platform_context.cfm"/>
+<cfinclude template="../../includes/backend/business_internal_privileges.cfm"/>
+<cfif NOT VARIABLES.businessInternalPrivilegesAllowed><cfheader statuscode="403"/><cfabort/></cfif>
 <cfheader name="Cache-Control" value="private, no-store"/>
 <cfset verifiedContributors=(URL.aba ?: "") EQ "colaboradores"/>
+<cfset verifiedGrantSearch=(URL.aba ?: "") EQ "conceder"/>
 <cflock scope="session" type="exclusive" timeout="5">
     <cfif NOT structKeyExists(SESSION,"verifiedAdminCsrfSeed")><cfset SESSION.verifiedAdminCsrfSeed=generateSecretKey("AES",256)/></cfif>
     <cfset verifiedCsrf=hmac(qPerfil.id & (verifiedContributors ? ":atleta-colaborador" : ":verified-origins"),SESSION.verifiedAdminCsrfSeed,"HmacSHA256")/>
@@ -19,8 +22,6 @@ function verifiedProfileUrl(required struct profile) {
 }
 </cfscript>
 <cfif verifiedContributors>
-    <cfinclude template="../../includes/backend/business_internal_privileges.cfm"/>
-    <cfif NOT VARIABLES.businessInternalPrivilegesAllowed><cfheader statuscode="403"/><cfabort/></cfif>
     <cfset contributorService=new services.ContributorAdmin()/>
     <cfset contributorSearch=left(trim(URL.user_busca ?: ""),120)/>
     <cfset contributorHistoryOnly=(URL.historico ?: "") EQ "1"/>
@@ -60,11 +61,18 @@ function verifiedProfileUrl(required struct profile) {
         </cflock>
     </cfif>
     <cfset contributorData=contributorService.overview(contributorSearch,contributorPage,contributorHistoryOnly)/>
+<cfelseif verifiedGrantSearch>
+    <cfif CGI.request_method EQ "POST"><cfheader statuscode="405"/><cfabort/></cfif>
+    <cfset grantSearch=left(trim(URL.user_busca ?: ""),120)/>
+    <cfset grantPage=reFind("^[1-9][0-9]{0,5}$",URL.pagina ?: "") ? int(URL.pagina) : 1/>
+    <cfset grantSearchUrl="/portal/verificados/?aba=conceder&user_busca=" & urlEncodedFormat(grantSearch) & "&pagina="/>
+    <cfset grantResults=new services.VerifiedAdmin().findAthletes(grantSearch,grantPage)/>
 <cfelse>
 <cfscript>
 verifiedService=new services.VerifiedAdmin();
 verifiedRevocations=new services.VerifiedRevocation();
 verifiedRevoked=false;
+verifiedGranted=false;
 verifiedCategories=verifiedService.categories();
 verifiedOrigins={direct_buyer="Pagantes do Atleta Verificado",manual="Concessão permanente",vip="Todo Santo Dia · VIP",upgrade="Todo Santo Dia · Upgrade VIP",annual="Atleta Verificado · pedido avulso",refunded="Com estorno no histórico",registered_vip="Todo Santo Dia · VIP/upgrade confirmado no cadastro"};
 verifiedStates={active="Ativo",paid="Pagamento confirmado",refunded="Estornado",pending="Aguardando pagamento",creating="Checkout em criação",failed="Pagamento falhou",expired="Expirado",review="Em conferência"};
@@ -76,7 +84,7 @@ if(!listFind("active,inactive,all,unclassified,reconcile,divergent,revoked",veri
 if(len(verifiedFilters.origin) AND !structKeyExists(verifiedOrigins,verifiedFilters.origin) AND !structKeyExists(verifiedCategories,verifiedFilters.origin))verifiedFilters.origin="";
 if(len(verifiedFilters.evidence) AND !structKeyExists(verifiedEvidence,verifiedFilters.evidence))verifiedFilters.evidence="";
 if(!listFind("any,all",verifiedFilters.logic))verifiedFilters.logic="any";
-verifiedDetailId=max(0,int(val(URL.page_id ?: 0)));
+verifiedDetailId=reFind("^[1-9][0-9]{0,9}$",URL.page_id ?: "") AND val(URL.page_id)<=2147483647 ? int(URL.page_id) : 0;
 verifiedError="";
 verifiedSaved=false;
 verifiedQuickCount=min(40,max(0,int(val(URL.classified ?: 0))));
@@ -92,20 +100,25 @@ function verifiedUrl(struct changes={}) {
 }
 </cfscript>
 <cfif CGI.request_method EQ "POST">
-    <cfif NOT listFind("classify,quick,revoke_permanent",FORM.verified_action ?: "")>
+    <cfif NOT listFind("classify,quick,revoke_permanent,grant_permanent",FORM.verified_action ?: "")>
         <cfset verifiedError="Ação indisponível. Atualize a lista e abra as origens do selo."/>
         <cfheader statuscode="409"/>
     <cfelseif compare(FORM.verified_csrf ?: "",verifiedCsrf) NEQ 0>
         <cfset verifiedError="Sua sessão mudou. Reabra o perfil e tente novamente."/><cfheader statuscode="403"/>
-    <cfelseif FORM.verified_action EQ "revoke_permanent">
-        <cfif NOT reFind("^[1-9][0-9]{0,8}$",FORM.profile_id ?: "") OR verifiedDetailId NEQ val(FORM.profile_id)
-            OR compare(FORM.confirm_revoke ?: "","1") NEQ 0 OR NOT reFind("^[A-F0-9]{64}$",FORM.revoke_token ?: "")>
-            <cfset verifiedError="Abra as origens do perfil e confirme a revogação do selo."/><cfheader statuscode="400"/>
+    <cfelseif listFind("revoke_permanent,grant_permanent",FORM.verified_action)>
+        <cfset verifiedGranting=FORM.verified_action EQ "grant_permanent"/>
+        <cfif verifiedDetailId LTE 0 OR NOT reFind("^[1-9][0-9]{0,9}$",FORM.profile_id ?: "") OR verifiedDetailId NEQ val(FORM.profile_id)
+            OR (NOT verifiedGranting AND (compare(FORM.confirm_revoke ?: "","1") NEQ 0 OR NOT reFind("^[A-F0-9]{64}$",FORM.revoke_token ?: "")))>
+            <cfset verifiedError="Abra as origens do perfil e confirme a alteração do selo."/><cfheader statuscode="400"/>
         <cfelse>
             <cftry>
-                <cfset verifiedRevocations.revoke(verifiedDetailId,qPerfil.id,trim(FORM.reason ?: ""),FORM.revoke_token,revokeSigningKey)/>
+                <cfif verifiedGranting>
+                    <cfset verifiedRevocations.grant(FORM,verifiedDetailId,qPerfil.id,revokeSigningKey)/>
+                <cfelse>
+                    <cfset verifiedRevocations.revoke(verifiedDetailId,qPerfil.id,trim(FORM.reason ?: ""),FORM.revoke_token,revokeSigningKey)/>
+                </cfif>
                 <cflock scope="session" type="exclusive" timeout="5">
-                    <cfset SESSION.revokedVerifiedProfile=verifiedDetailId/>
+                    <cfset SESSION.verifiedBadgeNotice={profileId=verifiedDetailId,granted=verifiedGranting}/>
                 </cflock>
                 <cflocation addtoken="false" statuscode="303" url="#verifiedUrl({page_id=verifiedDetailId})###detalhes"/>
                 <cfcatch type="VerifiedRevocation.Invalid">
@@ -118,8 +131,8 @@ function verifiedUrl(struct changes={}) {
                     <cfset verifiedError=cfcatch.message/><cfheader statuscode="409"/>
                 </cfcatch>
                 <cfcatch type="any">
-                    <cflog type="error" file="application" text="Falha na revogação do selo do perfil #verifiedDetailId# (#cfcatch.type#)."/>
-                    <cfset verifiedError="Não foi possível concluir a revogação. Reabra o perfil e confira as origens do selo."/><cfheader statuscode="500"/>
+                    <cflog type="error" file="application" text="Falha em #FORM.verified_action# do perfil #verifiedDetailId# (#cfcatch.type#)."/>
+                    <cfset verifiedError="Não foi possível alterar o selo. Reabra o perfil e confira as origens."/><cfheader statuscode="500"/>
                 </cfcatch>
             </cftry>
         </cfif>
@@ -158,9 +171,10 @@ function verifiedUrl(struct changes={}) {
     <cfset verifiedDetail.revocation=verifiedRevocations.detail(verifiedDetailId,revokeSigningKey)/>
     <cfif CGI.request_method EQ "GET">
         <cflock scope="session" type="exclusive" timeout="5">
-            <cfif (SESSION.revokedVerifiedProfile ?: 0) EQ verifiedDetailId>
-                <cfset verifiedRevoked=true/>
-                <cfset structDelete(SESSION,"revokedVerifiedProfile")/>
+            <cfif structKeyExists(SESSION,"verifiedBadgeNotice") AND SESSION.verifiedBadgeNotice.profileId EQ verifiedDetailId>
+                <cfset verifiedGranted=SESSION.verifiedBadgeNotice.granted/>
+                <cfset verifiedRevoked=NOT verifiedGranted/>
+                <cfset structDelete(SESSION,"verifiedBadgeNotice")/>
             </cfif>
         </cflock>
     </cfif>

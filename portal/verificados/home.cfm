@@ -2,6 +2,7 @@
 <cfif NOT structKeyExists(VARIABLES,"verifiedContributors") OR NOT VARIABLES.requireAdminAllowed><cfheader statuscode="403"/><cfabort/></cfif>
 <link rel="stylesheet" href="/assets/css/business-ui.css"/>
 <link rel="stylesheet" href="/portal/verificados/verified.css?v=revogacao-1"/>
+<cfif NOT verifiedContributors><link rel="stylesheet" href="/assets/css/verified-grant.css?v=1"/></cfif>
 <section class="business-page verified-page" aria-labelledby="verified-title">
     <nav class="verified-tabs badge-sections" aria-label="Gerenciar selos">
         <a href="/portal/verificados/" <cfif NOT verifiedContributors>aria-current="page"</cfif>>Atletas Verificados</a>
@@ -9,13 +10,59 @@
     </nav>
 <cfif verifiedContributors>
     <cfinclude template="colaboradores.cfm"/>
+<cfelseif verifiedGrantSearch>
+    <cfoutput>
+    <header class="verified-heading">
+        <div>
+            <p class="verified-eyebrow">ATLETA VERIFICADO</p>
+            <h1 id="verified-title">Conceder selo grátis</h1>
+            <p class="text-muted">Encontre o perfil de atleta, inclusive se nunca teve o selo. A cortesia é permanente e exige um motivo.</p>
+        </div>
+        <a class="btn btn-sm btn-outline-secondary" href="/portal/verificados/">Voltar aos verificados</a>
+    </header>
+    <form class="business-panel verified-filters verified-filter-main rr-verified-search" method="get" action="/portal/verificados/" role="search">
+        <input type="hidden" name="aba" value="conceder"/>
+        <div>
+            <label for="grant-athlete">Buscar em todos os atletas</label>
+            <input class="form-control" id="grant-athlete" type="search" name="user_busca" required maxlength="120" value="#encodeForHTMLAttribute(grantSearch)#" placeholder="Nome, @usuário, e-mail ou ID"/>
+        </div>
+        <button type="submit" class="btn btn-warning">Buscar</button>
+        <cfif len(grantSearch)><a href="/portal/verificados/?aba=conceder" class="btn btn-outline-secondary">Limpar</a></cfif>
+    </form>
+    <cfif len(grantSearch)>
+        <section class="business-panel rr-verified-results" aria-label="Resultado da busca">
+            <cfloop array="#grantResults.rows#" index="grantMatch">
+                <article>
+                    <div>
+                        <a class="verified-person" href="#encodeForHTMLAttribute(verifiedProfileUrl(grantMatch))#" target="_blank" rel="noopener">#encodeForHTML(grantMatch.name)# ↗</a>
+                        <small class="verified-email"><cfif len(grantMatch.tag)>@#encodeForHTML(grantMatch.tag)# · </cfif>Perfil #grantMatch.profile_id# · Usuário #grantMatch.user_id#</small>
+                        <small class="verified-email">#encodeForHTML(grantMatch.email)#</small>
+                    </div>
+                    <span><cfif grantMatch.permanent>Verificado sem vencimento<cfelseif grantMatch.active>Verificação com prazo<cfelse>Sem selo ativo</cfif></span>
+                    <a class="btn btn-sm #grantMatch.active ? 'btn-outline-secondary' : 'btn-warning'#" href="/portal/verificados/?page_id=#grantMatch.profile_id###detalhes">#grantMatch.active ? 'Ver origens' : 'Selecionar atleta'#<span class="visually-hidden"> · #encodeForHTML(grantMatch.name)#</span></a>
+                </article>
+            </cfloop>
+            <cfif NOT arrayLen(grantResults.rows)><p class="verified-empty mb-0">Nenhum atleta encontrado. Confira o nome, @usuário, e-mail ou ID.</p></cfif>
+        </section>
+        <cfif grantPage GT 1 OR grantResults.hasNext>
+            <nav class="verified-pagination" aria-label="Páginas de atletas"><span>Página #grantPage#</span><div>
+                <cfif grantPage GT 1><a class="btn btn-outline-secondary btn-sm" href="#encodeForHTMLAttribute(grantSearchUrl & (grantPage-1))#">Anterior</a></cfif>
+                <cfif grantResults.hasNext><a class="btn btn-outline-secondary btn-sm" href="#encodeForHTMLAttribute(grantSearchUrl & (grantPage+1))#">Próxima</a></cfif>
+            </div></nav>
+        </cfif>
+    </cfif>
+    </cfoutput>
 <cfelse>
 <cfset verifiedSelectionCategories=verifiedService.selectionCategories()/>
 <cfoutput>
     <script src="/portal/verificados/verified.js?v=20261124" defer></script>
     <header class="verified-heading">
         <div><p class="verified-eyebrow">PORTAL · ROAD RUNNERS</p><h1 id="verified-title">Selos verificados</h1><p class="text-muted">Veja por que cada pessoa tem o selo, até quando ele vale e o histórico de cada origem.</p></div>
-        <div class="d-flex align-items-center flex-wrap gap-2"><a class="btn btn-outline-secondary btn-sm" href="/portal/audiencia/?dias=7&amp;pagina=verified##audience-acquisition">Ver audiência da oferta</a><span class="verified-readonly">Classificar um motivo não altera o selo</span></div>
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <a class="btn btn-warning btn-sm rr-verified-start" href="/portal/verificados/?aba=conceder&amp;user_busca=#encodeForHTMLAttribute(urlEncodedFormat(verifiedFilters.search))#">Conceder selo grátis</a>
+            <a class="btn btn-outline-secondary btn-sm" href="/portal/audiencia/?dias=7&amp;pagina=verified##audience-acquisition">Ver audiência da oferta</a>
+            <span class="verified-readonly">Classificar um motivo não altera o selo</span>
+        </div>
     </header>
     <cfif len(verifiedError)><div class="alert alert-danger" role="alert">#encodeForHTML(verifiedError)#</div></cfif>
     <cfif verifiedQuickCount GT 0 AND NOT len(verifiedError)><div class="alert alert-success" role="status">#verifiedQuickCount# <cfif verifiedQuickCount EQ 1>pessoa classificada<cfelse>pessoas classificadas</cfif>. Quem já tem motivo registrado saiu da fila “A classificar”.</div></cfif>
@@ -79,11 +126,14 @@
             <div class="verified-flags"><cfloop array="#[['admin','Administrador'],['dev','Desenvolvedor'],['partner','Parceiro no cadastro']]#" index="flagItem"><label><input type="checkbox" name="filter_#flagItem[1]#" value="true" <cfif verifiedFilters[flagItem[1]]>checked</cfif>/> #flagItem[2]#</label></cfloop></div>
         </details>
     </form>
+    </cfoutput>
     <cfif structKeyExists(verifiedDetail,"profile")>
+        <cfoutput>
         <cfset selectedProfile=verifiedDetail.profile/>
         <cfset revocation=verifiedDetail.revocation/>
         <article class="business-panel verified-detail" id="detalhes" aria-labelledby="verified-detail-title">
             <cfif verifiedRevoked><div class="alert alert-success" role="status">Selo de Atleta Verificado revogado. A alteração foi registrada no histórico do perfil.</div></cfif>
+            <cfif verifiedGranted><div class="alert alert-success" role="status">Selo de Atleta Verificado concedido gratuitamente. A cortesia e o motivo foram registrados no histórico.</div></cfif>
             <div class="verified-detail-heading"><div><p class="verified-eyebrow">ORIGENS DO SELO · PERFIL #selectedProfile.profile_id#</p><h2 id="verified-detail-title">#encodeForHTML(selectedProfile.name)#</h2>
                 <p><cfif selectedProfile.permanent><span class="verified-pill">Sem vencimento</span><cfelseif selectedProfile.active><span class="verified-pill">Ativo até #selectedProfile.valid_until#</span><cfelse><span class="verified-pill is-muted">Selo inativo</span></cfif> <a href="#encodeForHTMLAttribute(verifiedProfileUrl(selectedProfile))#" target="_blank" rel="noopener">Abrir perfil ↗</a></p></div>
                 <div class="d-flex flex-wrap gap-2">
@@ -113,14 +163,12 @@
             <cfelseif selectedProfile.active>
                 <p class="verified-protection"><strong>Revogação bloqueada.</strong> #encodeForHTML(revocation.blocked)#</p>
             </cfif>
-            <cfif arrayLen(revocation.history)>
-                <details class="verified-revoke-history" <cfif NOT selectedProfile.active>open</cfif>>
-                    <summary>Histórico de revogações (#arrayLen(revocation.history)#)</summary>
-                    <ol class="verified-audit"><cfloop array="#revocation.history#" index="entry">
-                        <li><strong>#encodeForHTML(entry.actor)#</strong> · #encodeForHTML(entry.recorded_at)#<p>#encodeForHTML(entry.reason)#</p></li>
-                    </cfloop></ol>
-                </details>
-            </cfif>
+            </cfoutput>
+            <cfset verifiedGrantPanel={status=revocation,profileId=selectedProfile.profile_id,name=selectedProfile.name,
+                tag=selectedProfile.tag,linkedUserId=0,token=verifiedCsrf,url=verifiedUrl({page_id=selectedProfile.profile_id}),
+                showHistory=verifiedGranted OR verifiedRevoked OR NOT selectedProfile.active}/>
+            <cfinclude template="../../includes/estrutura/verified_grant.cfm"/>
+            <cfoutput>
             <div class="verified-source-grid">
                 <cfloop array="#verifiedDetail.sources#" index="sourceItem">
                     <section class="verified-source"><h3>#encodeForHTML(verifiedOrigins[sourceItem.kind])#</h3>
@@ -160,7 +208,9 @@
             </cfif>
             <cfif arrayLen(verifiedDetail.history)><details class="verified-classification"><summary>Histórico de classificação (#arrayLen(verifiedDetail.history)#)</summary><ol class="verified-audit"><cfloop array="#verifiedDetail.history#" index="auditItem"><li><strong>#encodeForHTML(verifiedCategories[auditItem.category])#</strong><p>#encodeForHTML(auditItem.reason)#</p><small>#encodeForHTML(auditItem.actor)# · #auditItem.recorded_at#</small></li></cfloop></ol></details></cfif>
         </article>
+        </cfoutput>
     </cfif>
+    <cfoutput>
     <cfif verifiedFilters.status NEQ 'unclassified' AND verifiedData.totals.unclassified GT 0><p class="verified-cleanup-link"><a href="#encodeForHTMLAttribute(verifiedUrl({filter_evidence='',filter_status='unclassified',filter_origin='',pagina=1,user_busca=''}))#">Classificar os #verifiedData.totals.unclassified# motivos pendentes →</a></p></cfif>
     <cfif verifiedData.totals.unclassified GT 0>
         <form id="verified-bulk-form" class="business-panel verified-quick-panel" method="post" action="#encodeForHTMLAttribute(verifiedUrl({page_id=''}))#" data-quick-form>
@@ -217,7 +267,9 @@
             <td><cfif profileItem.permanent><strong>Sem vencimento</strong><cfelseif profileItem.active><strong>Ativo</strong><small class="verified-email">Até #profileItem.valid_until#</small><cfelse><strong class="text-muted">Inativo</strong><cfif len(profileItem.valid_until)><small class="verified-email">Prazo encerrado em #profileItem.valid_until#</small></cfif></cfif></td>
             <td><a class="btn btn-sm btn-outline-warning" aria-label="Ver origens de #encodeForHTMLAttribute(profileItem.name)#" href="#encodeForHTMLAttribute(verifiedUrl({page_id=profileItem.profile_id}))###detalhes">Ver origens</a></td>
         </tr></cfloop>
-        <cfif NOT arrayLen(verifiedData.rows)><tr><td colspan="5" class="verified-empty">Nenhum perfil encontrado com esses filtros.</td></tr></cfif>
+        <cfif NOT arrayLen(verifiedData.rows)><tr><td colspan="5" class="verified-empty">Nenhum perfil encontrado com esses filtros.
+            <a class="rr-verified-link" href="/portal/verificados/?aba=conceder&amp;user_busca=#encodeForHTMLAttribute(urlEncodedFormat(verifiedFilters.search))#">Buscar em todos os atletas para conceder o selo</a>
+        </td></tr></cfif>
     </tbody></table></div>
     <a id="verified-bulk-jump" class="verified-bulk-jump" href="##verified-bulk-form" hidden>Voltar à classificação do lote ↑</a>
     <nav class="verified-pagination" aria-label="Páginas da lista"><span>Página #verifiedData.page# de #verifiedData.pages#</span><div><cfif verifiedData.page GT 1><a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl({pagina=verifiedData.page-1}))#">Anterior</a></cfif><cfif verifiedData.page LT verifiedData.pages><a class="btn btn-outline-secondary" href="#encodeForHTMLAttribute(verifiedUrl({pagina=verifiedData.page+1}))#">Próxima</a></cfif></div></nav>

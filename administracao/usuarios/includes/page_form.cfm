@@ -31,7 +31,12 @@
     </div>
 
     <div class="col-12 d-flex flex-wrap gap-4 py-2 border-top border-bottom border-secondary-subtle">
-      <div class="form-check"><input class="form-check-input" type="checkbox" name="verificado" value="true" id="um-page-verified-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>"<cfif VARIABLES.userManagerPageFormIsEdit AND userManagerBoolean(VARIABLES.userManagerPageRow.verificado)> checked</cfif>/><label class="form-check-label" for="um-page-verified-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>">Verificada</label></div>
+      <cfif NOT VARIABLES.userManagerPageFormIsEdit OR trim(VARIABLES.userManagerPageRow.tag_prefix) NEQ "atleta">
+        <div class="form-check" data-page-verification<cfif NOT VARIABLES.userManagerPageFormIsEdit> hidden</cfif>>
+          <input class="form-check-input" type="checkbox" name="verificado" value="true" id="um-page-verified-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>"<cfif NOT VARIABLES.userManagerPageFormIsEdit> disabled<cfelseif userManagerBoolean(VARIABLES.userManagerPageRow.verificado)> checked</cfif>/>
+          <label class="form-check-label" for="um-page-verified-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>">Verificada</label>
+        </div>
+      </cfif>
       <div class="form-check"><input class="form-check-input" type="checkbox" name="profissional" value="true" id="um-page-pro-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>"<cfif VARIABLES.userManagerPageFormIsEdit AND userManagerBoolean(VARIABLES.userManagerPageRow.profissional)> checked</cfif>/><label class="form-check-label" for="um-page-pro-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>">Profissional</label></div>
       <div class="form-check"><input class="form-check-input" type="checkbox" name="perfil_publico" value="true" id="um-page-public-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>"<cfif !VARIABLES.userManagerPageFormIsEdit OR userManagerBoolean(VARIABLES.userManagerPageRow.perfil_publico)> checked</cfif>/><label class="form-check-label" for="um-page-public-<cfoutput>#VARIABLES.userManagerPageFormId#</cfoutput>">Perfil público</label></div>
     </div>

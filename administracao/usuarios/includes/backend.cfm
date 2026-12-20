@@ -159,6 +159,7 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 <cfset VARIABLES.userManagerCsrf = SESSION.businessUserManagerCsrf/>
 
 <cfset VARIABLES.userManagerContributors = {}/>
+<cfset VARIABLES.userManagerVerifiedProfiles = {}/>
 <cfset VARIABLES.userManagerCanManageContributor = false/>
 <cfif VARIABLES.userManagerTab EQ "paginas" AND VARIABLES.userManagerUserId GT 0 AND VARIABLES.userManagerActorIsAdmin AND VARIABLES.userManagerSchemaReady>
     <cfinclude template="../../../includes/backend/business_internal_privileges.cfm"/>
@@ -166,6 +167,13 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
         AND (NOT structKeyExists(VARIABLES,"businessEffectiveIsAdmin") OR userManagerBoolean(VARIABLES.businessEffectiveIsAdmin))/>
     <cfif VARIABLES.userManagerCanManageContributor>
         <cfset VARIABLES.userContributorService = new services.ContributorAdmin()/>
+        <cfset VARIABLES.userVerifiedService = new services.VerifiedRevocation()/>
+        <cflock scope="session" type="exclusive" timeout="5">
+            <cfif NOT structKeyExists(SESSION,"verifiedAdminCsrfSeed")>
+                <cfset SESSION.verifiedAdminCsrfSeed = generateSecretKey("AES",256)/>
+            </cfif>
+            <cfset VARIABLES.userVerifiedSigningKey = hmac(VARIABLES.userManagerActorId & ":grant-permanent:usuarios:" & VARIABLES.userManagerUserId,SESSION.verifiedAdminCsrfSeed,"HmacSHA256")/>
+        </cflock>
     </cfif>
 </cfif>
 
@@ -187,6 +195,39 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
     <cftry>
         <cfswitch expression="#VARIABLES.userManagerAction#">
+            <cfcase value="conceder_verificado">
+                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerCanManageContributor
+                    OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
+                    OR NOT structKeyExists(FORM,"user_id") OR NOT isSimpleValue(FORM.user_id)
+                    OR compare(FORM.user_id,VARIABLES.userManagerUserId & "") NEQ 0>
+                    <cfheader statuscode="403"/><cfabort/>
+                </cfif>
+                <cfset VARIABLES.grantPageId = 0/>
+                <cftry>
+                    <cfif NOT structKeyExists(FORM,"profile_id") OR NOT isSimpleValue(FORM.profile_id)
+                        OR NOT reFind("^[1-9][0-9]{0,9}$",FORM.profile_id) OR val(FORM.profile_id) GT 2147483647>
+                        <cfthrow type="VerifiedRevocation.Invalid" message="Confira o perfil e tente novamente."/>
+                    </cfif>
+                    <cfset VARIABLES.grantPageId = val(FORM.profile_id)/>
+                    <cfset VARIABLES.userVerifiedService.grant(FORM,VARIABLES.grantPageId,VARIABLES.userManagerActorId,VARIABLES.userVerifiedSigningKey,VARIABLES.userManagerUserId)/>
+                    <cfset VARIABLES.grantFeedback = "sucesso"/>
+                    <cfset VARIABLES.grantMessage = "Selo de Atleta Verificado concedido gratuitamente. A concessão foi registrada no histórico."/>
+                    <cfcatch type="VerifiedRevocation.Forbidden">
+                        <cfheader statuscode="403"/><cfabort/>
+                    </cfcatch>
+                    <cfcatch type="VerifiedRevocation">
+                        <cfset VARIABLES.grantFeedback = "erro"/>
+                        <cfset VARIABLES.grantMessage = cfcatch.message/>
+                    </cfcatch>
+                    <cfcatch type="any">
+                        <cflog type="error" file="application" text="Falha ao conceder o selo de Atleta Verificado em Usuários (#cfcatch.type#)."/>
+                        <cfset VARIABLES.grantFeedback = "erro"/>
+                        <cfset VARIABLES.grantMessage = "Não foi possível conceder o selo. Confira o perfil e tente novamente."/>
+                    </cfcatch>
+                </cftry>
+                <cflocation addtoken="false" statuscode="303" url="./?user_id=#VARIABLES.userManagerUserId#&aba=paginas&verificado=#VARIABLES.grantPageId#&feedback=#VARIABLES.grantFeedback#&mensagem=#urlEncodedFormat(VARIABLES.grantMessage)#"/>
+            </cfcase>
+
             <cfcase value="selo_colaborador">
                 <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerCanManageContributor
                     OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
@@ -710,6 +751,10 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                 <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(VARIABLES.userManagerActionUserId)/>
                 <cfif !VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
                 <cfset VARIABLES.userManagerPageName = userManagerFormValue("nome")/>
+                <cfset VARIABLES.userManagerPagePrefix = userManagerFormValue("tag_prefix","atleta")/>
+                <cfset VARIABLES.userManagerPageIsAthlete = VARIABLES.userManagerPagePrefix EQ "atleta"/>
+                <cfif VARIABLES.userManagerPageIsAthlete><cfset VARIABLES.userManagerPagePrefix = "atleta"/></cfif>
+                <cfset VARIABLES.userManagerPageVerified = NOT VARIABLES.userManagerPageIsAthlete AND userManagerFormBoolean("verificado")/>
                 <cfset VARIABLES.userManagerPageTag = userManagerSlugify(userManagerFormValue("tag", VARIABLES.userManagerPageName))/>
                 <cfset VARIABLES.userManagerPageImageTempFile = ""/>
                 <cfif !len(VARIABLES.userManagerPageName)><cfthrow message="Informe o nome da página."/></cfif>
@@ -759,18 +804,20 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                     </cfquery>
                     <cfif !qUserManagerOwnedPage.recordcount><cfthrow message="Página não vinculada a este usuário."/></cfif>
 
-                    <cfquery>
+                    <!--- A edição comum não concede nem retira o selo de atleta, inclusive nas trocas de tipo. --->
+                    <cfquery name="qUserManagerUpdatedPage">
                         UPDATE tb_paginas
                         SET nome = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.userManagerPageName#"/>,
                             apelido = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('apelido')#" null="#!len(userManagerFormValue('apelido'))#"/>,
                             tag = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.userManagerPageTag#"/>,
-                            tag_prefix = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('tag_prefix', 'atleta')#"/>,
+                            tag_prefix = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.userManagerPagePrefix#"/>,
                             descricao = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('descricao')#" null="#!len(userManagerFormValue('descricao'))#"/>,
                             cidade = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('pagina_cidade')#" null="#!len(userManagerFormValue('pagina_cidade'))#"/>,
                             uf = <cfqueryparam cfsqltype="cf_sql_varchar" value="#uCase(userManagerFormValue('pagina_uf'))#" null="#!len(userManagerFormValue('pagina_uf'))#"/>,
                             id_cidade = <cfqueryparam cfsqltype="cf_sql_integer" value="#val(userManagerFormValue('id_cidade'))#" null="#val(userManagerFormValue('id_cidade')) LTE 0#"/>,
                             path_imagem = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('path_imagem')#" null="#!len(userManagerFormValue('path_imagem'))#"/>,
-                            verificado = <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('verificado')#"/>,
+                            verificado = CASE WHEN lower(trim(tag_prefix))='atleta' THEN verificado
+                                ELSE <cfqueryparam cfsqltype="cf_sql_bit" value="#VARIABLES.userManagerPageVerified#"/> END,
                             profissional = <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('profissional')#"/>,
                             perfil_publico = <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('perfil_publico')#"/>,
                             instagram = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('instagram')#" null="#!len(userManagerFormValue('instagram'))#"/>,
@@ -788,7 +835,15 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                             loja = <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('loja')#" null="#!len(userManagerFormValue('loja'))#"/>,
                             loja_publico = <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('loja_publico')#"/>
                         WHERE id_pagina = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionPageId#"/>
+                          AND ((lower(trim(tag_prefix))='atleta') = <cfqueryparam cfsqltype="cf_sql_bit" value="#VARIABLES.userManagerPageIsAthlete#"/>
+                               OR (NOT verificado AND NOT EXISTS (
+                                   SELECT 1 FROM rr_verified.profile_status(tb_paginas.id_pagina) WHERE active
+                               )))
+                        RETURNING id_pagina
                     </cfquery>
+                    <cfif NOT qUserManagerUpdatedPage.recordcount>
+                        <cfthrow message="Não é possível mudar o tipo de uma página com verificação ativa entre atleta e outro perfil."/>
+                    </cfif>
                     <cfset userManagerAudit("pagina_atualizada", VARIABLES.userManagerActionUserId, VARIABLES.userManagerActionPageId, queryGetRow(qUserManagerOwnedPage, 1), { nome = VARIABLES.userManagerPageName, tag = VARIABLES.userManagerPageTag })/>
                 <cfelse>
                     <cftransaction>
@@ -806,13 +861,13 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.userManagerPageName#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('apelido')#" null="#!len(userManagerFormValue('apelido'))#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.userManagerPageTag#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('tag_prefix', 'atleta')#"/>,
+                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.userManagerPagePrefix#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('descricao')#" null="#!len(userManagerFormValue('descricao'))#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('pagina_cidade')#" null="#!len(userManagerFormValue('pagina_cidade'))#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#uCase(userManagerFormValue('pagina_uf'))#" null="#!len(userManagerFormValue('pagina_uf'))#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_integer" value="#val(userManagerFormValue('id_cidade'))#" null="#val(userManagerFormValue('id_cidade')) LTE 0#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('path_imagem')#" null="#!len(userManagerFormValue('path_imagem'))#"/>,
-                                <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('verificado')#"/>,
+                                <cfqueryparam cfsqltype="cf_sql_bit" value="#VARIABLES.userManagerPageVerified#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('profissional')#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_bit" value="#userManagerFormBoolean('perfil_publico', true)#"/>,
                                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('instagram')#" null="#!len(userManagerFormValue('instagram'))#"/>,
@@ -1263,6 +1318,10 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
     <cfif qUserManagerUser.recordcount>
         <cfquery name="qUserManagerPages">
             SELECT pag.*,
+                   <cfif VARIABLES.userManagerTab EQ "paginas" AND NOT VARIABLES.userManagerCanManageContributor>
+                       CASE WHEN pag.tag_prefix='atleta' THEN (SELECT active FROM rr_verified.profile_status(pag.id_pagina))
+                            ELSE pag.verificado END AS verified_active,
+                   </cfif>
                    <cfif VARIABLES.userManagerSchemaReady>
                        coalesce(gest.ativo, true) AS gestao_ativo,
                        coalesce(gest.excluido, false) AS gestao_excluido,
@@ -1285,6 +1344,12 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
         <cfif VARIABLES.userManagerCanManageContributor AND qUserManagerPages.recordcount>
             <cfset VARIABLES.userManagerContributors = VARIABLES.userContributorService.forUser(VARIABLES.userManagerUserId)/>
+            <cfloop query="qUserManagerPages">
+                <cfif compare(qUserManagerPages.tag_prefix,"atleta") EQ 0>
+                    <cfset VARIABLES.userManagerVerifiedProfiles[qUserManagerPages.id_pagina & ""] = VARIABLES.userVerifiedService.detail(
+                        qUserManagerPages.id_pagina,VARIABLES.userVerifiedSigningKey,VARIABLES.userManagerUserId)/>
+                </cfif>
+            </cfloop>
         </cfif>
 
         <cfif VARIABLES.userManagerTab EQ "agendas" AND VARIABLES.userManagerHasAgendas>

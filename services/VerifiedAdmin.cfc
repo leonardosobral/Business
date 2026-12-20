@@ -85,6 +85,42 @@ component output=false {
         ) ";
     }
 
+    // The origins report contains only profiles with previous activity. Look up new athletes separately.
+    variables.grantSearchSql = "WITH matches AS MATERIALIZED (
+        SELECT p.id_pagina AS profile_id,p.id_usuario_cadastro AS user_id,
+               coalesce(nullif(trim(p.nome),''),u.name,'Perfil sem nome') AS name,
+               coalesce(p.tag,'') AS tag,coalesce(u.email,'') AS email,
+               CASE WHEN p.id_pagina=:identity THEN 0 WHEN lower(p.tag)=lower(:tag) THEN 1 ELSE 2 END AS priority
+        FROM public.tb_paginas p
+        JOIN public.tb_usuarios u ON u.id=p.id_usuario_cadastro
+        WHERE p.tag_prefix='atleta' AND (
+            p.id_pagina=:identity OR p.id_usuario_cadastro=:identity
+            OR strpos(lower(p.tag),lower(:tag))>0
+            OR strpos(lower(unaccent(p.nome)),lower(unaccent(:search)))>0
+            OR strpos(lower(unaccent(u.name)),lower(unaccent(:search)))>0
+            OR lower(u.email)=lower(:search)
+            OR EXISTS (SELECT 1 FROM public.tb_paginas_usuarios pu JOIN public.tb_usuarios linked ON linked.id=pu.id_usuario
+                WHERE (linked.id=:identity OR lower(linked.email)=lower(:search)) AND pu.id_pagina=p.id_pagina)
+        ) ORDER BY priority, name, profile_id LIMIT 21 OFFSET :startRow
+    )
+    SELECT m.*,st.active,st.permanent FROM matches m CROSS JOIN LATERAL rr_verified.profile_status(m.profile_id) st
+    ORDER BY m.priority,m.name,m.profile_id";
+
+    public struct function findAthletes(required string search,required numeric page) {
+        var term=left(trim(arguments.search),120);
+        var tag=reReplace(term,"^@","");
+        if (!len(trim(tag))) return {rows=[],hasNext=false};
+        var identity=reFind("^[1-9][0-9]{0,9}$",term) AND val(term)<=2147483647 ? int(term) : 0;
+        var rows=queryExecute(variables.grantSearchSql,{
+            search={value=term,cfsqltype="cf_sql_varchar"},tag={value=tag,cfsqltype="cf_sql_varchar"},
+            identity={value=identity,cfsqltype="cf_sql_integer"},
+            startRow={value=(arguments.page-1)*20,cfsqltype="cf_sql_integer"}
+        },{datasource=variables.ds,returntype="array"});
+        var hasNext=arrayLen(rows)>20;
+        if (hasNext) arrayDeleteAt(rows,21);
+        return {rows=rows,hasNext=hasNext};
+    }
+
     public struct function overview(struct filters={}) {
         var ready=classificationReady();
         var params={};

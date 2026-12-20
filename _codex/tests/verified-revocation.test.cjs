@@ -5,11 +5,15 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 const { PGlite } = require('@electric-sql/pglite');
+const { unaccent } = require('@electric-sql/pglite/contrib/unaccent');
+const classifyFunction = readFileSync(join(__dirname, '../sql/2026-11-24_verified_elite.sql'), 'utf8')
+    .match(/CREATE OR REPLACE FUNCTION rr_verified\.classify_permanent_badge\([\s\S]*?\$function\$;/)[0];
 
 const fixture = `
 CREATE SCHEMA rr_verified;
+CREATE EXTENSION unaccent;
 CREATE TABLE public.tb_usuarios (
-    id integer PRIMARY KEY, name text, is_admin boolean NOT NULL DEFAULT false
+    id integer PRIMARY KEY, name text, is_admin boolean NOT NULL DEFAULT false, email text
 );
 CREATE TABLE public.tb_paginas (
     id_pagina integer PRIMARY KEY, id_usuario_cadastro integer NOT NULL REFERENCES public.tb_usuarios,
@@ -18,6 +22,8 @@ CREATE TABLE public.tb_paginas (
 CREATE TABLE public.tb_paginas_usuarios (
     id_pagina integer NOT NULL REFERENCES public.tb_paginas, id_usuario integer NOT NULL REFERENCES public.tb_usuarios
 );
+CREATE TABLE public.tb_usuarios_gestao (id_usuario integer PRIMARY KEY REFERENCES public.tb_usuarios, ativo boolean, excluido boolean);
+CREATE TABLE public.tb_paginas_gestao (id_pagina integer PRIMARY KEY REFERENCES public.tb_paginas, ativo boolean, excluido boolean);
 CREATE TABLE public.desafios (
     id_usuario integer NOT NULL REFERENCES public.tb_usuarios, desafio text, produto text NOT NULL, status text NOT NULL,
     num_pedido text, obs_pedido text, data_inscricao timestamp DEFAULT now(), PRIMARY KEY(id_usuario,produto)
@@ -100,7 +106,8 @@ LANGUAGE sql STABLE SET search_path=pg_catalog,rr_verified AS $f$
   CASE WHEN permanent THEN NULL::timestamptz ELSE last_end END FROM rights CROSS JOIN permanent_right;
 $f$;
 
-INSERT INTO public.tb_usuarios VALUES (1,'Admin',true),(2,'Corredora',false),(3,'Outro atleta',false);
+INSERT INTO public.tb_usuarios (id,name,is_admin) VALUES (1,'Admin',true),(2,'Corredora',false),(3,'Outro atleta',false);
+UPDATE public.tb_usuarios SET email='pessoa'||id||'@example.test';
 INSERT INTO public.tb_paginas(id_pagina,id_usuario_cadastro,tag,nome,verificado)
     VALUES(102,2,'corredora','Corredora',true),(103,3,'outro','Outro atleta',false);
 INSERT INTO public.tb_paginas_usuarios VALUES (102,2),(103,3);
@@ -156,9 +163,12 @@ async function status(db, id = 102) {
 }
 
 const component = readFileSync(join(__dirname, '../../services/VerifiedRevocation.cfc'), 'utf8');
+const searchSql = readFileSync(join(__dirname, '../../services/VerifiedAdmin.cfc'), 'utf8')
+    .match(/variables\.grantSearchSql\s*=\s*"([^"]+)"/)[1];
 const stateSql = component.match(/variables\.stateSql\s*=\s*"([^"]+)"/)[1];
 const statements = [...component.matchAll(/queryExecute\("([^"]+)"/g)].map(m => m[1]);
-const [history, paymentLock, classificationLock, administrator, pageLock, reclassify, clearFlag, check, audit] = statements;
+const [history, paymentLock, classificationLock, administrator, pageLock, reclassify, clearFlag, check, audit,
+    linkSql, grantSql, classifySql, checkGrant, auditGrant] = statements;
 const reason = 'Fim da cortesia';
 const state = async (db, id = 102) => (await query(db, stateSql, { id }))[0];
 
@@ -172,13 +182,18 @@ async function protectedData(db) {
 }
 
 // Mesmas consultas e ordem de execução do CFC. A assinatura e a sessão são verificações do runtime.
-async function revoke(db, actor = 1, id = 102) {
+async function lockedState(db, actor, id) {
     await query(db, paymentLock, { id });
     await query(db, classificationLock, { id });
     const admins = await query(db, administrator, { actor });
-    if (admins.length !== 1) return 'forbidden';
+    if (admins.length !== 1) return null;
     await query(db, pageLock, { id });
-    const row = await state(db, id);
+    return state(db, id);
+}
+
+async function revoke(db, actor = 1, id = 102) {
+    const row = await lockedState(db, actor, id);
+    if (!row) return 'forbidden';
     if (row.decision !== 'eligible') return row.decision;
     const legacy = row.legacy_id;
     if (legacy) await query(db, reclassify, { id, legacy });
@@ -190,11 +205,30 @@ async function revoke(db, actor = 1, id = 102) {
     return 'revoked';
 }
 
-test('Revogação de Atleta Verificado • SQL do Business', async t => {
-    assert.equal(statements.length, 9);
-    const db = new PGlite();
+async function grant(db, { actor = 1, id = 102, linkedUser = 0, reason = 'Cortesia aprovada', revision } = {}) {
+    const row = await lockedState(db, actor, id);
+    if (!row) return 'forbidden';
+    if (!row.enabled) return 'disabled';
+    if (row.permanent || row.manual || row.legacy_id) return 'permanent';
+    if (row.decision !== 'inactive' || row.active) return row.decision;
+    if (linkedUser && !(await query(db, linkSql, { id, linkedUser })).length) return 'unlinked';
+    assert.deepEqual(await query(db, grantSql, { id }), [{ id_pagina:id }]);
+    const [result] = await query(db, classifySql, { id, actor, reason, revision: revision ?? row.revision });
+    assert.ok(result.revision > 0);
+    assert.deepEqual(await query(db, checkGrant, { id }), [{ active:true, permanent:true }]);
+    await query(db, auditGrant, {
+        id, actor, reason, target:row.user_id, revision:result.revision,
+        source: linkedUser ? 'usuarios' : 'verificados', ip:'192.0.2.1', agent:'Teste'
+    });
+    return 'granted';
+}
+
+test('Concessão e revogação de Atleta Verificado • SQL do Business', async t => {
+    assert.equal(statements.length, 14);
+    const db = new PGlite({ extensions:{ unaccent } });
     t.after(() => db.close());
     await db.exec(fixture);
+    await db.exec(classifyFunction);
 
     // Cada cenário parte da mesma base, inclusive se uma asserção falhar.
     const scenario = (name, fn) => t.test(name, () => db.transaction(async tx => {
@@ -273,6 +307,15 @@ test('Revogação de Atleta Verificado • SQL do Business', async t => {
             assert.deepEqual(await protectedData(tx), before);
             assert.deepEqual(await query(tx, history, { id:102 }), []);
         });
+        await scenario('não concede cortesia com ' + name, async tx => {
+            await tx.exec(unmark);
+            await tx.exec(setup);
+            const before = await protectedData(tx);
+            assert.equal(await grant(tx), expected);
+            assert.equal((await status(tx)).permanent, false);
+            assert.deepEqual(await protectedData(tx), before);
+            assert.deepEqual(await query(tx, history, { id:102 }), []);
+        });
     }
 
     await scenario('compra expirada não impede retirar a cortesia e mantém o histórico financeiro', async tx => {
@@ -315,4 +358,133 @@ test('Revogação de Atleta Verificado • SQL do Business', async t => {
         assert.deepEqual(await query(db, 'SELECT * FROM rr_verified.legacy_reclassifications WHERE profile_id=102'), []);
         assert.deepEqual(await query(db, history, { id:102 }), []);
     });
+
+    await scenario('edição comum preserva a marca do atleta e não permite migrar um selo ativo entre tipos', async tx => {
+        const editor = readFileSync(join(__dirname, '../../administracao/usuarios/includes/backend.cfm'), 'utf8');
+        const update = editor.match(/<cfquery name="qUserManagerUpdatedPage">([\s\S]*?)<\/cfquery>/)[1];
+        // Exercita as expressões da edição que afetam o selo sem depender dos demais campos pessoais.
+        const assignment = update.match(/verificado = CASE[\s\S]+? END,/)[0];
+        const where = update.slice(update.indexOf('WHERE id_pagina ='));
+        const sql = ('UPDATE tb_paginas SET ' + assignment + ' tag_prefix=:prefix ' + where)
+            .replace(/<cfqueryparam [^>]*value="#VARIABLES\.(\w+)#"\/>/g, ':$1');
+        const edit = (prefix, checked) => query(tx, sql, {
+            prefix, userManagerPageIsAthlete:prefix==='atleta',
+            userManagerActionPageId:102, userManagerPageVerified:prefix!=='atleta' && checked
+        });
+        assert.equal((await edit('atleta', false)).length, 1);
+        assert.equal((await status(tx)).permanent, true);
+        assert.deepEqual(await edit('evento', false), []);
+        await tx.exec(unmark);
+        assert.equal((await edit('atleta', true)).length, 1);
+        assert.equal((await status(tx)).active, false);
+        await tx.exec(annual('-1 day'));
+        assert.deepEqual(await edit('evento', true), []);
+        assert.equal((await status(tx)).permanent, false);
+    });
+
+    await scenario('busca por perfil, titular e vínculo, incluindo acentos, sem misturar outros tipos', async tx => {
+        await tx.exec(`
+            UPDATE tb_paginas SET nome='Lúcia Almeida' WHERE id_pagina=102;
+            INSERT INTO tb_paginas_usuarios VALUES(102,3);
+            INSERT INTO tb_paginas(id_pagina,id_usuario_cadastro,tag_prefix,tag,nome)
+              VALUES(104,2,'evento','corredora-evento','Lúcia Almeida')`);
+        const search = (term, startRow = 0) => query(tx, searchSql, {
+            search:term, tag:term.replace(/^@/,''), identity:Number(term) || 0, startRow
+        });
+        for (const term of ['102','2','@CORREDORA','lucia','pessoa2@example.test']) {
+            assert.deepEqual((await search(term)).map(row => row.profile_id), [102]);
+        }
+        for (const term of ['3','PESSOA3@EXAMPLE.TEST']) {
+            const found = await search(term);
+            assert.deepEqual(found.map(row => [row.profile_id,row.user_id,row.active,row.permanent]),
+                [[102,2,true,true],[103,3,true,false]]);
+        }
+        assert.deepEqual(await search('%'), []);
+        assert.deepEqual(await search('102', 20), []);
+        await tx.exec(unmark);
+        assert.equal((await search('102'))[0].active, false);
+    });
+
+    for (const [name, linkedUser] of [['Portal',0],['Usuários, titular',2],['Usuários, vínculo adicional',3]]) {
+        await scenario(name + ' • concede uma única cortesia sem criar compra ou concessão legada', async tx => {
+            await tx.exec(unmark);
+            if (linkedUser === 3) await tx.exec('INSERT INTO tb_paginas_usuarios VALUES(102,3)');
+            const before = await protectedData(tx);
+            const old = await state(tx);
+            assert.equal(await grant(tx, { linkedUser }), 'granted');
+            assert.equal(await grant(tx, { linkedUser }), 'permanent');
+            assert.deepEqual(await query(tx, grantSql, { id:102 }), []);
+            assert.notEqual((await state(tx)).version_key, old.version_key);
+            const after = await protectedData(tx);
+            const [entry] = after.admin_classifications;
+            assert.deepEqual([entry.actor_id,entry.profile_id,entry.category,entry.reason], [1,102,'cortesia','Cortesia aprovada']);
+            assert.deepEqual({ ...before, admin_classifications:[entry] }, after);
+            const logs = await query(tx, 'SELECT * FROM tb_usuarios_gestao_auditoria');
+            assert.equal(logs.length, 1);
+            const [log] = logs;
+            assert.deepEqual([log.id_usuario_autor,log.id_usuario_alvo,log.id_pagina_alvo], [1,2,102]);
+            assert.deepEqual(log.dados_anteriores, { verificado:false, permanente:false });
+            assert.deepEqual(log.dados_novos, {
+                verificado:true, permanente:true, categoria:'cortesia', motivo:entry.reason,
+                origem:linkedUser ? 'usuarios' : 'verificados', revisao:entry.revision
+            });
+        });
+    }
+
+    await scenario('revoga e concede de novo sem apagar histórico, classificações ou reclassificação do legado', async tx => {
+        await tx.exec(legacy);
+        await tx.exec(classification);
+        assert.equal(await revoke(tx), 'revoked');
+        const reclassified = await query(tx, 'SELECT * FROM rr_verified.legacy_reclassifications ORDER BY profile_id');
+        assert.equal(await grant(tx, { linkedUser:2 }), 'granted');
+        assert.equal(await revoke(tx), 'revoked');
+        assert.equal(await grant(tx, { reason:'Nova decisão' }), 'granted');
+        assert.deepEqual(await query(tx, 'SELECT * FROM rr_verified.legacy_reclassifications ORDER BY profile_id'), reclassified);
+        assert.deepEqual((await query(tx, history, { id:102 })).map(r => [r.action_code,r.source,r.reason]), [
+            ['atleta_verificado_conceder','verificados','Nova decisão'],
+            ['atleta_verificado_revogar','verificados',reason],
+            ['atleta_verificado_conceder','usuarios','Cortesia aprovada'],
+            ['atleta_verificado_revogar','verificados',reason]
+        ]);
+        assert.deepEqual((await protectedData(tx)).admin_classifications.map(row => row.reason),
+            ['Cortesia da equipe','Cortesia aprovada','Nova decisão']);
+    });
+
+    await scenario('recusa operador sem privilégio, vínculo removido ou inativo e outros tipos de página', async tx => {
+        await tx.exec(unmark);
+        assert.equal(await grant(tx, { actor:2 }), 'forbidden');
+        assert.equal(await grant(tx, { linkedUser:3 }), 'unlinked');
+        await tx.exec('INSERT INTO tb_paginas_usuarios VALUES(102,3); INSERT INTO tb_usuarios_gestao VALUES(3,false,false)');
+        assert.equal(await grant(tx, { linkedUser:3 }), 'unlinked');
+        await tx.exec("UPDATE tb_paginas SET tag_prefix='evento' WHERE id_pagina=102");
+        assert.equal(await grant(tx), 'profile');
+        assert.deepEqual(await query(tx, history, { id:102 }), []);
+    });
+
+    for (const [table, id] of [['tb_paginas_gestao',102],['tb_usuarios_gestao',2]]) {
+        await scenario('recusa página ou titular inativo e excluído em ' + table, async tx => {
+            await tx.exec(unmark);
+            await tx.exec(`INSERT INTO ${table} VALUES(${id},false,false)`);
+            assert.equal(await grant(tx), 'disabled');
+            await tx.exec(`UPDATE ${table} SET excluido=true`);
+            assert.equal(await grant(tx), 'disabled');
+            assert.equal((await status(tx)).active, false);
+        });
+    }
+
+    // Começar sem selo e confirmar que as duas etapas podem falhar sem deixar a página marcada.
+    await db.exec(unmark);
+    for (const [step, code] of [['classificação','40001'],['auditoria','23514']]) {
+        await t.test('falha de ' + step + ' reverte a concessão inteira', async () => {
+            await assert.rejects(db.transaction(async tx => {
+                if (step === 'auditoria') {
+                    await tx.exec("ALTER TABLE tb_usuarios_gestao_auditoria ADD CHECK(acao <> 'atleta_verificado_conceder')");
+                }
+                await grant(tx, { revision:step === 'classificação' ? 999 : 0 });
+            }), { code });
+            assert.equal((await status(db)).active, false);
+            assert.deepEqual(await query(db, 'SELECT * FROM rr_verified.admin_classifications'), []);
+            assert.deepEqual(await query(db, history, { id:102 }), []);
+        });
+    }
 });

@@ -1,0 +1,92 @@
+.rr-verified-grant {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: .8rem 1rem;
+    align-items: center;
+    padding: 1rem;
+    margin-bottom: 1.25rem;
+    border: 1px solid var(--business-ui-border);
+    border-radius: .65rem;
+    background: var(--business-ui-surface);
+    overflow-wrap: anywhere;
+}
+.rr-verified-grant-summary { display: flex; align-items: center; gap: .6rem 1.25rem; flex-wrap: wrap; }
+.rr-verified-grant small, .rr-verified-grant-history span {
+    display: block;
+    color: var(--business-muted);
+    font-size: .82rem;
+}
+.rr-verified-grant-history span { display: inline; }
+.rr-verified-link, .rr-verified-grant-history summary { color: var(--business-accent); font-size: .86rem; }
+.rr-verified-link:hover { text-decoration: underline; color: white; }
+.rr-verified-grant-action, .rr-verified-grant-summary { min-width: 0; }
+.rr-verified-grant-history, .rr-verified-grant-action[open], .rr-verified-blocked { grid-column: 1 / -1; }
+.rr-verified-grant summary { cursor: pointer; }
+.rr-verified-grant summary:focus-visible, .rr-verified-confirm input:focus-visible {
+    outline: 2px solid var(--business-accent);
+    outline-offset: 3px;
+}
+.rr-verified-grant-action > summary { list-style: none; }
+.rr-verified-grant-action > summary::-webkit-details-marker { display: none; }
+.rr-verified-grant-action[open] > summary span:first-child,
+.rr-verified-grant-action:not([open]) > summary span:nth-child(2) { display: none; }
+.rr-verified-grant .btn-warning, .rr-verified-results .btn-warning, .rr-verified-search .btn-warning,
+.verified-page .rr-verified-start {
+    color: var(--business-field);
+    background-color: var(--business-accent);
+    font-weight: 600;
+}
+.rr-verified-grant-action[open] {
+    padding: 1rem;
+    border: 1px solid var(--business-ui-border);
+    border-radius: .5rem;
+    background: var(--business-field);
+}
+.rr-verified-grant-action[open] > summary {
+    float: right;
+    margin: 0 0 .6rem .8rem;
+    color: var(--business-muted);
+    border: 1px solid var(--business-ui-border-strong);
+    background: transparent;
+}
+.rr-verified-grant-action[open] > summary:hover { background: var(--business-ui-surface-strong); color: white; }
+.rr-verified-grant-action h3 { font-weight: 600; font-size: 1rem; margin-bottom: .5rem; }
+.rr-verified-grant-action p { color: var(--business-muted); font-size: .87rem; }
+.rr-verified-grant-action label { font-size: .9rem; }
+.rr-verified-grant .rr-verified-grant-action textarea.form-control {
+    margin: .45rem 0;
+    padding: .6rem;
+    min-height: 5rem;
+    width: 100%;
+    resize: vertical;
+    color: white;
+    border: 1px solid var(--business-ui-border-strong);
+    background: var(--business-panel);
+}
+.rr-verified-grant .rr-verified-grant-action textarea.form-control:focus { border-color: var(--business-accent); }
+.rr-verified-grant .rr-verified-confirm { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; }
+.rr-verified-confirm input { margin-top: .2rem; accent-color: var(--business-accent); }
+.rr-verified-grant-history { font-size: .86rem; }
+.rr-verified-grant-history ol { margin: .75rem 0 0; padding: 0; list-style: none; }
+.rr-verified-grant-history li { padding: .15rem 0 .15rem .85rem; border-left: 2px solid var(--business-ui-border-strong); }
+.rr-verified-grant-history li + li { margin-top: .85rem; }
+.rr-verified-grant-history p { margin: .25rem 0 0; white-space: pre-wrap; }
+.verified-detail .rr-verified-grant, .verified-heading + .rr-verified-search { margin-top: 1rem; }
+.rr-verified-results { padding: .25rem 1.25rem; }
+.rr-verified-results article {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,.5fr) auto;
+    align-items: center;
+    gap: .5rem 1rem;
+    overflow-wrap: anywhere;
+    padding: 1rem 0;
+    font-size: .9rem;
+}
+.rr-verified-results article + article { border-top: 1px solid var(--business-ui-border); }
+@media (max-width:767px) {
+    .rr-verified-grant, .rr-verified-results article { grid-template-columns: minmax(0,1fr); }
+    .rr-verified-grant, .rr-verified-grant-action[open] { padding: .8rem; }
+    .rr-verified-grant-action[open] > summary { float: none; margin: 0 0 .9rem; }
+    .rr-verified-grant .btn, .rr-verified-results .btn { white-space: normal; max-width: 100%; }
+    .rr-verified-results .btn { justify-self: start; }
+}

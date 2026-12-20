@@ -607,6 +607,7 @@ function userManagerDateInput(any value = "") {
         <cfif VARIABLES.userManagerShowingDetail AND VARIABLES.userManagerTab EQ "paginas">
           <cfif VARIABLES.userManagerCanManageContributor>
             <link rel="stylesheet" href="/assets/css/contributor-actions.css?v=1"/>
+            <link rel="stylesheet" href="/assets/css/verified-grant.css?v=1"/>
           </cfif>
           <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
             <div><h5 class="mb-1">Páginas vinculadas</h5><p class="small text-muted mb-0">Edite perfis, privacidade, redes e estado administrativo separadamente.</p></div>
@@ -627,7 +628,21 @@ function userManagerDateInput(any value = "") {
               <cfset VARIABLES.userManagerPageRow = queryGetRow(qUserManagerPages, qUserManagerPages.currentRow)/>
               <cfset VARIABLES.userManagerShowContributor = VARIABLES.userManagerCanManageContributor AND structKeyExists(VARIABLES.userManagerContributors, qUserManagerPages.id_pagina & "")/>
               <cfset VARIABLES.userManagerShowBadgeHistory = VARIABLES.userManagerShowContributor AND val(URL.colaborador ?: 0) EQ qUserManagerPages.id_pagina/>
-              <details class="user-manager-page-card mb-3" <cfif VARIABLES.userManagerShowBadgeHistory OR (VARIABLES.userManagerShowContributor AND qUserManagerPages.recordcount EQ 1)>open</cfif>>
+              <cfset VARIABLES.userManagerIsAthlete = compare(qUserManagerPages.tag_prefix,"atleta") EQ 0/>
+              <cfset VARIABLES.userManagerShowVerified = VARIABLES.userManagerIsAthlete AND VARIABLES.userManagerCanManageContributor/>
+              <cfset VARIABLES.userManagerShowVerifiedHistory = VARIABLES.userManagerShowVerified AND val(URL.verificado ?: 0) EQ qUserManagerPages.id_pagina/>
+              <cfif VARIABLES.userManagerShowVerified>
+                <cfset VARIABLES.userManagerVerified = VARIABLES.userManagerVerifiedProfiles[qUserManagerPages.id_pagina & ""]/>
+                <cfif NOT VARIABLES.userManagerFormIsActive OR VARIABLES.userManagerFormIsDeleted>
+                  <cfset VARIABLES.userManagerVerified.canGrant = false/>
+                  <cfset VARIABLES.userManagerVerified.grantToken = ""/>
+                  <cfset VARIABLES.userManagerVerified.grantBlocked = "A conta vinculada está inativa."/>
+                </cfif>
+                <cfset VARIABLES.userManagerVerifiedActive = VARIABLES.userManagerVerified.active/>
+              <cfelse>
+                <cfset VARIABLES.userManagerVerifiedActive = VARIABLES.userManagerIsAthlete ? qUserManagerPages.verified_active : qUserManagerPages.verificado/>
+              </cfif>
+              <details class="user-manager-page-card mb-3" <cfif VARIABLES.userManagerShowBadgeHistory OR VARIABLES.userManagerShowVerifiedHistory OR (VARIABLES.userManagerShowVerified AND qUserManagerPages.recordcount EQ 1)>open</cfif>>
                 <cfoutput>
                 <summary class="p-3 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2">
                   <div class="d-flex align-items-center gap-3">
@@ -646,7 +661,7 @@ function userManagerDateInput(any value = "") {
                         <span class="badge badge-secondary">Sem selo de colaborador</span>
                       </cfif>
                     </cfif>
-                    <span class="badge <cfif userManagerBoolean(qUserManagerPages.verificado)>badge-success<cfelse>badge-secondary</cfif>"><cfif userManagerBoolean(qUserManagerPages.verificado)>Verificada<cfelse>Não verificada</cfif></span>
+                    <span class="badge <cfif userManagerBoolean(VARIABLES.userManagerVerifiedActive)>badge-success<cfelse>badge-secondary</cfif>"><cfif VARIABLES.userManagerIsAthlete><cfif userManagerBoolean(VARIABLES.userManagerVerifiedActive)>Atleta Verificado<cfelse>Sem selo de verificado</cfif><cfelseif userManagerBoolean(VARIABLES.userManagerVerifiedActive)>Verificada<cfelse>Não verificada</cfif></span>
                     <span class="badge <cfif userManagerBoolean(qUserManagerPages.gestao_ativo) AND NOT userManagerBoolean(qUserManagerPages.gestao_excluido)>badge-info<cfelse>badge-secondary</cfif>"><cfif userManagerBoolean(qUserManagerPages.gestao_excluido)>Excluída<cfelseif userManagerBoolean(qUserManagerPages.gestao_ativo)>Ativa<cfelse>Inativa</cfif></span>
                   </div>
                 </summary>
@@ -664,6 +679,16 @@ function userManagerDateInput(any value = "") {
                       }/>
                       <cfinclude template="../../includes/estrutura/contributor_actions.cfm"/>
                     </section>
+                  </cfif>
+                  <cfif VARIABLES.userManagerShowVerified>
+                    <cfset verifiedGrantPanel={
+                      status=VARIABLES.userManagerVerified,profileId=qUserManagerPages.id_pagina,
+                      name=qUserManagerPages.nome,tag=qUserManagerPages.tag,
+                      linkedUserId=VARIABLES.userManagerUserId,token=VARIABLES.userManagerCsrf,
+                      url="/administracao/usuarios/?user_id=" & VARIABLES.userManagerUserId & "&aba=paginas",
+                      showHistory=VARIABLES.userManagerShowVerifiedHistory
+                    }/>
+                    <cfinclude template="../../includes/estrutura/verified_grant.cfm"/>
                   </cfif>
                   <cfif VARIABLES.userManagerCanMutateDetail AND NOT userManagerBoolean(qUserManagerPages.gestao_excluido)>
                     <cfinclude template="includes/page_form.cfm"/>
@@ -861,6 +886,15 @@ function userManagerDateInput(any value = "") {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll("[data-page-verification]").forEach(function (field) {
+    const prefix = field.closest("form").elements.tag_prefix;
+    const update = function () {
+      field.hidden = prefix.value.trim().toLowerCase() === "atleta";
+      field.querySelector("input").disabled = field.hidden;
+    };
+    prefix.addEventListener("input", update);
+    update();
+  });
   document.querySelectorAll("form[data-confirm]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
       if (!window.confirm(form.getAttribute("data-confirm"))) {
