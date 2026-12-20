@@ -167,8 +167,8 @@ const searchSql = readFileSync(join(__dirname, '../../services/VerifiedAdmin.cfc
     .match(/variables\.grantSearchSql\s*=\s*"([^"]+)"/)[1];
 const stateSql = component.match(/variables\.stateSql\s*=\s*"([^"]+)"/)[1];
 const statements = [...component.matchAll(/queryExecute\("([^"]+)"/g)].map(m => m[1]);
-const [history, paymentLock, classificationLock, administrator, pageLock, reclassify, clearFlag, check, audit,
-    linkSql, grantSql, classifySql, checkGrant, auditGrant] = statements;
+const [history, paymentLock, classificationLock, administrator, pageLock, linkSql, reclassify, clearFlag, check, audit,
+    grantSql, classifySql, checkGrant, auditGrant] = statements;
 const reason = 'Fim da cortesia';
 const state = async (db, id = 102) => (await query(db, stateSql, { id }))[0];
 
@@ -191,16 +191,18 @@ async function lockedState(db, actor, id) {
     return state(db, id);
 }
 
-async function revoke(db, actor = 1, id = 102) {
+async function revoke(db, actor = 1, id = 102, linkedUser = 0) {
     const row = await lockedState(db, actor, id);
     if (!row) return 'forbidden';
     if (row.decision !== 'eligible') return row.decision;
+    if (linkedUser && !(await query(db, linkSql, { id, linkedUser })).length) return 'unlinked';
     const legacy = row.legacy_id;
     if (legacy) await query(db, reclassify, { id, legacy });
     if (row.manual) await query(db, clearFlag, { id });
     assert.deepEqual(await query(db, check, { id }), [{ active:false, permanent:false }]);
     await query(db, audit, {
-        id, legacy, actor, reason, manual: row.manual, target: row.user_id, ip: '192.0.2.1', agent: 'Teste'
+        id, legacy, actor, reason, manual: row.manual, target: row.user_id,
+        source: linkedUser ? 'usuarios' : 'verificados', ip: '192.0.2.1', agent: 'Teste'
     });
     return 'revoked';
 }
@@ -236,10 +238,20 @@ test('Concessão e revogação de Atleta Verificado • SQL do Business', async 
         await tx.rollback();
     }));
 
+    await t.test('as duas operações validam o vínculo antes da gravação e a origem é derivada no serviço', () => {
+        for (const [method, mutation] of [['revoke', reclassify], ['grant', grantSql]]) {
+            const body = component.split('public void function ' + method + '(')[1].split('public void function')[0];
+            assert.match(body.split(mutation)[0], /requireManagedLink\(id,\s*arguments\.managedUser\)/);
+            assert.match(body, /source=\{value=arguments\.managedUser\s*>\s*0\s*\?\s*"usuarios"\s*:\s*"verificados"/);
+        }
+    });
+
     await scenario('exige administrador e perfil de atleta', async tx => {
         assert.equal(await revoke(tx, 2), 'forbidden');
+        assert.equal(await revoke(tx, 2, 102, 2), 'forbidden');
         await tx.exec("UPDATE tb_paginas SET tag_prefix='evento' WHERE id_pagina=102");
         assert.equal(await revoke(tx), 'profile');
+        assert.equal(await revoke(tx, 1, 102, 2), 'profile');
         assert.equal((await status(tx)).permanent, true);
         assert.deepEqual(await query(tx, history, { id:102 }), []);
     });
@@ -274,12 +286,63 @@ test('Concessão e revogação de Atleta Verificado • SQL do Business', async 
             const [log] = logs;
             assert.deepEqual([log.id_usuario_autor, log.id_usuario_alvo, log.id_pagina_alvo], [1,2,102]);
             assert.deepEqual(log.dados_anteriores, { verificado:manual, legacy_grant_id:row.legacy_id || null, permanente:true });
-            assert.deepEqual(log.dados_novos, { permanente:false, motivo:reason });
+            assert.deepEqual(log.dados_novos, { permanente:false, motivo:reason, origem:'verificados' });
             const [item] = await query(tx, history, { id:102 });
             assert.equal(item.actor, 'Admin');
             assert.equal(item.reason, reason);
+            assert.equal(item.source, 'verificados');
         });
     }
+
+    for (const [where, linkedUser] of [['titular',2],['segundo vínculo',3]]) {
+        await scenario('Usuários • revoga a marca e o legado pelo ' + where + ', preservando o titular', async tx => {
+            if (linkedUser === 3) await tx.exec('INSERT INTO tb_paginas_usuarios VALUES(102,3)');
+            await tx.exec(legacy);
+            const before = await protectedData(tx);
+            const old = await state(tx);
+            assert.equal(await revoke(tx, 1, 102, linkedUser), 'revoked');
+            assert.equal(await revoke(tx, 1, 102, linkedUser), 'inactive');
+            assert.equal((await status(tx)).active, false);
+            assert.equal((await status(tx,103)).active, true);
+            assert.notEqual((await state(tx)).version_key, old.version_key);
+            assert.deepEqual(await protectedData(tx), before);
+            const logs = await query(tx, 'SELECT * FROM tb_usuarios_gestao_auditoria');
+            assert.equal(logs.length, 1);
+            const [log] = logs;
+            assert.deepEqual([log.id_usuario_autor,log.id_usuario_alvo,log.id_pagina_alvo], [1,2,102]);
+            assert.equal(log.dados_anteriores.legacy_grant_id, old.legacy_id);
+            assert.deepEqual(log.dados_novos, { permanente:false, motivo:reason, origem:'usuarios' });
+            assert.equal((await query(tx, history, { id:102 }))[0].source, 'usuarios');
+            assert.deepEqual(await query(tx, history, { id:103 }), []);
+        });
+    }
+
+    await scenario('Usuários • exige vínculo válido no envio, inclusive para o titular', async tx => {
+        await tx.exec(legacy);
+        const before = await state(tx);
+        await tx.exec('DELETE FROM tb_paginas_usuarios WHERE id_pagina=102');
+        assert.equal(await revoke(tx, 1, 102, 2), 'unlinked');
+        assert.equal(await revoke(tx, 1, 102, 3), 'unlinked');
+        await tx.exec('INSERT INTO tb_paginas_usuarios VALUES(102,3); INSERT INTO tb_usuarios_gestao VALUES(3,false,false)');
+        assert.equal(await revoke(tx, 1, 102, 3), 'unlinked');
+        await tx.exec('UPDATE tb_usuarios_gestao SET ativo=true, excluido=true WHERE id_usuario=3');
+        assert.equal(await revoke(tx, 1, 102, 3), 'unlinked');
+        assert.deepEqual(await state(tx), before);
+        assert.deepEqual(await query(tx, history, { id:102 }), []);
+    });
+
+    await scenario('histórico anterior à tela Usuários mantém a origem Verificados e o motivo', async tx => {
+        await tx.exec(`INSERT INTO tb_usuarios_gestao_auditoria
+            (id_usuario_alvo,id_pagina_alvo,id_usuario_autor,acao,dados_novos)
+            VALUES (2,102,1,'atleta_verificado_revogar','{"permanente":false,"motivo":"Registro anterior"}')`);
+        assert.equal(await revoke(tx, 1, 102, 2), 'revoked');
+        assert.equal(await grant(tx, { linkedUser:2 }), 'granted');
+        assert.deepEqual((await query(tx, history, { id:102 })).map(r => [r.action_code,r.source,r.reason]), [
+            ['atleta_verificado_conceder','usuarios','Cortesia aprovada'],
+            ['atleta_verificado_revogar','usuarios',reason],
+            ['atleta_verificado_revogar','verificados','Registro anterior']
+        ]);
+    });
 
     for (const [name, setup, expected] of [
         ['pagamento em vigor', annual('-1 day'), 'annual'],
@@ -303,6 +366,7 @@ test('Concessão e revogação de Atleta Verificado • SQL do Business', async 
             const before = await protectedData(tx);
             assert.equal((await status(tx)).status, 'permanent');
             assert.equal(await revoke(tx), expected);
+            assert.equal(await revoke(tx, 1, 102, 2), expected);
             assert.equal((await status(tx)).permanent, true);
             assert.deepEqual(await protectedData(tx), before);
             assert.deepEqual(await query(tx, history, { id:102 }), []);
@@ -346,18 +410,20 @@ test('Concessão e revogação de Atleta Verificado • SQL do Business', async 
         assert.notEqual((await state(tx)).version_key, old.version_key);
     });
 
-    await t.test('uma falha real na auditoria desfaz a reclassificação e a alteração da página', async () => {
-        const before = await protectedData(db);
-        await assert.rejects(db.transaction(async tx => {
-            await tx.exec(legacy);
-            await tx.exec("ALTER TABLE tb_usuarios_gestao_auditoria ADD CHECK(acao <> 'atleta_verificado_revogar')");
-            await revoke(tx);
-        }), { code:'23514' });
-        assert.equal((await status(db)).permanent, true);
-        assert.deepEqual(await protectedData(db), before);
-        assert.deepEqual(await query(db, 'SELECT * FROM rr_verified.legacy_reclassifications WHERE profile_id=102'), []);
-        assert.deepEqual(await query(db, history, { id:102 }), []);
-    });
+    for (const [screen, linkedUser] of [['Verificados',0],['Usuários',2]]) {
+        await t.test(screen + ' • falha na auditoria desfaz a reclassificação e a alteração da página', async () => {
+            const before = await protectedData(db);
+            await assert.rejects(db.transaction(async tx => {
+                await tx.exec(legacy);
+                await tx.exec("ALTER TABLE tb_usuarios_gestao_auditoria ADD CHECK(acao <> 'atleta_verificado_revogar')");
+                await revoke(tx, 1, 102, linkedUser);
+            }), { code:'23514' });
+            assert.equal((await status(db)).permanent, true);
+            assert.deepEqual(await protectedData(db), before);
+            assert.deepEqual(await query(db, 'SELECT * FROM rr_verified.legacy_reclassifications WHERE profile_id=102'), []);
+            assert.deepEqual(await query(db, history, { id:102 }), []);
+        });
+    }
 
     await scenario('edição comum preserva a marca do atleta e não permite migrar um selo ativo entre tipos', async tx => {
         const editor = readFileSync(join(__dirname, '../../administracao/usuarios/includes/backend.cfm'), 'utf8');

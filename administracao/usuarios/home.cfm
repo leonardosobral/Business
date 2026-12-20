@@ -637,6 +637,11 @@ function userManagerDateInput(any value = "") {
                   <cfset VARIABLES.userManagerVerified.canGrant = false/>
                   <cfset VARIABLES.userManagerVerified.grantToken = ""/>
                   <cfset VARIABLES.userManagerVerified.grantBlocked = "A conta vinculada está inativa."/>
+                  <cfif VARIABLES.userManagerVerified.eligible>
+                    <cfset VARIABLES.userManagerVerified.eligible = false/>
+                    <cfset VARIABLES.userManagerVerified.signature = ""/>
+                    <cfset VARIABLES.userManagerVerified.blocked = "A conta vinculada está inativa."/>
+                  </cfif>
                 </cfif>
                 <cfset VARIABLES.userManagerVerifiedActive = VARIABLES.userManagerVerified.active/>
               <cfelse>

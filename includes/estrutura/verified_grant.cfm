@@ -6,9 +6,11 @@
 <cfset grantView=VARIABLES.verifiedGrantPanel/>
 <cfset grantState=grantView.status/>
 <cfset grantFromUsers=grantView.linkedUserId GT 0/>
+<!--- Portal already has its own revocation form. Only show this one in Users. --->
+<cfset userCanRevokeVerified=grantFromUsers AND grantState.active AND grantState.eligible/>
 <cfoutput>
 <cfif grantFromUsers OR NOT grantState.active OR arrayLen(grantState.history)>
-    <section class="rr-verified-grant" aria-label="Cortesia de Atleta Verificado">
+    <section class="rr-verified-grant" aria-label="Selo de Atleta Verificado">
         <cfif grantFromUsers OR NOT grantState.active>
             <div class="rr-verified-grant-summary">
                 <div>
@@ -19,15 +21,15 @@
                     <a href="/portal/verificados/?page_id=#grantView.profileId###detalhes" class="rr-verified-link">Ver origens do selo</a>
                 </cfif>
             </div>
-            <cfif grantState.canGrant>
+            <cfif grantState.canGrant OR userCanRevokeVerified>
                 <details class="rr-verified-grant-action">
-                    <summary class="btn btn-warning btn-sm">
-                        <span>Conceder selo grátis</span><span>Cancelar</span>
+                    <summary class="btn btn-sm #userCanRevokeVerified ? 'btn-outline-danger' : 'btn-warning'#">
+                        <span>#userCanRevokeVerified ? 'Revogar selo' : 'Conceder selo grátis'#</span><span>Cancelar</span>
                         <span class="visually-hidden"> · Atleta Verificado · #encodeForHTML(grantView.name)#</span>
                     </summary>
                     <form method="post" action="#encodeForHTMLAttribute(grantView.url)#">
                         <cfif grantFromUsers>
-                            <input type="hidden" name="user_manager_action" value="conceder_verificado"/>
+                            <input type="hidden" name="user_manager_action" value="#userCanRevokeVerified ? 'revogar_verificado' : 'conceder_verificado'#"/>
                             <input type="hidden" name="user_manager_csrf" value="#encodeForHTMLAttribute(grantView.token)#"/>
                             <input type="hidden" name="user_id" value="#grantView.linkedUserId#"/>
                             <input type="hidden" name="return_tab" value="paginas"/>
@@ -36,22 +38,30 @@
                             <input type="hidden" name="verified_csrf" value="#encodeForHTMLAttribute(grantView.token)#"/>
                         </cfif>
                         <input type="hidden" name="profile_id" value="#grantView.profileId#"/>
-                        <input type="hidden" name="grant_token" value="#encodeForHTMLAttribute(grantState.grantToken)#"/>
-                        <h3>Conceder o selo de Atleta Verificado a #encodeForHTML(grantView.name)#?</h3>
-                        <p>O perfil receberá os benefícios da verificação sem cobrança e sem vencimento. A concessão ficará registrada como cortesia.</p>
-                        <cfif grantFromUsers AND grantView.linkedUserId NEQ grantState.user_id>
-                            <p class="text-warning">Esta página pertence ao usuário #grantState.user_id#. A concessão vale para o perfil inteiro.</p>
+                        <cfif userCanRevokeVerified>
+                            <input type="hidden" name="revoke_token" value="#encodeForHTMLAttribute(grantState.signature)#"/>
+                            <h3>Revogar o selo de #encodeForHTML(grantView.name)#?</h3>
+                            <p>O perfil perderá a verificação permanente e os benefícios vinculados a ela. Os demais selos serão mantidos.</p>
+                        <cfelse>
+                            <input type="hidden" name="grant_token" value="#encodeForHTMLAttribute(grantState.grantToken)#"/>
+                            <h3>Conceder o selo de Atleta Verificado a #encodeForHTML(grantView.name)#?</h3>
+                            <p>O perfil receberá os benefícios da verificação sem cobrança e sem vencimento. A concessão ficará registrada como cortesia.</p>
                         </cfif>
-                        <label for="verified-grant-reason-#grantView.profileId#">Motivo da concessão</label>
+                        <cfif grantFromUsers AND grantView.linkedUserId NEQ grantState.user_id>
+                            <p class="text-warning">Esta página pertence ao usuário #grantState.user_id#. A alteração vale para o perfil inteiro.</p>
+                        </cfif>
+                        <label for="verified-grant-reason-#grantView.profileId#">Motivo da #userCanRevokeVerified ? 'revogação' : 'concessão'#</label>
                         <textarea class="form-control" id="verified-grant-reason-#grantView.profileId#" name="reason" required minlength="5" maxlength="1000" rows="3" aria-describedby="verified-grant-hint-#grantView.profileId#"></textarea>
                         <small id="verified-grant-hint-#grantView.profileId#">De 5 a 1.000 caracteres. Seu nome e o motivo ficarão no histórico administrativo.</small>
                         <label class="rr-verified-confirm">
-                            <input type="checkbox" name="confirm_grant" value="1" required/>
-                            <span>Confirmo a concessão gratuita para o perfil #grantView.profileId#<cfif len(grantView.tag)> (@#encodeForHTML(grantView.tag)#)</cfif>.</span>
+                            <input type="checkbox" name="#userCanRevokeVerified ? 'confirm_revoke' : 'confirm_grant'#" value="1" required/>
+                            <span>Confirmo a #userCanRevokeVerified ? 'revogação' : 'concessão gratuita'# para o perfil #grantView.profileId#<cfif len(grantView.tag)> (@#encodeForHTML(grantView.tag)#)</cfif>.</span>
                         </label>
-                        <button type="submit" class="btn btn-sm btn-warning">Confirmar concessão</button>
+                        <button type="submit" class="btn btn-sm #userCanRevokeVerified ? 'btn-danger' : 'btn-warning'#">Confirmar #userCanRevokeVerified ? 'revogação' : 'concessão'#</button>
                     </form>
                 </details>
+            <cfelseif grantFromUsers AND grantState.active>
+                <small class="rr-verified-blocked"><strong>Revogação bloqueada.</strong> #encodeForHTML(grantState.blocked)#</small>
             <cfelseif NOT grantState.permanent>
                 <small class="rr-verified-blocked">#encodeForHTML(grantState.grantBlocked)#</small>
             </cfif>

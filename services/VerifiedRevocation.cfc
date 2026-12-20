@@ -70,13 +70,20 @@ component output=false {
         return hmac("grant/" & arguments.managedUser & "/" & arguments.row.version_key,arguments.signingKey,"HmacSHA256");
     }
 
+    private string function revokeSignature(required struct row,required string signingKey,required numeric managedUser) {
+        // Keep existing Portal confirmations valid. In Users, also bind the action to the linked account.
+        var payload=arguments.row.version_key;
+        if (arguments.managedUser>0) payload="revoke/" & arguments.managedUser & "/" & payload;
+        return hmac(payload,arguments.signingKey,"HmacSHA256");
+    }
+
     public struct function detail(required numeric profileId,required string signingKey,numeric managedUser=0) {
         var row=state(arguments.profileId);
         var result={eligible=row.decision=="eligible",blocked="",signature="",active=row.active,permanent=row.permanent,
             user_id=row.user_id,grantBlocked=grantBlock(row),grantToken=""};
         result.canGrant=!len(result.grantBlocked);
         if (result.canGrant) result.grantToken=grantSignature(row,arguments.signingKey,arguments.managedUser);
-        if (result.eligible) result.signature=hmac(row.version_key,arguments.signingKey,"HmacSHA256");
+        if (result.eligible) result.signature=revokeSignature(row,arguments.signingKey,arguments.managedUser);
         else result.blocked=variables.blocks[row.decision];
         result.history=queryExecute("SELECT coalesce(nullif(u.name,''),'Administrador') AS actor,a.acao AS action_code,
                 coalesce(a.dados_novos->>'motivo',a.dados_novos->>'MOTIVO','') AS reason,
@@ -101,9 +108,21 @@ component output=false {
         return state(arguments.profileId);
     }
 
+    private void function requireManagedLink(required struct id,required numeric managedUser) {
+        if (arguments.managedUser==0) return;
+        var link=queryExecute("SELECT pu.id_pagina FROM public.tb_paginas_usuarios pu
+            LEFT JOIN public.tb_usuarios_gestao ug ON ug.id_usuario=pu.id_usuario
+            WHERE pu.id_pagina=:id AND pu.id_usuario=:linkedUser
+              AND coalesce(ug.ativo,true) AND NOT coalesce(ug.excluido,false)
+            FOR SHARE OF pu",{id=arguments.id,linkedUser={value=arguments.managedUser,cfsqltype="cf_sql_integer"}},variables.db);
+        if (!arrayLen(link)) throw(type="VerifiedRevocation.Conflict",message="Confira o vínculo da página com a conta ativa.");
+    }
+
     public void function revoke(required numeric profileId,required numeric actorId,required string reason,
-            required string signature,required string signingKey) {
+            required string signature,required string signingKey,numeric managedUser=0) {
         var note=trim(arguments.reason);
+        if (arguments.managedUser<0 OR !len(arguments.signingKey))
+            throw(type="VerifiedRevocation.Invalid",message="Reabra o perfil para confirmar a revogação.");
         if (arguments.profileId<=0 OR arguments.actorId<=0 OR len(note)<5 OR len(note)>1000)
             throw(type="VerifiedRevocation.Invalid",message="Informe um motivo de 5 a 1.000 caracteres.");
         var id={value=arguments.profileId,cfsqltype="cf_sql_integer"};
@@ -111,8 +130,9 @@ component output=false {
         transaction isolation="read_committed" {
             var row=lockedState(arguments.profileId,id,actor);
             if (row.decision!="eligible") throw(type="VerifiedRevocation.Conflict",message=variables.blocks[row.decision]);
-            if (compare(hmac(row.version_key,arguments.signingKey,"HmacSHA256"),arguments.signature)!=0)
+            if (compare(revokeSignature(row,arguments.signingKey,arguments.managedUser),arguments.signature)!=0)
                 throw(type="VerifiedRevocation.Conflict",message="O perfil ou a concessão mudou. Confira os dados antes de confirmar novamente.");
+            requireManagedLink(id,arguments.managedUser);
 
             // Preserve the original grant. Only the explicit administrative reason applies to this reclassification.
             var legacy={value=row.legacy_id,cfsqltype="cf_sql_bigint"};
@@ -136,8 +156,9 @@ component output=false {
                 (id_usuario_alvo,id_pagina_alvo,id_usuario_autor,acao,dados_anteriores,dados_novos,endereco_ip,user_agent)
                 VALUES (:target,:id,:actor,'atleta_verificado_revogar',
                     jsonb_build_object('verificado',CAST(:manual AS boolean),'legacy_grant_id',nullif(CAST(:legacy AS bigint),0),'permanente',true),
-                    jsonb_build_object('permanente',false,'motivo',CAST(:reason AS text)),:ip,:agent)",{
+                    jsonb_build_object('permanente',false,'motivo',CAST(:reason AS text),'origem',CAST(:source AS text)),:ip,:agent)",{
                 target={value=row.user_id,cfsqltype="cf_sql_integer"},id=id,actor=actor,legacy=legacy,
+                source={value=arguments.managedUser>0 ? "usuarios" : "verificados",cfsqltype="cf_sql_varchar"},
                 manual={value=row.manual,cfsqltype="cf_sql_bit"},reason={value=note,cfsqltype="cf_sql_varchar"},
                 ip={value=left(CGI.remote_addr ?: "",64),cfsqltype="cf_sql_varchar"},
                 agent={value=left(CGI.http_user_agent ?: "",512),cfsqltype="cf_sql_varchar"}
@@ -171,14 +192,7 @@ component output=false {
             if (len(block)) throw(type="VerifiedRevocation.Conflict",message=block);
             if (compare(grantSignature(row,arguments.signingKey,arguments.managedUser),data.grant_token)!=0)
                 throw(type="VerifiedRevocation.Conflict",message="O perfil ou a concessão mudou. Confira os dados e tente novamente.");
-            if (arguments.managedUser>0) {
-                var link=queryExecute("SELECT pu.id_pagina FROM public.tb_paginas_usuarios pu
-                    LEFT JOIN public.tb_usuarios_gestao ug ON ug.id_usuario=pu.id_usuario
-                    WHERE pu.id_pagina=:id AND pu.id_usuario=:linkedUser
-                      AND coalesce(ug.ativo,true) AND NOT coalesce(ug.excluido,false)
-                    FOR SHARE OF pu",{id=id,linkedUser={value=arguments.managedUser,cfsqltype="cf_sql_integer"}},variables.db);
-                if (!arrayLen(link)) throw(type="VerifiedRevocation.Conflict",message="Confira o vínculo da página com a conta ativa.");
-            }
+            requireManagedLink(id,arguments.managedUser);
             // A courtesy uses the existing manual flag, never a paid order or a new legacy grant.
             var changed=queryExecute("WITH granted AS (
                     UPDATE public.tb_paginas SET verificado=true

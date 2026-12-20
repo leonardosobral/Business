@@ -195,37 +195,49 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
     <cftry>
         <cfswitch expression="#VARIABLES.userManagerAction#">
-            <cfcase value="conceder_verificado">
+            <cfcase value="conceder_verificado,revogar_verificado">
                 <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerCanManageContributor
                     OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
                     OR NOT structKeyExists(FORM,"user_id") OR NOT isSimpleValue(FORM.user_id)
                     OR compare(FORM.user_id,VARIABLES.userManagerUserId & "") NEQ 0>
                     <cfheader statuscode="403"/><cfabort/>
                 </cfif>
-                <cfset VARIABLES.grantPageId = 0/>
+                <cfset VARIABLES.userVerifiedPageId = 0/>
                 <cftry>
                     <cfif NOT structKeyExists(FORM,"profile_id") OR NOT isSimpleValue(FORM.profile_id)
                         OR NOT reFind("^[1-9][0-9]{0,9}$",FORM.profile_id) OR val(FORM.profile_id) GT 2147483647>
                         <cfthrow type="VerifiedRevocation.Invalid" message="Confira o perfil e tente novamente."/>
                     </cfif>
-                    <cfset VARIABLES.grantPageId = val(FORM.profile_id)/>
-                    <cfset VARIABLES.userVerifiedService.grant(FORM,VARIABLES.grantPageId,VARIABLES.userManagerActorId,VARIABLES.userVerifiedSigningKey,VARIABLES.userManagerUserId)/>
-                    <cfset VARIABLES.grantFeedback = "sucesso"/>
-                    <cfset VARIABLES.grantMessage = "Selo de Atleta Verificado concedido gratuitamente. A concessão foi registrada no histórico."/>
+                    <cfset VARIABLES.userVerifiedPageId = val(FORM.profile_id)/>
+                    <cfif VARIABLES.userManagerAction EQ "revogar_verificado">
+                        <cfif NOT structKeyExists(FORM,"confirm_revoke") OR NOT isSimpleValue(FORM.confirm_revoke)
+                            OR compare(FORM.confirm_revoke,"1") NEQ 0 OR NOT structKeyExists(FORM,"revoke_token")
+                            OR NOT isSimpleValue(FORM.revoke_token) OR NOT reFind("^[A-F0-9]{64}$",FORM.revoke_token)
+                            OR NOT structKeyExists(FORM,"reason") OR NOT isSimpleValue(FORM.reason)>
+                            <cfthrow type="VerifiedRevocation.Invalid" message="Confira o perfil, informe o motivo e confirme a revogação."/>
+                        </cfif>
+                        <cfset VARIABLES.userVerifiedService.revoke(VARIABLES.userVerifiedPageId,VARIABLES.userManagerActorId,
+                            FORM.reason,FORM.revoke_token,VARIABLES.userVerifiedSigningKey,VARIABLES.userManagerUserId)/>
+                        <cfset VARIABLES.userVerifiedMessage = "Selo de Atleta Verificado revogado. A revogação foi registrada no histórico."/>
+                    <cfelse>
+                        <cfset VARIABLES.userVerifiedService.grant(FORM,VARIABLES.userVerifiedPageId,VARIABLES.userManagerActorId,VARIABLES.userVerifiedSigningKey,VARIABLES.userManagerUserId)/>
+                        <cfset VARIABLES.userVerifiedMessage = "Selo de Atleta Verificado concedido gratuitamente. A concessão foi registrada no histórico."/>
+                    </cfif>
+                    <cfset VARIABLES.userVerifiedFeedback = "sucesso"/>
                     <cfcatch type="VerifiedRevocation.Forbidden">
                         <cfheader statuscode="403"/><cfabort/>
                     </cfcatch>
                     <cfcatch type="VerifiedRevocation">
-                        <cfset VARIABLES.grantFeedback = "erro"/>
-                        <cfset VARIABLES.grantMessage = cfcatch.message/>
+                        <cfset VARIABLES.userVerifiedFeedback = "erro"/>
+                        <cfset VARIABLES.userVerifiedMessage = cfcatch.message/>
                     </cfcatch>
                     <cfcatch type="any">
-                        <cflog type="error" file="application" text="Falha ao conceder o selo de Atleta Verificado em Usuários (#cfcatch.type#)."/>
-                        <cfset VARIABLES.grantFeedback = "erro"/>
-                        <cfset VARIABLES.grantMessage = "Não foi possível conceder o selo. Confira o perfil e tente novamente."/>
+                        <cflog type="error" file="application" text="Falha em #VARIABLES.userManagerAction# no perfil #VARIABLES.userVerifiedPageId# em Usuários (#cfcatch.type#)."/>
+                        <cfset VARIABLES.userVerifiedFeedback = "erro"/>
+                        <cfset VARIABLES.userVerifiedMessage = "Não foi possível alterar o selo. Confira o perfil e tente novamente."/>
                     </cfcatch>
                 </cftry>
-                <cflocation addtoken="false" statuscode="303" url="./?user_id=#VARIABLES.userManagerUserId#&aba=paginas&verificado=#VARIABLES.grantPageId#&feedback=#VARIABLES.grantFeedback#&mensagem=#urlEncodedFormat(VARIABLES.grantMessage)#"/>
+                <cflocation addtoken="false" statuscode="303" url="./?user_id=#VARIABLES.userManagerUserId#&aba=paginas&verificado=#VARIABLES.userVerifiedPageId#&feedback=#VARIABLES.userVerifiedFeedback#&mensagem=#urlEncodedFormat(VARIABLES.userVerifiedMessage)#"/>
             </cfcase>
 
             <cfcase value="selo_colaborador">

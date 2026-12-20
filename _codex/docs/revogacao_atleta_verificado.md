@@ -11,7 +11,12 @@ O **Histórico de concessões e revogações** fica disponível nos dois locais.
 
 ## Revogar
 
-Em [Portal → Verificados](https://business.roadrunners.run/portal/verificados/), procure o atleta e abra **Ver origens**. Para uma concessão permanente elegível, use **Revogar selo**, registre o motivo, confira o perfil e confirme. Essa ação é individual. A classificação da cortesia continua disponível para consulta.
+- Em [Administração → Usuários](https://business.roadrunners.run/administracao/usuarios/), abra a conta, escolha **Páginas** e expanda o perfil. No painel **Atleta Verificado**, use **Revogar selo**. O link **Ver origens do selo** abre os detalhes no Portal.
+- Em [Atletas Verificados](https://business.roadrunners.run/portal/verificados/), procure o atleta, abra **Ver origens** e use **Revogar selo**.
+
+O botão aparece para verificações permanentes elegíveis. Se houver algum impedimento, o painel informa o motivo do bloqueio. Informe a justificativa de 5 a 1.000 caracteres, confira o perfil, marque a confirmação e escolha **Confirmar revogação**. A alteração vale para o perfil inteiro, inclusive quando a página é compartilhada. A classificação da cortesia permanece disponível.
+
+Em Usuários, o sistema confere o vínculo da página com a conta ativa antes de gravar e reabre a página com o histórico expandido. As duas telas mostram o mesmo registro. O histórico identifica a origem como **Usuários** ou **Atletas Verificados**. As revogações anteriores à inclusão do botão em Usuários mantêm a origem **Atletas Verificados**.
 
 A aba [Revogados](https://business.roadrunners.run/portal/verificados/?filter_status=revoked) mostra os perfis que continuam inativos após uma revogação. Se o atleta voltar a receber o selo, o histórico permanece no detalhe, com responsável, data e motivo. O selo Atleta Colaborador é independente.
 
