@@ -43,7 +43,9 @@ A exclusão administrativa:
 
 O filtro **Strava precisa reconectar** lista vínculos com escopo insuficiente
 para ler atividades, credenciais ausentes ou falha de autorização registrada pela
-fila. O aviso **Usuários com Strava bloqueado**, em **Precisa da sua atenção** na
+fila, inclusive quando o Strava rejeitou a credencial de renovação como inválida.
+Falhas temporárias de rede e limites de requisições continuam na fila de tentativas.
+O aviso **Usuários com Strava bloqueado**, em **Precisa da sua atenção** na
 página inicial administrativa, conta as contas ativas com o mesmo filtro e abre
 essa lista. A ficha mostra o estado em **Conta → Integrações protegidas**.
 

@@ -18,7 +18,8 @@
                 WHERE attempt.id_usuario = usr.id
                   AND attempt.last_error IN (
                       'Falha ao consultar atividades Strava (HTTP 401).',
-                      'Falha ao consultar atividades Strava (HTTP 403).'
+                      'Falha ao consultar atividades Strava (HTTP 403).',
+                      'strava_reconnect_required: invalid_refresh_token'
                   )
             ) THEN 'reconectar'
         </cfif>
