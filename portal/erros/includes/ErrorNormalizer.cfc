@@ -11,6 +11,19 @@ component output="false" {
         if(arrayLen(match.pos)<2 || match.pos[2]==0) return "";
         return trim(reReplace(mid(arguments.html,match.pos[2],match.len[2]),'<[^>]*>',' ','all'));
     }
+    // Without a CF frame the fingerprint omits the request route. Only read
+    // the reporter's script header, never a URL from the body of the dump.
+    private string function reporterRoute(required string raw) {
+        var head=left(arguments.raw,2048);
+        var separator=find("<table>",head);
+        var prefix="An error occurred: https://roadrunners.run";
+        if(separator<=len(prefix)+1 || compare(left(head,len(prefix)),prefix)!=0)return "";
+        if(!reFindNoCase("<td>TEMPLATE</td>\s*<td>\s*</td>",head))return "";
+        var encoded=mid(head,len(prefix)+1,separator-len(prefix)-1);
+        var path=createObject("java","org.apache.commons.lang3.StringEscapeUtils").unescapeHtml4(encoded);
+        if(len(path)>250 || !reFind("^/([a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\.(cfm|cfc)$",path))return "";
+        return path;
+    }
     public struct function evidence(required struct log) {
         var raw=arguments.log.log_item_id ?: "";
         var result={path="",message=""};
@@ -21,6 +34,8 @@ component output="false" {
             // Decode stored HTML once; callers still HTML-encode when rendering.
             var decoder=createObject("java","org.apache.commons.lang3.StringEscapeUtils");
             result.path=decoder.unescapeHtml4(field(raw,"TEMPLATE"));
+            if(!len(result.path) && reFindNoCase("^[a-f0-9]{64}$",field(raw,"FINGERPRINT")))
+                result.path=reporterRoute(raw);
             result.message=decoder.unescapeHtml4(field(raw,"MESSAGE"));
         }
         return result;
@@ -91,12 +106,14 @@ component output="false" {
             var environment=lCase(field(raw,"ENVIRONMENT"));
             var reporterType=lCase(field(raw,"TYPE"));
             var reporterTemplate=createObject("java","org.apache.commons.lang3.StringEscapeUtils").unescapeHtml4(field(raw,"TEMPLATE"));
+            var useRoute=site=="RR" && !len(reporterTemplate);
+            if(useRoute)reporterTemplate=reporterRoute(raw);
             if(reFind("^[a-f0-9]{64}$",fingerprint) && listFind("prod,beta,dev,unknown",environment) &&
                 reFind("^[a-z][a-z0-9_.-]{0,79}$",reporterType) && reFind("^/[a-zA-Z0-9/_. -]{1,500}\.(cfm|cfc)$",reporterTemplate)) {
-                identity=serializeJSON(["reporter-v1",site,environment,reporterType,reporterTemplate,fingerprint]);
+                identity=serializeJSON([useRoute ? "reporter-route-v1" : "reporter-v1",site,environment,reporterType,reporterTemplate,fingerprint]);
                 result.confidence="fingerprint";
                 result.suggestedCategory=reporterType=="database" ? "database" : "code";
-                result.title=left((reporterType=="database" ? "Falha de banco de dados" : "Falha de aplicação") & " · " & listLast(reporterTemplate,"/"),180);
+                result.title=left((reporterType=="database" ? "Falha de banco de dados" : "Falha de aplicação") & " · " & (useRoute ? reporterTemplate : listLast(reporterTemplate,"/")),180);
             }
         }
         // Bound stored summaries, preserving the full original in the admin detail/export.

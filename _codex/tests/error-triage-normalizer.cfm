@@ -57,6 +57,25 @@ triageAssert(fpA.signature!=n.normalize(fingerprintFixture(id=1004,environment="
 triageAssert(fpA.signature!=n.normalize(fingerprintFixture(id=1005,site="OR")).signature,"Reporter identity remains scoped to site");
 triageAssert(n.normalize(fingerprintFixture(1006,"bad")).confidence=="individual","Malformed fingerprint cannot merge generic logs");
 triageAssert(fpA.signature==n.normalize(fingerprintFixture(1007,uCase(repeatString("a",64)))).signature,"Fingerprint hex casing is normalized");
+function routeFixture(required numeric id,string route="/evento/index.cfm",string fp=repeatString("a",64),string env="prod") {
+ var row=fingerprintFixture(arguments.id,arguments.fp,arguments.env,"");
+ row.log_item_id=replace(row.log_item_id,"http://roadrunners.run/eventos/?token=secret","https://roadrunners.run" & encodeForHTML(arguments.route));
+ return row;
+}
+rt=n.normalize(routeFixture(1008));
+triageAssert(rt.confidence=="fingerprint" && rt.path=="/evento/index.cfm","Missing frame recovers the reporter route");
+triageAssert(rt.signature==n.normalize(routeFixture(1009)).signature,"Repeated request on same route");
+triageAssert(rt.signature!=n.normalize(routeFixture(1010,"/busca/index.cfm")).signature,"Same fingerprint on different routes");
+triageAssert(rt.signature!=n.normalize(routeFixture(id=1011,fp=repeatString("b",64))).signature,"Different fingerprints on same route");
+triageAssert(rt.signature!=n.normalize(routeFixture(id=1012,env="dev")).signature,"Keep environments separate");
+triageAssert(rt.signature!=n.normalize(fingerprintFixture(id=1013,path="/evento/index.cfm")).signature,"Request and source locations remain distinct");
+for(badRoute in ["/","/../index.cfm","/x.cfm?q=1","/demo.cfm/","//x/index.cfm","/test.html","/x.cfm" & chr(10) & "bad"]) {
+ triageAssert(n.normalize(routeFixture(1014,badRoute)).confidence=="individual","Reject unreliable request route " & badRoute);
+}
+triageAssert(n.normalize(routeFixture(id=1015,fp="bad")).confidence=="individual","A route alone is insufficient");
+otherHost=routeFixture(1016);
+otherHost.log_item_id=replace(otherHost.log_item_id,"roadrunners.run","roadrunners.run.invalid");
+triageAssert(n.normalize(otherHost).confidence=="individual","Reject lookalike reporter host");
 function legacyFixture(required numeric id,string componentName="services.RunnerAppsMenuCache",numeric line=200,string site="OR",string path="/var/www/roadrunners.com.br/includes/estrutura/menu_apps_data.cfm") {
  var row=fixture(id,"Could not find the ColdFusion component or interface " & componentName & ".",site,encodeForHTML(path));
  row.log_item_id=replace(row.log_item_id,"Expression","CFML");
