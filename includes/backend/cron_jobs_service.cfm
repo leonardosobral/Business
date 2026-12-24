@@ -41,10 +41,16 @@ function cronJobsLocalTimestamp(required date utcTimestamp) {
     return dateConvert("utc2local", arguments.utcTimestamp);
 }
 
+function cronJobsUsesMinuteTick(required string endpointUrl, required numeric intervalMinutes) {
+    return arguments.intervalMinutes EQ 1 AND (
+        arguments.endpointUrl EQ "https://business.roadrunners.run/api/eventos/geolocalizar.cfm"
+        OR arguments.endpointUrl EQ "https://roadrunners.run/api/push/worker.cfm"
+    );
+}
+
 function cronJobsNextRunAt(required string endpointUrl, required numeric intervalMinutes, required date finishedUtc) {
-    // Only the minute-based geolocation worker uses aligned ticks. Other jobs
-    // retain their current cadence; a completed tick never schedules into the past.
-    if (arguments.endpointUrl EQ "https://business.roadrunners.run/api/eventos/geolocalizar.cfm" AND arguments.intervalMinutes EQ 1) {
+    // A one-minute delay after completion would skip the following minute's tick.
+    if (cronJobsUsesMinuteTick(arguments.endpointUrl, arguments.intervalMinutes)) {
         var minuteStart = createDateTime(year(finishedUtc), month(finishedUtc), day(finishedUtc), hour(finishedUtc), minute(finishedUtc), 0);
         // The web cron can tick a fraction of a second before the database
         // minute. A 2s tolerance keeps that tick eligible, without clock changes.
@@ -52,6 +58,24 @@ function cronJobsNextRunAt(required string endpointUrl, required numeric interva
         return dateCompare(aligned, finishedUtc) GT 0 ? aligned : dateAdd("s", 1, finishedUtc);
     }
     return dateAdd("n", arguments.intervalMinutes, arguments.finishedUtc);
+}
+
+function cronJobsPushHasWork() {
+    // A consulta só economiza uma vaga. A reserva e a validade pertencem ao worker.
+    try {
+        var ready = queryExecute(
+            "SELECT 1 FROM public.tb_push_delivery_queue
+             WHERE ambiente = 'prod'
+               AND ((status IN ('pending','retry') AND available_at <= now())
+                    OR (status = 'processing' AND (locked_at IS NULL OR locked_at < now() - interval '10 minutes')))
+             LIMIT 1",
+            {}, {datasource="runner_dba",timeout=2}
+        );
+        return ready.recordCount GT 0;
+    } catch (any unavailable) {
+        // Mantém a chamada normal e o registro de eventual falha do worker.
+        return true;
+    }
 }
 
 function cronJobsPrioritizeDueJobs(required query dueJobs, required numeric limit) {
@@ -63,6 +87,7 @@ function cronJobsPrioritizeDueJobs(required query dueJobs, required numeric limi
         for (var job in arguments.dueJobs) {
             var isMinuteGeo = job.endpoint_url EQ "https://business.roadrunners.run/api/eventos/geolocalizar.cfm" AND job.interval_minutes EQ 1;
             if (isMinuteGeo NEQ priorityPass) continue;
+            if (job.endpoint_url EQ "https://roadrunners.run/api/push/worker.cfm" AND NOT cronJobsPushHasWork()) continue;
             queryAddRow(selected, {id_cron_job=job.id_cron_job});
             if (selected.recordCount GTE boundedLimit) return selected;
         }
@@ -871,7 +896,7 @@ function cronJobsRunJob(required numeric jobId, string triggerType = "manual", n
                     UPDATE tb_cron_jobs
                     SET last_run_at = (now() AT TIME ZONE 'UTC'),
                         next_run_at = ");
-                if (qCronJob.endpoint_url EQ "https://business.roadrunners.run/api/eventos/geolocalizar.cfm" AND qCronJob.interval_minutes EQ 1) {
+                if (cronJobsUsesMinuteTick(qCronJob.endpoint_url, qCronJob.interval_minutes)) {
                     cfqueryparam(cfsqltype = "cf_sql_timestamp", value = cronJobsNextRunAt(qCronJob.endpoint_url, qCronJob.interval_minutes, dateConvert("local2utc", now())));
                 } else {
                     writeOutput("(now() AT TIME ZONE 'UTC') + (interval '1 minute' * interval_minutes)");

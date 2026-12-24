@@ -3,6 +3,9 @@
 function check(required boolean condition,required string label){if(!condition)throw(type="Test.Failed",message=label);writeOutput("PASS " & label & chr(10));}
 endpoint="https://business.roadrunners.run/api/eventos/geolocalizar.cfm";
 nextTick=cronJobsNextRunAt(endpoint,1,createDateTime(2026,10,18,14,10,42));
+pushEndpoint="https://roadrunners.run/api/push/worker.cfm";
+check(dateCompare(cronJobsNextRunAt(pushEndpoint,1,createDateTime(2026,10,18,14,10,42)),nextTick) EQ 0,"Push can pick up deferred jobs at the next minute");
+check(NOT cronJobsUsesMinuteTick(pushEndpoint,5) AND NOT cronJobsUsesMinuteTick("https://dev.roadrunners.run/api/push/worker.cfm",1),"Push alignment is specific to the production minute job");
 check(dateCompare(nextTick,createDateTime(2026,10,18,14,10,59)) LTE 0 AND dateCompare(nextTick,createDateTime(2026,10,18,14,10,42)) GT 0,"Geolocation is due at the next runner tick despite subsecond web/database clock drift");
 check(dateCompare(cronJobsNextRunAt(endpoint,1,createDateTime(2026,10,18,14,10,59)),createDateTime(2026,10,18,14,10,59)) GT 0,"A very late finish never schedules into the past");
 check(dateTimeFormat(cronJobsNextRunAt("https://example.com/job",1,createDateTime(2026,10,18,14,10,42)),"yyyy-mm-dd HH:nn:ss") EQ "2026-10-18 14:11:42","Other jobs retain their existing finish-relative cadence");
