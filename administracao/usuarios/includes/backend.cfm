@@ -153,6 +153,18 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 <cfset VARIABLES.businessStravaHasBatchTable = VARIABLES.userManagerHasStravaBatch/>
 <cfinclude template="../../../includes/backend/business_strava_status_sql.cfm"/>
 
+<cfset VARIABLES.userManagerStravaAllowed = false/>
+<cfset qUserManagerStravaChallenges = queryNew("tag,titulo")/>
+<cfif VARIABLES.userManagerUserId GT 0 AND VARIABLES.userManagerTab EQ "conta"
+    AND NOT VARIABLES.userManagerIsNew AND NOT VARIABLES.userManagerMergeMode
+    AND VARIABLES.userManagerActorCanManageAll AND VARIABLES.userManagerSchemaReady>
+    <cfinclude template="../../../includes/backend/business_internal_privileges.cfm"/>
+    <cfset VARIABLES.userManagerStravaAllowed = VARIABLES.businessInternalPrivilegesAllowed/>
+    <cfif VARIABLES.userManagerStravaAllowed>
+        <cfinclude template="strava_sync.cfm"/>
+    </cfif>
+</cfif>
+
 <cfif NOT structKeyExists(SESSION, "businessUserManagerCsrf") OR !len(trim(SESSION.businessUserManagerCsrf & ""))>
     <cfset SESSION.businessUserManagerCsrf = hash(createUUID() & now() & VARIABLES.userManagerActorId, "SHA-256")/>
 </cfif>
@@ -590,6 +602,35 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                 </cfquery>
                 <cfset userManagerAudit(VARIABLES.userManagerNextActive ? "usuario_ativado" : "usuario_desativado", VARIABLES.userManagerActionUserId, 0, { ativo = userManagerBoolean(qUserManagerCurrentState.ativo) }, { ativo = VARIABLES.userManagerNextActive })/>
                 <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=sucesso&mensagem=#urlEncodedFormat(VARIABLES.userManagerNextActive ? 'Conta ativada.' : 'Conta desativada e o acesso à plataforma foi bloqueado.')#"/>
+            </cfcase>
+
+            <cfcase value="sincronizar_strava">
+                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerStravaAllowed
+                    OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
+                    OR compare(userManagerFormValue("user_id"),VARIABLES.userManagerUserId & "") NEQ 0>
+                    <cfheader statuscode="403"/><cfabort/>
+                </cfif>
+                <cfsetting requesttimeout="205" showdebugoutput="false"/>
+                <cftry>
+                    <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(VARIABLES.userManagerActionUserId)/>
+                    <cfif NOT VARIABLES.userManagerAccess.allowed>
+                        <cfset VARIABLES.syncResult = {"level"="erro","message"=VARIABLES.userManagerAccess.message}/>
+                    <cfelse>
+                        <cfset VARIABLES.syncResult = userManagerStravaSync(VARIABLES.userManagerActionUserId,userManagerFormValue("strava_sync_mode"))/>
+                    </cfif>
+                    <cfcatch type="UserStrava.InvalidMode">
+                        <cfset VARIABLES.syncResult = {"level"="erro","message"="Escolha uma opção de sincronização."}/>
+                    </cfcatch>
+                    <cfcatch type="any">
+                        <cfset VARIABLES.syncResult = {"level"="erro","message"="Não foi possível confirmar a sincronização. Confira as atividades antes de tentar novamente."}/>
+                    </cfcatch>
+                </cftry>
+                <cfif findNoCase("application/json", CGI.http_accept & "")>
+                    <cfheader name="Cache-Control" value="no-store"/>
+                    <cfcontent type="application/json; charset=utf-8" reset="true"/>
+                    <cfoutput>#serializeJSON(VARIABLES.syncResult)#</cfoutput><cfabort/>
+                </cfif>
+                <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=#VARIABLES.syncResult.level#&mensagem=#urlEncodedFormat(VARIABLES.syncResult.message)#"/>
             </cfcase>
 
             <cfcase value="desvincular_strava">
@@ -1325,6 +1366,11 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
     <cfif NOT qUserManagerUser.recordcount>
         <cflocation addtoken="false" url="./?feedback=erro&mensagem=#urlEncodedFormat('Usuário não encontrado.')#"/>
+    </cfif>
+
+    <cfif VARIABLES.userManagerStravaAllowed AND qUserManagerUser.strava_status EQ "ativo"
+        AND userManagerBoolean(qUserManagerUser.gestao_ativo) AND NOT userManagerBoolean(qUserManagerUser.gestao_excluido)>
+        <cfset qUserManagerStravaChallenges = userManagerStravaChallenges(VARIABLES.userManagerUserId)/>
     </cfif>
 
     <cfif qUserManagerUser.recordcount>

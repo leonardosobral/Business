@@ -43,14 +43,25 @@ component output=false {
     cfhttpparam(type='header',name='Accept',value='application/json');
    }
    if(!structKeyExists(response,'statusCode')||val(listFirst(response.statusCode,' '))!=200||!isJSON(response.fileContent))throw(type='CRM.Commerce',message='source_unavailable');
-   var raw=deserializeJSON(response.fileContent);
-   if(!isStruct(raw)||!structKeyExists(raw,'data')||!isArray(raw.data)||arrayLen(raw.data)>limit||!structKeyExists(raw,'paging')||!isStruct(raw.paging)||!structKeyExists(raw.paging,'total')||!isValid('integer',raw.paging.total)||val(raw.paging.total)<0)throw(type='CRM.Commerce',message='source_unavailable');
+   return parseOrderPage(deserializeJSON(response.fileContent),fromDay,toDay,page,limit);
+  }catch(any ignored){throw(type='CRM.Commerce',message='source_unavailable');}
+ }
+
+ private struct function parseOrderPage(required any raw,required string fromDay,required string toDay,required numeric page,required numeric limit){
+   if(!isStruct(raw)||!structKeyExists(raw,'data')||!isArray(raw.data)||arrayLen(raw.data)>limit||!structKeyExists(raw,'paging')||!isStruct(raw.paging))throw(type='CRM.Commerce',message='source_unavailable');
+   // O Pagar.me omite total em janelas vazias. Só a primeira página com
+   // exatamente data=[] e paging={} confirma que não há pedidos na janela.
+   if(page==1 && structCount(raw)==2 && !arrayLen(raw.data) && structIsEmpty(raw.paging)){
+    return {ids=[],total=0,page=page,limit=limit};
+   }
+   if(!structKeyExists(raw.paging,'total')||!isValid('integer',raw.paging.total)||val(raw.paging.total)<0)throw(type='CRM.Commerce',message='source_unavailable');
+   var total=val(raw.paging.total);
+   if(arrayLen(raw.data)!=min(limit,max(0,total-(page-1)*limit)))throw(type='CRM.Commerce',message='source_unavailable');
    var ids=[];var seen={};
    for(var order in raw.data){
     if(!isStruct(order)||!structKeyExists(order,'id')||!reFind('^or_[A-Za-z0-9]{8,80}$',order.id & '')||structKeyExists(seen,order.id)||!structKeyExists(order,'created_at')||left(order.created_at & '',10)<fromDay||left(order.created_at & '',10)>toDay)throw(type='CRM.Commerce',message='source_unavailable');
     seen[order.id]=true;arrayAppend(ids,order.id);
    }
-   return {ids=ids,total=val(raw.paging.total),page=page,limit=limit};
-  }catch(any ignored){throw(type='CRM.Commerce',message='source_unavailable');}
+   return {ids=ids,total=total,page=page,limit=limit};
  }
 }

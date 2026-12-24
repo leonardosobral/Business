@@ -186,6 +186,27 @@
             </cfif>
           </cfloop>
 
+          <cfset VARIABLES.focoReviewRenderedConflicts = 0 />
+          <cfif qFocoReviewItems.status EQ "conflict">
+            <cfloop query="qFocoReviewConflicts">
+              <cfif qFocoReviewConflicts.id_evento EQ qFocoReviewItems.id_evento>
+                <cfset VARIABLES.focoReviewRenderedConflicts++ />
+                <div class="border-start border-warning ps-3 my-3 text-break">
+                  <strong>Galeria ###encodeForHTML(qFocoReviewConflicts.competition_id)#</strong>
+                  #encodeForHTML(qFocoReviewConflicts.competition_name)#
+                  <div class="small">
+                    Já vinculada ao evento ###qFocoReviewConflicts.owner_id# ·
+                    <cfif len(trim(qFocoReviewConflicts.owner_tag))>
+                      <a href="https://roadrunners.run/evento/#urlEncodedFormat(qFocoReviewConflicts.owner_tag)#/" target="_blank" rel="noopener noreferrer">#encodeForHTML(qFocoReviewConflicts.owner_name)#</a>
+                    <cfelse>
+                      #encodeForHTML(qFocoReviewConflicts.owner_name)#
+                    </cfif>
+                  </div>
+                </div>
+              </cfif>
+            </cfloop>
+          </cfif>
+
           <cfset VARIABLES.focoReviewRenderedCandidates = 0 />
           <cfloop query="qFocoReviewCandidates">
             <cfif qFocoReviewCandidates.id_evento EQ qFocoReviewItems.id_evento>
@@ -262,7 +283,7 @@
             </cfif>
           </cfloop>
 
-          <cfif !VARIABLES.focoReviewRenderedCandidates>
+          <cfif !VARIABLES.focoReviewRenderedCandidates AND !VARIABLES.focoReviewRenderedConflicts>
             <div class="text-muted small py-3">Nenhum candidato armazenado para este caso.</div>
           </cfif>
 

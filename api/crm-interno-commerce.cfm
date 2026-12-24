@@ -36,6 +36,11 @@ try{
  }catch(any historyError){history.status='retry';}
  }
  result={success=true,data={checked=processed,pending=pending,failed=failed,selected=arrayLen(due.data.items),historical=history}};
+ if(history.status=='retry'||failed>0){
+  status=503;
+  result.success=false;
+  result.error=history.status=='retry'?'historical_retry':'reconciliation_failed';
+ }
 }catch(any e){status=e.message=='forbidden'?403:e.message=='method_not_allowed'?405:503;result={success=false,error=status==503?'service_unavailable':e.message};}
 cfcontent(type='application/json; charset=utf-8',reset=true);cfheader(statuscode=status);cfheader(name='Cache-Control',value='no-store');writeOutput(serializeJSON(result));
 </cfscript>

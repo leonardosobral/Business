@@ -17,6 +17,15 @@ function cronJobsReadTruncatedJsonValue(required string rawResponse, required st
     return matchedValue;
 }
 
+function cronJobsHistoryTabUrl(required string tab, string jobId = "") {
+    var targetUrl = arguments.tab EQ "erros" ? "./?aba=erros" : "./?aba=historico";
+    var filterId = trim(arguments.jobId);
+    if (reFind("^[1-9][0-9]*$", filterId)) {
+        targetUrl &= "&historico_job_id=" & filterId;
+    }
+    return targetUrl & "##historico-recente";
+}
+
 function cronJobsHistoryPageUrl(required numeric pageNumber) {
     var activeTab = structKeyExists(VARIABLES, "cronJobsActiveTab") ? VARIABLES.cronJobsActiveTab : "historico";
     var queryParts = [
@@ -97,7 +106,12 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
     };
     var metricDefinition = {};
     var metricValue = "";
+    var errorKey = "";
+    var errorItems = [];
     var errorItem = "";
+    var errorText = "";
+    var errorTitle = "";
+    var failedResult = false;
 
     if (len(trim(arguments.rawError))) {
         result.message = trim(arguments.rawError);
@@ -163,11 +177,6 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
             metricValue = payload[metricDefinition.key];
             if (isArray(metricValue)) {
                 if (metricDefinition.key EQ "erros") {
-                    for (errorItem in metricValue) {
-                        if (isSimpleValue(errorItem) AND len(trim(errorItem & ""))) {
-                            arrayAppend(result.errors, trim(errorItem & ""));
-                        }
-                    }
                     metricValue = arrayLen(metricValue);
                 } else {
                     continue;
@@ -185,11 +194,39 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
             }
         }
 
-        if (structKeyExists(payload, "errors") AND isArray(payload.errors)) {
-            for (errorItem in payload.errors) {
-                if (isSimpleValue(errorItem) AND len(trim(errorItem & ""))) {
-                    arrayAppend(result.errors, trim(errorItem & ""));
+        // The history row shows two causes. Larger responses retain only error_samples.
+        for (errorKey in ["fatal_error", "erros", "errors", "error_samples", "results"]) {
+            if (arrayLen(result.errors) GTE 2) break;
+            if (!structKeyExists(payload, errorKey) OR isNull(payload[errorKey])) continue;
+            errorItems = errorKey EQ "fatal_error" ? [payload[errorKey]] : payload[errorKey];
+            if (!isArray(errorItems)) continue;
+
+            for (errorItem in errorItems) {
+                if (isNull(errorItem)) continue;
+                if (errorKey EQ "results" OR errorKey EQ "error_samples") {
+                    if (!isStruct(errorItem)) continue;
+                    if (errorKey EQ "results") {
+                        failedResult = (structKeyExists(errorItem, "action") AND isSimpleValue(errorItem.action) AND errorItem.action EQ "Erro")
+                            OR (structKeyExists(errorItem, "status") AND isSimpleValue(errorItem.status) AND listFindNoCase("error,failed,rejected", errorItem.status));
+                        if (!failedResult) continue;
+                    }
+
+                    errorText = structKeyExists(errorItem, "message") AND isSimpleValue(errorItem.message) ? trim(errorItem.message & "") : "";
+                    if (!len(errorText) AND structKeyExists(errorItem, "error_code") AND isSimpleValue(errorItem.error_code)) {
+                        errorText = trim(errorItem.error_code & "");
+                    }
+                    errorTitle = structKeyExists(errorItem, "title") AND isSimpleValue(errorItem.title) ? left(trim(errorItem.title & ""), 140) : "";
+                    if (len(errorTitle) AND !findNoCase(errorTitle, errorText)) {
+                        errorText = errorTitle & (len(errorText) ? " — " & errorText : "");
+                    }
+                } else {
+                    if (!isSimpleValue(errorItem)) continue;
+                    errorText = trim(errorItem & "");
                 }
+                if (!len(errorText) OR errorText EQ result.message) continue;
+                errorText = left(errorText, 500);
+                if (!arrayFindNoCase(result.errors, errorText)) arrayAppend(result.errors, errorText);
+                if (arrayLen(result.errors) GTE 2) break;
             }
         }
 
@@ -423,12 +460,12 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
             </a>
           </li>
           <li class="nav-item" role="presentation">
-            <a class="nav-link <cfif VARIABLES.cronJobsActiveTab EQ "historico">active</cfif>" href="./?aba=historico#historico-recente" role="tab">
+            <a class="nav-link <cfif VARIABLES.cronJobsActiveTab EQ "historico">active</cfif>" href="<cfoutput>#encodeForHTMLAttribute(cronJobsHistoryTabUrl('historico', URL.historico_job_id))#</cfoutput>" role="tab">
               Histórico <span class="business-tab-count"><cfoutput>#qCronJobRunStats.total_runs#</cfoutput></span>
             </a>
           </li>
           <li class="nav-item" role="presentation">
-            <a class="nav-link <cfif VARIABLES.cronJobsActiveTab EQ "erros">active</cfif>" href="./?aba=erros#historico-recente" role="tab">
+            <a class="nav-link <cfif VARIABLES.cronJobsActiveTab EQ "erros">active</cfif>" href="<cfoutput>#encodeForHTMLAttribute(cronJobsHistoryTabUrl('erros', URL.historico_job_id))#</cfoutput>" role="tab">
               Erros <span class="business-tab-count text-danger"><cfoutput>#qCronJobRunStats.erro#</cfoutput></span>
             </a>
           </li>
@@ -789,7 +826,7 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
             </div>
             <div class="col-md-auto d-flex gap-2">
               <button class="btn btn-sm btn-outline-light" type="submit">Filtrar</button>
-              <a class="btn btn-sm <cfif VARIABLES.cronJobsActiveTab EQ "erros">btn-danger<cfelse>btn-outline-danger</cfif>" href="./?aba=erros#historico-recente">Só erros</a>
+              <a class="btn btn-sm <cfif VARIABLES.cronJobsActiveTab EQ "erros">btn-danger<cfelse>btn-outline-danger</cfif>" href="<cfoutput>#encodeForHTMLAttribute(cronJobsHistoryTabUrl('erros', URL.historico_job_id))#</cfoutput>">Só erros</a>
               <a class="btn btn-sm btn-outline-light" href="./?aba=historico#historico-recente">Limpar</a>
             </div>
             <div class="col cron-meta small text-md-end">

@@ -224,7 +224,7 @@ function userManagerDateInput(any value = "") {
   <div class="card shadow-0 business-page-card">
     <div class="card-body business-page-body">
       <cfif len(VARIABLES.userManagerFeedback) AND len(VARIABLES.userManagerMessage)>
-        <div class="alert <cfif VARIABLES.userManagerFeedback EQ 'sucesso'>alert-success<cfelse>alert-danger</cfif> mb-4" role="alert">
+        <div class="alert <cfif VARIABLES.userManagerFeedback EQ 'sucesso'>alert-success<cfelseif VARIABLES.userManagerFeedback EQ 'aviso'>alert-warning<cfelse>alert-danger</cfif> mb-4" role="alert">
           <cfoutput>#encodeForHTML(VARIABLES.userManagerMessage)#</cfoutput>
         </div>
       </cfif>
@@ -543,7 +543,7 @@ function userManagerDateInput(any value = "") {
             <cfif VARIABLES.userManagerShowingDetail>
               <div class="user-manager-form-section mt-4">
                 <div class="user-manager-form-section-title mb-3">Integrações protegidas</div>
-                <div class="row g-3 small">
+                <div class="row g-3 small" data-user-integrations>
                   <div class="col-12 col-md-4">
                     <div class="text-muted">Strava</div>
                     <div class="fw-semibold">
@@ -570,6 +570,32 @@ function userManagerDateInput(any value = "") {
                   </div>
                   <div class="col-12 col-md-4"><div class="text-muted">Última alteração da conta</div><div class="fw-semibold"><cfif isDate(qUserManagerUser.data_alteracao)><cfoutput>#dateTimeFormat(qUserManagerUser.data_alteracao, "dd/mm/yyyy HH:nn")#</cfoutput><cfelse>-</cfif></div></div>
                   <div class="col-12 col-md-4"><div class="text-muted">Chaves e tokens</div><div class="fw-semibold">Ocultos por segurança</div></div>
+                  <cfif isDefined("qUserManagerStravaChallenges") AND qUserManagerStravaChallenges.recordCount GT 0>
+                    <div class="col-12">
+                      <form class="border-top pt-3" method="post" action="./?user_id=<cfoutput>#qUserManagerUser.id#</cfoutput>&amp;aba=conta" data-strava-sync>
+                        <input type="hidden" name="user_manager_action" value="sincronizar_strava"/>
+                        <input type="hidden" name="user_manager_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.userManagerCsrf)#</cfoutput>"/>
+                        <input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/>
+                        <fieldset>
+                          <legend class="float-none w-auto fs-6 fw-semibold mb-1">Sincronizar atividades do Strava</legend>
+                          <p class="mb-2"><cfoutput>#encodeForHTML(valueList(qUserManagerStravaChallenges.titulo," · "))#</cfoutput></p>
+                          <div class="d-grid d-sm-flex flex-wrap gap-2">
+                            <button type="submit" name="strava_sync_mode" value="recentes" class="btn btn-sm btn-warning text-black">
+                              <i class="fa-solid fa-rotate me-2" aria-hidden="true"></i>10 mais recentes
+                            </button>
+                            <button type="submit" name="strava_sync_mode" value="ano" class="btn btn-sm btn-outline-warning">
+                              <i class="fa-regular fa-calendar me-2" aria-hidden="true"></i>Ano atual
+                            </button>
+                            <button type="submit" name="strava_sync_mode" value="historico" class="btn btn-sm btn-outline-warning">
+                              <i class="fa-solid fa-clock-rotate-left me-2" aria-hidden="true"></i>Histórico desde 2020
+                            </button>
+                          </div>
+                          <p class="text-muted mt-2 mb-0">As opções de ano e histórico também atualizam o perfil do Strava e podem levar alguns minutos.</p>
+                        </fieldset>
+                        <div class="mt-2" role="status" aria-live="polite" data-strava-feedback></div>
+                      </form>
+                    </div>
+                  </cfif>
                 </div>
               </div>
             </cfif>
@@ -891,6 +917,44 @@ function userManagerDateInput(any value = "") {
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
+  const sync = document.querySelector("form[data-strava-sync]");
+  if (sync) {
+    const feedback = sync.querySelector("[data-strava-feedback]");
+    const buttons = sync.closest("[data-user-integrations]").querySelectorAll("button");
+    sync.addEventListener("submit", async function (event) {
+      if (sync.getAttribute("aria-busy") === "true") {
+        event.preventDefault();
+        return;
+      }
+      if (!event.submitter || !window.fetch) return;
+      event.preventDefault();
+      const mode = event.submitter.value;
+      if (mode === "historico" && !window.confirm("Buscar atividades até 2020 e atualizar o perfil do Strava? Esta consulta pode levar alguns minutos.")) return;
+      const data = new FormData(sync);
+      data.set("strava_sync_mode", mode);
+      sync.setAttribute("aria-busy", "true");
+      buttons.forEach(button => { button.disabled = true; });
+      feedback.className = "mt-2 text-muted";
+      feedback.textContent = "Sincronizando atividades…";
+      try {
+        const response = await fetch(sync.action, {
+          method: "POST", body: data, headers: {Accept: "application/json"}, redirect: "error"
+        });
+        if (!response.ok) throw new Error();
+        const result = await response.json();
+        const colors = {sucesso: "success", aviso: "warning", erro: "danger"};
+        if (!colors[result.level] || !result.message) throw new Error();
+        feedback.className = "mt-2 text-" + colors[result.level];
+        feedback.textContent = result.message;
+      } catch {
+        feedback.className = "mt-2 text-danger";
+        feedback.textContent = "Não foi possível confirmar a sincronização. Confira a sessão e as atividades antes de repetir.";
+      } finally {
+        sync.removeAttribute("aria-busy");
+        buttons.forEach(button => { button.disabled = false; });
+      }
+    });
+  }
   document.querySelectorAll("[data-page-verification]").forEach(function (field) {
     const prefix = field.closest("form").elements.tag_prefix;
     const update = function () {

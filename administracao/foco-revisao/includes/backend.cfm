@@ -486,6 +486,7 @@
 <cfset qFocoReviewItems = queryNew("id_evento,status,candidate_count,matched_competition_id,matched_competition_name,match_mode,last_checked_at,data_atualizacao,max_score,nome_evento,nome_simplificado,cidade,estado,data_inicial,data_final,tag") />
 <cfset qFocoReviewCandidates = queryNew("id_evento,competition_id,competition_name,competition_date,place,uf,score,exact_name,exact_date,exact_place,exact_uf,identification_by_face,competition_path,is_linked") />
 <cfset qFocoReviewLinkedGalleries = queryNew("id_evento,competition_id,competition_name,competition_date,place,uf,competition_path,score,match_mode,data_atualizacao") />
+<cfset qFocoReviewConflicts = queryNew("id_evento,competition_id,competition_name,owner_id,owner_name,owner_tag") />
 <cfset VARIABLES.focoReviewTotal = 0 />
 <cfset VARIABLES.focoReviewTotalPages = 1 />
 
@@ -629,6 +630,23 @@
             ORDER BY id_evento, data_atualizacao DESC, id_evento_foco_vinculo DESC
         </cfquery>
 
+        <!--- Galerias ocupadas explicam o conflito, mas não podem receber ações de vínculo. --->
+        <cfif listFindNoCase(valueList(qFocoReviewItems.status), "conflict")>
+            <cfquery name="qFocoReviewConflicts">
+                SELECT c.id_evento, c.competition_id, coalesce(c.competition_name, '') AS competition_name,
+                       evt.id_evento AS owner_id, evt.nome_evento AS owner_name, coalesce(evt.tag, '') AS owner_tag
+                FROM tb_foco_event_match_candidates c
+                JOIN tb_evento_foco_vinculos v ON trim(v.competition_id) = trim(c.competition_id)
+                    AND v.status = 'active' AND v.id_evento <> c.id_evento
+                JOIN tb_evento_corridas evt ON evt.id_evento = v.id_evento
+                WHERE c.status = 'active' AND c.exact_place
+                  AND c.id_evento IN (
+                      <cfqueryparam cfsqltype="cf_sql_integer" value="#valueList(qFocoReviewItems.id_evento)#" list="true" />
+                  )
+                ORDER BY c.id_evento, c.score DESC, c.competition_id
+            </cfquery>
+        </cfif>
+
         <cfquery name="qFocoReviewCandidates">
             SELECT candidate.id_evento, candidate.competition_id,
                    coalesce(candidate.competition_name, '') AS competition_name,
@@ -650,7 +668,7 @@
                   SELECT 1
                   FROM tb_evento_foco_vinculos link
                   WHERE link.status = 'active'
-                    AND link.competition_id = candidate.competition_id
+                    AND trim(link.competition_id) = trim(candidate.competition_id)
               )
             ORDER BY candidate.id_evento, candidate.score DESC, candidate.competition_name
         </cfquery>

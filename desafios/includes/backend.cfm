@@ -768,6 +768,9 @@
             FROM tb_strava_activities act
             JOIN atletas ON atletas.strava_id = act.athlete_id
             WHERE act.type IN ('Run','VirtualRun','TrailRun') AND act.distance >= 990
+            <cfif VARIABLES.challengeTag EQ "todosantodia">
+              AND act.strava_raw->>'aspect_type' IS DISTINCT FROM 'delete'
+            </cfif>
             <cfif VARIABLES.challengeTag EQ "desafio365">
               AND act.activity_date BETWEEN date '2025-01-01' AND date '2025-12-31'
             <cfelse>
@@ -779,6 +782,9 @@
             JOIN atletas ON atletas.strava_id = act.id_athlete_donation
             WHERE act.id_athlete_donation > 0
               AND act.type IN ('Run','VirtualRun','TrailRun') AND act.distance >= 990
+            <cfif VARIABLES.challengeTag EQ "todosantodia">
+              AND act.strava_raw->>'aspect_type' IS DISTINCT FROM 'delete'
+            </cfif>
             <cfif VARIABLES.challengeTag EQ "desafio365">
               AND act.activity_date BETWEEN date '2025-01-01' AND date '2025-12-31'
             <cfelse>

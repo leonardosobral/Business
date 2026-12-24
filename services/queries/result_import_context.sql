@@ -106,16 +106,17 @@ WITH scoped_imports AS MATERIALIZED (
     -- The last publication replaces older pending calls for the same linked
     -- event, even across source groups. It may belong to another account:
     -- the status is shared, but its submission ID is not exposed to that account.
-    LEFT JOIN LATERAL (
-        SELECT p.id_resultado_importacao
+    -- Pick the latest publication once per event. If that row is not newer
+    -- than the submission, none of the older publications can supersede it.
+    LEFT JOIN (
+        SELECT DISTINCT ON (p.id_evento) p.id_evento, p.id_resultado_importacao, p.data_recebimento
         FROM public.tb_resultados_importacoes p
-        WHERE e.ativo AND lower(trim(r.cod_timer))='racezone'
-          AND (r.base_queue_status='pendente' OR (r.base_queue_status='falhou' AND r.erro_codigo='ProcedureError'))
-          AND p.id_evento=r.suggested_event_id AND p.status_processamento='processado'
-          AND (p.data_recebimento,p.id_resultado_importacao) > (r.data_recebimento,r.id_resultado_importacao)
-        ORDER BY p.data_recebimento DESC, p.id_resultado_importacao DESC
-        LIMIT 1
-    ) published ON true
+        WHERE p.status_processamento='processado' AND p.id_evento IS NOT NULL
+        ORDER BY p.id_evento, p.data_recebimento DESC, p.id_resultado_importacao DESC
+    ) published ON published.id_evento=r.suggested_event_id
+        AND e.ativo AND lower(trim(r.cod_timer))='racezone'
+        AND (r.base_queue_status='pendente' OR (r.base_queue_status='falhou' AND r.erro_codigo='ProcedureError'))
+        AND (published.data_recebimento,published.id_resultado_importacao) > (r.data_recebimento,r.id_resultado_importacao)
 ), import_triage AS (
     SELECT q.*, CASE
         WHEN q.queue_status<>'pendente' THEN ''
