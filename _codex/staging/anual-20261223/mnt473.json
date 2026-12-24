@@ -1,0 +1,35 @@
+{
+ "v": 4,
+ "md": "bb089576ee6825bf320f4f5c0a2d5e55",
+ "metrics": {
+  "total": {
+   "i08": 3909,
+   "i07": 1763,
+   "i09": 9192,
+   "i11": 1950967,
+   "i10": 1124454,
+   "i02": 423191,
+   "i01": 1006787,
+   "i04": 0,
+   "i03": 583596,
+   "i06": 7667,
+   "i05": 0
+  },
+  "nivel": {
+   "i08": "REVISÃO",
+   "i07": "REVISÃO",
+   "i09": "REVISÃO",
+   "i11": "COBERTURA",
+   "i10": "COBERTURA",
+   "i02": "COBERTURA",
+   "i01": "COBERTURA",
+   "i04": "BLOQUEIO",
+   "i03": "REVISÃO",
+   "i06": "BLOQUEIO",
+   "i05": "BLOQUEIO"
+  }
+ },
+ "id": "841",
+ "cell": 473,
+ "n": 298
+}

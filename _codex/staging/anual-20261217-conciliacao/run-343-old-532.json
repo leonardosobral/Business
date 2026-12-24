@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-17 08:10:48.836938-03",
+ "status": "error",
+ "err": "Error Executing Database Query. ERROR: missing FROM-clause entry for table \"e\"   Position: 1606",
+ "ms": 5,
+ "version": 2,
+ "trunc": 0,
+ "id": "532",
+ "cell": "531",
+ "key": 343,
+ "rows": 0,
+ "hash": "863a8b83d9318d570fbdbc9139c74dde4cc472c2a5a30e229df94b17c0f1158b"
+}

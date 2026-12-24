@@ -1,0 +1,89 @@
+{
+  "err": "",
+  "ms": 37,
+  "trunc": 0,
+  "hash": "ee3efd2d254251de73c1c5168fe708abfb877b31330cb876720a51b1800f948c",
+  "date": "2026-12-16 21:01:13.559598-03",
+  "status": "ok",
+  "data": [
+    {
+      "payload": {
+        "somente_nome_normalizado": {
+          "concluintes_2025": 86693,
+          "variacao_pct": "5.6613567416054352715905551800",
+          "concluintes_2026": 91601,
+          "iguais": 0,
+          "cresceram": 37,
+          "delta": 4908,
+          "cairam": 38,
+          "pares": 75
+        },
+        "corte": "2026-12-16",
+        "referencia": "2025-12-16",
+        "totais": {
+          "2026": 6861936,
+          "2025": 5211364
+        },
+        "pares_fora_da_janela": 52,
+        "fonte": "estudo.edicoes_2025_2026_20261216_r2",
+        "metodologia": "Eventos ativos na carga física r2. As reservas da execução 393 já saíram do calendário de 2026. Unicidade no calendário anual por cidade, UF e tipo. Prioridade para o vínculo cadastrado, exceto circuitos. Segunda passagem pelo nome normalizado. Até 90 dias de diferença sazonal e ordinais consecutivos quando ambos disponíveis. Variação das somas das conclusões nos pares. A cobertura da coleta pode variar.",
+        "coorte_pareada": {
+          "concluintes_2025": 1764735,
+          "variacao_pct": "1.2782089095529923756258021700",
+          "concluintes_2026": 1787292,
+          "iguais": 2,
+          "cresceram": 520,
+          "delta": 22557,
+          "cobertura_2026_pct": "26.0464685185055646103373741755",
+          "cobertura_2025_pct": "33.8632074059689555364008347910",
+          "cairam": 460,
+          "pares": 982
+        },
+        "pares_so_2025_com_resultados": 111,
+        "calendario": {
+          "2026": {
+            "com_coleta": 8008,
+            "cadastradas": 12495,
+            "com_concluintes": 7960,
+            "ultima_prova": "2026-12-13",
+            "participacoes": 6861936
+          },
+          "2025": {
+            "com_coleta": 5044,
+            "cadastradas": 9180,
+            "com_concluintes": 5042,
+            "ultima_prova": "2025-12-16",
+            "participacoes": 5211364
+          }
+        },
+        "matcher_sha256": "8fbb97997c443f76099491c1f2cc43e9f45bf304da62c80dae8efd1a34880fcf",
+        "somente_vinculo_cadastrado": {
+          "concluintes_2025": 1678042,
+          "variacao_pct": "1.0517615172921774306006643500",
+          "concluintes_2026": 1695691,
+          "iguais": 2,
+          "cresceram": 483,
+          "delta": 17649,
+          "cairam": 422,
+          "pares": 907
+        },
+        "coorte_mesmos_percursos": {
+          "concluintes_2025": 1419943,
+          "variacao_pct": "-0.0269024883393206628716786500",
+          "concluintes_2026": 1419561,
+          "iguais": 2,
+          "cresceram": 357,
+          "delta": -382,
+          "cairam": 351,
+          "pares": 710
+        },
+        "pares_so_2026_com_resultados": 209
+      }
+    }
+  ],
+  "version": 3,
+  "id": "438",
+  "cell": "466",
+  "key": 466,
+  "rows": 1
+}

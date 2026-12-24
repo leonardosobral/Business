@@ -1,0 +1,124 @@
+{
+  "delta": [
+    {
+      "estado": "SP",
+      "data_final": "2026-11-28",
+      "ativo": true,
+      "anterior": "2026-11-28",
+      "id_evento": 59171,
+      "nova": null,
+      "nome": "DESAFIO FIT TRACK&FIELD ARARAQUARA 2026",
+      "pais": "BR",
+      "concluintes": 221
+    },
+    {
+      "estado": "XX",
+      "data_final": "2026-01-18",
+      "ativo": true,
+      "anterior": "2026-01-18",
+      "id_evento": 42139,
+      "nova": null,
+      "nome": "Cocoa Beach Brazil International 5K-10K",
+      "pais": "US",
+      "concluintes": 71
+    },
+    {
+      "estado": "",
+      "data_final": "2026-07-05",
+      "ativo": false,
+      "anterior": "2026-07-05",
+      "id_evento": 37134,
+      "nova": null,
+      "nome": "SUJO DE BARRO.  SAVE THE DATE",
+      "pais": "BR",
+      "concluintes": null
+    },
+    {
+      "estado": "XX",
+      "data_final": "2026-10-24",
+      "ativo": true,
+      "anterior": "2026-10-24",
+      "id_evento": 49630,
+      "nova": null,
+      "nome": "Coffee & Milk - INTERNACIONAL RUN - 2026",
+      "pais": "GY",
+      "concluintes": 147
+    },
+    {
+      "estado": "SP",
+      "data_final": "2026-09-06",
+      "ativo": true,
+      "anterior": "2026-09-06",
+      "id_evento": 47353,
+      "nova": null,
+      "nome": "1ª Corrida da Padroeira",
+      "pais": "BR",
+      "concluintes": 534
+    }
+  ],
+  "caem": [
+    1559,
+    1559,
+    1559
+  ],
+  "conferir": [
+    [
+      49526,
+      "M",
+      "M099",
+      107
+    ],
+    [
+      49526,
+      "F",
+      "F099",
+      114
+    ]
+  ],
+  "versoes": [
+    [
+      480,
+      1,
+      70,
+      492,
+      true,
+      "ok",
+      "b708a98beea6ffa41eaa13fd8a0bfc3c",
+      "6b6ab163712f11b22149dd52682cdf3b",
+      true
+    ],
+    [
+      511,
+      1,
+      70,
+      495,
+      true,
+      "ok",
+      "e9bad3b23e4a246b06f729124a5c31c9",
+      "4dcb5b3abf779ccb63b79738cc4993a2",
+      true
+    ],
+    [
+      512,
+      1,
+      70,
+      496,
+      true,
+      "ok",
+      "05b4bba1f0aadc438fddfdb99e61d396",
+      "74bedf2d8ebd3f66a0641154fdf7ff75",
+      true
+    ],
+    [
+      513,
+      1,
+      69,
+      497,
+      true,
+      "ok",
+      "ce7271d108a0464553fa447a954df2f2",
+      "b9738c3af22054700ff1dc0b49aed5a8",
+      true
+    ]
+  ]
+}

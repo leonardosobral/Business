@@ -1,0 +1,76 @@
+/* Panorama · cobertura e distâncias com chegadas observadas */
+.rp .pc-grid { grid-template-columns:minmax(0,43fr) minmax(0,57fr) }
+.rp .pc-big { font-size:clamp(72px,7.4vw,118px) }
+.rp a { color:var(--yellow); font-weight:750; text-underline-offset:4px }
+.rp a:hover { text-decoration:underline }
+.rp .pc-actions { gap:14px; margin-top:22px }
+.rp .pc-actions button:first-child { margin-right:0 }
+.rp .pc-filters { align-items:end }
+.rp .pc-filters label:nth-child(n) { grid-row:auto; grid-column:auto }
+.rp .rp-axis { grid-template-columns:minmax(0,290px); margin:0 0 24px }
+.rp .rp-search { grid-template-columns:1.45fr .7fr 1.15fr 1.1fr }
+.rp .pc-track strong { font-size:clamp(24px,2.2vw,36px) }
+.rp .pc-track i { height:18px }
+.rp .pc-summary { gap:14px; line-height:1.65; justify-content:space-between }
+.rp .pc-summary span+span { display:flex; flex-wrap:wrap; gap:9px }
+.rp-table { max-height:65vh; margin-top:20px }
+.rp-table caption { font-size:17px; padding-bottom:15px }
+.rp-table :is(th,td) { padding:13px 11px; font-size:15px }
+.rp-table thead th { position:sticky; top:0; z-index:1 }
+.rp-table tbody th { max-width:320px; font-weight:750; overflow-wrap:anywhere }
+.rp-table tbody tr:hover { background:#202020 }
+.rp .pc-grid .rp-table { margin:0 }
+.rp .pc-grid .rp-table th:first-child { max-width:190px }
+.rp .pc-grid .rp-table td:last-child { color:var(--yellow); font-weight:800 }
+.rp .pc-details .rp-table { max-height:55vh }
+#content .rp .rp-call { margin-top:24px; padding:18px 22px; font-size:clamp(16px,1.32vw,21px); line-height:1.55; background:#1c1c1c; border-left:4px solid var(--yellow); text-wrap:pretty }
+.rp-call b,.rp-review b { color:var(--yellow) }
+.rp-review { border-top:1px solid var(--line); margin:15px 0; padding:15px 0 0; line-height:1.55; overflow-wrap:anywhere }
+.rp-review p { margin-top:6px; font-size:15px }
+.rp-pages { display:flex; align-items:center; gap:12px; margin:16px 0; font-size:14px; color:var(--muted) }
+.rp-race { border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.rp-race summary { display:grid; grid-template-columns:auto minmax(0,2fr) 1fr .55fr; gap:16px; align-items:center; font-weight:750; cursor:pointer; padding:18px 0; font-size:17px; list-style:none }
+.rp-race summary::-webkit-details-marker { display:none }
+.rp-race summary::before { content:"+"; color:var(--yellow); font-size:25px }
+.rp-race[open] summary::before { content:"−" }
+.rp-race small { display:block; margin-top:6px; font-size:13px; line-height:1.5; font-weight:550; color:var(--muted) }
+.rp-race summary span+span { text-align:right }
+.rp-race summary:hover,.rp-race[open] summary,.rp-race summary span:last-child { color:var(--yellow) }
+@media(max-width:980px) {
+  .rp .pc-grid { grid-template-columns:1fr; gap:24px }
+  .rp .rp-search { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .rp-race summary { font-size:15px }
+}
+@media(max-width:740px) {
+  .rp .rp-table,.rp .pc-details .rp-table { max-height:none; overflow:visible }
+  .rp-table :is(table,caption,tbody,tr,th) { display:block }
+  .rp-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .rp .rp-table tbody th { background:#252525; color:var(--yellow); padding:12px; font-size:15px; max-width:none }
+  .rp-table td { display:flex; justify-content:space-between; padding:9px 4px; gap:10px; font-size:14px; white-space:normal; overflow-wrap:anywhere }
+  .rp-table td::before { content:attr(data-label); text-align:left; color:var(--muted) }
+  .rp-table tr { margin-bottom:16px }
+  .rp .pc-grid .rp-table tbody tr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0 6px; margin-bottom:5px }
+  .rp .pc-grid .rp-table tbody th { grid-column:1/-1; background:none; padding:8px 0; min-width:0; font-size:14px; border:0 }
+  .rp .pc-grid .rp-table td { font-size:13px; padding:5px 0; flex-wrap:wrap; gap:3px }
+  .rp .pc-grid .rp-table td:last-child { color:inherit }
+  .rp .rp-axis { grid-template-columns:1fr }
+  .rp .rp-search { gap:12px 8px }
+  .rp-race summary { grid-template-columns:auto 1.6fr 1fr; gap:8px; line-height:1.4 }
+  .rp-race summary span:first-child { grid-column:2/-1; font-size:16px }
+  .rp-race summary span+span { font-size:14px }
+  .rp-race summary span:nth-child(2) { grid-column:2; text-align:left }
+  .rp-pages { justify-content:space-between; gap:4px; font-size:12px }
+  .rp-pages button { padding:8px; font-size:13px }
+  .rp .pc-track { font-size:15px }
+  #content .rp .rp-call { padding:14px }
+  .rp .pc-big { font-size:clamp(60px,17vw,84px) }
+}
+@media(max-width:415px) {
+  .rp .rp-search { grid-template-columns:1fr }
+  .rp .pc-grid .rp-table td { flex-direction:column; text-align:left }
+}
+@media print {
+  .rp .rp-table,.rp .pc-details .rp-table { max-height:none; overflow:visible }
+  .rp-pages,.rp .pc-actions,.rp .pc-save { display:none }
+  .rp-race,.rp .rp-table tr { break-inside:avoid }
+}

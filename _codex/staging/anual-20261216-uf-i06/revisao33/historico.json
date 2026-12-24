@@ -1,0 +1,45 @@
+{
+  "vinc": 0,
+  "pares": [
+    {
+      "id_evento": 37644,
+      "peito_tempo": 1559,
+      "exatas": 1559
+    }
+  ],
+  "logs": [
+    {
+      "id_evento": 46229,
+      "inicio": "2026-11-23T16:02:33.49847",
+      "fim": "2026-11-23T19:27:31.566624",
+      "n": 1644
+    }
+  ],
+  "base": [
+    {
+      "ref": "historico",
+      "id_evento": "37644",
+      "n": 1559
+    },
+    {
+      "ref": "vw",
+      "id_evento": "37644",
+      "n": 1559
+    },
+    {
+      "ref": "temp",
+      "id_evento": "37644",
+      "n": 1559
+    },
+    {
+      "ref": "resumo2025",
+      "id_evento": "37644",
+      "n": 3118
+    },
+    {
+      "ref": "resumo",
+      "id_evento": "37644",
+      "n": 1559
+    }
+  ]
+}

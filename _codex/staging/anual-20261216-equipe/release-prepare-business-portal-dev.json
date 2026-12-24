@@ -1,0 +1,8 @@
+{
+  "prepared": "/var/backups/bqc-anual-20261216-v1",
+  "compiled": [
+    "business",
+    "portal",
+    "dev"
+  ]
+}

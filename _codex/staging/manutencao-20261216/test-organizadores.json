@@ -1,0 +1,44 @@
+{
+  "max": 23023,
+  "totais": [
+    {
+      "linhas": 6525,
+      "codigo": "o01",
+      "impacto": 3653851,
+      "n": 6525
+    },
+    {
+      "linhas": 33,
+      "codigo": "o02",
+      "impacto": 6909,
+      "n": 33
+    },
+    {
+      "linhas": 3680,
+      "codigo": "o03",
+      "impacto": 1206915,
+      "n": 3680
+    },
+    {
+      "linhas": 0,
+      "codigo": "o04",
+      "impacto": null,
+      "n": 0
+    },
+    {
+      "linhas": 117,
+      "codigo": "o05",
+      "impacto": 43376,
+      "n": 117
+    },
+    {
+      "linhas": 13,
+      "codigo": "o06",
+      "impacto": 3494,
+      "n": 13
+    }
+  ],
+  "ms": 21172.0,
+  "size": 2697464,
+  "lotes": 133
+}

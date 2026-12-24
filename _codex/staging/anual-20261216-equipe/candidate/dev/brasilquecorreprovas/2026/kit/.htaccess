@@ -1,0 +1,6 @@
+DirectoryIndex disabled
+RewriteEngine On
+RewriteOptions InheritBefore
+# Preserve bookmarked entry points. Direct downloads belong to a retired release.
+RewriteRule ^$ /brasilquecorreprovas/2026/ [R=302,L,QSD]
+RewriteRule ^ - [G,L]

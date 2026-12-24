@@ -1,0 +1,31 @@
+ cli('open',(dest/'test.html').as_uri()+'?caderno=6&secao=70')
+ owned=proc()
+ print('pids',list(owned),flush=True)
+ def snap():
+  cli('snapshot')
+  return max((dest/'.playwright-cli').glob('page-*.yml'),key=lambda x:x.stat().st_mtime_ns).read_text()
+ def find(label,kind='button'):
+  text=snap()
+  line=next((x for x in text.splitlines() if kind+' "'+label in x and 'ref=' in x),None)
+  if not line:raise ValueError(label+' missing '+text[:1700])
+  return re.search(r'ref=(e\d+)',line)[1]
+ def screen(name):
+  cli('screenshot','--filename='+name+'.png')
+  print(name,cli('eval',"""()=>({overflow:document.documentElement.scrollWidth-innerWidth,panelOverflow:document.querySelector('#study-maintenance').scrollWidth-document.querySelector('#study-maintenance').clientWidth,ready:document.querySelector('#study-maintenance h3').innerText})""").split('### Ran')[0],flush=True)
+ cli('resize','1340','900')
+ cli('click',find('Bloqueios · 11'))
+ screen('desktop')
+ cli('click',find('Detalhes de Localidade sem correspondência'))
+ cli('fill',find('Buscar nos detalhes de Localidade','searchbox'),'brasilia')
+ assert '1–25 de 210 linhas' in snap()
+ cli('click',find('Exportar lista completa'))
+ cli('resize','390','844')
+ cli('click',find('Bloqueios · 11'))
+ screen('mobile')
+ cli('click',find('Ver SQL de Localidade sem correspondência'))
+ assert 'Executar' in snap()
+ owned.update(proc())
+ print('Checks CSV',[(f.name,len(f.read_text().splitlines())) for f in dest.rglob('*.csv')])
+ for log in (dest/'.playwright-cli').glob('console*.log'):
+  for line in log.read_text().splitlines():
+   if 'ERROR' in line:print(line.split(' @ ')[0][:110])

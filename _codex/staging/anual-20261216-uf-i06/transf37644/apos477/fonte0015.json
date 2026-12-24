@@ -1,0 +1,206 @@
+{
+  "vinc": [
+    {
+      "oficiais": 534,
+      "id_evento": 47353,
+      "conta": 0,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 1062,
+      "id_evento": 46804,
+      "conta": 0,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 448,
+      "id_evento": 40541,
+      "conta": 0,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 357,
+      "id_evento": 41495,
+      "conta": 1,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 185,
+      "id_evento": 41064,
+      "conta": 0,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 534,
+      "id_evento": 45955,
+      "conta": 1,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 2062,
+      "id_evento": 47201,
+      "conta": 1,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 221,
+      "id_evento": 49526,
+      "conta": 1,
+      "vinculos": 0
+    },
+    {
+      "oficiais": 221,
+      "id_evento": 59171,
+      "conta": 1,
+      "vinculos": 0
+    }
+  ],
+  "temp": [
+    {
+      "cats": 26,
+      "nasc": 0,
+      "id_evento": 45955,
+      "exemplos": [
+        "F4549",
+        "F4044",
+        "M3539",
+        "M4044",
+        "F3539"
+      ],
+      "n": 534
+    },
+    {
+      "cats": 2,
+      "nasc": 0,
+      "id_evento": 46804,
+      "exemplos": [
+        "M0015",
+        "F0015"
+      ],
+      "n": 1062
+    },
+    {
+      "cats": 27,
+      "nasc": 0,
+      "id_evento": 47201,
+      "exemplos": [
+        "F4044",
+        "F3539",
+        "F3034",
+        "M4044",
+        "M3539"
+      ],
+      "n": 4124
+    },
+    {
+      "cats": 26,
+      "nasc": 0,
+      "id_evento": 47353,
+      "exemplos": [
+        "F4549",
+        "F4044",
+        "M3539",
+        "M4044",
+        "F3539"
+      ],
+      "n": 1068
+    },
+    {
+      "cats": 2,
+      "nasc": 0,
+      "id_evento": 49526,
+      "exemplos": [
+        "F099",
+        "M099"
+      ],
+      "n": 221
+    },
+    {
+      "cats": 23,
+      "nasc": 0,
+      "id_evento": 59171,
+      "exemplos": [
+        "F4044",
+        "M4549",
+        "M4044",
+        "F3539",
+        "M3539"
+      ],
+      "n": 442
+    }
+  ],
+  "cad": [
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3067,
+      "id": 46804,
+      "url": "https://esportecorrida.com.br/v3/resultado_.php"
+    },
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3047,
+      "id": 40541,
+      "url": "https://esportecorrida.com.br/v3/resultado_.php"
+    },
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3344,
+      "id": 41495,
+      "url": "https://globalcronometragem.com.br/evento.php"
+    },
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3327,
+      "id": 41064,
+      "url": "https://globalcronometragem.com.br/evento.php"
+    },
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3637,
+      "id": 47201,
+      "url": "https://resultado.chiptiming.com.br/resultados/2026/5kthband"
+    },
+    {
+      "site": "https://www.ticketsports.com.br/e/1%C2%AA+CORRIDA+DA+PADROEIRA+-+NOSSA+SENHORA+DO+MONTE+SERRAT-87932",
+      "org": true,
+      "crono": null,
+      "local": 3637,
+      "id": 45955,
+      "url": "https://www.apuracaodetempos.com.br/Resultados/1corridadapadroeira/Resultados.html"
+    },
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3637,
+      "id": 47353,
+      "url": "http://www.apuracaodetempos.com.br/Resultados/1corridadapadroeira/Resultados.html"
+    },
+    {
+      "site": "https://www.tfsports.com.br/tf-experience/experience-332",
+      "org": true,
+      "crono": null,
+      "local": 3128,
+      "id": 49526,
+      "url": ""
+    },
+    {
+      "site": "",
+      "org": false,
+      "crono": null,
+      "local": 3128,
+      "id": 59171,
+      "url": "https://resultado.chiptiming.com.br/resultados/2026/desafiofit2026"
+    }
+  ]
+}

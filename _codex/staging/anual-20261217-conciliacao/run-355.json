@@ -1,0 +1,74 @@
+{
+ "err": "",
+ "ms": 109,
+ "trunc": 0,
+ "hash": "28a28708e205641adce47ee9a7ed6b015a07ea9ae1c06bfdc40be56fb92fcac3",
+ "date": "2026-12-17 08:10:03.283282-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "cobertura": [
+     {
+      "coleta_pct": 55.38596683869551,
+      "ano": 2025,
+      "cadastradas": 9107,
+      "fim_exclusivo": "2025-12-17",
+      "escopo": "2025 · até 16/12",
+      "universo": "Rua/trail",
+      "coletadas": 5044,
+      "inicio": "2025-01-01",
+      "com_concluintes": 5042,
+      "resultados_brutos": 5527239,
+      "concluintes": 5212776
+     },
+     {
+      "coleta_pct": 54.95642701525055,
+      "ano": 2025,
+      "cadastradas": 9180,
+      "fim_exclusivo": "2025-12-17",
+      "escopo": "2025 · até 16/12",
+      "universo": "Todas as modalidades",
+      "coletadas": 5045,
+      "inicio": "2025-01-01",
+      "com_concluintes": 5043,
+      "resultados_brutos": 5527421,
+      "concluintes": 5212923
+     },
+     {
+      "coleta_pct": 64.27710359238125,
+      "ano": 2026,
+      "cadastradas": 12443,
+      "fim_exclusivo": "2026-12-17",
+      "escopo": "2026 · até 16/12",
+      "universo": "Rua/trail",
+      "coletadas": 7998,
+      "inicio": "2026-01-01",
+      "com_concluintes": 7950,
+      "resultados_brutos": 7345026,
+      "concluintes": 6854707
+     },
+     {
+      "coleta_pct": 64.06662929446624,
+      "ano": 2026,
+      "cadastradas": 12487,
+      "fim_exclusivo": "2026-12-17",
+      "escopo": "2026 · até 16/12",
+      "universo": "Todas as modalidades",
+      "coletadas": 8000,
+      "inicio": "2026-01-01",
+      "com_concluintes": 7952,
+      "resultados_brutos": 7349172,
+      "concluintes": 6858431
+     }
+    ],
+    "coletado_em": "2026-12-17T08:10:03.285729-03:00"
+   }
+  }
+ ],
+ "version": 1,
+ "id": "520",
+ "cell": "536",
+ "key": 355,
+ "rows": 1
+}

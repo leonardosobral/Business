@@ -14,7 +14,7 @@
   const canRead=product=>product?.status==='ACTIVE' && truth(product.can_read ?? product.allowed);
 
   function selectTab() {
-    const active=tabs.find(link=>!link.hidden && link.hash===location.hash) || $('#annual-link');
+    const active=tabs.find(link=>!link.hidden && link.hash===location.hash) || (document.body.dataset.tab==='especiais' ? $('#special-link') : $('#annual-link'));
     for(const link of tabs) {
       const selected=link===active;
       $(link.hash).hidden=!selected;
@@ -74,6 +74,11 @@
     setReader('#preview-link',canRead(preview),'/estudos/previa-anual/');
 
     $('#interest input').checked=(current.interests||[]).some(i=>i.kind==='ANUAL' && i.status==='ACTIVE');
+    const special=$('#editorial-interest');
+    if(special){
+      special.querySelector('input').checked=(current.interests||[]).some(i=>i.kind==='EDITORIAL' && i.status==='ACTIVE');
+      special.querySelector('input').disabled=special.querySelector('button').disabled=false;
+    }
     const benefit=(current.benefits||[]).find(b=>b.status==='ELIGIBLE' && b.produto_codigo==='anual-2026' && Number(b.percentual)===50);
     $('#benefits').replaceChildren();
     if(benefit) {
@@ -145,18 +150,24 @@
     if(!accesses.length)$('#admin-accesses').append(el('p','Nenhum acesso registrado.','muted'));
   }
 
-  $('#interest').addEventListener('submit',async event=>{
-    event.preventDefault();
-    const input=$('#interest input'),button=$('#interest button');
-    button.disabled=input.disabled=true;
-    try {
-      await api('interest',{kind:'ANUAL',enabled:String(input.checked)});
-      notice(input.checked?'Interesse registrado. Você receberá o aviso de lançamento.':'Preferência atualizada. Você não receberá o aviso.');
-    } catch(err) {
-      notice(err.message,true);
-    } finally {
-      button.disabled=input.disabled=false;
-    }
-  });
+  function bindInterest(id,kind,confirmation) {
+    const form=$(id);
+    if(!form)return;
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      const input=form.querySelector('input'),button=form.querySelector('button');
+      button.disabled=input.disabled=true;
+      try {
+        await api('interest',{kind,enabled:String(input.checked)});
+        notice(input.checked?confirmation:'Preferência atualizada. Você não receberá estes avisos.');
+      } catch(err) {
+        notice(err.message,true);
+      } finally {
+        button.disabled=input.disabled=false;
+      }
+    });
+  }
+  bindInterest('#interest','ANUAL','Interesse registrado. Você receberá o aviso do estudo anual.');
+  bindInterest('#editorial-interest','EDITORIAL','Preferência registrada. Você receberá os avisos dos especiais.');
   refresh().catch(err=>notice(err.message,true));
 })();

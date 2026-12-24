@@ -73,7 +73,8 @@ component output="false" {
     }
 
     // This method is only called by the internal-admin, CSRF-protected POST handlers.
-    public struct function saveManualLink(required string submissionId, required numeric eventId, required numeric previousEventId, required numeric actorId) {
+    public struct function saveManualLink(required string submissionId, required numeric eventId, required numeric previousEventId, required numeric actorId,
+        boolean batchReview=false) {
         if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)
             OR arguments.actorId LTE 0 OR arguments.actorId NEQ int(arguments.actorId)) return {status="unavailable"};
         if (arguments.eventId LTE 0 OR arguments.eventId GT 2147483647 OR arguments.eventId NEQ int(arguments.eventId)
@@ -92,19 +93,30 @@ component output="false" {
             queryExecute("SET LOCAL lock_timeout = '3s'");
             queryExecute("SELECT pg_advisory_xact_lock(20260914, hashtext(:event_group))", {event_group=params.event_group});
             queryExecute("SELECT pg_advisory_xact_lock(20260806, :event_id)", {event_id=eventParam});
-            var latest=queryExecute(representativeSql() & " SELECT submission_id, id_resultado_importacao, queue_status, cod_timer, saved_link_event_id
-                FROM representatives WHERE event_group=:event_group",params,{timeout=10});
-            if (latest.recordcount AND compareNoCase(latest.submission_id[1],arguments.submissionId) EQ 0
-                AND latest.queue_status[1] EQ "pendente" AND compareNoCase(trim(latest.cod_timer[1]),"racezone") EQ 0) {
-                var rowParam={value=latest.id_resultado_importacao[1],cfsqltype="cf_sql_bigint"};
+            var currentEventId=0;
+            var canSave=arguments.batchReview;
+            if (!arguments.batchReview) {
+                var latest=queryExecute(representativeSql() & " SELECT submission_id, queue_status, cod_timer, saved_link_event_id
+                    FROM representatives WHERE event_group=:event_group",params,{timeout=10});
+                canSave=latest.recordcount AND compareNoCase(latest.submission_id[1],arguments.submissionId) EQ 0
+                    AND latest.queue_status[1] EQ "pendente" AND compareNoCase(trim(latest.cod_timer[1]),"racezone") EQ 0;
+                if (canSave) currentEventId=val(latest.saved_link_event_id[1] ?: "");
+            }
+            if (canSave) {
+                var rowParam={value=original.id_resultado_importacao[1],cfsqltype="cf_sql_bigint"};
                 var pending=queryExecute("SELECT 1 FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=:number
                     AND status_processamento='pendente' FOR UPDATE",{number=rowParam});
                 var active=queryExecute("SELECT id_evento FROM public.tb_evento_corridas WHERE id_evento=:event_id AND ativo FOR NO KEY UPDATE",{event_id=eventParam});
-                var currentEventId=val(latest.saved_link_event_id[1] ?: "");
                 if (!pending.recordcount) {
                     outcome.status="unavailable";
                 } else if (!active.recordcount) {
                     outcome.status="invalid_event";
+                } else if (arguments.batchReview) {
+                    params.event_id=eventParam;
+                    params.submission_number=rowParam;
+                    params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
+                    params.actor_id={value=arguments.actorId,cfsqltype="cf_sql_bigint"};
+                    outcome=insertReviewedLink(params);
                 } else if (currentEventId EQ arguments.eventId) {
                     outcome.status="unchanged";
                 } else if (currentEventId NEQ arguments.previousEventId) {
@@ -123,6 +135,36 @@ component output="false" {
             }
         }
         return outcome;
+    }
+
+    // Called under both advisory locks and the submission/event row locks.
+    // Approving a suggestion can only add a link, never replace a decision
+    // made in another tab. Recheck the whole queue, not just the visible page.
+    private struct function insertReviewedLink(required struct params) {
+        var result=queryExecute(representativeSql() & ", reviewed AS (
+            SELECT r.event_group,r.id_resultado_importacao,
+                CASE WHEN r.saved_link_event_id=:event_id THEN 'unchanged'
+                     WHEN r.saved_link_event_id IS NOT NULL OR r.suggested_event_id IS NOT NULL
+                          OR r.event_active OR r.link_source='ambiguous' THEN 'changed'
+                     WHEN EXISTS (SELECT 1 FROM representatives other
+                                  WHERE other.event_group<>r.event_group AND other.suggested_event_id=:event_id
+                                    AND other.queue_status IN ('pendente','processando'))
+                       OR EXISTS (SELECT 1 FROM public.tb_resultados_importacoes_vinculos other
+                                  WHERE other.event_group<>r.event_group AND other.id_evento=:event_id)
+                     THEN 'conflict' ELSE 'available' END AS decision
+            FROM representatives r
+            WHERE r.event_group=:event_group AND r.id_resultado_importacao=:submission_number
+              AND r.public_id=CAST(:submission_id AS uuid)
+              AND r.triage_status='pendente' AND lower(trim(r.cod_timer))='racezone'
+        ), inserted AS (
+            INSERT INTO public.tb_resultados_importacoes_vinculos (event_group,id_evento,id_resultado_importacao,vinculado_por)
+            SELECT event_group,:event_id,id_resultado_importacao,:actor_id FROM reviewed WHERE decision='available'
+            ON CONFLICT (event_group) DO NOTHING RETURNING event_group
+        )
+        SELECT CASE WHEN i.event_group IS NOT NULL THEN 'saved'
+                    WHEN r.decision='available' THEN 'changed' ELSE r.decision END AS outcome
+        FROM reviewed r LEFT JOIN inserted i USING(event_group)",arguments.params,{timeout=10});
+        return {status=result.recordcount ? result.outcome[1] : "unavailable"};
     }
 
     public array function searchManualLinkEvents(required string search) {

@@ -1,0 +1,258 @@
+[
+  {
+    "id": "elas",
+    "title": "Elas correm",
+    "color": "#d5a4ff",
+    "month": "Março",
+    "hook": "Em quais distâncias elas são maioria?",
+    "page": 6,
+    "big": "59,2%",
+    "lead": "das chegadas em percursos de até 5 km foram de mulheres em 2025.",
+    "copy": "Nas provas de 6 a 10 km, elas já eram 47% do total. São 12,2 pontos percentuais de diferença entre as duas faixas.",
+    "chart": "Participação feminina por distância",
+    "series": [
+      [
+        "Até 5 km",
+        59.2
+      ],
+      [
+        "6 a 10 km",
+        47
+      ],
+      [
+        "11 a 29 km",
+        38.7
+      ],
+      [
+        "30 km ou mais",
+        23.1
+      ]
+    ],
+    "base": "Cada faixa considera todas as chegadas daquela distância. Uma corredora pode ter concluído várias provas.",
+    "next": "Onde elas ganham espaço?",
+    "q1": "Em que cidades a participação feminina já passa da metade?",
+    "q2": "Como o perfil muda nas provas exclusivas para mulheres e nas provas mistas?"
+  },
+  {
+    "id": "meias",
+    "title": "O Brasil dos 21 km",
+    "color": "#75c6ff",
+    "month": "Abril",
+    "hook": "De que lado das duas horas você chega?",
+    "page": 8,
+    "big": "41,2%",
+    "lead": "dos tempos de meia maratona ficaram entre 2h e 2h30 em 2025.",
+    "copy": "Foi a faixa mais frequente, por pouco. Logo antes das duas horas, a faixa de 1h30 a 2h reuniu 40,3% dos resultados.",
+    "chart": "Chegadas por faixa de tempo",
+    "series": [
+      [
+        "Menos de 1h30",
+        4.1
+      ],
+      [
+        "1h30 a 2h",
+        40.3
+      ],
+      [
+        "2h a 2h30",
+        41.2
+      ],
+      [
+        "2h30 ou mais",
+        14.3
+      ]
+    ],
+    "base": "Faixas de tempo da meia maratona na edição de 2025. O arredondamento pode fazer a soma diferir de 100%.",
+    "next": "Para onde vão os 21 km?",
+    "q1": "Quais cidades já têm espaço para mais de uma meia por ano?",
+    "q2": "Como muda o perfil de tempo quando os 21 km dividem a largada com os 5 km?"
+  },
+  {
+    "id": "interior",
+    "title": "O Brasil corre no interior",
+    "color": "#b6e978",
+    "month": "Maio",
+    "hook": "Onde a corrida vai além da capital?",
+    "page": 10,
+    "big": "62,3%",
+    "lead": "das participações no Sul ocorreram em provas fora das capitais em 2025.",
+    "copy": "No Brasil, a parcela do interior ficou em 43,5%. A diferença de 18,8 pontos percentuais revela o peso das outras cidades no Sul.",
+    "chart": "Participações fora das capitais",
+    "series": [
+      [
+        "Brasil",
+        43.5
+      ],
+      [
+        "Sul",
+        62.3
+      ]
+    ],
+    "base": "O endereço considerado é o da sede da prova. A divisão entre capital e interior não indica onde mora quem correu.",
+    "next": "Um evento ou uma cena local?",
+    "q1": "Quais cidades mantêm largadas ao longo de todo o ano?",
+    "q2": "Onde uma grande prova concentra a maior parte das chegadas do município?"
+  },
+  {
+    "id": "maratonas",
+    "title": "Maratonas do Brasil",
+    "color": "#ff8752",
+    "month": "Agosto",
+    "hook": "Onde mais gente quebra a barreira das quatro horas?",
+    "page": 13,
+    "big": "60,2%",
+    "lead": "das chegadas na Maratona de Porto Alegre em 2025 foram abaixo de quatro horas.",
+    "copy": "Em números absolutos, a Maratona do Rio teve mais chegadas abaixo dessa marca. Foram 5.242 no Rio e 3.473 em Porto Alegre.",
+    "chart": "Parcela abaixo de 4h em quatro provas",
+    "series": [
+      [
+        "Porto Alegre",
+        60.2
+      ],
+      [
+        "Floripa",
+        47
+      ],
+      [
+        "Rio",
+        39.9
+      ],
+      [
+        "SP City",
+        37.5
+      ]
+    ],
+    "base": "Cada percentual usa as chegadas da própria maratona. O perfil de quem participa também influencia a comparação entre percursos.",
+    "next": "O que acontece nos 42 km?",
+    "q1": "Como se distribuem os tempos de chegada em cada maratona?",
+    "q2": "Em quais provas o grupo abaixo de três horas ganha espaço?"
+  },
+  {
+    "id": "longevidade",
+    "title": "A corrida depois dos 50",
+    "color": "#86e0d5",
+    "month": "Setembro",
+    "hook": "Quem continua na pista depois dos 50?",
+    "page": 4,
+    "big": "6,4%",
+    "lead": "dos resultados por idade em 2025 ficaram na faixa dos 50 aos 54 anos.",
+    "copy": "A categoria de 70 anos ou mais também tem seu espaço. De cada mil resultados com idade, cerca de 24 foram desse grupo.",
+    "chart": "Participação de cada faixa no total por idade",
+    "series": [
+      [
+        "50 a 54 anos",
+        6.4
+      ],
+      [
+        "55 a 59 anos",
+        5.3
+      ],
+      [
+        "60 a 64 anos",
+        3.6
+      ],
+      [
+        "65 a 69 anos",
+        2.9
+      ],
+      [
+        "70 anos ou mais",
+        2.4
+      ]
+    ],
+    "base": "Recorte das faixas a partir dos 50 anos. As porcentagens incluem todas as idades na base. Uma pessoa pode aparecer em mais de uma chegada.",
+    "next": "A idade muda a distância?",
+    "q1": "Em quais percursos a participação de quem tem 50 anos ou mais é maior?",
+    "q2": "Como esse grupo varia quando acompanhamos as mesmas provas em dois anos?"
+  },
+  {
+    "id": "calendario",
+    "title": "A disputa pelo calendário",
+    "color": "#ffd255",
+    "month": "Outubro",
+    "hook": "Quando a temporada ganha ritmo?",
+    "page": 11,
+    "big": "33,5%",
+    "lead": "das participações de 2025 se concentraram nos três últimos meses do ano.",
+    "copy": "O último trimestre teve mais que o dobro da participação do primeiro. Novembro sozinho chegou perto de todo o período de janeiro a março.",
+    "chart": "Participação ao longo do ano",
+    "series": [
+      [
+        "Jan a mar",
+        13.6
+      ],
+      [
+        "Abr a jun",
+        24.9
+      ],
+      [
+        "Jul a set",
+        28
+      ],
+      [
+        "Out a dez",
+        33.5
+      ]
+    ],
+    "base": "Novembro concentrou 13,4% dos resultados. Os percentuais medem chegadas, não a quantidade de provas no calendário.",
+    "next": "Quantas largadas cabem no domingo?",
+    "q1": "Em quais cidades as provas mais dividem o mesmo fim de semana?",
+    "q2": "O que muda quando dois eventos oferecem a mesma distância na mesma data?"
+  },
+  {
+    "id": "organizadores",
+    "title": "Organizadores e circuitos",
+    "color": "#ff9c9a",
+    "month": "",
+    "hook": "Quem coloca os 5 km na rua?",
+    "page": 6,
+    "big": "74,6%",
+    "lead": "dos eventos analisados em 2025 tinham um percurso de 5 km.",
+    "copy": "Isso dá quase três em cada quatro eventos. Um mesmo organizador pode oferecer essa distância em dezenas de etapas ou em uma única prova.",
+    "chart": "Presença dos 5 km nos eventos",
+    "series": [
+      [
+        "Com 5 km",
+        74.6
+      ],
+      [
+        "Sem 5 km",
+        25.4
+      ]
+    ],
+    "base": "A unidade aqui é o evento, que pode ter vários percursos. A parcela sem 5 km é o complemento do percentual publicado.",
+    "next": "Quem organiza cada etapa?",
+    "q1": "Como distinguir o organizador de uma prova da marca do circuito e da empresa de cronometragem?",
+    "q2": "Quantas cidades cada circuito alcança? A análise depende da confirmação dos responsáveis pelas provas."
+  },
+  {
+    "id": "precos",
+    "title": "Quanto custa correr?",
+    "color": "#9ec4f6",
+    "month": "",
+    "hook": "Dobrar a distância também dobra a inscrição?",
+    "page": 6,
+    "big": "53,96%",
+    "lead": "dos resultados de 2025 foram nos 5 km. Os 10 km vieram em segundo lugar.",
+    "copy": "As duas distâncias somaram 71,33% dos resultados. Comparar as inscrições dentro do mesmo evento ajuda a separar o efeito da distância das diferenças entre provas.",
+    "chart": "Participação por distância",
+    "series": [
+      [
+        "5 km",
+        53.96
+      ],
+      [
+        "10 km",
+        17.37
+      ],
+      [
+        "Outras",
+        28.67
+      ]
+    ],
+    "base": "Os números mostram a distribuição dos resultados. A parcela de outras distâncias foi calculada por diferença. Ainda estamos verificando os preços.",
+    "next": "Qual preço entra na conta?",
+    "q1": "O que muda entre 5 e 10 km com o mesmo lote, kit e categoria?",
+    "q2": "Quanto separa o valor anunciado do que o atleta paga após taxas e descontos? A resposta depende de dados de venda confirmados."
+  }
+]

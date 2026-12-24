@@ -1,0 +1,247 @@
+{
+ "geo": null,
+ "uf": [
+  [
+   "cidade",
+   "character varying",
+   null,
+   "YES"
+  ],
+  [
+   "estado",
+   "character varying",
+   2,
+   "YES"
+  ],
+  [
+   "pais",
+   "character varying",
+   2,
+   "NO"
+  ]
+ ],
+ "prev": [
+  [
+   477,
+   494
+  ],
+  [
+   472,
+   488
+  ],
+  [
+   471,
+   487
+  ],
+  [
+   473,
+   489
+  ],
+  [
+   469,
+   485
+  ],
+  [
+   475,
+   491
+  ],
+  [
+   470,
+   486
+  ],
+  [
+   476,
+   493
+  ],
+  [
+   474,
+   490
+  ]
+ ],
+ "acesso": [
+  true,
+  true,
+  true
+ ],
+ "cod": "VE",
+ "ids": [
+  [
+   32703,
+   "MT",
+   "BR",
+   "Boa Esperança do Norte",
+   null,
+   "2025-09-14",
+   94
+  ],
+  [
+   44462,
+   "SP",
+   "BR",
+   "CACHOEIRA PAULISTA",
+   3188,
+   "2026-11-08",
+   220
+  ],
+  [
+   47128,
+   "AC",
+   "BR",
+   "Santa Elena de Uairén",
+   null,
+   "2026-08-29",
+   220
+  ],
+  [
+   47565,
+   "MT",
+   "BR",
+   "Boa Esperança do Norte",
+   null,
+   "2026-09-13",
+   236
+  ],
+  [
+   49243,
+   "MG",
+   "BR",
+   "Fatima",
+   null,
+   "2026-11-08",
+   0
+  ],
+  [
+   50140,
+   "PR",
+   "BR",
+   "Água Boa",
+   null,
+   "2026-08-23",
+   300
+  ]
+ ],
+ "codigos": [
+  [
+   43374,
+   "CORRIDA DE SÃO JOÃO BATISTA",
+   "Açu",
+   "RN",
+   "2026-05-31"
+  ],
+  [
+   42249,
+   "1a Corrida da Forca Tatica 10o Bpm Pmrn/",
+   "Açu",
+   "RN",
+   "2026-07-05"
+  ],
+  [
+   44402,
+   "CORRIDA DA OAB - ASSÚ",
+   "Açu",
+   "RN",
+   "2026-08-03"
+  ],
+  [
+   45139,
+   "2ª Corrida Maçônica De Assú",
+   "Açu",
+   "RN",
+   "2026-08-23"
+  ],
+  [
+   44394,
+   "7ª corrida de São Benedito",
+   "Açu",
+   "RN",
+   "2026-09-13"
+  ],
+  [
+   44934,
+   "1ª Corrida E Caminhada Beneficente Da Apae AssÚ 2026",
+   "Açu",
+   "RN",
+   "2026-10-03"
+  ],
+  [
+   44391,
+   "2ª CORRIDA E CAMINHADA ROSA",
+   "Açu",
+   "RN",
+   "2026-10-10"
+  ],
+  [
+   44387,
+   "CORRIDA BOTICÁRIO ASSU",
+   "Açu",
+   "RN",
+   "2026-11-07"
+  ],
+  [
+   44905,
+   "BOTI ASSÚ RUN",
+   "Açu",
+   "RN",
+   "2026-11-07"
+  ],
+  [
+   46231,
+   "1ª CORRIDA EVANGÉLICA DE ASSU",
+   "Açu",
+   "RN",
+   "2026-11-15"
+  ]
+ ],
+ "outros": [
+  [
+   "AR",
+   "PE",
+   "Buenos Aires"
+  ],
+  [
+   "AR",
+   "XX",
+   "Mendoza"
+  ],
+  [
+   "AR",
+   "XX",
+   "San Martin de Los Andes"
+  ],
+  [
+   "CL",
+   "RS",
+   "Santiago"
+  ],
+  [
+   "PE",
+   "XX",
+   "Lima"
+  ],
+  [
+   "UY",
+   "CO",
+   "Juan L. Lacaze"
+  ],
+  [
+   "UY",
+   "MO",
+   "Club de Golf del Cerro y Museo Fortaleza General Artigas"
+  ],
+  [
+   "UY",
+   "UR",
+   "Montevidéu"
+  ],
+  [
+   "UY",
+   "XX",
+   "Montevideo"
+  ],
+  [
+   "UY",
+   "XX",
+   "Montevidéu"
+  ]
+ ]
+}

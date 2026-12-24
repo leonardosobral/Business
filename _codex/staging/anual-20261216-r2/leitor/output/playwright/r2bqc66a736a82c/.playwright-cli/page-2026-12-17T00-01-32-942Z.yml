@@ -1,0 +1,2997 @@
+- generic [active] [ref=e1]:
+  - complementary [ref=e2]:
+    - strong [ref=e3]: ANUAL 2026 · RASCUNHO INTERNO
+    - generic [ref=e4]: Eventos ativos até 16/12/2026. A revisão continua até o fechamento de dezembro.
+    - link "Conferir carga anual →" [ref=e5] [cursor=pointer]:
+      - /url: /estudo/anual/carga.cfm
+  - link "Pular para os dados do estudo" [ref=e6] [cursor=pointer]:
+    - /url: "#estudo"
+  - banner [ref=e7]:
+    - generic [ref=e8]:
+      - link "Road Runners — página do estudo" [ref=e9] [cursor=pointer]:
+        - /url: https://roadrunners.run/brasilquecorreprovas/
+        - img "Road Runners" [ref=e10]
+      - link "Notebook e fontes ↗" [ref=e12] [cursor=pointer]:
+        - /url: /estudo/
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]: "2026"
+      - text: UM ESTUDO SOBRE O
+    - heading [level=1] [ref=e18]:
+      - text: BRASIL QUECORRE
+      - emphasis [ref=e19]: PROVAS.
+    - paragraph [ref=e20]: O perfil de quem corre, as distâncias e os resultados das provas no Brasil de 01/01 a 16/12/2026. Compare com o mesmo período de 2025.
+    - link "Explorar o estudo" [ref=e21] [cursor=pointer]:
+      - /url: "#estudo"
+      - text: Explorar o estudo
+      - generic [ref=e22]: ↓
+    - generic [ref=e23]: RASCUNHO INTERNO • NÃO É O FECHAMENTO ANUAL
+  - generic [ref=e31]:
+    - generic [ref=e32]:
+      - generic [ref=e33]: VOCÊ ESTÁ EXPLORANDO
+      - combobox "Edição do estudo" [ref=e34]:
+        - option "Anual 2026 · em preparação" [selected]
+    - button "Exportar dados" [ref=e35] [cursor=pointer]: Exportar dados ↓
+  - status [ref=e37]: Eventos ativos no Brasil de 01/01 a 16/12/2026. Última prova com conclusões registradas em 13/12/2026. Dados e exportações de uso interno.
+  - navigation "Capítulos do estudo" [ref=e38]:
+    - link "Panorama" [ref=e39] [cursor=pointer]:
+      - /url: "#panorama"
+    - link "Idades" [ref=e40] [cursor=pointer]:
+      - /url: "#idades"
+    - link "Gerações" [ref=e41] [cursor=pointer]:
+      - /url: "#geracoes"
+    - link "Distâncias" [ref=e42] [cursor=pointer]:
+      - /url: "#distancias"
+    - link "Ritmo" [ref=e43] [cursor=pointer]:
+      - /url: "#ritmo"
+    - link "Geografia" [ref=e44] [cursor=pointer]:
+      - /url: "#geografia"
+    - link "Calendário" [ref=e45] [cursor=pointer]:
+      - /url: "#calendario"
+    - link "Porte" [ref=e46] [cursor=pointer]:
+      - /url: "#porte"
+    - link "Maratonas" [ref=e47] [cursor=pointer]:
+      - /url: "#maratonas"
+    - link "Inscrições" [ref=e48] [cursor=pointer]:
+      - /url: "#inscricoes-geral"
+    - link "CNA" [ref=e49] [cursor=pointer]:
+      - /url: "#faixas"
+    - link "Road Runners" [ref=e50] [cursor=pointer]:
+      - /url: "#perfil"
+    - link "Pendências" [ref=e51] [cursor=pointer]:
+      - /url: "#plano-anual"
+    - link "Fontes e critérios" [ref=e52] [cursor=pointer]:
+      - /url: "#fontes"
+  - main "Páginas do estudo" [ref=e53]:
+    - region [ref=e54]:
+      - generic [ref=e55]:
+        - generic [ref=e56]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e57]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e58]:
+        - generic [ref=e60]:
+          - generic [ref=e61]: CAPÍTULO 01
+          - heading "O que 2026 já mostra." [level=2] [ref=e62]
+          - paragraph [ref=e63]: Participações em provas, não atletas únicos. Os dados são parciais e podem aumentar com novas importações.
+        - generic [ref=e64]:
+          - generic [ref=e65]:
+            - generic [ref=e66]:
+              - generic [ref=e67]: Resultados concluintes
+              - strong [ref=e68]: 4,57 mi
+              - generic [ref=e69]: Participações registradas até 16/12.
+            - generic [ref=e70]:
+              - generic [ref=e71]: Eventos cadastrados
+              - strong [ref=e72]: "8.179"
+              - generic [ref=e73]: Provas cadastradas no mesmo período de 2026.
+            - generic [ref=e74]:
+              - generic [ref=e75]: Provas mapeadas
+              - strong [ref=e76]: 81%
+              - generic [ref=e77]: 6.593 de 8.135 provas ativas no calendário; cada prova uma vez.
+          - generic [ref=e78]:
+            - article [ref=e79]:
+              - text: QUEM ESTÁ CORRENDO
+              - heading "Mulheres seguem maioria." [level=3] [ref=e80]
+              - strong [ref=e81]: 53,8%
+              - paragraph [ref=e82]: das participações registradas em 2026. Em 2025, no mesmo período, a participação feminina era de 52,5%.
+              - generic [ref=e83]: 01/01–16/12 em ambos os anos; novas importações podem alterar os volumes.
+            - article [ref=e84]:
+              - text: 01/01–16/12 · BASE ATUAL
+              - heading "O volume de resultados." [level=3] [ref=e85]
+              - strong [ref=e86]: +29,3%
+              - paragraph [ref=e87]: 6.861.936 em 2026, frente a 5.211.364 em 2025, com os mesmos filtros.
+              - generic [ref=e88]: Resultados conhecidos na base. A variação não estima o crescimento do mercado.
+              - link "Ver mês a mês ↓" [ref=e89] [cursor=pointer]:
+                - /url: "#calendario"
+      - generic [ref=e90]:
+        - generic [ref=e91]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3100]: / BASE CONGELADA
+        - generic [ref=e92]: PÁGINA 01 / 43
+    - region [ref=e93]:
+      - generic [ref=e94]:
+        - generic [ref=e95]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e96]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e97]:
+        - generic [ref=e99]:
+          - generic [ref=e100]: CAPÍTULO 01 · CONTINUAÇÃO
+          - heading "Quem corre e até onde vai." [level=2] [ref=e101]
+          - paragraph [ref=e102]: Gêneros e distâncias nos resultados conhecidos de 2026.
+        - generic [ref=e103]:
+          - generic [ref=e104]:
+            - article [ref=e105]:
+              - heading "Quem está na largada" [level=3] [ref=e106]
+              - paragraph [ref=e107]: Distribuição por gênero · todas as categorias no denominador
+              - generic [ref=e108]:
+                - 'img "Feminino: 53,83%; Masculino: 46,14%; Outros / não informado: 0,03%" [ref=e110]'
+                - list [ref=e111]:
+                  - listitem [ref=e112]:
+                    - generic [ref=e114]: Feminino
+                    - strong [ref=e115]: 53,83%
+                  - listitem [ref=e116]:
+                    - generic [ref=e118]: Masculino
+                    - strong [ref=e119]: 46,14%
+                  - listitem [ref=e120]:
+                    - generic [ref=e122]: Outros / não informado
+                    - strong [ref=e123]: 0,03%
+              - generic [ref=e124]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Quem está na largada" [ref=e127] [cursor=pointer]: CSV ↓
+              - group [ref=e128]:
+                - generic "Ver valores e fonte" [ref=e129] [cursor=pointer]
+            - article [ref=e130]:
+              - heading "As distâncias escolhidas" [level=3] [ref=e131]
+              - paragraph [ref=e132]: Participações de rua com distância válida
+              - generic [ref=e133]:
+                - 'img "Até 5 km: 61,36%; 6 a 10 km: 26,21%; 11 a 29 km: 10,52%; +30 km: 1,92%" [ref=e135]'
+                - list [ref=e136]:
+                  - listitem [ref=e137]:
+                    - generic [ref=e139]: Até 5 km
+                    - strong [ref=e140]: 61,36%
+                  - listitem [ref=e141]:
+                    - generic [ref=e143]: 6 a 10 km
+                    - strong [ref=e144]: 26,21%
+                  - listitem [ref=e145]:
+                    - generic [ref=e147]: 11 a 29 km
+                    - strong [ref=e148]: 10,52%
+                  - listitem [ref=e149]:
+                    - generic [ref=e151]: +30 km
+                    - strong [ref=e152]: 1,92%
+              - generic [ref=e153]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As distâncias escolhidas" [ref=e156] [cursor=pointer]: CSV ↓
+              - group [ref=e157]:
+                - generic "Ver valores e fonte" [ref=e158] [cursor=pointer]
+          - paragraph [ref=e159]: O total inclui todas as modalidades e idades com conclusão registrada. Eventos cadastrados e resultados têm populações distintas; a cobertura nacional ainda não foi calculada.
+      - generic [ref=e160]:
+        - generic [ref=e161]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3101]: / BASE CONGELADA
+        - generic [ref=e162]: PÁGINA 02 / 43
+    - region [ref=e163]:
+      - generic [ref=e164]:
+        - generic [ref=e165]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e166]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e167]:
+        - generic [ref=e169]:
+          - generic [ref=e170]: CAPÍTULO 01
+          - heading "Quanto do calendário já mapeamos." [level=2] [ref=e171]
+          - paragraph [ref=e172]: Provas ativas no Brasil, com UF reconhecida. 01/01–16/12/2026.
+        - generic [ref=e173]:
+          - complementary [ref=e174]:
+            - strong [ref=e175]: 81%
+            - heading "Provas mapeadas" [level=3] [ref=e176]
+            - paragraph [ref=e177]: 6.593 de 8.135 provas. Cada prova entra uma única vez.
+          - generic [ref=e178]:
+            - article [ref=e179]:
+              - heading "A composição do mapeamento" [level=3] [ref=e180]
+              - paragraph [ref=e181]: Categorias sem sobreposição
+              - generic [ref=e182]:
+                - 'img "Com resultado coletado: 61,1%; Sem coleta, com link: 16,5%; Sem coleta/link, situação conhecida: 3,4%; Sem resultado, link ou situação conhecida: 19%" [ref=e184]'
+                - list [ref=e185]:
+                  - listitem [ref=e186]:
+                    - generic [ref=e188]: Com resultado coletado
+                    - strong [ref=e189]: 61,1%
+                  - listitem [ref=e190]:
+                    - generic [ref=e192]: Sem coleta, com link
+                    - strong [ref=e193]: 16,5%
+                  - listitem [ref=e194]:
+                    - generic [ref=e196]: Sem coleta/link, situação conhecida
+                    - strong [ref=e197]: 3,4%
+                  - listitem [ref=e198]:
+                    - generic [ref=e200]: Sem resultado, link ou situação conhecida
+                    - strong [ref=e201]: 19%
+              - generic [ref=e202]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar A composição do mapeamento" [ref=e205] [cursor=pointer]: CSV ↓
+              - group [ref=e206]:
+                - generic "Ver valores e fonte" [ref=e207] [cursor=pointer]
+            - article [ref=e208]:
+              - heading "O que sabemos de cada prova" [level=3] [ref=e209]
+              - paragraph [ref=e210]: 100% menos as provas sem informação suficiente
+              - region "Tabela de situação" [ref=e211]:
+                - table [ref=e212]:
+                  - rowgroup [ref=e213]:
+                    - row [ref=e214]:
+                      - columnheader "Situação" [ref=e215]
+                      - columnheader "Percentual" [ref=e216]
+                  - rowgroup [ref=e217]:
+                    - row [ref=e218]:
+                      - rowheader "Com resultado coletado" [ref=e219]
+                      - cell "61,1%" [ref=e220]
+                    - row [ref=e221]:
+                      - rowheader "Provas mapeadas" [ref=e222]
+                      - cell "81%" [ref=e223]
+                    - row [ref=e224]:
+                      - rowheader "Sem coleta, com link" [ref=e225]
+                      - cell "16,5%" [ref=e226]
+                    - row [ref=e227]:
+                      - rowheader "Sem coleta/link, situação conhecida" [ref=e228]
+                      - cell "3,4%" [ref=e229]
+                    - row [ref=e230]:
+                      - rowheader "Sem resultado, link ou situação conhecida" [ref=e231]
+                      - cell "19%" [ref=e232]
+              - generic [ref=e233]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar O que sabemos de cada prova" [ref=e236] [cursor=pointer]: CSV ↓
+              - group [ref=e237]:
+                - generic "Ver valores e fonte" [ref=e238] [cursor=pointer]
+          - paragraph [ref=e239]: "Cinza: 1.542 provas (19%) sem resultado coletado, link de resultado ou situação conhecida. “Não encontrado” e códigos ainda não interpretados continuam pendentes. Uma nota de busca não comprova que o evento foi mapeado."
+          - paragraph [ref=e240]: "Coletado = ao menos uma linha bruta, sem certificar captura completa. Links: url_resultado ou url_wiclax, sem espaços vazios. Situações reconhecidas: Sem Resultado, Kids, Treino, Cancelado, Adiado, Repetido e Adiado/Cancelado, sem diferença de maiúsculas. Prioridade: coleta, link, situação conhecida, pendente. Os resumos zerados também ficam na base. É cobertura do calendário conhecido do portal; não estima o total nacional nem confirma realização. Data e execução constam em “Ver valores e fonte”."
+      - generic [ref=e241]:
+        - generic [ref=e242]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3102]: / BASE CONGELADA
+        - generic [ref=e243]: PÁGINA 03 / 43
+    - region [ref=e244]:
+      - generic [ref=e245]:
+        - generic [ref=e246]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e247]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e248]:
+        - generic [ref=e250]:
+          - generic [ref=e251]: CAPÍTULO 01
+          - heading "A coleta dentro do cadastro." [level=2] [ref=e252]
+          - paragraph [ref=e253]: "Coleta própria: eventos no Brasil, pela data final, nos períodos indicados."
+        - generic [ref=e254]:
+          - article [ref=e255]:
+            - heading "Provas cadastradas e coleta" [level=3] [ref=e256]
+            - paragraph [ref=e257]: A presença de resultados no portal; não estima cobertura nacional
+            - generic [ref=e258]:
+              - article [ref=e259]:
+                - heading "2025 · até 30/09 · Rua/trail" [level=4] [ref=e260]
+                - generic [ref=e261]:
+                  - generic [ref=e262]: Coletadas / cadastradas
+                  - strong [ref=e263]: 55,3%
+                - generic [ref=e264]:
+                  - generic [ref=e265]:
+                    - term [ref=e266]: Cadastradas
+                    - definition [ref=e267]: "5.848"
+                  - generic [ref=e268]:
+                    - term [ref=e269]: Com coleta
+                    - definition [ref=e270]: "3.232"
+                  - generic [ref=e271]:
+                    - term [ref=e272]: Com conclusão registrada
+                    - definition [ref=e273]: "3.230"
+              - article [ref=e274]:
+                - heading "2025 · até 30/09 · Todas as modalidades" [level=4] [ref=e275]
+                - generic [ref=e276]:
+                  - generic [ref=e277]: Coletadas / cadastradas
+                  - strong [ref=e278]: 54,8%
+                - generic [ref=e279]:
+                  - generic [ref=e280]:
+                    - term [ref=e281]: Cadastradas
+                    - definition [ref=e282]: "5.898"
+                  - generic [ref=e283]:
+                    - term [ref=e284]: Com coleta
+                    - definition [ref=e285]: "3.232"
+                  - generic [ref=e286]:
+                    - term [ref=e287]: Com conclusão registrada
+                    - definition [ref=e288]: "3.230"
+              - article [ref=e289]:
+                - heading "2026 · até 30/09 · Rua/trail" [level=4] [ref=e290]
+                - generic [ref=e291]:
+                  - generic [ref=e292]: Coletadas / cadastradas
+                  - strong [ref=e293]: 61,1%
+                - generic [ref=e294]:
+                  - generic [ref=e295]:
+                    - term [ref=e296]: Cadastradas
+                    - definition [ref=e297]: "8.140"
+                  - generic [ref=e298]:
+                    - term [ref=e299]: Com coleta
+                    - definition [ref=e300]: "4.975"
+                  - generic [ref=e301]:
+                    - term [ref=e302]: Com conclusão registrada
+                    - definition [ref=e303]: "4.966"
+              - article [ref=e304]:
+                - heading "2026 · até 30/09 · Todas as modalidades" [level=4] [ref=e305]
+                - generic [ref=e306]:
+                  - generic [ref=e307]: Coletadas / cadastradas
+                  - strong [ref=e308]: 60,8%
+                - generic [ref=e309]:
+                  - generic [ref=e310]:
+                    - term [ref=e311]: Cadastradas
+                    - definition [ref=e312]: "8.179"
+                  - generic [ref=e313]:
+                    - term [ref=e314]: Com coleta
+                    - definition [ref=e315]: "4.975"
+                  - generic [ref=e316]:
+                    - term [ref=e317]: Com conclusão registrada
+                    - definition [ref=e318]: "4.966"
+            - group [ref=e319]:
+              - generic "Comparar todos os valores na tabela" [ref=e320] [cursor=pointer]
+            - generic [ref=e321]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Provas cadastradas e coleta" [ref=e324] [cursor=pointer]: CSV ↓
+            - group [ref=e325]:
+              - generic "Ver valores e fonte" [ref=e326] [cursor=pointer]
+          - paragraph [ref=e327]: Uma prova com coleta tem ao menos uma linha de resultado. Para contar uma conclusão, exigimos status 0, homologação e indicação de conclusão. O calendário considera eventos ativos pela data final, excluindo as cópias confirmadas. Um cadastro por si só não comprova a realização da prova.
+          - paragraph [ref=e328]: As modalidades são subconjuntos do calendário. Somar esses recortes ao total contaria as mesmas provas mais de uma vez.
+      - generic [ref=e329]:
+        - generic [ref=e330]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3103]: / BASE CONGELADA
+        - generic [ref=e331]: PÁGINA 04 / 43
+    - region [ref=e332]:
+      - generic [ref=e333]:
+        - generic [ref=e334]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e335]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e336]:
+        - generic [ref=e337]:
+          - generic [ref=e338]:
+            - generic [ref=e339]: CAPÍTULO 02
+            - heading "Faixas etárias" [level=2] [ref=e340]
+            - paragraph [ref=e341]: Participações no Brasil de 01/01 a 16/12/2026 · Todos
+          - group "Gênero nas faixas etárias" [ref=e342]:
+            - button "Todos" [pressed] [ref=e343] [cursor=pointer]
+            - button "Feminino" [ref=e344] [cursor=pointer]
+            - button "Masculino" [ref=e345] [cursor=pointer]
+        - generic [ref=e346]:
+          - generic [ref=e347]:
+            - article [ref=e348]:
+              - heading "Participações por faixa etária" [level=3] [ref=e349]
+              - paragraph [ref=e350]: Percentual de todas as participações do recorte
+              - 'img "Até 19: 2,8%; 20–29: 13,77%; 30–39: 28,73%; 40–49: 24,68%; 50–59: 9,89%; 60–69: 3,97%; 70+: 0,95%" [ref=e352]'
+              - generic [ref=e353]:
+                - text: Idades · até 16/12/2026
+                - button "Exportar Participações por faixa etária" [ref=e356] [cursor=pointer]: CSV ↓
+              - group [ref=e357]:
+                - generic "Ver valores e fonte" [ref=e358] [cursor=pointer]
+            - complementary [ref=e359]:
+              - generic [ref=e360]: COBERTURA POR IDADE
+              - strong [ref=e361]: 84,8%
+              - heading "das participações têm faixa identificada." [level=3] [ref=e362]
+              - paragraph [ref=e363]: 5.818.682 de 6.861.936 participações puderam ser classificadas. Outras 1.043.254 continuam na base do cálculo, fora das barras.
+          - paragraph [ref=e364]: A idade de referência é a de 31 de dezembro do ano da prova. Cada conclusão entra em no máximo uma faixa. Uma pessoa pode ter concluído várias provas.
+      - generic [ref=e365]:
+        - generic [ref=e366]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3104]: / BASE CONGELADA
+        - generic [ref=e367]: PÁGINA 05 / 43
+    - region [ref=e368]:
+      - generic [ref=e369]:
+        - generic [ref=e370]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e371]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e372]:
+        - generic [ref=e374]:
+          - generic [ref=e375]: CAPÍTULO 02 · CONTINUAÇÃO
+          - heading "Quanto muda ao agrupar por década?" [level=2] [ref=e376]
+          - paragraph [ref=e377]: Ao passar de cinco para dez anos por faixa, conseguimos classificar mais 819.075 participações na mesma base.
+        - generic [ref=e378]:
+          - generic [ref=e379]:
+            - article [ref=e380]:
+              - heading "Cobertura por tamanho de faixa" [level=3] [ref=e381]
+              - paragraph [ref=e382]: Percentual classificável em cada cenário · Todos
+              - 'img "Faixas de 5 anos: 72,86%; Faixas de 10 anos: 84,8%" [ref=e384]'
+              - generic [ref=e385]:
+                - text: Idades · até 16/12/2026
+                - button "Exportar Cobertura por tamanho de faixa" [ref=e388] [cursor=pointer]: CSV ↓
+              - group [ref=e389]:
+                - generic "Ver valores e fonte" [ref=e390] [cursor=pointer]
+            - article [ref=e391]:
+              - heading "De onde vem a idade" [level=3] [ref=e392]
+              - paragraph [ref=e393]: Origem da classificação e motivos de ausência · Todos
+              - 'img "Nascimento plausível: 30,8083%; Faixa da categoria: 53,9882%; Faixa ampla: 6,9478%; Sem idade informada: 8,253%; Faixa inválida: 0,0027%" [ref=e395]'
+              - generic [ref=e396]:
+                - text: Idades · até 16/12/2026
+                - button "Exportar De onde vem a idade" [ref=e399] [cursor=pointer]: CSV ↓
+              - group [ref=e400]:
+                - generic "Ver valores e fonte" [ref=e401] [cursor=pointer]
+          - paragraph [ref=e402]: Usamos a data de nascimento quando ela é anterior ou igual à data da prova e indica idade entre 0 e 120 anos. Nos demais casos, a faixa da categoria precisa caber inteira em um grupo. Assim, a categoria de 30 a 39 anos entra na faixa de dez anos sem estimar quantos têm até 34.
+          - paragraph [ref=e403]: As faixas de cinco anos seguem o recorte anterior, que separa menores de 14 e 14 a 19 anos. O novo recorte reúne quem tem até 19 anos. A partir dos 70 anos, os dois cenários usam um grupo único.
+          - paragraph [ref=e404]: Faixas que atravessam dois ou mais grupos, idades ausentes e faixas inválidas ficam sem classificação. Os dois cenários usam as mesmas 6.861.936 participações até 16/12/2026.
+      - generic [ref=e405]:
+        - generic [ref=e406]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3105]: / BASE CONGELADA
+        - generic [ref=e407]: PÁGINA 06 / 43
+    - region [ref=e408]:
+      - generic [ref=e409]:
+        - generic [ref=e410]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e411]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e412]:
+        - generic [ref=e413]:
+          - generic [ref=e414]:
+            - generic [ref=e415]: CAPÍTULO 03
+            - heading "Gerações na corrida" [level=2] [ref=e416]
+            - paragraph [ref=e417]: Grupos fixos por ano de nascimento, com ausentes e ambiguidades visíveis.
+          - group "Gênero nas gerações" [ref=e418]:
+            - button "Todos" [pressed] [ref=e419] [cursor=pointer]
+            - button "Feminino" [ref=e420] [cursor=pointer]
+            - button "Masculino" [ref=e421] [cursor=pointer]
+        - generic [ref=e422]:
+          - article [ref=e423]:
+            - heading "Participação de cada geração" [level=3] [ref=e424]
+            - paragraph [ref=e425]: Todas as participações do gênero selecionado · 2026
+            - 'img "Menos de 14: 0,2%; Alfa: 1%; Geração Z: 18,1%; Millennials: 46,1%; Geração X: 18,9%; Boomers: 4,1%; Anteriores a 1946: 0,5%; Geração indeterminada: 2,8%; Sem idade informada: 8,3%" [ref=e427]'
+            - generic [ref=e428]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Participação de cada geração" [ref=e431] [cursor=pointer]: CSV ↓
+            - group [ref=e432]:
+              - generic "Ver valores e fonte" [ref=e433] [cursor=pointer]
+          - paragraph [ref=e434]: "Alfa: nascimento a partir de 2010, somente 14+ · Z: 1997–2009 · Millennials: 1981–1996 · X: 1965–1980 · Boomers: 1946–1964 · Anteriores a 1946 em grupo próprio. A idade é referenciada em 31/12; as coortes ficam fixas entre anos."
+          - paragraph [ref=e435]: Nascimento plausível tem prioridade, com idade em 31/12. Sem nascimento, uma faixa que cruza duas gerações é atribuída inteira à geração da idade central. No empate entre duas idades centrais, usamos a menor. Essa atribuição é aproximada; não representa a idade individual. Faixas abertas que cruzam grupos, que incluem menores de 14 ou atravessam mais de duas gerações permanecem indeterminadas.
+          - paragraph [ref=e436]: "Menores de 14, indeterminados e ausentes permanecem no denominador. Alfa: 14–15 em 2025 e 14–16 em 2026; Z: 16–28 e 17–29; Millennials: 29–44 e 30–45; X: 45–60 e 46–61; Boomers: 61–79 e 62–80. Os limites avançam com o ano, mantendo as coortes de nascimento."
+      - generic [ref=e437]:
+        - generic [ref=e438]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3106]: / BASE CONGELADA
+        - generic [ref=e439]: PÁGINA 07 / 43
+    - region [ref=e440]:
+      - generic [ref=e441]:
+        - generic [ref=e442]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e443]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e444]:
+        - generic [ref=e446]:
+          - generic [ref=e447]: CAPÍTULO 03 · CONTINUAÇÃO
+          - heading "Como atribuímos as gerações." [level=2] [ref=e448]
+          - paragraph [ref=e449]: Nascimento individual, faixa contida, aproximação e ausência aparecem separados.
+        - generic [ref=e450]:
+          - article [ref=e451]:
+            - heading "Critério de classificação" [level=3] [ref=e452]
+            - paragraph [ref=e453]: Mesma base e gênero da distribuição
+            - 'img "Faixa atribuída por proximidade: 13,4%; Faixa contida numa geração: 41,1%; Indeterminada ou ausente: 11,1%; Nascimento individual: 34,3%" [ref=e455]'
+            - generic [ref=e456]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Critério de classificação" [ref=e459] [cursor=pointer]: CSV ↓
+            - group [ref=e460]:
+              - generic "Ver valores e fonte" [ref=e461] [cursor=pointer]
+          - paragraph [ref=e462]: GERAL F SOCIO e outras categorias sem idade não recebem idade ou geração inventada. A correção dos ranges pelo DBA está incorporada nesta coleta; ausências legítimas continuam explícitas.
+      - generic [ref=e463]:
+        - generic [ref=e464]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3107]: / BASE CONGELADA
+        - generic [ref=e465]: PÁGINA 08 / 43
+    - region [ref=e466]:
+      - generic [ref=e467]:
+        - generic [ref=e468]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e469]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e470]:
+        - generic [ref=e472]:
+          - generic [ref=e473]: CAPÍTULO 03 · CONTINUAÇÃO
+          - heading "Alfa e Z em 2025 e 2026." [level=2] [ref=e474]
+          - paragraph [ref=e475]: De 01/01 a 16/12 nos dois anos.
+        - generic [ref=e476]:
+          - article [ref=e477]:
+            - heading "Variação da participação de Alfa + Z" [level=3] [ref=e478]
+            - paragraph [ref=e479]: Mudança na composição em pontos percentuais
+            - generic [ref=e480]:
+              - article [ref=e481]:
+                - heading "Versus 2024" [level=4] [ref=e482]
+                - generic [ref=e483]:
+                  - generic [ref=e484]: Pontos percentuais
+                  - strong [ref=e485]: 3,02
+                - paragraph [ref=e486]: Participação de Alfa + Z em 2026, menos a do ano indicado no cartão.
+              - article [ref=e487]:
+                - heading "Versus 2025" [level=4] [ref=e488]
+                - generic [ref=e489]:
+                  - generic [ref=e490]: Pontos percentuais
+                  - strong [ref=e491]: 2,11
+                - paragraph [ref=e492]: Participação de Alfa + Z em 2026, menos a do ano indicado no cartão.
+            - generic [ref=e493]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Variação da participação de Alfa + Z" [ref=e496] [cursor=pointer]: CSV ↓
+            - group [ref=e497]:
+              - generic "Ver valores e fonte" [ref=e498] [cursor=pointer]
+          - paragraph [ref=e499]: Subtraímos a participação de Alfa e Z em 2025 da participação dos dois grupos em 2026. O denominador inclui todas as conclusões do gênero selecionado, inclusive quando falta a idade. Uma mudança de 16% para 17% corresponde a um ponto percentual. A cobertura da idade também pode variar entre os anos.
+      - generic [ref=e500]:
+        - generic [ref=e501]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3108]: / BASE CONGELADA
+        - generic [ref=e502]: PÁGINA 09 / 43
+    - region [ref=e503]:
+      - generic [ref=e504]:
+        - generic [ref=e505]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e506]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e507]:
+        - generic [ref=e509]:
+          - generic [ref=e510]: CAPÍTULO 04
+          - heading "Cada corredor, uma distância." [level=2] [ref=e511]
+          - paragraph [ref=e512]: As provas e distâncias presentes nos resultados já registrados.
+        - generic [ref=e513]:
+          - generic [ref=e514]:
+            - article [ref=e515]:
+              - heading "As distâncias mais frequentes" [level=3] [ref=e516]
+              - paragraph [ref=e517]: Rua · distâncias pela parte inteira
+              - 'img "5 km: 56,05%; 10 km: 15,53%; 21 km: 6,81%; 6 km: 5,47%; 7 km: 3,61%; 3 km: 2,47%; 4 km: 2,36%; 42 km: 1,48%; 15 km: 1,26%; 8 km: 1,26%; Outras: 3,69%" [ref=e519]'
+              - generic [ref=e520]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As distâncias mais frequentes" [ref=e523] [cursor=pointer]: CSV ↓
+              - group [ref=e524]:
+                - generic "Ver valores e fonte" [ref=e525] [cursor=pointer]
+            - article [ref=e526]:
+              - heading "Gênero dentro de cada distância" [level=3] [ref=e527]
+              - paragraph [ref=e528]: Todas as categorias de gênero no denominador
+              - 'img "Até 5 km: Feminino 59,7%, Masculino 40,3%, Outros / não informado 0%; 6 a 10 km: Feminino 48,3%, Masculino 51,7%, Outros / não informado 0%; 11 a 29 km: Feminino 39,2%, Masculino 60,7%, Outros / não informado 0%; +30 km: Feminino 25,5%, Masculino 74,4%, Outros / não informado 0,1%" [ref=e530]'
+              - list [ref=e531]:
+                - listitem [ref=e532]:
+                  - generic [ref=e534]: Feminino
+                - listitem [ref=e535]:
+                  - generic [ref=e537]: Masculino
+                - listitem [ref=e538]:
+                  - generic [ref=e540]: Outros / não informado
+              - generic [ref=e541]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Gênero dentro de cada distância" [ref=e544] [cursor=pointer]: CSV ↓
+              - group [ref=e545]:
+                - generic "Ver valores e fonte" [ref=e546] [cursor=pointer]
+          - paragraph [ref=e547]: "Faixas: menos de 6 km; de 6 a menos de 11; de 11 a menos de 30; 30 km ou mais. Cruzamentos por geração têm coleta própria, descrita nas próximas páginas."
+      - generic [ref=e548]:
+        - generic [ref=e549]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3109]: / BASE CONGELADA
+        - generic [ref=e550]: PÁGINA 10 / 43
+    - region [ref=e551]:
+      - generic [ref=e552]:
+        - generic [ref=e553]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e554]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e555]:
+        - generic [ref=e557]:
+          - generic [ref=e558]: CAPÍTULO 04 · CONTINUAÇÃO
+          - heading "As escolhas de mulheres e homens." [level=2] [ref=e559]
+          - paragraph [ref=e560]: Como as participações de cada gênero se distribuem entre as distâncias.
+        - generic [ref=e561]:
+          - article [ref=e562]:
+            - heading "Distâncias dentro de cada gênero" [level=3] [ref=e563]
+            - paragraph [ref=e564]: Cada gênero tem seu próprio denominador
+            - 'img "Até 5 km: Feminino 67,9%, Masculino 53,6%; 6 a 10 km: Feminino 23,5%, Masculino 29,4%; 11 a 29 km: Feminino 7,7%, Masculino 13,9%; +30 km: Feminino 0,9%, Masculino 3,1%" [ref=e566]'
+            - list [ref=e567]:
+              - listitem [ref=e568]:
+                - generic [ref=e570]: Feminino
+              - listitem [ref=e571]:
+                - generic [ref=e573]: Masculino
+            - generic [ref=e574]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Distâncias dentro de cada gênero" [ref=e577] [cursor=pointer]: CSV ↓
+            - group [ref=e578]:
+              - generic "Ver valores e fonte" [ref=e579] [cursor=pointer]
+          - paragraph [ref=e580]: "Esta leitura usa as mesmas contagens congeladas do gráfico anterior, com outro denominador. Por exemplo: entre as participações femininas de rua com distância válida, qual parcela está em cada faixa? As quatro faixas somam 100% dentro de cada gênero."
+      - generic [ref=e581]:
+        - generic [ref=e582]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3110]: / BASE CONGELADA
+        - generic [ref=e583]: PÁGINA 11 / 43
+    - region [ref=e584]:
+      - generic [ref=e585]:
+        - generic [ref=e586]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e587]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e588]:
+        - generic [ref=e590]:
+          - generic [ref=e591]: CAPÍTULO 04 · CONTINUAÇÃO
+          - heading "Gerações em cada distância." [level=2] [ref=e592]
+          - paragraph [ref=e593]: Todas as participações de rua com distância positiva em cada faixa.
+        - generic [ref=e594]:
+          - article [ref=e595]:
+            - heading "Composição das distâncias por geração" [level=3] [ref=e596]
+            - paragraph [ref=e597]: Inclui menores de 14, idades ambíguas e ausentes
+            - 'img "Até 5 km: Menos de 14 0,3%, Alfa 1,4%, Geração Z 19,3%, Millennials 44,6%, Geração X 18,3%, Boomers 4,1%, Anteriores a 1946 0,6%, Geração indeterminada 3,2%, Sem idade informada 8,3%; 6 a 10 km: Menos de 14 0,1%, Alfa 0,4%, Geração Z 17,1%, Millennials 46,8%, Geração X 19,2%, Boomers 4,2%, Anteriores a 1946 0,5%, Geração indeterminada 2,6%, Sem idade informada 9,1%; 11 a 29 km: Menos de 14 0%, Alfa 0,1%, Geração Z 15,4%, Millennials 51,1%, Geração X 20,7%, Boomers 3,8%, Anteriores a 1946 0,3%, Geração indeterminada 1%, Sem idade informada 7,5%; +30 km: Menos de 14 0,4%, Alfa 0,1%, Geração Z 11,2%, Millennials 55,4%, Geração X 24,3%, Boomers 3,6%, Anteriores a 1946 0,2%, Geração indeterminada 1,3%, Sem idade informada 3,5%" [ref=e599]'
+            - list [ref=e600]:
+              - listitem [ref=e601]:
+                - generic [ref=e603]: Menos de 14
+              - listitem [ref=e604]:
+                - generic [ref=e606]: Alfa
+              - listitem [ref=e607]:
+                - generic [ref=e609]: Geração Z
+              - listitem [ref=e610]:
+                - generic [ref=e612]: Millennials
+              - listitem [ref=e613]:
+                - generic [ref=e615]: Geração X
+              - listitem [ref=e616]:
+                - generic [ref=e618]: Boomers
+              - listitem [ref=e619]:
+                - generic [ref=e621]: Anteriores a 1946
+              - listitem [ref=e622]:
+                - generic [ref=e624]: Geração indeterminada
+              - listitem [ref=e625]:
+                - generic [ref=e627]: Sem idade informada
+            - generic [ref=e628]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Composição das distâncias por geração" [ref=e631] [cursor=pointer]: CSV ↓
+            - group [ref=e632]:
+              - generic "Ver valores e fonte" [ref=e633] [cursor=pointer]
+          - paragraph [ref=e634]: Cada distância tem seu próprio denominador. As categorias somam 100%, sem excluir participações cuja geração não pode ser determinada. Regra de idade em 31/12; coleta própria identificada na fonte.
+      - generic [ref=e635]:
+        - generic [ref=e636]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3111]: / BASE CONGELADA
+        - generic [ref=e637]: PÁGINA 12 / 43
+    - region [ref=e638]:
+      - generic [ref=e639]:
+        - generic [ref=e640]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e641]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e642]:
+        - generic [ref=e644]:
+          - generic [ref=e645]: CAPÍTULO 04 · CONTINUAÇÃO
+          - heading "As distâncias de cada geração." [level=2] [ref=e646]
+          - paragraph [ref=e647]: Somente participações de rua com percurso positivo e geração determinada.
+        - generic [ref=e648]:
+          - generic [ref=e649]:
+            - article [ref=e650]:
+              - heading "As escolhas · Alfa" [level=3] [ref=e651]
+              - paragraph [ref=e652]: Quatro faixas · base própria da geração
+              - 'img "Até 5 km: 87,1%; 6 a 10 km: 11,9%; 11 a 29 km: 0,8%; +30 km: 0,2%" [ref=e654]'
+              - generic [ref=e655]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As escolhas · Alfa" [ref=e658] [cursor=pointer]: CSV ↓
+              - group [ref=e659]:
+                - generic "Ver valores e fonte" [ref=e660] [cursor=pointer]
+            - article [ref=e661]:
+              - heading "As escolhas · Geração Z" [level=3] [ref=e662]
+              - paragraph [ref=e663]: Quatro faixas · base própria da geração
+              - 'img "Até 5 km: 65,2%; 6 a 10 km: 24,7%; 11 a 29 km: 8,9%; +30 km: 1,2%" [ref=e665]'
+              - generic [ref=e666]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As escolhas · Geração Z" [ref=e669] [cursor=pointer]: CSV ↓
+              - group [ref=e670]:
+                - generic "Ver valores e fonte" [ref=e671] [cursor=pointer]
+            - article [ref=e672]:
+              - heading "As escolhas · Millennials" [level=3] [ref=e673]
+              - paragraph [ref=e674]: Quatro faixas · base própria da geração
+              - 'img "Até 5 km: 59,4%; 6 a 10 km: 26,6%; 11 a 29 km: 11,7%; +30 km: 2,3%" [ref=e676]'
+              - generic [ref=e677]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As escolhas · Millennials" [ref=e680] [cursor=pointer]: CSV ↓
+              - group [ref=e681]:
+                - generic "Ver valores e fonte" [ref=e682] [cursor=pointer]
+            - article [ref=e683]:
+              - heading "As escolhas · Geração X" [level=3] [ref=e684]
+              - paragraph [ref=e685]: Quatro faixas · base própria da geração
+              - 'img "Até 5 km: 59,3%; 6 a 10 km: 26,7%; 11 a 29 km: 11,5%; +30 km: 2,5%" [ref=e687]'
+              - generic [ref=e688]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As escolhas · Geração X" [ref=e691] [cursor=pointer]: CSV ↓
+              - group [ref=e692]:
+                - generic "Ver valores e fonte" [ref=e693] [cursor=pointer]
+            - article [ref=e694]:
+              - heading "As escolhas · Boomers" [level=3] [ref=e695]
+              - paragraph [ref=e696]: Quatro faixas · base própria da geração
+              - 'img "Até 5 km: 61,7%; 6 a 10 km: 26,9%; 11 a 29 km: 9,7%; +30 km: 1,7%" [ref=e698]'
+              - generic [ref=e699]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As escolhas · Boomers" [ref=e702] [cursor=pointer]: CSV ↓
+              - group [ref=e703]:
+                - generic "Ver valores e fonte" [ref=e704] [cursor=pointer]
+            - article [ref=e705]:
+              - heading "As escolhas · Anteriores a 1946" [level=3] [ref=e706]
+              - paragraph [ref=e707]: Quatro faixas · base própria da geração
+              - 'img "Até 5 km: 66,6%; 6 a 10 km: 25,8%; 11 a 29 km: 6,9%; +30 km: 0,7%" [ref=e709]'
+              - generic [ref=e710]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As escolhas · Anteriores a 1946" [ref=e713] [cursor=pointer]: CSV ↓
+              - group [ref=e714]:
+                - generic "Ver valores e fonte" [ref=e715] [cursor=pointer]
+          - paragraph [ref=e716]: "Aqui o denominador é o total de participações daquela geração em rua com percurso positivo. As quatro faixas somam 100% dentro da geração. Distâncias ausentes ou inválidas ficam fora deste recorte. Menores de 14 e gerações indeterminadas não integram estes seis grupos. Faixas: >0 a <6 km; 6 a <11; 11 a <30; 30 km ou mais."
+      - generic [ref=e717]:
+        - generic [ref=e718]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3112]: / BASE CONGELADA
+        - generic [ref=e719]: PÁGINA 13 / 43
+    - region [ref=e720]:
+      - generic [ref=e721]:
+        - generic [ref=e722]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e723]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e724]:
+        - generic [ref=e725]:
+          - generic [ref=e726]:
+            - generic [ref=e727]: CAPÍTULO 05
+            - heading "Ritmo e performance" [level=2] [ref=e728]
+            - paragraph [ref=e729]: 5 km, 10 km e meia maratona · resultados de rua com conclusão e tempo positivo.
+          - group "Gênero no ritmo" [ref=e730]:
+            - button "Todos" [pressed] [ref=e731] [cursor=pointer]
+            - button "Feminino" [ref=e732] [cursor=pointer]
+            - button "Masculino" [ref=e733] [cursor=pointer]
+        - generic [ref=e734]:
+          - generic [ref=e735]:
+            - article [ref=e736]:
+              - heading "5 km" [level=3] [ref=e737]
+              - paragraph [ref=e738]: Percentual do recorte com tempo válido
+              - 'img "Até 20min: 2,32%; 20–25min: 9,1%; 25–30min: 17,05%; 30+min: 71,53%" [ref=e740]'
+              - generic [ref=e741]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar 5 km" [ref=e744] [cursor=pointer]: CSV ↓
+              - group [ref=e745]:
+                - generic "Ver valores e fonte" [ref=e746] [cursor=pointer]
+            - article [ref=e747]:
+              - heading "10 km" [level=3] [ref=e748]
+              - paragraph [ref=e749]: Percentual do recorte com tempo válido
+              - 'img "Até 40min: 2,87%; 40–50min: 15%; 50–60min: 31%; 60+min: 51,12%" [ref=e751]'
+              - generic [ref=e752]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar 10 km" [ref=e755] [cursor=pointer]: CSV ↓
+              - group [ref=e756]:
+                - generic "Ver valores e fonte" [ref=e757] [cursor=pointer]
+            - article [ref=e758]:
+              - heading "Meia maratona" [level=3] [ref=e759]
+              - paragraph [ref=e760]: Percentual do recorte com tempo válido
+              - 'img "Até 1:30: 4,19%; 1:30–2:00: 40,06%; 2:00–2:30: 41,51%; 2:30+: 14,24%" [ref=e762]'
+              - generic [ref=e763]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Meia maratona" [ref=e766] [cursor=pointer]: CSV ↓
+              - group [ref=e767]:
+                - generic "Ver valores e fonte" [ref=e768] [cursor=pointer]
+          - paragraph [ref=e769]: Inclui todas as modalidades de participação, inclusive PCD, sem filtro de elegibilidade para ranking. Esta distribuição de tempos não é um ranking de atletas. Cada faixa inclui o limite superior; a seguinte começa acima dele. Tempos nulos e zero ficam fora.
+          - paragraph [ref=e770]: O ritmo nacional dos 42 km e as faixas do Corrida no Ar têm critérios próprios e estão em revisão.
+      - generic [ref=e771]:
+        - generic [ref=e772]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3113]: / BASE CONGELADA
+        - generic [ref=e773]: PÁGINA 14 / 43
+    - region [ref=e774]:
+      - generic [ref=e775]:
+        - generic [ref=e776]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e777]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e778]:
+        - generic [ref=e780]:
+          - generic [ref=e781]: CAPÍTULO 06
+          - heading "Onde o Brasil corre" [level=2] [ref=e782]
+          - paragraph [ref=e783]: Localização dos eventos com resultados, segundo os cadastros disponíveis.
+        - generic [ref=e785]:
+          - article [ref=e786]:
+            - heading "Participações por região" [level=3] [ref=e787]
+            - paragraph [ref=e788]: UF do evento · universo nacional
+            - generic [ref=e789]:
+              - 'img "Centro-Oeste: 10,24%; Norte: 5,9%; Não informada: 0,04%; Nordeste: 21,7%; Sul: 17,9%; Sudeste: 44,22%" [ref=e791]'
+              - list [ref=e792]:
+                - listitem [ref=e793]:
+                  - generic [ref=e795]: Centro-Oeste
+                  - strong [ref=e796]: 10,24%
+                - listitem [ref=e797]:
+                  - generic [ref=e799]: Norte
+                  - strong [ref=e800]: 5,9%
+                - listitem [ref=e801]:
+                  - generic [ref=e803]: Não informada
+                  - strong [ref=e804]: 0,04%
+                - listitem [ref=e805]:
+                  - generic [ref=e807]: Nordeste
+                  - strong [ref=e808]: 21,7%
+                - listitem [ref=e809]:
+                  - generic [ref=e811]: Sul
+                  - strong [ref=e812]: 17,9%
+                - listitem [ref=e813]:
+                  - generic [ref=e815]: Sudeste
+                  - strong [ref=e816]: 44,22%
+            - generic [ref=e817]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Participações por região" [ref=e820] [cursor=pointer]: CSV ↓
+            - group [ref=e821]:
+              - generic "Ver valores e fonte" [ref=e822] [cursor=pointer]
+          - article [ref=e823]:
+            - heading "Estados em destaque" [level=3] [ref=e824]
+            - paragraph [ref=e825]: Nove UFs de maior volume e demais agrupadas
+            - 'img "SP: 23,42%; RJ: 11,97%; PR: 8,73%; MG: 6,77%; SC: 5,83%; BA: 5,28%; DF: 4,55%; PE: 3,45%; CE: 3,35%; Outras: 26,67%" [ref=e827]'
+            - generic [ref=e828]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Estados em destaque" [ref=e831] [cursor=pointer]: CSV ↓
+            - group [ref=e832]:
+              - generic "Ver valores e fonte" [ref=e833] [cursor=pointer]
+      - generic [ref=e834]:
+        - generic [ref=e835]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3114]: / BASE CONGELADA
+        - generic [ref=e836]: PÁGINA 15 / 43
+    - region [ref=e837]:
+      - generic [ref=e838]:
+        - generic [ref=e839]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e840]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e841]:
+        - generic [ref=e843]:
+          - generic [ref=e844]: CAPÍTULO 06 · CONTINUAÇÃO
+          - heading "Todas as UFs registradas." [level=2] [ref=e845]
+          - paragraph [ref=e846]: Distribuição completa, incluindo registros sem UF reconhecida.
+        - generic [ref=e847]:
+          - article [ref=e848]:
+            - heading "UF do evento" [level=3] [ref=e849]
+            - paragraph [ref=e850]: Percentual de todas as participações elegíveis
+            - complementary [ref=e851]:
+              - strong [ref=e852]: 23,42%
+              - heading "Maior participação na distribuição" [level=3] [ref=e853]
+              - paragraph [ref=e854]: SP
+            - 'img "SP: 23,42%; RJ: 11,97%; PR: 8,73%; MG: 6,77%; SC: 5,83%; BA: 5,28%; DF: 4,55%; PE: 3,45%; CE: 3,35%; RS: 3,34%; GO: 3,32%; PA: 3,05%; PB: 2,72%; RN: 2,17%; ES: 2,06%; AL: 1,55%; MT: 1,53%; AM: 1,44%; SE: 1,33%; MA: 1,14%; MS: 0,84%; PI: 0,72%; TO: 0,57%; RO: 0,37%; AP: 0,23%; RR: 0,18%; AC: 0,06%; Não informado: 0,04%; XX: 0%" [ref=e856]'
+            - group [ref=e857]:
+              - generic "Comparar todos os valores na tabela" [ref=e858] [cursor=pointer]
+            - generic [ref=e859]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar UF do evento" [ref=e862] [cursor=pointer]: CSV ↓
+            - group [ref=e863]:
+              - generic "Ver valores e fonte" [ref=e864] [cursor=pointer]
+          - paragraph [ref=e865]: Códigos não padronizados permanecem visíveis. Nenhuma participação foi descartada para limitar a tabela às 27 UFs.
+      - generic [ref=e866]:
+        - generic [ref=e867]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3115]: / BASE CONGELADA
+        - generic [ref=e868]: PÁGINA 16 / 43
+    - region [ref=e869]:
+      - generic [ref=e870]:
+        - generic [ref=e871]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e872]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e873]:
+        - generic [ref=e875]:
+          - generic [ref=e876]: CAPÍTULO 06 · CONTINUAÇÃO
+          - heading "Cidades e perfis regionais." [level=2] [ref=e877]
+          - paragraph [ref=e878]: As cidades em destaque e a composição de cada região.
+        - generic [ref=e879]:
+          - generic [ref=e880]:
+            - article [ref=e881]:
+              - heading "Cidades em destaque" [level=3] [ref=e882]
+              - paragraph [ref=e883]: 14 maiores cidades validadas · cidade/UF
+              - 'img "São Paulo · SP: 9,59%; Rio de Janeiro · RJ: 9,45%; Brasília · DF: 4,55%; Belo Horizonte · MG: 3,48%; Curitiba · PR: 2,68%; Salvador · BA: 2,48%; Fortaleza · CE: 1,89%; Porto Alegre · RS: 1,67%; Goiânia · GO: 1,48%; Recife · PE: 1,41%; Belém · PA: 1,38%; Manaus · AM: 1,38%; Florianópolis · SC: 1,33%; Santos · SP: 1,29%" [ref=e885]'
+              - generic [ref=e886]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Cidades em destaque" [ref=e889] [cursor=pointer]: CSV ↓
+              - group [ref=e890]:
+                - generic "Ver valores e fonte" [ref=e891] [cursor=pointer]
+            - generic [ref=e892]:
+              - generic [ref=e893]:
+                - text: Explorar a região
+                - combobox "Região para gênero e capital ou interior" [ref=e894]:
+                  - option "Norte"
+                  - option "Nordeste"
+                  - option "Centro-Oeste"
+                  - option "Sudeste" [selected]
+                  - option "Sul"
+              - article [ref=e895]:
+                - heading "Gêneros · Sudeste" [level=3] [ref=e896]
+                - paragraph [ref=e897]: Percentuais dentro da região selecionada
+                - generic [ref=e898]:
+                  - 'img "Feminino: 54,04%; Masculino: 45,96%; Outros / não informado: 0%" [ref=e900]'
+                  - list [ref=e901]:
+                    - listitem [ref=e902]:
+                      - generic [ref=e904]: Feminino
+                      - strong [ref=e905]: 54,04%
+                    - listitem [ref=e906]:
+                      - generic [ref=e908]: Masculino
+                      - strong [ref=e909]: 45,96%
+                    - listitem [ref=e910]:
+                      - generic [ref=e912]: Outros / não informado
+                      - strong [ref=e913]: 0%
+                - generic [ref=e914]:
+                  - text: Anual em revisão · até 16/12
+                  - button "Exportar Gêneros · Sudeste" [ref=e917] [cursor=pointer]: CSV ↓
+                - group [ref=e918]:
+                  - generic "Ver valores e fonte" [ref=e919] [cursor=pointer]
+          - paragraph [ref=e920]: Usamos cidade e UF da prova, com validação do código do município quando disponível. Os locais sem identificação segura permanecem no denominador nacional. Capital e interior consideram apenas as provas de rua.
+      - generic [ref=e921]:
+        - generic [ref=e922]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3116]: / BASE CONGELADA
+        - generic [ref=e923]: PÁGINA 17 / 43
+    - region [ref=e924]:
+      - generic [ref=e925]:
+        - generic [ref=e926]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e927]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e928]:
+        - generic [ref=e930]:
+          - generic [ref=e931]: CAPÍTULO 06 · CONTINUAÇÃO
+          - heading "Onde correm mulheres e homens." [level=2] [ref=e932]
+          - paragraph [ref=e933]: Distribuição das participações de cada gênero entre as regiões.
+        - generic [ref=e934]:
+          - article [ref=e935]:
+            - heading "Regiões dentro de cada gênero" [level=3] [ref=e936]
+            - paragraph [ref=e937]: Cada gênero tem seu próprio denominador nacional
+            - 'img "Sudeste: Feminino 44,4%, Masculino 44%; Nordeste: Feminino 21,3%, Masculino 22,1%; Sul: Feminino 17,1%, Masculino 18,8%; Centro-Oeste: Feminino 10,8%, Masculino 9,6%; Não informada: Feminino 0%, Masculino 0%; Norte: Feminino 6,3%, Masculino 5,5%" [ref=e939]'
+            - list [ref=e940]:
+              - listitem [ref=e941]:
+                - generic [ref=e943]: Feminino
+              - listitem [ref=e944]:
+                - generic [ref=e946]: Masculino
+            - generic [ref=e947]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Regiões dentro de cada gênero" [ref=e950] [cursor=pointer]: CSV ↓
+            - group [ref=e951]:
+              - generic "Ver valores e fonte" [ref=e952] [cursor=pointer]
+          - paragraph [ref=e953]: "Aqui a pergunta é: de todas as participações femininas (ou masculinas) do país, quanto está em cada região? As categorias somam 100% dentro de cada gênero, incluindo a região não informada quando existe. O gráfico de composição regional usa outro denominador: todas as participações daquela região."
+      - generic [ref=e954]:
+        - generic [ref=e955]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3117]: / BASE CONGELADA
+        - generic [ref=e956]: PÁGINA 18 / 43
+    - region [ref=e957]:
+      - generic [ref=e958]:
+        - generic [ref=e959]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e960]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e961]:
+        - generic [ref=e963]:
+          - generic [ref=e964]: CAPÍTULO 06 · CONTINUAÇÃO
+          - heading "Capital e interior." [level=2] [ref=e965]
+          - paragraph [ref=e966]: Corridas de rua em 2026 até 16/12.
+        - generic [ref=e967]:
+          - generic [ref=e968]:
+            - article [ref=e969]:
+              - heading "Brasil" [level=3] [ref=e970]
+              - paragraph [ref=e971]: Percentual de todas as participações do recorte
+              - 'img "Capital: 51,7%; Interior: 48%; Não classificada: 0,3%" [ref=e973]'
+              - paragraph [ref=e974]: Cidade/UF normalizadas e código validado; cada participação uma vez. Ausências e inconsistências conservadas no denominador; rua para capital/interior.
+              - generic [ref=e975]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Brasil" [ref=e978] [cursor=pointer]: CSV ↓
+              - group [ref=e979]:
+                - generic "Ver valores e fonte" [ref=e980] [cursor=pointer]
+            - article [ref=e981]:
+              - heading "Norte" [level=3] [ref=e982]
+              - paragraph [ref=e983]: Percentual de todas as participações do recorte
+              - 'img "Capital: 66,5%; Interior: 33,3%; Não classificada: 0,3%" [ref=e985]'
+              - paragraph [ref=e986]: Cidade/UF normalizadas e código validado; cada participação uma vez. Ausências e inconsistências conservadas no denominador; rua para capital/interior.
+              - generic [ref=e987]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Norte" [ref=e990] [cursor=pointer]: CSV ↓
+              - group [ref=e991]:
+                - generic "Ver valores e fonte" [ref=e992] [cursor=pointer]
+            - article [ref=e993]:
+              - heading "Nordeste" [level=3] [ref=e994]
+              - paragraph [ref=e995]: Percentual de todas as participações do recorte
+              - 'img "Capital: 50%; Interior: 49,3%; Não classificada: 0,7%" [ref=e997]'
+              - paragraph [ref=e998]: Cidade/UF normalizadas e código validado; cada participação uma vez. Ausências e inconsistências conservadas no denominador; rua para capital/interior.
+              - generic [ref=e999]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Nordeste" [ref=e1002] [cursor=pointer]: CSV ↓
+              - group [ref=e1003]:
+                - generic "Ver valores e fonte" [ref=e1004] [cursor=pointer]
+            - article [ref=e1005]:
+              - heading "Centro-Oeste" [level=3] [ref=e1006]
+              - paragraph [ref=e1007]: Percentual de todas as participações do recorte
+              - 'img "Capital: 73,9%; Interior: 26,1%; Não classificada: 0%" [ref=e1009]'
+              - paragraph [ref=e1010]: Cidade/UF normalizadas e código validado; cada participação uma vez. Ausências e inconsistências conservadas no denominador; rua para capital/interior.
+              - generic [ref=e1011]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Centro-Oeste" [ref=e1014] [cursor=pointer]: CSV ↓
+              - group [ref=e1015]:
+                - generic "Ver valores e fonte" [ref=e1016] [cursor=pointer]
+            - article [ref=e1017]:
+              - heading "Sudeste" [level=3] [ref=e1018]
+              - paragraph [ref=e1019]: Percentual de todas as participações do recorte
+              - 'img "Capital: 53,2%; Interior: 46,6%; Não classificada: 0,2%" [ref=e1021]'
+              - paragraph [ref=e1022]: Cidade/UF normalizadas e código validado; cada participação uma vez. Ausências e inconsistências conservadas no denominador; rua para capital/interior.
+              - generic [ref=e1023]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Sudeste" [ref=e1026] [cursor=pointer]: CSV ↓
+              - group [ref=e1027]:
+                - generic "Ver valores e fonte" [ref=e1028] [cursor=pointer]
+            - article [ref=e1029]:
+              - heading "Sul" [level=3] [ref=e1030]
+              - paragraph [ref=e1031]: Percentual de todas as participações do recorte
+              - 'img "Capital: 32,3%; Interior: 67,6%; Não classificada: 0,1%" [ref=e1033]'
+              - paragraph [ref=e1034]: Cidade/UF normalizadas e código validado; cada participação uma vez. Ausências e inconsistências conservadas no denominador; rua para capital/interior.
+              - generic [ref=e1035]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Sul" [ref=e1038] [cursor=pointer]: CSV ↓
+              - group [ref=e1039]:
+                - generic "Ver valores e fonte" [ref=e1040] [cursor=pointer]
+          - paragraph [ref=e1041]: "A classificação valida cidade, UF e código do evento. As parcelas não classificadas continuam no denominador. Este recorte tem população e coleta próprias: não representa uma atualização dos totais ou dos comparativos mensais e não deve ser comparado diretamente ao ano inteiro de 2025."
+      - generic [ref=e1042]:
+        - generic [ref=e1043]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3118]: / BASE CONGELADA
+        - generic [ref=e1044]: PÁGINA 19 / 43
+    - region [ref=e1045]:
+      - generic [ref=e1046]:
+        - generic [ref=e1047]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1048]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1049]:
+        - generic [ref=e1051]:
+          - generic [ref=e1052]: CAPÍTULO 07
+          - heading "O ano, mês a mês." [level=2] [ref=e1053]
+          - paragraph [ref=e1054]: 01/01–16/12 nos dois anos.
+        - article [ref=e1056]:
+          - 'heading "Mesmas provas e calendário: duas leituras." [level=3] [ref=e1057]'
+          - paragraph [ref=e1058]: 01/01–16/12 nos dois anos. As duas medidas têm bases diferentes.
+          - generic [ref=e1059]:
+            - article [ref=e1060]:
+              - generic [ref=e1061]: PARTICIPAÇÕES NAS MESMAS PROVAS
+              - heading "As edições pareadas" [level=3] [ref=e1062]
+              - strong [ref=e1063]: +1,28%
+              - paragraph [ref=e1064]: 982 pares de edições · uma edição de cada ano por par. Variação da soma de concluintes, não a média das variações por prova.
+              - generic [ref=e1065]:
+                - generic [ref=e1066]:
+                  - generic [ref=e1067]: 2025 · concluintes
+                  - generic [ref=e1068]: 1.764.735
+                - generic [ref=e1069]:
+                  - generic [ref=e1070]: 2026 · concluintes
+                  - generic [ref=e1071]: 1.787.292
+            - article [ref=e1072]:
+              - generic [ref=e1073]: CALENDÁRIO CONHECIDO NO PORTAL
+              - heading "Provas cadastradas" [level=3] [ref=e1074]
+              - strong [ref=e1075]: +38,7%
+              - paragraph [ref=e1076]: Todo o calendário ativo, incluindo provas sem resultados coletados.
+              - generic [ref=e1077]:
+                - generic [ref=e1078]:
+                  - generic [ref=e1079]: 2025 · provas
+                  - generic [ref=e1080]: "9.180"
+                - generic [ref=e1081]:
+                  - generic [ref=e1082]: 2026 · provas
+                  - generic [ref=e1083]: "12.495"
+          - paragraph [ref=e1084]: O primeiro percentual compara conclusões em provas com resultados nos dois anos. O segundo mede a variação do número de provas cadastradas. A cobertura da coleta pode mudar entre edições e o cadastro não garante a realização da prova.
+          - paragraph [ref=e1085]: Entre os 982 pares, 520 registraram mais conclusões, 460 registraram menos e 2 mantiveram o volume.
+          - group [ref=e1086]:
+            - generic "Comparar os pares por vínculo e por distância" [ref=e1087] [cursor=pointer]
+            - region "Comparação por grupo de provas" [ref=e3065]:
+              - table [ref=e3066]:
+                - rowgroup [ref=e3067]:
+                  - row [ref=e3068]:
+                    - columnheader "Provas" [ref=e3069]
+                    - columnheader "Pares" [ref=e3070]
+                    - columnheader "Conclusões 2025" [ref=e3071]
+                    - columnheader "Conclusões 2026" [ref=e3072]
+                    - columnheader "Variação" [ref=e3073]
+                - rowgroup [ref=e3074]:
+                  - row [ref=e3075]:
+                    - rowheader "Todos os pares" [ref=e3076]
+                    - cell "982" [ref=e3077]
+                    - cell "1.764.735" [ref=e3078]
+                    - cell "1.787.292" [ref=e3079]
+                    - cell "+1,28%" [ref=e3080]
+                  - row [ref=e3081]:
+                    - rowheader "Vínculo no portal" [ref=e3082]
+                    - cell "907" [ref=e3083]
+                    - cell "1.678.042" [ref=e3084]
+                    - cell "1.695.691" [ref=e3085]
+                    - cell "+1,05%" [ref=e3086]
+                  - row [ref=e3087]:
+                    - rowheader "Nome normalizado" [ref=e3088]
+                    - cell "75" [ref=e3089]
+                    - cell "86.693" [ref=e3090]
+                    - cell "91.601" [ref=e3091]
+                    - cell "+5,66%" [ref=e3092]
+                  - row [ref=e3093]:
+                    - rowheader "Mesmas distâncias" [ref=e3094]
+                    - cell "710" [ref=e3095]
+                    - cell "1.419.943" [ref=e3096]
+                    - cell "1.419.561" [ref=e3097]
+                    - cell "-0,03%" [ref=e3098]
+            - paragraph [ref=e3099]: Cada par foi identificado pelo vínculo cadastrado ou pelo nome normalizado. A última linha reúne pares dos dois grupos que mantiveram o mesmo conjunto de distâncias cadastradas.
+          - group [ref=e1088]:
+            - generic "Como identificamos as mesmas provas" [ref=e1089] [cursor=pointer]
+          - group [ref=e1090]:
+            - generic "Provas cadastradas, com coleta e com concluintes · contagens por ano" [ref=e1091] [cursor=pointer]
+          - generic [ref=e1092]:
+            - text: Anual em revisão · até 16/12
+            - 'button "Exportar Mesmas provas e calendário: duas leituras." [ref=e1095] [cursor=pointer]': CSV ↓
+          - group [ref=e1096]:
+            - generic "Ver valores e fonte" [ref=e1097] [cursor=pointer]
+      - generic [ref=e1098]:
+        - generic [ref=e1099]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3119]: / BASE CONGELADA
+        - generic [ref=e1100]: PÁGINA 20 / 43
+    - region [ref=e1101]:
+      - generic [ref=e1102]:
+        - generic [ref=e1103]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1104]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1105]:
+        - generic [ref=e1107]:
+          - generic [ref=e1108]: CAPÍTULO 07 · CONTINUAÇÃO
+          - heading "Resultados, mês a mês." [level=2] [ref=e1109]
+          - paragraph [ref=e1110]: 01/01–16/12 nos dois anos.
+        - generic [ref=e1112]:
+          - article [ref=e1113]:
+            - heading "2026 diante de 2025" [level=3] [ref=e1114]
+            - paragraph [ref=e1115]: Mesma população e base atual; contagens absolutas
+            - 'img "Jan: 2025 138.830, 2026 158.051; Fev: 2025 204.351, 2026 165.059; Mar: 2025 391.410, 2026 566.764; Abr: 2025 369.714, 2026 459.228; Mai: 2025 431.271, 2026 719.782; Jun: 2025 511.073, 2026 529.639; Jul: 2025 419.399, 2026 509.871; Ago: 2025 505.127, 2026 742.946; Set: 2025 566.204, 2026 723.641" [ref=e1117]'
+            - list [ref=e1118]:
+              - listitem [ref=e1119]:
+                - generic [ref=e1121]: "2025"
+              - listitem [ref=e1122]:
+                - generic [ref=e1124]: "2026"
+            - generic [ref=e1125]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar 2026 diante de 2025" [ref=e1128] [cursor=pointer]: CSV ↓
+            - group [ref=e1129]:
+              - generic "Ver valores e fonte" [ref=e1130] [cursor=pointer]
+          - article [ref=e1131]:
+            - heading "Mais forte ou mais fraco?" [level=3] [ref=e1132]
+            - paragraph [ref=e1133]: Variação do número de resultados registrados
+            - table [ref=e1135]:
+              - rowgroup [ref=e1136]:
+                - row [ref=e1137]:
+                  - columnheader "Mês" [ref=e1138]
+                  - columnheader "2025" [ref=e1139]
+                  - columnheader "2026" [ref=e1140]
+                  - columnheader "Variação" [ref=e1141]
+              - rowgroup [ref=e1142]:
+                - row [ref=e1143]:
+                  - cell "Jan" [ref=e1144]
+                  - cell "138.830" [ref=e1145]
+                  - cell "158.051" [ref=e1146]
+                  - cell "+13,8%" [ref=e1147]
+                - row [ref=e1148]:
+                  - cell "Fev" [ref=e1149]
+                  - cell "204.351" [ref=e1150]
+                  - cell "165.059" [ref=e1151]
+                  - cell "-19,2%" [ref=e1152]
+                - row [ref=e1153]:
+                  - cell "Mar" [ref=e1154]
+                  - cell "391.410" [ref=e1155]
+                  - cell "566.764" [ref=e1156]
+                  - cell "+44,8%" [ref=e1157]
+                - row [ref=e1158]:
+                  - cell "Abr" [ref=e1159]
+                  - cell "369.714" [ref=e1160]
+                  - cell "459.228" [ref=e1161]
+                  - cell "+24,2%" [ref=e1162]
+                - row [ref=e1163]:
+                  - cell "Mai" [ref=e1164]
+                  - cell "431.271" [ref=e1165]
+                  - cell "719.782" [ref=e1166]
+                  - cell "+66,9%" [ref=e1167]
+                - row [ref=e1168]:
+                  - cell "Jun" [ref=e1169]
+                  - cell "511.073" [ref=e1170]
+                  - cell "529.639" [ref=e1171]
+                  - cell "+3,6%" [ref=e1172]
+                - row [ref=e1173]:
+                  - cell "Jul" [ref=e1174]
+                  - cell "419.399" [ref=e1175]
+                  - cell "509.871" [ref=e1176]
+                  - cell "+21,6%" [ref=e1177]
+                - row [ref=e1178]:
+                  - cell "Ago" [ref=e1179]
+                  - cell "505.127" [ref=e1180]
+                  - cell "742.946" [ref=e1181]
+                  - cell "+47,1%" [ref=e1182]
+                - row [ref=e1183]:
+                  - cell "Set" [ref=e1184]
+                  - cell "566.204" [ref=e1185]
+                  - cell "723.641" [ref=e1186]
+                  - cell "+27,8%" [ref=e1187]
+              - rowgroup [ref=e1188]:
+                - row [ref=e1189]:
+                  - rowheader "Até 16/12" [ref=e1190]
+                  - cell "5.211.364" [ref=e1191]
+                  - cell "6.861.936" [ref=e1192]
+                  - cell "+29,3%" [ref=e1193]
+            - paragraph [ref=e1194]: 01/01–16/12 nos dois anos. A última prova com resultados em 2026 é de 13/12/2026.
+            - paragraph [ref=e1195]: Volumes registrados na base, sujeitos a captura e maturação diferentes; não medem atletas únicos nem crescimento do mercado. Jan–Set tem janela de datas completa, mas importações podem alterar qualquer mês.
+      - generic [ref=e1196]:
+        - generic [ref=e1197]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3120]: / BASE CONGELADA
+        - generic [ref=e1198]: PÁGINA 21 / 43
+    - region [ref=e1199]:
+      - generic [ref=e1200]:
+        - generic [ref=e1201]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1202]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1203]:
+        - generic [ref=e1205]:
+          - generic [ref=e1206]: CAPÍTULO 07 · CONTINUAÇÃO
+          - heading "Provas, mês a mês." [level=2] [ref=e1207]
+          - paragraph [ref=e1208]: O volume de cadastros e de provas com resultados coletados.
+        - generic [ref=e1209]:
+          - article [ref=e1211]:
+            - heading "Provas, mês a mês" [level=3] [ref=e1212]
+            - paragraph [ref=e1213]: Datas finais dos eventos · contagens por ano
+            - generic [ref=e1214]:
+              - generic [ref=e1215]:
+                - heading "Provas cadastradas" [level=4] [ref=e1216]
+                - 'img "Jan: 2025 213, 2026 327; Fev: 2025 318, 2026 376; Mar: 2025 548, 2026 895; Abr: 2025 488, 2026 749; Mai: 2025 766, 2026 1.252; Jun: 2025 799, 2026 812; Jul: 2025 682, 2026 908; Ago: 2025 899, 2026 1.360; Set: 2025 1.185, 2026 1.500" [ref=e1218]'
+                - list [ref=e1219]:
+                  - listitem [ref=e1220]:
+                    - generic [ref=e1222]: "2025"
+                  - listitem [ref=e1223]:
+                    - generic [ref=e1225]: "2026"
+              - generic [ref=e1226]:
+                - heading "Com resultado coletado" [level=4] [ref=e1227]
+                - 'img "Jan: 2025 130, 2026 193; Fev: 2025 194, 2026 199; Mar: 2025 345, 2026 564; Abr: 2025 307, 2026 474; Mai: 2025 427, 2026 770; Jun: 2025 399, 2026 501; Jul: 2025 378, 2026 573; Ago: 2025 490, 2026 805; Set: 2025 562, 2026 896" [ref=e1229]'
+                - list [ref=e1230]:
+                  - listitem [ref=e1231]:
+                    - generic [ref=e1233]: "2025"
+                  - listitem [ref=e1234]:
+                    - generic [ref=e1236]: "2026"
+            - group [ref=e1237]:
+              - generic "Comparar todos os valores na tabela" [ref=e1238] [cursor=pointer]
+            - generic [ref=e1239]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Provas, mês a mês" [ref=e1242] [cursor=pointer]: CSV ↓
+            - group [ref=e1243]:
+              - generic "Ver valores e fonte" [ref=e1244] [cursor=pointer]
+          - paragraph [ref=e1245]: A data é a data final do evento. Importações tardias podem alterar qualquer mês; 2025 teve mais tempo para receber correções e resultados. Este é um comparativo da base conhecida, não uma estimativa de todo o mercado.
+      - generic [ref=e1246]:
+        - generic [ref=e1247]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3121]: / BASE CONGELADA
+        - generic [ref=e1248]: PÁGINA 22 / 43
+    - region [ref=e1249]:
+      - generic [ref=e1250]:
+        - generic [ref=e1251]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1252]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1253]:
+        - generic [ref=e1255]:
+          - generic [ref=e1256]: CAPÍTULO 07 · CONTINUAÇÃO
+          - heading "Como 2026 se distribui." [level=2] [ref=e1257]
+          - paragraph [ref=e1258]: Participações por mês e trimestre dentro do período já coletado.
+        - generic [ref=e1259]:
+          - generic [ref=e1260]:
+            - article [ref=e1261]:
+              - heading "Um calendário em movimento" [level=3] [ref=e1262]
+              - paragraph [ref=e1263]: Percentual das participações até 16/12
+              - 'img "Jan: 3,45%; Fev: 3,61%; Mar: 12,39%; Abr: 10,04%; Mai: 15,73%; Jun: 11,58%; Jul: 11,14%; Ago: 16,24%; Set: 15,82%" [ref=e1265]'
+              - generic [ref=e1266]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Um calendário em movimento" [ref=e1269] [cursor=pointer]: CSV ↓
+              - group [ref=e1270]:
+                - generic "Ver valores e fonte" [ref=e1271] [cursor=pointer]
+            - article [ref=e1272]:
+              - heading "Trimestres de 2026" [level=3] [ref=e1273]
+              - paragraph [ref=e1274]: Quarto trimestre até 16/12
+              - generic [ref=e1275]:
+                - 'img "1º trimestre: 19,45%; 2º trimestre: 37,35%; 3º trimestre: 43,2%" [ref=e1277]'
+                - list [ref=e1278]:
+                  - listitem [ref=e1279]:
+                    - generic [ref=e1281]: 1º trimestre
+                    - strong [ref=e1282]: 19,45%
+                  - listitem [ref=e1283]:
+                    - generic [ref=e1285]: 2º trimestre
+                    - strong [ref=e1286]: 37,35%
+                  - listitem [ref=e1287]:
+                    - generic [ref=e1289]: 3º trimestre
+                    - strong [ref=e1290]: 43,2%
+              - generic [ref=e1291]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Trimestres de 2026" [ref=e1294] [cursor=pointer]: CSV ↓
+              - group [ref=e1295]:
+                - generic "Ver valores e fonte" [ref=e1296] [cursor=pointer]
+          - paragraph [ref=e1297]: As 4.574.981 participações incluem provas encerradas até 16/12. Novas importações podem alterar as contagens de qualquer mês.
+      - generic [ref=e1298]:
+        - generic [ref=e1299]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3122]: / BASE CONGELADA
+        - generic [ref=e1300]: PÁGINA 23 / 43
+    - region [ref=e1301]:
+      - generic [ref=e1302]:
+        - generic [ref=e1303]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1304]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1305]:
+        - generic [ref=e1307]:
+          - generic [ref=e1308]: CAPÍTULO 07 · CONTINUAÇÃO
+          - heading "As estações no recorte de 2026." [level=2] [ref=e1309]
+          - paragraph [ref=e1310]: Participações por estação no ano civil.
+        - generic [ref=e1311]:
+          - generic [ref=e1312]:
+            - article [ref=e1313]:
+              - heading "Participações por estação" [level=3] [ref=e1314]
+              - paragraph [ref=e1315]: Percentual do período coletado
+              - generic [ref=e1316]:
+                - 'img "Verão: 7,1%; Outono: 38,2%; Inverno: 39%; Primavera: 15,8%" [ref=e1318]'
+                - list [ref=e1319]:
+                  - listitem [ref=e1320]:
+                    - generic [ref=e1322]: Verão
+                    - strong [ref=e1323]: 7,1%
+                  - listitem [ref=e1324]:
+                    - generic [ref=e1326]: Outono
+                    - strong [ref=e1327]: 38,2%
+                  - listitem [ref=e1328]:
+                    - generic [ref=e1330]: Inverno
+                    - strong [ref=e1331]: 39%
+                  - listitem [ref=e1332]:
+                    - generic [ref=e1334]: Primavera
+                    - strong [ref=e1335]: 15,8%
+              - generic [ref=e1336]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Participações por estação" [ref=e1339] [cursor=pointer]: CSV ↓
+              - group [ref=e1340]:
+                - generic "Ver valores e fonte" [ref=e1341] [cursor=pointer]
+            - article [ref=e1342]:
+              - heading "Meses considerados" [level=3] [ref=e1343]
+              - paragraph [ref=e1344]: Verão dez–fev · outono mar–mai · inverno jun–ago · primavera set–nov
+              - region "Tabela de estação" [ref=e1345]:
+                - table [ref=e1346]:
+                  - rowgroup [ref=e1347]:
+                    - row [ref=e1348]:
+                      - columnheader "Estação" [ref=e1349]
+                      - columnheader "Participação" [ref=e1350]
+                  - rowgroup [ref=e1351]:
+                    - row [ref=e1352]:
+                      - rowheader "Verão" [ref=e1353]
+                      - cell "7,1%" [ref=e1354]
+                    - row [ref=e1355]:
+                      - rowheader "Outono" [ref=e1356]
+                      - cell "38,2%" [ref=e1357]
+                    - row [ref=e1358]:
+                      - rowheader "Inverno" [ref=e1359]
+                      - cell "39%" [ref=e1360]
+                    - row [ref=e1361]:
+                      - rowheader "Primavera" [ref=e1362]
+                      - cell "15,8%" [ref=e1363]
+              - generic [ref=e1364]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Meses considerados" [ref=e1367] [cursor=pointer]: CSV ↓
+              - group [ref=e1368]:
+                - generic "Ver valores e fonte" [ref=e1369] [cursor=pointer]
+          - paragraph [ref=e1370]: Agrupamos as conclusões de cada mês. O verão reúne janeiro, fevereiro e dezembro de 2026 até 16/12. Os percentuais mostram a distribuição no ano civil até o corte.
+      - generic [ref=e1371]:
+        - generic [ref=e1372]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3123]: / BASE CONGELADA
+        - generic [ref=e1373]: PÁGINA 24 / 43
+    - region [ref=e1374]:
+      - generic [ref=e1375]:
+        - generic [ref=e1376]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1377]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1378]:
+        - generic [ref=e1380]:
+          - generic [ref=e1381]: CAPÍTULO 08
+          - heading "Qual é o tamanho das provas?" [level=2] [ref=e1382]
+          - paragraph [ref=e1383]: Rua no Brasil · parcial de 01/01 a 16/12/2026 · todas as distâncias juntas.
+        - generic [ref=e1384]:
+          - generic [ref=e1385]:
+            - generic [ref=e1386]:
+              - generic [ref=e1387]: Média por prova
+              - strong [ref=e1388]: 928,5
+              - generic [ref=e1389]: Conclusões registradas · 4.894 provas
+            - generic [ref=e1390]:
+              - generic [ref=e1391]: Mediana por prova
+              - strong [ref=e1392]: "442"
+              - generic [ref=e1393]: Conclusões registradas · 4.894 provas
+            - generic [ref=e1394]:
+              - generic [ref=e1395]: Participações na amostra
+              - strong [ref=e1396]: 4.543.910
+              - generic [ref=e1397]: 4.894 provas com ao menos uma conclusão
+          - paragraph [ref=e1398]: "Uma prova é um id_evento: 5 km e 10 km do mesmo evento são somados. Contamos conclusões homologadas, com status 0 e flag de conclusão verdadeira, de todas as idades. São participações, não atletas únicos ou inscrições vendidas. Uma captura incompleta pode reduzir o porte observado."
+          - generic [ref=e1399]:
+            - article [ref=e1400]:
+              - heading "As provas por tamanho" [level=3] [ref=e1401]
+              - paragraph [ref=e1402]: Percentual das provas com conclusões registradas
+              - 'img "1–99: 4,6%; 100–499: 50,2%; 500–999: 22,2%; 1.000–4.999: 20,7%; 5.000+: 2,3%" [ref=e1404]'
+              - generic [ref=e1405]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar As provas por tamanho" [ref=e1408] [cursor=pointer]: CSV ↓
+              - group [ref=e1409]:
+                - generic "Ver valores e fonte" [ref=e1410] [cursor=pointer]
+            - article [ref=e1411]:
+              - heading "Onde estão as participações" [level=3] [ref=e1412]
+              - paragraph [ref=e1413]: As mesmas faixas, ponderadas pelo volume de conclusões
+              - 'img "1–99: 0,3%; 100–499: 15,3%; 500–999: 16,8%; 1.000–4.999: 43,9%; 5.000+: 23,7%" [ref=e1415]'
+              - generic [ref=e1416]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Onde estão as participações" [ref=e1419] [cursor=pointer]: CSV ↓
+              - group [ref=e1420]:
+                - generic "Ver valores e fonte" [ref=e1421] [cursor=pointer]
+          - paragraph [ref=e1422]: "Provas sem conclusão registrada ficam fora da média, mediana e distribuição; ausência não é uma prova de tamanho zero. Rua BR ativa, ranking elegível, pela data final. Coleta: 09/11/2026. Este recorte tem fonte própria e conserva os indicadores anteriores."
+      - generic [ref=e1423]:
+        - generic [ref=e1424]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3124]: / BASE CONGELADA
+        - generic [ref=e1425]: PÁGINA 25 / 43
+    - region [ref=e1426]:
+      - generic [ref=e1427]:
+        - generic [ref=e1428]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1429]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1430]:
+        - generic [ref=e1432]:
+          - generic [ref=e1433]: CAPÍTULO 08 · CONTINUAÇÃO
+          - heading "Quanto as maiores provas concentram." [level=2] [ref=e1434]
+          - paragraph [ref=e1435]: Concentração das participações registradas na mesma amostra.
+        - generic [ref=e1436]:
+          - complementary [ref=e1437]:
+            - strong [ref=e1438]: 48,1%
+            - heading "Das participações estão nas 10% maiores provas." [level=3] [ref=e1439]
+            - paragraph [ref=e1440]: 490 provas reúnem 2.186.061 conclusões. A base tem 4.894 provas.
+          - generic [ref=e1441]:
+            - article [ref=e1442]:
+              - heading "Maiores provas e demais" [level=3] [ref=e1443]
+              - paragraph [ref=e1444]: Percentual das conclusões registradas
+              - generic [ref=e1445]:
+                - 'img "10% maiores provas: 48,1%; Demais provas: 51,9%" [ref=e1447]'
+                - list [ref=e1448]:
+                  - listitem [ref=e1449]:
+                    - generic [ref=e1451]: 10% maiores provas
+                    - strong [ref=e1452]: 48,1%
+                  - listitem [ref=e1453]:
+                    - generic [ref=e1455]: Demais provas
+                    - strong [ref=e1456]: 51,9%
+              - generic [ref=e1457]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Maiores provas e demais" [ref=e1460] [cursor=pointer]: CSV ↓
+              - group [ref=e1461]:
+                - generic "Ver valores e fonte" [ref=e1462] [cursor=pointer]
+            - article [ref=e1463]:
+              - heading "Quantidades e bases" [level=3] [ref=e1464]
+              - paragraph [ref=e1465]: As faixas somam toda a amostra
+              - region "Tabela de conclusões por prova" [ref=e1466]:
+                - table [ref=e1467]:
+                  - rowgroup [ref=e1468]:
+                    - row [ref=e1469]:
+                      - columnheader "Conclusões por prova" [ref=e1470]
+                      - columnheader "Provas (%)" [ref=e1471]
+                      - columnheader "Participações (%)" [ref=e1472]
+                  - rowgroup [ref=e1473]:
+                    - row [ref=e1474]:
+                      - rowheader "1–99" [ref=e1475]
+                      - cell "4,6%" [ref=e1476]
+                      - cell "0,3%" [ref=e1477]
+                    - row [ref=e1478]:
+                      - rowheader "100–499" [ref=e1479]
+                      - cell "50,2%" [ref=e1480]
+                      - cell "15,3%" [ref=e1481]
+                    - row [ref=e1482]:
+                      - rowheader "500–999" [ref=e1483]
+                      - cell "22,2%" [ref=e1484]
+                      - cell "16,8%" [ref=e1485]
+                    - row [ref=e1486]:
+                      - rowheader "1.000–4.999" [ref=e1487]
+                      - cell "20,7%" [ref=e1488]
+                      - cell "43,9%" [ref=e1489]
+                    - row [ref=e1490]:
+                      - rowheader "5.000+" [ref=e1491]
+                      - cell "2,3%" [ref=e1492]
+                      - cell "23,7%" [ref=e1493]
+              - generic [ref=e1494]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Quantidades e bases" [ref=e1497] [cursor=pointer]: CSV ↓
+              - group [ref=e1498]:
+                - generic "Ver valores e fonte" [ref=e1499] [cursor=pointer]
+          - paragraph [ref=e1500]: Ordenamos por número de conclusões e usamos o identificador da prova para desempatar. Consideramos 10% do total de provas, arredondando para cima.
+      - generic [ref=e1501]:
+        - generic [ref=e1502]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3125]: / BASE CONGELADA
+        - generic [ref=e1503]: PÁGINA 26 / 43
+    - region [ref=e1504]:
+      - generic [ref=e1505]:
+        - generic [ref=e1506]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1507]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1508]:
+        - generic [ref=e1510]:
+          - generic [ref=e1511]: CAPÍTULO 09
+          - heading "Os 42 km em perspectiva." [level=2] [ref=e1512]
+          - paragraph [ref=e1513]: As dez maiores maratonas elegíveis nos resultados disponíveis de 2026.
+        - generic [ref=e1514]:
+          - paragraph [ref=e1515]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - article [ref=e1516]:
+            - heading "Maratonas de 2026" [level=3] [ref=e1517]
+            - paragraph [ref=e1518]: Ranking provisório por participações com tempo válido
+            - generic [ref=e1519]:
+              - generic [ref=e1520]:
+                - 'img "Maratona Internacional do Rio de Janeiro 2026 · 07/06: Feminino 27,5%, Masculino 72,5%; Maratona Internacional de Porto Alegre 2026 · 31/05: Feminino 28,6%, Masculino 71,4%; SP City Marathon 2026 · 26/07: Feminino 20,4%, Masculino 79,6%; New Balance 42k Porto Alegre · 12/07: Feminino 27,2%, Masculino 72,8%; Maratona Internacional de São Paulo 2026 · 12/04: Feminino 16,7%, Masculino 83,3%; Maratona Internacional de Floripa 2026 · 30/08: Feminino 31,4%, Masculino 68,6%; 1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06: Feminino 21,9%, Masculino 78,1%; Maratona Internacional do Paraná 2026 · 28/04: Feminino 25,1%, Masculino 74,9%; MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04: Feminino 16,5%, Masculino 83,5%; MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08: Feminino 22,1%, Masculino 77,9%" [ref=e1522]'
+                - list [ref=e1523]:
+                  - listitem [ref=e1524]:
+                    - generic [ref=e1526]: Feminino
+                  - listitem [ref=e1527]:
+                    - generic [ref=e1529]: Masculino
+              - region "Tabela de prova / data" [ref=e1530]:
+                - table [ref=e1531]:
+                  - rowgroup [ref=e1532]:
+                    - row [ref=e1533]:
+                      - columnheader "Prova / data" [ref=e1534]
+                      - columnheader "Concluintes" [ref=e1535]
+                      - columnheader "Feminino" [ref=e1536]
+                      - columnheader "Masculino" [ref=e1537]
+                  - rowgroup [ref=e1538]:
+                    - row [ref=e1539]:
+                      - rowheader "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [ref=e1540]
+                      - cell "14.120" [ref=e1541]
+                      - cell "27,5%" [ref=e1542]
+                      - cell "72,5%" [ref=e1543]
+                    - row [ref=e1544]:
+                      - rowheader "Maratona Internacional de Porto Alegre 2026 · 31/05" [ref=e1545]
+                      - cell "7.445" [ref=e1546]
+                      - cell "28,6%" [ref=e1547]
+                      - cell "71,4%" [ref=e1548]
+                    - row [ref=e1549]:
+                      - rowheader "SP City Marathon 2026 · 26/07" [ref=e1550]
+                      - cell "6.642" [ref=e1551]
+                      - cell "20,4%" [ref=e1552]
+                      - cell "79,6%" [ref=e1553]
+                    - row [ref=e1554]:
+                      - rowheader "New Balance 42k Porto Alegre · 12/07" [ref=e1555]
+                      - cell "5.210" [ref=e1556]
+                      - cell "27,2%" [ref=e1557]
+                      - cell "72,8%" [ref=e1558]
+                    - row [ref=e1559]:
+                      - rowheader "Maratona Internacional de São Paulo 2026 · 12/04" [ref=e1560]
+                      - cell "4.266" [ref=e1561]
+                      - cell "16,7%" [ref=e1562]
+                      - cell "83,3%" [ref=e1563]
+                    - row [ref=e1564]:
+                      - rowheader "Maratona Internacional de Floripa 2026 · 30/08" [ref=e1565]
+                      - cell "3.592" [ref=e1566]
+                      - cell "31,4%" [ref=e1567]
+                      - cell "68,6%" [ref=e1568]
+                    - row [ref=e1569]:
+                      - rowheader "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [ref=e1570]
+                      - cell "2.393" [ref=e1571]
+                      - cell "21,9%" [ref=e1572]
+                      - cell "78,1%" [ref=e1573]
+                    - row [ref=e1574]:
+                      - rowheader "Maratona Internacional do Paraná 2026 · 28/04" [ref=e1575]
+                      - cell "2.245" [ref=e1576]
+                      - cell "25,1%" [ref=e1577]
+                      - cell "74,9%" [ref=e1578]
+                    - row [ref=e1579]:
+                      - rowheader "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [ref=e1580]
+                      - cell "1.922" [ref=e1581]
+                      - cell "16,5%" [ref=e1582]
+                      - cell "83,5%" [ref=e1583]
+                    - row [ref=e1584]:
+                      - rowheader "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [ref=e1585]
+                      - cell "1.909" [ref=e1586]
+                      - cell "22,1%" [ref=e1587]
+                      - cell "77,9%" [ref=e1588]
+            - generic [ref=e1589]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Maratonas de 2026" [ref=e1592] [cursor=pointer]: CSV ↓
+            - group [ref=e1593]:
+              - generic "Ver valores e fonte" [ref=e1594] [cursor=pointer]
+          - paragraph [ref=e1595]: "Recorte: rua, 42 a 42,2 km, ranking elegível, conclusão e tempo positivo. PCD excluído por flag e termos explícitos de modalidade, sem alterar cadastros. Dez maiores por volume na coleta deste recorte; nenhum tempo suspeito foi descartado isoladamente. Novas importações podem mudar a seleção."
+          - article [ref=e1597]:
+            - heading "O retrato das maratonas" [level=3] [ref=e1598]
+            - paragraph [ref=e1599]: Destaques das dez provas · até 16/12/2026
+            - generic [ref=e1600]:
+              - complementary [ref=e1601]:
+                - strong [ref=e1602]: "49.744"
+                - heading "Participações nas dez provas" [level=3] [ref=e1603]
+                - paragraph [ref=e1604]: Soma dos concluintes elegíveis das mesmas dez provas do quadro.
+              - complementary [ref=e1605]:
+                - strong [ref=e1606]: "78"
+                - heading "Maratonas cadastradas" [level=3] [ref=e1607]
+                - paragraph [ref=e1608]: Eventos com percurso de rua de 42 a 42,2 km cadastrado, no mesmo período do calendário.
+              - complementary [ref=e1609]:
+                - strong [ref=e1610]: 25%
+                - heading "Mulheres nas dez provas" [level=3] [ref=e1611]
+                - paragraph [ref=e1612]: Participações femininas / total das mesmas dez provas; outros gêneros permanecem na base.
+              - complementary [ref=e1613]:
+                - strong [ref=e1614]: 0,98%
+                - heading "Parcela do calendário de rua" [level=3] [ref=e1615]
+                - paragraph [ref=e1616]: Maratonas cadastradas / 7.985 eventos ativos BR/rua elegíveis ao ranking. Cadastro de distâncias incompleto pode subestimar.
+              - complementary [ref=e1617]:
+                - strong [ref=e1618]: "??"
+                - heading "New York · 2026" [level=3] [ref=e1619]
+                - paragraph [ref=e1620]: Total de concluintes da edição de Nova York em revisão.
+            - generic [ref=e1621]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar O retrato das maratonas" [ref=e1624] [cursor=pointer]: CSV ↓
+            - group [ref=e1625]:
+              - generic "Ver valores e fonte" [ref=e1626] [cursor=pointer]
+          - generic [ref=e1627]:
+            - article [ref=e1628]:
+              - heading "Cadastro e coleta de maratonas" [level=3] [ref=e1629]
+              - paragraph [ref=e1630]: Uma prova é contada uma vez em cada recorte, mesmo com vários percursos.
+              - region "Tabela de recorte" [ref=e1631]:
+                - table [ref=e1632]:
+                  - rowgroup [ref=e1633]:
+                    - row [ref=e1634]:
+                      - columnheader "Recorte" [ref=e1635]
+                      - columnheader "Provas" [ref=e1636]
+                  - rowgroup [ref=e1637]:
+                    - row [ref=e1638]:
+                      - rowheader "Maratonas cadastradas" [ref=e1639]
+                      - cell "78" [ref=e1640]
+                    - row [ref=e1641]:
+                      - rowheader "Cadastradas com resultados de 42 km" [ref=e1642]
+                      - cell "58" [ref=e1643]
+                    - row [ref=e1644]:
+                      - rowheader "Cadastradas com concluintes elegíveis" [ref=e1645]
+                      - cell "58" [ref=e1646]
+                    - row [ref=e1647]:
+                      - rowheader "Resultados de 42 km sem percurso cadastrado" [ref=e1648]
+                      - cell "17" [ref=e1649]
+                    - row [ref=e1650]:
+                      - rowheader "Concluintes elegíveis sem percurso cadastrado" [ref=e1651]
+                      - cell "17" [ref=e1652]
+              - generic [ref=e1653]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Cadastro e coleta de maratonas" [ref=e1656] [cursor=pointer]: CSV ↓
+              - group [ref=e1657]:
+                - generic "Ver valores e fonte" [ref=e1658] [cursor=pointer]
+            - paragraph [ref=e1659]: Cadastro=percurso rua/km42–42,2. Coleta e elegibilidade separadas. Os casos sem percurso exigem revisão; não são automaticamente maratonas reais.
+          - paragraph [ref=e1660]: 2025 mantém as dez provas da seleção histórica; 2026 seleciona as dez maiores no período coletado. Participações não são atletas únicos. A composição usa as quantidades, sem média simples dos percentuais. As seleções e os períodos diferem; estes destaques não medem crescimento.
+      - generic [ref=e1661]:
+        - generic [ref=e1662]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3126]: / BASE CONGELADA
+        - generic [ref=e1663]: PÁGINA 27 / 43
+    - region [ref=e1664]:
+      - generic [ref=e1665]:
+        - generic [ref=e1666]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1667]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1668]:
+        - generic [ref=e1670]:
+          - generic [ref=e1671]: CAPÍTULO 09 · CONTINUAÇÃO
+          - heading "Tempos nas maratonas." [level=2] [ref=e1672]
+          - paragraph [ref=e1673]: Tempos da população revisada; provas em revisão ficam sem valor.
+        - generic [ref=e1674]:
+          - article [ref=e1675]:
+            - heading "Tempos de conclusão" [level=3] [ref=e1676]
+            - paragraph [ref=e1677]: As dez provas selecionadas no ranking parcial
+            - generic [ref=e1678]:
+              - complementary [ref=e1679]:
+                - strong [ref=e1680]: 02:08:52
+                - heading "Menor tempo da seleção" [level=3] [ref=e1681]
+                - paragraph [ref=e1682]: New Balance 42k Porto Alegre · 12/07
+              - complementary [ref=e1683]:
+                - strong [ref=e1684]: 03:51:05
+                - heading "Menor tempo médio" [level=3] [ref=e1685]
+                - paragraph [ref=e1686]: New Balance 42k Porto Alegre · 12/07
+              - complementary [ref=e1687]:
+                - strong [ref=e1688]: 03:48:10
+                - heading "Menor mediana" [level=3] [ref=e1689]
+                - paragraph [ref=e1690]: New Balance 42k Porto Alegre · 12/07
+            - generic [ref=e1691]:
+              - article [ref=e1692]:
+                - heading "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [level=4] [ref=e1693]
+                - generic [ref=e1694]:
+                  - generic [ref=e1695]: Mediana
+                  - strong [ref=e1696]: 04:13:17
+                - generic [ref=e1697]:
+                  - generic [ref=e1698]:
+                    - term [ref=e1699]: Menor tempo
+                    - definition [ref=e1700]: 02:10:22
+                  - generic [ref=e1701]:
+                    - term [ref=e1702]: Tempo médio
+                    - definition [ref=e1703]: 04:18:04
+              - article [ref=e1704]:
+                - heading "Maratona Internacional de Porto Alegre 2026 · 31/05" [level=4] [ref=e1705]
+                - generic [ref=e1706]:
+                  - generic [ref=e1707]: Mediana
+                  - strong [ref=e1708]: 03:53:03
+                - generic [ref=e1709]:
+                  - generic [ref=e1710]:
+                    - term [ref=e1711]: Menor tempo
+                    - definition [ref=e1712]: 02:10:21
+                  - generic [ref=e1713]:
+                    - term [ref=e1714]: Tempo médio
+                    - definition [ref=e1715]: 03:56:21
+              - article [ref=e1716]:
+                - heading "SP City Marathon 2026 · 26/07" [level=4] [ref=e1717]
+                - generic [ref=e1718]:
+                  - generic [ref=e1719]: Mediana
+                  - strong [ref=e1720]: 04:14:39
+                - generic [ref=e1721]:
+                  - generic [ref=e1722]:
+                    - term [ref=e1723]: Menor tempo
+                    - definition [ref=e1724]: 02:16:34
+                  - generic [ref=e1725]:
+                    - term [ref=e1726]: Tempo médio
+                    - definition [ref=e1727]: 04:18:41
+              - article [ref=e1728]:
+                - heading "New Balance 42k Porto Alegre · 12/07" [level=4] [ref=e1729]
+                - generic [ref=e1730]:
+                  - generic [ref=e1731]: Mediana
+                  - strong [ref=e1732]: 03:48:10
+                - generic [ref=e1733]:
+                  - generic [ref=e1734]:
+                    - term [ref=e1735]: Menor tempo
+                    - definition [ref=e1736]: 02:08:52
+                  - generic [ref=e1737]:
+                    - term [ref=e1738]: Tempo médio
+                    - definition [ref=e1739]: 03:51:05
+              - article [ref=e1740]:
+                - heading "Maratona Internacional de São Paulo 2026 · 12/04" [level=4] [ref=e1741]
+                - generic [ref=e1742]:
+                  - generic [ref=e1743]: Mediana
+                  - strong [ref=e1744]: 04:19:03
+                - generic [ref=e1745]:
+                  - generic [ref=e1746]:
+                    - term [ref=e1747]: Menor tempo
+                    - definition [ref=e1748]: 02:12:47
+                  - generic [ref=e1749]:
+                    - term [ref=e1750]: Tempo médio
+                    - definition [ref=e1751]: 04:23:59
+              - article [ref=e1752]:
+                - heading "Maratona Internacional de Floripa 2026 · 30/08" [level=4] [ref=e1753]
+                - generic [ref=e1754]:
+                  - generic [ref=e1755]: Mediana
+                  - strong [ref=e1756]: 04:03:15
+                - generic [ref=e1757]:
+                  - generic [ref=e1758]:
+                    - term [ref=e1759]: Menor tempo
+                    - definition [ref=e1760]: 02:14:45.346
+                  - generic [ref=e1761]:
+                    - term [ref=e1762]: Tempo médio
+                    - definition [ref=e1763]: 04:07:42
+              - article [ref=e1764]:
+                - heading "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [level=4] [ref=e1765]
+                - generic [ref=e1766]:
+                  - generic [ref=e1767]: Mediana
+                  - strong [ref=e1768]: 04:12:13
+                - generic [ref=e1769]:
+                  - generic [ref=e1770]:
+                    - term [ref=e1771]: Menor tempo
+                    - definition [ref=e1772]: 02:26:00
+                  - generic [ref=e1773]:
+                    - term [ref=e1774]: Tempo médio
+                    - definition [ref=e1775]: 04:12:17
+              - article [ref=e1776]:
+                - heading "Maratona Internacional do Paraná 2026 · 28/04" [level=4] [ref=e1777]
+                - generic [ref=e1778]:
+                  - generic [ref=e1779]: Mediana
+                  - strong [ref=e1780]: 04:10:32
+                - generic [ref=e1781]:
+                  - generic [ref=e1782]:
+                    - term [ref=e1783]: Menor tempo
+                    - definition [ref=e1784]: 02:19:30
+                  - generic [ref=e1785]:
+                    - term [ref=e1786]: Tempo médio
+                    - definition [ref=e1787]: 04:13:44
+              - article [ref=e1788]:
+                - heading "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [level=4] [ref=e1789]
+                - generic [ref=e1790]:
+                  - generic [ref=e1791]: Mediana
+                  - strong [ref=e1792]: 04:29:07
+                - generic [ref=e1793]:
+                  - generic [ref=e1794]:
+                    - term [ref=e1795]: Menor tempo
+                    - definition [ref=e1796]: 02:22:37
+                  - generic [ref=e1797]:
+                    - term [ref=e1798]: Tempo médio
+                    - definition [ref=e1799]: 04:30:24
+              - article [ref=e1800]:
+                - heading "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [level=4] [ref=e1801]
+                - generic [ref=e1802]:
+                  - generic [ref=e1803]: Mediana
+                  - strong [ref=e1804]: 04:07:00
+                - generic [ref=e1805]:
+                  - generic [ref=e1806]:
+                    - term [ref=e1807]: Menor tempo
+                    - definition [ref=e1808]: 02:30:04
+                  - generic [ref=e1809]:
+                    - term [ref=e1810]: Tempo médio
+                    - definition [ref=e1811]: 04:12:21
+            - group [ref=e1812]:
+              - generic "Comparar todos os valores na tabela" [ref=e1813] [cursor=pointer]
+            - generic [ref=e1814]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Tempos de conclusão" [ref=e1817] [cursor=pointer]: CSV ↓
+            - group [ref=e1818]:
+              - generic "Ver valores e fonte" [ref=e1819] [cursor=pointer]
+          - paragraph [ref=e1820]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - paragraph [ref=e1821]: Metade dos tempos fica abaixo ou no valor da mediana. A seleção é provisória e varia com os resultados disponíveis.
+      - generic [ref=e1822]:
+        - generic [ref=e1823]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3127]: / BASE CONGELADA
+        - generic [ref=e1824]: PÁGINA 28 / 43
+    - region [ref=e1825]:
+      - generic [ref=e1826]:
+        - generic [ref=e1827]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1828]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1829]:
+        - generic [ref=e1831]:
+          - generic [ref=e1832]: CAPÍTULO 09 · CONTINUAÇÃO
+          - heading "Abaixo de 4 horas." [level=2] [ref=e1833]
+          - paragraph [ref=e1834]: Percentual e quantidade de concluintes em cada prova.
+        - generic [ref=e1835]:
+          - paragraph [ref=e1836]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - article [ref=e1837]:
+            - heading "Sub 4h" [level=3] [ref=e1838]
+            - paragraph [ref=e1839]: "Cortes estritos: tempo menor que o limite"
+            - generic [ref=e1840]:
+              - 'img "Maratona Internacional do Rio de Janeiro 2026 · 07/06: 37,8%; Maratona Internacional de Porto Alegre 2026 · 31/05: 59,2%; SP City Marathon 2026 · 26/07: 36,5%; New Balance 42k Porto Alegre · 12/07: 63,4%; Maratona Internacional de São Paulo 2026 · 12/04: 32,8%; Maratona Internacional de Floripa 2026 · 30/08: 46,8%; 1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06: 37,2%; Maratona Internacional do Paraná 2026 · 28/04: 41,5%; MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04: 28,3%; MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08: 43,1%" [ref=e1842]'
+              - region "Tabela de prova / data" [ref=e1843]:
+                - table [ref=e1844]:
+                  - rowgroup [ref=e1845]:
+                    - row [ref=e1846]:
+                      - columnheader "Prova / data" [ref=e1847]
+                      - columnheader "Participação" [ref=e1848]
+                      - columnheader "Concluintes" [ref=e1849]
+                  - rowgroup [ref=e1850]:
+                    - row [ref=e1851]:
+                      - rowheader "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [ref=e1852]
+                      - cell "37,8%" [ref=e1853]
+                      - cell "5.344" [ref=e1854]
+                    - row [ref=e1855]:
+                      - rowheader "Maratona Internacional de Porto Alegre 2026 · 31/05" [ref=e1856]
+                      - cell "59,2%" [ref=e1857]
+                      - cell "4.407" [ref=e1858]
+                    - row [ref=e1859]:
+                      - rowheader "SP City Marathon 2026 · 26/07" [ref=e1860]
+                      - cell "36,5%" [ref=e1861]
+                      - cell "2.426" [ref=e1862]
+                    - row [ref=e1863]:
+                      - rowheader "New Balance 42k Porto Alegre · 12/07" [ref=e1864]
+                      - cell "63,4%" [ref=e1865]
+                      - cell "3.304" [ref=e1866]
+                    - row [ref=e1867]:
+                      - rowheader "Maratona Internacional de São Paulo 2026 · 12/04" [ref=e1868]
+                      - cell "32,8%" [ref=e1869]
+                      - cell "1.401" [ref=e1870]
+                    - row [ref=e1871]:
+                      - rowheader "Maratona Internacional de Floripa 2026 · 30/08" [ref=e1872]
+                      - cell "46,8%" [ref=e1873]
+                      - cell "1.682" [ref=e1874]
+                    - row [ref=e1875]:
+                      - rowheader "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [ref=e1876]
+                      - cell "37,2%" [ref=e1877]
+                      - cell "891" [ref=e1878]
+                    - row [ref=e1879]:
+                      - rowheader "Maratona Internacional do Paraná 2026 · 28/04" [ref=e1880]
+                      - cell "41,5%" [ref=e1881]
+                      - cell "932" [ref=e1882]
+                    - row [ref=e1883]:
+                      - rowheader "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [ref=e1884]
+                      - cell "28,3%" [ref=e1885]
+                      - cell "544" [ref=e1886]
+                    - row [ref=e1887]:
+                      - rowheader "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [ref=e1888]
+                      - cell "43,1%" [ref=e1889]
+                      - cell "823" [ref=e1890]
+            - generic [ref=e1891]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Sub 4h" [ref=e1894] [cursor=pointer]: CSV ↓
+            - group [ref=e1895]:
+              - generic "Ver valores e fonte" [ref=e1896] [cursor=pointer]
+          - paragraph [ref=e1897]: "Os cortes são acumulados: quem conclui abaixo de 2h30 também integra os grupos sub 3h e sub 4h. Quantidades e percentuais usam o mesmo conjunto de concluintes com tempo válido."
+      - generic [ref=e1898]:
+        - generic [ref=e1899]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3128]: / BASE CONGELADA
+        - generic [ref=e1900]: PÁGINA 29 / 43
+    - region [ref=e1901]:
+      - generic [ref=e1902]:
+        - generic [ref=e1903]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1904]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1905]:
+        - generic [ref=e1907]:
+          - generic [ref=e1908]: CAPÍTULO 09 · CONTINUAÇÃO
+          - heading "Abaixo de 3 horas." [level=2] [ref=e1909]
+          - paragraph [ref=e1910]: Percentual e quantidade de concluintes em cada prova.
+        - generic [ref=e1911]:
+          - paragraph [ref=e1912]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - article [ref=e1913]:
+            - heading "Sub 3h" [level=3] [ref=e1914]
+            - paragraph [ref=e1915]: "Cortes estritos: tempo menor que o limite"
+            - generic [ref=e1916]:
+              - 'img "Maratona Internacional do Rio de Janeiro 2026 · 07/06: 2,4%; Maratona Internacional de Porto Alegre 2026 · 31/05: 7,3%; SP City Marathon 2026 · 26/07: 2,4%; New Balance 42k Porto Alegre · 12/07: 10,6%; Maratona Internacional de São Paulo 2026 · 12/04: 2,4%; Maratona Internacional de Floripa 2026 · 30/08: 3,5%; 1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06: 2,8%; Maratona Internacional do Paraná 2026 · 28/04: 2%; MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04: 1,4%; MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08: 2,3%" [ref=e1918]'
+              - region "Tabela de prova / data" [ref=e1919]:
+                - table [ref=e1920]:
+                  - rowgroup [ref=e1921]:
+                    - row [ref=e1922]:
+                      - columnheader "Prova / data" [ref=e1923]
+                      - columnheader "Participação" [ref=e1924]
+                      - columnheader "Concluintes" [ref=e1925]
+                  - rowgroup [ref=e1926]:
+                    - row [ref=e1927]:
+                      - rowheader "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [ref=e1928]
+                      - cell "2,4%" [ref=e1929]
+                      - cell "332" [ref=e1930]
+                    - row [ref=e1931]:
+                      - rowheader "Maratona Internacional de Porto Alegre 2026 · 31/05" [ref=e1932]
+                      - cell "7,3%" [ref=e1933]
+                      - cell "545" [ref=e1934]
+                    - row [ref=e1935]:
+                      - rowheader "SP City Marathon 2026 · 26/07" [ref=e1936]
+                      - cell "2,4%" [ref=e1937]
+                      - cell "158" [ref=e1938]
+                    - row [ref=e1939]:
+                      - rowheader "New Balance 42k Porto Alegre · 12/07" [ref=e1940]
+                      - cell "10,6%" [ref=e1941]
+                      - cell "550" [ref=e1942]
+                    - row [ref=e1943]:
+                      - rowheader "Maratona Internacional de São Paulo 2026 · 12/04" [ref=e1944]
+                      - cell "2,4%" [ref=e1945]
+                      - cell "102" [ref=e1946]
+                    - row [ref=e1947]:
+                      - rowheader "Maratona Internacional de Floripa 2026 · 30/08" [ref=e1948]
+                      - cell "3,5%" [ref=e1949]
+                      - cell "124" [ref=e1950]
+                    - row [ref=e1951]:
+                      - rowheader "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [ref=e1952]
+                      - cell "2,8%" [ref=e1953]
+                      - cell "67" [ref=e1954]
+                    - row [ref=e1955]:
+                      - rowheader "Maratona Internacional do Paraná 2026 · 28/04" [ref=e1956]
+                      - cell "2%" [ref=e1957]
+                      - cell "44" [ref=e1958]
+                    - row [ref=e1959]:
+                      - rowheader "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [ref=e1960]
+                      - cell "1,4%" [ref=e1961]
+                      - cell "27" [ref=e1962]
+                    - row [ref=e1963]:
+                      - rowheader "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [ref=e1964]
+                      - cell "2,3%" [ref=e1965]
+                      - cell "43" [ref=e1966]
+            - generic [ref=e1967]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Sub 3h" [ref=e1970] [cursor=pointer]: CSV ↓
+            - group [ref=e1971]:
+              - generic "Ver valores e fonte" [ref=e1972] [cursor=pointer]
+          - paragraph [ref=e1973]: "Os cortes são acumulados: quem conclui abaixo de 2h30 também integra os grupos sub 3h e sub 4h. Quantidades e percentuais usam o mesmo conjunto de concluintes com tempo válido."
+      - generic [ref=e1974]:
+        - generic [ref=e1975]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3129]: / BASE CONGELADA
+        - generic [ref=e1976]: PÁGINA 30 / 43
+    - region [ref=e1977]:
+      - generic [ref=e1978]:
+        - generic [ref=e1979]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e1980]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e1981]:
+        - generic [ref=e1983]:
+          - generic [ref=e1984]: CAPÍTULO 09 · CONTINUAÇÃO
+          - heading "Abaixo de 2h30." [level=2] [ref=e1985]
+          - paragraph [ref=e1986]: Percentual e quantidade de concluintes em cada prova.
+        - generic [ref=e1987]:
+          - paragraph [ref=e1988]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - article [ref=e1989]:
+            - heading "Sub 2h30" [level=3] [ref=e1990]
+            - paragraph [ref=e1991]: "Cortes estritos: tempo menor que o limite"
+            - generic [ref=e1992]:
+              - 'img "Maratona Internacional do Rio de Janeiro 2026 · 07/06: 0,2%; Maratona Internacional de Porto Alegre 2026 · 31/05: 0,3%; SP City Marathon 2026 · 26/07: 0,2%; New Balance 42k Porto Alegre · 12/07: 0,4%; Maratona Internacional de São Paulo 2026 · 12/04: 0,4%; Maratona Internacional de Floripa 2026 · 30/08: 0,2%; 1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06: 0,1%; Maratona Internacional do Paraná 2026 · 28/04: 0,1%; MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04: 0,1%; MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08: 0%" [ref=e1994]'
+              - region "Tabela de prova / data" [ref=e1995]:
+                - table [ref=e1996]:
+                  - rowgroup [ref=e1997]:
+                    - row [ref=e1998]:
+                      - columnheader "Prova / data" [ref=e1999]
+                      - columnheader "Participação" [ref=e2000]
+                      - columnheader "Concluintes" [ref=e2001]
+                  - rowgroup [ref=e2002]:
+                    - row [ref=e2003]:
+                      - rowheader "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [ref=e2004]
+                      - cell "0,2%" [ref=e2005]
+                      - cell "24" [ref=e2006]
+                    - row [ref=e2007]:
+                      - rowheader "Maratona Internacional de Porto Alegre 2026 · 31/05" [ref=e2008]
+                      - cell "0,3%" [ref=e2009]
+                      - cell "25" [ref=e2010]
+                    - row [ref=e2011]:
+                      - rowheader "SP City Marathon 2026 · 26/07" [ref=e2012]
+                      - cell "0,2%" [ref=e2013]
+                      - cell "12" [ref=e2014]
+                    - row [ref=e2015]:
+                      - rowheader "New Balance 42k Porto Alegre · 12/07" [ref=e2016]
+                      - cell "0,4%" [ref=e2017]
+                      - cell "23" [ref=e2018]
+                    - row [ref=e2019]:
+                      - rowheader "Maratona Internacional de São Paulo 2026 · 12/04" [ref=e2020]
+                      - cell "0,4%" [ref=e2021]
+                      - cell "16" [ref=e2022]
+                    - row [ref=e2023]:
+                      - rowheader "Maratona Internacional de Floripa 2026 · 30/08" [ref=e2024]
+                      - cell "0,2%" [ref=e2025]
+                      - cell "8" [ref=e2026]
+                    - row [ref=e2027]:
+                      - rowheader "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [ref=e2028]
+                      - cell "0,1%" [ref=e2029]
+                      - cell "3" [ref=e2030]
+                    - row [ref=e2031]:
+                      - rowheader "Maratona Internacional do Paraná 2026 · 28/04" [ref=e2032]
+                      - cell "0,1%" [ref=e2033]
+                      - cell "3" [ref=e2034]
+                    - row [ref=e2035]:
+                      - rowheader "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [ref=e2036]
+                      - cell "0,1%" [ref=e2037]
+                      - cell "1" [ref=e2038]
+                    - row [ref=e2039]:
+                      - rowheader "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [ref=e2040]
+                      - cell "0%" [ref=e2041]
+                      - cell "0" [ref=e2042]
+            - generic [ref=e2043]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Sub 2h30" [ref=e2046] [cursor=pointer]: CSV ↓
+            - group [ref=e2047]:
+              - generic "Ver valores e fonte" [ref=e2048] [cursor=pointer]
+          - paragraph [ref=e2049]: "Os cortes são acumulados: quem conclui abaixo de 2h30 também integra os grupos sub 3h e sub 4h. Quantidades e percentuais usam o mesmo conjunto de concluintes com tempo válido."
+      - generic [ref=e2050]:
+        - generic [ref=e2051]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3130]: / BASE CONGELADA
+        - generic [ref=e2052]: PÁGINA 31 / 43
+    - region [ref=e2053]:
+      - generic [ref=e2054]:
+        - generic [ref=e2055]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2056]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2057]:
+        - generic [ref=e2059]:
+          - generic [ref=e2060]: CAPÍTULO 09 · CONTINUAÇÃO
+          - heading "Os melhores grupos de cada prova." [level=2] [ref=e2061]
+          - paragraph [ref=e2062]: Média dos menores tempos na população revisada de cada prova.
+        - generic [ref=e2063]:
+          - article [ref=e2064]:
+            - heading "Top 10, Top 100 e grupos percentuais" [level=3] [ref=e2065]
+            - paragraph [ref=e2066]: Mesmas bases dos demais indicadores de maratona
+            - generic [ref=e2067]:
+              - complementary [ref=e2068]:
+                - strong [ref=e2069]: 02:10:54
+                - heading "Top 10 · menor média" [level=3] [ref=e2070]
+                - paragraph [ref=e2071]: New Balance 42k Porto Alegre · 12/07
+              - complementary [ref=e2072]:
+                - strong [ref=e2073]: 02:33:40
+                - heading "Top 100 · menor média" [level=3] [ref=e2074]
+                - paragraph [ref=e2075]: New Balance 42k Porto Alegre · 12/07
+              - complementary [ref=e2076]:
+                - strong [ref=e2077]: 03:18:55
+                - heading "Melhores 50% · menor média" [level=3] [ref=e2078]
+                - paragraph [ref=e2079]: New Balance 42k Porto Alegre · 12/07
+            - generic [ref=e2080]:
+              - article [ref=e2081]:
+                - heading "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [level=4] [ref=e2082]
+                - generic [ref=e2083]:
+                  - generic [ref=e2084]: Top 10
+                  - strong [ref=e2085]: 02:12:20
+                - generic [ref=e2086]:
+                  - generic [ref=e2087]:
+                    - term [ref=e2088]: Top 100
+                    - definition [ref=e2089]: 02:37:46
+                  - generic [ref=e2090]:
+                    - term [ref=e2091]: Melhores 5%
+                    - definition [ref=e2092]: 03:00:30
+                  - generic [ref=e2093]:
+                    - term [ref=e2094]: Melhores 10%
+                    - definition [ref=e2095]: 03:11:17
+                  - generic [ref=e2096]:
+                    - term [ref=e2097]: Melhores 50%
+                    - definition [ref=e2098]: 03:44:00
+              - article [ref=e2099]:
+                - heading "Maratona Internacional de Porto Alegre 2026 · 31/05" [level=4] [ref=e2100]
+                - generic [ref=e2101]:
+                  - generic [ref=e2102]: Top 10
+                  - strong [ref=e2103]: 02:14:00
+                - generic [ref=e2104]:
+                  - generic [ref=e2105]:
+                    - term [ref=e2106]: Top 100
+                    - definition [ref=e2107]: 02:33:42
+                  - generic [ref=e2108]:
+                    - term [ref=e2109]: Melhores 5%
+                    - definition [ref=e2110]: 02:46:42
+                  - generic [ref=e2111]:
+                    - term [ref=e2112]: Melhores 10%
+                    - definition [ref=e2113]: 02:53:52
+                  - generic [ref=e2114]:
+                    - term [ref=e2115]: Melhores 50%
+                    - definition [ref=e2116]: 03:24:53
+              - article [ref=e2117]:
+                - heading "SP City Marathon 2026 · 26/07" [level=4] [ref=e2118]
+                - generic [ref=e2119]:
+                  - generic [ref=e2120]: Top 10
+                  - strong [ref=e2121]: 02:22:18
+                - generic [ref=e2122]:
+                  - generic [ref=e2123]:
+                    - term [ref=e2124]: Top 100
+                    - definition [ref=e2125]: 02:47:02
+                  - generic [ref=e2126]:
+                    - term [ref=e2127]: Melhores 5%
+                    - definition [ref=e2128]: 02:59:29
+                  - generic [ref=e2129]:
+                    - term [ref=e2130]: Melhores 10%
+                    - definition [ref=e2131]: 03:10:20
+                  - generic [ref=e2132]:
+                    - term [ref=e2133]: Melhores 50%
+                    - definition [ref=e2134]: 03:44:25
+              - article [ref=e2135]:
+                - heading "New Balance 42k Porto Alegre · 12/07" [level=4] [ref=e2136]
+                - generic [ref=e2137]:
+                  - generic [ref=e2138]: Top 10
+                  - strong [ref=e2139]: 02:10:54
+                - generic [ref=e2140]:
+                  - generic [ref=e2141]:
+                    - term [ref=e2142]: Top 100
+                    - definition [ref=e2143]: 02:33:40
+                  - generic [ref=e2144]:
+                    - term [ref=e2145]: Melhores 5%
+                    - definition [ref=e2146]: 02:43:14
+                  - generic [ref=e2147]:
+                    - term [ref=e2148]: Melhores 10%
+                    - definition [ref=e2149]: 02:50:14
+                  - generic [ref=e2150]:
+                    - term [ref=e2151]: Melhores 50%
+                    - definition [ref=e2152]: 03:18:55
+              - article [ref=e2153]:
+                - heading "Maratona Internacional de São Paulo 2026 · 12/04" [level=4] [ref=e2154]
+                - generic [ref=e2155]:
+                  - generic [ref=e2156]: Top 10
+                  - strong [ref=e2157]: 02:17:38
+                - generic [ref=e2158]:
+                  - generic [ref=e2159]:
+                    - term [ref=e2160]: Top 100
+                    - definition [ref=e2161]: 02:46:21
+                  - generic [ref=e2162]:
+                    - term [ref=e2163]: Melhores 5%
+                    - definition [ref=e2164]: 02:57:39
+                  - generic [ref=e2165]:
+                    - term [ref=e2166]: Melhores 10%
+                    - definition [ref=e2167]: 03:09:23
+                  - generic [ref=e2168]:
+                    - term [ref=e2169]: Melhores 50%
+                    - definition [ref=e2170]: 03:46:28
+              - article [ref=e2171]:
+                - heading "Maratona Internacional de Floripa 2026 · 30/08" [level=4] [ref=e2172]
+                - generic [ref=e2173]:
+                  - generic [ref=e2174]: Top 10
+                  - strong [ref=e2175]: 02:23:46
+                - generic [ref=e2176]:
+                  - generic [ref=e2177]:
+                    - term [ref=e2178]: Top 100
+                    - definition [ref=e2179]: 02:47:23
+                  - generic [ref=e2180]:
+                    - term [ref=e2181]: Melhores 5%
+                    - definition [ref=e2182]: 02:53:56
+                  - generic [ref=e2183]:
+                    - term [ref=e2184]: Melhores 10%
+                    - definition [ref=e2185]: 03:03:44
+                  - generic [ref=e2186]:
+                    - term [ref=e2187]: Melhores 50%
+                    - definition [ref=e2188]: 03:36:02
+              - article [ref=e2189]:
+                - heading "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [level=4] [ref=e2190]
+                - generic [ref=e2191]:
+                  - generic [ref=e2192]: Top 10
+                  - strong [ref=e2193]: 02:33:03
+                - generic [ref=e2194]:
+                  - generic [ref=e2195]:
+                    - term [ref=e2196]: Top 100
+                    - definition [ref=e2197]: 02:55:10
+                  - generic [ref=e2198]:
+                    - term [ref=e2199]: Melhores 5%
+                    - definition [ref=e2200]: 02:57:21
+                  - generic [ref=e2201]:
+                    - term [ref=e2202]: Melhores 10%
+                    - definition [ref=e2203]: 03:07:31
+                  - generic [ref=e2204]:
+                    - term [ref=e2205]: Melhores 50%
+                    - definition [ref=e2206]: 03:42:31
+              - article [ref=e2207]:
+                - heading "Maratona Internacional do Paraná 2026 · 28/04" [level=4] [ref=e2208]
+                - generic [ref=e2209]:
+                  - generic [ref=e2210]: Top 10
+                  - strong [ref=e2211]: 02:33:16
+                - generic [ref=e2212]:
+                  - generic [ref=e2213]:
+                    - term [ref=e2214]: Top 100
+                    - definition [ref=e2215]: 02:58:45
+                  - generic [ref=e2216]:
+                    - term [ref=e2217]: Melhores 5%
+                    - definition [ref=e2218]: 03:00:30
+                  - generic [ref=e2219]:
+                    - term [ref=e2220]: Melhores 10%
+                    - definition [ref=e2221]: 03:10:38
+                  - generic [ref=e2222]:
+                    - term [ref=e2223]: Melhores 50%
+                    - definition [ref=e2224]: 03:41:20
+              - article [ref=e2225]:
+                - heading "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [level=4] [ref=e2226]
+                - generic [ref=e2227]:
+                  - generic [ref=e2228]: Top 10
+                  - strong [ref=e2229]: 02:41:57
+                - generic [ref=e2230]:
+                  - generic [ref=e2231]:
+                    - term [ref=e2232]: Top 100
+                    - definition [ref=e2233]: 03:06:17
+                  - generic [ref=e2234]:
+                    - term [ref=e2235]: Melhores 5%
+                    - definition [ref=e2236]: 03:05:56
+                  - generic [ref=e2237]:
+                    - term [ref=e2238]: Melhores 10%
+                    - definition [ref=e2239]: 03:15:08
+                  - generic [ref=e2240]:
+                    - term [ref=e2241]: Melhores 50%
+                    - definition [ref=e2242]: 03:52:34
+              - article [ref=e2243]:
+                - heading "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [level=4] [ref=e2244]
+                - generic [ref=e2245]:
+                  - generic [ref=e2246]: Top 10
+                  - strong [ref=e2247]: 02:37:23
+                - generic [ref=e2248]:
+                  - generic [ref=e2249]:
+                    - term [ref=e2250]: Top 100
+                    - definition [ref=e2251]: 02:59:44
+                  - generic [ref=e2252]:
+                    - term [ref=e2253]: Melhores 5%
+                    - definition [ref=e2254]: 02:59:15
+                  - generic [ref=e2255]:
+                    - term [ref=e2256]: Melhores 10%
+                    - definition [ref=e2257]: 03:08:12
+                  - generic [ref=e2258]:
+                    - term [ref=e2259]: Melhores 50%
+                    - definition [ref=e2260]: 03:39:45
+            - group [ref=e2261]:
+              - generic "Comparar todos os valores na tabela" [ref=e2262] [cursor=pointer]
+            - generic [ref=e2263]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Top 10, Top 100 e grupos percentuais" [ref=e2266] [cursor=pointer]: CSV ↓
+            - group [ref=e2267]:
+              - generic "Ver valores e fonte" [ref=e2268] [cursor=pointer]
+          - paragraph [ref=e2269]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - paragraph [ref=e2270]: Top 10 e Top 100 usam até 10 e 100 menores tempos. Os grupos percentuais usam 5%, 10% e 50% dos concluintes elegíveis, arredondados para cima. Empates na seleção seguem uma ordem fixa; quantidades selecionadas e bases estão na fonte.
+      - generic [ref=e2271]:
+        - generic [ref=e2272]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3131]: / BASE CONGELADA
+        - generic [ref=e2273]: PÁGINA 32 / 43
+    - region [ref=e2274]:
+      - generic [ref=e2275]:
+        - generic [ref=e2276]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2277]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2278]:
+        - generic [ref=e2280]:
+          - generic [ref=e2281]: CAPÍTULO 09 · CONTINUAÇÃO
+          - heading "Pódio parcial das maratonas." [level=2] [ref=e2282]
+          - paragraph [ref=e2283]: 10 provas elegíveis neste congelamento. A seleção pode mudar até o fechamento.
+        - generic [ref=e2284]:
+          - article [ref=e2285]:
+            - heading "Medalhas no estudo" [level=3] [ref=e2286]
+            - paragraph [ref=e2287]: Onze indicadores com o mesmo peso
+            - complementary [ref=e2288]:
+              - strong [ref=e2289]: "9"
+              - heading "Maior número de ouros na seleção" [level=3] [ref=e2290]
+              - paragraph [ref=e2291]: New Balance 42k Porto Alegre · 12/07
+            - region "Tabela de prova" [ref=e2293]:
+              - table [ref=e2294]:
+                - rowgroup [ref=e2295]:
+                  - row [ref=e2296]:
+                    - columnheader "Prova" [ref=e2297]
+                    - columnheader "Ouro" [ref=e2298]
+                    - columnheader "Prata" [ref=e2299]
+                    - columnheader "Bronze" [ref=e2300]
+                - rowgroup [ref=e2301]:
+                  - row [ref=e2302]:
+                    - rowheader "New Balance 42k Porto Alegre · 12/07" [ref=e2303]
+                    - cell "9" [ref=e2304]
+                    - cell "0" [ref=e2305]
+                    - cell "2" [ref=e2306]
+                  - row [ref=e2307]:
+                    - rowheader "Maratona Internacional de Porto Alegre 2026 · 31/05" [ref=e2308]
+                    - cell "1" [ref=e2309]
+                    - cell "9" [ref=e2310]
+                    - cell "1" [ref=e2311]
+                  - row [ref=e2312]:
+                    - rowheader "Maratona Internacional do Rio de Janeiro 2026 · 07/06" [ref=e2313]
+                    - cell "1" [ref=e2314]
+                    - cell "2" [ref=e2315]
+                    - cell "3" [ref=e2316]
+                  - row [ref=e2317]:
+                    - rowheader "Maratona Internacional de Floripa 2026 · 30/08" [ref=e2318]
+                    - cell "0" [ref=e2319]
+                    - cell "0" [ref=e2320]
+                    - cell "5" [ref=e2321]
+                  - row [ref=e2322]:
+                    - rowheader "1ª MARATONA E 17ª MEIA MARATONA INTERNACIONAL DE BELO HORIZONTE · 28/06" [ref=e2323]
+                    - cell "0" [ref=e2324]
+                    - cell "0" [ref=e2325]
+                    - cell "0" [ref=e2326]
+                  - row [ref=e2327]:
+                    - rowheader "MARATONA INTERNACIONAL DE FORTALEZA 2026 · 12/04" [ref=e2328]
+                    - cell "0" [ref=e2329]
+                    - cell "0" [ref=e2330]
+                    - cell "0" [ref=e2331]
+                  - row [ref=e2332]:
+                    - rowheader "MARATONA INTERNACIONAL DE MACEIÓ 2026 · 02/08" [ref=e2333]
+                    - cell "0" [ref=e2334]
+                    - cell "0" [ref=e2335]
+                    - cell "0" [ref=e2336]
+                  - row [ref=e2337]:
+                    - rowheader "Maratona Internacional de São Paulo 2026 · 12/04" [ref=e2338]
+                    - cell "0" [ref=e2339]
+                    - cell "0" [ref=e2340]
+                    - cell "0" [ref=e2341]
+                  - row [ref=e2342]:
+                    - rowheader "Maratona Internacional do Paraná 2026 · 28/04" [ref=e2343]
+                    - cell "0" [ref=e2344]
+                    - cell "0" [ref=e2345]
+                    - cell "0" [ref=e2346]
+                  - row [ref=e2347]:
+                    - rowheader "SP City Marathon 2026 · 26/07" [ref=e2348]
+                    - cell "0" [ref=e2349]
+                    - cell "0" [ref=e2350]
+                    - cell "0" [ref=e2351]
+            - generic [ref=e2352]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Medalhas no estudo" [ref=e2355] [cursor=pointer]: CSV ↓
+            - group [ref=e2356]:
+              - generic "Ver valores e fonte" [ref=e2357] [cursor=pointer]
+          - paragraph [ref=e2358]: As dez maiores por conclusões elegíveis até 16/12. Floripa usa a revisão da RaceTag para volume, composição e tempos. Todas as provas seguem os filtros deste capítulo.
+          - paragraph [ref=e2359]: Ouro, prata e bronze correspondem às posições 1, 2 e 3 em cada indicador. Maiores quantidades sub 4h/3h/2h30 e menores mínimo/média/mediana/Top 10/100/5%/10%/50%. Percentuais não pontuam. Empates no valor exibido compartilham posição e pulam a seguinte; zero significa nenhuma medalha, ?? significa revisão. A retirada provisória de uma prova altera o universo do pódio.
+      - generic [ref=e2360]:
+        - generic [ref=e2361]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3132]: / BASE CONGELADA
+        - generic [ref=e2362]: PÁGINA 33 / 43
+    - region [ref=e2363]:
+      - generic [ref=e2364]:
+        - generic [ref=e2365]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2366]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2367]:
+        - generic [ref=e2369]:
+          - generic [ref=e2370]: CAPÍTULO 10
+          - heading "O preço da categoria geral." [level=2] [ref=e2371]
+          - paragraph [ref=e2372]: Calendário de rua no Brasil · 01/01 a 16/12/2026.
+        - generic [ref=e2373]:
+          - generic [ref=e2374]:
+            - text: EM REVISÃO · USO INTERNO
+            - paragraph [ref=e2375]: Confira as pendências antes de divulgar os números. Estes recortes dependem de aprovação editorial.
+          - generic [ref=e2376]:
+            - generic [ref=e2377]:
+              - generic [ref=e2378]: Média · categoria geral
+              - strong [ref=e2379]: R$ 106,31
+              - generic [ref=e2380]: Menor preço capturado por prova · 396 provas
+            - generic [ref=e2381]:
+              - generic [ref=e2382]: Mediana · categoria geral
+              - strong [ref=e2383]: R$ 95,00
+              - generic [ref=e2384]: Menor preço capturado por prova · 396 provas
+            - generic [ref=e2385]:
+              - generic [ref=e2386]: Categoria geral identificada
+              - strong [ref=e2387]: 5%
+              - generic [ref=e2388]: 396 de 7.985 provas cadastradas
+          - paragraph [ref=e2389]: "Cada prova tem o mesmo peso: seu menor preço acima de R$ 0,01 entre opções explicitamente gerais ou adultas. A classificação exclui descontos, PCD, idosos, kids, restrições não interpretadas, contrapartidas em alimentos e indisponibilidade explícita. É uma amostra conservadora de ofertas capturadas; preços baixos válidos continuam na análise."
+          - generic [ref=e2390]:
+            - article [ref=e2391]:
+              - heading "Preço geral por faixa" [level=3] [ref=e2392]
+              - paragraph [ref=e2393]: Uma referência por prova
+              - 'img "Até R$ 50: 9,3%; Acima de R$ 50 até R$ 100: 52,5%; Acima de R$ 100 até R$ 150: 23,5%; Acima de R$ 150 até R$ 200: 10,9%; Acima de R$ 200: 3,8%" [ref=e2395]'
+              - generic [ref=e2396]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Preço geral por faixa" [ref=e2399] [cursor=pointer]: CSV ↓
+              - group [ref=e2400]:
+                - generic "Ver valores e fonte" [ref=e2401] [cursor=pointer]
+            - article [ref=e2402]:
+              - heading "A amostra identificada" [level=3] [ref=e2403]
+              - paragraph [ref=e2404]: Opções ambíguas permanecem pendentes
+              - generic [ref=e2405]:
+                - 'img "Categoria geral identificada: 5%; Com opções, sem geral analisável: 13,7%; Sem opções capturadas: 81,4%" [ref=e2407]'
+                - list [ref=e2408]:
+                  - listitem [ref=e2409]:
+                    - generic [ref=e2411]: Categoria geral identificada
+                    - strong [ref=e2412]: 5%
+                  - listitem [ref=e2413]:
+                    - generic [ref=e2415]: Com opções, sem geral analisável
+                    - strong [ref=e2416]: 13,7%
+                  - listitem [ref=e2417]:
+                    - generic [ref=e2419]: Sem opções capturadas
+                    - strong [ref=e2420]: 81,4%
+              - generic [ref=e2421]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar A amostra identificada" [ref=e2424] [cursor=pointer]: CSV ↓
+              - group [ref=e2425]:
+                - generic "Ver valores e fonte" [ref=e2426] [cursor=pointer]
+          - paragraph [ref=e2427]: "A referência ainda reúne diferentes distâncias, kits e lotes. Não é o valor de um kit padronizado, nem o ticket médio das vendas. Taxas adicionais não foram somadas; disponibilidade atual não foi confirmada. Coleta: 09/11/2026. O preço resumido anterior fica na página seguinte a estes recortes, para auditoria."
+      - generic [ref=e2428]:
+        - generic [ref=e2429]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3133]: / BASE CONGELADA
+        - generic [ref=e2430]: PÁGINA 34 / 43
+    - region [ref=e2431]:
+      - generic [ref=e2432]:
+        - generic [ref=e2433]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2434]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2435]:
+        - generic [ref=e2437]:
+          - generic [ref=e2438]: CAPÍTULO 10 · CONTINUAÇÃO
+          - heading "Kits e lotes, com bases próprias." [level=2] [ref=e2439]
+          - paragraph [ref=e2440]: Recortes da mesma amostra de categoria geral identificada.
+        - generic [ref=e2441]:
+          - generic [ref=e2442]:
+            - text: EM REVISÃO · USO INTERNO
+            - paragraph [ref=e2443]: Confira as pendências antes de divulgar os números. Estes recortes dependem de aprovação editorial.
+          - generic [ref=e2444]:
+            - article [ref=e2445]:
+              - heading "Preços por rótulo de kit" [level=3] [ref=e2446]
+              - paragraph [ref=e2447]: Menor preço de cada prova dentro do rótulo identificado
+              - 'img "Básico / simples (rótulo): R$ 85,00; Com camiseta explícita: R$ 92,45; Completo / premium (rótulo): R$ 102,50; Kit não identificado: R$ 99,90; Outro kit identificado: R$ 67,45; Sem camiseta explícita: R$ 60,00" [ref=e2449]'
+              - region "Tabela de rótulo capturado" [ref=e2450]:
+                - table [ref=e2451]:
+                  - rowgroup [ref=e2452]:
+                    - row [ref=e2453]:
+                      - columnheader "Rótulo capturado" [ref=e2454]
+                      - columnheader "Mediana" [ref=e2455]
+                      - columnheader "Média" [ref=e2456]
+                      - columnheader "Provas" [ref=e2457]
+                  - rowgroup [ref=e2458]:
+                    - row [ref=e2459]:
+                      - rowheader "Básico / simples (rótulo)" [ref=e2460]
+                      - cell "R$ 85,00" [ref=e2461]
+                      - cell "R$ 89,85" [ref=e2462]
+                      - cell "45" [ref=e2463]
+                    - row [ref=e2464]:
+                      - rowheader "Com camiseta explícita" [ref=e2465]
+                      - cell "R$ 92,45" [ref=e2466]
+                      - cell "R$ 88,52" [ref=e2467]
+                      - cell "16" [ref=e2468]
+                    - row [ref=e2469]:
+                      - rowheader "Completo / premium (rótulo)" [ref=e2470]
+                      - cell "R$ 102,50" [ref=e2471]
+                      - cell "R$ 128,83" [ref=e2472]
+                      - cell "52" [ref=e2473]
+                    - row [ref=e2474]:
+                      - rowheader "Kit não identificado" [ref=e2475]
+                      - cell "R$ 99,90" [ref=e2476]
+                      - cell "R$ 113,73" [ref=e2477]
+                      - cell "318" [ref=e2478]
+                    - row [ref=e2479]:
+                      - rowheader "Outro kit identificado" [ref=e2480]
+                      - cell "R$ 67,45" [ref=e2481]
+                      - cell "R$ 68,47" [ref=e2482]
+                      - cell "8" [ref=e2483]
+                    - row [ref=e2484]:
+                      - rowheader "Sem camiseta explícita" [ref=e2485]
+                      - cell "R$ 60,00" [ref=e2486]
+                      - cell "R$ 74,25" [ref=e2487]
+                      - cell "31" [ref=e2488]
+              - generic [ref=e2489]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Preços por rótulo de kit" [ref=e2492] [cursor=pointer]: CSV ↓
+              - group [ref=e2493]:
+                - generic "Ver valores e fonte" [ref=e2494] [cursor=pointer]
+            - article [ref=e2495]:
+              - heading "Preços por lote capturado" [level=3] [ref=e2496]
+              - paragraph [ref=e2497]: Menor preço de cada prova dentro do rótulo identificado
+              - 'img "1º lote: R$ 79,90; 2º lote: R$ 90,00; 3º lote: R$ 97,00; Lote não informado: R$ 99,90; Lote promocional: R$ 80,00; Lote único: R$ 65,00; Outro lote identificado: R$ 120,00" [ref=e2499]'
+              - region "Tabela de rótulo capturado" [ref=e2500]:
+                - table [ref=e2501]:
+                  - rowgroup [ref=e2502]:
+                    - row [ref=e2503]:
+                      - columnheader "Rótulo capturado" [ref=e2504]
+                      - columnheader "Mediana" [ref=e2505]
+                      - columnheader "Média" [ref=e2506]
+                      - columnheader "Provas" [ref=e2507]
+                  - rowgroup [ref=e2508]:
+                    - row [ref=e2509]:
+                      - rowheader "1º lote" [ref=e2510]
+                      - cell "R$ 79,90" [ref=e2511]
+                      - cell "R$ 83,28" [ref=e2512]
+                      - cell "44" [ref=e2513]
+                    - row [ref=e2514]:
+                      - rowheader "2º lote" [ref=e2515]
+                      - cell "R$ 90,00" [ref=e2516]
+                      - cell "R$ 101,12" [ref=e2517]
+                      - cell "34" [ref=e2518]
+                    - row [ref=e2519]:
+                      - rowheader "3º lote" [ref=e2520]
+                      - cell "R$ 97,00" [ref=e2521]
+                      - cell "R$ 105,57" [ref=e2522]
+                      - cell "20" [ref=e2523]
+                    - row [ref=e2524]:
+                      - rowheader "Lote não informado" [ref=e2525]
+                      - cell "R$ 99,90" [ref=e2526]
+                      - cell "R$ 109,76" [ref=e2527]
+                      - cell "325" [ref=e2528]
+                    - row [ref=e2529]:
+                      - rowheader "Lote promocional" [ref=e2530]
+                      - cell "R$ 80,00" [ref=e2531]
+                      - cell "R$ 80,00" [ref=e2532]
+                      - cell "1" [ref=e2533]
+                    - row [ref=e2534]:
+                      - rowheader "Lote único" [ref=e2535]
+                      - cell "R$ 65,00" [ref=e2536]
+                      - cell "R$ 65,00" [ref=e2537]
+                      - cell "2" [ref=e2538]
+                    - row [ref=e2539]:
+                      - rowheader "Outro lote identificado" [ref=e2540]
+                      - cell "R$ 120,00" [ref=e2541]
+                      - cell "R$ 141,10" [ref=e2542]
+                      - cell "11" [ref=e2543]
+              - generic [ref=e2544]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Preços por lote capturado" [ref=e2547] [cursor=pointer]: CSV ↓
+              - group [ref=e2548]:
+                - generic "Ver valores e fonte" [ref=e2549] [cursor=pointer]
+          - paragraph [ref=e2550]: "Uma prova pode oferecer mais de um kit ou lote e aparecer em várias linhas: os recortes não devem ser somados. Cada linha usa seu próprio conjunto de provas e seu menor preço dentro daquele rótulo. As diferenças entre lotes não medem reajuste, porque as amostras podem ser diferentes."
+          - paragraph [ref=e2551]: “Básico”, “completo” e “premium” são rótulos, sem garantia de conteúdo equivalente. Camiseta e só chip exigem indicação explícita. Ausências ficam como “Kit não identificado” ou “Lote não informado”; não são tratadas como kit completo ou primeiro lote. As regras e as opções classificadas estão congeladas no notebook.
+      - generic [ref=e2552]:
+        - generic [ref=e2553]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3134]: / BASE CONGELADA
+        - generic [ref=e2554]: PÁGINA 35 / 43
+    - region [ref=e2555]:
+      - generic [ref=e2556]:
+        - generic [ref=e2557]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2558]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2559]:
+        - generic [ref=e2561]:
+          - generic [ref=e2562]: CAPÍTULO 10
+          - heading "Preços de entrada no cadastro." [level=2] [ref=e2563]
+          - paragraph [ref=e2564]: Preço resumido das provas de rua do Brasil, ainda sem separar categorias, kits e lotes · calendário de 01/01 a 16/12/2026.
+        - generic [ref=e2565]:
+          - generic [ref=e2566]:
+            - text: EM REVISÃO · USO INTERNO
+            - paragraph [ref=e2567]: Confira as pendências antes de divulgar os números. Estes recortes dependem de aprovação editorial.
+          - generic [ref=e2568]:
+            - generic [ref=e2569]:
+              - generic [ref=e2570]: Mediana de entrada
+              - strong [ref=e2571]: R$ 60,00
+              - generic [ref=e2572]: 1.420 provas com valor acima de R$ 0,01
+            - generic [ref=e2573]:
+              - generic [ref=e2574]: Média de entrada
+              - strong [ref=e2575]: R$ 74,77
+              - generic [ref=e2576]: 1.420 provas com valor acima de R$ 0,01
+            - generic [ref=e2577]:
+              - generic [ref=e2578]: Com valor informado
+              - strong [ref=e2579]: 17,8%
+              - generic [ref=e2580]: 1.422 de 7.985 · 6.563 sem valor
+          - paragraph [ref=e2581]: Cada prova tem o mesmo peso. A mediana reduz a influência de preços extremos, mas não elimina descontos ou diferenças de kit e lote. Estes valores não estimam o ticket médio de vendas nem o preço da categoria geral adulta.
+          - generic [ref=e2582]:
+            - article [ref=e2583]:
+              - heading "Preços de entrada por faixa" [level=3] [ref=e2584]
+              - paragraph [ref=e2585]: Percentual das 1.420 provas com valor acima de R$ 0,01
+              - 'img "Até R$ 50: 37,3%; Acima de R$ 50 até R$ 100: 46,3%; Acima de R$ 100 até R$ 150: 11,7%; Acima de R$ 150 até R$ 200: 2,5%; Acima de R$ 200: 2,2%" [ref=e2587]'
+              - generic [ref=e2588]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar Preços de entrada por faixa" [ref=e2591] [cursor=pointer]: CSV ↓
+              - group [ref=e2592]:
+                - generic "Ver valores e fonte" [ref=e2593] [cursor=pointer]
+            - article [ref=e2594]:
+              - heading "O quanto conhecemos dos preços" [level=3] [ref=e2595]
+              - paragraph [ref=e2596]: Cobertura do calendário cadastrado, incluindo valores simbólicos
+              - generic [ref=e2597]:
+                - 'img "Com valor informado: 17,8%; Sem valor informado: 82,2%" [ref=e2599]'
+                - list [ref=e2600]:
+                  - listitem [ref=e2601]:
+                    - generic [ref=e2603]: Com valor informado
+                    - strong [ref=e2604]: 17,8%
+                  - listitem [ref=e2605]:
+                    - generic [ref=e2607]: Sem valor informado
+                    - strong [ref=e2608]: 82,2%
+              - generic [ref=e2609]:
+                - text: Anual em revisão · até 16/12
+                - button "Exportar O quanto conhecemos dos preços" [ref=e2612] [cursor=pointer]: CSV ↓
+              - group [ref=e2613]:
+                - generic "Ver valores e fonte" [ref=e2614] [cursor=pointer]
+          - paragraph [ref=e2615]: "Fora da média, mediana e faixas: 2 valores de R$ 0,01; 0 zeros; 0 valores negativos. Ausências não viram zero. Não identifica automaticamente PCD ou gratuidade; categorias especiais exigem revisão da fonte."
+          - paragraph [ref=e2616]: Análise preliminar do preço resumido no cadastro, descrito como menor valor positivo publicado. Excluir R$ 0,01 não exclui outros preços PCD, de idosos, kids, com meia-entrada ou cupons. Kits só com chip, kits completos, distâncias e lotes também podem ter preços diferentes; essas opções ainda precisam ser classificadas. Taxas adicionais não foram somadas. 243 preços resumidos diferem do menor positivo nas opções capturadas e ficaram registrados para revisão no notebook.
+          - paragraph [ref=e2617]: Coleta própria em 09/11/2026. Cadastro não confirma realização; a amostra com preço pode diferir das provas sem informação. A fonte de preços é independente dos resultados e comparativos até 16/12/2026.
+      - generic [ref=e2618]:
+        - generic [ref=e2619]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3135]: / BASE CONGELADA
+        - generic [ref=e2620]: PÁGINA 36 / 43
+    - region [ref=e2621]:
+      - generic [ref=e2622]:
+        - generic [ref=e2623]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2624]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2625]:
+        - generic [ref=e2626]:
+          - generic [ref=e2627]:
+            - generic [ref=e2628]: CAPÍTULO 11
+            - 'heading "42 km: distribuição em revisão." [level=2] [ref=e2629]'
+            - paragraph [ref=e2630]: Validar distância efetiva e modalidade antes de liberar.
+          - group "Gênero no ritmo" [ref=e2631]:
+            - button "Todos" [pressed] [ref=e2632] [cursor=pointer]
+            - button "Feminino" [ref=e2633] [cursor=pointer]
+            - button "Masculino" [ref=e2634] [cursor=pointer]
+        - generic [ref=e2635]:
+          - generic [ref=e2636]:
+            - text: EM REVISÃO · USO INTERNO
+            - paragraph [ref=e2637]: Confira as pendências antes de divulgar os números. Estes recortes dependem de aprovação editorial.
+          - article [ref=e2638]:
+            - heading "Ritmo nacional dos 42 km" [level=3] [ref=e2639]
+            - paragraph [ref=e2640]: Fonte congelada; classificação de distâncias pendente
+            - 'img "Até 3:00: 4,55%; 3:00–3:30: 12,25%; 3:30–4:00: 25,92%; 4:00–4:30: 24,34%; 4:30+: 32,94%" [ref=e2642]'
+            - generic [ref=e2643]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Ritmo nacional dos 42 km" [ref=e2646] [cursor=pointer]: CSV ↓
+            - group [ref=e2647]:
+              - generic "Ver valores e fonte" [ref=e2648] [cursor=pointer]
+      - generic [ref=e2649]:
+        - generic [ref=e2650]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3136]: / BASE CONGELADA
+        - generic [ref=e2651]: PÁGINA 37 / 43
+    - region [ref=e2652]:
+      - generic [ref=e2653]:
+        - generic [ref=e2654]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2655]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2656]:
+        - generic [ref=e2658]:
+          - generic [ref=e2659]: CAPÍTULO 12
+          - heading "Faixas CNA em revisão." [level=2] [ref=e2660]
+          - paragraph [ref=e2661]: Conferir flags PCD e população elegível.
+        - generic [ref=e2662]:
+          - generic [ref=e2663]:
+            - text: EM REVISÃO · USO INTERNO
+            - paragraph [ref=e2664]: Confira as pendências antes de divulgar os números. Estes recortes dependem de aprovação editorial.
+          - generic [ref=e2665]:
+            - article [ref=e2666]:
+              - heading "5 km" [level=3] [ref=e2667]
+              - paragraph [ref=e2668]: Valores congelados ainda não liberados
+              - 'img "Branca: 71,6%; Laranja: 11,17%; Amarela: 5,87%; Azul: 6,35%; Vermelha: 2,72%; Marrom: 2%; Preta: 0,26%; Mestre: 0,04%" [ref=e2670]'
+              - generic [ref=e2671]:
+                - generic [ref=e2672]: Anual em revisão · até 16/12
+                - button "Exportar 5 km" [ref=e2674] [cursor=pointer]: CSV ↓
+              - group [ref=e2675]:
+                - generic "Ver valores e fonte" [ref=e2676] [cursor=pointer]
+            - article [ref=e2677]:
+              - heading "10 km" [level=3] [ref=e2678]
+              - paragraph [ref=e2679]: Valores congelados ainda não liberados
+              - 'img "Branca: 51,23%; Laranja: 17%; Amarela: 13,97%; Azul: 9,73%; Vermelha: 3,56%; Marrom: 1,65%; Preta: 2,24%; Mestre: 0,62%" [ref=e2681]'
+              - generic [ref=e2682]:
+                - generic [ref=e2683]: Anual em revisão · até 16/12
+                - button "Exportar 10 km" [ref=e2685] [cursor=pointer]: CSV ↓
+              - group [ref=e2686]:
+                - generic "Ver valores e fonte" [ref=e2687] [cursor=pointer]
+            - article [ref=e2688]:
+              - heading "21 km" [level=3] [ref=e2689]
+              - paragraph [ref=e2690]: Valores congelados ainda não liberados
+              - 'img "Branca: 55,99%; Laranja: 19,12%; Amarela: 7,3%; Azul: 6,07%; Vermelha: 7,36%; Marrom: 2,08%; Preta: 1,13%; Mestre: 0,94%" [ref=e2692]'
+              - generic [ref=e2693]:
+                - generic [ref=e2694]: Anual em revisão · até 16/12
+                - button "Exportar 21 km" [ref=e2696] [cursor=pointer]: CSV ↓
+              - group [ref=e2697]:
+                - generic "Ver valores e fonte" [ref=e2698] [cursor=pointer]
+            - article [ref=e2699]:
+              - heading "42 km" [level=3] [ref=e2700]
+              - paragraph [ref=e2701]: Valores congelados ainda não liberados
+              - 'img "Branca: 57,8%; Laranja: 14,98%; Amarela: 10,65%; Azul: 8,01%; Vermelha: 4,09%; Marrom: 2,84%; Preta: 0,71%; Mestre: 0,92%" [ref=e2703]'
+              - generic [ref=e2704]:
+                - generic [ref=e2705]: Anual em revisão · até 16/12
+                - button "Exportar 42 km" [ref=e2707] [cursor=pointer]: CSV ↓
+              - group [ref=e2708]:
+                - generic "Ver valores e fonte" [ref=e2709] [cursor=pointer]
+      - generic [ref=e2710]:
+        - generic [ref=e2711]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3137]: / BASE CONGELADA
+        - generic [ref=e2712]: PÁGINA 38 / 43
+    - region [ref=e2713]:
+      - generic [ref=e2714]:
+        - generic [ref=e2715]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2716]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2717]:
+        - generic [ref=e2719]:
+          - generic [ref=e2720]: CAPÍTULO 10
+          - 'heading "42 km: o que precisa de revisão." [level=2] [ref=e2721]'
+          - paragraph [ref=e2722]: 16 eventos com resultados marcados como 42 km, sem percurso de rua correspondente no cadastro · até 16/12/2026.
+        - generic [ref=e2723]:
+          - generic [ref=e2724]:
+            - text: EM REVISÃO · USO INTERNO
+            - paragraph [ref=e2725]: Confira as pendências antes de divulgar os números. Estes recortes dependem de aprovação editorial.
+          - generic [ref=e2726]:
+            - generic [ref=e2727]:
+              - generic [ref=e2728]: Importação divergente
+              - strong [ref=e2729]: "1"
+              - generic [ref=e2730]: Provas nesta lista de revisão
+            - generic [ref=e2731]:
+              - generic [ref=e2732]: 42 km confirmados na fonte
+              - strong [ref=e2733]: "6"
+              - generic [ref=e2734]: Provas nesta lista de revisão
+            - generic [ref=e2735]:
+              - generic [ref=e2736]: Tipo de prova divergente
+              - strong [ref=e2737]: "6"
+              - generic [ref=e2738]: Provas nesta lista de revisão
+            - generic [ref=e2739]:
+              - generic [ref=e2740]: Vínculo ou modalidade a revisar
+              - strong [ref=e2741]: "3"
+              - generic [ref=e2742]: Provas nesta lista de revisão
+          - paragraph [ref=e2743]: Confirmar 42 km na fonte não confirma terreno de rua, homologação, conclusão individual ou coleta completa. A regra anterior também admitiu revezamentos e provas de outro esporte; as quantidades abaixo são linhas para auditoria, não novos concluintes de maratona.
+          - article [ref=e2744]:
+            - heading "Revisão por prova" [level=3] [ref=e2745]
+            - paragraph [ref=e2746]: Abra a evidência para conferir a fonte e o próximo passo. Os CSVs também registram essas decisões.
+            - generic [ref=e2747]:
+              - article [ref=e2748]:
+                - generic [ref=e2749]: Importação divergente
+                - heading "5KM Maratona Internacional de Foz do Iguaçu 5KM" [level=4] [ref=e2750]
+                - paragraph [ref=e2751]: "27/09/2026 · FOZ DO IGUAÇU/PR · #48640"
+                - generic [ref=e2752]:
+                  - strong [ref=e2753]: "268"
+                  - generic [ref=e2754]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2755]: 1.233 linhas brutas
+                - group [ref=e2756]:
+                  - generic "Ver evidência e ação" [ref=e2757] [cursor=pointer]
+              - article [ref=e2758]:
+                - generic [ref=e2759]: Tipo de prova divergente
+                - heading "UCC RIDE MTB - 5ª ETAPA - COPA OESTE MTB 2026" [level=4] [ref=e2760]
+                - paragraph [ref=e2761]: "17/05/2026 · Caçador/SC · #42782"
+                - generic [ref=e2762]:
+                  - strong [ref=e2763]: "184"
+                  - generic [ref=e2764]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2765]: 210 linhas brutas
+                - group [ref=e2766]:
+                  - generic "Ver evidência e ação" [ref=e2767] [cursor=pointer]
+              - article [ref=e2768]:
+                - generic [ref=e2769]: Tipo de prova divergente
+                - heading "TRUN - ETAPA PIPA 2026" [level=4] [ref=e2770]
+                - paragraph [ref=e2771]: "14/03/2026 · Tibau do Sul/RN · #39970"
+                - generic [ref=e2772]:
+                  - strong [ref=e2773]: "14"
+                  - generic [ref=e2774]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2775]: 14 linhas brutas
+                - group [ref=e2776]:
+                  - generic "Ver evidência e ação" [ref=e2777] [cursor=pointer]
+              - article [ref=e2778]:
+                - generic [ref=e2779]: Tipo de prova divergente
+                - heading "CORRIDA SANTA" [level=4] [ref=e2780]
+                - paragraph [ref=e2781]: "04/04/2026 · Mucugê/BA · #40447"
+                - generic [ref=e2782]:
+                  - strong [ref=e2783]: "15"
+                  - generic [ref=e2784]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2785]: 19 linhas brutas
+                - group [ref=e2786]:
+                  - generic "Ver evidência e ação" [ref=e2787] [cursor=pointer]
+              - article [ref=e2788]:
+                - generic [ref=e2789]: Tipo de prova divergente
+                - heading "28 PRAIAS COSTA NORTE" [level=4] [ref=e2790]
+                - paragraph [ref=e2791]: "25/04/2026 · Ubatuba/SP · #41082"
+                - generic [ref=e2792]:
+                  - strong [ref=e2793]: "225"
+                  - generic [ref=e2794]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2795]: 225 linhas brutas
+                - group [ref=e2796]:
+                  - generic "Ver evidência e ação" [ref=e2797] [cursor=pointer]
+              - article [ref=e2798]:
+                - generic [ref=e2799]: Tipo de prova divergente
+                - heading "BRT - Boqueirão Trail Run 2026 - Tapira/MG" [level=4] [ref=e2800]
+                - paragraph [ref=e2801]: "12/09/2026 · Tapira/MG · #47613"
+                - generic [ref=e2802]:
+                  - strong [ref=e2803]: "8"
+                  - generic [ref=e2804]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2805]: 8 linhas brutas
+                - group [ref=e2806]:
+                  - generic "Ver evidência e ação" [ref=e2807] [cursor=pointer]
+              - article [ref=e2808]:
+                - generic [ref=e2809]: Tipo de prova divergente
+                - heading "Rocky Mountain Games 2026 - 2ª Etapa" [level=4] [ref=e2810]
+                - paragraph [ref=e2811]: "19/09/2026 · Sao Paulo/SP · #48354"
+                - generic [ref=e2812]:
+                  - strong [ref=e2813]: "36"
+                  - generic [ref=e2814]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2815]: 36 linhas brutas
+                - group [ref=e2816]:
+                  - generic "Ver evidência e ação" [ref=e2817] [cursor=pointer]
+              - article [ref=e2818]:
+                - generic [ref=e2819]: 42 km confirmados na fonte
+                - heading "5D ULTRAMARATHON 2026" [level=4] [ref=e2820]
+                - paragraph [ref=e2821]: "01/05/2026 · Valença/RJ · #34839"
+                - generic [ref=e2822]:
+                  - strong [ref=e2823]: "15"
+                  - generic [ref=e2824]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2825]: 15 linhas brutas
+                - group [ref=e2826]:
+                  - generic "Ver evidência e ação" [ref=e2827] [cursor=pointer]
+              - article [ref=e2828]:
+                - generic [ref=e2829]: 42 km confirmados na fonte
+                - heading "4ª MARATONA INTERNACIONAL FMO" [level=4] [ref=e2830]
+                - paragraph [ref=e2831]: "17/05/2026 · Olinda/PE · #40980"
+                - generic [ref=e2832]:
+                  - strong [ref=e2833]: "76"
+                  - generic [ref=e2834]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2835]: 76 linhas brutas
+                - group [ref=e2836]:
+                  - generic "Ver evidência e ação" [ref=e2837] [cursor=pointer]
+              - article [ref=e2838]:
+                - generic [ref=e2839]: 42 km confirmados na fonte
+                - heading "MARATONA DE SANTO ANTÔNIO" [level=4] [ref=e2840]
+                - paragraph [ref=e2841]: "14/06/2026 · Belterra/PA · #44586"
+                - generic [ref=e2842]:
+                  - strong [ref=e2843]: "16"
+                  - generic [ref=e2844]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2845]: 18 linhas brutas
+                - group [ref=e2846]:
+                  - generic "Ver evidência e ação" [ref=e2847] [cursor=pointer]
+              - article [ref=e2848]:
+                - generic [ref=e2849]: 42 km confirmados na fonte
+                - heading "28ª MARATONA INTERNACIONAL DE BLUMENAU - 2026" [level=4] [ref=e2850]
+                - paragraph [ref=e2851]: "05/07/2026 · Blumenau/SC · #37868"
+                - generic [ref=e2852]:
+                  - strong [ref=e2853]: "214"
+                  - generic [ref=e2854]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2855]: 214 linhas brutas
+                - group [ref=e2856]:
+                  - generic "Ver evidência e ação" [ref=e2857] [cursor=pointer]
+              - article [ref=e2858]:
+                - generic [ref=e2859]: 42 km confirmados na fonte
+                - heading "MARATONA E MEIA DA CHAPADA DOS VEADEIROS CAIXA" [level=4] [ref=e2860]
+                - paragraph [ref=e2861]: "01/08/2026 · Alto Paraíso de Goiás/GO · #45804"
+                - generic [ref=e2862]:
+                  - strong [ref=e2863]: "33"
+                  - generic [ref=e2864]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2865]: 43 linhas brutas
+                - group [ref=e2866]:
+                  - generic "Ver evidência e ação" [ref=e2867] [cursor=pointer]
+              - article [ref=e2868]:
+                - generic [ref=e2869]: 42 km confirmados na fonte
+                - heading "TAUBATÉ MARATHON" [level=4] [ref=e2870]
+                - paragraph [ref=e2871]: "23/08/2026 · TAUBATÉ/SP · #46817"
+                - generic [ref=e2872]:
+                  - strong [ref=e2873]: "264"
+                  - generic [ref=e2874]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2875]: 264 linhas brutas
+                - group [ref=e2876]:
+                  - generic "Ver evidência e ação" [ref=e2877] [cursor=pointer]
+              - article [ref=e2878]:
+                - generic [ref=e2879]: Vínculo ou modalidade a revisar
+                - heading "MARATONA SENTA A PÚA" [level=4] [ref=e2880]
+                - paragraph [ref=e2881]: "17/05/2026 · Chapada dos Guimarães/MT · #38070"
+                - generic [ref=e2882]:
+                  - strong [ref=e2883]: "37"
+                  - generic [ref=e2884]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2885]: 37 linhas brutas
+                - group [ref=e2886]:
+                  - generic "Ver evidência e ação" [ref=e2887] [cursor=pointer]
+              - article [ref=e2888]:
+                - generic [ref=e2889]: Vínculo ou modalidade a revisar
+                - heading "GUARULHOS ULTRAMARATHON" [level=4] [ref=e2890]
+                - paragraph [ref=e2891]: "28/06/2026 · GUARULHOS/SP · #44199"
+                - generic [ref=e2892]:
+                  - strong [ref=e2893]: "21"
+                  - generic [ref=e2894]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2895]: 27 linhas brutas
+                - group [ref=e2896]:
+                  - generic "Ver evidência e ação" [ref=e2897] [cursor=pointer]
+              - article [ref=e2898]:
+                - generic [ref=e2899]: Vínculo ou modalidade a revisar
+                - heading "13º ULTRADESAFIO SANA - MACAÉRJ 2026." [level=4] [ref=e2900]
+                - paragraph [ref=e2901]: "05/09/2026 · Macaé/RJ · #34834"
+                - generic [ref=e2902]:
+                  - strong [ref=e2903]: "30"
+                  - generic [ref=e2904]:
+                    - text: Linhas pela regra atual
+                    - generic [ref=e2905]: 30 linhas brutas
+                - group [ref=e2906]:
+                  - generic "Ver evidência e ação" [ref=e2907] [cursor=pointer]
+            - generic [ref=e2908]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Revisão por prova" [ref=e2911] [cursor=pointer]: CSV ↓
+            - group [ref=e2912]:
+              - generic "Ver valores e fonte" [ref=e2913] [cursor=pointer]
+          - paragraph [ref=e2914]: Revisão de 06/10/2026. Auditoria congelada 212; decisões e fontes no congelamento 213, célula 405. Nenhum cadastro ou resultado operacional foi alterado. Os indicadores de participação e desempenho apresentados nas páginas anteriores conservam suas fontes e valores.
+      - generic [ref=e2915]:
+        - generic [ref=e2916]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3138]: / BASE CONGELADA
+        - generic [ref=e2917]: PÁGINA 39 / 43
+    - region [ref=e2918]:
+      - generic [ref=e2919]:
+        - generic [ref=e2920]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2921]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2922]:
+        - generic [ref=e2924]:
+          - generic [ref=e2925]: CAPÍTULO 13
+          - heading "Além da linha de chegada." [level=2] [ref=e2926]
+          - paragraph [ref=e2927]: Indicadores dos usuários Road Runners.
+        - generic [ref=e2928]:
+          - paragraph [ref=e2929]: "Base: 56.451 contas cadastradas até 30/09/2026. Cada conta é contada uma vez. Equipe, conexão e atributos Strava são os dados atuais dessas contas, observados na coleta de 09/11/2026; não são uma cópia do perfil na data de corte. Não interpretar as diferenças entre edições como crescimento."
+          - generic [ref=e2930]:
+            - generic [ref=e2931]:
+              - generic [ref=e2932]: Associaram resultados
+              - strong [ref=e2933]: 29%
+              - paragraph [ref=e2934]: Uso da plataforma como histórico de participações.
+              - generic [ref=e2935]: 16.358 / 56.451 Base própria descrita na nota e SQL congelado
+            - generic [ref=e2936]:
+              - generic [ref=e2937]: Incluíram provas ao calendário
+              - strong [ref=e2938]: 20,9%
+              - paragraph [ref=e2939]: Planejamento das próximas provas.
+              - generic [ref=e2940]: 11.771 / 56.451 Base própria descrita na nota e SQL congelado
+            - generic [ref=e2941]:
+              - generic [ref=e2942]: Com equipe/assessoria
+              - strong [ref=e2943]: 12,2%
+              - paragraph [ref=e2944]: Vínculo informado com grupos de corrida.
+              - generic [ref=e2945]: 6.866 / 56.451 Base própria descrita na nota e SQL congelado
+            - generic [ref=e2946]:
+              - generic [ref=e2947]: Desafios virtuais
+              - strong [ref=e2948]: 5,7%
+              - paragraph [ref=e2949]: Inscrições confirmadas nos desafios da plataforma.
+              - generic [ref=e2950]: 3.243 / 56.451 Base própria descrita na nota e SQL congelado
+            - generic [ref=e2951]:
+              - generic [ref=e2952]: Vincularam ao Strava
+              - strong [ref=e2953]: 11,4%
+              - paragraph [ref=e2954]: Conexão para acompanhar as atividades.
+              - generic [ref=e2955]: 6.441 / 56.451 Base própria descrita na nota e SQL congelado
+            - generic [ref=e2956]:
+              - generic [ref=e2957]: Strava Premium
+              - strong [ref=e2958]: 44,2%
+              - paragraph [ref=e2959]: Assinatura informada entre usuários da amostra.
+              - generic [ref=e2960]: 2.303 / 5.216 Base própria descrita na nota e SQL congelado
+            - generic [ref=e2961]:
+              - generic [ref=e2962]: Seguidores no Strava
+              - strong [ref=e2963]: "135"
+              - paragraph [ref=e2964]: Seguidores informados pelo Strava.
+              - generic [ref=e2965]: "Base: 6.387 Base própria descrita na nota e SQL congelado"
+            - generic [ref=e2966]:
+              - generic [ref=e2967]: Peso médio
+              - strong [ref=e2968]: 75,1 kg
+              - paragraph [ref=e2969]: Média dos registros considerados no estudo.
+              - generic [ref=e2970]: "Base: 4.430 Base própria descrita na nota e SQL congelado"
+            - generic [ref=e2971]:
+              - generic [ref=e2972]: Pares tênis ativos
+              - strong [ref=e2973]: 2,5 pares
+              - paragraph [ref=e2974]: Quantidade de pares em uso por usuário.
+              - generic [ref=e2975]: "Base: 6.387 Base própria descrita na nota e SQL congelado"
+            - generic [ref=e2976]:
+              - generic [ref=e2977]: Rodagem por par
+              - strong [ref=e2978]: 428 km
+              - paragraph [ref=e2979]: Quilometragem registrada nos calçados.
+              - generic [ref=e2980]: "Base: 16.103 Base própria descrita na nota e SQL congelado"
+          - paragraph [ref=e2981]: "O sinal “+” do PDF significa “mais de esse percentual”, conforme confirmado pelo responsável. O recálculo mostra percentuais medidos, sem o sinal. Premium considera apenas perfis vinculados com assinatura informada; as médias usam informações disponíveis. Ausência não vira zero. Peso: intervalo de20 a300 kg, inclusivo, confirmado pelo responsável. Informações atuais das contas elegíveis, renovadas no congelamento 335; valores fora do intervalo excluídos. Alternativas e bases permanecem no notebook."
+          - article [ref=e2982]:
+            - heading "Bases e fontes dos indicadores" [level=3] [ref=e2983]
+            - paragraph [ref=e2984]: Percentuais e médias usam as bases identificadas em cada linha
+            - generic [ref=e2985]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar Bases e fontes dos indicadores" [ref=e2988] [cursor=pointer]: CSV ↓
+            - group [ref=e2989]:
+              - generic "Ver valores e fonte" [ref=e2990] [cursor=pointer]
+      - generic [ref=e2991]:
+        - generic [ref=e2992]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3139]: / BASE CONGELADA
+        - generic [ref=e2993]: PÁGINA 40 / 43
+    - region [ref=e2994]:
+      - generic [ref=e2995]:
+        - generic [ref=e2996]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e2997]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e2998]:
+        - generic [ref=e3000]:
+          - generic [ref=e3001]: CAPÍTULO 13 · CONTINUAÇÃO
+          - heading "O que fazemos além de correr." [level=2] [ref=e3002]
+          - paragraph [ref=e3003]: Atividades da plataforma em 2026, de 01/01 a 16/12.
+        - generic [ref=e3004]:
+          - article [ref=e3005]:
+            - heading "O que fazemos além de correr" [level=3] [ref=e3006]
+            - paragraph [ref=e3007]: Percentual de todas as atividades registradas · 311.972 atividades na base
+            - 'img "Fortalecimento: 11,62%; Caminhada: 8,28%; Treino livre: 5,64%; Pedal: 5,11%; Natação: 1,51%; Yoga: 0,38%; Rolo: 0,21%; Trilha: 0,17%; Elíptico: 0,2%; Crossfit: 0,15%; Stepper: 0,12%" [ref=e3009]'
+            - generic [ref=e3010]:
+              - text: Anual em revisão · até 16/12
+              - button "Exportar O que fazemos além de correr" [ref=e3013] [cursor=pointer]: CSV ↓
+            - group [ref=e3014]:
+              - generic "Ver valores e fonte" [ref=e3015] [cursor=pointer]
+          - paragraph [ref=e3016]: A base inclui corrida e todos os tipos de atividade. O gráfico mostra os onze tipos destacados no PDF, sem ajustar seus percentuais para somar 100%. São atividades importadas da plataforma, não atletas únicos nem participações em provas.
+          - paragraph [ref=e3017]: Atividades sinalizadas como excluídas pelo Strava ficam fora do recálculo. Período, coleta e exclusões estão em “Ver valores e fonte”. O volume parcial de 2026 não deve ser comparado diretamente com o ano inteiro de 2025.
+      - generic [ref=e3018]:
+        - generic [ref=e3019]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3140]: / BASE CONGELADA
+        - generic [ref=e3020]: PÁGINA 41 / 43
+    - region [ref=e3021]:
+      - generic [ref=e3022]:
+        - generic [ref=e3023]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e3024]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e3025]:
+        - generic [ref=e3027]:
+          - generic [ref=e3028]: CAPÍTULO 14
+          - heading "O que falta para o fechamento." [level=2] [ref=e3029]
+          - paragraph [ref=e3030]: "Base disponível até 16/12/2026. Corte-alvo: 31/12/2026. Não é uma edição anual concluída."
+        - paragraph [ref=e3032]: Os dados e o plano de revisão vêm do notebook. O fechamento depende da carga de dezembro e da aprovação editorial.
+      - generic [ref=e3033]:
+        - generic [ref=e3034]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3141]: / BASE CONGELADA
+        - generic [ref=e3035]: PÁGINA 42 / 43
+    - generic [ref=e3036]:
+      - generic [ref=e3037]:
+        - generic [ref=e3038]: O BRASIL QUE CORRE PROVAS
+        - generic [ref=e3039]: 2026 · ANUAL EM PREPARAÇÃO
+      - generic [ref=e3040]:
+        - generic [ref=e3041]:
+          - generic [ref=e3042]: SOBRE O RASCUNHO ANUAL
+          - heading "Fontes e critérios" [level=2] [ref=e3043]
+        - generic [ref=e3044]:
+          - heading "Período e unidade de contagem" [level=3] [ref=e3045]
+          - paragraph [ref=e3046]: Consideramos eventos ativos no Brasil de 01/01 a 16/12/2026 pela data final da prova. As cópias confirmadas contam uma única vez. O comparativo usa o mesmo intervalo de 2025. A última prova com conclusões registradas em 2026 é de 13/12/2026.
+          - paragraph [ref=e3047]: Uma participação corresponde a uma conclusão homologada com status 0. Uma pessoa pode ter participado de mais de uma prova. O total inclui todas as modalidades e idades. As distâncias e o ritmo usam as provas de rua.
+          - heading "Como interpretar os recortes" [level=3] [ref=e3048]
+          - paragraph [ref=e3049]: Idades e gerações usam 31 de dezembro como referência. Participações sem faixa classificável permanecem no denominador. Nas estações, agrupamos os meses até o corte do calendário.
+          - paragraph [ref=e3050]: As contas e atividades da plataforma são outra população. O perfil usa informações disponíveis na coleta, com a base indicada por métrica.
+          - paragraph [ref=e3051]: As fontes e ressalvas constam em “Ver valores e fonte” e nas exportações. ?? indica um valor pendente de revisão. Os números ficam congelados no notebook até a próxima atualização.
+          - heading "Limites da comparação" [level=3] [ref=e3052]
+          - paragraph [ref=e3053]: Volumes registrados na base, sujeitos a captura e maturação diferentes; não medem atletas únicos nem crescimento do mercado. Jan–Set tem janela de datas completa, mas importações podem alterar qualquer mês.
+          - paragraph [ref=e3054]: O calendário e a cobertura da coleta podem mudar. A comparação entre edições da mesma prova reduz a influência de novos cadastros, mas ainda depende da completude dos resultados.
+      - generic [ref=e3055]:
+        - generic [ref=e3056]:
+          - text: ROAD RUNNERS
+          - generic [ref=e3142]: / BASE CONGELADA
+        - generic [ref=e3057]: PÁGINA 43 / 43
+  - contentinfo [ref=e3058]:
+    - generic [ref=e3059]:
+      - generic [ref=e3060]:
+        - img "Road Runners" [ref=e3061]
+        - link "Voltar ao início ↑" [ref=e3062] [cursor=pointer]:
+          - /url: "#estudo"
+      - paragraph [ref=e3063]: O Brasil que Corre Provas · Anual 2026 · Rascunho interno
+      - paragraph [ref=e3064]: Uma leitura dos resultados publicados no Open Results e do perfil de usuários Road Runners. Fontes e critérios permanecem em revisão nesta prévia.

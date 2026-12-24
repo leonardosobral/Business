@@ -32,7 +32,7 @@ Grupos onde todos os eventos ja possuem o mesmo `id_agrega_evento` nao sao acion
 
 1. O admin acessa `/administracao/agrega-revisao/`.
 2. Clica em `Gerar sugestões`.
-3. O sistema compara os calendários completos dos dois anos e sugere pares de eventos ativos.
+3. O sistema cruza os calendários completos de dois a quatro anos e sugere pares de eventos ativos.
 4. A tela lista pares com os critérios de correspondência.
 5. O admin escolhe um agregador existente.
 6. O admin marca os eventos que devem receber esse agregador.
@@ -50,7 +50,28 @@ Na tela de detalhe, `Criar agregador` e `Aplicar aos selecionados` executam a a�
 
 Antes de criar, o sistema verifica se ja existe agregador com o mesmo nome ou com a mesma tag informada. Se existir, ele nao cria duplicado; apenas seleciona o agregador existente para o grupo e exibe aviso na tela.
 
-## Geração por edições — 27/09/2026
+## Descoberta e auditoria de 2024 a 2027
+
+A [fila do Business](https://business.roadrunners.run/administracao/agrega-revisao/) inicia com os quatro calendários de 2024 a 2027. O formulário admite de dois a quatro anos inclusive. A [fila prioritária](https://business.roadrunners.run/administracao/agrega-revisao/?recorte=2025-2026&chegadas=ambas) reúne as sugestões com chegadas em ambos os anos na geração. Os cartões consultam as chegadas atuais, que podem mudar depois. As fichas futuras permanecem pesquisáveis. O ano vem do término do evento ou, quando ausente, do início.
+
+### Como se forma um par
+
+1. O gerador lê o calendário inteiro e retira da chave textual os anos do intervalo e os ordinais de edição, inclusive números romanos, 3ª e 3a. Um número sem sufixo no início exige uma palavra de prova reconhecida. Mantém a distinção de etapas, distâncias e outros números. Confere cidade, UF, país e tipo preenchidos e iguais. A existência de mais de uma ficha com o mesmo nome normalizado no mesmo ano e local bloqueia esse nome naquele ano, inclusive quando uma delas está inativa.
+2. Cruza os seis pares de anos possíveis da janela padrão. Para nomes longos iguais admite até 90 dias de diferença sazonal, inclusive na virada de ano bissexto. Para nomes curtos ou semelhantes combina palavras distintivas, grafia aproximada, diferenças de patrocinador, ordem das palavras, proximidade de datas e sequência das edições. Grafia aproximada aceita uma inserção, remoção ou substituição em palavra com pelo menos cinco caracteres. Uma cidade e um termo genérico por si sós não sustentam uma aproximação.
+3. Quando os dois números são conhecidos, o avanço esperado é a diferença dos anos. Para uma pausa de calendário, aceita avanço menor e positivo com nomes iguais e até 35 dias de diferença sazonal. Mantém apenas a melhor opção recíproca por ano e descarta alternativas muito próximas na pontuação. Cada par depende de comparação direta. A coincidência de duas provas com uma terceira nunca cria uma relação entre elas.
+4. Preserva os agregadores existentes. Não sugere circuitos, pares já vinculados entre si ou a inclusão em um destino que já tem prova ativa no ano do outro candidato. A fila reserva primeiro os pares de 2025 e 2026, depois anos adjacentes e intervalos maiores. Os demais IDs diretamente relacionados ficam como pistas no cartão. A busca no detalhe aceita o ID da ficha. Depois de resolver os pares, uma nova geração pode encontrar outras edições da série.
+5. O POST exige token de sessão. A inserção da fila é transacional e usa o bloqueio de geração anterior. Conserva pares revisados, inclusive os ignorados, e eventos em revisão pendente. A exceção segue sendo o histórico de circuitos migrados. Sem alteração de esquema. Um lote operacional sem autor individual usa created_by nulo. O botão administrativo registra o perfil da sessão.
+6. A chave edicoes-v1 conserva os atalhos para pares exatos de anos consecutivos, sujeitos às verificações do destino e das fichas. A chave edicoes-v2 abre a revisão detalhada para nomes semelhantes ou curtos, intervalos e alertas de resultados. O score prioriza a análise e não representa uma probabilidade. O filtro de chegadas e a ordenação por prioridade usam a indicação da geração em review_note. Um histórico antigo sem essa indicação continua acessível na consulta sem filtro.
+
+### Conferência dos cadastros
+
+[Auditoria dos vínculos existentes](https://business.roadrunners.run/administracao/agrega-revisao/?aba=auditoria) compara cada par em cada agregador ativo da janela, inclusive fichas no mesmo ano. A prioridade considera local, época, nomes, ordinais, etapas, tamanho e composição das chegadas por distância. O quadro mostra também participação feminina, dados das fichas e possíveis cadastros paralelos na mesma cidade e dia. Consulte a [metodologia e os limites](../_codex/docs/2026-12-19_agrega_auditoria.md). A tela é de consulta e encaminha ao cadastro de agregadores para conferência.
+
+[Edições a localizar](https://business.roadrunners.run/administracao/agrega-revisao/?aba=pistas) usa cada ordinal como hipótese anual para investigar anos anteriores sem correspondência identificada. A terceira edição em 2027 pode indicar edições em 2026 e 2025. Uma pausa, alteração de local ou numeração diferente também pode explicar a lacuna. A pesquisa não cria eventos. Os dados agregados da auditoria e as pistas têm cache de até 15 minutos.
+
+A revisão administrativa não altera a edição congelada do estudo. Após a conferência e aprovação humana, atualizar a carga, o mapa e a consolidação anual conforme o [fluxo do estudo](../_codex/docs/2026-12-18_atualizacao_automatica_anual.md). Reaplicar as regras de elegibilidade e as correções editoriais. O volume de sugestões não é incremento da coorte.
+
+## Histórico da geração por edições — 27/09/2026
 
 A geração usa dois anos consecutivos escolhidos na tela (por padrão, anterior e atual), sem o antigo limite de 5.000 eventos ordenados por cidade. A data de referência é `coalesce(data_final, data_inicial)`. Não depende de resultados coletados: calendários completos incluem provas futuras.
 
@@ -94,7 +115,9 @@ Pares `edicoes-v1:` em revisão, com exatamente duas candidatas ativas, duas pro
 
 O atalho usa os mesmos valores iniciais do formulário detalhado: tipo `corrida`, tema `1`, divisão `distancia`, ordem `300` e tag vazia. As três mudanças (criação, vínculos e auditoria da revisão) pertencem à mesma transação. O servidor exige POST com token da sessão e verifica novamente o grupo, os IDs exibidos, os status e os vínculos atuais com bloqueio de linhas. Um envio repetido de grupo já aplicado não cria outro agregador.
 
-Se já existir agregador com o mesmo nome, a ação não cria nem vincula: orienta a abrir a revisão detalhada ou ajustar o nome. A criação na listagem e no detalhe compartilha um advisory lock por nome. Mudanças concorrentes nas provas são verificadas antes de gravar. O botão fica desabilitado durante o envio. Após sucesso, o navegador volta à listagem preservando filtros, ordenação e página, com mensagem junto à lista.
+Se o nome sugerido já estiver em uso, a lista e o detalhe desses pares acrescentam ` - Cidade` ao campo editável, como em **Corrida de São Sebastião - Dom Aquino**. A comparação ignora maiúsculas, minúsculas e espaços nas extremidades. O título do grupo permanece igual. Se faltar a cidade ou o nome já terminar com esse sufixo, o campo mantém o nome original. Para respeitar o limite de 256 caracteres, a sugestão encurta apenas o nome da prova quando necessário.
+
+Se o nome enviado ainda estiver em uso, o aceite rápido orienta a abrir a revisão detalhada ou ajustar o nome e preserva os vínculos. A criação na listagem e no detalhe compartilha um advisory lock por nome. Mudanças concorrentes nas provas são verificadas antes de gravar. O botão fica desabilitado durante o envio. Após sucesso, o navegador volta à listagem preservando filtros, ordenação e página, com mensagem junto à lista.
 
 Implementação em `includes/quick_accept.cfm`, chamada pelo backend existente. Testes em `_codex/tests/agrega_quick_accept_test.cfm`: 14 casos com tabelas temporárias locais à conexão e rollback, sem usar eventos reais. Conferidos também a renderização completa em transação somente leitura, o bloqueio de envio inválido, a compilação dos três templates, a listagem autenticada e a revisão detalhada no Chrome. Layout conferido em desktop e 390 px, sem rolagem horizontal.
 

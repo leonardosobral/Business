@@ -1,0 +1,19 @@
+{
+ "fonte": "430c5ce03892c490d6799978a3c29f49096c89933df92460ea809d37d311027b",
+ "recebidas": 165,
+ "excluidas": {
+  "sem_distancia": 5,
+  "hora_sem_largada": 66
+ },
+ "alertas": {},
+ "validadas": 94,
+ "f": 0,
+ "provas": {
+  "300M": 5,
+  "600M": 9,
+  "900M": 40,
+  "1KM 14-15": 15,
+  "1KM 12-13": 25
+ },
+ "ano": 0
+}

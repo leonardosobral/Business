@@ -1,0 +1,55 @@
+{
+  "pares": [
+    {
+      "invertidos_a": 0,
+      "mesmos_nascimentos": 438,
+      "invertidos_b": 397,
+      "liquido_b_bruto_a": 438,
+      "estado": "PR",
+      "mesmo_tempo": 41,
+      "data_final": "2026-08-30",
+      "iguais": 438,
+      "prova_b": "3° KR RUN - IVAIPORÃ",
+      "prova_a": "3º KR RUN",
+      "ea": 43452,
+      "liquido_a_bruto_b": 438,
+      "eb": 48389,
+      "total_a": 438,
+      "total_b": 438
+    },
+    {
+      "invertidos_a": 0,
+      "mesmos_nascimentos": 300,
+      "invertidos_b": 287,
+      "liquido_b_bruto_a": 0,
+      "estado": "PR",
+      "mesmo_tempo": 13,
+      "data_final": "2026-08-23",
+      "iguais": 300,
+      "prova_b": "2ª Corrida Pace Poeira",
+      "prova_a": "2º CORRIDA PACE E POEIRA",
+      "ea": 44174,
+      "liquido_a_bruto_b": 300,
+      "eb": 50140,
+      "total_a": 300,
+      "total_b": 300
+    },
+    {
+      "invertidos_a": 0,
+      "mesmos_nascimentos": 234,
+      "invertidos_b": 207,
+      "liquido_b_bruto_a": 235,
+      "estado": "PR",
+      "mesmo_tempo": 28,
+      "data_final": "2026-05-17",
+      "iguais": 235,
+      "prova_b": "AMAPAI-RUN",
+      "prova_a": "AMAPAI RUN - NO RITMO DA INCLUSÃO",
+      "ea": 38726,
+      "liquido_a_bruto_b": 235,
+      "eb": 50138,
+      "total_a": 235,
+      "total_b": 235
+    }
+  ]
+}

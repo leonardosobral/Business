@@ -1,0 +1,134 @@
+{
+  "exemplos": [
+    {
+      "qt": 463,
+      "cat": "F3140",
+      "nasc": 0,
+      "id_evento": 36711,
+      "primeiro": 0,
+      "ultimo": 0,
+      "faixa": "[31,40)",
+      "percurso": 5
+    },
+    {
+      "qt": 368,
+      "cat": "F3140",
+      "nasc": 0,
+      "id_evento": 36711,
+      "primeiro": 0,
+      "ultimo": 0,
+      "faixa": "[31,40)",
+      "percurso": 10
+    },
+    {
+      "qt": 201,
+      "cat": "F3140",
+      "nasc": 0,
+      "id_evento": 36711,
+      "primeiro": 0,
+      "ultimo": 0,
+      "faixa": "[31,40)",
+      "percurso": 21
+    },
+    {
+      "qt": 68,
+      "cat": "M1617",
+      "nasc": 68,
+      "id_evento": 39973,
+      "primeiro": 29,
+      "ultimo": 39,
+      "faixa": "[16,17)",
+      "percurso": 5
+    },
+    {
+      "qt": 2,
+      "cat": "M1617",
+      "nasc": 2,
+      "id_evento": 39973,
+      "primeiro": 0,
+      "ultimo": 2,
+      "faixa": "[16,17)",
+      "percurso": 10
+    },
+    {
+      "qt": 204,
+      "cat": "M-36-41",
+      "nasc": 204,
+      "id_evento": 41096,
+      "primeiro": 36,
+      "ultimo": 37,
+      "faixa": "[36,41)",
+      "percurso": 5
+    },
+    {
+      "qt": 78,
+      "cat": "M-36-41",
+      "nasc": 78,
+      "id_evento": 41096,
+      "primeiro": 9,
+      "ultimo": 17,
+      "faixa": "[36,41)",
+      "percurso": 10
+    },
+    {
+      "qt": 100,
+      "cat": "F3640",
+      "nasc": 100,
+      "id_evento": 41592,
+      "primeiro": 16,
+      "ultimo": 19,
+      "faixa": "[36,40)",
+      "percurso": 7
+    },
+    {
+      "qt": 58,
+      "cat": "F3640",
+      "nasc": 58,
+      "id_evento": 41592,
+      "primeiro": 6,
+      "ultimo": 16,
+      "faixa": "[36,40)",
+      "percurso": 14
+    },
+    {
+      "qt": 39,
+      "cat": "F3640",
+      "nasc": 39,
+      "id_evento": 41592,
+      "primeiro": 8,
+      "ultimo": 8,
+      "faixa": "[36,40)",
+      "percurso": 21
+    },
+    {
+      "qt": 64,
+      "cat": "M3640",
+      "nasc": 64,
+      "id_evento": 41592,
+      "primeiro": 13,
+      "ultimo": 19,
+      "faixa": "[36,40)",
+      "percurso": 7
+    },
+    {
+      "qt": 51,
+      "cat": "M3640",
+      "nasc": 51,
+      "id_evento": 41592,
+      "primeiro": 3,
+      "ultimo": 9,
+      "faixa": "[36,40)",
+      "percurso": 14
+    },
+    {
+      "qt": 86,
+      "cat": "M3640",
+      "nasc": 86,
+      "id_evento": 41592,
+      "primeiro": 15,
+      "ultimo": 17,
+      "faixa": "[36,40)",
+      "percurso": 21
+    }
+  ]
+}

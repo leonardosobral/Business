@@ -1,0 +1,295 @@
+{
+ "pistas": [
+  [
+   49634,
+   "CORRIDA OUTUBRO ROSA MOVIMENTO QUE CUIDA 2026",
+   "2026-10-24",
+   "GOIANIA",
+   "PE",
+   "BR",
+   null,
+   true,
+   "https://resultados.racetag.com.br/trcrono/#/corrida-outubro-rosa-movimentouecuida-2026"
+  ],
+  [
+   49644,
+   "5ª CORRIDA E CAMINHADA “SAÚDE SEM LIMITES”",
+   "2026-10-22",
+   "PRESIDENTE BERNADES",
+   "SP",
+   "BR",
+   null,
+   true,
+   ""
+  ],
+  [
+   49109,
+   "4ª CORRIDA E CAMINHADA “SAÚDE SEM LIMITES”",
+   "2026-10-16",
+   "PRESIDENTE BERNADES",
+   "SP",
+   "BR",
+   null,
+   true,
+   ""
+  ],
+  [
+   59878,
+   "MRUNNER",
+   "2026-12-12",
+   "",
+   "",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   49121,
+   "3ª CORRIDA E CAMINHADA “SAÚDE SEM LIMITES”",
+   "2026-10-12",
+   "PRESIDENTE BERNADES",
+   "SP",
+   "BR",
+   null,
+   true,
+   ""
+  ],
+  [
+   59907,
+   "CIA OESTE RUN",
+   "2026-12-13",
+   "VARGEM GRANDE",
+   "SP",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   30723,
+   "JACAP Run 2025",
+   "2025-11-09",
+   "Cachoeira Paulista",
+   "SP",
+   "BR",
+   3188,
+   true,
+   null
+  ],
+  [
+   49243,
+   "JACAP RUN 2026",
+   "2026-11-08",
+   "Fatima",
+   "MG",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   50950,
+   "CAMPESTRE FIRE RUN - 2ª EDIÇÃO",
+   "2026-11-07",
+   "Campestre",
+   "GO",
+   "BR",
+   null,
+   true,
+   "https://sporttimer.com.br/site/relatorio_resultado.php?ev=2645"
+  ],
+  [
+   43488,
+   "Corrida Move2Run 2026",
+   "2026-06-06",
+   "",
+   "",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   42540,
+   "JACAP RUN 2026",
+   "2025-11-08",
+   "Cachoeira Paulista",
+   "SP",
+   "BR",
+   3188,
+   true,
+   null
+  ],
+  [
+   59220,
+   "CORRIDA SOS MOVA-SE",
+   "2026-11-29",
+   "",
+   "",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   44462,
+   "JACAP RUN 2026 - CACHOEIRA PAULISTA SP",
+   "2026-11-08",
+   "CACHOEIRA PAULISTA",
+   "SP",
+   "BR",
+   3188,
+   true,
+   null
+  ],
+  [
+   40192,
+   "CORRIDA DO HC - MOVIMENTO QUE CUIDA",
+   "2026-08-16",
+   "Ribeirão Preto",
+   "SP",
+   "BR",
+   3582,
+   true,
+   null
+  ],
+  [
+   33586,
+   "6ª Corrida e Caminhada Saúde sem Limites",
+   "2025-10-12",
+   "Presidente Bernardes",
+   "SP",
+   "BR",
+   3558,
+   true,
+   null
+  ],
+  [
+   46456,
+   "CORRIDA DO HC - MOVIMENTO QUE CUIDA",
+   "2027-08-15",
+   "Ribeirão Preto",
+   "SP",
+   "BR",
+   3582,
+   true,
+   null
+  ],
+  [
+   46698,
+   "3ª APUTRAIL 2026",
+   "2026-08-30",
+   "A DEFINIR",
+   "AL",
+   "BR",
+   null,
+   true,
+   "https://helga-o.com/webres/index.php?lauf=6941&namesearch=1"
+  ],
+  [
+   46854,
+   "2ª CORRIDA DO ESTUDANTE",
+   "2026-08-23",
+   "",
+   "",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   47128,
+   "1ª EDIÇÃO DESAFIO ELITE",
+   "2026-08-29",
+   "Santa Elena de Uairén",
+   "AC",
+   "BR",
+   null,
+   true,
+   "https://norteruneventos.com.br/resultados/eventos/2026/corrida-desafio-elite/corrida-desafio-elite.clax"
+  ],
+  [
+   44174,
+   "2º CORRIDA PACE E POEIRA",
+   "2026-08-23",
+   "Paiçandu",
+   "PR",
+   "BR",
+   3983,
+   true,
+   null
+  ],
+  [
+   23154,
+   "IV Corrida do Estudante",
+   "2024-09-22",
+   "Fortaleza",
+   "CE",
+   "BR",
+   789,
+   true,
+   null
+  ],
+  [
+   38352,
+   "Km's Running",
+   "2026-01-25",
+   "",
+   "",
+   "BR",
+   null,
+   true,
+   null
+  ],
+  [
+   22497,
+   "Jacap Run 2024",
+   "2024-11-03",
+   "Cachoeira Paulista",
+   "SP",
+   "BR",
+   3188,
+   true,
+   null
+  ]
+ ],
+ "tbs": [
+  "tb_paises_iso3166"
+ ],
+ "refs": [
+  [
+   5571,
+   "Chicago",
+   "IL",
+   "Midwest ",
+   "Illinois",
+   236
+  ],
+  [
+   5139,
+   "Sorriso",
+   "MT",
+   "Centro-Oeste",
+   "Mato Grosso",
+   31
+  ]
+ ],
+ "mt": [
+  [
+   47565,
+   true,
+   "Boa Esperança do Norte",
+   "MT",
+   null
+  ],
+  [
+   32703,
+   true,
+   "Boa Esperança do Norte",
+   "MT",
+   null
+  ]
+ ],
+ "dims": null
+}

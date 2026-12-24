@@ -1,0 +1,116 @@
+{
+ "err": "",
+ "ms": 158,
+ "trunc": 0,
+ "hash": "9f35af020cd59613a1b733c674eeaf4df90cd7f67a23eda97038a0161576387a",
+ "date": "2026-12-17 08:33:41.028812-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "regra": "Cada ID uma vez. Resultado bruto; url_resultado/url_wiclax com trim; situação conhecida normalizada: Sem Resultado, Kids, Treino, Cancelado, Adiado, Repetido, Adiado/Cancelado. Não encontrado e códigos não interpretados continuam pendentes.",
+    "linhas": [
+     {
+      "ano": 2025,
+      "contagem": 5045,
+      "denominador": 9163,
+      "valor": "55.0583869911601004",
+      "categoria": "Com resultado coletado"
+     },
+     {
+      "ano": 2025,
+      "contagem": 7344,
+      "denominador": 9163,
+      "valor": "80.1484230055658627",
+      "categoria": "Provas mapeadas"
+     },
+     {
+      "ano": 2025,
+      "contagem": 1986,
+      "denominador": 9163,
+      "valor": "21.6741241951325985",
+      "categoria": "Sem coleta, com link"
+     },
+     {
+      "ano": 2025,
+      "contagem": 313,
+      "denominador": 9163,
+      "valor": "3.4159118192731638",
+      "categoria": "Sem coleta/link, situação conhecida"
+     },
+     {
+      "ano": 2025,
+      "contagem": 1819,
+      "denominador": 9163,
+      "valor": "19.8515769944341373",
+      "categoria": "Sem resultado, link ou situação conhecida"
+     },
+     {
+      "ano": 2026,
+      "contagem": 8000,
+      "denominador": 12482,
+      "valor": "64.0922929017785611",
+      "categoria": "Com resultado coletado"
+     },
+     {
+      "ano": 2026,
+      "contagem": 10161,
+      "denominador": 12482,
+      "valor": "81.4052235218714950",
+      "categoria": "Provas mapeadas"
+     },
+     {
+      "ano": 2026,
+      "contagem": 1414,
+      "denominador": 12482,
+      "valor": "11.3283127703893607",
+      "categoria": "Sem coleta, com link"
+     },
+     {
+      "ano": 2026,
+      "contagem": 747,
+      "denominador": 12482,
+      "valor": "5.9846178497035731",
+      "categoria": "Sem coleta/link, situação conhecida"
+     },
+     {
+      "ano": 2026,
+      "contagem": 2321,
+      "denominador": 12482,
+      "valor": "18.5947764781285050",
+      "categoria": "Sem resultado, link ou situação conhecida"
+     }
+    ],
+    "corte_2026": "2026-12-16",
+    "coletado_em": "2026-12-17T08:33:41.030532-03:00",
+    "pendencias": [
+     {
+      "ano": 2025,
+      "provas": 1677,
+      "com_observacao": true
+     },
+     {
+      "ano": 2025,
+      "provas": 142,
+      "com_observacao": false
+     },
+     {
+      "ano": 2026,
+      "provas": 2311,
+      "com_observacao": true
+     },
+     {
+      "ano": 2026,
+      "provas": 10,
+      "com_observacao": false
+     }
+    ]
+   }
+  }
+ ],
+ "version": 2,
+ "id": "553",
+ "cell": "495",
+ "key": 363,
+ "rows": 1
+}

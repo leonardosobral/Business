@@ -1,0 +1,20 @@
+{
+  "max": 285,
+  "totais": [
+    {
+      "linhas": 0,
+      "codigo": "z01",
+      "impacto": null,
+      "n": 0
+    },
+    {
+      "linhas": 0,
+      "codigo": "z02",
+      "impacto": null,
+      "n": 0
+    }
+  ],
+  "ms": 26478.0,
+  "size": 542,
+  "lotes": 2
+}

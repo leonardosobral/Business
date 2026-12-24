@@ -1,0 +1,127 @@
+{
+  "controle": [
+    8365,
+    187280,
+    2161
+  ],
+  "md": "de4a4c10962c2a0ff1dc3ba6ed163a3e",
+  "casos": [
+    [
+      36711,
+      "F3140",
+      5,
+      463,
+      "corrigir"
+    ],
+    [
+      36711,
+      "F3140",
+      10,
+      368,
+      "corrigir"
+    ],
+    [
+      36711,
+      "F3140",
+      21,
+      201,
+      "corrigir"
+    ],
+    [
+      39973,
+      "M1617",
+      5,
+      68,
+      "corrigir"
+    ],
+    [
+      39973,
+      "M1617",
+      10,
+      2,
+      "corrigir"
+    ],
+    [
+      41096,
+      "M-36-41",
+      5,
+      204,
+      "corrigir"
+    ],
+    [
+      41096,
+      "M-36-41",
+      10,
+      78,
+      "corrigir"
+    ],
+    [
+      41592,
+      "F3640",
+      7,
+      100,
+      "corrigir"
+    ],
+    [
+      41592,
+      "F3640",
+      14,
+      58,
+      "corrigir"
+    ],
+    [
+      41592,
+      "F3640",
+      21,
+      39,
+      "corrigir"
+    ],
+    [
+      41592,
+      "M3640",
+      7,
+      64,
+      "corrigir"
+    ],
+    [
+      41592,
+      "M3640",
+      14,
+      51,
+      "corrigir"
+    ],
+    [
+      41592,
+      "M3640",
+      21,
+      86,
+      "corrigir"
+    ]
+  ],
+  "filas": [
+    {
+      "provas": 2042,
+      "destino": "corrigir",
+      "grupos": 10659,
+      "n": 179611
+    },
+    {
+      "provas": 7,
+      "destino": "revisar_codigo",
+      "grupos": 7,
+      "n": 13
+    },
+    {
+      "provas": 27,
+      "destino": "revisar_sobreposicao",
+      "grupos": 41,
+      "n": 468
+    },
+    {
+      "provas": 528,
+      "destino": "revisar_vizinha",
+      "grupos": 968,
+      "n": 7188
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "months": [
+    {
+      "month": "2026-01-01",
+      "rows": 191418
+    },
+    {
+      "month": "2026-02-01",
+      "rows": 187378
+    },
+    {
+      "month": "2026-03-01",
+      "rows": 614927
+    },
+    {
+      "month": "2026-04-01",
+      "rows": 502106
+    },
+    {
+      "month": "2026-05-01",
+      "rows": 790818
+    },
+    {
+      "month": "2026-06-01",
+      "rows": 582368
+    },
+    {
+      "month": "2026-07-01",
+      "rows": 555538
+    },
+    {
+      "month": "2026-08-01",
+      "rows": 812377
+    },
+    {
+      "month": "2026-09-01",
+      "rows": 789692
+    },
+    {
+      "month": "2026-10-01",
+      "rows": 502880
+    },
+    {
+      "month": "2026-11-01",
+      "rows": 969763
+    },
+    {
+      "month": "2026-12-01",
+      "rows": 377698
+    }
+  ],
+  "status": "ready_for_review",
+  "quality": {
+    "null_pcd": 0,
+    "events": 7981,
+    "unresolved_timer": 6851119,
+    "null_event_homologated": 6804715,
+    "zero_time": 86,
+    "fact": 6876963,
+    "null_time": 0,
+    "eligible": 6876963,
+    "missing_date_dimension": 0,
+    "unresolved_locality": 241163,
+    "null_sex": 0,
+    "unresolved_organizer": 4860766,
+    "last_event": "2026-12-13",
+    "null_distance": 0
+  },
+  "cutoff": "2026-12-16",
+  "data": "2026-12-16T16:18:23.138037-03:00",
+  "periodos": [
+    {
+      "ano": 2025,
+      "com_coleta": 5047,
+      "cadastradas": 9191,
+      "com_concluintes": 5045,
+      "fim": "2025-12-16",
+      "ultima_prova": "2025-12-16",
+      "participacoes": 5213760
+    },
+    {
+      "ano": 2025,
+      "com_coleta": 5184,
+      "cadastradas": 9460,
+      "com_concluintes": 5182,
+      "fim": "2025-12-31",
+      "ultima_prova": "2025-12-31",
+      "participacoes": 5383374
+    },
+    {
+      "ano": 2026,
+      "com_coleta": 8029,
+      "cadastradas": 12546,
+      "com_concluintes": 7981,
+      "fim": "2026-12-16",
+      "ultima_prova": "2026-12-13",
+      "participacoes": 6876963
+    }
+  ],
+  "check": "2026-12-16T16:20:19.546223-03:00"
+}

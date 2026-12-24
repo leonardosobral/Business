@@ -1,0 +1,383 @@
+{
+  "ms": 36756.0,
+  "rows": [
+    {
+      "corte": "2026-12-16",
+      "contagem": 2737356,
+      "percentual": 73.365,
+      "ordem": 1,
+      "denominador": 3731147,
+      "serie": "cobertura_idades_F",
+      "rotulo": "Faixas de 5 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 3180045,
+      "percentual": 85.2297,
+      "ordem": 2,
+      "denominador": 3731147,
+      "serie": "cobertura_idades_F",
+      "rotulo": "Faixas de 10 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 4999607,
+      "percentual": 72.86,
+      "ordem": 1,
+      "denominador": 6861936,
+      "serie": "cobertura_idades_geral",
+      "rotulo": "Faixas de 5 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 5818682,
+      "percentual": 84.7965,
+      "ordem": 2,
+      "denominador": 6861936,
+      "serie": "cobertura_idades_geral",
+      "rotulo": "Faixas de 10 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 2260653,
+      "percentual": 72.2731,
+      "ordem": 1,
+      "denominador": 3127932,
+      "serie": "cobertura_idades_M",
+      "rotulo": "Faixas de 5 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 2637039,
+      "percentual": 84.3061,
+      "ordem": 2,
+      "denominador": 3127932,
+      "serie": "cobertura_idades_M",
+      "rotulo": "Faixas de 10 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 78454,
+      "percentual": 2.1027,
+      "ordem": 1,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "Até 19"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 498432,
+      "percentual": 13.3587,
+      "ordem": 2,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "20–29"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 1119073,
+      "percentual": 29.9927,
+      "ordem": 3,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "30–39"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 957128,
+      "percentual": 25.6524,
+      "ordem": 4,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "40–49"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 364995,
+      "percentual": 9.7824,
+      "ordem": 5,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "50–59"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 132564,
+      "percentual": 3.5529,
+      "ordem": 6,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "60–69"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 29399,
+      "percentual": 0.7879,
+      "ordem": 7,
+      "denominador": 3731147,
+      "serie": "idades_F",
+      "rotulo": "70+"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 192303,
+      "percentual": 2.8025,
+      "ordem": 1,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "Até 19"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 945049,
+      "percentual": 13.7723,
+      "ordem": 2,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "20–29"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 1971122,
+      "percentual": 28.7255,
+      "ordem": 3,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "30–39"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 1693830,
+      "percentual": 24.6844,
+      "ordem": 4,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "40–49"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 678509,
+      "percentual": 9.888,
+      "ordem": 5,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "50–59"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 272410,
+      "percentual": 3.9699,
+      "ordem": 6,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "60–69"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 65459,
+      "percentual": 0.9539,
+      "ordem": 7,
+      "denominador": 6861936,
+      "serie": "idades_geral",
+      "rotulo": "70+"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 113750,
+      "percentual": 3.6366,
+      "ordem": 1,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "Até 19"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 445907,
+      "percentual": 14.2556,
+      "ordem": 2,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "20–29"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 851697,
+      "percentual": 27.2288,
+      "ordem": 3,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "30–39"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 736391,
+      "percentual": 23.5424,
+      "ordem": 4,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "40–49"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 313449,
+      "percentual": 10.021,
+      "ordem": 5,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "50–59"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 139828,
+      "percentual": 4.4703,
+      "ordem": 6,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "60–69"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 36017,
+      "percentual": 1.1515,
+      "ordem": 7,
+      "denominador": 3127932,
+      "serie": "idades_M",
+      "rotulo": "70+"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 1166548,
+      "percentual": 31.2651,
+      "ordem": 1,
+      "denominador": 3731147,
+      "serie": "qualidade_idades_F",
+      "rotulo": "Nascimento plausível"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 2013497,
+      "percentual": 53.9646,
+      "ordem": 2,
+      "denominador": 3731147,
+      "serie": "qualidade_idades_F",
+      "rotulo": "Faixa da categoria"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 248766,
+      "percentual": 6.6673,
+      "ordem": 3,
+      "denominador": 3731147,
+      "serie": "qualidade_idades_F",
+      "rotulo": "Faixa ampla"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 302289,
+      "percentual": 8.1018,
+      "ordem": 4,
+      "denominador": 3731147,
+      "serie": "qualidade_idades_F",
+      "rotulo": "Sem idade informada"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 47,
+      "percentual": 0.0013,
+      "ordem": 5,
+      "denominador": 3731147,
+      "serie": "qualidade_idades_F",
+      "rotulo": "Faixa inválida"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 2114047,
+      "percentual": 30.8083,
+      "ordem": 1,
+      "denominador": 6861936,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Nascimento plausível"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 3704635,
+      "percentual": 53.9882,
+      "ordem": 2,
+      "denominador": 6861936,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Faixa da categoria"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 476752,
+      "percentual": 6.9478,
+      "ordem": 3,
+      "denominador": 6861936,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Faixa ampla"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 566319,
+      "percentual": 8.253,
+      "ordem": 4,
+      "denominador": 6861936,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Sem idade informada"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 183,
+      "percentual": 0.0027,
+      "ordem": 5,
+      "denominador": 6861936,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Faixa inválida"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 945912,
+      "percentual": 30.2408,
+      "ordem": 1,
+      "denominador": 3127932,
+      "serie": "qualidade_idades_M",
+      "rotulo": "Nascimento plausível"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 1691127,
+      "percentual": 54.0653,
+      "ordem": 2,
+      "denominador": 3127932,
+      "serie": "qualidade_idades_M",
+      "rotulo": "Faixa da categoria"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 227696,
+      "percentual": 7.2794,
+      "ordem": 3,
+      "denominador": 3127932,
+      "serie": "qualidade_idades_M",
+      "rotulo": "Faixa ampla"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 263061,
+      "percentual": 8.4101,
+      "ordem": 4,
+      "denominador": 3127932,
+      "serie": "qualidade_idades_M",
+      "rotulo": "Sem idade informada"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 136,
+      "percentual": 0.0043,
+      "ordem": 5,
+      "denominador": 3127932,
+      "serie": "qualidade_idades_M",
+      "rotulo": "Faixa inválida"
+    }
+  ]
+}

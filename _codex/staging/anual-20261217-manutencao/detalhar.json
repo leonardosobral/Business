@@ -1,0 +1,1753 @@
+{
+  "geo": [
+    [
+      5486,
+      "Brasília",
+      "DF"
+    ],
+    [
+      912,
+      "Açu",
+      "RN"
+    ],
+    [
+      928,
+      "Bom Jesus",
+      "RN"
+    ],
+    [
+      962,
+      "Ipanguaçu",
+      "RN"
+    ],
+    [
+      1069,
+      "Tibau do Sul",
+      "RN"
+    ],
+    [
+      1129,
+      "Carrapateira",
+      "PB"
+    ],
+    [
+      1758,
+      "Conceição da Feira",
+      "BA"
+    ],
+    [
+      2564,
+      "Monte Alegre de Minas",
+      "MG"
+    ],
+    [
+      2834,
+      "São Tomé das Letras",
+      "MG"
+    ],
+    [
+      4165,
+      "Balneário Piçarras",
+      "SC"
+    ],
+    [
+      4462,
+      "Barão de Cotegipe",
+      "RS"
+    ],
+    [
+      5010,
+      "Três Lagoas",
+      "MS"
+    ],
+    [
+      5148,
+      "Várzea Grande",
+      "MT"
+    ],
+    [
+      5183,
+      "Bela Vista de Goiás",
+      "GO"
+    ],
+    [
+      5185,
+      "Bom Jesus de Goiás",
+      "GO"
+    ],
+    [
+      5201,
+      "Campestre de Goiás",
+      "GO"
+    ]
+  ],
+  "cat": [
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "14 A 17 MASC",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 1,
+      "faixa": "[14,17)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "18 A 29 ANOS FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 40,
+      "faixa": "[18,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "18 A 29 ANOS MAS",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 24,
+      "faixa": "[18,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "30 A 30 ANOS MAS",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 41,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "30 A 39 ANOS FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 66,
+      "faixa": "[30,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "40 A 49 ANOS FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 55,
+      "faixa": "[40,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "40 A 49 ANOS MAS",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 29,
+      "faixa": "[40,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "50 A 59 ANOS FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 18,
+      "faixa": "[50,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "50 A 59 ANOS MASC",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 17,
+      "faixa": "[50,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "60 A 69 ANOS FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 4,
+      "faixa": "[60,70)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "60 A 69 ANOS MAS",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 4,
+      "faixa": "[60,70)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "70 ANOS OU MAIS FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 1,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "70 ANOS OU MAIS MA",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 2,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "F0015",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 7,
+      "faixa": "[0,15)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "GERAL FEM",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 10,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "GERAL MASC",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 10,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "PROSA & SEGREDO SUNSET 2026",
+      "cat": "M0015",
+      "id_evento": 43967,
+      "fonte": "https://risetimes.com.br/eventos/sunset-prosa-segredo-campo-grande",
+      "n": 1,
+      "faixa": "[0,15)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F0017",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 1,
+      "faixa": "[0,18)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F0099",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 329,
+      "faixa": "[0,100)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F1624",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 9,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F1824",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 2,
+      "faixa": "[18,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F1829",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 4,
+      "faixa": "[18,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F2529",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 7,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F3034",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 18,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F3039",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 4,
+      "faixa": "[30,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F3539",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 25,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F4044",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 23,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F4049",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 4,
+      "faixa": "[40,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F4549",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 20,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F5050",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 1,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F5054",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 12,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F5559",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 7,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F6064",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 3,
+      "faixa": "[60,65)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F6569",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 5,
+      "faixa": "[65,70)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "F7099",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 2,
+      "faixa": "[70,100)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "Feminino 71+",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 2,
+      "faixa": "[71,100)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M0099",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 247,
+      "faixa": "[0,100)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M1624",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 11,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M1824",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 19,
+      "faixa": "[18,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M1829",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 32,
+      "faixa": "[18,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M2529",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 24,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M3034",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 39,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M3039",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 10,
+      "faixa": "[30,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M3539",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 30,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M4044",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 37,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M4049",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 14,
+      "faixa": "[40,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M4549",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 22,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M5054",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 14,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M5199",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 4,
+      "faixa": "[51,100)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M5559",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 13,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M6064",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 17,
+      "faixa": "[60,65)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M6569",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 11,
+      "faixa": "[65,70)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "20 RUNNERS - CORRIDA DA INFANTARIA",
+      "cat": "M7099",
+      "id_evento": 45011,
+      "fonte": "https://chiprun.com.br/evento/20-runners-corrida-da-infantaria/",
+      "n": 6,
+      "faixa": "[70,100)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "F0008",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 4,
+      "faixa": "[0,9)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "F0909",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 8,
+      "faixa": "[9,10)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "F1010",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 5,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "F1111",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 6,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "F1212",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 2,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "F1313",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 1,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "M0008",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 1,
+      "faixa": "[0,9)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "M0909",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 12,
+      "faixa": "[9,10)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "M1010",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 12,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "M1111",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 7,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "M1212",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 1,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "8ª CORRIDA PRINCESINHA DA COLINA",
+      "cat": "M1313",
+      "id_evento": 45582,
+      "fonte": "https://www.apuracaodetempos.com.br/Resultados/corridindadaprincesa/Resultados.html",
+      "n": 2,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "1",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 3,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "2",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 4,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "3 - 6 a 9 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 10,
+      "faixa": "[3,6)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "4 - 10 a 12 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 6,
+      "faixa": "[4,10)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "5 - 13 a 15 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 6,
+      "faixa": "[5,13)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "6 - 6 a 9 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 10,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "7 - 10 a 12 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": "[7,10)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "8 - 13 a 15 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 5,
+      "faixa": "[8,13)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "A - 16 a 24 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 5,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "a - ATÉ 23 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 8,
+      "faixa": "[0,23)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "b - 24 a 30 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 6,
+      "faixa": "[24,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "B - 25 a 29 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "C - 30 a 34 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "c - 31 a 41 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 10,
+      "faixa": "[31,41)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "D",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 1,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "d - 42 a 52 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 3,
+      "faixa": "[42,52)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "E",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "e - MAIS DE 53 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "F - 45 a 49 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 4,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "f - ATÉ 23 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 8,
+      "faixa": "[0,23)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "g - 24 a 30 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 4,
+      "faixa": "[24,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "h - 31 a 41 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 7,
+      "faixa": "[31,41)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "i - 42 a 52 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 5,
+      "faixa": "[42,52)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "j - MAIS DE 53 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 4,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "K - 16 a 24 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 10,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "L - 25 a 29 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 5,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "M - 30 a 34 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 1,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "N - 35 a 39 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 5,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "O - 40 a 44 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 5,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "P - 45 a 49 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "Q - 50 a 54 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 2,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "1ª CORRIDA DE ALEGRIA",
+      "cat": "R - 55 a 59 anos",
+      "id_evento": 50222,
+      "fonte": "https://www.ucrsm.com.br/28112028resultadodealegria.htm",
+      "n": 1,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "1 - 0 a 5 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 4,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "2 - 0 a 5 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 3,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "3 - 6 a 9 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 6,
+      "faixa": "[3,6)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "4 - 10 a 12 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 2,
+      "faixa": "[4,10)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "5 - 13 a 15 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 1,
+      "faixa": "[5,13)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "6 - 6 a 9 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 10,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "7 - 10 a 12 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 4,
+      "faixa": "[7,10)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "8 - 13 a 15 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 1,
+      "faixa": "[8,13)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "A - 16 a 24 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 3,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "a - até 23 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 17,
+      "faixa": "[0,23)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "b - 24 a 30 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": "[24,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "B - 25 a 29 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 2,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "C - 30 a 34 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "c - 31 a 41 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": "[31,41)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "D - 35 a 39 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 4,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "d - 42 a 52 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 6,
+      "faixa": "[42,52)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "E - 40 a 44 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 4,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "e - mais de 53 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "F - 45 a 49 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 1,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "f - até 23 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 12,
+      "faixa": "[0,23)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "g - 24 a 30 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 1,
+      "faixa": "[24,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "G - 50 a 54 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "h - 31 a 41 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 10,
+      "faixa": "[31,41)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "H - 55 a 59 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 3,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "i - 42 a 52 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 8,
+      "faixa": "[42,52)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "I - 60 a 64 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 2,
+      "faixa": "[60,65)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "j - mais de 53 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": null
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "K - 16 a 24 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 4,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "L - 25 a 29 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 8,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "M - 30 a 34 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 4,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "N - 35 a 39 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "O - 40 a 44 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 7,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "P - 45 a 49 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 8,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "Q - 50 a 54 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 5,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "R - 55 a 59 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 2,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "S - 60 a 64 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 1,
+      "faixa": "[60,65)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "T - 65 a 69 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 2,
+      "faixa": "[65,70)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "RÚSTICA SETE DE SETEMBRO",
+      "cat": "U - 70 a 75 anos",
+      "id_evento": 50233,
+      "fonte": "https://www.ucrsm.com.br/26092026resultadodesetedesetembro.pdf",
+      "n": 1,
+      "faixa": "[70,75)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F1418",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 5,
+      "faixa": "[14,19)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F1923",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 5,
+      "faixa": "[19,24)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F2428",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 6,
+      "faixa": "[24,29)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F2933",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 3,
+      "faixa": "[29,33)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F2933",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 10,
+      "faixa": "[29,34)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F3438",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 8,
+      "faixa": "[34,39)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F3943",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 11,
+      "faixa": "[39,44)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F4448",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 1,
+      "faixa": "[44,48)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F4448",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 8,
+      "faixa": "[44,49)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F4953",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 3,
+      "faixa": "[49,54)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F5458",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 4,
+      "faixa": "[54,59)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "F5963",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 1,
+      "faixa": "[59,63)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M0013",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 1,
+      "faixa": "[0,14)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M1418",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 6,
+      "faixa": "[14,19)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M1818",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 3,
+      "faixa": "empty"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M1923",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 5,
+      "faixa": "[19,24)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M2428",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 12,
+      "faixa": "[24,29)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M2933",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 7,
+      "faixa": "[29,34)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M3438",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 13,
+      "faixa": "[34,39)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M3943",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 11,
+      "faixa": "[39,44)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M4448",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 7,
+      "faixa": "[44,49)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M4953",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 2,
+      "faixa": "[49,53)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M4953",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 4,
+      "faixa": "[49,54)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M5458",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 2,
+      "faixa": "[54,58)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M5963",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 3,
+      "faixa": "[59,64)"
+    },
+    {
+      "com_nascimento": 0,
+      "prova": "Corrida Laço Duplo Pela Vida",
+      "cat": "M6499",
+      "id_evento": 50321,
+      "fonte": "https://www.chipcrono.com.br/resultado.php?id=res_49cd9e3ebf06",
+      "n": 4,
+      "faixa": "[64,100)"
+    },
+    {
+      "com_nascimento": 6,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-14-24",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 6,
+      "faixa": "[14,25)"
+    },
+    {
+      "com_nascimento": 9,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-25-29",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 9,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 13,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-30-34",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 13,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 11,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-35-39",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 11,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 16,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-40-44",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 16,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 11,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-45-49",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 11,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 9,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-50-54",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 9,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 1,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-55-59",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 1,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 6,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "F-60+",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 6,
+      "faixa": "[60,100)"
+    },
+    {
+      "com_nascimento": 28,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-14-24",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 28,
+      "faixa": "[14,25)"
+    },
+    {
+      "com_nascimento": 2,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-16-24",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 2,
+      "faixa": "[16,25)"
+    },
+    {
+      "com_nascimento": 23,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-25-29",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 23,
+      "faixa": "[25,30)"
+    },
+    {
+      "com_nascimento": 11,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-30-34",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 11,
+      "faixa": "[30,35)"
+    },
+    {
+      "com_nascimento": 26,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-35-39",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 26,
+      "faixa": "[35,40)"
+    },
+    {
+      "com_nascimento": 23,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-40-44",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 23,
+      "faixa": "[40,45)"
+    },
+    {
+      "com_nascimento": 13,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-45-49",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 13,
+      "faixa": "[45,50)"
+    },
+    {
+      "com_nascimento": 12,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-50-54",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 12,
+      "faixa": "[50,55)"
+    },
+    {
+      "com_nascimento": 9,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-55-59",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 9,
+      "faixa": "[55,60)"
+    },
+    {
+      "com_nascimento": 14,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-60+",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 14,
+      "faixa": "[60,100)"
+    },
+    {
+      "com_nascimento": 1,
+      "prova": "2ª CORRIDA CDL SIDERÓPOLIS",
+      "cat": "M-83-83",
+      "id_evento": 59146,
+      "fonte": "https://resultados.racetag.com.br/rsfproeventos/#/2-corrida-cdl-siderpolis",
+      "n": 1,
+      "faixa": "empty"
+    }
+  ],
+  "url": [
+    [
+      45853,
+      "TRAIL RUN PARADISE 2026 - ETAPA 6",
+      "https://helga-o.com/webres/index.php?lauf=7137&lang=",
+      "https://www.realtiming.com.br/evento/paradise_etapa6-2026"
+    ],
+    [
+      46644,
+      "TRAIL RUN PARADISE 2026 - ETAPA 5",
+      "https://realtiming.br.wiclax-results.com/TRAIL-RUN-PARADISE-2026-ETAPA-5/",
+      "https://www.realtiming.com.br/evento/paradise_etapa5-2026"
+    ],
+    [
+      46698,
+      "3ª APUTRAIL 2026",
+      "https://helga-o.com/webres/index.php?lauf=6941&namesearch=1",
+      "https://www.realtiming.com.br/evento/3aputrail-2026"
+    ],
+    [
+      47128,
+      "1ª EDIÇÃO DESAFIO ELITE",
+      "https://norteruneventos.com.br/resultados/eventos/2026/corrida-desafio-elite/corrida-desafio-elite.clax",
+      ""
+    ],
+    [
+      47565,
+      "2º BOA CORRIDA - BOA ESPERANCA DO NORTE",
+      "https://old.agitoesportes.com.br/racetagpro/#/2-boa-corrida-boa-esperanca-do-norte",
+      ""
+    ],
+    [
+      59312,
+      "CORRIDA BELA VISTA EM MOVIMENTO",
+      "https://sporttimer.com.br/site/relatorio_resultado.php?ev=2732",
+      "https://sporttimer.com.br/site/eventosel.php?ev=2732"
+    ]
+  ]
+}

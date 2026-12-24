@@ -1,0 +1,34 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "ROAD RUNNERS BUSINESS" [ref=e3] [cursor=pointer]:
+      - /url: https://roadrunners.run/brasilquecorreprovas/2026/
+      - text: ROAD RUNNERS
+      - generic [ref=e4]: BUSINESS
+    - link "← Sobre o estudo" [ref=e5] [cursor=pointer]:
+      - /url: https://roadrunners.run/brasilquecorreprovas/2026/
+  - main [ref=e6]:
+    - generic [ref=e7]:
+      - text: BIBLIOTECA DE ESTUDOS · EDIÇÃO ANUAL
+      - heading "Brasil que Corre Provas 2026" [level=1] [ref=e8]
+      - paragraph [ref=e9]: Quem correu, onde as provas cresceram e o que mudou em relação a 2025. Estamos preparando a edição de janeiro a dezembro.
+    - generic [ref=e10]:
+      - generic [ref=e11]:
+        - text: LANÇAMENTO PREVISTO PARA JANEIRO DE 2027
+        - heading "Receba o aviso de lançamento." [level=2] [ref=e12]
+        - paragraph [ref=e13]: Entre com o Google e registre seu interesse na edição anual. Se você já tem acesso a uma leitura, use a conta que recebeu o convite.
+        - paragraph [ref=e14]: O cadastro é gratuito. Você escolhe se quer receber o aviso por e-mail.
+      - generic [ref=e17]:
+        - button "Continuar com o Google. Abre em uma nova guia" [ref=e19] [cursor=pointer]:
+          - generic [ref=e21]: Continuar com o Google
+        - iframe
+    - complementary [ref=e27]:
+      - generic [ref=e28]:
+        - text: ABRACEO · PRIMEIRO ACESSO
+        - heading "Representa uma empresa associada?" [level=2] [ref=e29]
+        - paragraph [ref=e30]: Quando a campanha estiver disponível, o resgate dará acesso antecipado à prévia pública e 50% de desconto na compra do estudo anual completo.
+      - link "Consultar primeiro acesso →" [ref=e31] [cursor=pointer]:
+        - /url: /estudos/primeiro-acesso/
+    - generic [ref=e32]:
+      - paragraph [ref=e33]: Road Runners Business · Inteligência sobre a corrida
+      - link "Privacidade" [ref=e34] [cursor=pointer]:
+        - /url: https://roadrunners.run/privacidade/

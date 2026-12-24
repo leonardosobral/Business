@@ -1,0 +1,40 @@
+{
+ "fila": [
+  {
+   "motivo": "revisar_codigo",
+   "alertas_anual": 13,
+   "corrigidos_origem": null,
+   "alertas": 13,
+   "sem_nascimento_anual": 10,
+   "provas": 7,
+   "provas_anual": 7
+  },
+  {
+   "motivo": "revisar_sobreposicao",
+   "alertas_anual": 468,
+   "corrigidos_origem": null,
+   "alertas": 468,
+   "sem_nascimento_anual": 370,
+   "provas": 27,
+   "provas_anual": 27
+  },
+  {
+   "motivo": "revisar_vizinha",
+   "alertas_anual": 7186,
+   "corrigidos_origem": null,
+   "alertas": 7188,
+   "sem_nascimento_anual": 5706,
+   "provas": 528,
+   "provas_anual": 526
+  },
+  {
+   "motivo": "total",
+   "alertas_anual": 7667,
+   "corrigidos_origem": 179611,
+   "alertas": 7669,
+   "sem_nascimento_anual": 6086,
+   "provas": 557,
+   "provas_anual": 555
+  }
+ ]
+}

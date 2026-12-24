@@ -1,0 +1,233 @@
+[
+  {
+    "p": 63,
+    "kind": "open",
+    "title": "Porte e organização"
+  },
+  {
+    "p": 64,
+    "src": 71,
+    "kind": "waffle",
+    "title": "As pequenas são maioria",
+    "big": "57,4%",
+    "value": 57.4,
+    "caption": "das corridas de rua do ranking tiveram menos de 500 chegadas.",
+    "note": "Somamos todos os percursos de cada uma das 7.732 provas. Uma lista parcial pode fazer a corrida parecer menor.",
+    "a": 12
+  },
+  {
+    "p": 65,
+    "src": 72,
+    "kind": "pair",
+    "title": "O peso das grandes corridas",
+    "big": "48,4%",
+    "caption": "das chegadas de rua do ranking se concentram nas 774 maiores provas.",
+    "chart": "Chegadas por grupo de provas",
+    "rows": [
+      ["774 maiores", 3264435, "3.264.435"],
+      ["6.958 restantes", 3481706, "3.481.706"]
+    ],
+    "note": "Ordenamos as corridas pelo total de chegadas. As 774 primeiras representam cerca de uma em cada dez provas do ranking.",
+    "a": 12
+  },
+  {
+    "p": 66,
+    "src": 75,
+    "kind": "photo",
+    "title": "Quem organiza a largada?",
+    "big": "79%",
+    "caption": "das provas do calendário nacional ficaram sem organizador identificado.",
+    "note": "Cruzamos os nomes dos organizadores com o cadastro de fornecedores. Em 9.812 das 12.421 provas, faltou essa informação.",
+    "a": 12
+  },
+  {
+    "p": 67,
+    "src": 76,
+    "kind": "type",
+    "title": "O alcance dos dez maiores",
+    "big": "30,96%",
+    "caption": "das chegadas com organizador identificado pelo nome vieram das provas dos dez maiores.",
+    "note": "O grupo soma 641.197 chegadas. A falta de nomes em tantos cadastros impede estimar sua participação no mercado nacional.",
+    "a": 12
+  },
+  {
+    "p": 68,
+    "src": 78,
+    "kind": "track",
+    "title": "A mesma etapa, um ano depois",
+    "big": "52,04%",
+    "value": 52.04,
+    "caption": "dos vínculos entre prova e circuito em 2026 já apareciam em 2025.",
+    "note": "Encontramos 102 repetições em 196 vínculos. Uma etapa pode parecer nova se o cadastro do ano anterior omitiu o circuito.",
+    "a": 12
+  },
+  {
+    "p": 69,
+    "kind": "open",
+    "title": "Inscrições"
+  },
+  {
+    "p": 70,
+    "src": 79,
+    "kind": "bib",
+    "title": "Quanto custa um número de peito?",
+    "big": "R$ 90",
+    "caption": "foi a mediana do menor preço geral anunciado nas 902 provas com essa informação.",
+    "note": "A amostra cobre 7,49% das 12.045 provas de rua elegíveis. O anúncio exclui taxas extras e o valor pago é desconhecido.",
+    "a": 13
+  },
+  {
+    "p": 71,
+    "src": 82,
+    "kind": "photo",
+    "title": "Dobrar a distância muda o preço?",
+    "big": "95,7%",
+    "caption": "das provas com ofertas gerais nos 5 e nos 10 km anunciaram o mesmo preço mínimo para os dois percursos.",
+    "note": "Comparamos os percursos dentro de 279 provas. Em nove delas, os 10 km custavam mais. Em três, custavam menos.",
+    "a": 13
+  },
+  {
+    "p": 72,
+    "src": 84,
+    "kind": "bars",
+    "title": "Da oferta de entrada ao preço geral",
+    "big": "R$ 30",
+    "caption": "foi a diferença mediana entre o menor preço geral e a oferta de entrada nas 901 provas com ambos os valores.",
+    "chart": "Preço geral x entrada em 901 provas",
+    "rows": [
+      ["Acima", 654, "654"],
+      ["Igual", 243, "243"],
+      ["Abaixo", 4, "4"]
+    ],
+    "note": "A entrada pode incluir descontos restritos a certos grupos. Calculamos a diferença em cada prova antes de obter a mediana.",
+    "a": 13
+  },
+  {
+    "p": 73,
+    "kind": "open",
+    "title": "Maratonas"
+  },
+  {
+    "p": 74,
+    "src": 85,
+    "kind": "type",
+    "title": "Na linha de chegada dos 42 km",
+    "big": "79.090",
+    "caption": "chegadas nas 96 maratonas de rua com resultados em 2026.",
+    "note": "A seleção provisória de 42 a 42,2 km ainda inclui 560 resultados de revezamento. A revisão de modalidade e terreno pode alterar o total.",
+    "a": 14
+  },
+  {
+    "p": 75,
+    "src": 86,
+    "kind": "pair",
+    "title": "Quando a maratona se repete",
+    "big": "+11,3%",
+    "caption": "de crescimento nas chegadas das 39 maratonas com resultados comparáveis nos dois anos.",
+    "chart": "Chegadas nas mesmas 39 maratonas",
+    "rows": [
+      ["2025", 53562, "53.562"],
+      ["2026", 59624, "59.624"]
+    ],
+    "note": "No total nacional dos 42 km, a alta foi de 34,4%. A ampliação da coleta pode explicar parte dessa diferença.",
+    "a": 14
+  },
+  {
+    "p": 76,
+    "src": 88,
+    "kind": "photo",
+    "title": "Quem cruza a linha dos 42 km?",
+    "big": "70,8%",
+    "caption": "das chegadas com idade conhecida nas maratonas foram de pessoas de 30 a 49 anos.",
+    "note": "Havia idade em 72.334 das 79.090 chegadas. Os resultados oficiais de Floripa entram no total e ficam fora da distribuição por idade.",
+    "a": 14
+  },
+  {
+    "p": 77,
+    "src": 89,
+    "kind": "slope",
+    "title": "A meia ao lado da maratona",
+    "big": "124.766",
+    "caption": "chegadas na meia em 2026, mais que o dobro do volume da maratona nas mesmas 35 provas.",
+    "chart": "Chegadas nas mesmas 35 provas",
+    "rows": [
+      ["21 km", 104821, "104.821", 124766, "124.766"],
+      ["42 km", 52182, "52.182", 57902, "57.902"]
+    ],
+    "note": "Em 2026, 85 das 96 maratonas também tiveram chegadas nos 21 km. O gráfico acompanha só as provas com resultados nos dois percursos desde 2025.",
+    "a": 14
+  },
+  {
+    "p": 78,
+    "src": 90,
+    "kind": "list",
+    "title": "O Rio puxa o pelotão",
+    "big": "14.120",
+    "caption": "chegadas fizeram da Internacional do Rio de Janeiro a maior maratona do país na contagem provisória.",
+    "chart": "As três maiores maratonas por chegadas",
+    "rows": [
+      ["Internacional do Rio de Janeiro", 14120, "14.120"],
+      ["Internacional de Porto Alegre", 7452, "7.452"],
+      ["SP City Marathon", 6642, "6.642"]
+    ],
+    "note": "Até 16 de dezembro, as dez maiores maratonas reuniram 64,2% das chegadas registradas nos 42 km.",
+    "a": 14
+  },
+  {
+    "p": 79,
+    "kind": "open",
+    "title": "Fontes, limitações e citação"
+  },
+  {
+    "p": 80,
+    "src": 94,
+    "kind": "ring",
+    "title": "Até onde vai a coleta?",
+    "big": "64,16%",
+    "value": 64.16,
+    "caption": "das 12.421 provas do calendário nacional tinham pelo menos um resultado coletado.",
+    "note": "Uma lista parcial já conta como coleta. Das 7.969 provas com resultados, 47 ficaram sem nenhuma chegada válida para o estudo.",
+    "a": 15
+  },
+  {
+    "p": 81,
+    "src": 91,
+    "kind": "bib",
+    "title": "Quantas vezes uma pessoa conta?",
+    "big": "3",
+    "caption": "chegadas entram na conta se a mesma pessoa conclui três provas com resultados válidos.",
+    "note": "Contamos cada conclusão homologada com código final zero. A data de encerramento da prova define em que período ela entra.",
+    "a": 15
+  },
+  {
+    "p": 82,
+    "src": 92,
+    "kind": "photo",
+    "title": "Quando a idade é uma faixa",
+    "big": "14,3%",
+    "caption": "das chegadas do país tiveram a geração estimada pela idade central da faixa etária.",
+    "note": "Usamos essa aproximação quando a faixa tem os dois limites, começa aos 14 anos ou mais e atravessa duas gerações. No empate, vale a idade menor.",
+    "a": 15
+  },
+  {
+    "p": 83,
+    "src": 95,
+    "kind": "bars",
+    "title": "O que a revisão encontrou?",
+    "big": "1.007",
+    "caption": "registros de 38 provas saíram da contagem após a revisão dos resultados.",
+    "chart": "Registros retirados por motivo",
+    "rows": [
+      ["Desclassificação", 965, "965"],
+      ["Não largou", 26, "26"],
+      ["Não concluiu", 16, "16"]
+    ],
+    "note": "O total passou a 6.813.461 chegadas. As 7.922 provas continuaram na base.",
+    "a": 15
+  },
+  {
+    "p": 84,
+    "kind": "close",
+    "title": "Como citar esta edição"
+  }
+]

@@ -1,0 +1,397 @@
+{
+ "duplas": [
+  [
+   49634,
+   "CORRIDA OUTUBRO ROSA MOVIMENTO QUE CUIDA 2026",
+   "2026-10-24",
+   "GOIANIA",
+   "PE",
+   true
+  ],
+  [
+   43488,
+   "Corrida Move2Run 2026",
+   "2026-06-06",
+   "",
+   "",
+   true
+  ],
+  [
+   39279,
+   "6º CROSS DUATHLON - LOKOS DO PEDAL 2026",
+   "2026-03-15",
+   "ALTO ALEGRE",
+   "SP",
+   true
+  ],
+  [
+   36467,
+   "2ª EDIÇÃO - 4ª COPA PEIXE BIKE SHOP",
+   "2026-04-26",
+   "Martinópolis",
+   "SP",
+   true
+  ],
+  [
+   44174,
+   "2º CORRIDA PACE E POEIRA",
+   "2026-08-23",
+   "Paiçandu",
+   "PR",
+   true
+  ],
+  [
+   36470,
+   "1ª EDIÇÃO - 4ª COPA PEIXE BIKE SHOP",
+   "2026-03-08",
+   "",
+   "SP",
+   true
+  ],
+  [
+   37137,
+   "5ª DESAFIO KIDS - LOKOS DO PEDAL 2026",
+   "2026-02-22",
+   "",
+   "SP",
+   true
+  ],
+  [
+   36559,
+   "MARATONA FRANCISCANA - LOKOS DO PEDAL 2026",
+   "2026-10-04",
+   "PENÁPOLIS",
+   "SP",
+   true
+  ],
+  [
+   36457,
+   "5ª EDIÇÃO - 4ª COPA PEIXE BIKE SHOP",
+   "2026-10-18",
+   "Rinópolis",
+   "SP",
+   true
+  ],
+  [
+   36461,
+   "4ª EDIÇÃO - 4ª COPA PEIXE BIKE SHOP",
+   "2026-08-16",
+   "OSVALDO CRUZ",
+   "SP",
+   true
+  ],
+  [
+   36464,
+   "3ª EDIÇÃO - 4ª COPA PEIXE BIKE SHOP",
+   "2026-06-28",
+   "",
+   "SP",
+   true
+  ],
+  [
+   36560,
+   "5º CROSS DUATHLON - LOKOS DO PEDAL 2026",
+   "2026-03-15",
+   "",
+   "SP",
+   true
+  ]
+ ],
+ "faixas": [
+  {
+   "id_evento": 50369,
+   "ok": 239,
+   "n": 305
+  },
+  {
+   "id_evento": 46644,
+   "ok": 378,
+   "n": 394
+  },
+  {
+   "id_evento": 51241,
+   "ok": 170,
+   "n": 170
+  },
+  {
+   "id_evento": 47128,
+   "ok": 220,
+   "n": 244
+  },
+  {
+   "id_evento": 46604,
+   "ok": 0,
+   "n": 341
+  },
+  {
+   "id_evento": 51179,
+   "ok": 152,
+   "n": 170
+  },
+  {
+   "id_evento": 48881,
+   "ok": 860,
+   "n": 988
+  },
+  {
+   "id_evento": 50950,
+   "ok": 366,
+   "n": 366
+  },
+  {
+   "id_evento": 51177,
+   "ok": 97,
+   "n": 183
+  },
+  {
+   "id_evento": 45853,
+   "ok": 223,
+   "n": 223
+  },
+  {
+   "id_evento": 50140,
+   "ok": 300,
+   "n": 344
+  },
+  {
+   "id_evento": 46698,
+   "ok": 243,
+   "n": 243
+  },
+  {
+   "id_evento": 51116,
+   "ok": 152,
+   "n": 307
+  },
+  {
+   "id_evento": 50861,
+   "ok": 105,
+   "n": 105
+  },
+  {
+   "id_evento": 49230,
+   "ok": 543,
+   "n": 690
+  },
+  {
+   "id_evento": 49876,
+   "ok": 205,
+   "n": 231
+  },
+  {
+   "id_evento": 50938,
+   "ok": 41,
+   "n": 41
+  },
+  {
+   "id_evento": 51952,
+   "ok": 163,
+   "n": 224
+  },
+  {
+   "id_evento": 50423,
+   "ok": 311,
+   "n": 441
+  },
+  {
+   "id_evento": 59312,
+   "ok": 352,
+   "n": 352
+  },
+  {
+   "id_evento": 49383,
+   "ok": 239,
+   "n": 307
+  },
+  {
+   "id_evento": 59557,
+   "ok": 169,
+   "n": 169
+  },
+  {
+   "id_evento": 50792,
+   "ok": 650,
+   "n": 650
+  },
+  {
+   "id_evento": 51239,
+   "ok": 114,
+   "n": 114
+  },
+  {
+   "id_evento": 49634,
+   "ok": 0,
+   "n": 141
+  },
+  {
+   "id_evento": 51087,
+   "ok": 967,
+   "n": 2087
+  },
+  {
+   "id_evento": 49778,
+   "ok": 134,
+   "n": 199
+  },
+  {
+   "id_evento": 47565,
+   "ok": 236,
+   "n": 372
+  }
+ ],
+ "mun": [
+  [
+   476,
+   "São Luís",
+   "MA",
+   2111300
+  ],
+  [
+   935,
+   "Canguaretama",
+   "RN",
+   2402204
+  ],
+  [
+   961,
+   "Goiana",
+   "PE",
+   2606200
+  ],
+  [
+   3104,
+   "Alto Alegre",
+   "SP",
+   3501103
+  ],
+  [
+   4439,
+   "Alto Alegre",
+   "RS",
+   4300554
+  ],
+  [
+   5486,
+   "Brasília",
+   "DF",
+   5300108
+  ],
+  [
+   5539,
+   "Alto Alegre",
+   "RR",
+   1400050
+  ],
+  [
+   5549,
+   "Pacaraima",
+   "RR",
+   1400456
+  ]
+ ],
+ "externo": [
+  [
+   38202,
+   "PT",
+   null,
+   "Porto"
+  ],
+  [
+   51544,
+   "US",
+   null,
+   "New York"
+  ],
+  [
+   49630,
+   "GY",
+   "XX",
+   "LETHEM"
+  ],
+  [
+   51543,
+   "US",
+   "XX",
+   "Chicago"
+  ],
+  [
+   51542,
+   "DE",
+   null,
+   "Berlim"
+  ],
+  [
+   48087,
+   "AR",
+   "PE",
+   "Buenos Aires"
+  ],
+  [
+   47582,
+   "US",
+   "XX",
+   "COCOA"
+  ],
+  [
+   51541,
+   "GB",
+   "XX",
+   "Londres"
+  ],
+  [
+   51540,
+   "US",
+   null,
+   "Boston"
+  ],
+  [
+   52196,
+   "UY",
+   "UR",
+   "Montevidéu"
+  ]
+ ],
+ "censo": [
+  [
+   "Açu",
+   "RN",
+   20
+  ],
+  [
+   "Assú",
+   "RN",
+   4
+  ]
+ ],
+ "g06": {
+  "vazios": 52,
+  "conferem": 2748,
+  "n": 2825
+ },
+ "cidades": [
+  [
+   "tb_cidades_pk",
+   "CREATE UNIQUE INDEX tb_cidades_pk ON public.tb_cidades USING btree (cod_cidade)"
+  ],
+  [
+   "tb_cidades_cod_cidade_uindex",
+   "CREATE UNIQUE INDEX tb_cidades_cod_cidade_uindex ON public.tb_cidades USING btree (cod_cidade)"
+  ],
+  [
+   "tb_cidades_nome_cidade_index",
+   "CREATE INDEX tb_cidades_nome_cidade_index ON public.tb_cidades USING btree (nome_cidade)"
+  ],
+  [
+   "tbbi_dim_localidade_pk",
+   "CREATE UNIQUE INDEX tbbi_dim_localidade_pk ON public.tbbi_dim_localidade USING btree (id_localidade)"
+  ],
+  [
+   "tbbi_dim_localidade_id_localidade_uindex",
+   "CREATE UNIQUE INDEX tbbi_dim_localidade_id_localidade_uindex ON public.tbbi_dim_localidade USING btree (id_localidade)"
+  ],
+  [
+   "tbbi_dim_localidade_estado_nome_cidade_index",
+   "CREATE INDEX tbbi_dim_localidade_estado_nome_cidade_index ON public.tbbi_dim_localidade USING btree (estado, nome_cidade)"
+  ]
+ ]
+}

@@ -54,5 +54,61 @@ queryExecute("INSERT INTO public.tb_evento_corridas VALUES (42343,'Hope Run','Pa
 ambiguousHope=matcher.match(hope,"Patos de Minas","MG",day,day);
 check(ambiguousHope.status EQ "review" AND arrayLen(ambiguousHope.events) EQ 2,"Identical short names in the same municipality and date remain ambiguous");
 
+queryExecute("ALTER TABLE public.tb_evento_corridas ADD COLUMN url_resultado text, ADD COLUMN url_wiclax text");
+queryExecute("CREATE TABLE public.tb_resultados (id_evento integer)");
+queryExecute("CREATE TABLE public.tb_evento_corridas_percursos (id_evento integer, percurso_evento numeric, unidade_de_medida text)");
+queryExecute("INSERT INTO public.tb_evento_corridas_percursos VALUES (42337,5,'Km'),(42337,5000,'m'),(42337,400,'m'),(42337,10.5,'km'),(42337,0,'km')");
+queryExecute("INSERT INTO public.tb_resultados VALUES (42337)");
+queryExecute("UPDATE public.tb_evento_corridas SET data_final=NULL,
+    url_resultado='https://result.racetag.com.br/fixture/##/etapa/',
+    url_wiclax='https://result.racetag.com.br/fixture/data/ABC/event.json' WHERE id_evento=42337");
+queryExecute("UPDATE public.tb_evento_corridas SET url_resultado='https://timer.example/##/fixture?ignored=1',
+    url_wiclax='https://timer.example/data/ABC/event.json?ignored=1' WHERE id_evento=42340");
+incoming={name="6ª Corrida Rústica No Limite",startDate="2026-11-29",endDate="2026-11-29",
+    url="https://resultados.racetag.com.br/fixture/data/ABC/event.json",publicUrl="https://resultados.racetag.com.br/fixture/##/etapa"};
+location={city="Curvelo",state="MG"};
+transaction {
+    queryExecute("SET TRANSACTION READ ONLY");
+    check(matcher.match(name,"Curvelo","MG",day,day).status EQ "probable","A missing finish date defaults to the start");
+    choices=matcher.comparisonEvents([],incoming,location);
+    check(arrayLen(choices) EQ 1 AND choices[1].eventId EQ 42337 AND choices[1].urlMatch
+        AND choices[1].sameCity AND choices[1].sameDate AND choices[1].editionConflict AND choices[1].hasResults
+        AND arrayToList(choices[1].distances) EQ "400,5000,10500","Exact pair of aliases supplies review evidence, not a link");
+    check(!choices[1].nameCandidate AND choices[1].stateComparison EQ "match" AND choices[1].cityComparison EQ "match"
+        AND choices[1].technicalComparison EQ "match" AND choices[1].publicComparison EQ "match",
+        "Alias-only candidate: both URLs match including the optional trailing slash, not a ranked name");
+    choices=matcher.comparisonEvents([],incoming,{city="CÚRVELO",state="SP"});
+    check(choices[1].cityComparison EQ "match" AND choices[1].stateComparison EQ "different" AND !choices[1].sameCity,
+        "City label ignores accents and case without relaxing the combined city and UF check");
+    choices=matcher.comparisonEvents([],incoming,{city="Pirapora",state="MG"});
+    check(choices[1].cityComparison EQ "different" AND choices[1].stateComparison EQ "match" AND !choices[1].sameCity,
+        "Same state does not imply the same municipality");
+    choices=matcher.comparisonEvents([],incoming,{city="",state=""});
+    check(choices[1].cityComparison EQ "missing" AND choices[1].stateComparison EQ "missing" AND !choices[1].sameCity,
+        "Missing geography does not mean a mismatch");
+    incoming.publicUrl=replace(incoming.publicUrl,"etapa","outra");
+    check(!arrayLen(matcher.comparisonEvents([],incoming,location)),"A matching technical ID alone is insufficient");
+    choices=matcher.comparisonEvents([{eventId=42337}],incoming,location);
+    check(choices[1].nameCandidate AND choices[1].technicalComparison EQ "match" AND choices[1].publicComparison EQ "different"
+        AND !choices[1].urlMatch,"A different public slug is not hidden by a matching technical reference");
+    incoming.publicUrl=replace(incoming.publicUrl,"outra","etapa");
+    incoming.url=replace(incoming.url,"fixture","elsewhere");
+    check(!arrayLen(matcher.comparisonEvents([],incoming,location)),"Identical slugs do not match across timer folders");
+    choices=matcher.comparisonEvents([{eventId=42337}],incoming,location);
+    check(arrayLen(choices) EQ 1 AND !choices[1].urlMatch AND choices[1].hasUrls,"A name candidate with other addresses is flagged");
+    check(choices[1].technicalComparison EQ "different" AND choices[1].publicComparison EQ "match",
+        "A different timer folder is flagged separately from the matching public reference");
+    choices=matcher.comparisonEvents([{eventId=42339},{eventId=42340}],incoming,location);
+    check(!choices[1].hasUrls AND choices[1].technicalComparison EQ "missing" AND choices[1].publicComparison EQ "missing",
+        "Unregistered URLs are not mismatches");
+    check(choices[2].hasUrls AND choices[2].technicalComparison EQ "missing" AND choices[2].publicComparison EQ "missing"
+        AND !len(choices[2].url) AND !len(choices[2].publicUrl),"Private URLs are neither comparable nor exposed");
+    incoming.publicUrl="";
+    choices=matcher.comparisonEvents([{eventId=42337}],incoming,location);
+    check(choices[1].publicComparison EQ "missing" AND !choices[1].urlMatch,"A missing provider URL is not a mismatch");
+    check(!len(matcher.reviewUrl("https://example.invalid/##/race?foo=bar")) AND !len(matcher.reviewUrl("https://user@example.invalid/##/race"))
+        AND !len(matcher.reviewUrl("javascript:alert(1)")),"Private or unsafe URLs are never displayed");
+}
+
 writeOutput("RACETAG_CATALOG_MATCHER_OK");
 </cfscript>

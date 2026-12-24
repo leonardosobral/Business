@@ -1,0 +1,71 @@
+{
+  "corridas": [
+    [
+      33084,
+      "CORRIDA E CAMINHADA DA CONSCIENCIA - 2025",
+      "São Paulo",
+      "SP",
+      "2025-11-20",
+      "https://cloudngui.z15.web.core.windows.net/?idCorrida=CONSCIE",
+      "",
+      "299861325"
+    ],
+    [
+      51270,
+      "CORRIDA ZUMBI DOS PALMARES 2026",
+      "Uberlândia",
+      "MG",
+      "2026-11-20",
+      "https://timeaction.com.br/evento/zumbidospalmares2026",
+      "",
+      "358256786"
+    ],
+    [
+      46229,
+      "9ª CORRIDA E CAMINHADA DA CONSCIÊNCIA - 2026",
+      "Pacaembu",
+      "SP",
+      "2026-11-20",
+      "https://resultadorun.com.br/prova.php?slug=9a-corrida-e-camin",
+      "",
+      "343627513"
+    ],
+    [
+      37644,
+      "2ª CORRIDA E CAMINHADA ZUMBI DOS PALMARES",
+      "Caém",
+      "BA",
+      "2026-02-08",
+      "https://cloudngui.z15.web.core.windows.net/?idCorrida=CONSCIE",
+      "",
+      "358341546"
+    ]
+  ],
+  "n": [
+    [
+      46229,
+      3,
+      98
+    ],
+    [
+      37644,
+      5,
+      953
+    ],
+    [
+      46229,
+      10,
+      263
+    ],
+    [
+      46229,
+      5,
+      843
+    ],
+    [
+      37644,
+      10,
+      606
+    ]
+  ]
+}

@@ -1,0 +1,370 @@
+{
+ "cutoff": "2026-12-16",
+ "status": "ready_for_review",
+ "quality": {
+  "fact": 6859404,
+  "events": 7955,
+  "eligible": 6859404,
+  "null_pcd": 0,
+  "null_sex": 0,
+  "null_time": 0,
+  "zero_time": 86,
+  "last_event": "2026-12-13",
+  "manutencao": {
+   "sem_idade": 2108,
+   "lote_sp_2025": 1559,
+   "controle_idades": 498,
+   "controle_mensal": 497,
+   "idades_execucao": 496,
+   "provas_sem_idade": [
+    40541,
+    41495,
+    43491,
+    46804,
+    47602
+   ],
+   "faixas_complementadas": 221
+  },
+  "conciliacao": [
+   {
+    "ano": 2025,
+    "fim": "2025-12-16",
+    "reservas": 0,
+    "provas_ativas": 9180,
+    "provas_brutas": 9190,
+    "provas_finais": 9180,
+    "provas_inativas": 10,
+    "reservas_ativas": 0,
+    "desconto_liquido": 0,
+    "conclusoes_ativas": 5212923,
+    "conclusoes_brutas": 5214017,
+    "conclusoes_finais": 5212923,
+    "provas_ativo_nulo": 0,
+    "conclusoes_inativas": 1094,
+    "conclusoes_reservas": 0,
+    "conclusoes_ativo_nulo": 0,
+    "reservas_ja_excluidas": 0,
+    "conclusoes_ja_excluidas": 0
+   },
+   {
+    "ano": 2025,
+    "fim": "2025-12-31",
+    "reservas": 0,
+    "provas_ativas": 9448,
+    "provas_brutas": 9459,
+    "provas_finais": 9448,
+    "provas_inativas": 11,
+    "reservas_ativas": 0,
+    "desconto_liquido": 0,
+    "conclusoes_ativas": 5382537,
+    "conclusoes_brutas": 5383631,
+    "conclusoes_finais": 5382537,
+    "provas_ativo_nulo": 0,
+    "conclusoes_inativas": 1094,
+    "conclusoes_reservas": 0,
+    "conclusoes_ativo_nulo": 0,
+    "reservas_ja_excluidas": 0,
+    "conclusoes_ja_excluidas": 0
+   },
+   {
+    "ano": 2026,
+    "fim": "2026-12-16",
+    "reservas": 20,
+    "provas_ativas": 12509,
+    "provas_brutas": 12544,
+    "provas_finais": 12490,
+    "provas_inativas": 35,
+    "reservas_ativas": 19,
+    "desconto_liquido": 13761,
+    "conclusoes_ativas": 6873165,
+    "conclusoes_brutas": 6875186,
+    "conclusoes_finais": 6859404,
+    "provas_ativo_nulo": 0,
+    "conclusoes_inativas": 2021,
+    "conclusoes_reservas": 14899,
+    "conclusoes_ativo_nulo": 0,
+    "reservas_ja_excluidas": 1,
+    "conclusoes_ja_excluidas": 1138
+   }
+  ],
+  "duplicidades": {
+   "mapa": [
+    {
+     "reserva": 38000,
+     "retirar": 837,
+     "principal": 32659,
+     "data_final": "2026-03-15",
+     "reserva_ativa": true,
+     "desconto_liquido": 837
+    },
+    {
+     "reserva": 39936,
+     "retirar": 276,
+     "principal": 38294,
+     "data_final": "2026-03-08",
+     "reserva_ativa": true,
+     "desconto_liquido": 276
+    },
+    {
+     "reserva": 40339,
+     "retirar": 2926,
+     "principal": 38904,
+     "data_final": "2026-03-28",
+     "reserva_ativa": true,
+     "desconto_liquido": 2926
+    },
+    {
+     "reserva": 39780,
+     "retirar": 278,
+     "principal": 38977,
+     "data_final": "2026-03-01",
+     "reserva_ativa": true,
+     "desconto_liquido": 278
+    },
+    {
+     "reserva": 48041,
+     "retirar": 1138,
+     "principal": 38983,
+     "data_final": "2026-09-20",
+     "reserva_ativa": false,
+     "desconto_liquido": 0
+    },
+    {
+     "reserva": 41763,
+     "retirar": 716,
+     "principal": 41589,
+     "data_final": "2026-05-01",
+     "reserva_ativa": true,
+     "desconto_liquido": 716
+    },
+    {
+     "reserva": 42218,
+     "retirar": 324,
+     "principal": 41666,
+     "data_final": "2026-05-03",
+     "reserva_ativa": true,
+     "desconto_liquido": 324
+    },
+    {
+     "reserva": 43005,
+     "retirar": 714,
+     "principal": 42422,
+     "data_final": "2026-05-24",
+     "reserva_ativa": true,
+     "desconto_liquido": 714
+    },
+    {
+     "reserva": 45269,
+     "retirar": 223,
+     "principal": 43055,
+     "data_final": "2026-07-19",
+     "reserva_ativa": true,
+     "desconto_liquido": 223
+    },
+    {
+     "reserva": 43753,
+     "retirar": 1021,
+     "principal": 44967,
+     "data_final": "2026-07-12",
+     "reserva_ativa": true,
+     "desconto_liquido": 1021
+    },
+    {
+     "reserva": 47353,
+     "retirar": 534,
+     "principal": 45955,
+     "data_final": "2026-09-06",
+     "reserva_ativa": true,
+     "desconto_liquido": 534
+    },
+    {
+     "reserva": 47355,
+     "retirar": 900,
+     "principal": 46042,
+     "data_final": "2026-09-06",
+     "reserva_ativa": true,
+     "desconto_liquido": 900
+    },
+    {
+     "reserva": 47112,
+     "retirar": 1684,
+     "principal": 47111,
+     "data_final": "2026-08-30",
+     "reserva_ativa": true,
+     "desconto_liquido": 1684
+    },
+    {
+     "reserva": 42267,
+     "retirar": 140,
+     "principal": 48363,
+     "data_final": "2026-08-29",
+     "reserva_ativa": true,
+     "desconto_liquido": 140
+    },
+    {
+     "reserva": 48173,
+     "retirar": 135,
+     "principal": 48512,
+     "data_final": "2026-10-24",
+     "reserva_ativa": true,
+     "desconto_liquido": 135
+    },
+    {
+     "reserva": 59650,
+     "retirar": 440,
+     "principal": 48744,
+     "data_final": "2026-12-06",
+     "reserva_ativa": true,
+     "desconto_liquido": 440
+    },
+    {
+     "reserva": 59274,
+     "retirar": 1696,
+     "principal": 49056,
+     "data_final": "2026-11-28",
+     "reserva_ativa": true,
+     "desconto_liquido": 1696
+    },
+    {
+     "reserva": 49387,
+     "retirar": 261,
+     "principal": 49283,
+     "data_final": "2026-10-16",
+     "reserva_ativa": true,
+     "desconto_liquido": 261
+    },
+    {
+     "reserva": 59171,
+     "retirar": 221,
+     "principal": 49526,
+     "data_final": "2026-11-28",
+     "reserva_ativa": true,
+     "desconto_liquido": 221
+    },
+    {
+     "reserva": 59035,
+     "retirar": 435,
+     "principal": 51101,
+     "data_final": "2026-11-22",
+     "reserva_ativa": true,
+     "desconto_liquido": 435
+    }
+   ],
+   "pares": 20,
+   "celula": 511,
+   "versao": 1,
+   "revisao": "20261217",
+   "triagem": 492,
+   "execucao": 495,
+   "pendentes": 31,
+   "sha256_sql": "8e4f701aae24fa9ac8e5f18035687063c7daa34eb2155b6fd9e66176ce612a8a",
+   "md5_resultado": "e9bad3b23e4a246b06f729124a5c31c9",
+   "desconto_liquido": 13761,
+   "conclusoes_reservas": 14899,
+   "reservas_ja_excluidas": 1,
+   "conclusoes_ja_excluidas": 1138
+  },
+  "null_distance": 0,
+  "unresolved_timer": 6833560,
+  "unresolved_locality": 7629,
+  "unresolved_organizer": 4782352,
+  "missing_date_dimension": 0,
+  "null_event_homologated": 6787156
+ },
+ "periodos": [
+  {
+   "ano": 2025,
+   "fim": "2025-12-16",
+   "com_coleta": 5045,
+   "cadastradas": 9180,
+   "ultima_prova": "2025-12-16",
+   "participacoes": 5212923,
+   "com_concluintes": 5043
+  },
+  {
+   "ano": 2025,
+   "fim": "2025-12-31",
+   "com_coleta": 5182,
+   "cadastradas": 9448,
+   "ultima_prova": "2025-12-31",
+   "participacoes": 5382537,
+   "com_concluintes": 5180
+  },
+  {
+   "ano": 2026,
+   "fim": "2026-12-16",
+   "com_coleta": 8003,
+   "cadastradas": 12490,
+   "ultima_prova": "2026-12-13",
+   "participacoes": 6859404,
+   "com_concluintes": 7955
+  }
+ ],
+ "loaded_at": "2026-12-17T08:20:04.218587-03:00",
+ "singleton": true,
+ "checked_at": "2026-12-17T08:22:38.14671-03:00",
+ "snapshot_id": "358537186:358537186:",
+ "monthly_rows": [
+  {
+   "rows": 191347,
+   "month": "2026-01-01"
+  },
+  {
+   "rows": 185819,
+   "month": "2026-02-01"
+  },
+  {
+   "rows": 610610,
+   "month": "2026-03-01"
+  },
+  {
+   "rows": 502106,
+   "month": "2026-04-01"
+  },
+  {
+   "rows": 789064,
+   "month": "2026-05-01"
+  },
+  {
+   "rows": 582368,
+   "month": "2026-06-01"
+  },
+  {
+   "rows": 553837,
+   "month": "2026-07-01"
+  },
+  {
+   "rows": 810127,
+   "month": "2026-08-01"
+  },
+  {
+   "rows": 787120,
+   "month": "2026-09-01"
+  },
+  {
+   "rows": 502337,
+   "month": "2026-10-01"
+  },
+  {
+   "rows": 967411,
+   "month": "2026-11-01"
+  },
+  {
+   "rows": 377258,
+   "month": "2026-12-01"
+  }
+ ],
+ "views_before": {
+  "estudo.vw_resultados_2026": "5524665b7c60ed7455fceb7d36b56aca",
+  "estudo.vwbi_perfil_br_2026": "5960d1f7eebb55b41f3211ea7e3d71c4",
+  "public.vwbi_fat_perfil_br_2026": "fddd821daa89826c4284eb5a81b954d0",
+  "estudo.vw_resultados_comparativo_2025_2026": "5d6c7b6d81cbbe774e0963e6e8ab65fb"
+ },
+ "function_contract": {
+  "public.get_id_categoria_cbat(int4range)": "aa6fe20f75af7d049cc0cb1bb49fbfc5",
+  "public.get_id_geracao(int4range,integer)": "4ceab31871e33e5eb841c16d6e37cd82",
+  "public.get_id_geracao(int4range,integer,date,date)": "221972b658c5e11554e75a9b361da415",
+  "public.get_id_dim_faixa(numeric,time without time zone)": "547a306bfba2b1bd9fe072b76869608d"
+ },
+ "source_script_sha256": "d9907382d2de1c9d396d4edb0d23c907c89aa0e74bca62cfa6783c99b34c6a08"
+}

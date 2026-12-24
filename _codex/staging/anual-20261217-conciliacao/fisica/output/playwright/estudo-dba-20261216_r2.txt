@@ -1,0 +1,46 @@
+ROAD RUNNERS BUSINESS  /  ESTUDO  /  USO INTERNO
+Revisão de retenção pelo DBA  |  16/12/2026 · R2  |  20261216_r2
+Inventário de 17/12/2026 08:43 (Brasília)  ·  https://business.roadrunners.run/estudo/bases/
+
+PARE — BASE PROTEGIDA. Mantenha todos os objetos.
+Este roteiro é apenas para conferência. O download não executa alterações.
+- Reserva sugerida para retorno à versão anterior.
+- Confira as menções nas células SQL ativas antes de retirar qualquer objeto.
+
+1  /  Escopo da versão
+Ocupação de 1,21 GB, incluindo 405,38 MB em índices.
+Estimativa de 6.861.917 linhas na tabela de fatos.
+A ocupação atual é uma estimativa do espaço recuperável. Views comuns não armazenam os dados.
+- Tabela  estudo.fat_perfil_br_2026_20261216_r2  ·  1,20 GB
+- Tabela  estudo.edicoes_2025_2026_20261216_r2  ·  5,41 MB
+- Tabela  estudo.fat_perfil_br_2026_20261216_r2_audit  ·  49,15 kB
+- View  estudo.vw_resultados_2026_20261216_r2  ·  0 B
+- View  estudo.vw_resultados_comparativo_2025_2026_20261216_r2  ·  0 B
+- View  estudo.vwbi_perfil_br_2026_20261216_r2  ·  0 B
+
+2  /  Referências a conferir
+Leitor  ·  execução 560  ·  estudo.fat_perfil_br_2026_20261217
+Dependências externas e produtos (0)
+Referências no caderno (2)
+- Célula 484  ·  2026 — Fontes BI do DBA
+  https://business.roadrunners.run/estudo/?caderno=6&secao=63
+- Célula 494  ·  2026 — Fechamento anual · carga e conferência
+  https://business.roadrunners.run/estudo/?caderno=6&secao=69
+Confira as referências com os autores. Uma consulta pode precisar da base para ser executada novamente.
+Verifique também rotinas, SQL dinâmico, cargas agendadas, BI, exportações e aliases sem data.
+A ausência de referências detectadas não garante que a versão esteja em desuso.
+
+3  /  Conferência adicional no PostgreSQL, somente leitura
+Views dependentes diretas, inclusive as internas à versão. Verifique também as demais dependências.
+SELECT DISTINCT c.oid::regclass AS origem, r.ev_class::regclass AS dependente
+FROM pg_catalog.pg_class c
+JOIN pg_catalog.pg_depend d ON d.refobjid = c.oid AND d.refclassid = 'pg_catalog.pg_class'::regclass
+JOIN pg_catalog.pg_rewrite r ON r.oid = d.objid AND d.classid = 'pg_catalog.pg_rewrite'::regclass
+WHERE c.relnamespace = 'estudo'::regnamespace AND r.ev_class <> c.oid
+  AND c.relname ~ '_20261216_r2(_audit)?$'
+ORDER BY 1, 2;
+
+4  /  Decisão e preservação
+[ ] Proteja a base ativa, a última carga, a reserva de retorno e o histórico de consultas e congelamentos.
+[ ] Registre responsável, retenção acordada, motivo e dependências pendentes. Pare diante de qualquer dúvida.
+[ ] Resolva os bloqueios com os responsáveis e gere outro roteiro. Este documento encerra a análise aqui.

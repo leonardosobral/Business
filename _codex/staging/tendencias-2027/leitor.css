@@ -1,0 +1,195 @@
+/* Capítulos do leitor anual. A barra, a navegação e o sumário vêm do shell. */
+.tela {
+  --ink:#151515; --paper:#f6f4ed; --accent:#006659;
+  --line:color-mix(in srgb,currentColor 25%,transparent);
+  --g:clamp(20px,2.55vw,42px);
+  position:relative; isolation:isolate;
+  background:var(--paper); color:var(--ink);
+  font:550 clamp(15px,1.07vw,18px)/1.52 Manrope,Arial,sans-serif;
+}
+.tela:is(.dark,.cover) { --ink:#f6f4ed; --paper:#131313; --accent:var(--rr-yellow) }
+.tela article {
+  margin:auto; max-width:1536px; min-height:calc(100svh - var(--rr-top) - var(--rr-bottom));
+  display:flex; flex-direction:column; justify-content:center; gap:var(--g);
+  padding:clamp(24px,4vh,58px) var(--rr-gutter) clamp(18px,2.7vh,38px);
+}
+.tela :is(h1,h2,h3,p,figure,ol) { margin:0 }
+.tela :where(h1,h2,h3,.stat strong) { font:800 1em/.96 Barlow,Impact,sans-serif; text-wrap:balance }
+.tela h2 { font-size:clamp(48px,4.25vw,76px); text-transform:uppercase; letter-spacing:-.012em }
+.tela h3 { font-size:clamp(28px,2.25vw,38px); line-height:1.03 }
+.tela a { color:inherit; text-decoration:none }
+.tela a:hover { text-decoration:underline; text-underline-offset:.19em }
+.tela a:focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.tela .note, .tela footer { font-size:max(.86em,13px); line-height:1.53; color:color-mix(in srgb,currentColor 81%,var(--paper)) }
+.tela .label, .edition, .owner span {
+  font:800 clamp(11px,.82vw,14px)/1.45 Manrope,Arial,sans-serif;
+  text-transform:uppercase; letter-spacing:.09em; color:var(--accent);
+}
+.tela article>.label:first-child:before,.story>.label:first-child:before {
+  content:""; display:inline-block; height:1em; width:.3em; margin-right:1.08em;
+  vertical-align:-.12em; transform:skew(-10deg); background:currentColor; box-shadow:.52em 0 currentColor;
+}
+.tela .lead { font-weight:700; font-size:clamp(17px,1.29vw,22px); line-height:1.48; max-width:86ch }
+.tela footer { display:flex; align-items:baseline; justify-content:space-between; gap:1em; border-top:1px solid var(--line); padding-top:1em }
+.tela footer a { flex:none; color:var(--accent); font-weight:800 }
+.tela .spread { display:grid; grid-template-columns:1fr 1.03fr; align-items:center; gap:clamp(24px,5vw,86px) }
+.story,.evidence,.actions>div,.plan li>div,.plot,.method {
+  display:flex; min-width:0; flex-direction:column; gap:clamp(14px,1.25vw,22px);
+}
+.story,.evidence { overflow-wrap:break-word }
+.tela .stat { display:flex; align-items:center; gap:1.25em; padding-block:1em; border-block:1px solid var(--line) }
+.stat strong { font-size:clamp(62px,5.8vw,94px); color:var(--accent) }
+.tela .stat p { font-size:.96em }
+.tela .guide a { display:flex; gap:1.1em; align-items:center; padding:.58em 0; border-top:1px solid var(--line); font-weight:750 }
+.guide a:after { content:"↗"; margin-left:auto }
+.tela :is(.guide,.ref,.bet) b { color:var(--accent); font:800 1.35em/1 Barlow,Impact,sans-serif }
+.tela .guide+a { font-weight:750; text-decoration:underline; text-underline-offset:.2em }
+
+/* A mesma ilustração de capa e as faixas fotográficas do estudo anual. */
+.cover:before,.cover:after { content:""; position:absolute; inset:0; z-index:-1 }
+.cover:before { left:38%; background-size:cover; background-position:50% 21% }
+.cover:after { background:linear-gradient(90deg,#131313 38%,#131313e0 43%,transparent 66%),linear-gradient(0deg,#13131377,transparent 40%) }
+.cover-copy { display:flex; flex-direction:column; align-items:flex-start; gap:clamp(14px,2vh,28px); width:54%; text-wrap:balance }
+.owner { display:flex; align-items:center; gap:1.4em; margin-bottom:clamp(14px,3vh,48px) }
+.owner img { display:block; width:clamp(134px,12vw,188px) }
+.owner span { padding-left:1.4em; border-left:1px solid #777; color:var(--ink) }
+.cover h1 { text-transform:uppercase; font-size:clamp(54px,7.2vw,122px); letter-spacing:-.02em; line-height:.91 }
+.cover h1 em { font-style:normal; display:block; color:var(--accent); font-size:1.45em }
+.cover .subtitle { font-weight:800; font-size:clamp(23px,2.05vw,36px); line-height:1.16 }
+.cover .subtitle+p { margin-top:-.35em }
+.cover .begin { display:inline-flex; gap:1.8em; align-items:center; background:var(--accent); color:#101010; padding:.8em 1.08em; font-weight:850; margin-block:.65em }
+.cover .begin span { font-size:1.55em; line-height:1 }
+.edition { color:#ddd; letter-spacing:.06em }
+.photo { position:relative; overflow:hidden; aspect-ratio:3.3; background:#242424 }
+.photo>div { position:absolute; width:100%; height:319%; background-size:cover; top:-109.5%; background-position:50% }
+.f6>div { height:100%; top:0; background-position:50% 28% }
+.f8>div { top:0; background-position:50% 16% }
+.f11>div,.f12>div { top:-219%; background-position:50% 84% }
+
+/* Comparações, escalas e quadros de decisão. */
+.tela table { width:100%; border-collapse:collapse; font-size:clamp(13px,.97vw,16px); font-variant-numeric:tabular-nums }
+.tela caption { text-align:left; padding-bottom:1em }
+.tela :is(th,td) { text-align:right; padding:.78em .5em; border-bottom:1px solid var(--line) }
+.tela th:first-child { text-align:left }
+.tela td { white-space:nowrap }
+.tela thead th { border-top:2px solid; font-weight:850 }
+.tela .marked { color:#101010; background:var(--rr-yellow) }
+.tela .marked>* { font-weight:800 }
+.plot { background:#141414; color:#faf9f5; --accent:var(--rr-yellow); --line:#555; --paper:#141414;
+  padding:clamp(18px,2vw,32px); gap:1em; font-size:max(.96em,14px); font-variant-numeric:tabular-nums }
+.dark .plot { padding:0 }
+.key, .value, .byyear, .delta { display:flex; justify-content:space-between; gap:1em; align-items:center }
+.key span { text-align:right; font-size:.9em; color:#dedede }
+.key strong { color:var(--rr-aqua) }
+.value { margin-top:.35em }
+.value strong,.delta strong { font:800 1.6em/1 Barlow,Impact,sans-serif; min-width:3.35em; text-align:right }
+.track { height:1em; background:#474747; flex:1; position:relative }
+.track i { display:block; height:100%; background:var(--rr-yellow) }
+.track.accent i { background:var(--rr-aqua) }
+.byyear { font-size:.95em }
+.byyear b { min-width:5.1em; text-align:right }
+.byyear+.byyear { margin-top:-.55em }
+.byyear+.key { border-top:1px solid var(--line); padding-top:.9em }
+.delta b,.delta strong { flex:0 0 72px; min-width:0 }
+.track.change { background:none; height:1.35em }
+.track.change:before { content:""; position:absolute; left:50%; inset-block:-1em; width:1px; background:#9d9d9d }
+.change i { position:absolute; left:50% }
+.neg i { left:auto; right:50%; background:#f6f4ed }
+.delta:has(+.origin) i { background:var(--rr-aqua) }
+.origin { text-align:center; font-size:.85em }
+#p9 .plot>.track { flex:none }
+#p9 .plot .stat { padding-top:0; border:none; padding-bottom:0 }
+#p11 .plot { gap:.8em }
+.actions { display:grid; grid-template-columns:repeat(3,1fr); padding-top:1.3em; border-top:2px solid var(--accent); font-size:max(.95em,15px) }
+.actions>div { padding-inline:var(--g); gap:.65em }
+.actions>div+div { border-left:1px solid var(--line) }
+.actions>div:first-child { padding-left:0 }
+.actions>div:last-child { padding-right:0 }
+.actions h3 { color:var(--accent); text-transform:uppercase; font-size:1.85em }
+.budget,.method { display:flex; align-items:center; gap:var(--g); background:#ffe7aa; color:#111; padding:1.35em 1.55em; flex-direction:row }
+.budget .label,.method .label { flex:0 0 18%; color:#262626 }
+#p2 .stat, #p8 .stat { flex-wrap:wrap; gap:.65em }
+#p2 .stat strong,#p8 .stat strong { font-size:clamp(64px,6.8vw,106px) }
+
+/* Hipóteses, calendário de trabalho e notas de método. */
+.tela:is(#p13,#p14,#p15) article { gap:0 }
+.tela:is(#p13,#p14,#p15) :is(h2,.method) { margin-block:16px }
+.tela:is(#p13,#p14,#p15) .lead { margin-bottom:1.35em }
+.tela:is(#p13,#p14,#p15) footer { margin-top:var(--g) }
+.bet,.bet-head,.ref,.plan li { display:grid; gap:var(--g); grid-template-columns:2em 1fr 1fr; padding:1em 0; border-top:1px solid var(--line) }
+.bet-head span:first-child { grid-column:2 }
+.bet:hover,.ref:hover { background:color-mix(in srgb,currentColor 6%,transparent) }
+.bet strong { color:var(--rr-aqua) }
+.plan { padding:0; list-style:none }
+.plan li { grid-template-columns:21% 1fr; padding:1.4em 0 }
+.plan li>div { gap:.6em }
+.plan .label { padding-top:.54em }
+.example strong { color:var(--rr-aqua) }
+.tela .ref { grid-template-columns:2em 22% 1fr }
+.ref small { display:block; font-size:.85em; font-weight:500; margin-top:.2em }
+#p15 .method+.label { margin:1.6em 0 .9em }
+#p15 .note { margin-top:1em; border-top:1px solid var(--line); padding-top:1.25em }
+@media (min-width:941px) and (max-width:1180px) {
+  .tela .spread { gap:3vw; grid-template-columns:.91fr 1.09fr }
+  .tela :is(th,td) { padding:.75em .28em }
+  .tela .stat { flex-wrap:wrap; gap:.8em }
+}
+@media (max-width:940px) {
+  .tela article { width:min(100%,760px); padding-inline:clamp(20px,5vw,40px); gap:28px }
+  .tela .spread { grid-template-columns:100%; gap:24px }
+  .actions { grid-template-columns:100%; gap:1.25em; padding-top:1.25em }
+  .actions>div { padding:0 }
+  .actions>div+div { border-left:none; padding-top:1.25em; border-top:1px solid var(--line) }
+  .cover article { width:100% }
+  .cover-copy { width:58% }
+  .cover h1 { font-size:7.5vw }
+  .tela .stat { gap:1em }
+  .tela h2 { font-size:clamp(42px,7.8vw,65px) }
+  .tela .ref { grid-template-columns:1.55em 26% 1fr }
+  .plan li { grid-template-columns:25% 1fr }
+  .photo { aspect-ratio:3.05 }
+}
+@media (max-width:660px) {
+  .tela { --g:18px }
+  .story,.evidence { gap:18px }
+  .tela article { padding:26px 5.3vw }
+  .tela h2 { font-size:clamp(40px,10.8vw,58px) }
+  .tela h3 { font-size:28px }
+  .tela .lead { font-size:17px }
+  .cover article { padding-top:clamp(210px,62vw,414px); justify-content:flex-end }
+  .cover:before { inset:0 0 auto; height:clamp(320px,94vw,600px); background-position:center 18%; mask-image:linear-gradient(#000 52%,transparent 100%) }
+  .cover:after { background:linear-gradient(#0009,transparent 92px) }
+  .cover .owner { position:absolute; inset:18px 5.3vw auto; justify-content:space-between; gap:8px }
+  .owner span { border:none; padding:0; text-shadow:0 1px 4px #111 }
+  .cover-copy { width:100%; gap:14px }
+  .cover h1 { font-size:12.7vw; line-height:.94 }
+  .cover h1 em { font-size:1.4em }
+  .cover .begin { margin-block:4px }
+  .cover .label { text-shadow:0 1px 5px #111; background:#131313; padding:4px 6px; margin-left:-6px }
+  .tela .stat,.budget,.method,.tela footer { flex-direction:column; align-items:flex-start; gap:.8em }
+  .budget,.method { padding:1.25em }
+  .bet-head { display:none }
+  .bet,.tela .ref { grid-template-columns:1.6em 1fr; gap:.65em 1em; padding:1.2em 0 }
+  .bet span,.ref span { grid-column:2 }
+  .bet span:before { display:block; content:"Como testar"; font-weight:800; color:var(--accent); font-size:.92em; margin-bottom:.25em }
+  .plan li { grid-template-columns:1fr; gap:.5em }
+  .plan .label { padding:0 }
+  .key { flex-wrap:wrap; gap:.25em 1em }
+  .key span { text-align:left }
+  .delta { gap:.55em }
+  .delta b,.delta strong { flex-basis:56px }
+  .delta strong { font-size:1.35em }
+  .photo { aspect-ratio:2.45 }
+  .tela table, .tela tbody, .tela caption, .tela tr { display:block }
+  .tela thead, .tela thead tr, .tela thead th { display:block; border:0; margin:0; padding:0; white-space:normal; overflow-wrap:anywhere }
+  .tela thead { position:absolute; clip-path:inset(50%); height:1px; width:160px; overflow:hidden }
+  .tela tr { border-top:1px solid var(--line); padding:.65em .8em .85em }
+  .tela th[scope=row] { display:block; text-align:left; font-size:16px; padding:.15em 0 .4em; border:0; font-weight:850 }
+  .tela td { display:flex; justify-content:space-between; gap:1em; border:0; padding:.2em 0; font-size:14px; font-weight:750 }
+  .tela td:before { content:attr(data-label); white-space:normal; text-align:left; font-weight:550 }
+}
+@media print {
+  .tela article { width:100%; min-height:0; padding:3vw }
+  .tela { print-color-adjust:exact }
+}
+

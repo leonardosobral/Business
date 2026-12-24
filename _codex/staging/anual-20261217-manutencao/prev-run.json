@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "md": "7eaf261cac8793644d6dbdc9f10febbf",
+  "metrics": {
+    "total": 6859404,
+    "ate19": 187439,
+    "cobertura": 84.1392,
+    "identificados": 5771445.0
+  },
+  "id": "498",
+  "cell": 514,
+  "n": 42
+}

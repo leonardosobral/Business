@@ -173,11 +173,16 @@ component output=false {
     public struct function freeze(required any runId,required string title,required string note,required any actor){
         textLimit(title,200,true);textLimit(note,10000);
         transaction {
-            var run=one(db("SELECT id,status,truncated,frozen FROM estudo.notebook_runs WHERE id=:id FOR UPDATE",{id=idp(runId)}));
+            var run=one(db("SELECT r.id,r.status,r.truncated,r.frozen,c.source_key AS source_key
+                FROM estudo.notebook_runs r JOIN estudo.notebook_cells c ON c.id=r.cell_id
+                WHERE r.id=:id FOR UPDATE OF r",{id=idp(runId)}));
             if(run.frozen)return getRun(runId);
             if(run.status!="ok" || run.truncated)throw(type="Study.Validation",message="Somente resultados completos podem ser congelados. Refine a consulta e execute novamente.");
             db("UPDATE estudo.notebook_runs SET frozen=true,title=:t,note=:n,frozen_by=:a WHERE id=:id",{id=idp(runId),t=p(trim(title)),n=p(note,"cf_sql_longvarchar"),a=idp(actor)});
         }
+        // Não prolongar a transação de congelamento. O leitor continua com a última saída completa.
+        if (run.source_key=="bqc-2026-anual-output" && variables.ds=="runner_dba")
+            new estudo.includes.AnnualWeb().schedule(runId);
         return getRun(runId);
     }
 }

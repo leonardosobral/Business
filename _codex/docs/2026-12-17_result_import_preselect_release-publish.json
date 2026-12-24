@@ -1,0 +1,50 @@
+{
+  "directory": "/var/backups/business-result-import-preselect.53a79fc96301",
+  "scriptSHA": "2833c6f97c0a1d0a39376a1db4b7f12ef8ea5f0f4c0594371088cc9a99ac103f",
+  "mode": "publish",
+  "phase": "published",
+  "files": [
+    {
+      "after": "30c5f7469266c197b61d81d02bdbd368c4d354b54acaba3200db7d0ebc6378f5",
+      "before": "6201b3833a5a6908f84d5820308f1b457d4d422975e08357b5605416c6b59378",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500486389985,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "assets/js/result-import-review.js",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797525095266343004,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "793e819e87167afe52330a28a1363a1f0fa00bdceb635809c9b6f34994c0cd23",
+      "before": "1fcd3f7e1e291089074773f94681d73f695f80fb51d7f14db37aef43ff392a93",
+      "metadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1797514500531642336,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "path": "administracao/importacoes-resultados/home.cfm",
+      "publishedMetadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1797525095273536135,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "site": "Business"
+    }
+  ],
+  "guard_count": 210,
+  "compile_log": "/var/backups/business-result-import-preselect.53a79fc96301/compile.log"
+}

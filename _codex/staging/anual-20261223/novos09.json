@@ -1,0 +1,38 @@
+[
+ {
+  "campo": "apenas nome",
+  "sinal": "DNS",
+  "data_final": "2026-08-02",
+  "nome_evento": "1ª CORRIDA ACEP - EDIÇÃO COMEMORATIVA 60 ANOS",
+  "alertas": 1,
+  "no_estudo": 1,
+  "id_evento": 42639
+ },
+ {
+  "campo": "modalidade ou categoria",
+  "sinal": "DNS",
+  "data_final": "2026-12-20",
+  "nome_evento": "Corrida Senhor do Bonfim 2026 | 3° Edição",
+  "alertas": 3,
+  "no_estudo": 3,
+  "id_evento": 49948
+ },
+ {
+  "campo": "modalidade ou categoria",
+  "sinal": "DQ",
+  "data_final": "2026-12-20",
+  "nome_evento": "Corrida Senhor do Bonfim 2026 | 3° Edição",
+  "alertas": 1,
+  "no_estudo": 1,
+  "id_evento": 49948
+ },
+ {
+  "campo": "modalidade ou categoria",
+  "sinal": "DQ",
+  "data_final": "2026-12-19",
+  "nome_evento": "II Corrida do Icasa",
+  "alertas": 8,
+  "no_estudo": 8,
+  "id_evento": 49949
+ }
+]

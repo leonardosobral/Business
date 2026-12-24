@@ -725,6 +725,11 @@
         });
     });
     var pageCandidates = linkButtons.filter(function (button) { return Boolean(button.dataset.linkSuggestion); });
+    if (host.ResultImportReview) {
+        host.ResultImportReview.initialize(page, pageCandidates, {
+            post, read, candidates, eventId, markSuggestion, reloadWithFeedback, suggestionStates
+        });
+    }
     if (batch && batchProgress && pageCandidates.length) {
         batch.hidden = false;
         batch.addEventListener("click", async function () {

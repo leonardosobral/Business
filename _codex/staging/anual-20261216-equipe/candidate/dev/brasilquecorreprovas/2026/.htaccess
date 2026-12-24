@@ -1,0 +1,10 @@
+DirectoryIndex index.cfm
+RewriteEngine On
+RewriteOptions InheritBefore
+# Public page and fixture of the retired edition.
+RewriteRule ^(?:pagina\.html|public-preview\.json)(?:/.*)?$ - [G,L,NC]
+<IfModule mod_headers.c>
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Cache-Control "no-store"
+</IfModule>

@@ -1,0 +1,202 @@
+[
+  {
+    "id": 37134,
+    "cidade": "",
+    "uf": "",
+    "url": "https://incentivoesporte.com.br/#/evento/sujo-de-barro---save-the-date",
+    "evidencia": "O nome da organizadora e o aviso de reserva de data não bastam para identificar a sede da etapa de 05/07/2026.",
+    "confirma": false
+  },
+  {
+    "id": 38108,
+    "cidade": "Bauru",
+    "uf": "SP",
+    "url": "https://www.futfanatics.com.br/futrun/eventos",
+    "evidencia": "A Futfanatics indica a etapa de 17/05 da FutRun Band Paulista em Bauru no calendário de 2026.",
+    "confirma": true
+  },
+  {
+    "id": 38185,
+    "cidade": "Salvador",
+    "uf": "BA",
+    "url": "https://aloalobahia.com/noticias/2026/01/14/mais-de-2-000-atletas-participam-da-corrida-sagrada-durante-lavagem-do-bonfim/",
+    "evidencia": "A edição Track&Field de 15 de janeiro de 2026 foi realizada em Salvador, no percurso da Lavagem do Bonfim.",
+    "confirma": true
+  },
+  {
+    "id": 38352,
+    "cidade": "",
+    "uf": "",
+    "url": "https://brasilcorrida.com.br/#/resultados/evento/km-s-running",
+    "evidencia": "O título e a data de 25/01/2026 não identificam uma cidade comprovada. A sede de um clube não indica o local da prova.",
+    "confirma": false
+  },
+  {
+    "id": 40567,
+    "cidade": "Brasília",
+    "uf": "DF",
+    "url": "https://www.fatdf.org.br/calendario-rua/",
+    "evidencia": "A Federação de Atletismo do DF registra a etapa Itália de 12/04/2026 no Plano Piloto.",
+    "confirma": true
+  },
+  {
+    "id": 42139,
+    "cidade": "Cocoa Beach",
+    "uf": "",
+    "url": "https://globalcronometragem.com.br/evento.php?slug=cocobeach2026",
+    "evidencia": "A Global Cronometragem registra a prova de 18/01/2026 no Riverfront Park, Estados Unidos. Registro fora do Brasil, exige revisão de país sem atribuir UF brasileira.",
+    "confirma": false
+  },
+  {
+    "id": 42789,
+    "cidade": "Campinas",
+    "uf": "SP",
+    "url": "https://www.emdec.com.br/emdec-presta-apoio-operacional-a-corrida-lixo-zero-no-domingo-17-05/",
+    "evidencia": "A Emdec confirma a quarta edição em 17/05/2026, com largada na Praça Arautos da Paz, Campinas.",
+    "confirma": true
+  },
+  {
+    "id": 43197,
+    "cidade": "Brasília",
+    "uf": "DF",
+    "url": "https://www.fatdf.org.br/calendario-rua/",
+    "evidencia": "A Federação de Atletismo do DF registra a Corrida Pela Vida de 30/05/2026 na Esplanada dos Ministérios, em Brasília.",
+    "confirma": true
+  },
+  {
+    "id": 43374,
+    "cidade": "Açu",
+    "uf": "RN",
+    "url": "https://www.blogrsj.com/2026/03/corrida-de-sao-joao-batista-2-lote-de.html",
+    "evidencia": "O regulamento da Ingresso84, evento 742, identifica Assú/RN e 31/05/2026. A cobertura local confirma a largada na matriz de São João Batista. Município IBGE 2400208.",
+    "confirma": true
+  },
+  {
+    "id": 43488,
+    "cidade": "",
+    "uf": "",
+    "url": "https://globalcronometragem.com.br/evento.php?slug=Corrida+Move2Run+2026",
+    "evidencia": "A Global Cronometragem confirma a data de 06/06/2026, mas não identifica a cidade da prova.",
+    "confirma": false
+  },
+  {
+    "id": 44192,
+    "cidade": "Natal",
+    "uf": "RN",
+    "url": "https://portalgazetarn.com/inscricoes-para-o-2o-circuito-ufrn-de-ciclismo-entram-na-reta-final/",
+    "evidencia": "O 2º Circuito UFRN de 28/06/2026 ocupa o Campus Central em Natal. A Federação Norte-rio-grandense de Ciclismo organiza a prova de ciclismo. Revisar modalidade.",
+    "confirma": true
+  },
+  {
+    "id": 45800,
+    "cidade": "Macapá",
+    "uf": "AP",
+    "url": "https://www.chipmacapa.com.br/resultados?pagina=1",
+    "evidencia": "A Chip Macapá liga a prova de 01/08/2026 à cronometragem do cadastro. O comprovante público de inscrição da mesma edição indica Av. FAB em Macapá/AP. Link apenas para a cronometragem para preservar dados pessoais.",
+    "confirma": true
+  },
+  {
+    "id": 46453,
+    "cidade": "Santo Antônio",
+    "uf": "RN",
+    "url": "https://www.fotto.com.br/reconhecimento-de-percurso-capim-acu-extreme/e/398523",
+    "evidencia": "A Ingresso84 confirma a data de 16/08/2026. As fotos de reconhecimento de percurso citam Santo Antônio/RN, sem comprovação da largada oficial.",
+    "confirma": false
+  },
+  {
+    "id": 46827,
+    "cidade": "Campo Mourão",
+    "uf": "PR",
+    "url": "https://campomourao.slimsoft.com.br/eventos/4a-etapa-do-circuito-de-corrida-de-rua-campo-mourao-2026-etapa-integrado/",
+    "evidencia": "A Secretaria de Esportes confirma a etapa Integrado em 22/08/2026 no Colégio Integrado da Avenida Irmãos Pereira, em Campo Mourão.",
+    "confirma": true
+  },
+  {
+    "id": 46854,
+    "cidade": "",
+    "uf": "",
+    "url": "https://www.ingresso84.com.br/eventos/resultados/p/3",
+    "evidencia": "Ingresso84 confirma o nome e o dia 23/08/2026. Falta a prova documental do município.",
+    "confirma": false
+  },
+  {
+    "id": 47078,
+    "cidade": "São Tomás de Aquino",
+    "uf": "MG",
+    "url": "https://activesports.com.br/evento-detalhes/1-ct-run-festival-/158",
+    "evidencia": "O portal da prova informa 30/08/2026 no Parque de Exposições Elpídio Teófilo em São Tomás de Aquino, MG.",
+    "confirma": true
+  },
+  {
+    "id": 47106,
+    "cidade": "",
+    "uf": "",
+    "url": "https://www.xcmcrono.com.br/eventos?page=2",
+    "evidencia": "O calendário XCM registra 30/08/2026. Há eventos de nome e data iguais. Não há comprovação de que a prova de São Lourenço/MG seja a da XCM.",
+    "confirma": false
+  },
+  {
+    "id": 47124,
+    "cidade": "",
+    "uf": "",
+    "url": "https://www.ingresso84.com.br/eventos/resultados/p/2",
+    "evidencia": "A Ingresso84 confirma nome e data de 30/08/2026. Faltou confirmar a cidade do percurso.",
+    "confirma": false
+  },
+  {
+    "id": 47319,
+    "cidade": "Umirim",
+    "uf": "CE",
+    "url": "https://amml.focoradical.com.br/",
+    "evidencia": "O calendário de fotos tem treinão em Umirim/CE em 06/09/2026. Falta comprovar se a prova da XCM é o mesmo evento.",
+    "confirma": false
+  },
+  {
+    "id": 47343,
+    "cidade": "Tangará",
+    "uf": "RN",
+    "url": "https://www.ingresso84.com.br/eventos/resultados/p/2",
+    "evidencia": "O calendário Ingresso84 confirma as provas de pedestre em 05/09 e ciclismo em 06/09/2026. Há histórico em Tangará/RN, mas uma galeria cita Natal. Revisar a largada.",
+    "confirma": false
+  },
+  {
+    "id": 47352,
+    "cidade": "",
+    "uf": "",
+    "url": "https://www.xcmcrono.com.br/resultados?id=243",
+    "evidencia": "A cronometragem cita Corrida da Independência em 05/09/2026, sem município. Há outras provas de mesmo nome e data.",
+    "confirma": false
+  },
+  {
+    "id": 47353,
+    "cidade": "Santos",
+    "uf": "SP",
+    "url": "https://www.santos.sp.gov.br/?q=noticia%2F1a-corrida-da-padroeira-une-esporte-e-fe-pelas-ruas-do-centro-historico-de-santos",
+    "evidencia": "A Prefeitura de Santos confirmou a primeira edição em 06/09/2026, com largada na Praça José Bonifácio.",
+    "confirma": true
+  },
+  {
+    "id": 47356,
+    "cidade": "Tamboril",
+    "uf": "CE",
+    "url": "https://municipios-licitacoes.tce.ce.gov.br/index.php/dispensa_inexibilidade/detalhes/proc/261409/licit/51961",
+    "evidencia": "Oliveiras é distrito de Tamboril/CE. A prova da XCM de 07/09/2026 tem o nome do distrito, mas falta prova de sua realização nesse município.",
+    "confirma": false
+  },
+  {
+    "id": 47363,
+    "cidade": "Baraúna",
+    "uf": "RN",
+    "url": "https://portalgazetarn.com/prova-da-independencia-movimenta-ciclismo-em-barauna-com-disputas-acirradas-e-presenca-de-atletas-de-mossoro/",
+    "evidencia": "A prova municipal de 07/09/2026 está na Ingresso84, evento 828. A cobertura de 08/09 confirma o município de Baraúna no RN e o ciclismo. Revisar modalidade.",
+    "confirma": true
+  },
+  {
+    "id": 47565,
+    "cidade": "Boa Esperança do Norte",
+    "uf": "MT",
+    "url": "https://www.vera.mt.gov.br/Imprensa/Noticias/Atletas-de-vera-conquistam-podios-na-2-boa-corrida-em-boa-esperanca-do-norte-3169/",
+    "evidencia": "A Prefeitura de Vera confirmou a realização da segunda edição em 13 de setembro, no centro de Boa Esperança do Norte.",
+    "confirma": true
+  }
+]

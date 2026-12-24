@@ -1,0 +1,11 @@
+{
+  "business": {
+    "verified_hashes": 19
+  },
+  "portal": {
+    "verified_hashes": 11
+  },
+  "dev": {
+    "verified_hashes": 11
+  }
+}

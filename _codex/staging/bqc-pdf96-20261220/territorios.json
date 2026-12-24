@@ -1,0 +1,1330 @@
+[
+  {
+    "p": 45,
+    "title": "Os 21 km passam de 400 mil chegadas",
+    "lead": "Em 2026, 503 provas de rua tiveram chegadas na faixa dos 21 km. Em 2025, eram 420. O volume subiu de 337.142 para 409.006 chegadas, alta de 21,32%.",
+    "big": "6,06%",
+    "caption": "das 6.747.479 chegadas de rua com distância válida em 2026 foram nos 21 km.",
+    "chart": "Parcela dos 21 km nas chegadas de rua",
+    "kind": "ring",
+    "rows": [
+      [
+        "21 km",
+        6.061612047995999,
+        "6,06%"
+      ]
+    ],
+    "head": [
+      "Distância",
+      "Participação"
+    ],
+    "note": "Em 170 provas, a distância apareceu nos dois anos. Nesse conjunto, as chegadas passaram de 237.952 para 264.142, alta de 11,01%.",
+    "base": "Brasil, até 16/12 em cada ano. A faixa de 21 a menos de 22 km inclui percursos sem certificação de meia maratona.",
+    "web": [
+      68,
+      59
+    ]
+  },
+  {
+    "p": 46,
+    "title": "42% das chegadas nos 21 km vêm de provas com maratona",
+    "lead": "Em 2026, 85 das 503 provas com 21 km também tiveram maratona elegível. Juntas, somaram 172.716 chegadas nos 21 km. Em 2025, eram 60 provas e 117.047 chegadas.",
+    "big": "+55.669",
+    "caption": "chegadas nos 21 km em eventos com maratona entre 2025 e 2026.",
+    "chart": "Chegadas nos 21 km por tipo de evento em 2026",
+    "kind": "stack",
+    "rows": [
+      [
+        "Com maratona",
+        172716,
+        "172.716 · 42,23%"
+      ],
+      [
+        "Independente",
+        152997,
+        "152.997 · 37,41%"
+      ],
+      [
+        "Sem confirmação",
+        83293,
+        "83.293 · 20,36%"
+      ]
+    ],
+    "head": [
+      "Situação",
+      "Chegadas"
+    ],
+    "note": "As provas independentes passaram de 262 para 245. O grupo sem confirmação cresceu de 98 para 173 provas e pode mudar com a revisão do cadastro.",
+    "base": "409.006 chegadas nos 21 km. Cada evento entra em um único grupo por ano. A classificação pode mudar entre edições.",
+    "web": [
+      68
+    ]
+  },
+  {
+    "p": 47,
+    "title": "35 provas respondem por três quartos do ganho nos 21 km",
+    "lead": "Nas 170 provas com 21 km nos dois anos, o saldo foi de 26.190 chegadas. As 35 que também tiveram maratona nas duas edições somaram 19.945 a mais. As outras 135 ganharam 6.245.",
+    "big": "76,16%",
+    "caption": "do saldo dos 21 km veio das provas com maratona nos dois anos.",
+    "chart": "Chegadas nos 21 km e variação por grupo",
+    "kind": "table",
+    "rows": [
+      [
+        "Com 42 km nos dois anos (35)",
+        "104.821",
+        "124.766",
+        "+19,03%"
+      ],
+      [
+        "Com 42 km em um ano (3)",
+        "1.697",
+        "1.603",
+        "−5,54%"
+      ],
+      [
+        "Independentes nos dois (67)",
+        "78.932",
+        "82.047",
+        "+3,95%"
+      ],
+      [
+        "Sem confirmação (65)",
+        "52.502",
+        "55.726",
+        "+6,14%"
+      ],
+      [
+        "Total (170)",
+        "237.952",
+        "264.142",
+        "+11,01%"
+      ]
+    ],
+    "head": [
+      "Grupo (provas)",
+      "2025",
+      "2026",
+      "Variação"
+    ],
+    "note": "O volume cresceu em 93 provas, caiu em 74 e ficou estável em 3. A associação com a maratona, por si só, não explica o ganho de público.",
+    "base": "Pares com chegadas nos 21 km. Os 42 km seguem o critério de maratona elegível. A página 89 parte das maratonas.",
+    "web": [
+      69
+    ]
+  },
+  {
+    "p": 48,
+    "title": "Sudeste ganha em volume e Nordeste cresce mais rápido",
+    "lead": "O Sudeste somou 29.518 chegadas a mais nos 21 km. O Nordeste teve a maior alta relativa, de 50.950 para 73.860 chegadas. A participação feminina na região subiu de 31,63% para 35,18%.",
+    "big": "+44,97%",
+    "caption": "de crescimento nos 21 km no Nordeste, com 125 provas em 2026.",
+    "chart": "Chegadas nos 21 km por região da prova",
+    "kind": "dots",
+    "rows": [
+      [
+        "Sudeste",
+        176110,
+        "176.110",
+        205628,
+        "205.628"
+      ],
+      [
+        "Sul",
+        74969,
+        "74.969",
+        97339,
+        "97.339"
+      ],
+      [
+        "Nordeste",
+        50950,
+        "50.950",
+        73860,
+        "73.860"
+      ],
+      [
+        "Centro-Oeste",
+        26153,
+        "26.153",
+        24101,
+        "24.101"
+      ],
+      [
+        "Norte",
+        8960,
+        "8.960",
+        8078,
+        "8.078"
+      ]
+    ],
+    "head": [
+      "Região",
+      "2025",
+      "2026"
+    ],
+    "note": "No Brasil, as mulheres passaram de 36,10% para 37,79% das chegadas. Em 2026, o Sul registrou a maior fatia feminina, com 40,54% das 97.339 chegadas locais.",
+    "base": "420 provas em 2025 e 503 em 2026. A participação feminina usa todas as chegadas do recorte. Na web, filtre por região, UF e sede.",
+    "web": [
+      70
+    ]
+  },
+  {
+    "p": 49,
+    "title": "Maratona do Rio lidera em volume e SP City em ganho",
+    "lead": "A Maratona Internacional do Rio reuniu 22.584 chegadas nos 21 km. Entre as 170 provas comparáveis, a SP City Marathon teve o maior ganho nessa distância. Passou de 16.083 para 21.548 chegadas.",
+    "big": "18,13%",
+    "caption": "das 409.006 chegadas nos 21 km ocorreram nas cinco maiores provas de 2026.",
+    "chart": "Cinco maiores volumes nos 21 km em 2026",
+    "kind": "bars",
+    "rows": [
+      [
+        "Maratona do Rio",
+        22584,
+        "22.584"
+      ],
+      [
+        "SP City Marathon",
+        21548,
+        "21.548"
+      ],
+      [
+        "Maratona de Porto Alegre",
+        10935,
+        "10.935"
+      ],
+      [
+        "Meia Internacional do Rio",
+        10428,
+        "10.428"
+      ],
+      [
+        "Maratona de Belo Horizonte",
+        8667,
+        "8.667"
+      ]
+    ],
+    "head": [
+      "Prova",
+      "Chegadas"
+    ],
+    "note": "As cinco maiores altas nos pares somaram 17.034 chegadas adicionais. Sem elas, as outras 165 provas cresceram 4,52%, de 202.401 para 211.557 chegadas.",
+    "base": "O ranking de volume considera 503 provas e soma 74.162 chegadas nas cinco primeiras. O de ganhos compara os 21 km nos dois anos.",
+    "web": [
+      71
+    ]
+  },
+  {
+    "p": 50,
+    "title": "Os 5 e os 10 km acompanham a maioria das meias",
+    "lead": "Entre as 170 provas com 21 km nos dois anos, 103 também registraram chegadas nos 5 e nos 10 km em ambas as edições. Só quatro tiveram exclusivamente os 21 km nos dois anos.",
+    "big": "60,59%",
+    "caption": "das provas repetiram as três distâncias em 2025 e 2026.",
+    "chart": "Provas com cada combinação nos dois anos",
+    "kind": "bars",
+    "rows": [
+      [
+        "Também 5 km",
+        129,
+        "129 · 75,88%"
+      ],
+      [
+        "Também 10 km",
+        113,
+        "113 · 66,47%"
+      ],
+      [
+        "5 e 10 km juntos",
+        103,
+        "103 · 60,59%"
+      ],
+      [
+        "Maratona elegível",
+        35,
+        "35 · 20,59%"
+      ],
+      [
+        "Somente 21 km",
+        4,
+        "4 · 2,35%"
+      ]
+    ],
+    "head": [
+      "Percursos",
+      "Provas"
+    ],
+    "note": "Na página 89, a pergunta muda de direção. Entre os eventos que tiveram maratona, quantos também registraram chegadas nos 21 km?",
+    "base": "As categorias se sobrepõem. As chegadas registradas indicam percursos concluídos e podem deixar de fora parte da oferta.",
+    "web": [
+      72
+    ]
+  },
+  {
+    "p": 51,
+    "title": "Sudeste e Nordeste reúnem duas em cada três chegadas",
+    "lead": "Das 6.813.461 chegadas registradas em 2026, 4.478.045 ocorreram no Sudeste ou no Nordeste. O Sul vem em terceiro, com 1,21 milhão de chegadas.",
+    "big": "65,72%",
+    "caption": "do total brasileiro ficou nas duas regiões com mais chegadas.",
+    "chart": "Chegadas por região e parcela do Brasil",
+    "kind": "map",
+    "rows": [
+      [
+        "Sudeste",
+        2960100,
+        "2.960.100 · 43,44%"
+      ],
+      [
+        "Nordeste",
+        1517945,
+        "1.517.945 · 22,28%"
+      ],
+      [
+        "Sul",
+        1211388,
+        "1.211.388 · 17,78%"
+      ],
+      [
+        "Centro-Oeste",
+        702054,
+        "702.054 · 10,30%"
+      ],
+      [
+        "Norte",
+        421974,
+        "421.974 · 6,19%"
+      ]
+    ],
+    "head": [
+      "Região",
+      "Chegadas"
+    ],
+    "note": "O mapa localiza a prova. Uma pessoa pode competir em várias regiões, e os resultados não permitem identificar onde ela mora.",
+    "base": "Todas as modalidades até 16/12/2026. A cobertura varia por região. Malha do IBGE, 2022, CC BY 4.0, adaptada pela Road Runners.",
+    "web": [
+      76
+    ]
+  },
+  {
+    "p": 52,
+    "title": "São Paulo supera Rio de Janeiro e Paraná juntos",
+    "lead": "O estado de São Paulo registrou 1.578.956 chegadas em 2026. Rio de Janeiro e Paraná, os dois seguintes, somaram 1.313.980. A diferença foi de 264.976 chegadas.",
+    "big": "42,46%",
+    "caption": "das chegadas brasileiras ocorreram nos três primeiros estados.",
+    "chart": "Parcela de cada UF nas chegadas do Brasil",
+    "kind": "table",
+    "rows": [
+      [
+        "SP   23,17%",
+        "GO   3,42%",
+        "MA   1,42%"
+      ],
+      [
+        "RJ   10,92%",
+        "PE   3,40%",
+        "AM   1,35%"
+      ],
+      [
+        "PR   8,37%",
+        "PA   3,35%",
+        "MS   0,83%"
+      ],
+      [
+        "MG   7,11%",
+        "PB   2,56%",
+        "PI   0,76%"
+      ],
+      [
+        "SC   5,49%",
+        "RN   2,30%",
+        "TO   0,59%"
+      ],
+      [
+        "BA   5,07%",
+        "ES   2,24%",
+        "RO   0,36%"
+      ],
+      [
+        "DF   4,50%",
+        "AL   1,64%",
+        "RR   0,27%"
+      ],
+      [
+        "RS   3,92%",
+        "SE   1,57%",
+        "AP   0,21%"
+      ],
+      [
+        "CE   3,55%",
+        "MT   1,56%",
+        "AC   0,07%"
+      ]
+    ],
+    "head": [
+      "1ª a 9ª",
+      "10ª a 18ª",
+      "19ª a 27ª"
+    ],
+    "note": "Na edição web, abra a ficha de cada UF para consultar o calendário, o perfil das chegadas, as distâncias e a concentração por prova e sede.",
+    "base": "6.813.461 chegadas até 16/12/2026. Todas as UFs usam a mesma base nacional. Percentuais arredondados a duas casas.",
+    "web": [
+      77,
+      82
+    ]
+  },
+  {
+    "p": 53,
+    "title": "Duas capitais somam mais de 1,2 milhão de chegadas",
+    "lead": "São Paulo e Rio de Janeiro reuniram 1.220.862 chegadas em 2026. Brasília ficou em terceiro, com 305.589. Em conjunto, as 14 primeiras sedes superaram 2,96 milhões.",
+    "big": "43,47%",
+    "caption": "das chegadas do Brasil ocorreram nas 14 cidades com maior volume.",
+    "chart": "Sete maiores sedes por chegadas em 2026",
+    "kind": "bars",
+    "rows": [
+      [
+        "São Paulo",
+        651195,
+        "651.195"
+      ],
+      [
+        "Rio de Janeiro",
+        569667,
+        "569.667"
+      ],
+      [
+        "Brasília",
+        305589,
+        "305.589"
+      ],
+      [
+        "Belo Horizonte",
+        253470,
+        "253.470"
+      ],
+      [
+        "Salvador",
+        175411,
+        "175.411"
+      ],
+      [
+        "Curitiba",
+        173460,
+        "173.460"
+      ],
+      [
+        "Fortaleza",
+        143762,
+        "143.762"
+      ]
+    ],
+    "head": [
+      "Sede",
+      "Chegadas"
+    ],
+    "note": "Para comparar cidades de tamanhos diferentes, vale olhar também o volume por habitante. A página 62 mostra essa conta para São Paulo e outras capitais.",
+    "base": "Ranking por volume absoluto das sedes identificadas. As 6.813.461 chegadas do país incluem os registros sem município confirmado.",
+    "web": [
+      78
+    ]
+  },
+  {
+    "p": 54,
+    "title": "Mulheres são maioria nas cinco regiões",
+    "lead": "O Norte registrou a maior participação feminina, com 244.496 das 421.974 chegadas. Mesmo no Sul, onde a diferença entre os gêneros foi menor, a parcela feminina passou de 52%.",
+    "big": "57,94%",
+    "caption": "das chegadas no Norte foram femininas. No país, a parcela feminina foi de 54,36%.",
+    "chart": "Participação nas chegadas de cada região",
+    "kind": "dots",
+    "rows": [
+      [
+        "Norte",
+        57.94,
+        "57,94%",
+        41.94,
+        "41,94%"
+      ],
+      [
+        "Centro-Oeste",
+        57.15,
+        "57,15%",
+        42.73,
+        "42,73%"
+      ],
+      [
+        "Sudeste",
+        54.47,
+        "54,47%",
+        45.53,
+        "45,53%"
+      ],
+      [
+        "Nordeste",
+        53.65,
+        "53,65%",
+        46.32,
+        "46,32%"
+      ],
+      [
+        "Sul",
+        52.14,
+        "52,14%",
+        47.78,
+        "47,78%"
+      ]
+    ],
+    "head": [
+      "Região",
+      "Feminino",
+      "Masculino"
+    ],
+    "note": "Ao olhar cada gênero no país, o Sudeste concentrou 43,53% das 3.704.101 chegadas femininas e 43,38% das 3.106.507 masculinas.",
+    "base": "2026. A base de cada região inclui outros gêneros e registros sem informação. Por isso, as duas parcelas podem somar menos de 100%.",
+    "web": [
+      79,
+      76
+    ]
+  },
+  {
+    "p": 55,
+    "title": "Só no Sul o interior concentra mais da metade",
+    "lead": "Nas corridas de rua, as capitais receberam 3.500.230 chegadas e o interior, 3.241.000. No Sul, o interior respondeu por 814.750 das 1.190.700 chegadas da região.",
+    "big": "68,43%",
+    "caption": "das chegadas de rua no Sul ocorreram fora das capitais.",
+    "chart": "Chegadas de rua por tipo de sede em 2026",
+    "kind": "table",
+    "rows": [
+      [
+        "Sul",
+        "1.190.700",
+        "31,48%",
+        "68,43%"
+      ],
+      [
+        "Sudeste",
+        "2.934.483",
+        "52,88%",
+        "47,08%"
+      ],
+      [
+        "Nordeste",
+        "1.503.413",
+        "53,08%",
+        "46,82%"
+      ],
+      [
+        "Norte",
+        "420.797",
+        "64,47%",
+        "35,48%"
+      ],
+      [
+        "Centro-Oeste",
+        "698.086",
+        "72,24%",
+        "27,42%"
+      ],
+      [
+        "Brasil",
+        "6.747.479",
+        "51,87%",
+        "48,03%"
+      ]
+    ],
+    "head": [
+      "Região",
+      "Chegadas",
+      "Capitais",
+      "Interior"
+    ],
+    "note": "No Centro-Oeste, as capitais registraram 504.269 chegadas. Brasília representa o Distrito Federal. Os demais municípios metropolitanos entram no interior.",
+    "base": "Cada linha usa as chegadas de rua da região, inclusive as sem classificação. No país, 6.249 ficaram sem tipo de sede.",
+    "web": [
+      80
+    ]
+  },
+  {
+    "p": 56,
+    "title": "O Sul teve o maior ganho em chegadas nas mesmas provas",
+    "lead": "Em 452 provas comparáveis no Sul, as chegadas subiram de 478.209 para 506.428. O Norte teve o maior avanço percentual, de 12,45%, em 96 provas.",
+    "big": "+28.219",
+    "caption": "chegadas no Sul, o equivalente a 50,86% do saldo nacional de 55.487 nos pares.",
+    "chart": "Saldo de chegadas nas provas comparáveis",
+    "kind": "waterfall",
+    "rows": [
+      [
+        "Sul · 452 pares",
+        28219,
+        "+28.219"
+      ],
+      [
+        "Centro-Oeste · 129",
+        17214,
+        "+17.214"
+      ],
+      [
+        "Nordeste · 396",
+        16466,
+        "+16.466"
+      ],
+      [
+        "Norte · 96",
+        12271,
+        "+12.271"
+      ],
+      [
+        "Sudeste · 538",
+        -18683,
+        "−18.683"
+      ]
+    ],
+    "head": [
+      "Região",
+      "Saldo"
+    ],
+    "note": "No Sudeste, 280 das 538 provas cresceram. O total caiu 1,48% porque o volume das perdas superou o dos ganhos.",
+    "base": "Os 1.611 pares somaram 2.526.043 chegadas em 2025 e 2.581.530 em 2026, ou 37,89% do volume de 2026. A cobertura varia por região.",
+    "web": [
+      81
+    ]
+  },
+  {
+    "p": 57,
+    "title": "O interior ganhou 1,16 milhão de chegadas",
+    "lead": "Em todas as modalidades, as chegadas no interior cresceram 54,20%, contra 16,65% nas capitais. O número de municípios do interior com resultados passou de 1.277 para 2.007.",
+    "big": "48,43%",
+    "caption": "das chegadas nacionais de 2026 ocorreram no interior. Em 2025, eram 41,58%.",
+    "chart": "Chegadas nas capitais e no interior",
+    "kind": "slope",
+    "rows": [
+      [
+        "Capitais",
+        3006336,
+        "3.006.336",
+        3506924,
+        "3.506.924"
+      ],
+      [
+        "Interior",
+        2140012,
+        "2.140.012",
+        3299987,
+        "3.299.987"
+      ]
+    ],
+    "head": [
+      "Sede",
+      "2025",
+      "2026"
+    ],
+    "note": "Nas mesmas provas, o interior ganhou 61.324 chegadas em 1.063 pares. As capitais perderam 5.837 em 548 pares, apesar do crescimento na base completa.",
+    "base": "Todas as modalidades. Entram só no total nacional as 300 chegadas sem município em 2025 e as 6.550 em 2026. A página 55 trata apenas da rua.",
+    "web": [
+      83
+    ]
+  },
+  {
+    "p": 58,
+    "title": "Mais de 2 mil municípios registraram chegadas",
+    "lead": "Em 2026, 2.034 municípios registraram pelo menos uma chegada, ante 1.304 em 2025. Das 988 cidades que apareceram só em 2026, 874 tinham até 50 mil habitantes.",
+    "big": "+730",
+    "caption": "municípios com chegadas no saldo entre as duas edições.",
+    "chart": "Municípios com chegadas em um ou nos dois anos",
+    "kind": "stack",
+    "rows": [
+      [
+        "Nos dois anos",
+        1046,
+        "1.046"
+      ],
+      [
+        "Só em 2026",
+        988,
+        "988"
+      ],
+      [
+        "Só em 2025",
+        258,
+        "258"
+      ]
+    ],
+    "head": [
+      "Presença",
+      "Municípios"
+    ],
+    "note": "A coleta e a identificação da sede podem mudar. Entre os 988 municípios com chegadas apenas em 2026, 331 já tinham ao menos uma prova cadastrada em 2025.",
+    "base": "2.292 municípios identificados com chegadas em pelo menos um ano. A população usa a estimativa do IBGE em julho de 2025.",
+    "web": [
+      84,
+      85,
+      87
+    ]
+  },
+  {
+    "p": 59,
+    "title": "O maior ganho veio de sedes já presentes em 2025",
+    "lead": "Nos 1.046 municípios com chegadas nos dois anos, o volume passou de 5.055.882 para 6.369.475. O ganho de 1.313.593 superou o das cidades que só registraram chegadas em 2026.",
+    "big": "78,81%",
+    "caption": "do saldo nacional de 1.666.813 chegadas veio dessas 1.046 sedes.",
+    "chart": "Contribuição ao saldo de chegadas por grupo",
+    "kind": "waterfall",
+    "rows": [
+      [
+        "Nos dois anos",
+        1313593,
+        "+1.313.593"
+      ],
+      [
+        "Só 2026",
+        437436,
+        "+437.436"
+      ],
+      [
+        "Só 2025",
+        -90466,
+        "−90.466"
+      ],
+      [
+        "Sede desconhecida",
+        6250,
+        "+6.250"
+      ]
+    ],
+    "head": [
+      "Presença",
+      "Saldo"
+    ],
+    "note": "Dos 437.436 registros de sedes com chegadas só em 2026, 193.417 vieram de cidades já cadastradas em 2025. Uma coleta nova pode revelar uma prova antiga.",
+    "base": "Todas as modalidades. A presença exige ao menos uma chegada. Sem sede identificada, o volume passou de 300 para 6.550.",
+    "web": [
+      85
+    ]
+  },
+  {
+    "p": 60,
+    "title": "Em 257 cidades, mais provas e menos chegadas por prova",
+    "lead": "Em 517 municípios aumentou o número de provas com chegadas. Em 257 deles, a média por evento caiu. Mesmo com a média menor, 232 terminaram o período com mais chegadas.",
+    "big": "+630.375",
+    "caption": "chegadas nas 257 cidades com mais provas e média menor por evento.",
+    "chart": "Municípios por movimento de provas e média",
+    "kind": "table",
+    "rows": [
+      [
+        "Mais provas",
+        "260",
+        "0",
+        "257"
+      ],
+      [
+        "Mesmo número",
+        "213",
+        "2",
+        "171"
+      ],
+      [
+        "Menos provas",
+        "93",
+        "0",
+        "50"
+      ],
+      [
+        "Total",
+        "566",
+        "2",
+        "478"
+      ]
+    ],
+    "head": [
+      "Provas",
+      "Média maior",
+      "Igual",
+      "Menor"
+    ],
+    "note": "Nessas 257 cidades, as provas subiram de 1.885 para 3.072 e as chegadas, de 3.251.042 para 3.881.417. A parcela de cadastros com chegadas subiu de 59,31% para 68,16%.",
+    "base": "1.046 municípios com chegadas nos dois anos. A média divide as chegadas pelas provas com resultados elegíveis em cada município.",
+    "web": [
+      86
+    ]
+  },
+  {
+    "p": 61,
+    "title": "586 municípios repetiram ao menos uma prova",
+    "lead": "Das 1.046 cidades com chegadas nos dois anos, 586 tiveram ao menos uma prova que pudemos comparar. Nas 460 restantes, os eventos podem ter mudado ou o vínculo ficou sem confirmação.",
+    "big": "1.611",
+    "caption": "pares de provas tiveram a mesma sede identificada em 2025 e 2026.",
+    "chart": "Sedes com chegadas nos dois anos e com pares",
+    "kind": "dots",
+    "rows": [
+      [
+        "Até 50 mil",
+        576,
+        "576",
+        289,
+        "289"
+      ],
+      [
+        "Mais de 50 a 100 mil",
+        190,
+        "190",
+        105,
+        "105"
+      ],
+      [
+        "Mais de 100 a 500 mil",
+        233,
+        "233",
+        149,
+        "149"
+      ],
+      [
+        "Mais de 500 mil",
+        47,
+        "47",
+        43,
+        "43"
+      ]
+    ],
+    "head": [
+      "Habitantes",
+      "Nos dois anos",
+      "Com pares"
+    ],
+    "note": "Nas capitais, 29,51% das provas com chegadas em 2026 tinham par na sede. No interior metropolitano ou de região integrada, eram 22,08%. Nos demais municípios, 14,08%.",
+    "base": "População estimada pelo IBGE em 1º de julho de 2025. A comparação exige a mesma prova e sede. Ter eventos nos dois anos é um critério mais amplo.",
+    "web": [
+      87,
+      84
+    ]
+  },
+  {
+    "p": 62,
+    "title": "São Paulo lidera em volume e fica abaixo da taxa de referência",
+    "lead": "São Paulo registrou 651.195 chegadas em 236 provas. Ao dividir o volume pela população, a capital paulista ficou abaixo da mediana das outras 21 capitais com mais de 500 mil habitantes.",
+    "big": "5.469,95",
+    "caption": "chegadas por 100 mil habitantes em São Paulo, ante 7.364,38 no grupo de referência.",
+    "chart": "São Paulo e a mediana das outras 21 capitais",
+    "kind": "table",
+    "rows": [
+      [
+        "Provas com chegadas",
+        "236",
+        "67"
+      ],
+      [
+        "Chegadas",
+        "651.195",
+        "86.332"
+      ],
+      [
+        "Provas por 100 mil",
+        "1,98",
+        "4,78"
+      ],
+      [
+        "Chegadas por 100 mil",
+        "5.469,95",
+        "7.364,38"
+      ],
+      [
+        "Provas com par local",
+        "69",
+        "20"
+      ],
+      [
+        "Cadastros com chegadas",
+        "45,47%",
+        "72,86%"
+      ]
+    ],
+    "head": [
+      "Indicador em 2026",
+      "São Paulo",
+      "Mediana"
+    ],
+    "note": "Na web, escolha outra sede e compare cidades por população, variação de chegadas e número de provas. Confira a cobertura antes de interpretar as diferenças.",
+    "base": "IBGE, população de julho de 2025. A taxa mede atividade no município, inclusive de visitantes. A referência exclui São Paulo.",
+    "web": [
+      88,
+      89
+    ]
+  },
+  {
+    "p": 63,
+    "title": "Novembro lidera em provas e chegadas",
+    "lead": "O último mês completo de 2026 concentrou 2.076 provas cadastradas e 960.988 chegadas. Em 1.262 desses eventos, a equipe encontrou ao menos um resultado.",
+    "big": "14,10%",
+    "caption": "das 6.813.461 chegadas do período ocorreram em novembro.",
+    "chart": "Provas cadastradas, coleta e chegadas em 2026",
+    "kind": "table",
+    "rows": [
+      [
+        "Jan",
+        "331",
+        "213",
+        "191.045"
+      ],
+      [
+        "Fev",
+        "375",
+        "222",
+        "185.530"
+      ],
+      [
+        "Mar",
+        "893",
+        "605",
+        "609.411"
+      ],
+      [
+        "Abr",
+        "749",
+        "515",
+        "498.957"
+      ],
+      [
+        "Mai",
+        "1.243",
+        "817",
+        "769.353"
+      ],
+      [
+        "Jun",
+        "818",
+        "556",
+        "581.265"
+      ],
+      [
+        "Jul",
+        "907",
+        "630",
+        "545.321"
+      ],
+      [
+        "Ago",
+        "1.363",
+        "907",
+        "808.681"
+      ],
+      [
+        "Set",
+        "1.495",
+        "996",
+        "784.935"
+      ],
+      [
+        "Out",
+        "1.277",
+        "718",
+        "502.334"
+      ],
+      [
+        "Nov",
+        "2.076",
+        "1.262",
+        "960.988"
+      ],
+      [
+        "Dez*",
+        "894",
+        "528",
+        "375.641"
+      ]
+    ],
+    "head": [
+      "Mês",
+      "Cadastros",
+      "Com coleta",
+      "Chegadas"
+    ],
+    "note": "Outubro e fevereiro tiveram as menores parcelas de cadastros com coleta entre os meses completos, 56,23% e 59,20%. Listas ausentes ou incompletas limitam a comparação.",
+    "base": "* Até 16 de dezembro. Cada prova entra no mês de encerramento. A coleta pode incluir resultados sem chegadas elegíveis.",
+    "web": [
+      90,
+      92,
+      91
+    ]
+  },
+  {
+    "p": 64,
+    "title": "Nove dos onze meses completos ganharam chegadas",
+    "lead": "Maio teve o maior salto, de 426.672 para 769.353 chegadas. Fevereiro e outubro recuaram. Ainda assim, o saldo foi positivo nos quatro trimestres, mesmo com o último incompleto.",
+    "big": "+342.681",
+    "caption": "chegadas em maio de 2026, alta de 80,3% sobre maio de 2025.",
+    "chart": "Saldo mensal de chegadas entre 2025 e 2026",
+    "kind": "line",
+    "rows": [
+      [
+        "Jan",
+        55152,
+        "+55.152"
+      ],
+      [
+        "Fev",
+        -18058,
+        "−18.058"
+      ],
+      [
+        "Mar",
+        218001,
+        "+218.001"
+      ],
+      [
+        "Abr",
+        130246,
+        "+130.246"
+      ],
+      [
+        "Mai",
+        342681,
+        "+342.681"
+      ],
+      [
+        "Jun",
+        66144,
+        "+66.144"
+      ],
+      [
+        "Jul",
+        133494,
+        "+133.494"
+      ],
+      [
+        "Ago",
+        294765,
+        "+294.765"
+      ],
+      [
+        "Set",
+        210126,
+        "+210.126"
+      ],
+      [
+        "Out",
+        -74256,
+        "−74.256"
+      ],
+      [
+        "Nov",
+        258281,
+        "+258.281"
+      ],
+      [
+        "Dez*",
+        50237,
+        "+50.237"
+      ]
+    ],
+    "head": [
+      "Mês",
+      "Saldo"
+    ],
+    "note": "Os ganhos somaram 255.095 no 1º trimestre, 539.071 no 2º, 638.385 no 3º e 234.262 no 4º, ainda parcial. A página 7 traz o saldo acumulado.",
+    "base": "* Dezembro vai até o dia 16 nos dois anos. O saldo de cada mês subtrai as chegadas de 2025 das de 2026. A cobertura de coleta varia.",
+    "web": [
+      91,
+      93
+    ]
+  },
+  {
+    "p": 65,
+    "title": "Uma em cada três chegadas aconteceu na primavera",
+    "lead": "De setembro a novembro, o estudo registrou 2.248.257 chegadas. O período superou o inverno em 312.990. Novembro respondeu sozinho por mais de 40% do volume da primavera.",
+    "big": "33,0%",
+    "caption": "das chegadas até 16 de dezembro ocorreram na primavera.",
+    "chart": "Chegadas por estação em 2026",
+    "kind": "waffle",
+    "rows": [
+      [
+        "Verão · jan, fev e dez*",
+        752216,
+        "752.216 · 11,0%"
+      ],
+      [
+        "Outono · mar a mai",
+        1877721,
+        "1.877.721 · 27,6%"
+      ],
+      [
+        "Inverno · jun a ago",
+        1935267,
+        "1.935.267 · 28,4%"
+      ],
+      [
+        "Primavera · set a nov",
+        2248257,
+        "2.248.257 · 33,0%"
+      ]
+    ],
+    "head": [
+      "Estação",
+      "Chegadas"
+    ],
+    "note": "O verão reúne dois meses do início do ano e parte de dezembro. A janela mais curta reduz o período disponível para contar chegadas.",
+    "base": "* Janeiro, fevereiro e 1º a 16 de dezembro de 2026. As estações agrupam meses do mesmo ano. Base nacional de 6.813.461 chegadas.",
+    "web": [
+      94
+    ]
+  },
+  {
+    "p": 66,
+    "title": "O último fim de semana de novembro soma 516 provas",
+    "lead": "Em 28 e 29 de novembro, 290 das 516 provas cadastradas tiveram chegadas. Entre os nove feriados nacionais até o corte, o domingo de 15 de novembro liderou com 294 cadastros.",
+    "big": "93,9%",
+    "caption": "dos 12.421 cadastros de 2026 indicavam encerramento no sábado ou no domingo.",
+    "chart": "Fins de semana com mais provas cadastradas",
+    "kind": "dots",
+    "rows": [
+      [
+        "28 e 29 nov",
+        516,
+        "516",
+        290,
+        "290"
+      ],
+      [
+        "17 e 18 out",
+        453,
+        "453",
+        282,
+        "282"
+      ],
+      [
+        "5 e 6 dez",
+        440,
+        "440",
+        258,
+        "258"
+      ],
+      [
+        "7 e 8 nov",
+        437,
+        "437",
+        254,
+        "254"
+      ],
+      [
+        "26 e 27 set",
+        429,
+        "429",
+        281,
+        "281"
+      ]
+    ],
+    "head": [
+      "Datas",
+      "Cadastradas",
+      "Com chegadas"
+    ],
+    "note": "Os feriados reuniram 634 cadastros. O 1º de maio teve 129. Na Sexta-feira da Paixão, data móvel que caiu em 3 de abril em 2026, foram quatro.",
+    "base": "Brasil até 16/12. Apenas fins de semana completos. Uma prova pode coincidir com feriado e fim de semana. O cadastro não garante realização.",
+    "web": [
+      95,
+      90
+    ]
+  },
+  {
+    "p": 67,
+    "title": "2.845 provas dividiram a data com outra na mesma cidade",
+    "lead": "Em São Paulo, 16 provas tinham encerramento previsto para 18 de outubro. No país, 5.292 cadastros coincidiram com eventos em outra cidade a até 50 km de distância.",
+    "big": "23,0%",
+    "caption": "dos 12.374 cadastros com sede identificada coincidiram em data e município.",
+    "chart": "Cadastros no mesmo dia e em cidades vizinhas",
+    "kind": "table",
+    "rows": [
+      [
+        "18 out",
+        "São Paulo",
+        "16",
+        "8"
+      ],
+      [
+        "29 nov",
+        "São Paulo",
+        "15",
+        "21"
+      ],
+      [
+        "20 set",
+        "São Paulo",
+        "14",
+        "14"
+      ],
+      [
+        "27 set",
+        "São Paulo",
+        "14",
+        "19"
+      ],
+      [
+        "30 ago",
+        "Rio de Janeiro",
+        "12",
+        "4"
+      ]
+    ],
+    "head": [
+      "Data",
+      "Sede",
+      "Na cidade",
+      "Vizinhas"
+    ],
+    "note": "Ao incluir só provas com chegadas, 1.265 de 7.899 coincidiram no mesmo município, ou 16,0%. Na web, filtre por cidade, mês e raio.",
+    "base": "2026 até 16/12. Vizinhas ficam a até 50 km. Uma prova pode entrar nos dois grupos. A mesma data não implica largadas simultâneas.",
+    "web": [
+      96,
+      90
+    ]
+  },
+  {
+    "p": 68,
+    "title": "Mudanças de mês inverteram o saldo de junho",
+    "lead": "Das 1.611 provas comparáveis, 365 mudaram de mês. Em 2026, 195 passaram a um mês anterior e 170 a um posterior. Em junho, as 81 provas que ficaram no mês ganharam 18.434 chegadas.",
+    "big": "−28.197",
+    "caption": "chegadas em junho após as mudanças de mês, de 278.088 para 249.891.",
+    "chart": "Saldo de junho entre as provas comparáveis",
+    "kind": "waterfall",
+    "rows": [
+      [
+        "81 ficaram",
+        18434,
+        "+18.434"
+      ],
+      [
+        "25 entraram",
+        47241,
+        "+47.241"
+      ],
+      [
+        "49 saíram",
+        -93872,
+        "−93.872"
+      ]
+    ],
+    "head": [
+      "Movimento",
+      "Chegadas"
+    ],
+    "note": "O saldo negativo é específico dos pares. Ao incluir todas as provas do país, junho ganhou 66.144 chegadas, como mostra a página 64.",
+    "base": "Comparação de 2025 e 2026. Uma mudança retira o volume de 2025 do mês de origem e soma o de 2026 ao de destino. Só entram provas dos dois anos.",
+    "web": [
+      97,
+      91
+    ]
+  },
+  {
+    "p": 69,
+    "title": "Com uma semana de margem, a mediana muda de sinal",
+    "lead": "Em 123 dos 1.611 pares, outra prova com chegadas passou a encerrar no mesmo dia e município em 2026. Nesse grupo, 74 provas perderam chegadas e 49 cresceram.",
+    "big": "−3,70%",
+    "caption": "de variação mediana nos 123 pares, ante +6,55% nos 1.216 sem coincidência.",
+    "chart": "Variação mediana das chegadas e pares por cenário",
+    "kind": "table",
+    "rows": [
+      [
+        "Mesmo município",
+        "−3,70% (123)",
+        "−4,46% (149)",
+        "+5,14% (172)"
+      ],
+      [
+        "Até 25 km",
+        "−1,98% (210)",
+        "−2,24% (234)",
+        "+6,42% (217)"
+      ],
+      [
+        "Até 50 km",
+        "+2,10% (276)",
+        "+3,13% (265)",
+        "+11,41% (177)"
+      ],
+      [
+        "Até 100 km",
+        "+0,11% (274)",
+        "+4,26% (200)",
+        "+13,13% (93)"
+      ]
+    ],
+    "head": [
+      "Local",
+      "Mesmo dia",
+      "Fim de semana",
+      "±7 dias"
+    ],
+    "note": "Com até sete dias de diferença na mesma cidade, a mediana passa a +5,14%. A janela muda quais provas entram na conta. A coincidência de data não demonstra perda de público.",
+    "base": "Coincidência só em 2026 em cada cenário. Raios entre sedes, em linha reta, incluem a cidade da prova. ±7 dias usa as datas disponíveis no corte.",
+    "web": [
+      98,
+      99
+    ]
+  },
+  {
+    "p": 70,
+    "title": "Onze provas grandes perderam 16.820 chegadas",
+    "lead": "Entre os 123 pares com coincidência só em 2026, 11 partiram de pelo menos 5 mil chegadas. O volume dessas provas caiu de 117.056 para 100.236. Poucos eventos podem mudar a leitura.",
+    "big": "−21.205",
+    "caption": "chegadas no conjunto dos 123 pares, de 289.254 para 268.049.",
+    "chart": "Variação das chegadas por porte, mês e distância",
+    "kind": "table",
+    "rows": [
+      [
+        "100 a 499 chegadas",
+        "22",
+        "+4,76%",
+        "+378"
+      ],
+      [
+        "500 a 999",
+        "26",
+        "−5,83%",
+        "+67"
+      ],
+      [
+        "1.000 a 4.999",
+        "64",
+        "−3,87%",
+        "−4.830"
+      ],
+      [
+        "5.000 ou mais",
+        "11*",
+        "−15,54%",
+        "−16.820"
+      ],
+      [
+        "Maio",
+        "12*",
+        "+22,10%",
+        "+838"
+      ],
+      [
+        "Agosto",
+        "21",
+        "−6,95%",
+        "−2.186"
+      ],
+      [
+        "Com 5 km",
+        "100",
+        "−3,45%",
+        "−19.010"
+      ],
+      [
+        "Com 10 km",
+        "82",
+        "−3,96%",
+        "−14.958"
+      ]
+    ],
+    "head": [
+      "Recorte",
+      "Pares",
+      "Mediana",
+      "Saldo"
+    ],
+    "note": "Antes de escolher uma data, confira provas próximas, horários, deslocamentos, percursos e cobertura. Compare eventos de porte semelhante na consulta web.",
+    "base": "* De 5 a 19 pares. Mesmo dia e município. Porte em 2025. Mês e percursos em 2026. Os grupos se sobrepõem e o saldo inclui a prova inteira.",
+    "web": [
+      100,
+      101,
+      98
+    ]
+  }
+]

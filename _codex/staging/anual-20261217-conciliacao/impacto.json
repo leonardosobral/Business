@@ -1,0 +1,35 @@
+{
+ "a_rever": 7667,
+ "apos": 7669,
+ "antes": 187280,
+ "exemplos": [
+  {
+   "ini": 31,
+   "fim": 40,
+   "n": 12897
+  },
+  {
+   "ini": 41,
+   "fim": 50,
+   "n": 10146
+  },
+  {
+   "ini": 21,
+   "fim": 30,
+   "n": 5511
+  },
+  {
+   "ini": 51,
+   "fim": 60,
+   "n": 3122
+  }
+ ],
+ "backup": null,
+ "mudaram": 44395,
+ "sem_nasc": 6086,
+ "provas": 555,
+ "caem": 0,
+ "corrigidos": 179611,
+ "sp": 1559,
+ "recibo": null
+}

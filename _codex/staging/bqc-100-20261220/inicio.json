@@ -1,0 +1,349 @@
+[
+  {
+    "p": 1,
+    "kind": "cover",
+    "title": "O Brasil que Corre Provas"
+  },
+  {
+    "p": 2,
+    "kind": "index",
+    "title": "Sumário"
+  },
+  {
+    "p": 3,
+    "kind": "photo",
+    "title": "O que conta é a chegada",
+    "big": "6.813.461",
+    "caption": "chegadas registradas em provas no Brasil em 2026.",
+    "note": "Uma pessoa que termina três provas aparece três vezes. Entram provas encerradas de 1º de janeiro a 16 de dezembro.",
+    "a": 15,
+    "src": 7
+  },
+  {
+    "p": 4,
+    "kind": "pair",
+    "title": "Quanto a corrida cresceu?",
+    "big": "Dois recortes",
+    "caption": "As chegadas cresceram mais no total nacional do que nas mesmas 1.611 provas.",
+    "note": "O primeiro recorte inclui o avanço da coleta. No segundo, comparamos as mesmas provas de janeiro a 16 de dezembro de cada ano.",
+    "a": 1,
+    "src": 13,
+    "chart": "Variação das chegadas de 2025 para 2026",
+    "rows": [
+      [
+        "Brasil · todas as provas",
+        32.39,
+        "+32,39%"
+      ],
+      [
+        "Mesmas 1.611 provas",
+        2.2,
+        "+2,20%"
+      ]
+    ]
+  },
+  {
+    "p": 5,
+    "kind": "summary",
+    "title": "Quatro pistas para ler o ano"
+  },
+  {
+    "p": 6,
+    "kind": "guide",
+    "title": "Por onde começar?"
+  },
+  {
+    "p": 7,
+    "kind": "open",
+    "title": "Panorama"
+  },
+  {
+    "p": 8,
+    "kind": "growth",
+    "title": "A distância entre os anos",
+    "big": "+1,67 milhão",
+    "caption": "de chegadas registradas no Brasil em relação ao mesmo período de 2025.",
+    "note": "Em agosto, a diferença acumulada já passava de um milhão. Os dois anos vão até 16 de dezembro e a cobertura da coleta aumentou.",
+    "a": 1,
+    "src": 7,
+    "chart": "Chegadas acumuladas no Brasil, em milhões"
+  },
+  {
+    "p": 9,
+    "kind": "ring",
+    "title": "Onde aparece o aumento?",
+    "big": "89,7%",
+    "caption": "do saldo nacional vem de provas sem correspondência segura entre os dois anos.",
+    "note": "Uma prova pode aparecer pela primeira vez na base mesmo que já tenha ocorrido antes. A ausência de um par não significa estreia.",
+    "a": 1,
+    "src": 8,
+    "value": 89.7
+  },
+  {
+    "p": 10,
+    "kind": "waffle",
+    "title": "E nas mesmas provas?",
+    "big": "55,1%",
+    "caption": "das 1.611 provas comparáveis tiveram mais chegadas em 2026.",
+    "note": "Foram 888 em alta, 717 em queda e seis sem mudança. Juntas, elas ganharam 55.487 chegadas.",
+    "a": 1,
+    "src": 9,
+    "value": 55.1
+  },
+  {
+    "p": 11,
+    "kind": "photo",
+    "title": "Onde o ganho foi maior",
+    "big": "39,3%",
+    "caption": "do aumento nacional veio da faixa de mil a 4.999 chegadas por prova.",
+    "note": "O grupo passou de 1.149 para 1.490 provas. Cada ano considera o porte da prova naquela edição.",
+    "a": 1,
+    "src": 10
+  },
+  {
+    "p": 12,
+    "kind": "pair",
+    "title": "O porte também muda",
+    "big": "339 provas",
+    "caption": "mudaram de faixa entre as duas edições.",
+    "note": "Em 101 casos, a prova passou da faixa de 100 a 499 para a de 500 a 999 chegadas. Foi a mudança mais comum.",
+    "a": 1,
+    "src": 12,
+    "chart": "Mudanças de porte nas 1.611 provas comparáveis",
+    "rows": [
+      [
+        "Subiram de faixa",
+        204,
+        "204"
+      ],
+      [
+        "Desceram de faixa",
+        135,
+        "135"
+      ]
+    ]
+  },
+  {
+    "p": 13,
+    "kind": "dots",
+    "title": "O grupo reúne provas maiores.",
+    "big": "",
+    "caption": "Mediana de chegadas por prova em 2026",
+    "note": "Cada ponto representa uma chegada na prova mediana. Metade das provas fica de cada lado desse valor.",
+    "a": 1,
+    "src": 13
+  },
+  {
+    "p": 14,
+    "kind": "pair",
+    "title": "E se o critério for mais rigoroso?",
+    "big": "",
+    "caption": "O crescimento das chegadas continua perto de 2%.",
+    "note": "O recorte mais rigoroso exige vínculo no cadastro, listas completas e as mesmas distâncias nas duas edições.",
+    "a": 1,
+    "src": 14,
+    "chart": "Variação de 2025 para 2026",
+    "rows": [
+      [
+        "Todas as comparáveis · 1.611",
+        2.2,
+        "+2,20%"
+      ],
+      [
+        "Três critérios juntos · 1.138",
+        2.06,
+        "+2,06%"
+      ]
+    ]
+  },
+  {
+    "p": 15,
+    "kind": "track",
+    "title": "De onde veio o ganho?",
+    "big": "94%",
+    "caption": "do saldo veio de distâncias presentes nas duas edições.",
+    "note": "Das 55.487 chegadas a mais nas provas comparáveis, 52.094 vieram dos percursos mantidos.",
+    "a": 2,
+    "src": 15,
+    "value": 94
+  },
+  {
+    "p": 16,
+    "kind": "history",
+    "title": "Em quatro anos, dois ritmos.",
+    "big": "",
+    "caption": "O total de chegadas registradas mais que quadruplicou. Parte do avanço vem da ampliação da coleta.",
+    "note": "As duas séries partem de 100 em 2023. A segunda acompanha só as provas com resultados nos quatro anos, sempre até 16 de dezembro.",
+    "a": 3,
+    "src": 18,
+    "chart": "Evolução das chegadas desde 2023"
+  },
+  {
+    "p": 17,
+    "kind": "open",
+    "title": "Quem corre?"
+  },
+  {
+    "p": 18,
+    "kind": "bib",
+    "title": "Dos 30 aos 49 anos",
+    "big": "53%",
+    "caption": "das chegadas são de quem tem de 30 a 49 anos.",
+    "note": "Juntas, as duas faixas somam 3.612.617 chegadas no Brasil em 2026. O cálculo inclui no total as chegadas sem idade identificada.",
+    "a": 4,
+    "src": 19
+  },
+  {
+    "p": 19,
+    "kind": "photo",
+    "title": "Mais de um milhão de chegadas",
+    "big": "50+",
+    "caption": "Quem tem 50 anos ou mais respondeu por 14,75% das chegadas registradas no Brasil em 2026.",
+    "note": "A melhora na identificação das idades explica quase toda a alta dessa parcela em relação a 2025.",
+    "a": 4,
+    "src": 21
+  },
+  {
+    "p": 20,
+    "kind": "slope",
+    "title": "Duas faixas em sentidos opostos",
+    "big": "",
+    "caption": "A participação de quem tem de 20 a 29 anos caiu. A de quem tem de 40 a 49 cresceu.",
+    "note": "Nas 375 provas com idade completa, o grupo mais jovem teve 7.945 chegadas a menos. O outro grupo ganhou 6.977.",
+    "a": 4,
+    "src": 23,
+    "chart": "Parcela das chegadas por idade"
+  },
+  {
+    "p": 21,
+    "kind": "years",
+    "title": "Quem são os millennials?",
+    "big": "45,9%",
+    "caption": "das chegadas de 2026 são dessa geração, a mais presente nas provas.",
+    "note": "Na classificação do estudo, são os nascidos de",
+    "a": 4,
+    "src": 24
+  },
+  {
+    "p": 22,
+    "kind": "photo",
+    "title": "Quantos pares de tênis?",
+    "big": "2,4",
+    "caption": "pares ativos, em média, entre as contas com dados de tênis.",
+    "note": "A média considera apenas as 8.341 contas que registraram tênis na plataforma.",
+    "a": 5,
+    "src": 25
+  },
+  {
+    "p": 23,
+    "kind": "list",
+    "title": "Para além da corrida",
+    "big": "45.238",
+    "caption": "sessões de fortalecimento fizeram dessa atividade a mais registrada entre as modalidades alternativas.",
+    "note": "São atividades registradas na plataforma. A mesma conta pode ter feito vários treinos.",
+    "a": 5,
+    "src": 26,
+    "chart": "As cinco atividades mais registradas além da corrida"
+  },
+  {
+    "p": 24,
+    "kind": "ring",
+    "title": "Quem volta a competir?",
+    "big": "53,23%",
+    "caption": "das contas com chegadas vinculadas participaram de pelo menos duas provas no ano.",
+    "note": "Só 0,29% das chegadas de 2026 tinham vínculo verificado. Esse comportamento descreve as contas identificadas.",
+    "a": 5,
+    "src": 27,
+    "value": 53.23
+  },
+  {
+    "p": 25,
+    "kind": "days",
+    "title": "Quanto tempo até a segunda prova?",
+    "big": "35",
+    "caption": "dias",
+    "note": "Intervalo mediano entre as duas primeiras datas de prova nas 2.982 contas com participações em dias diferentes em 2026.",
+    "a": 5,
+    "src": 27
+  },
+  {
+    "p": 26,
+    "kind": "repeat",
+    "title": "Quem voltou à mesma prova?",
+    "big": "1 em 10",
+    "caption": "Nas provas comparáveis, cerca de uma em dez participações vinculadas a contas em 2025 se repetiu em 2026.",
+    "note": "O retorno só aparece quando a conta também associa o novo resultado.",
+    "a": 5,
+    "src": 28
+  },
+  {
+    "p": 27,
+    "kind": "open",
+    "title": "Participação feminina"
+  },
+  {
+    "p": 28,
+    "kind": "ring",
+    "title": "Elas são maioria.",
+    "big": "54,36%",
+    "caption": "das chegadas no Brasil em 2026 foram de mulheres.",
+    "note": "Em 2025, no mesmo período, a parcela era de 52,90%.",
+    "a": 6,
+    "src": 29,
+    "value": 54.36
+  },
+  {
+    "p": 29,
+    "kind": "photo",
+    "title": "O avanço nas mesmas provas",
+    "big": "93,4%",
+    "caption": "do aumento veio das chegadas femininas.",
+    "note": "De 2025 para 2026, as mulheres responderam por 51.831 das 55.487 chegadas a mais nas 1.611 provas comparáveis.",
+    "a": 6,
+    "src": 29
+  },
+  {
+    "p": 30,
+    "kind": "bars",
+    "title": "Em qual faixa elas são maioria?",
+    "big": "",
+    "caption": "Nas corridas de rua, as mulheres passam da metade das chegadas só na faixa de até 5 km.",
+    "note": "A primeira faixa inclui percursos com menos de 6 km. Cada percentual considera as chegadas da respectiva faixa.",
+    "a": 6,
+    "src": 30,
+    "chart": "Participação feminina em cada faixa de distância"
+  },
+  {
+    "p": 31,
+    "kind": "pair",
+    "title": "Mais provas com maioria feminina",
+    "big": "+144",
+    "caption": "provas com maioria feminina no saldo de um ano para o outro.",
+    "note": "Das 1.611 provas comparáveis, 247 passaram a ter maioria feminina e 103 deixaram de ter.",
+    "a": 6,
+    "src": 31,
+    "chart": "Provas com mais da metade das chegadas femininas",
+    "rows": [
+      [
+        "2025",
+        815,
+        "815"
+      ],
+      [
+        "2026",
+        959,
+        "959"
+      ]
+    ]
+  },
+  {
+    "p": 32,
+    "kind": "type",
+    "title": "Uma parcela maior, mesmo com menos chegadas",
+    "big": "289",
+    "caption": "das 1.611 provas comparáveis tiveram menos chegadas femininas e, ainda assim, viram a participação das mulheres crescer.",
+    "note": "Nessas provas, o total de chegadas encolheu mais depressa que o volume feminino. Por isso, a porcentagem subiu.",
+    "a": 6,
+    "src": 32
+  }
+]

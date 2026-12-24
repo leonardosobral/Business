@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Users/Shared/Projects/RunnerHub/Business/_codex/staging/anual-20261216-uf-i06/rec33.py", line 44, in <module>
+    for key in sys.argv[1:]:recheck(key)
+                            ~~~~~~~^^^^^
+  File "/Users/Shared/Projects/RunnerHub/Business/_codex/staging/anual-20261216-uf-i06/rec33.py", line 10, in recheck
+    f=out/('atual-'+key+'.json')
+      ^^^
+UnboundLocalError: cannot access local variable 'out' where it is not associated with a value

@@ -1,0 +1,62 @@
+/* Distâncias e ritmo · mesmas provas em duas edições */
+.dx-evolution a { color:var(--yellow); text-underline-offset:4px }
+.dx-evolution a:hover { text-decoration:underline }
+.dx-evolution small { display:block; color:var(--muted); font:550 13px/1.4 var(--body); margin-top:5px }
+.dx-prof-row { display:grid; align-items:center; border-top:1px solid var(--line); text-align:center; font-size:18px; font-weight:750 }
+.dx-prof-row>span:first-child { text-align:left }
+.dx-legend { color:var(--muted); font-size:14px }
+.dx-versus tbody th { font-size:18px }
+.dx-versus .pc-rail { width:44% }
+.dx-versus td:not(.pc-rail) { font-size:clamp(24px,4.7cqi,36px) }
+@container pc-pairs (max-width:590px) {
+  .dx-versus tr { grid-template-columns:.95fr 1fr 1.15fr }
+  .dx-versus .pc-rail { width:auto }
+  .dx-versus td:not(.pc-rail) { font-size:clamp(20px,7.2cqi,30px) }
+}
+.dx-cross { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px }
+.dx-cross a { display:grid; align-content:start; gap:6px; background:#202020; padding:15px 18px; border-radius:7px; text-decoration:none }
+.dx-cross a:hover,.dx-cross a:focus-visible { background:#303030 }
+.dx-cross strong { font:800 clamp(40px,3.8vw,60px)/1 var(--display) }
+.dx-cross span { color:var(--paper); font:700 16px/1.35 var(--body) }
+.dx-cross a:last-child { grid-column:1/-1; display:flex; align-items:center; gap:18px }
+.dx-cross a:nth-child(2) strong { color:var(--salmon) }
+.dx-evolution .dx-call { margin-top:28px; padding:18px 22px; line-height:1.5; font-size:clamp(16px,1.4vw,21px); border-left:4px solid var(--yellow); background:#1c1c1c; text-wrap:pretty }
+.dx-call b { color:var(--yellow) }
+.dx-profile { display:grid; grid-template-columns:minmax(0,2.3fr) minmax(0,1fr); gap:var(--pc-gap); align-items:center; margin-top:30px }
+.dx-prof-row { grid-template-columns:1fr 1.2fr 1.2fr 1.2fr; padding:13px 0; gap:10px }
+.dx-prof-row span { min-width:0; overflow-wrap:anywhere }
+.dx-profile .pc-copy b { font:800 clamp(32px,3vw,50px)/1 var(--display) }
+.dx-evolution .dx-filters { grid-template-columns:minmax(190px,260px) minmax(240px,360px); align-items:end }
+.dx-evolution .dx-search { grid-template-columns:repeat(4,minmax(0,1fr)) }
+.dx-evolution .dx-filters label:nth-child(n) { grid-row:auto; grid-column:auto }
+.dx-evolution .pc-scroll { max-height:65vh }
+.dx-evolution .pc-scroll thead th { position:sticky; top:0; z-index:1 }
+.dx-evolution .pc-details th:first-child { min-width:195px }
+.dx-evolution .pc-summary { line-height:1.5 }
+.dx-evolution .pc-actions button:first-child { margin-right:0 }
+@media(max-width:1050px) {
+  .dx-profile { grid-template-columns:1fr; gap:24px }
+  .dx-evolution .dx-search { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media(max-width:720px) {
+  .dx-evolution .dx-filters { grid-template-columns:minmax(0,1fr) }
+  .dx-evolution .dx-search { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .dx-evolution .dx-search label:has([data-dx="grupo"],[data-dx="movimento"]) { grid-column:1/-1 }
+  .dx-versus small { font-size:12px }
+  .dx-cross a { padding:12px }
+  .dx-cross span { font-size:14px }
+  .dx-profile .dx-prof-row { grid-template-columns:repeat(3,minmax(0,1fr)); padding:12px 0; font-size:16px; gap:6px }
+  .dx-prof-row>span:first-child { grid-column:1/-1; margin-bottom:4px }
+  .dx-profile .dx-legend { font-size:12px }
+  .dx-legend>span:first-child { display:none }
+  .dx-prof-row small { font-size:12px; overflow-wrap:normal }
+}
+@media(max-width:380px) {
+  .dx-profile .dx-prof-row { font-size:14px }
+  .dx-profile .dx-legend { font-size:11px }
+  .dx-evolution .dx-search { grid-template-columns:minmax(0,1fr) }
+}
+@media print {
+  .dx-evolution .pc-scroll { max-height:none }
+  .dx-evolution .dx-call,.dx-cross a { break-inside:avoid }
+}

@@ -1,0 +1,43 @@
+{
+  "status": "matched",
+  "paired": {
+    "concluintes_2025": 1764735,
+    "variacao_pct": "1.2782089095529923756258021700",
+    "concluintes_2026": 1787292,
+    "iguais": 2,
+    "cresceram": 520,
+    "delta": 22557,
+    "cobertura_2026_pct": "26.0464685185055646103373741755",
+    "cobertura_2025_pct": "33.8632074059689555364008347910",
+    "cairam": 460,
+    "pares": 982
+  },
+  "quality": {
+    "divergencias": 0,
+    "com_cidade_uf": 62092,
+    "provas": 7960,
+    "tempo_zero": 86,
+    "provas_sem_localidade": 148,
+    "sem_localidade": 70974,
+    "provas_tempo_zero": 15,
+    "participacoes": 6861936
+  },
+  "totals": {
+    "2026": {
+      "COM_CONCLUSOES": 7960.0,
+      "CADASTRADAS": 12495.0,
+      "COLETADAS": 8008.0,
+      "FEMININAS": 3731147.0,
+      "ULTIMA_PROVA": "2026-12-13",
+      "PARTICIPACOES": 6861936.0
+    },
+    "2025": {
+      "COM_CONCLUSOES": 5042.0,
+      "CADASTRADAS": 9180.0,
+      "COLETADAS": 5044.0,
+      "FEMININAS": 2757040.0,
+      "ULTIMA_PROVA": "2025-12-16",
+      "PARTICIPACOES": 5211364.0
+    }
+  }
+}

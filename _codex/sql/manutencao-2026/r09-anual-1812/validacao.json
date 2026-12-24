@@ -1,0 +1,298 @@
+{
+  "leitor": {
+    "total": {
+      "eventos": 12421,
+      "resultados": 6813461
+    },
+    "maratonas": 79090,
+    "complementos": [
+      798,
+      798,
+      798,
+      798,
+      798,
+      798
+    ],
+    "series": 137,
+    "edicao": {
+      "estado": "pronta",
+      "recente": 798,
+      "edicao": 798
+    },
+    "pares": {
+      "concluintes_2025": 1765777,
+      "variacao_pct": "1.6363334667967699205505565000",
+      "concluintes_2026": 1794671,
+      "iguais": 2,
+      "cresceram": 528,
+      "delta": 28894,
+      "cobertura_2026_pct": "26.3400788527299121547771389607",
+      "cobertura_2025_pct": "34.3092630387778608523450603189",
+      "cairam": 461,
+      "pares": 991
+    },
+    "r09": {
+      "revisao": 1,
+      "ate": "2026-12-16",
+      "excluidos": 1007,
+      "celula": 600,
+      "base_antes": 6814468,
+      "execucao": 783,
+      "provas": 38,
+      "coletado_em": "2026-12-18 22:33:46.984311-03",
+      "origem": 782,
+      "base_apos": 6813461
+    }
+  },
+  "conferePainel": {
+    "estado": "matched",
+    "controle": true,
+    "analise": true,
+    "totais": {
+      "2026": {
+        "COM_CONCLUSOES": 7922.0,
+        "CADASTRADAS": 12421.0,
+        "COLETADAS": 7969.0,
+        "FEMININAS": 3704101.0,
+        "ULTIMA_PROVA": "2026-12-13",
+        "PARTICIPACOES": 6813461.0
+      },
+      "2025": {
+        "COM_CONCLUSOES": 4985.0,
+        "CADASTRADAS": 9061.0,
+        "COLETADAS": 4987.0,
+        "FEMININAS": 2722378.0,
+        "ULTIMA_PROVA": "2025-12-16",
+        "PARTICIPACOES": 5146648.0
+      }
+    },
+    "mesmas": {
+      "concluintes_2025": 1765777,
+      "variacao_pct": "1.6363334667967699205505565000",
+      "concluintes_2026": 1794671,
+      "iguais": 2,
+      "cresceram": 528,
+      "delta": 28894,
+      "cobertura_2026_pct": "26.3400788527299121547771389607",
+      "cobertura_2025_pct": "34.3092630387778608523450603189",
+      "cairam": 461,
+      "pares": 991
+    }
+  },
+  "valida_anual": {
+    "dif": 0,
+    "total": {
+      "eventos": 12421,
+      "resultados": 6813461
+    },
+    "linhas": 835,
+    "series": 137,
+    "divergentes": null,
+    "pares": {
+      "concluintes_2025": 1765777,
+      "variacao_pct": "1.6363334667967699205505565000",
+      "concluintes_2026": 1794671,
+      "iguais": 2,
+      "cresceram": 528,
+      "delta": 28894,
+      "cobertura_2026_pct": "26.3400788527299121547771389607",
+      "cobertura_2025_pct": "34.3092630387778608523450603189",
+      "cairam": 461,
+      "pares": 991
+    },
+    "r09": {
+      "revisao": 1,
+      "ate": "2026-12-16",
+      "excluidos": 1007,
+      "celula": 600,
+      "base_antes": 6814468,
+      "execucao": 783,
+      "provas": 38,
+      "coletado_em": "2026-12-18 22:33:46.984311-03",
+      "origem": 782,
+      "base_apos": 6813461
+    },
+    "mulheres": {
+      "percentual_2026": 54.36445589106623,
+      "percentual_2025": 52.896137447130634,
+      "contagem_2026": 3704101,
+      "denominador_2026": 6813461,
+      "contagem_2025": 2722378,
+      "denominador_2025": 5146648,
+      "diferenca_pp": 1.4683184439355916
+    },
+    "mar": true
+  },
+  "celsFinais": {
+    "417": {
+      "f": null,
+      "v": 5,
+      "md": "4ae2b1bc3c1c97421f787065b4b337d4",
+      "run": null,
+      "id": 417,
+      "n": 65
+    },
+    "418": {
+      "f": 798,
+      "v": 17,
+      "md": "63c5051043c79b9b5a9697bf52a20687",
+      "run": 798,
+      "id": 418,
+      "n": 65
+    },
+    "459": {
+      "f": null,
+      "v": 6,
+      "md": "28be3deb8ec9ff760cd60595b0834758",
+      "run": null,
+      "id": 459,
+      "n": 69
+    },
+    "463": {
+      "f": null,
+      "v": 6,
+      "md": "17512a703f4bbe76b6d41ff76b4ec269",
+      "run": null,
+      "id": 463,
+      "n": 69
+    },
+    "478": {
+      "f": null,
+      "v": 32,
+      "md": "ad619c6fd3dc0b2915cf30e6b698a198",
+      "run": null,
+      "id": 478,
+      "n": 70
+    },
+    "479": {
+      "f": 784,
+      "v": 9,
+      "md": "13710018b8ce261a97fc5e1a190e29f1",
+      "run": 784,
+      "id": 479,
+      "n": 69
+    },
+    "486": {
+      "f": 785,
+      "v": 7,
+      "md": "c1f04391251dc2c2d9e25a906473329f",
+      "run": 785,
+      "id": 486,
+      "n": 69
+    },
+    "488": {
+      "f": 786,
+      "v": 8,
+      "md": "73a25761bd4b671a27a378aed26e89f6",
+      "run": 786,
+      "id": 488,
+      "n": 69
+    },
+    "489": {
+      "f": 788,
+      "v": 8,
+      "md": "9449e82766bf18e2281031c5c69e23fa",
+      "run": 788,
+      "id": 489,
+      "n": 69
+    },
+    "491": {
+      "f": 792,
+      "v": 12,
+      "md": "98a49837b4430e4cf3837beb83d09a48",
+      "run": 792,
+      "id": 491,
+      "n": 69
+    },
+    "492": {
+      "f": 793,
+      "v": 10,
+      "md": "3f16069cde8e6c6823786ef59096a68f",
+      "run": 793,
+      "id": 492,
+      "n": 69
+    },
+    "493": {
+      "f": 794,
+      "v": 10,
+      "md": "26f7625d60995ea8fecc918770958d92",
+      "run": 794,
+      "id": 493,
+      "n": 69
+    },
+    "499": {
+      "f": 795,
+      "v": 12,
+      "md": "da0c35209ee7cb2eff1cf4292a64e23a",
+      "run": 795,
+      "id": 499,
+      "n": 69
+    },
+    "500": {
+      "f": 796,
+      "v": 7,
+      "md": "0c795026bfd251f2729cccbf7968970f",
+      "run": 796,
+      "id": 500,
+      "n": 69
+    },
+    "504": {
+      "f": 787,
+      "v": 10,
+      "md": "869da653db47c5dcb66c0a8845ac38d2",
+      "run": 787,
+      "id": 504,
+      "n": 69
+    },
+    "574": {
+      "f": 789,
+      "v": 2,
+      "md": "c18c522a8db1234dca84c16e6ea215d4",
+      "run": 789,
+      "id": 574,
+      "n": 69
+    },
+    "575": {
+      "f": 797,
+      "v": 2,
+      "md": "3fd3c8fd7ba86be8f69569b248877a82",
+      "run": 797,
+      "id": 575,
+      "n": 69
+    },
+    "589": {
+      "f": 790,
+      "v": 2,
+      "md": "46839821c61dd1eaddbf34a938756c07",
+      "run": 790,
+      "id": 589,
+      "n": 69
+    },
+    "590": {
+      "f": 791,
+      "v": 2,
+      "md": "7bc531ff431ca64b93d0ee74c8aa67c2",
+      "run": 791,
+      "id": 590,
+      "n": 69
+    },
+    "600": {
+      "f": 783,
+      "v": 1,
+      "md": "1ad83edbdb68354de1144a2082b61f20",
+      "run": 783,
+      "id": 600,
+      "n": 70
+    }
+  },
+  "release-verify": {
+    "business": {
+      "verified_hashes": 1
+    }
+  },
+  "release-publish": {
+    "verified_hashes": 1,
+    "site": "business",
+    "backup": "/var/backups/bqc-anual-r09-20261218-01/business/baseline"
+  }
+}

@@ -333,7 +333,26 @@ necessário compartilhar esse armazenamento com acesso restrito.
 
 A contagem informa quantas entregas distintas do evento 88278 foram
 arquivadas. Um mesmo pedido pode ter mais de uma entrega se mudar de status.
-O webhook não liga o cron, não importa o histórico e não altera o painel de vendas.
+O [acompanhamento de 2027](/inscricoes/?cod_evento=88278) é parcial. A página lê
+os arquivos ao atualizar, sem ligar o cron, importar o histórico ou gravar nas
+tabelas da API. O código externo 88278 corresponde ao evento interno 47147.
+Para esta edição, a consulta da API e o resumo do webhook exigem o vínculo ativo
+da conta com a prova ou administração global direta. O painel de configuração
+continua exclusivo da administração.
+
+O serviço valida o hash de cada entrega e guarda em memória somente chaves e
+dimensões para agregação. A ordem de chegada é a data de modificação dos arquivos.
+Preserve os horários se houver restauração. Por pedido, cancelamento e estorno
+prevalecem. Uma pendência tardia não substitui um pagamento. Cada inscrição paga
+entra uma única vez, com a classificação do pedido pago mais recente. As datas
+da tabela são as de pagamento, que podem anteceder a entrega. O total usa o valor
+do pedido em centavos. Se faltar um valor, o total monetário e a média ficam
+indisponíveis. Produtos indicam inscrições distintas por item conhecido, sem
+camisetas obrigatórias. Itens novos precisam ser classificados no serviço.
+
+Quando a API voltar, concilie por pedido e inscrição antes de consolidar as bases.
+Não some os painéis. O webhook não fornece cupom nem número de lote confiáveis
+para esta edição. O total dos pedidos não mede repasses.
 
 ### Vinculacao de eventos da Foco Radical
 

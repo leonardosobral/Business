@@ -1,0 +1,82 @@
+[
+  [
+    "GET",
+    "/estudos/?interesse=anual",
+    200,
+    3055,
+    "",
+    {
+      "annual": true,
+      "first": false,
+      "no_q3": true
+    }
+  ],
+  [
+    "GET",
+    "/estudos/primeiro-acesso/",
+    200,
+    1948,
+    "",
+    {
+      "annual": false,
+      "first": true,
+      "no_q3": true
+    }
+  ],
+  [
+    "GET",
+    "/estudos/previa-anual/",
+    302,
+    0,
+    "https://business.roadrunners.run/estudos/primeiro-acesso/"
+  ],
+  [
+    "GET",
+    "/estudos/lancamento/",
+    401,
+    284,
+    ""
+  ],
+  [
+    "GET",
+    "/estudo/anual/carga.cfm",
+    401,
+    49,
+    ""
+  ],
+  [
+    "GET",
+    "/estudos/leitor/dados.cfm?ano=2026",
+    401,
+    52,
+    ""
+  ],
+  [
+    "GET",
+    "/estudos/lancamento/arquivo.cfm?doc=execucao-v7",
+    401,
+    284,
+    ""
+  ],
+  [
+    "POST",
+    "/estudos/lancamento/checklist.cfm",
+    401,
+    62,
+    ""
+  ],
+  [
+    "POST",
+    "/estudos/api.cfm",
+    401,
+    60,
+    ""
+  ],
+  [
+    "POST",
+    "/estudos/primeiro-acesso/api.cfm",
+    401,
+    67,
+    ""
+  ]
+]

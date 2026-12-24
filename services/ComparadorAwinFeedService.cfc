@@ -58,11 +58,6 @@ component output="false" {
         if(reFind('^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?$',canonical))return createObject('java','java.time.LocalDateTime').parse(canonical).atZone(zone).toInstant().toEpochMilli();
         return epoch(canonical);
     }
-    private void function atomic(required string path,required string content){
-        var temporary=path & '.' & createUUID();
-        try {fileWrite(temporary,content,'utf-8');fileSetAccessMode(temporary,'600');if(!createObject('java','java.io.File').init(temporary).renameTo(createObject('java','java.io.File').init(path)))failure();}
-        finally {if(fileExists(temporary))fileDelete(temporary);}
-    }
     private struct function state(){
         var path=variables.root & '/cache/feed-publication.json';
         if(!fileExists(path))return {schemaVersion=1,publisherId='1455398',updatedAt='',offers=[],feeds=[],blocked={},history=[]};
@@ -250,8 +245,8 @@ component output="false" {
                 arrayAppend(reports,report);
             }
             var value={schemaVersion=1,publisherId='1455398',updatedAt=instant(),offers=offers,feeds=reports,blocked=previous.blocked,history=previous.history};
-            arrayPrepend(value.history,{at=value.updatedAt,actorId=actorId,action='sincronizar',offers=arrayLen(offers),errors=errors});if(arrayLen(value.history)>100)arrayResize(value.history,100);
-            atomic(variables.root & '/cache/feed-publication.json',serializeJSON(value));
+            arrayPrepend(value.history,{at=value.updatedAt,actorId=actorId,action='sincronizar',offers=arrayLen(offers),errors=errors});
+            variables.source.writePublication(value,true);
             return {offers=arrayLen(offers),feeds=arrayLen(feeds),errors=errors,status=errors?'partial':'ok'};
         }
     }
@@ -263,8 +258,8 @@ component output="false" {
         lock name='business-awin-feed-' & hash(variables.root) type='exclusive' timeout=5 {
             var value=state();if(token(value)!=expectedToken)throw(type='Comparador.Conflict',message='A gestão mudou. Recarregue a página antes de salvar.');
             if(mode=='bloquear')value.blocked[key]=true;else structDelete(value.blocked,key);
-            arrayPrepend(value.history,{at=instant(),actorId=context.actorId,action=mode,key=key});if(arrayLen(value.history)>100)arrayResize(value.history,100);
-            atomic(variables.root & '/cache/feed-publication.json',serializeJSON(value));
+            arrayPrepend(value.history,{at=instant(),actorId=context.actorId,action=mode,key=key});
+            variables.source.writePublication(value,true);
         }
     }
 }

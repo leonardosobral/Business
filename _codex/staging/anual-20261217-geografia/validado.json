@@ -1,0 +1,61 @@
+{
+ "tipo4": "Sem registro de tempo total",
+ "abertos": [
+  {
+   "aptos": 0,
+   "resultado_completo": true,
+   "status": null,
+   "urls_inscricao_adicionais": [],
+   "ativo": true,
+   "id_evento": 46854,
+   "brutos": 0,
+   "url_hotsite": "",
+   "url_inscricao": "",
+   "tempos": 0,
+   "url_regulamento": ""
+  },
+  {
+   "aptos": 0,
+   "resultado_completo": true,
+   "status": [
+    4
+   ],
+   "urls_inscricao_adicionais": [],
+   "ativo": true,
+   "id_evento": 49634,
+   "brutos": 141,
+   "url_hotsite": "",
+   "url_inscricao": "",
+   "tempos": 0,
+   "url_regulamento": ""
+  },
+  {
+   "aptos": 0,
+   "resultado_completo": true,
+   "status": null,
+   "urls_inscricao_adicionais": [],
+   "ativo": true,
+   "id_evento": 59220,
+   "brutos": 0,
+   "url_hotsite": "",
+   "url_inscricao": "",
+   "tempos": 0,
+   "url_regulamento": ""
+  },
+  {
+   "aptos": 0,
+   "resultado_completo": true,
+   "status": null,
+   "urls_inscricao_adicionais": [],
+   "ativo": true,
+   "id_evento": 59878,
+   "brutos": 0,
+   "url_hotsite": "",
+   "url_inscricao": "",
+   "tempos": 0,
+   "url_regulamento": ""
+  }
+ ],
+ "revisados": 2825,
+ "divergencias": []
+}

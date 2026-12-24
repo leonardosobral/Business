@@ -1,0 +1,19 @@
+{
+ "fonte": "4a0317da5f36dd0a1244c4fc5ff90d946ac7a3c28baacb72280f04f019c9c554",
+ "recebidas": 130,
+ "excluidas": {
+  "caminhada": 7,
+  "Não terminou": 1,
+  "Desqualificado": 1
+ },
+ "alertas": {
+  "sexo_categoria": 1,
+  "ano_incompativel": 2
+ },
+ "validadas": 121,
+ "f": 85,
+ "provas": {
+  "5KM": 121
+ },
+ "ano": 119
+}

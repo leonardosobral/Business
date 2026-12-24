@@ -1,0 +1,32 @@
+{
+  "dados": [
+    {
+      "motivo": "Código ambíguo",
+      "sn": 10,
+      "teto": 0,
+      "gr": 7,
+      "n": 13
+    },
+    {
+      "motivo": "Faixa seguinte só em outro percurso ou sexo",
+      "sn": 2029,
+      "teto": 131,
+      "gr": 669,
+      "n": 2717
+    },
+    {
+      "motivo": "Outra faixa começa no teto",
+      "sn": 370,
+      "teto": 1,
+      "gr": 41,
+      "n": 468
+    },
+    {
+      "motivo": "Sem faixa seguinte na prova",
+      "sn": 3679,
+      "teto": 66,
+      "gr": 299,
+      "n": 4471
+    }
+  ]
+}

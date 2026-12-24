@@ -27,6 +27,8 @@ p{max-width:1100px}
 .hero-intro{margin-bottom:28px}
 .edition-switch{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
 .edition-button{font:600 17px/1.4 Poppins,Arial,sans-serif;background:transparent;color:#fff;border:1px solid #aaa;border-radius:9px;padding:14px 22px;cursor:pointer;text-align:left}
+.annual-edition{grid-column:1/-1;text-decoration:none;border-color:#ffc526;color:#ffc526}
+.annual-edition:hover,.annual-edition:focus-visible{background:#ffc526;color:#242424}
 .edition-button.active{background:#ffc526;border-color:#ffc526;color:#242424}
 .edition-button span{display:block;font-size:14px;font-weight:400;margin-top:3px}
 #year-heading{font-size:18px;font-weight:600;margin:20px 0 0;color:#ffc526}
@@ -197,6 +199,7 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 <h1>O que as maratonas revelam.</h1>
 <p id="hero-intro" class="hero-intro">A prévia de 2026 já está aqui: conclusões, perfil e desempenho até setembro. Veja todas as maratonas da seleção, os destaques das dez maiores e o que mudou nas mesmas provas em relação a 2025.</p>
 <div class="edition-switch" role="group" aria-label="Escolha a edição do estudo">
+<a class="edition-button annual-edition" href="/estudos/lancamento/maratonas-anual.cfm?ano=2026">Desempenho 2026 ↗<span>Estudo anual · até 16 de dezembro</span></a>
 <button class="edition-button active" type="button" data-year="2026" aria-pressed="true">2026<span>Prévia · janeiro a setembro</span></button>
 <button class="edition-button" type="button" data-year="2025" aria-pressed="false">2025<span>Referência · ano completo</span></button>
 </div>

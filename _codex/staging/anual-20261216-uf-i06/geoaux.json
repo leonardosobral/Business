@@ -1,0 +1,452 @@
+{
+  "geo": [
+    [
+      48573,
+      "insufficient_data",
+      {
+        "analysis_complete": false,
+        "code": "ai_cooldown",
+        "status": "insufficient_data",
+        "usage": {},
+        "analysis_retries": 5.0,
+        "retry_after_seconds": 8704.0,
+        "enrichment": {
+          "fields": [],
+          "published": true,
+          "version": 1
+        },
+        "targets": [
+          {
+            "role": "evento",
+            "status": "insufficient_data",
+            "query": {
+              "country": "BR",
+              "kind": "city",
+              "local": "Companhia Belém Academia",
+              "source": "cidade",
+              "text": "Companhia Belém Academia, , BR",
+              "reason": "city_only",
+              "autoeligible": false
+            },
+            "reasons": [
+              "geographic_conflict"
+            ],
+            "trusted": false,
+            "candidate": {},
+            "candidates": [
+              {
+                "place_id": "5119e6046d723e48c059e7a90eb9192ef7bfc0020892030642656cc3a96de2031e77686f736f6e66697273743a6c6f63616c6974793a313031393432353533",
+                "city": "Belém",
+                "datasource": {
+                  "sourcename": "whosonfirst",
+                  "attribution": "Who's On First",
+                  "license": "CC0"
+                },
+                "state": "Norte",
+                "lon": "-48.487867",
+                "rank": {
+                  "confidence_city_level": 0.0,
+                  "confidence": 0.0
+                },
+                "lat": "-1.448755",
+                "formatted": "Belém, Norte, Brasil",
+                "name": "Belém",
+                "result_type": "city",
+                "country_code": "br"
+              },
+              {
+                "place_id": "51a5f9635a9b7a43c059745e6397a88621c0c0020892031842656cc3a96d2064652053c3a36f204672616e636973636fe2031e77686f736f6e66697273743a6c6f63616c6974793a313031393437343835",
+                "city": "Belém de São Francisco",
+                "datasource": {
+                  "sourcename": "whosonfirst",
+                  "attribution": "Who's On First",
+                  "license": "CC0"
+                },
+                "state": "Nordeste",
+                "lon": "-38.957866",
+                "rank": {
+                  "confidence_city_level": 0.0,
+                  "confidence": 0.0
+                },
+                "lat": "-8.763005",
+                "formatted": "Belém Do São Francisco, Belém de São Francisco, Nordeste, Brasil",
+                "name": "Belém de São Francisco",
+                "result_type": "city",
+                "country_code": "br"
+              },
+              {
+                "place_id": "51ca6b257497c441c05924b5503239c51ac0c0020892030642656cc3a96de2031e77686f736f6e66697273743a6c6f63616c6974793a313031393436373235",
+                "city": "Belém",
+                "datasource": {
+                  "sourcename": "whosonfirst",
+                  "attribution": "Who's On First",
+                  "license": "CC0"
+                },
+                "state": "Nordeste",
+                "lon": "-35.535872",
+                "rank": {
+                  "confidence_city_level": 0.0,
+                  "confidence": 0.0
+                },
+                "lat": "-6.692601",
+                "formatted": "Belém, Nordeste, Brasil",
+                "name": "Belém",
+                "result_type": "city",
+                "country_code": "br"
+              },
+              {
+                "place_id": "510ad7a3703dea41c0591c5f7b66494021c0c0020892030f42656cc3a96d206465204d61726961e2031967656f6e616d65733a6c6f63616c6974793a33343035383533",
+                "city": "Belém de Maria",
+                "datasource": {
+                  "sourcename": "geonames",
+                  "attribution": "GeoNames",
+                  "license": "CC BY 4.0"
+                },
+                "state": "Nordeste",
+                "lon": "-35.83",
+                "rank": {
+                  "confidence_city_level": 0.0,
+                  "confidence": 0.0
+                },
+                "lat": "-8.62556",
+                "formatted": "Belém De Maria, Belém de Maria, Nordeste, Brasil",
+                "name": "Belém de Maria",
+                "result_type": "city",
+                "country_code": "br"
+              },
+              {
+                "place_id": "513c3080f0a1c442c059f294d5743dc118c0c0020892031742656cc3a96d20646f204272656a6f20646f204372757ae2031e77686f736f6e66697273743a6c6f63616c6974793a313031393436313735",
+                "city": "Belém do Brejo do Cruz",
+                "datasource": {
+                  "sourcename": "whosonfirst",
+                  "attribution": "Who's On First",
+                  "license": "CC0"
+                },
+                "state": "Nordeste",
+                "lon": "-37.536192",
+                "rank": {
+                  "confidence_city_level": 0.0,
+                  "confidence": 0.0
+                },
+                "lat": "-6.188711",
+                "formatted": "Belém do Brejo do Cruz, Nordeste, Brasil",
+                "name": "Belém do Brejo do Cruz",
+                "result_type": "city",
+                "country_code": "br"
+              }
+            ],
+            "context": {
+              "estado": "",
+              "cidade": "Companhia Belém Academia",
+              "pais": "BR"
+            },
+            "evidence": {},
+            "facts": {}
+          }
+        ],
+        "model": "",
+        "documents": [],
+        "diagnostics": [
+          "ai_cooldown"
+        ]
+      },
+      null
+    ],
+    [
+      48573,
+      "insufficient_data",
+      {
+        "RESEARCH": {
+          "PAGES": [
+            {
+              "SHA256": "d30266af1feb82d696f52c252be0a18eed6c652f5885ffee14af3e15d9787147",
+              "KIND": "html",
+              "URL": "https://www.tfsports.com.br/tf-experience/experience-308/"
+            },
+            {
+              "SHA256": "9abdbf3c5f821102fb4fdd56bd2e88f1ccaf7a9a16cd3508ceb76f929909fccd",
+              "KIND": "html",
+              "URL": "https://link-prod.tfsports.com.br/events/light-run-by-companhia-belm-academia-02609141057"
+            }
+          ],
+          "VERSION": 2,
+          "TEMPORARY": false,
+          "CHECKED_AT": "2026-10-18 21:45:01",
+          "DOCUMENTS": 2,
+          "EVIDENCE": [],
+          "DIAGNOSTICS": [
+            "edition_not_confirmed"
+          ]
+        },
+        "SOURCERETRY": false,
+        "STATUS": "insufficient_data",
+        "REASONS": [
+          "no_location_data"
+        ],
+        "CANDIDATE": {},
+        "CANDIDATES": []
+      },
+      null
+    ],
+    [
+      49129,
+      "insufficient_data",
+      {
+        "RESEARCH": {
+          "PAGES": [],
+          "VERSION": 2,
+          "CHECKED_AT": "2026-10-19 00:53:02",
+          "DOCUMENTS": 0,
+          "EVIDENCE": [],
+          "DIAGNOSTICS": [
+            "no_official_source"
+          ]
+        },
+        "SOURCERETRY": false,
+        "STATUS": "insufficient_data",
+        "REASONS": [
+          "no_location_data"
+        ],
+        "CANDIDATE": {},
+        "CANDIDATES": []
+      },
+      null
+    ],
+    [
+      49552,
+      "insufficient_data",
+      {
+        "analysis_complete": true,
+        "status": "insufficient_data",
+        "usage": {
+          "input_tokens": 936.0,
+          "output_tokens": 31.0
+        },
+        "enrichment": {
+          "fields": [],
+          "published": true,
+          "version": 1
+        },
+        "targets": [],
+        "model": "gpt-6-astra",
+        "documents": [
+          {
+            "sha256": "d30266af1feb82d696f52c252be0a18eed6c652f5885ffee14af3e15d9787147",
+            "kind": "html",
+            "url": "https://www.tfsports.com.br/tf-experience/experience-321/"
+          }
+        ],
+        "diagnostics": [
+          "edition_not_confirmed"
+        ]
+      },
+      null
+    ],
+    [
+      48671,
+      "insufficient_data",
+      {
+        "RESEARCH": {
+          "PAGES": [],
+          "VERSION": 2,
+          "CHECKED_AT": "2026-10-19 03:16:01",
+          "DOCUMENTS": 0,
+          "EVIDENCE": [],
+          "DIAGNOSTICS": [
+            "no_official_source"
+          ]
+        },
+        "SOURCERETRY": false,
+        "STATUS": "insufficient_data",
+        "REASONS": [
+          "no_location_data"
+        ],
+        "CANDIDATE": {},
+        "CANDIDATES": []
+      },
+      null
+    ],
+    [
+      49063,
+      "insufficient_data",
+      {
+        "analysis_complete": false,
+        "code": "ai_cooldown",
+        "status": "insufficient_data",
+        "usage": {},
+        "analysis_retries": 5.0,
+        "retry_after_seconds": 7324.0,
+        "enrichment": {
+          "fields": [],
+          "published": true,
+          "version": 1
+        },
+        "targets": [
+          {
+            "role": "evento",
+            "status": "insufficient_data",
+            "query": {
+              "country": "BR",
+              "kind": "city",
+              "local": "Manaus/AM: Av. Bem-Te",
+              "source": "cidade",
+              "text": "Manaus/AM: Av. Bem-Te, VI, BR",
+              "reason": "city_only",
+              "autoeligible": false
+            },
+            "reasons": [
+              "geographic_conflict"
+            ],
+            "trusted": false,
+            "candidate": {},
+            "candidates": [
+              {
+                "place_id": "517ad8559286b049c059b450d77f422a36c0f00102f901cd50880600000000c00201920310425220446973747269627569646f7261",
+                "state": "São Paulo",
+                "lon": "-51.3791068",
+                "rank": {
+                  "confidence": 1.0
+                },
+                "formatted": "BR Distribuidora, Jardim Cambuci, Presidente Prudente, SP, Brasil",
+                "result_type": "amenity",
+                "state_code": "SP",
+                "name": "BR Distribuidora",
+                "city": "Presidente Prudente",
+                "datasource": {
+                  "sourcename": "openstreetmap",
+                  "attribution": "© OpenStreetMap contributors",
+                  "license": "Open Database License"
+                },
+                "lat": "-22.1650772",
+                "country_code": "br"
+              }
+            ],
+            "context": {
+              "estado": "VI",
+              "cidade": "Manaus/AM: Av. Bem-Te",
+              "pais": "BR"
+            },
+            "evidence": {},
+            "facts": {}
+          }
+        ],
+        "model": "",
+        "documents": [],
+        "diagnostics": [
+          "ai_cooldown"
+        ]
+      },
+      null
+    ],
+    [
+      49063,
+      "insufficient_data",
+      {
+        "RESEARCH": {
+          "PAGES": [
+            {
+              "SHA256": "75f67a904fe7f2b184a105f9d34c62686bd622f53b7fae4b5aa6f125f0968cdc",
+              "KIND": "html",
+              "URL": "https://www.ticketsports.com.br/e/I+Circuito+Sauim+de+Coleira-73244"
+            },
+            {
+              "SHA256": "c0db7d1962ff7d6f9774a25e9a31360ae198933644d218c0bdafb3764812b977",
+              "KIND": "html",
+              "URL": "https://site.ticketsports.com.br/Inscricao/categoria.aspx?__idEvento=73244&origem=novo-site&lang=en-US"
+            }
+          ],
+          "VERSION": 2,
+          "TEMPORARY": false,
+          "CHECKED_AT": "2026-10-18 07:40:18",
+          "DOCUMENTS": 2,
+          "EVIDENCE": [
+            {
+              "SHA256": "75f67a904fe7f2b184a105f9d34c62686bd622f53b7fae4b5aa6f125f0968cdc",
+              "EVENT_DATE": "2026-10-24",
+              "EXCERPT": "Bosque da Ciência - INPA, Manaus/AM: Av. Bem-Te-VI, s/n - Petrópolis, Manaus - AM, 69060-001, Manaus, AM, Brasil",
+              "METHOD": "event_jsonld",
+              "URL": "https://www.ticketsports.com.br/e/I+Circuito+Sauim+de+Coleira-73244"
+            }
+          ],
+          "DIAGNOSTICS": [
+            "edition_not_confirmed"
+          ]
+        },
+        "SOURCERETRY": false,
+        "STATUS": "insufficient_data",
+        "REASONS": [
+          "no_location_data"
+        ],
+        "CANDIDATE": {},
+        "CANDIDATES": []
+      },
+      null
+    ],
+    [
+      49100,
+      "insufficient_data",
+      {
+        "RESEARCH": {
+          "PAGES": [],
+          "VERSION": 2,
+          "CHECKED_AT": "2026-10-19 01:41:03",
+          "DOCUMENTS": 0,
+          "EVIDENCE": [],
+          "DIAGNOSTICS": [
+            "no_official_source"
+          ]
+        },
+        "SOURCERETRY": false,
+        "STATUS": "insufficient_data",
+        "REASONS": [
+          "no_location_data"
+        ],
+        "CANDIDATE": {},
+        "CANDIDATES": []
+      },
+      null
+    ],
+    [
+      49526,
+      "insufficient_data",
+      {
+        "analysis_complete": false,
+        "code": "ai_cooldown",
+        "status": "insufficient_data",
+        "usage": {},
+        "analysis_retries": 5.0,
+        "retry_after_seconds": 13203.0,
+        "enrichment": {
+          "fields": [],
+          "published": true,
+          "version": 1
+        },
+        "targets": [],
+        "model": "",
+        "documents": [],
+        "diagnostics": [
+          "ai_cooldown"
+        ]
+      },
+      null
+    ]
+  ],
+  "ufs": [
+    [
+      "XX",
+      11
+    ],
+    [
+      null,
+      2
+    ],
+    [
+      "PR",
+      1
+    ]
+  ],
+  "trigger": [
+    "CREATE OR REPLACE FUNCTION public.preencher_id_localidade_evento()\n RETURNS trigger\n LANGUAGE plpgsql\nAS $function$\r\nBEGIN\r\n    IF TG_OP = 'UPDATE'\r\n       AND NEW.cidade IS NOT DISTINCT FROM OLD.cidade\r\n       AND NEW.estado IS NOT DISTINCT FROM OLD.estado THEN\r\n        RETURN NEW;\r\n    END IF;\r\n\r\n    -- Limpa um ID anterior caso cidade ou estado tenham sido alterados.\r\n    NEW.id_localidade := NULL;\r\n\r\n    IF nullif(btrim(NEW.cidade), '') IS NULL\r\n       OR nullif(btrim(NEW.estado), '') IS NULL THEN\r\n        RETURN NEW;\r\n    END IF;\r\n\r\n    SELECT CASE\r\n             WHEN count(DISTINCT l.id_localidade) = 1\r\n             THEN min(l.id_localidade)\r\n             ELSE NULL\r\n           END\r\n      INTO NEW.id_localidade\r\n      FROM tbbi_dim_localidade AS l\r\n     WHERE get_tag(l.nome_cidade) = get_tag(NEW.cidade)\r\n       AND upper(btrim(l.estado)) = upper(btrim(NEW.estado));\r\n\r\n    RETURN NEW;\r\nEND;\r\n$function$\n"
+  ],
+  "mun": null
+}

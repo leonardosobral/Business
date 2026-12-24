@@ -1,0 +1,49 @@
+{
+  "business": {
+    "estudos/includes/StudyAccess.cfc": "a1359b27528a42c701a03a3627c380e23aa24699e39b79d0c0c268c0d7c87d05",
+    "estudos/includes/FirstAccess.cfc": "a66e4ab43edfe14d74fe0227d088b0d73d2fb61c58e1193abc45139f56e22da9",
+    "estudos/primeiro-acesso/index.cfm": "82a0d85b505bcfd279bb78fb76170262d3939987859fa8b812fc0bb49e17c791",
+    "estudos/primeiro-acesso/primeiro-acesso.js": "ee9f9f553a3bf9fcf9bd9abea6113c1921c1873e0f00837c32bfbba2bb9a44d0",
+    "estudos/previa-anual/index.cfm": null,
+    "estudos/biblioteca.css": "0a26cdc2e012c8f4ad4e429b6c863c391a6de6ec1fa58a8454678daf2f9f9f68",
+    "estudos/biblioteca.js": "a5d8182188be4d000b6031a11e491bad8b20da8e15bb54a02647881b16ca774b",
+    "estudos/index.cfm": "a7afd05b765c52831cbd66ac03c78e331e2f816a5e9d73c54368515da8501550",
+    "estudos/api.cfm": "81dd7883fdabb60b9e9591b8058e5d0894f02ea99faaf682ecd6f757cb34b1fd",
+    "estudos/lancamento/checklist.js": "280a744a352fa01efca00b2af27d9ba56368093d71afea5d239335a970312a95",
+    "estudos/lancamento/checklist.cfm": "a94872e3b093f5ae9da33be8c0963859facb6660750e1d737ad70a1bf047340b",
+    "estudos/lancamento/lancamento.css": "e9a37c7eaa485403c97fb7ada173c7607251acad37256ebc0fb9022377aee526",
+    "estudos/lancamento/index.cfm": "b28c156ec643d2a6fd07cdf96b9ba33174cd11e65afd8fb0ed8452e9d5744c5a",
+    "services/accountDelegation/RequestBoundary.cfc": "d0b836feba5184d8d31595ab6823eca3985408b363a20f332120634c9c698f37",
+    "estudo/assets/notebook.js": "2d98d1669f61738e2c06fa6aba9d836ce077dcedbbe31a6fc2f97ad5f7b797d8",
+    "estudo/home.cfm": "657a41b8f59902a75c42e4a7abef7b81ac8bf038ec4cc089024c3b33895dc6fe",
+    "estudo/index.cfm": "f5fd0a324126ed8afaeac905dca925abdf189ff66fa4b89bb1dec08ab70e4445",
+    "estudo/anual/carga.cfm": null,
+    "estudo/anual/index.cfm": "a65e048869e5575fc469a2e85671c3fcafd71d246421bfd0bdc9a777c3a94910"
+  },
+  "portal": {
+    "brasilquecorreprovas/2026/index.cfm": "0bb3001933ed404b263cd5527a58655288b13d81f0aa10552d85d8a355cc6b45",
+    "brasilquecorreprovas/2026/.htaccess": "9b28a14f26047ece9288a926e1cdd18d4e1f82c2f0fb57d7e27f8ab23def866c",
+    "brasilquecorreprovas/2026/dados.cfm": "18584bb68d15cfe29ca0186d28d89752f91015267b35727c325237302375bb65",
+    "brasilquecorreprovas/2026/anual.html": null,
+    "brasilquecorreprovas/2026/kit/.htaccess": "b15b9c0c8543cb206e654bcd19d77cef33840bb60084080c7a26cf4f27db8fd7",
+    "brasilquecorreprovas/web/dados.cfm": "79492251fe1be587a2006ed3dbb633c3d4197d68adc4e9362abd7585595de737",
+    "brasilquecorreprovas/imprensa/index.cfm": "077649c9347a01af1cb48ca0d118b209866cd23f744bd7038093af865346650a",
+    "brasilquecorreprovas/imprensa/_guard.cfm": "459391a17d732769e605c213f02897d35a5c14b9188159cfb9e29327d662a869",
+    "brasilquecorreprovas/imprensa/principal/index.cfm": "8934d16128671b16e85b2c9d5a7fba0cde830703657eb11d9494ec822d7e7848",
+    "brasilquecorreprovas/imprensa/maratonas/index.cfm": "34df138844a7eef0305a610f5cabd0dd32d75dbc8bfe51377ea6be0b80c4a177",
+    "services/StudyPressAccess.cfc": "82eb8c909353b9cb4267221f727629fe9364dab99ba8d5ea724f95080267b465"
+  },
+  "dev": {
+    "brasilquecorreprovas/2026/index.cfm": "0bb3001933ed404b263cd5527a58655288b13d81f0aa10552d85d8a355cc6b45",
+    "brasilquecorreprovas/2026/.htaccess": "9b28a14f26047ece9288a926e1cdd18d4e1f82c2f0fb57d7e27f8ab23def866c",
+    "brasilquecorreprovas/2026/dados.cfm": "18584bb68d15cfe29ca0186d28d89752f91015267b35727c325237302375bb65",
+    "brasilquecorreprovas/2026/anual.html": null,
+    "brasilquecorreprovas/2026/kit/.htaccess": "b15b9c0c8543cb206e654bcd19d77cef33840bb60084080c7a26cf4f27db8fd7",
+    "brasilquecorreprovas/web/dados.cfm": "79492251fe1be587a2006ed3dbb633c3d4197d68adc4e9362abd7585595de737",
+    "brasilquecorreprovas/imprensa/index.cfm": "077649c9347a01af1cb48ca0d118b209866cd23f744bd7038093af865346650a",
+    "brasilquecorreprovas/imprensa/_guard.cfm": "459391a17d732769e605c213f02897d35a5c14b9188159cfb9e29327d662a869",
+    "brasilquecorreprovas/imprensa/principal/index.cfm": "000c7ae7aab3a9e44c6862acd000de821b1490ca8f3045c61f49bf41c6e112ae",
+    "brasilquecorreprovas/imprensa/maratonas/index.cfm": "6e3f2bcb5a119a1ceb80cf96831be74fd6e66993621d233c0497f580487f8306",
+    "services/StudyPressAccess.cfc": "82eb8c909353b9cb4267221f727629fe9364dab99ba8d5ea724f95080267b465"
+  }
+}

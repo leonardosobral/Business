@@ -1,0 +1,97 @@
+﻿projeto;arquivo;tipo;fonte;uso;local;linhas_antiga;linhas_2025;linhas_view;rotinas
+Road Runners;api/correriacampinas/Evento.cfc;API;Antiga;Listagem de eventos com a soma de finalistas.;Igual;25;;;
+Road Runners;atleta/retrospectiva/backend.cfm;Leitura;Antiga + View;Retrospectiva ou perfil do corredor. Indicadores agregados das provas.;Igual;82, 106, 200;;226;
+Road Runners;circuito/index.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;83;
+Road Runners;corrida/index.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Difere;;;96;
+Road Runners;includes/ads_v1/native_event_slot.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;20;
+Road Runners;includes/backend/backend.cfm;Leitura;Antiga + View;Totais ou disponibilidade de resultados para páginas e listas do portal.;Difere;370, 468, 492;;396, 664;
+Road Runners;includes/backend/backend_canal.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;215;
+Road Runners;includes/backend/backend_evento.cfm;Leitura;Antiga + View;Ficha da prova e edições. Conferir a distância exata e o tratamento de percurso com floor.;Difere;86, 199, 497;;491;
+Road Runners;includes/backend/backend_perfil_publico.cfm;Leitura;Antiga + View;Retrospectiva ou perfil do corredor. Indicadores agregados das provas.;Difere;865, 889, 1117;;1143;
+Road Runners;includes/backend/backend_regional_calendar.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Difere;;;63, 70, 84;
+Road Runners;includes/backend/backend_treino.cfm;Leitura;Antiga;Treinos e dados de participação do evento.;Igual;17;;;
+Road Runners;includes/estrutura/home_spotlight_video.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;13;
+Road Runners;includes/estrutura/profile_mini.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Difere;;;532;
+Road Runners;includes/estrutura/profile_mini_fast.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Difere;;;421;
+Road Runners;index.cfm;Leitura;Antiga + View;Totais ou disponibilidade de resultados para páginas e listas do portal.;Difere;237, 298, 357;;69, 119, 169, 250, 311, 370, 446, 486, 524;
+Road Runners;maratona/index.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Difere;;;41;
+Road Runners;noticias/index.cfm;Leitura;Antiga;Totais ou disponibilidade de resultados para páginas e listas do portal.;Difere;240, 247;;;
+Road Runners;org/index.cfm;Leitura;Antiga;Listagens de fornecedores, presença de resultados, volumes e modalidades por prova.;Igual;115, 139, 170, 194, 204;;;
+Road Runners;repositories/AthleteAgendaRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Difere;;;70, 127;
+Road Runners;repositories/AthleteResultsRepository.cfc;API;Antiga;Resultados do atleta incluem volumes do evento. As marcas individuais vêm do detalhe.;Difere;57, 109, 110, 366;;;
+Road Runners;repositories/EventRepository.cfc;API;Antiga + View;Evento e percursos em JSON com totais da tabela antiga.;Igual;235, 272;;114;
+Road Runners;repositories/EventResultsRepository.cfc;API;Antiga + _2025;GET /api/results/summary.cfm e /public-api/v1/results/summary.cfm. O antigo gera summary com sub-3. A _2025 gera genderSummary incluindo a linha geral.;Igual;111;153;;
+Road Runners;repositories/PublicEventCircuitRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Só em produção¹;;;18, 24, 30;
+Road Runners;repositories/PublicEventMediaRepository.cfc;Diagnóstico;Antiga;Consulta de depuração de fotos com total de concluintes. Não comprova execução pela interface.;Só em produção¹;35;;;
+Road Runners;repositories/PublicEventProviderRepository.cfc;Disponibilidade;Antiga + View;O filtro de fornecedores aceita resumo antigo ou link de resultado.;Só em produção¹;63;;22, 33, 40;
+Road Runners;repositories/PublicEventSeriesRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Só em produção¹;;;18, 24;
+Road Runners;repositories/PublicEventSpotlightRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Só em produção¹;;;26, 76;
+Road Runners;repositories/PublicHomeEventCardRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Só em produção¹;;;7;
+Road Runners;repositories/PublicHomeListRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Só em produção¹;;;11;
+Road Runners;repositories/RaceRepository.cfc;Disponibilidade;Antiga + _2025 + View;Busca de resultados. Basta existir registro em um dos resumos, entre outros critérios. As primeiras duas referências a cada tabela estão no diagnóstico.;Difere;249, 254, 307;260, 265, 312;118, 207, 276;
+Road Runners;repositories/VickyProactiveRepository.cfc;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;12, 21;
+Road Runners;sitemaps/index.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;155;
+Road Runners;timer/index.cfm;Leitura;Antiga;Listagens de fornecedores, presença de resultados, volumes e modalidades por prova.;Igual;62, 86, 97, 184, 208, 239, 263, 273;;;
+OpenResults;includes/backend.cfm;Leitura;Antiga;Cartões de eventos, totais e agrupamento por distância. Busca, listagem ou página do fornecedor.;Difere;50, 73, 87;;;
+OpenResults;includes/backend_busca.cfm;Leitura;Antiga;Cartões de eventos, totais e agrupamento por distância. Busca, listagem ou página do fornecedor.;Difere;30, 53;;;
+OpenResults;includes/backend_estado_cidades.cfm;Disponibilidade;Antiga;Existência de resultado para preencher cidades.;Igual;30;;;
+OpenResults;includes/backend_estatisticas_resumo.cfm;Leitura;Antiga;Estatísticas de estados e meses. Há conversões para inteiro no resumo e no detalhe.;Igual;51, 72;;;
+OpenResults;includes/backend_evento.cfm;Leitura;Antiga;Ficha da prova. Totais e agrupamento por percurso. A tela de resultados parciais ainda compara quilômetros arredondados.;Igual;16, 39;;;
+OpenResults;includes/backend_perfil.cfm;Cópia;Antiga;Arquivo somente em produção. Sem chamada direta confirmada na varredura de includes.;Só em produção¹;250, 273;;;
+OpenResults;includes/backend_ranking.cfm;Leitura;Antiga;O resumo define os anos disponíveis. As posições do ranking vêm dos resultados individuais.;Igual;46;;;
+OpenResults;includes/estatisticas_temporada.cfm;Leitura;Antiga;Anos disponíveis no seletor de estatísticas.;Igual;19;;;
+OpenResults;org/index.cfm;Leitura;Antiga;Cartões de eventos, totais e agrupamento por distância. Busca, listagem ou página do fornecedor.;Igual;93, 116, 130;;;
+OpenResults;services/EventCatalogSource.cfc;Leitura;Antiga;Cartões de eventos, totais e agrupamento por distância. Catálogo com cache.;Igual;25, 48, 62;;;
+OpenResults;timer/excel/index.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Só em produção¹;;;;gera_resultados (699)
+OpenResults;timer/index.cfm;Leitura;Antiga;Cartões de eventos, totais e agrupamento por distância. Busca, listagem ou página do fornecedor.;Igual;93, 116, 130;;;
+OpenResults;timer/wiclax/index.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Só em produção¹;;;;gera_resultados (231)
+Business;_legado/admin/includes/backend/backend.cfm;Cópia;Antiga;Backend administrativo antigo. Presença em disco não comprova uso.;Igual;16;;;
+Business;_legado/admin/includes/backend/backend_evento_edicao.cfm;Cópia;Antiga;Excluir resultados apaga o resumo antigo e o detalhe. Não há exclusão equivalente da _2025 nessa ação. A exclusão do próprio evento tem cascata nas duas tabelas.;Igual;339, 374;;;
+Business;_legado/racetag/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. O formulário e a fila RaceTag usam este arquivo por intermédio de racetag/parse.cfm.;Igual;;;;gera_resultados (308)
+Business;admin/includes/backend/backend.cfm;Cópia;Antiga;Backend administrativo antigo. Presença em disco não comprova uso.;Só em produção¹;16;;;
+Business;admin/includes/backend/backend_evento_edicao.cfm;Cópia;Antiga;Excluir resultados apaga o resumo antigo e o detalhe. Não há exclusão equivalente da _2025 nessa ação. A exclusão do próprio evento tem cascata nas duas tabelas.;Só em produção¹;339, 374;;;
+Business;bi/assessorias/backend.cfm;Leitura;Antiga;Totais de concluintes da prova nas estatísticas de assessorias.;Igual;21;;;
+Business;bi/backend_parceiros.cfm;Leitura;Antiga;BI de parceiros. Existência, totais e ritmo por distância. Conferir filtros IN (42) e IN (21,42).;Igual;37, 48, 58, 61, 81, 94, 127, 140, 435;;;
+Business;bi/stats/index.cfm;Leitura;Antiga;Totais e estatísticas por temporada. Há comparações com 42 km exatos. Bloco comentado de 21 km excluído da contagem.;Igual;73, 83, 90, 100, 145, 155, 162, 172, 219, 229, 236, 246, 293, 303, 310, 320, 375, 382, 428, 467, 506;;;
+Business;eventos/includes/backend/backend.cfm;Leitura;Antiga;Resumo do evento no backend administrativo.;Igual;16;;;
+Business;eventos/includes/backend/backend_evento_edicao.cfm;Exclusão;Antiga;Excluir resultados apaga o resumo antigo e o detalhe. Não há exclusão equivalente da _2025 nessa ação. A exclusão do próprio evento tem cascata nas duas tabelas.;Igual;190, 225;;;
+Business;includes/backend/agenda_service.cfm;Leitura;Antiga;Gestão das agendas do portal e APIs index, feed e render. Volume ou presença de resultados.;Igual;299, 316;;;
+Business;includes/backend/backend_parceiros.cfm;Leitura;Antiga;BI de parceiros. Existência, totais e ritmo por distância. Conferir filtros IN (42) e IN (21,42).;Igual;37, 48, 58, 61, 81, 94, 127, 140, 419;;;
+Business;leaderboard/fetch/athlete.cfm;Leitura;Antiga + View;Dados da prova e modalidades na ficha de atleta do leaderboard.;Igual;48, 72, 125;;151;
+Business;portal/includes/agenda_management_backend.cfm;Leitura;Antiga;Gestão das agendas do portal e APIs index, feed e render. Volume ou presença de resultados.;Igual;505;;;
+Business;stats/backend.cfm;Cópia;Antiga;Referência encontrada sem ligação direta confirmada ao fluxo atual.;Igual;21;;;
+Business;stats/index.cfm;Leitura;Antiga;Totais e estatísticas por temporada. Há comparações com 42 km exatos. Bloco comentado de 21 km excluído da contagem.;Igual;63, 73, 83, 111, 121, 154, 164, 197, 207, 248, 255, 294, 326, 358;;;
+RunnerHub;admin/conciliacao_eventos.cfm;Conciliação;Antiga + _2025 + Conciliação;Conta dependências das duas tabelas antes de tratar duplicatas. Rotinas do banco comparam, movem ou removem os resumos.;Difere;667, 1020, 1021, 1040, 1045;668, 1046;;rh_conciliacao_transferir_vinculos (290, 297, 300, 302, 304, 715) · rh_conciliacao_comparar_resultados (294, 1079) · rh_conciliacao_consolidar_resultados (295, 702)
+RunnerHub;admin/importacao/parts/importar_resultados.cfm;Leitura;Antiga;Volume importado e conferência de concluintes da prova selecionada.;Difere;223, 520;;;
+RunnerHub;admin/importacao/processamentos_resultado.cfm;Importação;Grava ambas;Reprocessa explicitamente as duas tabelas por evento e atualiza a classificação.;Igual;;;;atualiza_resultados_resumo (75) · atualiza_resultados_resumo_2025 (76)
+RunnerHub;admin/importacao/processar_webhook.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (500, 504)
+RunnerHub;admin/importacao/processar_webhook_producao.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (138)
+RunnerHub;admin/importacao_eventos/preencher_resultados_corridasbr_webhook.cfm;Disponibilidade;Antiga;Contagem e presença do resumo para a importação CorridasBR.;Igual;180, 240;;;
+RunnerHub;admin/includes/backend/backend.cfm;Leitura;Antiga;Resumo do evento no backend administrativo.;Igual;4;;;
+RunnerHub;admin/includes/backend/backend_evento_edicao.cfm;Exclusão;Antiga;Excluir resultados apaga o resumo antigo e o detalhe. Não há exclusão equivalente da _2025 nessa ação. A exclusão do próprio evento tem cascata nas duas tabelas.;Igual;498, 540;;;
+RunnerHub;admin/includes/backend/backend_resultados.cfm;Leitura;_2025;Stats, resultados e homologação. Soma as linhas gerais da _2025. Nos grupos, a view rh_stats_obs_resultado_por_grupo também lê o resumo novo.;Difere;;36;;
+RunnerHub;admin/mnt/processar/index.cfm;Importação;Grava ambas;Reprocessa explicitamente as duas tabelas por evento e atualiza a classificação.;Difere;;;;atualiza_resultados_resumo (205) · atualiza_resultados_resumo_2025 (206)
+RunnerHub;api/ai/calendario/index.cfm;View;View;Consulta vw_evento_corridas. A view fornece o total e o JSON por percurso pelo resumo antigo. Esta chamada pode utilizar só outras colunas.;Igual;;;19;
+RunnerHub;api/crawler/index.cfm;Disponibilidade;_2025;A fila considera o evento pendente quando a soma de concluintes da _2025 com sexo IS NULL é nula e os demais filtros passam.;Igual;;1144;;
+RunnerHub;api/crawler/result_queue_action.cfm;Disponibilidade;_2025;A fila considera o evento pendente quando a soma de concluintes da _2025 com sexo IS NULL é nula e os demais filtros passam.;Igual;;59;;
+RunnerHub;api/excel/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (709)
+RunnerHub;api/japan/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (22)
+RunnerHub;api/ngtechno/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (25)
+RunnerHub;api/o2/bulk.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (125)
+RunnerHub;api/o2/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (63)
+RunnerHub;api/racezone/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (424)
+RunnerHub;api/racezone_legacy/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (301)
+RunnerHub;api/tf/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (25)
+RunnerHub;api/wiclax/parse.cfm;Importação;Grava ambas;Chama gera_resultados. A rotina grava o antigo e chama a atualização da _2025. A presença do caminho não comprova frequência de execução.;Igual;;;;gera_resultados (577)
+RunnerHub;bi/assessorias/backend.cfm;Leitura;Antiga;Totais de concluintes da prova nas estatísticas de assessorias.;Igual;21;;;
+RunnerHub;bi/backend_parceiros.cfm;Leitura;Antiga;BI de parceiros. Existência, totais e ritmo por distância. Conferir filtros IN (42) e IN (21,42).;Difere;45, 56, 66, 69, 89, 102, 135, 148, 427;;;
+RunnerHub;bi/stats/index.cfm;Leitura;Antiga;Totais e estatísticas por temporada. Há comparações com 42 km exatos. Bloco comentado de 21 km excluído da contagem.;Igual;73, 83, 90, 100, 145, 155, 162, 172, 219, 229, 236, 246, 293, 303, 310, 320, 375, 382, 428, 467, 506;;;
+RunnerHub;leaderboard/fetch/athlete.cfm;Leitura;Antiga + View;Dados da prova e modalidades na ficha de atleta do leaderboard.;Igual;161, 185, 259;;285;
+Brasil Gigante;cbg-includes/services/circuit_catalog.cfm;Leitura;Antiga;Edição mais recente disponível. Soma todos os concluintes e usa percurso = 42 para maratonistas. Conferir 42,195 km antes da troca.;Só em produção¹;237;;;
+Brasil Gigante;circuit-includes/rr/backend/backend.cfm;Inclusão;Antiga + View;Backend compartilhado com o cadastro do circuito. Há consultas de totais e distâncias do portal, condicionadas ao fluxo.;Difere;189, 256, 280;;215, 385;
+Brasil Gigante;circuit-includes/rr/backend/backend_perfil_publico.cfm;Inclusão;Antiga + View;Backend compartilhado com o cadastro do circuito. Há consultas de totais e distâncias do portal, condicionadas ao fluxo.;Igual;536, 560, 704;;730;
+Brasil Gigante;roadrunners.run/includes/backend/backend.cfm;Cópia;Antiga + View;Código espelhado do portal. Não foi confirmado um fluxo próprio desta cópia em execução.;Igual;156, 223, 247;;182, 352;
+Brasil Gigante;roadrunners.run/includes/backend/backend_canal.cfm;Cópia;View;Código espelhado do portal. Não foi confirmado um fluxo próprio desta cópia em execução.;Igual;;;181;
+Brasil Gigante;roadrunners.run/includes/backend/backend_evento.cfm;Cópia;Antiga;Código espelhado do portal. Não foi confirmado um fluxo próprio desta cópia em execução.;Igual;26, 67;;;
+Brasil Gigante;roadrunners.run/includes/backend/backend_perfil_publico.cfm;Cópia;Antiga + View;Código espelhado do portal. Não foi confirmado um fluxo próprio desta cópia em execução.;Igual;536, 560, 704;;730;
+Brasil Gigante;roadrunners.run/includes/eventos_ads.cfm;Cópia;View;Código espelhado do portal. Não foi confirmado um fluxo próprio desta cópia em execução.;Igual;;;65;

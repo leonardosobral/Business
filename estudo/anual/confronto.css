@@ -1,0 +1,74 @@
+/* Guia · confronto em escala comum e diferenças nas unidades do indicador. */
+.cf16-page [data-cf16-view] {min-width:0}
+.cf16-controls {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.15fr)) auto;
+  align-items:end;
+  gap:16px;
+  margin:28px 0 18px;
+  padding:20px 0;
+  border-block:1px solid var(--line);
+}
+.cf16-controls label {display:block;min-width:0}
+.cf16-controls label+label {margin-top:12px}
+.cf16-controls select {text-overflow:ellipsis}
+.cf16-controls .cf16-tools {display:flex;gap:8px;flex-wrap:wrap}
+.cf16-page .cf16-period {font-size:15px;color:var(--muted)}
+.cf16-page .cf16-chart {margin:36px 0 24px}
+.cf16-chart .cf16-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,92px)}
+.cf16-pair>div {border-top:2px solid var(--line);padding:20px 0 24px}
+.cf16-pair h3 {
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  color:var(--paper);
+  font:800 clamp(19px,1.65vw,27px)/1.2 var(--body);
+  letter-spacing:-.03em;
+  overflow-wrap:anywhere;
+  margin:0 0 18px;
+}
+.cf16-pair h3 i {
+  flex:none;
+  font:800 16px/30px var(--body);
+  text-align:center;
+  color:var(--ink);
+  background:var(--yellow);
+  width:30px;
+}
+.cf16-pair strong {display:block;font:800 clamp(56px,6.6vw,106px)/1 var(--display);color:var(--yellow)}
+.cf16-pair strong+span,.cf16-pair small,.cf16-pair p {display:block;color:var(--muted);font:650 14px/1.5 var(--body)}
+.cf16-pair strong+span {margin:6px 0 22px}
+.cf16-pair small {margin-bottom:8px}
+.cf16-pair .cf16-bar {display:grid;grid-template-columns:auto 1fr 8ch;align-items:center;gap:12px;margin:10px 0}
+.cf16-bar span {font:750 15px/1 var(--body)}
+.cf16-bar div {height:12px;background:#373737}
+.cf16-bar i {display:block;height:100%;background:#bababa}
+.cf16-bar~.cf16-bar i {background:var(--yellow)}
+.cf16-bar b {font:800 clamp(20px,1.9vw,32px)/1.15 var(--display);text-align:right;white-space:nowrap}
+.cf16-chart .cf16-gap {
+  border-left:4px solid var(--yellow);
+  padding:6px 0 6px 20px;
+  font:700 clamp(16px,1.55vw,24px)/1.45 var(--body);
+  text-wrap:pretty;
+}
+.cf16-page .tt-scroll thead th {white-space:normal;min-width:118px}
+.cf16-page .tt-scroll tbody td:last-child {font-weight:800}
+.cf16-page .tt-scroll tbody tr:first-child td {color:var(--yellow);font-weight:800}
+.cf16-page .tt-scroll caption {max-width:calc(100vw - 60px);position:sticky;left:0}
+@media (max-width:1000px) {
+  .cf16-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cf16-controls>label,.cf16-controls .cf16-tools {grid-column:1 / -1}
+}
+@media (max-width:680px) {
+  .cf16-chart .cf16-pair {grid-template-columns:minmax(0,1fr);gap:0}
+  .cf16-pair>div {padding-top:16px}
+  .cf16-page .tt-scroll thead th:not(:first-child) {min-width:108px;max-width:130px}
+}
+@media (max-width:490px) {
+  .cf16-controls {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  .cf16-controls {display:none}
+  .cf16-page .cf16-chart {break-inside:avoid;print-color-adjust:exact}
+  .cf16-page .tt-scroll :is(th,td) {min-width:0;max-width:none}
+}

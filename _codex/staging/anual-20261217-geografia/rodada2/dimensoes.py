@@ -1,0 +1,16 @@
+from verificar import *
+q="""select jsonb_build_object(
+'cidades',(select jsonb_agg(jsonb_build_array(c.nome_cidade,c.uf,c.cod_cidade,c.id_localidade,b.estado,b.nome_cidade)) from tb_cidades c left join tbbi_dim_localidade b using(id_localidade) where c.cod_cidade in (2402204,2107506,5300108)),
+'outros',(select jsonb_agg(jsonb_build_array(e.id_evento,e.nome_evento,e.cidade,e.estado,e.ativo,e.data_final,e.tipo_corrida,(select count(*) from tb_resultados t where t.id_evento=e.id_evento))) from tb_evento_corridas e where (data_final='2026-11-29' and estado='MA') or (data_final='2026-08-23' and estado='RN') or (data_final='2026-12-12' and estado='DF') or (data_final>='2025-01-01' and (upper(nome_evento) ~ 'MR ?RUNNER|SOS MOVA|CORRIDA DO ESTUDANTE' or id_localidade in (select id_localidade from tb_cidades where cod_cidade in (2402204,2107506)) and upper(nome_evento) ~ 'MOVA|ESTUDANTE'))),
+'imports',(select jsonb_agg(jsonb_build_array(id_evento,id_evento_match,left(nome_evento,75),cidade,estado,left(data_final,10))) from tb_evento_corridas_temp where id_evento_match::text in ('46854','59878','59220') OR url_resultado ilike '%sosmovase.29112026%' OR url_resultado ilike '%/ESTUDANTE.clax%' or url_resultado ilike '%mrunners.12122026%'),
+'map',(select jsonb_agg(jsonb_build_array(e.tipo_corrida,t.tipo_corrida,t.unidade_de_medida,count(*))) FROM tb_evento_corridas e JOIN tb_evento_corridas_percursos t using(id_evento) where e.ativo and data_final>='2026-01-01' and percurso_evento <2 group by () limit 1),
+'cols',(select jsonb_agg(jsonb_build_array(table_name,column_name,data_type,is_nullable,column_default,numeric_precision,numeric_scale)) from information_schema.columns WHERE table_schema='public' and table_name in ('tb_evento_corridas_percursos','tb_resultados','tb_resultados_temp') and (column_name in ('percurso','data_nascimento','tempo_total','classificacao_categoria','np','categoria','id_evento','hora_largada','sexo','tempo_bruto','origem_resultado') or table_name='tb_evento_corridas_percursos')),
+'regras',(select jsonb_agg(jsonb_build_array(id_tipo_status_final,descricao_status_final)) from tb_tipos_status_final),
+'func',(select jsonb_object_agg(proname,pg_get_functiondef(p.oid)) from pg_proc p join pg_namespace n on n.oid=p.pronamespace where n.nspname='public' and proname in ('tempo_valido','atualiza_resultados_resumo_2025','grava_evento_corridas_percursos')),
+'log',(select count(*) from tb_log where log_item='editar_evento_configuracoes' AND log_item_id='139,49634'),
+'conflitos',(select jsonb_agg(jsonb_build_array(id_evento, count(*))) from (select id_evento from tb_resultados where id_evento IN (59220,46854,59878)) j group by ()))::text AS payload"""
+q=q[:q.index("'map'")]+"""'map',(SELECT jsonb_agg(to_jsonb(a)) FROM (select e.tipo_corrida AS evento,t.tipo_corrida AS percurso,t.unidade_de_medida,count(*) AS n FROM tb_evento_corridas e JOIN tb_evento_corridas_percursos t using(id_evento) where e.ativo and data_final>='2026-01-01' and percurso_evento <2 group by 1,2,3 order by n desc limit 15) a),"""+q[q.index("'cols'"):]
+q=q[:q.index(",'conflitos'") if ",'conflitos'" in q else q.index("'conflitos'")].strip().rstrip(',')+")::text AS payload"
+x=query(q);keep('local',x)
+print(x['cidades'],x['regras'],x['map'],str(x['imports'])[:480])
+for k,t in x['func'].items():(W/(k+'.sql')).write_text(t)

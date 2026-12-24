@@ -1,0 +1,618 @@
+[
+  {
+    "p": 7,
+    "title": "O Brasil soma 1,67 milhão de chegadas a mais",
+    "lead": "De janeiro a 16 de dezembro, as chegadas passaram de 5.146.648 em 2025 para 6.813.461 em 2026. A diferença entre os dois anos ultrapassou um milhão em agosto.",
+    "big": "+32,39%",
+    "caption": "de crescimento nas chegadas registradas.",
+    "kind": "line",
+    "chart": "Chegadas acumuladas no ano",
+    "head": [
+      "Mês",
+      "2025",
+      "2026"
+    ],
+    "rows": [
+      [
+        "Jan",
+        135893,
+        "135.893",
+        191045,
+        "191.045"
+      ],
+      [
+        "Fev",
+        339481,
+        "339.481",
+        376575,
+        "376.575"
+      ],
+      [
+        "Mar",
+        730891,
+        "730.891",
+        985986,
+        "985.986"
+      ],
+      [
+        "Abr",
+        1099602,
+        "1.099.602",
+        1484943,
+        "1.484.943"
+      ],
+      [
+        "Mai",
+        1526274,
+        "1.526.274",
+        2254296,
+        "2.254.296"
+      ],
+      [
+        "Jun",
+        2041395,
+        "2.041.395",
+        2835561,
+        "2.835.561"
+      ],
+      [
+        "Jul",
+        2453222,
+        "2.453.222",
+        3380882,
+        "3.380.882"
+      ],
+      [
+        "Ago",
+        2967138,
+        "2.967.138",
+        4189563,
+        "4.189.563"
+      ],
+      [
+        "Set",
+        3541947,
+        "3.541.947",
+        4974498,
+        "4.974.498"
+      ],
+      [
+        "Out",
+        4118537,
+        "4.118.537",
+        5476832,
+        "5.476.832"
+      ],
+      [
+        "Nov",
+        4821244,
+        "4.821.244",
+        6437820,
+        "6.437.820"
+      ],
+      [
+        "Dez*",
+        5146648,
+        "5.146.648",
+        6813461,
+        "6.813.461"
+      ]
+    ],
+    "note": "Em 2025, 4.985 provas tiveram pelo menos uma chegada. Em 2026, foram 7.922. A página 64 mostra os meses separadamente.",
+    "base": "Todas as modalidades. A data de encerramento define o mês da prova. * Dezembro termina no dia 16 nos dois anos.",
+    "web": [
+      7
+    ]
+  },
+  {
+    "p": 8,
+    "title": "Onde aparece o aumento?",
+    "lead": "A maior parte da diferença vem de provas sem uma correspondência segura entre os anos. Nesse grupo, o número de eventos com chegadas passou de 3.169 para 5.883.",
+    "big": "89,7%",
+    "caption": "do saldo nacional veio das provas sem par seguro.",
+    "kind": "waterfall",
+    "chart": "Como se forma o saldo de chegadas",
+    "head": [
+      "Grupo",
+      "Chegadas"
+    ],
+    "rows": [
+      [
+        "Chegadas nos dois anos",
+        55487,
+        "+55.487"
+      ],
+      [
+        "Só um ano com chegadas",
+        128884,
+        "+128.884"
+      ],
+      [
+        "Outra edição fora do período",
+        -13152,
+        "−13.152"
+      ],
+      [
+        "Sem par seguro",
+        1495594,
+        "+1.495.594"
+      ]
+    ],
+    "note": "Uma prova sem par pode ter estreado, mudado de data ou de cadastro. Outra possibilidade é que só uma das edições tenha entrado na coleta.",
+    "base": "Saldo de 2026 menos 2025 em todas as modalidades. O pareamento exige município, UF e tipo de prova compatíveis.",
+    "web": [
+      8
+    ]
+  },
+  {
+    "p": 9,
+    "title": "Para cada dez provas, mais de cinco cresceram",
+    "lead": "Nos 1.611 pares, 888 provas ganharam público, 717 perderam e seis repetiram o total do ano anterior. As altas superaram as perdas em 55.487 chegadas.",
+    "big": "+3,97%",
+    "caption": "foi a variação mediana, dando o mesmo peso a cada prova.",
+    "kind": "waterfall",
+    "chart": "Ganhos e perdas nas mesmas provas",
+    "head": [
+      "Provas",
+      "Chegadas"
+    ],
+    "rows": [
+      [
+        "888 em alta",
+        307026,
+        "+307.026"
+      ],
+      [
+        "717 em queda",
+        -251539,
+        "−251.539"
+      ]
+    ],
+    "note": "O conjunto cresceu 2,20%. Nessa conta, as maiores provas pesam mais. Sem as dez maiores de 2025, a alta das demais fica em 2,11%.",
+    "base": "Chegadas em ambos os anos. A metade central das variações vai de −13,43% a +26,37%. Na web, consulte os pares por UF e por porte.",
+    "web": [
+      9,
+      10,
+      20
+    ]
+  },
+  {
+    "p": 10,
+    "title": "A maior fatia veio das provas de mil a 4.999 chegadas",
+    "lead": "Essa faixa reuniu 1.490 provas em 2026, ante 1.149 no ano anterior. Juntas, elas somaram 654.686 chegadas a mais.",
+    "big": "39,3%",
+    "caption": "do saldo nacional veio dessa faixa de porte.",
+    "kind": "bars",
+    "chart": "Saldo de chegadas por porte em cada ano",
+    "head": [
+      "Chegadas por prova",
+      "Saldo"
+    ],
+    "rows": [
+      [
+        "1 a 99",
+        15749,
+        "+15.749"
+      ],
+      [
+        "100 a 499",
+        469992,
+        "+469.992"
+      ],
+      [
+        "500 a 999",
+        397578,
+        "+397.578"
+      ],
+      [
+        "1.000 a 4.999",
+        654686,
+        "+654.686"
+      ],
+      [
+        "5.000 ou mais",
+        128808,
+        "+128.808"
+      ]
+    ],
+    "note": "Já em número de eventos, quem mais avançou foi a faixa de 100 a 499 chegadas. Ela passou de 2.417 para 4.185 provas.",
+    "base": "Brasil, todas as modalidades. Cada prova entra na faixa do próprio ano. Uma prova pode mudar de faixa e a cobertura pode variar.",
+    "web": [
+      12
+    ]
+  },
+  {
+    "p": 11,
+    "title": "O ponto de partida muda quem lidera",
+    "lead": "Pelo porte de 2025, as 622 provas com 100 a 499 chegadas tiveram o maior ganho. Ao reagrupar os mesmos eventos pelo porte de 2026, a liderança passa para as maiores.",
+    "big": "+33.332",
+    "caption": "chegadas no grupo que começou com 100 a 499.",
+    "kind": "dots",
+    "chart": "Saldo por faixa, conforme o ano usado para definir o porte",
+    "head": [
+      "Chegadas",
+      "Porte de 2025",
+      "Porte de 2026"
+    ],
+    "rows": [
+      [
+        "1 a 99",
+        1944,
+        "+1.944",
+        -4114,
+        "−4.114"
+      ],
+      [
+        "100 a 499",
+        33332,
+        "+33.332",
+        -6182,
+        "−6.182"
+      ],
+      [
+        "500 a 999",
+        22829,
+        "+22.829",
+        5823,
+        "+5.823"
+      ],
+      [
+        "1.000 a 4.999",
+        23806,
+        "+23.806",
+        24270,
+        "+24.270"
+      ],
+      [
+        "5.000 ou mais",
+        -26424,
+        "−26.424",
+        35690,
+        "+35.690"
+      ]
+    ],
+    "note": "O grupo de 5 mil ou mais perdeu 26.424 chegadas pelo porte inicial e ganhou 35.690 pelo final. A troca de integrantes explica a mudança de sinal.",
+    "base": "Teste com os mesmos 1.611 pares. Cada coluna redistribui o mesmo saldo. A leitura principal fixa o porte inicial.",
+    "web": [
+      13
+    ]
+  },
+  {
+    "p": 12,
+    "title": "339 provas mudaram de faixa",
+    "lead": "Entre 2025 e 2026, 204 provas subiram de porte e 135 desceram. A passagem mais frequente foi de 100 a 499 para 500 a 999 chegadas, com 101 provas.",
+    "big": "1.272",
+    "caption": "provas permaneceram na mesma faixa de porte.",
+    "kind": "matrix",
+    "chart": "De qual faixa cada prova saiu e onde chegou?",
+    "head": [
+      "2025 / 2026",
+      "1–99",
+      "100–499",
+      "500–999",
+      "1.000–4.999",
+      "5.000+"
+    ],
+    "rows": [
+      [
+        12,
+        12,
+        1,
+        0,
+        0
+      ],
+      [
+        13,
+        502,
+        101,
+        6,
+        0
+      ],
+      [
+        2,
+        46,
+        227,
+        68,
+        0
+      ],
+      [
+        2,
+        4,
+        47,
+        446,
+        16
+      ],
+      [
+        0,
+        0,
+        0,
+        21,
+        85
+      ]
+    ],
+    "note": "Na faixa de 5 mil ou mais, 85 provas ficaram, 21 saíram e 16 entraram. Assim, o grupo passou de 106 para 101 eventos.",
+    "base": "1.611 pares. Linhas indicam chegadas por prova em 2025 e colunas, em 2026. Cada célula conta provas.",
+    "web": [
+      14
+    ]
+  },
+  {
+    "p": 13,
+    "title": "As provas comparáveis são maiores que a média",
+    "lead": "Os 1.611 pares representam 20,34% das provas com chegadas e 37,89% das chegadas de 2026. A prova mediana tem 745 chegadas entre os pares e 408 no Brasil.",
+    "big": "1.338",
+    "caption": "chegadas de rua ficaram fora do ranking em 2026.",
+    "kind": "table",
+    "chart": "Como a seleção altera o total de chegadas",
+    "head": [
+      "Recorte",
+      "2025",
+      "2026",
+      "Variação"
+    ],
+    "rows": [
+      [
+        "Todas as modalidades",
+        "5.146.648",
+        "6.813.461",
+        "+32,39%"
+      ],
+      [
+        "Corridas de rua",
+        "5.104.075",
+        "6.747.479",
+        "+32,20%"
+      ],
+      [
+        "Rua elegível ao ranking",
+        "4.858.631",
+        "6.746.141",
+        "+38,85%"
+      ],
+      [
+        "Pares de todas as modalidades",
+        "2.526.043",
+        "2.581.530",
+        "+2,20%"
+      ]
+    ],
+    "note": "O ranking excluiu 236 provas de rua em 2025 e uma em 2026, a Run For Cancer Floripa. O cadastro registra a exclusão, mas não informa a razão.",
+    "base": "Os recortes se sobrepõem. A elegibilidade ao ranking afeta a análise de porte nas páginas 71 e 72. A prova continua no total nacional.",
+    "web": [
+      22,
+      23
+    ]
+  },
+  {
+    "p": 14,
+    "title": "O crescimento resiste a critérios mais restritos",
+    "lead": "Das 1.611 correspondências, 1.605 têm vínculo cadastrado. As outras seis foram identificadas pelo nome e somaram 2.851 chegadas a mais.",
+    "big": "+2,06%",
+    "caption": "na seleção que exige vínculo, listas completas e mesmas distâncias.",
+    "kind": "table",
+    "chart": "Variação conforme o critério de comparação",
+    "head": [
+      "Critério",
+      "Pares",
+      "Saldo",
+      "Variação"
+    ],
+    "rows": [
+      [
+        "Todos os pares",
+        "1.611",
+        "+55.487",
+        "+2,20%"
+      ],
+      [
+        "Vínculo cadastrado",
+        "1.605",
+        "+52.636",
+        "+2,09%"
+      ],
+      [
+        "Listas completas",
+        "1.610",
+        "+55.371",
+        "+2,19%"
+      ],
+      [
+        "Mesmas distâncias",
+        "1.141",
+        "+41.792",
+        "+2,12%"
+      ],
+      [
+        "Os três critérios juntos",
+        "1.138",
+        "+40.539",
+        "+2,06%"
+      ]
+    ],
+    "note": "Para associar edições pelo nome, exigimos uma ocorrência única no mesmo município, UF e modalidade, com até 90 dias de diferença no calendário anual.",
+    "base": "A marca de lista completa vem do cadastro. Cada linha usa as chegadas de 2025 do respectivo grupo. Os grupos se sobrepõem.",
+    "web": [
+      24
+    ]
+  },
+  {
+    "p": 15,
+    "title": "Os percursos mantidos explicam quase todo o saldo",
+    "lead": "Nos pares, as distâncias com chegadas nos dois anos ganharam 52.094 registros. A diferença entre percursos que apareceram e desapareceram somou outros 3.393.",
+    "big": "470",
+    "caption": "provas tiveram conjuntos diferentes de distâncias nos dois anos.",
+    "kind": "waterfall",
+    "chart": "O que cada percurso acrescenta ao saldo de chegadas",
+    "head": [
+      "Percurso",
+      "Saldo"
+    ],
+    "rows": [
+      [
+        "Distâncias mantidas",
+        52094,
+        "+52.094"
+      ],
+      [
+        "Só em 2026",
+        189016,
+        "+189.016"
+      ],
+      [
+        "Só em 2025",
+        -185623,
+        "−185.623"
+      ]
+    ],
+    "note": "Nas 162 provas que só ganharam distâncias, os percursos novos trouxeram 28.424 chegadas. Nos percursos que continuaram, houve perda de 10.301.",
+    "base": "1.611 pares. A análise compara a distância registrada em cada prova. Diferenças de coleta também podem criar entradas ou ausências.",
+    "web": [
+      25,
+      11
+    ]
+  },
+  {
+    "p": 16,
+    "title": "Quando 42 km e 42,195 km são equivalentes?",
+    "lead": "Em Curitiba, a distância registrada mudou de 42 para 42,195 km. Ao tratar os dois valores como equivalentes, vemos uma queda de 241 chegadas no percurso.",
+    "big": "5",
+    "caption": "equivalências em quatro pares. Aracaju aparece em dois percursos.",
+    "kind": "table",
+    "chart": "Distâncias equivalentes nas duas edições",
+    "head": [
+      "Sede",
+      "2025 → 2026 · km",
+      "Chegadas",
+      "Saldo"
+    ],
+    "rows": [
+      [
+        "Aracaju, SE",
+        "21 → 21,1",
+        "2.563 → 5.255",
+        "+2.692"
+      ],
+      [
+        "Aracaju, SE",
+        "42 → 42,2",
+        "1.372 → 1.952",
+        "+580"
+      ],
+      [
+        "Curitiba, PR",
+        "42 → 42,195",
+        "3.040 → 2.799",
+        "−241"
+      ],
+      [
+        "Vitória, ES",
+        "42 → 42,19",
+        "752 → 821",
+        "+69"
+      ],
+      [
+        "Indaial, SC",
+        "21 → 21,097",
+        "125 → 96",
+        "−29"
+      ]
+    ],
+    "note": "Com o ajuste, os pares com as mesmas distâncias passam de 1.141 para 1.144. O saldo de todos os pares permanece em 55.487 chegadas.",
+    "base": "Teste de equivalência por modalidade. A aproximação não certifica o traçado. Na web, confira os registros originais por prova e método.",
+    "web": [
+      26,
+      27
+    ]
+  },
+  {
+    "p": 17,
+    "title": "Em quatro anos, a base mais que quadruplicou",
+    "lead": "O total registrado passou de 1,44 milhão para 6,81 milhões de chegadas. Nesse intervalo, a cobertura da coleta passou de 28,64% para 64,16% das provas cadastradas.",
+    "big": "+372,29%",
+    "caption": "de variação nas chegadas observadas de 2023 a 2026.",
+    "kind": "line",
+    "chart": "Chegadas registradas até 16 de dezembro",
+    "head": [
+      "Ano",
+      "Chegadas"
+    ],
+    "rows": [
+      [
+        "2023",
+        1442631,
+        "1.442.631"
+      ],
+      [
+        "2024",
+        3157867,
+        "3.157.867"
+      ],
+      [
+        "2025",
+        5146648,
+        "5.146.648"
+      ],
+      [
+        "2026",
+        6813461,
+        "6.813.461"
+      ]
+    ],
+    "note": "A participação feminina subiu 5,71 pontos percentuais no total. Entre as chegadas de rua com distância válida, a faixa de 5 km avançou de 44,65% para 56,94%.",
+    "base": "Acervo revisto em 19/12/2026, com cópias confirmadas descontadas. A série combina mudanças no cadastro, na coleta e no público.",
+    "web": [
+      35,
+      36
+    ]
+  },
+  {
+    "p": 18,
+    "title": "Quando as provas se repetem, o ritmo muda",
+    "lead": "Em 137 provas presentes nos quatro anos, as chegadas passaram de 357.580 para 547.849. Esse grupo cresceu 53,21% desde 2023, bem abaixo dos 372,29% da base anual.",
+    "big": "+0,44%",
+    "caption": "nas 137 provas entre 2025 e 2026, de 545.444 a 547.849 chegadas.",
+    "kind": "line",
+    "chart": "Evolução das chegadas em relação a 2023 = 100",
+    "head": [
+      "Ano",
+      "Base anual",
+      "Mesmas provas"
+    ],
+    "rows": [
+      [
+        "2023",
+        100,
+        "100",
+        100,
+        "100"
+      ],
+      [
+        "2024",
+        218.9,
+        "218,9",
+        131.1,
+        "131,1"
+      ],
+      [
+        "2025",
+        356.8,
+        "356,8",
+        152.5,
+        "152,5"
+      ],
+      [
+        "2026",
+        472.3,
+        "472,3",
+        153.2,
+        "153,2"
+      ]
+    ],
+    "note": "Em 2026, essas provas reuniram 8,04% das chegadas. Exigir quatro edições seguidas favorece eventos com histórico de coleta contínuo.",
+    "base": "31 provas ligadas pelo cadastro e 106 pelo nome. Na web, consulte as provas recorrentes, o método e o histórico de cada uma.",
+    "web": [
+      37,
+      38
+    ]
+  }
+]

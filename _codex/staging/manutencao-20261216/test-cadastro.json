@@ -1,0 +1,56 @@
+{
+  "max": 22029,
+  "totais": [
+    {
+      "linhas": 0,
+      "codigo": "a01",
+      "impacto": null,
+      "n": 0
+    },
+    {
+      "linhas": 1,
+      "codigo": "a02",
+      "impacto": null,
+      "n": 1
+    },
+    {
+      "linhas": 0,
+      "codigo": "a03",
+      "impacto": null,
+      "n": 0
+    },
+    {
+      "linhas": 0,
+      "codigo": "a04",
+      "impacto": null,
+      "n": 0
+    },
+    {
+      "linhas": 3,
+      "codigo": "a05",
+      "impacto": null,
+      "n": 3
+    },
+    {
+      "linhas": 2,
+      "codigo": "a06",
+      "impacto": null,
+      "n": 2
+    },
+    {
+      "linhas": 11,
+      "codigo": "a07",
+      "impacto": null,
+      "n": 11
+    },
+    {
+      "linhas": 9109,
+      "codigo": "a08",
+      "impacto": null,
+      "n": 9109
+    }
+  ],
+  "ms": 487.0,
+  "size": 2361625,
+  "lotes": 121
+}

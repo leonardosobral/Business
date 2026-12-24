@@ -1,0 +1,76 @@
+{
+  "r2": [
+    [
+      42139,
+      true
+    ],
+    [
+      47128,
+      true
+    ],
+    [
+      49630,
+      true
+    ]
+  ],
+  "extra": [
+    [
+      49630,
+      null,
+      "LETHEM",
+      "XX",
+      true,
+      "2026-coffee-milk-internacional-run-2026"
+    ],
+    [
+      47128,
+      null,
+      "Santa Elena de Uairén",
+      "AC",
+      true,
+      "2026-1-edicao-desafio-elite"
+    ]
+  ],
+  "m": [
+    [
+      36922,
+      "2026-igara-day-run",
+      null,
+      "https://www.trichipcronometragem.com.br/resultados/eventos/2026/igaradayrun/poa.igaradayrun2026.clax",
+      null,
+      ""
+    ],
+    [
+      47128,
+      "2026-1-edicao-desafio-elite",
+      null,
+      "https://norteruneventos.com.br/resultados/eventos/2026/corrida-desafio-elite/corrida-desafio-elite.clax",
+      "",
+      ""
+    ],
+    [
+      49630,
+      "2026-coffee-milk-internacional-run-2026",
+      null,
+      "https://norteruneventos.com.br/resultados/eventos/2026/corrida-coffeemilk2026/corrida-coffeemilk2026.clax",
+      "",
+      ""
+    ],
+    [
+      49634,
+      "2026-corrida-outubro-rosa-movimento-que-cuida-2026",
+      null,
+      "https://resultados.racetag.com.br/trcrono/data/1HQ5H7E/event.json",
+      "",
+      ""
+    ],
+    [
+      49769,
+      "2026-corrida-de-rua-ecoville-2-2026",
+      "Regulamento da Corrida de RuaIntrodução: A Corrida de Rua Recreativa Ecoville 2 tem como objetivo promover a prática esportiva para a promoção da saúde, lazer e entretenimento, incentivando a participação de familiares, vizinhos e amigos. Este regulamento estabelece as regras e orientações para a realização do evento, visando garantir a segurança e",
+      "",
+      "",
+      "Lucas Fonseca"
+    ]
+  ]
+}

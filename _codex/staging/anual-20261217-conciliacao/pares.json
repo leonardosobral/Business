@@ -1,0 +1,72 @@
+{
+ "fonte": "Notebook · calendários 505 e 506, controles 495 e 502",
+ "matcher_sha256": "8fbb97997c443f76099491c1f2cc43e9f45bf304da62c80dae8efd1a34880fcf",
+ "corte": "2026-12-16",
+ "referencia": "2025-12-16",
+ "metodologia": "Provas ativas. Cópias confirmadas descontadas antes do pareamento. Unicidade no calendário anual por cidade, UF e tipo. Prioridade para o vínculo cadastrado, exceto circuitos. Segunda passagem pelo nome normalizado. Até 90 dias de diferença sazonal e ordinais consecutivos quando ambos disponíveis. Variação das somas das conclusões nos pares. A cobertura da coleta pode variar.",
+ "pares_fora_da_janela": 52,
+ "pares_so_2025_com_resultados": 112,
+ "pares_so_2026_com_resultados": 211,
+ "calendario": {
+  "2025": {
+   "cadastradas": 9180,
+   "com_coleta": 5045,
+   "com_concluintes": 5043,
+   "participacoes": 5212923,
+   "ultima_prova": "2025-12-16"
+  },
+  "2026": {
+   "cadastradas": 12487,
+   "com_coleta": 8000,
+   "com_concluintes": 7952,
+   "participacoes": 6858431,
+   "ultima_prova": "2026-12-13"
+  }
+ },
+ "totais": {
+  "2025": 5212923,
+  "2026": 6858431
+ },
+ "coorte_pareada": {
+  "pares": 985,
+  "concluintes_2025": 1765621,
+  "concluintes_2026": 1788335,
+  "delta": 22714,
+  "variacao_pct": "1.286459551625178903060169800",
+  "cresceram": 523,
+  "cairam": 460,
+  "iguais": 2,
+  "cobertura_2025_pct": "33.87007634680197654943301484",
+  "cobertura_2026_pct": "26.07498712169007751189740044"
+ },
+ "somente_vinculo_cadastrado": {
+  "pares": 907,
+  "concluintes_2025": 1678042,
+  "concluintes_2026": 1695691,
+  "delta": 17649,
+  "variacao_pct": "1.051761517292177430600664300",
+  "cresceram": 483,
+  "cairam": 422,
+  "iguais": 2
+ },
+ "somente_nome_normalizado": {
+  "pares": 78,
+  "concluintes_2025": 87579,
+  "concluintes_2026": 92644,
+  "delta": 5065,
+  "variacao_pct": "5.783349889813768140764338500",
+  "cresceram": 40,
+  "cairam": 38,
+  "iguais": 0
+ },
+ "coorte_mesmos_percursos": {
+  "pares": 713,
+  "concluintes_2025": 1420829,
+  "concluintes_2026": 1420604,
+  "delta": -225,
+  "variacao_pct": "-0.0158358254230452784958640300",
+  "cresceram": 360,
+  "cairam": 351,
+  "iguais": 2
+ }
+}

@@ -1,0 +1,158 @@
+{
+  "directory": "/var/backups/business-result-import-review.9be1c9fe139e",
+  "scriptSHA": "bb0a3abf9a0369c80767568755ef7a99a2c7a47141ebc1640506301ee39185b2",
+  "mode": "verify",
+  "phase": "published",
+  "files": [
+    {
+      "after": "6201b3833a5a6908f84d5820308f1b457d4d422975e08357b5605416c6b59378",
+      "before": "ABSENT",
+      "metadata": null,
+      "path": "assets/js/result-import-review.js",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500486389985,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "f9dd3087edb8712586c225c05f8b407cd364e03755645f82d9ee475e5092cf08",
+      "before": "ABSENT",
+      "metadata": null,
+      "path": "assets/css/result-import-review.css",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500492619198,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "512424434701b3ae6506518dde6dcb81669f53035ceedaf890bf29cd1759134f",
+      "before": "489de17e14f70f3ce3f6def8093fd3ca4108dbe094fcc8f981979e5c08004006",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1795906880806787299,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "services/RaceTagCatalogMatcher.cfc",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500498769691,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "270d6d12302043e7486ffa7c81a06da3cbb9885c60146ca5228e777593e35908",
+      "before": "4983d8416ef1ce17b8cdfa464d9053327b58a793aa3835810b694832a2adad4a",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1796066904233500582,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "services/RaceTagReviewSuggestionService.cfc",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500505079664,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "a756b29aae2fb75635f9989c7c7d5c3ba3709b91a85dfa0f00387a947869384c",
+      "before": "7b1156ee0c8c4ce92825af395ff7acc69db0b4e468de8cf49d6e81d95dbbf654",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1796052062018661015,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "services/ResultImportQueueService.cfc",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500511407186,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "e52eb789370a282d8972547eb3a1da002e30a4e4a40b0459116fad3c5886e005",
+      "before": "985c0d2c209e488d10364bc16f80b9df7ad48ef1aad444bb881f84ff104a9b39",
+      "metadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1796066904243032113,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "path": "administracao/importacoes-resultados/includes/backend.cfm",
+      "publishedMetadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1797514500518103017,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "a2389ed05bc52551779014ccc0fbf630ec582067c0e5860849a472af77190071",
+      "before": "7225b5a8734a522c3fd298ea36951c4762533969927294b232188d821566b261",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1796066904252840952,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "assets/js/result-import-link.js",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500524840816,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    },
+    {
+      "after": "1fcd3f7e1e291089074773f94681d73f695f80fb51d7f14db37aef43ff392a93",
+      "before": "47c02e9b9f35a01ecb45ab0809d440e67b47e50710f5e6334c4ae331d1c2011e",
+      "metadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1796066904266969779,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "path": "administracao/importacoes-resultados/home.cfm",
+      "publishedMetadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1797514500531642336,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "site": "Business"
+    }
+  ],
+  "guard_count": 206,
+  "compile_log": "/var/backups/business-result-import-review.9be1c9fe139e/compile.log"
+}

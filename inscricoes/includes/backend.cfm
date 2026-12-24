@@ -179,6 +179,18 @@
 
 <!--- QUERY BASE --->
 
+<cfset VARIABLES.inscricoesFloripa2027Allowed = false/>
+<cfif VARIABLES.cuponsTicketSportsCodEvento EQ 88278 AND isDefined("REQUEST.businessIdentity.id")
+    AND len(trim(REQUEST.businessIdentity.id))
+    AND NOT (structKeyExists(SESSION,"businessAccessSelectionInvalid") AND SESSION.businessAccessSelectionInvalid)
+    AND structKeyExists(REQUEST,"businessBackendLoginLoaded") AND REQUEST.businessBackendLoginLoaded>
+    <cfinclude template="/includes/backend/business_internal_privileges.cfm"/>
+    <!--- Ticket 88278 corresponde à prova interna 47147. qEventosConta contém só vínculos ativos. --->
+    <cfset VARIABLES.inscricoesFloripa2027Allowed =
+        (VARIABLES.businessInternalPrivilegesAllowed AND (VARIABLES.businessEffectiveIsAdmin ?: false))
+        OR (VARIABLES.cuponsRestrictByConta AND listFind(VARIABLES.cuponsEventosContaIds,"47147") GT 0)/>
+</cfif>
+
 <cfquery name="qCuponsBase">
     select case when (trim(tsorders.body ->> 'tituloCupom')) <> '' then (trim(tsorders.body ->> 'tituloCupom')) else 'MIF Orgânico' end as tituloCupom,
     sum(replace(tsorders.body ->> 'valorUnitario', ',', '.')::numeric) as vendas,
@@ -196,7 +208,9 @@
     where (tsorders.body ->> 'tituloCupom') <> '1'
     and tsorders.cod_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.cuponsTicketSportsCodEvento#"/>
     and trim(ttp.body ->> 'status') = 'Pago'
-    <cfif VARIABLES.cuponsRestrictByConta>
+    <cfif VARIABLES.cuponsTicketSportsCodEvento EQ 88278>
+        <cfif NOT VARIABLES.inscricoesFloripa2027Allowed>AND 1 = 0</cfif>
+    <cfelseif VARIABLES.cuponsRestrictByConta>
         AND tsorders.cod_evento IN (<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.cuponsEventosContaIds#" list="true"/>)
     </cfif>
     --and tsorders.data_pedido::date >= '2025-10-08'

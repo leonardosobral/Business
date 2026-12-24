@@ -1,0 +1,36 @@
+{
+  "res": [
+    {
+      "bb": 46,
+      "maximo": "00:03:52.459",
+      "unicos_a": 46,
+      "unicos_b": 46,
+      "percurso": 4,
+      "menor_b": 0,
+      "menor_a": 44,
+      "minimo": "00:00:00",
+      "nascimento": 46,
+      "count": 46,
+      "bruto_b": 46,
+      "ba": 46,
+      "bruto_a": 0
+    },
+    {
+      "bb": 254,
+      "maximo": "00:05:29.969",
+      "unicos_a": 254,
+      "unicos_b": 254,
+      "percurso": 8,
+      "menor_b": 0,
+      "menor_a": 243,
+      "minimo": "00:00:00",
+      "nascimento": 254,
+      "count": 254,
+      "bruto_b": 254,
+      "ba": 254,
+      "bruto_a": 0
+    }
+  ],
+  "status": null,
+  "vinculos": null
+}

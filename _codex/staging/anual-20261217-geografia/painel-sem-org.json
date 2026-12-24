@@ -1,0 +1,1259 @@
+{
+ "ready": false,
+ "checks": [
+  {
+   "bloqueios": 0,
+   "started_at": "2026-12-17T04:33:35.438268-03:00",
+   "source_key": "mnt-2026-cadastro",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 2,
+   "cell_id": 469,
+   "previous": [
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "a01",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "a02",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "a03",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "a04",
+     "unidade": "provas"
+    },
+    {
+     "total": 3,
+     "corte": "2026-12-16",
+     "codigo": "a05",
+     "unidade": "provas"
+    },
+    {
+     "total": 2,
+     "corte": "2026-12-16",
+     "codigo": "a06",
+     "unidade": "provas"
+    },
+    {
+     "total": 5,
+     "corte": "2026-12-16",
+     "codigo": "a07",
+     "unidade": "provas"
+    },
+    {
+     "total": 9106,
+     "corte": "2026-12-16",
+     "codigo": "a08",
+     "unidade": "provas"
+    }
+   ],
+   "version": 3,
+   "id": 485,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "País ausente",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "a01",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": 12524,
+     "acao": "Confirmar o país pelo regulamento antes de incluir no Brasil.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Cód. de país fora do padrão",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "a02",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Conferir código ISO e país real. Não presumir Brasil.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Data ausente ou invertida",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "a03",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Consultar calendário oficial e verificar o ano de encerramento.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Nome do evento ausente",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "a04",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Conferir o nome oficial e a edição.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Tag ausente, repetida ou com espaços",
+     "total": 3,
+     "corte": "2026-12-17",
+     "codigo": "a05",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Conferir a página do evento e as possíveis duplicidades antes de mudar uma URL.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Tipo de corrida fora do padrão",
+     "total": 2,
+     "corte": "2026-12-17",
+     "codigo": "a06",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Checar tipo, modalidade e percurso.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Nome sugere treino, trail ou triatlo",
+     "total": 5,
+     "corte": "2026-12-17",
+     "codigo": "a07",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Validar regulamento e superfície. Pode ser uma marca ou evento misto.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Preço nulo, zero ou simbólico em prova ativa",
+     "total": 9107,
+     "corte": "2026-12-17",
+     "codigo": "a08",
+     "universo": 12524,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Buscar lote geral. Distinguir gratuidade, desconto e cadastro ausente.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    }
+   ]
+  },
+  {
+   "bloqueios": 3,
+   "started_at": "2026-12-17T04:33:37.772976-03:00",
+   "source_key": "mnt-2026-geografia",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 3,
+   "cell_id": 470,
+   "previous": [
+    {
+     "total": 10,
+     "corte": "2026-12-16",
+     "codigo": "g01",
+     "unidade": "provas"
+    },
+    {
+     "total": 5,
+     "corte": "2026-12-16",
+     "codigo": "g02",
+     "unidade": "provas"
+    },
+    {
+     "total": 26,
+     "corte": "2026-12-16",
+     "codigo": "g03",
+     "unidade": "provas"
+    },
+    {
+     "total": 52,
+     "corte": "2026-12-16",
+     "codigo": "g04",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "g05",
+     "unidade": "provas"
+    },
+    {
+     "total": 2822,
+     "corte": "2026-12-16",
+     "codigo": "g06",
+     "unidade": "provas"
+    },
+    {
+     "total": 41,
+     "corte": "2026-12-16",
+     "codigo": "g07",
+     "unidade": "provas"
+    }
+   ],
+   "version": 3,
+   "id": 486,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Sem cidade no Brasil",
+     "total": 10,
+     "corte": "2026-12-17",
+     "codigo": "g01",
+     "universo": 12512,
+     "impacto": 0,
+     "atendidos": 12502,
+     "acao": "Consultar o regulamento ou o endereço de largada. Confirmar município e UF.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "UF ausente ou inválida",
+     "total": 5,
+     "corte": "2026-12-17",
+     "codigo": "g02",
+     "universo": 12512,
+     "impacto": 0,
+     "atendidos": 12507,
+     "acao": "Conferir UF com endereço e município.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Localidade sem correspondência única na carga",
+     "total": 26,
+     "corte": "2026-12-17",
+     "codigo": "g03",
+     "universo": 12512,
+     "impacto": 7629,
+     "atendidos": null,
+     "acao": "Usar a sugestão por cidade e UF como pista. Conferir grafia e dimensão BI.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Localidade do cadastro ausente",
+     "total": 52,
+     "corte": "2026-12-17",
+     "codigo": "g04",
+     "universo": 12512,
+     "impacto": 7629,
+     "atendidos": null,
+     "acao": "Conferir a chave com a cidade e a UF, inclusive em eventos sem resultados.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "ID de localidade ou município em conflito",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "g05",
+     "universo": 12512,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Confrontar chaves do evento, UF e dimensão. Não escolher entre cidades homônimas pelo nome.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Município sem código IBGE",
+     "total": 2825,
+     "corte": "2026-12-17",
+     "codigo": "g06",
+     "universo": 12512,
+     "impacto": 1235055,
+     "atendidos": null,
+     "acao": "Checar o código sugerido pelo vínculo existente. A carga BI usa nome e UF.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Cidade preenchida fora do BI, sem conclusões",
+     "total": 41,
+     "corte": "2026-12-17",
+     "codigo": "g07",
+     "universo": 12512,
+     "impacto": 0,
+     "atendidos": null,
+     "acao": "Corrigir cadastro antes de nova coleta.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    }
+   ]
+  },
+  {
+   "bloqueios": 0,
+   "started_at": "2026-12-17T09:36:44.64783-03:00",
+   "source_key": "mnt-2026-organizadores",
+   "valid": true,
+   "obrigatoria": false,
+   "cell_order": 4,
+   "cell_id": 471,
+   "previous": [],
+   "version": 5,
+   "id": 561,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Organizador em branco",
+     "total": 6512,
+     "corte": "2026-12-17",
+     "codigo": "o01",
+     "universo": 12512,
+     "impacto": 3650053,
+     "atendidos": 6000,
+     "acao": "Checar o fornecedor formal, regulamento e site oficial. Separar organizador de cronometragem e venda.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Texto genérico no organizador",
+     "total": 33,
+     "corte": "2026-12-17",
+     "codigo": "o02",
+     "universo": 12512,
+     "impacto": 6909,
+     "atendidos": null,
+     "acao": "Buscar o responsável real pelo evento e a fonte.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Organizador preenchido sem vínculo exato no BI",
+     "total": 3504,
+     "corte": "2026-12-17",
+     "codigo": "o03",
+     "universo": 12512,
+     "impacto": 1146060,
+     "atendidos": 2485,
+     "acao": "Cadastrar o nome original na dimensão após confirmar a entidade. A sugestão ignora caixa, acentos e pontuação.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Mapeamento ambíguo ou sem nome padrão",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "o04",
+     "universo": 12512,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Revisar a dimensão com o DBA. Uma chave original deve resolver um registro.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Mais de um padrão para a grafia normalizada",
+     "total": 116,
+     "corte": "2026-12-17",
+     "codigo": "o05",
+     "universo": 12512,
+     "impacto": 43376,
+     "atendidos": null,
+     "acao": "Distinguir homônimos, empresas diferentes e grafias variantes com o site e o regulamento.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Mais de um fornecedor de organização",
+     "total": 13,
+     "corte": "2026-12-17",
+     "codigo": "o06",
+     "universo": 12512,
+     "impacto": 3494,
+     "atendidos": null,
+     "acao": "Verificar se existe coorganização, sem excluir parceiros válidos.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    }
+   ]
+  },
+  {
+   "bloqueios": 1,
+   "started_at": "2026-12-17T04:34:06.761433-03:00",
+   "source_key": "mnt-2026-resultados",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 5,
+   "cell_id": 472,
+   "previous": [
+    {
+     "total": 86,
+     "corte": "2026-12-16",
+     "codigo": "r01",
+     "unidade": "resultados"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "r02",
+     "unidade": "resultados"
+    },
+    {
+     "total": 298101,
+     "corte": "2026-12-16",
+     "codigo": "r03",
+     "unidade": "resultados"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "r04",
+     "unidade": "resultados"
+    },
+    {
+     "total": 2856,
+     "corte": "2026-12-16",
+     "codigo": "r05",
+     "unidade": "resultados"
+    },
+    {
+     "total": 3,
+     "corte": "2026-12-16",
+     "codigo": "r06",
+     "unidade": "resultados"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "r07",
+     "unidade": "resultados"
+    },
+    {
+     "total": 516,
+     "corte": "2026-12-16",
+     "codigo": "r08",
+     "unidade": "resultados"
+    },
+    {
+     "total": 1010,
+     "corte": "2026-12-16",
+     "codigo": "r09",
+     "unidade": "resultados"
+    },
+    {
+     "total": 399,
+     "corte": "2026-12-16",
+     "codigo": "r10",
+     "unidade": "resultados"
+    }
+   ],
+   "version": 2,
+   "id": 488,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Tempo líquido zerado",
+     "total": 86,
+     "corte": "2026-12-17",
+     "codigo": "r01",
+     "universo": null,
+     "impacto": 86,
+     "atendidos": null,
+     "acao": "Conferir o arquivo da cronometragem e a coluna importada.",
+     "unidade": "resultados",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Tempo líquido ausente",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "r02",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Recuperar o tempo oficial ou documentar provas sem medição.",
+     "unidade": "resultados",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Tempo líquido maior que o bruto",
+     "total": 298101,
+     "corte": "2026-12-17",
+     "codigo": "r03",
+     "universo": null,
+     "impacto": 298101,
+     "atendidos": null,
+     "acao": "Checar troca de colunas e arredondamento.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Sexo registrado como W",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "r04",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Confirmar convenção de origem antes de normalizar a codificação.",
+     "unidade": "resultados",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Sexo ausente ou outro código",
+     "total": 2856,
+     "corte": "2026-12-17",
+     "codigo": "r05",
+     "universo": null,
+     "impacto": 2856,
+     "atendidos": null,
+     "acao": "Conferir o código da fonte sem inferir sexo pelo nome.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Concluinte com outra situação final",
+     "total": 3,
+     "corte": "2026-12-17",
+     "codigo": "r06",
+     "universo": null,
+     "impacto": 0,
+     "atendidos": null,
+     "acao": "Conferir conflito de status fora do total oficial.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Status 0 sem homologação",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "r07",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Verificar a homologação. As linhas ainda não integram o panorama.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Status 0 homologado sem conclusão",
+     "total": 516,
+     "corte": "2026-12-17",
+     "codigo": "r08",
+     "universo": null,
+     "impacto": 0,
+     "atendidos": null,
+     "acao": "Checar a marca de conclusão com a cronometragem.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Categoria ou modalidade indica desclassificação ou abandono",
+     "total": 1010,
+     "corte": "2026-12-17",
+     "codigo": "r09",
+     "universo": null,
+     "impacto": 1010,
+     "atendidos": null,
+     "acao": "Confirmar o status no resultado original antes de excluir.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Modalidade ou categoria especial sem marcação",
+     "total": 399,
+     "corte": "2026-12-17",
+     "codigo": "r10",
+     "universo": null,
+     "impacto": 399,
+     "atendidos": null,
+     "acao": "Conferir classificação da prova. Não deduzir deficiência de uma pessoa pelo texto.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    }
+   ]
+  },
+  {
+   "bloqueios": 2,
+   "started_at": "2026-12-17T04:34:21.030644-03:00",
+   "source_key": "mnt-2026-idades",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 6,
+   "cell_id": 473,
+   "previous": [
+    {
+     "total": 972719,
+     "corte": "2026-12-16",
+     "codigo": "i01",
+     "unidade": "resultados"
+    },
+    {
+     "total": 407663,
+     "corte": "2026-12-16",
+     "codigo": "i02",
+     "unidade": "resultados"
+    },
+    {
+     "total": 565056,
+     "corte": "2026-12-16",
+     "codigo": "i03",
+     "unidade": "resultados"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "i04",
+     "unidade": "resultados"
+    },
+    {
+     "total": 254,
+     "corte": "2026-12-16",
+     "codigo": "i05",
+     "unidade": "resultados"
+    },
+    {
+     "total": 7669,
+     "corte": "2026-12-16",
+     "codigo": "i06",
+     "unidade": "resultados"
+    },
+    {
+     "total": 1763,
+     "corte": "2026-12-16",
+     "codigo": "i07",
+     "unidade": "resultados"
+    },
+    {
+     "total": 3722,
+     "corte": "2026-12-16",
+     "codigo": "i08",
+     "unidade": "resultados"
+    },
+    {
+     "total": 9097,
+     "corte": "2026-12-16",
+     "codigo": "i09",
+     "unidade": "resultados"
+    },
+    {
+     "total": 1086957,
+     "corte": "2026-12-16",
+     "codigo": "i10",
+     "unidade": "resultados"
+    },
+    {
+     "total": 1880058,
+     "corte": "2026-12-16",
+     "codigo": "i11",
+     "unidade": "resultados"
+    }
+   ],
+   "version": 4,
+   "id": 489,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Todos os resultados sem faixa da categoria",
+     "total": 972719,
+     "corte": "2026-12-17",
+     "codigo": "i01",
+     "universo": 6873165,
+     "impacto": 972719,
+     "atendidos": 5900446,
+     "acao": "Acompanhar a cobertura bruta. Ver recortes abaixo e categorias na lista específica.",
+     "unidade": "resultados",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Sem faixa, com nascimento plausível",
+     "total": 407663,
+     "corte": "2026-12-17",
+     "codigo": "i02",
+     "universo": 6873165,
+     "impacto": 407663,
+     "atendidos": null,
+     "acao": "A idade em 31/12 é utilizável para gerações. Não inventar a categoria original.",
+     "unidade": "resultados",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Sem faixa nem nascimento utilizável, sem rótulo simples",
+     "total": 565056,
+     "corte": "2026-12-17",
+     "codigo": "i03",
+     "universo": 6873165,
+     "impacto": 565056,
+     "atendidos": null,
+     "acao": "Buscar a classificação por categoria com a cronometragem. Se não houver, documentar a limitação.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Rótulo numérico simples sem faixa",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "i04",
+     "universo": 6873165,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Conferir no regulamento se os dois números indicam idades inclusivas. Ver fila de rótulos.",
+     "unidade": "resultados",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Faixa vazia ou incompatível com 0–120 anos",
+     "total": 254,
+     "corte": "2026-12-17",
+     "codigo": "i05",
+     "universo": 6873165,
+     "impacto": 254,
+     "atendidos": null,
+     "acao": "Revisar importação e limites. Uma categoria aberta pode ser legítima.",
+     "unidade": "resultados",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Possível perda do último ano da faixa",
+     "total": 7669,
+     "corte": "2026-12-17",
+     "codigo": "i06",
+     "universo": 6873165,
+     "impacto": 7669,
+     "atendidos": null,
+     "acao": "Uma faixa de 40 a 44 inclusive precisa de [40,45). Conferir rótulos e regulamento.",
+     "unidade": "resultados",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Outros conflitos do rótulo com a faixa",
+     "total": 1763,
+     "corte": "2026-12-17",
+     "codigo": "i07",
+     "universo": 6873165,
+     "impacto": 1763,
+     "atendidos": null,
+     "acao": "Conferir regra da categoria e mapeamento do DBA.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Nascimento futuro ou idade fora de 0–120",
+     "total": 3722,
+     "corte": "2026-12-17",
+     "codigo": "i08",
+     "universo": 6873165,
+     "impacto": 3722,
+     "atendidos": null,
+     "acao": "Conferir dia, mês, ano e datas padrão da importação.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Idade em 31/12 fora da categoria",
+     "total": 9097,
+     "corte": "2026-12-17",
+     "codigo": "i09",
+     "universo": 6873165,
+     "impacto": 9097,
+     "atendidos": null,
+     "acao": "Verificar se o organizador usou idade no dia da prova ou no ano.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Sem classificação nas faixas de dez anos",
+     "total": 1086957,
+     "corte": "2026-12-17",
+     "codigo": "i10",
+     "universo": 6873165,
+     "impacto": 1086957,
+     "atendidos": 5786208,
+     "acao": "Priorizar estas provas na recoleta. Buscar idade ou categoria específica, mantendo o que não for demonstrável na base.",
+     "unidade": "resultados",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Sem classificação nas faixas de cinco anos",
+     "total": 1880058,
+     "corte": "2026-12-17",
+     "codigo": "i11",
+     "universo": 6873165,
+     "impacto": 1880058,
+     "atendidos": 4993107,
+     "acao": "Comparar com a cobertura por década. A mesma prova pode ter categorias válidas de dez anos.",
+     "unidade": "resultados",
+     "nivel": "COBERTURA"
+    }
+   ]
+  },
+  {
+   "bloqueios": 0,
+   "started_at": "2026-12-17T04:34:49.273369-03:00",
+   "source_key": "mnt-2026-categorias",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 7,
+   "cell_id": 474,
+   "previous": [
+    {
+     "total": 972719,
+     "corte": "2026-12-16",
+     "codigo": "c01",
+     "unidade": "resultados"
+    },
+    {
+     "total": 9686,
+     "corte": "2026-12-16",
+     "codigo": "c02",
+     "unidade": "resultados"
+    }
+   ],
+   "version": 2,
+   "id": 490,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Categorias sem faixa, agrupadas pelo texto",
+     "total": 972719,
+     "corte": "2026-12-17",
+     "codigo": "c01",
+     "universo": null,
+     "impacto": 972719,
+     "atendidos": null,
+     "acao": "Conferir os rótulos de maior impacto. A linha aponta à prova com mais ocorrências e lista os demais IDs.",
+     "unidade": "resultados",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Categorias com faixa a revisar, agrupadas pelo texto",
+     "total": 9686,
+     "corte": "2026-12-17",
+     "codigo": "c02",
+     "universo": null,
+     "impacto": 9686,
+     "atendidos": null,
+     "acao": "Revisar faixa atual e proposta inclusiva por categoria. Conferir os regulamentos antes de qualquer ajuste.",
+     "unidade": "resultados",
+     "nivel": "REVISÃO"
+    }
+   ]
+  },
+  {
+   "bloqueios": 1,
+   "started_at": "2026-12-17T04:35:10.566978-03:00",
+   "source_key": "mnt-2026-percursos",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 8,
+   "cell_id": 475,
+   "previous": [
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "d01",
+     "unidade": "provas"
+    },
+    {
+     "total": 19,
+     "corte": "2026-12-16",
+     "codigo": "d02",
+     "unidade": "provas"
+    },
+    {
+     "total": 28,
+     "corte": "2026-12-16",
+     "codigo": "d03",
+     "unidade": "provas"
+    },
+    {
+     "total": 95,
+     "corte": "2026-12-16",
+     "codigo": "d04",
+     "unidade": "provas"
+    },
+    {
+     "total": 5,
+     "corte": "2026-12-16",
+     "codigo": "d05",
+     "unidade": "provas"
+    },
+    {
+     "total": 678,
+     "corte": "2026-12-16",
+     "codigo": "d06",
+     "unidade": "provas"
+    },
+    {
+     "total": 4199,
+     "corte": "2026-12-16",
+     "codigo": "d07",
+     "unidade": "provas"
+    }
+   ],
+   "version": 2,
+   "id": 491,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Conclusões sem distância positiva",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "d01",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Revisar unidade e coluna da distância. O total do panorama permanece íntegro.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "42–42,2 km de rua sem percurso correspondente",
+     "total": 19,
+     "corte": "2026-12-17",
+     "codigo": "d02",
+     "universo": null,
+     "impacto": 16489,
+     "atendidos": null,
+     "acao": "Confirmar rua individual, modalidade e homologação. Pode ser revezamento, trail ou erro de distância.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Percurso de maratona sem conclusões de 42 km",
+     "total": 28,
+     "corte": "2026-12-17",
+     "codigo": "d03",
+     "universo": null,
+     "impacto": 6817,
+     "atendidos": null,
+     "acao": "Checar se houve 42 km, se o resultado foi carregado e se a distância foi lida corretamente.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Resultados de rua com 43 km ou mais",
+     "total": 95,
+     "corte": "2026-12-17",
+     "codigo": "d04",
+     "universo": null,
+     "impacto": 44908,
+     "atendidos": null,
+     "acao": "Validar unidade, ultramaratona e distância no regulamento.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Distância de cadastro nula, zerada ou acima de 1.000 km",
+     "total": 5,
+     "corte": "2026-12-17",
+     "codigo": "d05",
+     "universo": null,
+     "impacto": 1493,
+     "atendidos": null,
+     "acao": "Conferir unidade e possíveis dígitos concatenados.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Ritmo extremo em 1 a 42,2 km de rua",
+     "total": 678,
+     "corte": "2026-12-17",
+     "codigo": "d06",
+     "universo": null,
+     "impacto": 1182029,
+     "atendidos": null,
+     "acao": "Abaixo de 2 ou acima de 30 min/km. Investigar a prova, sem excluir automaticamente.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Resultados em prova sem percurso cadastrado",
+     "total": 4199,
+     "corte": "2026-12-17",
+     "codigo": "d07",
+     "universo": null,
+     "impacto": 2962499,
+     "atendidos": null,
+     "acao": "Comparar o cadastro com o regulamento e a classificação.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    }
+   ]
+  },
+  {
+   "bloqueios": 0,
+   "started_at": "2026-12-17T04:35:28.043863-03:00",
+   "source_key": "mnt-2026-coleta",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 9,
+   "cell_id": 476,
+   "previous": [
+    {
+     "total": 12,
+     "corte": "2026-12-16",
+     "codigo": "v01",
+     "unidade": "provas"
+    },
+    {
+     "total": 182,
+     "corte": "2026-12-16",
+     "codigo": "v02",
+     "unidade": "provas"
+    },
+    {
+     "total": 31,
+     "corte": "2026-12-16",
+     "codigo": "v03",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "v04",
+     "unidade": "provas"
+    },
+    {
+     "total": 2828,
+     "corte": "2026-12-16",
+     "codigo": "v05",
+     "unidade": "provas"
+    },
+    {
+     "total": 48,
+     "corte": "2026-12-16",
+     "codigo": "v06",
+     "unidade": "provas"
+    },
+    {
+     "total": 1417,
+     "corte": "2026-12-16",
+     "codigo": "v07",
+     "unidade": "provas"
+    },
+    {
+     "total": 3015,
+     "corte": "2026-12-16",
+     "codigo": "v08",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "v09",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "v10",
+     "unidade": "provas"
+    }
+   ],
+   "version": 2,
+   "id": 493,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Mesmo nome, data, cidade e UF",
+     "total": 12,
+     "corte": "2026-12-17",
+     "codigo": "v01",
+     "universo": null,
+     "impacto": 3909,
+     "atendidos": null,
+     "acao": "Conferir IDs e se as edições são distintas. Não somar calendários duplicados.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Link de resultado compartilhado",
+     "total": 182,
+     "corte": "2026-12-17",
+     "codigo": "v02",
+     "universo": null,
+     "impacto": 132933,
+     "atendidos": null,
+     "acao": "Comparar o destino e as distâncias. Um cronometrista pode usar o mesmo link para mais de uma prova.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Mais de uma edição no mesmo agrupador",
+     "total": 31,
+     "corte": "2026-12-17",
+     "codigo": "v03",
+     "universo": null,
+     "impacto": 29771,
+     "atendidos": null,
+     "acao": "Conferir vínculos no Business. Não selecionar pares ambíguos.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Cancelada ou adiada com conclusões",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "v04",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Revisar data, status e origem da classificação.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Último processamento com erro",
+     "total": 2828,
+     "corte": "2026-12-17",
+     "codigo": "v05",
+     "universo": null,
+     "impacto": 2518627,
+     "atendidos": null,
+     "acao": "Revisar o último processamento e a completude antes de importar novamente.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Há coleta, mas nenhuma conclusão válida",
+     "total": 48,
+     "corte": "2026-12-17",
+     "codigo": "v06",
+     "universo": null,
+     "impacto": 0,
+     "atendidos": null,
+     "acao": "Checar homologação, status e se a coleta contém apenas inscritos.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Link disponível sem coleta",
+     "total": 1417,
+     "corte": "2026-12-17",
+     "codigo": "v07",
+     "universo": null,
+     "impacto": 0,
+     "atendidos": null,
+     "acao": "Conferir a classificação e priorizar a coleta.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Sem coleta e sem link de resultado",
+     "total": 3018,
+     "corte": "2026-12-17",
+     "codigo": "v08",
+     "universo": null,
+     "impacto": 0,
+     "atendidos": null,
+     "acao": "Pesquisar a realização e a cronometragem. Não presumir que a prova aconteceu.",
+     "unidade": "provas",
+     "nivel": "COBERTURA"
+    },
+    {
+     "regra": "Vários fornecedores de cronometragem",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "v09",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Confirmar o fornecedor correto antes de usar a classificação.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    },
+    {
+     "regra": "Resultado marcado como incompleto",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "v10",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Conferir no site oficial se há baterias ou distâncias pendentes.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    }
+   ]
+  },
+  {
+   "bloqueios": 0,
+   "started_at": "2026-12-17T04:35:41.720057-03:00",
+   "source_key": "mnt-2026-integridade",
+   "valid": true,
+   "obrigatoria": true,
+   "cell_order": 10,
+   "cell_id": 477,
+   "previous": [
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "z01",
+     "unidade": "provas"
+    },
+    {
+     "total": 0,
+     "corte": "2026-12-16",
+     "codigo": "z02",
+     "unidade": "provas"
+    }
+   ],
+   "version": 2,
+   "id": 494,
+   "frozen": true,
+   "rows": [
+    {
+     "regra": "Base vazia no período",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "z01",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Interromper e verificar a fonte de eventos e de resultados antes de interpretar qualquer zero.",
+     "unidade": "provas",
+     "nivel": "BLOQUEIO"
+    },
+    {
+     "regra": "Mesmo peito, percurso, tempo e sexo",
+     "total": 0,
+     "corte": "2026-12-17",
+     "codigo": "z02",
+     "universo": null,
+     "impacto": null,
+     "atendidos": null,
+     "acao": "Conferir por prova se os resultados são repetidos ou de equipes. Não excluir pelo número de peito isolado.",
+     "unidade": "provas",
+     "nivel": "REVISÃO"
+    }
+   ]
+  }
+ ],
+ "final_cut": false,
+ "complete": true,
+ "required_keys": [
+  "mnt-2026-cadastro",
+  "mnt-2026-geografia",
+  "mnt-2026-resultados",
+  "mnt-2026-idades",
+  "mnt-2026-categorias",
+  "mnt-2026-percursos",
+  "mnt-2026-coleta",
+  "mnt-2026-integridade"
+ ],
+ "blocked": 7
+}

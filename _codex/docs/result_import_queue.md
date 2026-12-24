@@ -28,6 +28,47 @@ Depois de analisar uma página, **Atualizar ordem** reaplica essa classificaçã
 recorte atual. A lista usa apenas as sugestões em cache, sem chamadas ao provedor;
 quando o cache expira, a sugestão volta a aparecer como ainda não analisada.
 
+### Revisar vínculos em lote
+
+Na fila de pendentes (inclusive **Sem vínculo**), **Revisar vínculos em lote**
+compara os envios RaceTag elegíveis da página atual, sem precisar executar a
+análise individual antes. A ação está disponível apenas para administradores
+internos com identidade reconhecida e permissão de processamento. Não faz
+consultas ao provedor no carregamento da fila. A comparação usa o catálogo
+em cache e consulta os percursos somente se houver uma sugestão.
+
+- A origem e o cadastro aparecem lado a lado, com nome, datas, município,
+  distâncias, URLs e alertas. Dados do provedor são uma prévia, não uma
+  autorização para publicar. Dois caminhos equivalentes (técnico e público)
+  em `result` / `resultados.racetag.com.br` ou com / sem `www.` podem sugerir
+  outro cadastro para conferência. Não unificam grupos nem liberam domínios.
+- A conferência compara **UF, cidade, nome, data, distância e URL** para a
+  opção escolhida. Verde (✓) indica coincidência, laranja (≈) indica comparação
+  parcial, vermelho (×) indica divergência e cinza (–), falta de dados comparáveis.
+  Nomes sugeridos por similaridade, períodos sobrepostos ou adjacentes, parte
+  das distâncias em comum ou só uma das URLs coincidente são parciais. A URL
+  considera os endereços técnico e público. A cidade é comparada separadamente
+  da UF; uma UF inferida não fica verde. As cores não aprovam vínculos.
+- Ao terminar a análise da página, **Dados coincidem** já vem marcado nas
+  sugestões visíveis sem disputa pelo mesmo destino. A seleção exige uma única
+  opção provável, nome normalizado, datas, município, UF explícita e distâncias
+  coincidentes, autorização positiva na prévia e nenhum resultado ou outra
+  origem. A pré-seleção respeita escolhas feitas durante a análise. É possível
+  desmarcar, limpar a seleção ou usar **Marcar mais seguras** para marcar
+  novamente. Alterar o candidato desmarca a linha. Nada é salvo sem confirmação.
+- Em locais como `Praça da Avenida Cascata - Marilia - SP`, a UF informada
+  continua explícita ao identificar o município depois do local de largada.
+  Uma UF obtida apenas pela consulta do município não atende a esse critério.
+- **Confirmar vínculos** exige que todas as escolhas estejam visíveis e
+  tenham destinos distintos. Cada POST revalida a permissão, o CSRF, o par
+  sugerido e as evidências. A gravação sob lock revalida a pendência mais
+  recente e recusa conflitos, sem substituir vínculos. Falhas de uma linha
+  não desfazem as confirmações anteriores. Atualize a fila ao terminar.
+- Não importa resultados, não cria provas, não altera URLs e não concede
+  autorização ao cron. O fluxo normal de arquivamento por importação posterior
+  continua valendo após o vínculo. Para cadastro expresso, pesquisa livre ou
+  alteração de vínculo, use **Vincular** na linha da fila.
+
 Com acesso de processamento, use **Processar** ou **Reprocessar** na própria
 lista. A contagem de **Com vínculo** usa os mesmos critérios da seleção em lote,
 antes do limite de dez por rodada. O modal informa quantas chamadas conferiu e o

@@ -1,0 +1,82 @@
+{
+  "ref": [
+    [
+      33084,
+      "SP",
+      2025,
+      true,
+      null
+    ],
+    [
+      37644,
+      "BA",
+      2026,
+      true,
+      1559
+    ]
+  ],
+  "usa": [
+    [
+      "F",
+      5,
+      570
+    ],
+    [
+      "M",
+      5,
+      380
+    ],
+    [
+      null,
+      5,
+      950
+    ],
+    [
+      "F",
+      5,
+      2
+    ],
+    [
+      "M",
+      5,
+      1
+    ],
+    [
+      null,
+      5,
+      3
+    ],
+    [
+      "F",
+      10,
+      245
+    ],
+    [
+      "M",
+      10,
+      359
+    ],
+    [
+      null,
+      10,
+      604
+    ],
+    [
+      "M",
+      10,
+      2
+    ],
+    [
+      null,
+      10,
+      2
+    ]
+  ],
+  "funcao": "CREATE OR REPLACE FUNCTION public.extrair_faixa_etaria(texto text)\n RETURNS text\n LANGUAGE plpgsql\n IMMUTABLE\nAS $function$\r\nDECLARE\r\n    v_min TEXT;\r\n    v_max TEXT;\r\nBEGIN\r\n\r\n    -------------------------------------------------------------------\r\n    -- Proteção para NULL\r\n    -------------------------------------------------------------------\r\n    IF texto IS NULL THEN\r\n        RETURN NULL;\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 1) ATÉ / ATE\r\n    --\r\n    -- Exemplos:\r\n    --   F-ATÉ-19   -> [0,20)\r\n    --   M-ATE-19   -> [0,20)\r\n    --   M- ATÉ 29  -> [0,30)\r\n    --   ATE 39     -> [0,40)\r\n    --   ATÉ 99     -> [0,99]\r\n    -------------------------------------------------------------------\r\n\r\n    v_max := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_max\r\n    FROM regexp_matches(\r\n        upper(texto),\r\n        '(?:ATÉ|ATE)\\s*[-–—]?\\s*(\\d{1,2})(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_max IS NOT NULL THEN\r\n\r\n        IF v_max::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        IF v_max::integer = 99 THEN\r\n            RETURN '[0,99]';\r\n        END IF;\r\n\r\n        -- Mantém a regra anterior\r\n        IF substring(v_max, length(v_max), 1) IN ('4', '9') THEN\r\n            v_max := (v_max::integer + 1)::text;\r\n        END IF;\r\n\r\n        RETURN '[0,' || v_max || ')';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 2) SUB NN / SUB NN ANOS\r\n    --\r\n    -- Regra definida:\r\n    -- a idade informada também está incluída.\r\n    --\r\n    -- Exemplos:\r\n    --   SUB 20       -> [0,21)\r\n    --   SUB 20 ANOS  -> [0,21)\r\n    --   SUB-20       -> [0,21)\r\n    --   SUB-20 ANOS  -> [0,21)\r\n    -------------------------------------------------------------------\r\n\r\n    v_max := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_max\r\n    FROM regexp_matches(\r\n        upper(texto),\r\n        '\\mSUB\\s*[-–—]?\\s*(\\d{1,2})(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_max IS NOT NULL THEN\r\n\r\n        IF v_max::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        -- Se SUB 99, mantemos nosso limite máximo convencionado\r\n        IF v_max::integer = 99 THEN\r\n            RETURN '[0,99]';\r\n        END IF;\r\n\r\n        -- SUB 20 inclui a idade de 20 anos\r\n        v_max := (v_max::integer + 1)::text;\r\n\r\n        RETURN '[0,' || v_max || ')';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 3) Faixa explícita terminando em 100\r\n    --\r\n    -- 100 é considerado equivalente a 99.\r\n    --\r\n    -- Exemplos:\r\n    --   M-1-100   -> [1,99]\r\n    --   M-14-100  -> [14,99]\r\n    --   F-50-100  -> [50,99]\r\n    --   M-70-100  -> [70,99]\r\n    --\r\n    -- Também aceita:\r\n    --   50–100\r\n    --   50—100\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_min\r\n    FROM regexp_matches(\r\n        upper(texto),\r\n        '(?<!\\d)(\\d{1,2})\\s*[-–—]\\s*100(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',99]';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 4) Faixa explícita normal\r\n    --\r\n    -- Separadores reconhecidos:\r\n    --\r\n    --   -    hífen normal\r\n    --   –    en dash\r\n    --   —    em dash\r\n    --   /\r\n    --   A\r\n    --   a\r\n    --\r\n    -- Exemplos:\r\n    --   10-17\r\n    --   30–39\r\n    --   40–49\r\n    --   30—39\r\n    --   10/17\r\n    --   10A17\r\n    --   10 a 17\r\n    --   M1-13\r\n    --   M-1-13\r\n    --   M-2-99\r\n    --   10K F-30/39\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n    v_max := NULL;\r\n\r\n    SELECT\r\n        m[1],\r\n        m[2]\r\n    INTO\r\n        v_min,\r\n        v_max\r\n    FROM regexp_matches(\r\n        texto,\r\n        '(?<!\\d)(\\d{1,2})\\s*(?:[-–—]|/|A|a|\\s+a\\s+)\\s*(\\d{1,2})(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99\r\n           OR v_max::integer > 99\r\n           OR v_min::integer > v_max::integer\r\n        THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        IF v_max::integer = 99 THEN\r\n            RETURN '[' || v_min || ',99]';\r\n        END IF;\r\n\r\n        -- Mantém a regra anterior:\r\n        -- 30-39 -> [30,40)\r\n        -- 40-49 -> [40,50)\r\n        -- 30-34 -> [30,35)\r\n        IF substring(v_max, length(v_max), 1) IN ('4', '9') THEN\r\n            v_max := (v_max::integer + 1)::text;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',' || v_max || ')';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 5) Faixa separada apenas por espaço\r\n    --\r\n    -- Exemplos:\r\n    --   30 39 F -> [30,40)\r\n    --   30 39 M -> [30,40)\r\n    --   20 29 F -> [20,30)\r\n    --   30 34 M -> [30,35)\r\n    --   60 69 M -> [60,70)\r\n    --   70 99 M -> [70,99]\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n    v_max := NULL;\r\n\r\n    SELECT\r\n        m[1],\r\n        m[2]\r\n    INTO\r\n        v_min,\r\n        v_max\r\n    FROM regexp_matches(\r\n        texto,\r\n        '(?<!\\d)(\\d{1,2})\\s+(\\d{1,2})(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99\r\n           OR v_max::integer > 99\r\n           OR v_min::integer > v_max::integer\r\n        THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        IF v_max::integer = 99 THEN\r\n            RETURN '[' || v_min || ',99]';\r\n        END IF;\r\n\r\n        IF substring(v_max, length(v_max), 1) IN ('4', '9') THEN\r\n            v_max := (v_max::integer + 1)::text;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',' || v_max || ')';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 6) Faixa concatenada\r\n    --\r\n    -- Exemplos:\r\n    --   1019      -> [10,20)\r\n    --   10F1629   -> [16,30)\r\n    --   10F5559   -> [55,60)\r\n    --   10F6099   -> [60,99]\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n    v_max := NULL;\r\n\r\n    SELECT\r\n        m[1],\r\n        m[2]\r\n    INTO\r\n        v_min,\r\n        v_max\r\n    FROM regexp_matches(\r\n        texto,\r\n        '(?<!\\d)(\\d{2})(\\d{2})(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99\r\n           OR v_max::integer > 99\r\n           OR v_min::integer > v_max::integer\r\n        THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        IF v_max::integer = 99 THEN\r\n            RETURN '[' || v_min || ',99]';\r\n        END IF;\r\n\r\n        IF substring(v_max, 2, 1) IN ('4', '9') THEN\r\n            v_max := (v_max::integer + 1)::text;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',' || v_max || ')';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 7) ACIMA\r\n    --\r\n    -- Exemplos:\r\n    --   60 ACIMA F -> [60,99]\r\n    --   60 ACIMA   -> [60,99]\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_min\r\n    FROM regexp_matches(\r\n        upper(texto),\r\n        '(?<!\\d)(\\d{1,2})\\s+ACIMA(?![A-Z])'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',99]';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 8) OU+\r\n    --\r\n    -- Exemplos:\r\n    --   F70OU+ -> [70,99]\r\n    --   M60OU+ -> [60,99]\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_min\r\n    FROM regexp_matches(\r\n        upper(texto),\r\n        '(?<!\\d)(\\d{1,2})\\s*OU\\s*\\+'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',99]';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 9) Faixa aberta: NN+\r\n    --\r\n    -- Exemplos:\r\n    --   60+\r\n    --   70+\r\n    --   F70+\r\n    --   10K-F60+\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_min\r\n    FROM regexp_matches(\r\n        texto,\r\n        '(?<!\\d)(\\d{1,2})\\s*\\+(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',99]';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- 10) Faixa aberta: +NN\r\n    --\r\n    -- Exemplos:\r\n    --   +60\r\n    --   (M) +60\r\n    -------------------------------------------------------------------\r\n\r\n    v_min := NULL;\r\n\r\n    SELECT m[1]\r\n    INTO v_min\r\n    FROM regexp_matches(\r\n        texto,\r\n        '\\+\\s*(\\d{1,2})(?!\\d)'\r\n    ) AS m\r\n    LIMIT 1;\r\n\r\n    IF v_min IS NOT NULL THEN\r\n\r\n        IF v_min::integer > 99 THEN\r\n            RETURN NULL;\r\n        END IF;\r\n\r\n        RETURN '[' || v_min || ',99]';\r\n\r\n    END IF;\r\n\r\n\r\n    -------------------------------------------------------------------\r\n    -- Nenhuma faixa etária reconhecida\r\n    -------------------------------------------------------------------\r\n\r\n    RETURN NULL;\r\n\r\nEND;\r\n$function$\n",
+  "calls": [
+    "gera_resultados",
+    "nova_gera_resultados"
+  ],
+  "dep": null,
+  "hash": "0ab2edd000a61374a3ff11e28e64f399"
+}

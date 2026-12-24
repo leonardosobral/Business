@@ -1,0 +1,47 @@
+- generic [active] [ref=f6e1]:
+  - banner [ref=f6e2]:
+    - link "ROAD RUNNERS INTELIGÊNCIA SOBRE A CORRIDA" [ref=f6e3] [cursor=pointer]:
+      - /url: /brasilquecorreprovas/2026/
+      - text: ROAD RUNNERS
+      - generic [ref=f6e4]: INTELIGÊNCIA SOBRE A CORRIDA
+    - link "← Hotsite do estudo" [ref=f6e5] [cursor=pointer]:
+      - /url: /brasilquecorreprovas/2026/#imprensa
+  - main [ref=f6e6]:
+    - paragraph [ref=f6e7]: SALA DE IMPRENSA
+    - heading "Os dados por trás da sua próxima história." [level=1] [ref=f6e8]: Os dados por trásda sua próxima história.
+    - paragraph [ref=f6e9]: Sua área de consulta aos estudos Road Runners. Explore os dados de 2025 e confira as fontes para dar contexto à cobertura da corrida no Brasil.
+    - paragraph [ref=f6e11]:
+      - strong [ref=f6e12]: Os dois estudos de 2025 estão disponíveis para consulta.
+      - text: O acervo de 2025 está temporariamente aberto, sem login nem código. Estamos preparando a edição anual de 2026.
+    - generic [ref=f6e13]:
+      - article [ref=f6e14]:
+        - generic [ref=f6e15]:
+          - generic [ref=f6e16]: O BRASIL QUE
+          - strong [ref=f6e17]: CORRE PROVAS.
+          - generic [ref=f6e18]: "2025"
+        - generic [ref=f6e19]:
+          - paragraph [ref=f6e20]: ESTUDO PRINCIPAL
+          - heading "Brasil que Corre Provas" [level=2] [ref=f6e21]
+          - paragraph [ref=f6e22]: Perfil, gerações, distâncias, geografia, calendário e porte das provas. Uma visão ampla do cenário brasileiro.
+          - link "2025 · Ano completo →" [ref=f6e24] [cursor=pointer]:
+            - /url: principal/?ano=2025&fonte=atual
+      - article [ref=f6e25]:
+        - generic [ref=f6e26]:
+          - generic [ref=f6e27]: MARATONAS
+          - strong [ref=f6e28]: 42,195 KM.
+          - generic [ref=f6e29]: "2025"
+        - generic [ref=f6e30]:
+          - paragraph [ref=f6e31]: ESTUDO ESPECIAL
+          - heading "Maratonas do Brasil" [level=2] [ref=f6e32]
+          - paragraph [ref=f6e33]: Todas as provas da seleção, concluintes, perfil e desempenho. Comparativos entre edições e contexto dos 42 km na corrida brasileira.
+          - link "2025 · Ano completo →" [ref=f6e35] [cursor=pointer]:
+            - /url: maratonas/?ano=2025
+    - complementary [ref=f6e36]:
+      - heading "Na hora de publicar" [level=2] [ref=f6e37]
+      - paragraph [ref=f6e38]:
+        - text: Cite
+        - strong [ref=f6e39]: Road Runners — Brasil que Corre Provas
+        - text: ou
+        - strong [ref=f6e40]: Road Runners — Maratonas do Brasil
+        - text: ", incluindo o ano e o período. Conclusões registradas não representam pessoas únicas. Cada quadro traz seu recorte e suas limitações."
+  - contentinfo [ref=f6e41]: Road Runners · Inteligência sobre a corrida · Área de imprensa

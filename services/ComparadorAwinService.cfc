@@ -11,6 +11,27 @@ component output="false" {
     private void function unavailable(string message='Não foi possível consultar a Awin. A última consulta foi preservada.') {
         throw(type='Comparador.Awin',message=message);
     }
+    private void function replaceJson(required string path,required struct value) {
+        var serialized=serializeJSON(value);
+        var temporary=path & '.' & createUUID();
+        try {
+            fileWrite(temporary,serialized,'utf-8');
+            fileSetAccessMode(temporary,'600');
+            // Adobe may append a newline. Reject incomplete JSON before replacing the live file.
+            if(compare(trim(fileRead(temporary,'utf-8')),serialized) NEQ 0)
+                unavailable('A gravação do cache Awin ficou incompleta.');
+            if(!createObject('java','java.io.File').init(temporary).renameTo(createObject('java','java.io.File').init(path)))
+                unavailable('Não foi possível substituir o cache Awin. O arquivo anterior foi preservado.');
+        } finally {
+            if(fileExists(temporary))fileDelete(temporary);
+        }
+    }
+    public void function writePublication(required struct value,boolean feed=false) {
+        var filename=feed?'feed-publication.json':'publication.json';
+        // Newest first. ArrayResize only reserves capacity on Adobe ColdFusion.
+        if(arrayLen(value.history)>100)value.history=arraySlice(value.history,1,100);
+        replaceJson(getDirectoryFromPath(variables.snapshotFile) & filename,value);
+    }
     private struct function config() {
         if(!fileExists(variables.configFile)) unavailable('A conexão Awin ainda não foi configurada no servidor.');
         try {var settings=deserializeJSON(fileRead(variables.configFile,'utf-8'));}
@@ -157,14 +178,7 @@ component output="false" {
                 if(!complete) unavailable('A consulta excedeu o limite de páginas. O histórico anterior foi preservado.');
             }
             var snapshot={publisherId=settings.publisherId,updatedAt=createObject('java','java.time.Instant').now().toString(),actorId=actorId,programmes=programmes,promotions=promotions};
-            var temporary=variables.snapshotFile & '.' & createUUID();
-            try {
-                var serialized=serializeJSON(snapshot);
-                fileWrite(temporary,serialized,'utf-8');fileSetAccessMode(temporary,'600');
-                if(compare(trim(fileRead(temporary,'utf-8')),serialized) NEQ 0) unavailable('A gravação do cache Awin ficou incompleta.');
-                // Same filesystem: readers see the previous complete snapshot or the new one.
-                if(!createObject('java','java.io.File').init(temporary).renameTo(createObject('java','java.io.File').init(variables.snapshotFile))) unavailable();
-            } finally {if(fileExists(temporary)) fileDelete(temporary);}
+            replaceJson(variables.snapshotFile,snapshot);
         }
     }
     public string function generateLink(required struct context,required string advertiserId,required string destination) {

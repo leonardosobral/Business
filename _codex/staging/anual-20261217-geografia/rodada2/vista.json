@@ -1,0 +1,192 @@
+{
+ "vw": " SELECT id_evento,\n    nome_evento,\n    cidade,\n    estado,\n    pais,\n    categorias,\n    coordenadas,\n    data_inicial,\n    data_final,\n    tag,\n    destaque,\n    tipo_corrida,\n    url_inscricao,\n    url_resultado,\n    status_evento,\n    id_tema,\n    id_agrega_evento,\n    ''::text AS id_foco_radical,\n    date_part('week'::text, data_final) AS week,\n    date_part('month'::text, data_final) AS month,\n    date_part('year'::text, data_final) AS year,\n    translate(lower((cidade)::text), ' ''àáâãäéèëêíìïîóòõöôúùüûçÇ%.+!&ªº°'::text, '--aaaaaeeeeiiiiooooouuuucc'::text) AS tag_cidade,\n    ( SELECT json_agg(row_to_json(linha.*)) AS json_agg\n           FROM ( SELECT DISTINCT bd.badge,\n                    bd.valor_badge,\n                    bd.percurso,\n                    tip.badge_tooltip,\n                    tip.ordem\n                   FROM (tb_badges bd\n                     JOIN tb_badges_tipos tip ON (((tip.badge)::text = (bd.badge)::text)))\n                  WHERE ((bd.id_evento = evt.id_evento) AND (tip.ativo = true))\n                  ORDER BY tip.ordem) linha) AS badges,\n    ( SELECT sum(res.concluintes) AS sum\n           FROM tb_resultados_resumo res\n          WHERE (res.id_evento = evt.id_evento)) AS concluintes,\n    ( SELECT json_agg(json_build_object('percurso', pcr.percurso_evento, 'unidade', pcr.unidade_de_medida, 'tipo_corrida', pcr.tipo_corrida, 'mapa', pcr.mapa) ORDER BY pcr.percurso_evento) AS json_agg\n           FROM tb_evento_corridas_percursos pcr\n          WHERE (pcr.id_evento = evt.id_evento)) AS lista_percursos,\n    ( SELECT max(pcr.percurso_evento) AS max\n           FROM tb_evento_corridas_percursos pcr\n          WHERE (pcr.id_evento = evt.id_evento)) AS max_percurso,\n    ( SELECT vw_evento_corridas_cupom.condicoes\n           FROM vw_evento_corridas_cupom\n          WHERE ((((vw_evento_corridas_cupom.id_evento_agrega = evt.id_evento) AND (vw_evento_corridas_cupom.tipo_evento = 1)) OR ((vw_evento_corridas_cupom.id_evento_agrega = evt.id_agrega_evento) AND (vw_evento_corridas_cupom.tipo_evento = 2))) AND (CURRENT_DATE >= vw_evento_corridas_cupom.data_validade_inicio) AND (CURRENT_DATE <= vw_evento_corridas_cupom.data_validade_fim))) AS cupom,\n    ( SELECT json_agg(json_build_object('percurso', pcr.percurso, 'modalidade', pcr.modalidade, 'concluintes', pcr.concluintes) ORDER BY pcr.percurso) AS json_agg\n           FROM tb_resultados_resumo pcr\n          WHERE (pcr.id_evento = evt.id_evento)) AS lista_percursos_resultado,\n    ( SELECT pcr.percurso_evento\n           FROM tb_evento_corridas_percursos pcr\n          WHERE ((pcr.id_evento = evt.id_evento) AND (pcr.percurso_evento = (42)::numeric))\n         LIMIT 1) AS is_maratona\n   FROM tb_evento_corridas evt\n  WHERE (ativo = true);",
+ "owner": [
+  [
+   "tb_resultados_resumo",
+   "runner_dba",
+   null
+  ],
+  [
+   "vw_evento_corridas",
+   "runner_dba",
+   null
+  ]
+ ],
+ "conciliacao": {
+  "rh_conciliacao_transferir_vinculos": [
+   " FOREACH result_table IN ARRAY ARRAY['tb_resultados','tb_resultados_resumo','tb_resultados_resumo_2025'] LOOP"
+  ],
+  "rh_conciliacao_excluir_duplicado": [
+   "        ('tb_resultados_processa','id_evento'),('tb_resultados_resumo_limites','id_evento'),"
+  ],
+  "rh_conciliacao_comparar_resultados": [
+   "  FROM public.tb_resultados_resumo r WHERE id_evento IN(p_a,p_b)",
+   "  FROM public.tb_resultados_resumo_2025 r WHERE id_evento IN(p_a,p_b)",
+   " SELECT array_agg(DISTINCT id_evento) INTO internos FROM public.tb_resultados_resumo_limites WHERE id_evento IN(p_a,p_b);"
+  ],
+  "rh_conciliacao_consolidar_resultados": [
+   " PERFORM id_evento FROM public.tb_resultados_resumo WHERE id_evento IN(p_principal,p_secundario) ORDER BY id_evento FOR UPDATE;",
+   " PERFORM id_evento FROM public.tb_resultados_resumo_2025 WHERE id_evento IN(p_principal,p_secundario) ORDER BY id_evento FOR UPDATE;",
+   " DELETE FROM public.tb_resultados_resumo_2025 WHERE id_evento=p_secundario;",
+   " DELETE FROM public.tb_resultados_resumo WHERE id_evento=p_secundario;"
+  ]
+ },
+ "t": [
+  [
+   "id_evento",
+   "integer"
+  ],
+  [
+   "nome_evento",
+   "character varying"
+  ],
+  [
+   "cidade",
+   "character varying"
+  ],
+  [
+   "estado",
+   "character varying(2)"
+  ],
+  [
+   "pais",
+   "character varying(2)"
+  ],
+  [
+   "categorias",
+   "character varying"
+  ],
+  [
+   "coordenadas",
+   "character varying"
+  ],
+  [
+   "data_inicial",
+   "date"
+  ],
+  [
+   "data_final",
+   "date"
+  ],
+  [
+   "tag",
+   "character varying(256)"
+  ],
+  [
+   "destaque",
+   "character varying"
+  ],
+  [
+   "tipo_corrida",
+   "character varying"
+  ],
+  [
+   "url_inscricao",
+   "character varying"
+  ],
+  [
+   "url_resultado",
+   "character varying"
+  ],
+  [
+   "status_evento",
+   "character varying"
+  ],
+  [
+   "id_tema",
+   "integer"
+  ],
+  [
+   "id_agrega_evento",
+   "integer"
+  ],
+  [
+   "id_foco_radical",
+   "text"
+  ],
+  [
+   "week",
+   "double precision"
+  ],
+  [
+   "month",
+   "double precision"
+  ],
+  [
+   "year",
+   "double precision"
+  ],
+  [
+   "tag_cidade",
+   "text"
+  ],
+  [
+   "badges",
+   "json"
+  ],
+  [
+   "concluintes",
+   "bigint"
+  ],
+  [
+   "lista_percursos",
+   "json"
+  ],
+  [
+   "max_percurso",
+   "numeric"
+  ],
+  [
+   "cupom",
+   "character varying(256)"
+  ],
+  [
+   "lista_percursos_resultado",
+   "json"
+  ],
+  [
+   "is_maratona",
+   "numeric"
+  ]
+ ],
+ "foreignkeys": [
+  "FOREIGN KEY (id_evento) REFERENCES tb_evento_corridas(id_evento) ON UPDATE CASCADE ON DELETE CASCADE"
+ ],
+ "atual": [
+  15,
+  "4e08f7c98d5aac695301ec8e89b81ac4"
+ ],
+ "ativos": 240,
+ "steps": [
+  [
+   560,
+   418,
+   true,
+   1
+  ],
+  [
+   571,
+   548,
+   true,
+   4
+  ],
+  [
+   572,
+   470,
+   true,
+   7
+  ],
+  [
+   576,
+   548,
+   true,
+   0
+  ],
+  [
+   580,
+   549,
+   true,
+   4
+  ]
+ ]
+}

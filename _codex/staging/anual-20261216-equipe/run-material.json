@@ -1,0 +1,271 @@
+{
+  "id": "361",
+  "frozen": 1,
+  "cell": "464",
+  "rows": [
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 129,
+      "cadastradas": 212,
+      "coletadas": 129,
+      "mes": 1,
+      "femininas": 68737,
+      "ultima_prova": "2025-01-26",
+      "participacoes": 138128
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 194,
+      "cadastradas": 318,
+      "coletadas": 194,
+      "mes": 2,
+      "femininas": 105789,
+      "ultima_prova": "2025-02-28",
+      "participacoes": 204351
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 344,
+      "cadastradas": 547,
+      "coletadas": 345,
+      "mes": 3,
+      "femininas": 224509,
+      "ultima_prova": "2025-03-30",
+      "participacoes": 391410
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 308,
+      "cadastradas": 490,
+      "coletadas": 308,
+      "mes": 4,
+      "femininas": 188030,
+      "ultima_prova": "2025-04-27",
+      "participacoes": 370389
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 428,
+      "cadastradas": 766,
+      "coletadas": 428,
+      "mes": 5,
+      "femininas": 225481,
+      "ultima_prova": "2025-05-31",
+      "participacoes": 432411
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 403,
+      "cadastradas": 800,
+      "coletadas": 403,
+      "mes": 6,
+      "femininas": 266462,
+      "ultima_prova": "2025-06-29",
+      "participacoes": 516883
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 381,
+      "cadastradas": 679,
+      "coletadas": 381,
+      "mes": 7,
+      "femininas": 218244,
+      "ultima_prova": "2025-07-27",
+      "participacoes": 420441
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 499,
+      "cadastradas": 901,
+      "coletadas": 499,
+      "mes": 8,
+      "femininas": 273879,
+      "ultima_prova": "2025-08-31",
+      "participacoes": 516836
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 570,
+      "cadastradas": 1185,
+      "coletadas": 571,
+      "mes": 9,
+      "femininas": 301533,
+      "ultima_prova": "2025-09-29",
+      "participacoes": 580260
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 692,
+      "cadastradas": 1347,
+      "coletadas": 692,
+      "mes": 10,
+      "femininas": 326176,
+      "ultima_prova": "2025-10-31",
+      "participacoes": 594164
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 770,
+      "cadastradas": 1367,
+      "coletadas": 770,
+      "mes": 11,
+      "femininas": 390310,
+      "ultima_prova": "2025-11-30",
+      "participacoes": 722366
+    },
+    {
+      "ano": 2025,
+      "corte": "2025-12-16",
+      "com_conclusoes": 327,
+      "cadastradas": 579,
+      "coletadas": 327,
+      "mes": 12,
+      "femininas": 168969,
+      "ultima_prova": "2025-12-16",
+      "participacoes": 326121
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 215,
+      "cadastradas": 333,
+      "coletadas": 215,
+      "mes": 1,
+      "femininas": 100224,
+      "ultima_prova": "2026-01-31",
+      "participacoes": 191418
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 224,
+      "cadastradas": 376,
+      "coletadas": 224,
+      "mes": 2,
+      "femininas": 102034,
+      "ultima_prova": "2026-02-28",
+      "participacoes": 187378
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 610,
+      "cadastradas": 902,
+      "coletadas": 610,
+      "mes": 3,
+      "femininas": 347915,
+      "ultima_prova": "2026-03-29",
+      "participacoes": 614927
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 518,
+      "cadastradas": 757,
+      "coletadas": 519,
+      "mes": 4,
+      "femininas": 264803,
+      "ultima_prova": "2026-04-30",
+      "participacoes": 502106
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 827,
+      "cadastradas": 1257,
+      "coletadas": 829,
+      "mes": 5,
+      "femininas": 417623,
+      "ultima_prova": "2026-05-31",
+      "participacoes": 790818
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 555,
+      "cadastradas": 822,
+      "coletadas": 557,
+      "mes": 6,
+      "femininas": 308830,
+      "ultima_prova": "2026-06-30",
+      "participacoes": 582368
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 636,
+      "cadastradas": 919,
+      "coletadas": 638,
+      "mes": 7,
+      "femininas": 302876,
+      "ultima_prova": "2026-07-31",
+      "participacoes": 555538
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 912,
+      "cadastradas": 1376,
+      "coletadas": 915,
+      "mes": 8,
+      "femininas": 443745,
+      "ultima_prova": "2026-08-31",
+      "participacoes": 812377
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 992,
+      "cadastradas": 1508,
+      "coletadas": 1001,
+      "mes": 9,
+      "femininas": 422578,
+      "ultima_prova": "2026-09-30",
+      "participacoes": 789692
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 715,
+      "cadastradas": 1294,
+      "coletadas": 721,
+      "mes": 10,
+      "femininas": 290796,
+      "ultima_prova": "2026-10-31",
+      "participacoes": 502880
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 1255,
+      "cadastradas": 2100,
+      "coletadas": 1270,
+      "mes": 11,
+      "femininas": 534877,
+      "ultima_prova": "2026-11-29",
+      "participacoes": 969763
+    },
+    {
+      "ano": 2026,
+      "corte": "2026-12-16",
+      "com_conclusoes": 522,
+      "cadastradas": 902,
+      "coletadas": 530,
+      "mes": 12,
+      "femininas": 204115,
+      "ultima_prova": "2026-12-13",
+      "participacoes": 377698
+    }
+  ]
+}

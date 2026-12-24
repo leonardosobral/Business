@@ -1,0 +1,1744 @@
+{
+  "err": "",
+  "ms": 14668,
+  "trunc": 0,
+  "hash": "9245d08dee3421e9e4c475e6aaf9e49891fe83c566a0be092cf3bf971b4b74aa",
+  "date": "2026-12-16 20:58:03.114895-03",
+  "status": "ok",
+  "data": [
+    {
+      "payload": {
+        "status": "parcial_2026_concluintes_com_tempo_positivo",
+        "coletado_em": "2026-12-16T20:58:03.117348-03:00",
+        "recortes": [
+          {
+            "total": 296842,
+            "distancia": "10k",
+            "percentual": 67.9077,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 69384,
+            "distancia": "10k",
+            "percentual": 15.8728,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 41676,
+            "distancia": "10k",
+            "percentual": 9.5341,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 19421,
+            "distancia": "10k",
+            "percentual": 4.4429,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 4800,
+            "distancia": "10k",
+            "percentual": 1.0981,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 1666,
+            "distancia": "10k",
+            "percentual": 0.3811,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 1807,
+            "distancia": "10k",
+            "percentual": 0.4134,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 1530,
+            "distancia": "10k",
+            "percentual": 0.35,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 437126,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 518284,
+            "distancia": "10k",
+            "percentual": 51.3275,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 171932,
+            "distancia": "10k",
+            "percentual": 17.0271,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 140547,
+            "distancia": "10k",
+            "percentual": 13.9189,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 96982,
+            "distancia": "10k",
+            "percentual": 9.6045,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 35661,
+            "distancia": "10k",
+            "percentual": 3.5316,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 16598,
+            "distancia": "10k",
+            "percentual": 1.6438,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 22528,
+            "distancia": "10k",
+            "percentual": 2.231,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 7226,
+            "distancia": "10k",
+            "percentual": 0.7156,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 1009758,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 221423,
+            "distancia": "10k",
+            "percentual": 38.6706,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 102538,
+            "distancia": "10k",
+            "percentual": 17.9078,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 98864,
+            "distancia": "10k",
+            "percentual": 17.2662,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 77557,
+            "distancia": "10k",
+            "percentual": 13.545,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 30861,
+            "distancia": "10k",
+            "percentual": 5.3897,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 14930,
+            "distancia": "10k",
+            "percentual": 2.6075,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 20721,
+            "distancia": "10k",
+            "percentual": 3.6188,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 5694,
+            "distancia": "10k",
+            "percentual": 0.9944,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 572588,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 19,
+            "distancia": "10k",
+            "percentual": 43.1818,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 10,
+            "distancia": "10k",
+            "percentual": 22.7273,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 7,
+            "distancia": "10k",
+            "percentual": 15.9091,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 4,
+            "distancia": "10k",
+            "percentual": 9.0909,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 2,
+            "distancia": "10k",
+            "percentual": 4.5455,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 2,
+            "distancia": "10k",
+            "percentual": 4.5455,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 114341,
+            "distancia": "21k",
+            "percentual": 73.4603,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 25243,
+            "distancia": "21k",
+            "percentual": 16.2178,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 6867,
+            "distancia": "21k",
+            "percentual": 4.4118,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 4520,
+            "distancia": "21k",
+            "percentual": 2.904,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 3604,
+            "distancia": "21k",
+            "percentual": 2.3155,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 613,
+            "distancia": "21k",
+            "percentual": 0.3938,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 243,
+            "distancia": "21k",
+            "percentual": 0.1561,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 219,
+            "distancia": "21k",
+            "percentual": 0.1407,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 155650,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 232066,
+            "distancia": "21k",
+            "percentual": 56.3205,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 78240,
+            "distancia": "21k",
+            "percentual": 18.9882,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 29889,
+            "distancia": "21k",
+            "percentual": 7.2538,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 24714,
+            "distancia": "21k",
+            "percentual": 5.9979,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 30247,
+            "distancia": "21k",
+            "percentual": 7.3407,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 8502,
+            "distancia": "21k",
+            "percentual": 2.0634,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 4609,
+            "distancia": "21k",
+            "percentual": 1.1186,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 3778,
+            "distancia": "21k",
+            "percentual": 0.9169,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 412045,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 117642,
+            "distancia": "21k",
+            "percentual": 45.9071,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 52974,
+            "distancia": "21k",
+            "percentual": 20.6719,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 23011,
+            "distancia": "21k",
+            "percentual": 8.9795,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 20186,
+            "distancia": "21k",
+            "percentual": 7.8771,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 26635,
+            "distancia": "21k",
+            "percentual": 10.3937,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 7888,
+            "distancia": "21k",
+            "percentual": 3.0781,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 4366,
+            "distancia": "21k",
+            "percentual": 1.7037,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 3559,
+            "distancia": "21k",
+            "percentual": 1.3888,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 256261,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 83,
+            "distancia": "21k",
+            "percentual": 61.9403,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 23,
+            "distancia": "21k",
+            "percentual": 17.1642,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 11,
+            "distancia": "21k",
+            "percentual": 8.209,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 8,
+            "distancia": "21k",
+            "percentual": 5.9701,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 8,
+            "distancia": "21k",
+            "percentual": 5.9701,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 1,
+            "distancia": "21k",
+            "percentual": 0.7463,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 13937,
+            "distancia": "42k",
+            "percentual": 73.9913,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 2430,
+            "distancia": "42k",
+            "percentual": 12.9008,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 1352,
+            "distancia": "42k",
+            "percentual": 7.1777,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 704,
+            "distancia": "42k",
+            "percentual": 3.7375,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 208,
+            "distancia": "42k",
+            "percentual": 1.1043,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 66,
+            "distancia": "42k",
+            "percentual": 0.3504,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 37,
+            "distancia": "42k",
+            "percentual": 0.1964,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 102,
+            "distancia": "42k",
+            "percentual": 0.5415,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 18836,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 47187,
+            "distancia": "42k",
+            "percentual": 58.6546,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 11833,
+            "distancia": "42k",
+            "percentual": 14.7087,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 8411,
+            "distancia": "42k",
+            "percentual": 10.4551,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 6300,
+            "distancia": "42k",
+            "percentual": 7.831,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 3276,
+            "distancia": "42k",
+            "percentual": 4.0721,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 2207,
+            "distancia": "42k",
+            "percentual": 2.7434,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 575,
+            "distancia": "42k",
+            "percentual": 0.7147,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 660,
+            "distancia": "42k",
+            "percentual": 0.8204,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 80449,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 33249,
+            "distancia": "42k",
+            "percentual": 54.0256,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 9402,
+            "distancia": "42k",
+            "percentual": 15.2771,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 7058,
+            "distancia": "42k",
+            "percentual": 11.4684,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 5590,
+            "distancia": "42k",
+            "percentual": 9.0831,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 3062,
+            "distancia": "42k",
+            "percentual": 4.9754,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 2132,
+            "distancia": "42k",
+            "percentual": 3.4642,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 535,
+            "distancia": "42k",
+            "percentual": 0.8693,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 515,
+            "distancia": "42k",
+            "percentual": 0.8368,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 61543,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 1,
+            "distancia": "42k",
+            "percentual": 1.4286,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 1,
+            "distancia": "42k",
+            "percentual": 1.4286,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 1,
+            "distancia": "42k",
+            "percentual": 1.4286,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 6,
+            "distancia": "42k",
+            "percentual": 8.5714,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 6,
+            "distancia": "42k",
+            "percentual": 8.5714,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 9,
+            "distancia": "42k",
+            "percentual": 12.8571,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 3,
+            "distancia": "42k",
+            "percentual": 4.2857,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 43,
+            "distancia": "42k",
+            "percentual": 61.4286,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 1912551,
+            "distancia": "5k",
+            "percentual": 84.5451,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 197202,
+            "distancia": "5k",
+            "percentual": 8.7174,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 78128,
+            "distancia": "5k",
+            "percentual": 3.4537,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 57054,
+            "distancia": "5k",
+            "percentual": 2.5221,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 12505,
+            "distancia": "5k",
+            "percentual": 0.5528,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 3896,
+            "distancia": "5k",
+            "percentual": 0.1722,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 272,
+            "distancia": "5k",
+            "percentual": 0.012,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 558,
+            "distancia": "5k",
+            "percentual": 0.0247,
+            "indicador": "cna",
+            "segmento": "F",
+            "denominador": 2262166,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 2744285,
+            "distancia": "5k",
+            "percentual": 71.8742,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 421244,
+            "distancia": "5k",
+            "percentual": 11.0326,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 221580,
+            "distancia": "5k",
+            "percentual": 5.8033,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 240055,
+            "distancia": "5k",
+            "percentual": 6.2872,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 103449,
+            "distancia": "5k",
+            "percentual": 2.7094,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 75869,
+            "distancia": "5k",
+            "percentual": 1.987,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 9960,
+            "distancia": "5k",
+            "percentual": 0.2609,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 1737,
+            "distancia": "5k",
+            "percentual": 0.0455,
+            "indicador": "cna",
+            "segmento": "geral",
+            "denominador": 3818179,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 831265,
+            "distancia": "5k",
+            "percentual": 53.4501,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 223995,
+            "distancia": "5k",
+            "percentual": 14.4028,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 143419,
+            "distancia": "5k",
+            "percentual": 9.2218,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 182912,
+            "distancia": "5k",
+            "percentual": 11.7612,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 90866,
+            "distancia": "5k",
+            "percentual": 5.8427,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 71899,
+            "distancia": "5k",
+            "percentual": 4.6231,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 9688,
+            "distancia": "5k",
+            "percentual": 0.6229,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 7
+          },
+          {
+            "total": 1173,
+            "distancia": "5k",
+            "percentual": 0.0754,
+            "indicador": "cna",
+            "segmento": "M",
+            "denominador": 1555217,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 469,
+            "distancia": "5k",
+            "percentual": 58.9196,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 47,
+            "distancia": "5k",
+            "percentual": 5.9045,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 33,
+            "distancia": "5k",
+            "percentual": 4.1457,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 89,
+            "distancia": "5k",
+            "percentual": 11.1809,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 78,
+            "distancia": "5k",
+            "percentual": 9.799,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 74,
+            "distancia": "5k",
+            "percentual": 9.2965,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 6
+          },
+          {
+            "total": 6,
+            "distancia": "5k",
+            "percentual": 0.7538,
+            "indicador": "cna",
+            "segmento": "X",
+            "denominador": 796,
+            "faixa_ordem": 8
+          },
+          {
+            "total": 3388,
+            "distancia": "10k",
+            "percentual": 0.7749,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 437220,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 26052,
+            "distancia": "10k",
+            "percentual": 5.9586,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 437220,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 111517,
+            "distancia": "10k",
+            "percentual": 25.5059,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 437220,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 296263,
+            "distancia": "10k",
+            "percentual": 67.7606,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 437220,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 30014,
+            "distancia": "10k",
+            "percentual": 2.9696,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 1010705,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 150194,
+            "distancia": "10k",
+            "percentual": 14.8603,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 1010705,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 313483,
+            "distancia": "10k",
+            "percentual": 31.0163,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 1010705,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 517014,
+            "distancia": "10k",
+            "percentual": 51.1538,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 1010705,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 26624,
+            "distancia": "10k",
+            "percentual": 4.6428,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 573441,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 124136,
+            "distancia": "10k",
+            "percentual": 21.6476,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 573441,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 201949,
+            "distancia": "10k",
+            "percentual": 35.217,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 573441,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 220732,
+            "distancia": "10k",
+            "percentual": 38.4925,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 573441,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 2,
+            "distancia": "10k",
+            "percentual": 4.5455,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 6,
+            "distancia": "10k",
+            "percentual": 13.6364,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 17,
+            "distancia": "10k",
+            "percentual": 38.6364,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 19,
+            "distancia": "10k",
+            "percentual": 43.1818,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 44,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 1082,
+            "distancia": "21k",
+            "percentual": 0.6986,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 154881,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 40394,
+            "distancia": "21k",
+            "percentual": 26.0807,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 154881,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 81020,
+            "distancia": "21k",
+            "percentual": 52.3111,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 154881,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 32385,
+            "distancia": "21k",
+            "percentual": 20.9096,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 154881,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 17003,
+            "distancia": "21k",
+            "percentual": 4.146,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 410105,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 163686,
+            "distancia": "21k",
+            "percentual": 39.9132,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 410105,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 171165,
+            "distancia": "21k",
+            "percentual": 41.7369,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 410105,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 58251,
+            "distancia": "21k",
+            "percentual": 14.2039,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 410105,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 15920,
+            "distancia": "21k",
+            "percentual": 6.2409,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 255090,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 123242,
+            "distancia": "21k",
+            "percentual": 48.3131,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 255090,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 90075,
+            "distancia": "21k",
+            "percentual": 35.3111,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 255090,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 25853,
+            "distancia": "21k",
+            "percentual": 10.1349,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 255090,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 1,
+            "distancia": "21k",
+            "percentual": 0.7463,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 50,
+            "distancia": "21k",
+            "percentual": 37.3134,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 70,
+            "distancia": "21k",
+            "percentual": 52.2388,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 13,
+            "distancia": "21k",
+            "percentual": 9.7015,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 134,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 206,
+            "distancia": "42k",
+            "percentual": 1.1036,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 18666,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 918,
+            "distancia": "42k",
+            "percentual": 4.918,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 18666,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 3794,
+            "distancia": "42k",
+            "percentual": 20.3257,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 18666,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 5197,
+            "distancia": "42k",
+            "percentual": 27.8421,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 18666,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 8551,
+            "distancia": "42k",
+            "percentual": 45.8106,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 18666,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 3469,
+            "distancia": "42k",
+            "percentual": 4.3524,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 79704,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 9592,
+            "distancia": "42k",
+            "percentual": 12.0345,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 79704,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 20258,
+            "distancia": "42k",
+            "percentual": 25.4165,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 79704,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 19410,
+            "distancia": "42k",
+            "percentual": 24.3526,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 79704,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 26975,
+            "distancia": "42k",
+            "percentual": 33.844,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 79704,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 3208,
+            "distancia": "42k",
+            "percentual": 5.2618,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 60968,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 8662,
+            "distancia": "42k",
+            "percentual": 14.2075,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 60968,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 16462,
+            "distancia": "42k",
+            "percentual": 27.001,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 60968,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 14212,
+            "distancia": "42k",
+            "percentual": 23.3106,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 60968,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 18424,
+            "distancia": "42k",
+            "percentual": 30.2191,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 60968,
+            "faixa_ordem": 5
+          },
+          {
+            "total": 55,
+            "distancia": "42k",
+            "percentual": 78.5714,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 12,
+            "distancia": "42k",
+            "percentual": 17.1429,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 2,
+            "distancia": "42k",
+            "percentual": 2.8571,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 1,
+            "distancia": "42k",
+            "percentual": 1.4286,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 70,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 4817,
+            "distancia": "5k",
+            "percentual": 0.2119,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 2273765,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 70090,
+            "distancia": "5k",
+            "percentual": 3.0826,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 2273765,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 277368,
+            "distancia": "5k",
+            "percentual": 12.1986,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 2273765,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 1921490,
+            "distancia": "5k",
+            "percentual": 84.507,
+            "indicador": "performance",
+            "segmento": "F",
+            "denominador": 2273765,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 88599,
+            "distancia": "5k",
+            "percentual": 2.3077,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 3839199,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 346452,
+            "distancia": "5k",
+            "percentual": 9.0241,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 3839199,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 646999,
+            "distancia": "5k",
+            "percentual": 16.8524,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 3839199,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 2757149,
+            "distancia": "5k",
+            "percentual": 71.8157,
+            "indicador": "performance",
+            "segmento": "geral",
+            "denominador": 3839199,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 83699,
+            "distancia": "5k",
+            "percentual": 5.3501,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 1564442,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 276159,
+            "distancia": "5k",
+            "percentual": 17.6522,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 1564442,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 369500,
+            "distancia": "5k",
+            "percentual": 23.6186,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 1564442,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 835084,
+            "distancia": "5k",
+            "percentual": 53.379,
+            "indicador": "performance",
+            "segmento": "M",
+            "denominador": 1564442,
+            "faixa_ordem": 4
+          },
+          {
+            "total": 83,
+            "distancia": "5k",
+            "percentual": 8.3669,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 992,
+            "faixa_ordem": 1
+          },
+          {
+            "total": 203,
+            "distancia": "5k",
+            "percentual": 20.4637,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 992,
+            "faixa_ordem": 2
+          },
+          {
+            "total": 131,
+            "distancia": "5k",
+            "percentual": 13.2056,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 992,
+            "faixa_ordem": 3
+          },
+          {
+            "total": 575,
+            "distancia": "5k",
+            "percentual": 57.9637,
+            "indicador": "performance",
+            "segmento": "X",
+            "denominador": 992,
+            "faixa_ordem": 4
+          }
+        ],
+        "cna_faixas": [
+          "Branca",
+          "Laranja",
+          "Amarela",
+          "Azul",
+          "Vermelha",
+          "Marrom",
+          "Preta",
+          "Mestre"
+        ],
+        "read_only": "on"
+      }
+    }
+  ],
+  "version": 1,
+  "id": "418",
+  "cell": "489",
+  "key": 351,
+  "rows": 1
+}

@@ -1,0 +1,45 @@
+/* Etapa 10 · usar o mesmo painel e as mesmas tabelas das fichas de Geografia. */
+.mk-geo [data-mk-panel],.mk-geo [data-mk-panel] :is(div,figure,label) {min-width:0}
+.mk-geo [data-mk-panel] {width:100%}
+.mk-geo .tt-punch {font-size:clamp(52px,6.4vw,104px);letter-spacing:-.01em}
+.mk-geo .mk-bar {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:6px 14px;font:700 15px/1.4 var(--body);margin-top:16px}
+.mk-bar strong {font:800 clamp(23px,2vw,33px)/1 var(--display)}
+.mk-bar i,.mk-bar small {grid-column:1/-1}
+.mk-bar i {height:9px;background:#292929}
+.mk-bar u {display:block;height:100%;background:var(--yellow);min-width:1px}
+.mk-bar u[style="width:0%"] {min-width:0}
+.mk-bar .loss {background:var(--salmon)}
+.mk-geo small {display:block;color:var(--muted);font:600 14px/1.45 var(--body)}
+.mk-geo .mk-territories {margin:26px 0 38px}
+.mk-geo .mk-grid {margin-top:0}
+.mk-geo .mk-grid table {table-layout:fixed}
+.mk-geo .mk-grid :is(th,td) {text-align:center;white-space:normal;padding:10px 4px;min-width:0}
+.mk-geo .mk-grid th:first-child {text-align:left;position:static;width:28%}
+.mk-geo .page-content .mk-grid button {font:800 clamp(27px,2.4vw,40px)/1 var(--display);padding:10px 2px;width:100%;border-radius:3px}
+.mk-geo .mk-results {margin-top:20px}
+.mk-geo .mk-row {display:grid;align-items:center;grid-template-columns:2fr .9fr 1.4fr .8fr 1fr;gap:16px;padding:20px 0;border-top:1px solid var(--line);line-height:1.45}
+.mk-geo .mk-row a {display:inline-block;font-size:19px;font-weight:750;padding:3px 0 8px}
+.mk-geo .mk-row b {font-size:16px}
+.mk-geo .mk-row div {overflow-wrap:anywhere}
+.mk-geo .tt-actions button {white-space:normal}
+.mk-geo .tt-actions b {color:var(--yellow)}
+.mk-geo .tt-toolbar label {max-width:100%}
+.mk-geo .tt-months i {min-height:0}
+.mk-geo .tt-scroll:focus-visible,.mk-geo :is(button,a,input,select):focus-visible {outline:2px solid var(--yellow);outline-offset:2px}
+@media(max-width:1100px){
+  .mk-geo .mk-row {grid-template-columns:1fr 1.35fr 1fr 1fr}
+  .mk-geo .mk-row>div:first-child {grid-column:1/-1}
+}
+@media(max-width:680px){
+  .mk-geo .mk-row {grid-template-columns:1fr 1.2fr;gap:12px}
+  .mk-geo .mk-row b,.mk-geo .mk-bar {font-size:14px}
+  .mk-geo .mk-row small {font-size:13px}
+  .mk-geo .tt-toolbar label {width:100%}
+  .mk-geo .mk-grid :is(th,td) {font-size:12px;padding:8px 2px;overflow-wrap:anywhere}
+  .mk-geo .tt-actions {gap:10px}
+  .mk-geo .tt-actions button {padding:10px}
+  .mk-geo .tt-query {row-gap:18px}
+}
+@media print{
+  .mk-geo .mk-row,.mk-geo table {break-inside:avoid}
+}

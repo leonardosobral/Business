@@ -1,0 +1,132 @@
+{
+  "p": 2,
+  "aud": [
+    [
+      33084,
+      "temp",
+      "PENDENTE",
+      0,
+      0,
+      "AUDITAR",
+      false,
+      false,
+      70
+    ]
+  ],
+  "aut": 1,
+  "vinc": 0,
+  "res": [
+    [
+      33084,
+      "rua",
+      1559
+    ],
+    [
+      33084,
+      "rua",
+      1559
+    ],
+    [
+      33084,
+      "rua",
+      1559
+    ]
+  ],
+  "desvinc": 3,
+  "v": [
+    [
+      33084,
+      false,
+      false,
+      true,
+      "https://cloudngui.z15.web.core.windows.net/?idCorrida=CONSCIENCIA",
+      true,
+      "SP",
+      "2025-11-20"
+    ],
+    [
+      37644,
+      true,
+      true,
+      false,
+      null,
+      true,
+      "BA",
+      "2026-02-08"
+    ]
+  ],
+  "ag": 1559,
+  "hashes": {
+    "tb_resultados_temp": [
+      1559,
+      "9a685762efbfc11e22fe7518993480f40bb3d8b1ef0e952f814037777857dcc7",
+      "ec27dc1e585df80d96ec11ad7064906219fbf128f1d7c9c23b9cad6bbf46f179",
+      1559
+    ],
+    "tb_resultados_processa": [
+      1,
+      "4fb54db2da0149ed2742f08865373abbdabb1c47ce0688b90f2a1c51a7e1c42c",
+      "7794dd49b31f27c579c8378bbec58b9a501398f8da9a296d9accaa423cf33487",
+      1
+    ],
+    "tb_resultados_resumo_2025": [
+      11,
+      "0cce1321859c856c7f626315389fbbccdc66b2dbfc7742021916e058f33c00b4",
+      "345d9f483e52e4d28b87f61ac28ed6464c5ce2215a52314ce4982ab1a48a4628",
+      11
+    ],
+    "tb_resultados": [
+      1559,
+      "664dc0f6ad55ebdc0d25d5b6af98fe78c2020814d8cfe094e48c8636f3cbc236",
+      "ff73ae5e7791f7239c298c556bf5f916220c019f6b6210f49f1790b9621cab6b",
+      1559
+    ],
+    "tb_evento_corridas": [
+      2,
+      "9d8a2c2168fdfc9abea1f7bfab2625ada7c866b4804c6087d0c96bdf6daba877",
+      "6a45dfe00c979a280703dd1a85bc035f5a665d383e6e459e89addce304e8c70c",
+      1
+    ],
+    "tb_evento_corridas_percursos": [
+      2,
+      "72a106eeeb6ad031cf75bad81e8d43892fbc6042c0d16efd3186a8b5ed739493",
+      "72a106eeeb6ad031cf75bad81e8d43892fbc6042c0d16efd3186a8b5ed739493",
+      2
+    ],
+    "tb_resultados_resumo": [
+      4,
+      "833ca4e04ad7fcc83d8383721dcf24f8bb40335dde0484dfd32d49feb4a20506",
+      "167b84c953022c23e821c204bf76f6f27558e8a3e55b1eb39f9a49026de592aa",
+      4
+    ],
+    "tb_evento_corridas_audits": [
+      1,
+      "f4f2a24c89fdfbac0cc26592a4462dd9c49788a7ab50217e93b725f89561b5cf",
+      "98eaa423564c7c6eab471f0f294bdfee80d28a8190c6c53d067c9ef7b9d9463f",
+      1
+    ]
+  },
+  "n": [
+    [
+      5,
+      572,
+      "F"
+    ],
+    [
+      5,
+      381,
+      "M"
+    ],
+    [
+      10,
+      245,
+      "F"
+    ],
+    [
+      10,
+      361,
+      "M"
+    ]
+  ],
+  "crm": 0
+}

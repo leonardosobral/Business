@@ -1,0 +1,70 @@
+{
+ "err": "",
+ "ms": 3347,
+ "trunc": 0,
+ "hash": "446ed1e5a50f90c00bc57308ba2fbfd2607e8e5c4f2d58ef3224858d31dc8db0",
+ "date": "2026-12-17 08:10:17.599908-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "regra": "Calendário anual BR/rua ativo; ranking nulo ou diferente de false; data_final em 2026, somente até 16/12. Uma prova = id_evento. Campo valor_inscricao, descrito como menor valor positivo publicado; pode refletir lotes, kits, distâncias ou descontos restritos. Não equivale ao preço geral ou ao gasto efetivo; taxas adicionais não somadas. Média e mediana não ponderadas, valores acima de R$ 0,01; simbólicos, zeros, negativos e ausentes fora da amostra paga. Não identifica automaticamente PCD ou gratuidade. Cadastro não certifica realização; amostra não representa o mercado. Corte anual de preços não altera o corte de resultados até 16/12.",
+    "ano": 2026,
+    "faixas": [
+     {
+      "contagem": 1224,
+      "percentual": "37.5114924915721728",
+      "ordem": 1,
+      "rotulo": "Até R$ 50"
+     },
+     {
+      "contagem": 1533,
+      "percentual": "46.9813055470425988",
+      "ordem": 2,
+      "rotulo": "Acima de R$ 50 até R$ 100"
+     },
+     {
+      "contagem": 349,
+      "percentual": "10.6956788231688630",
+      "ordem": 3,
+      "rotulo": "Acima de R$ 100 até R$ 150"
+     },
+     {
+      "contagem": 97,
+      "percentual": "2.9727244866687098",
+      "ordem": 4,
+      "rotulo": "Acima de R$ 150 até R$ 200"
+     },
+     {
+      "contagem": 60,
+      "percentual": "1.8387986515476555",
+      "ordem": 5,
+      "rotulo": "Acima de R$ 200"
+     }
+    ],
+    "resumo": {
+     "ausencia": "73.0327801172487821",
+     "mediana": "60.0000000000000000",
+     "ausentes": 8845,
+     "informadas": 3266,
+     "zeradas": 0,
+     "negativas": 0,
+     "analisadas": 3263,
+     "calendario": 12111,
+     "divergencias_json": 362,
+     "media": "74.0079129635304934",
+     "cobertura": "26.9672198827512179",
+     "simbolicas": 3
+    },
+    "inicio": "2026-01-01",
+    "coletado_em": "2026-12-17T08:10:17.601531-03:00",
+    "fim": "2026-12-16"
+   }
+  }
+ ],
+ "version": 1,
+ "id": "526",
+ "cell": "541",
+ "key": 366,
+ "rows": 1
+}

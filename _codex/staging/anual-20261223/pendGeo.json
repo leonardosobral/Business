@@ -1,0 +1,20 @@
+[
+ {
+  "ano": "2025",
+  "motivo": "Cidade/UF sem correspondência",
+  "part": 87,
+  "n": 1
+ },
+ {
+  "ano": "2025",
+  "motivo": "Código diverge da cidade/UF",
+  "part": 25603,
+  "n": 23
+ },
+ {
+  "ano": "2026",
+  "motivo": "Cidade/UF sem correspondência",
+  "part": 864,
+  "n": 5
+ }
+]

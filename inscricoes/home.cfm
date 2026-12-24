@@ -60,8 +60,15 @@
 <cfif NOT len(VARIABLES.inscricoesAccount)>
     <cfset VARIABLES.inscricoesAccount = VARIABLES.cuponsEffectiveIsAdmin ? "Todas as contas" : "Minha conta"/>
 </cfif>
+<cfset VARIABLES.inscricoesShowWebhook = VARIABLES.inscricoesFloripa2027Allowed ?: false/>
+<cfif VARIABLES.inscricoesShowWebhook>
+    <cfset VARIABLES.inscricoesLabels["88278"] = "88278 · Maratona Internacional de Floripa 2027"/>
+</cfif>
 <link rel="stylesheet" href="/assets/css/runpro-stripes.css?v=20261206-1"/>
 <link rel="stylesheet" href="/inscricoes/runpro-inscricoes.css?v=20261206-1"/>
+<cfif VARIABLES.inscricoesShowWebhook>
+    <link rel="stylesheet" href="/inscricoes/webhook.css?v=20261219-1"/>
+</cfif>
 <script src="/inscricoes/runpro-inscricoes.js?v=20261206-1" defer></script>
 
 <section class="rp-insc" aria-labelledby="insc-title">
@@ -87,22 +94,26 @@
     <small id="insc-filter-help" hidden>Ao trocar de prova, a página será atualizada.</small>
   </form>
 
+  <cfif VARIABLES.inscricoesShowWebhook>
+    <cfinclude template="includes/webhook.cfm"/>
+  </cfif>
+
   <cfif NOT VARIABLES.inscricoesHasLinkedEvents>
     <section class="rp-insc-empty">
       <h2>Vincule uma prova à conta</h2>
       <p>Busque a prova em Eventos e solicite o vínculo. Após a aprovação, volte aqui para acompanhar as inscrições e vendas disponíveis.</p>
       <a class="rp-insc-action" href="/eventos/#primeiro-evento">Solicitar vínculo</a>
     </section>
-  <cfelseif NOT VARIABLES.inscricoesHasData>
+  <cfelseif NOT VARIABLES.inscricoesHasData AND NOT VARIABLES.inscricoesShowWebhook>
     <section class="rp-insc-empty">
       <h2>Nenhuma inscrição disponível</h2>
       <p>Não há dados de inscrições pagas para esta conta em <strong><cfoutput>#encodeForHTML(VARIABLES.inscricoesLabels[VARIABLES.cuponsTicketSportsCodEvento])#</cfoutput></strong>. Selecione outra prova ou confira os eventos vinculados.</p>
       <a class="rp-insc-action" href="/eventos/">Conferir eventos</a>
     </section>
-  <cfelse>
+  <cfelseif VARIABLES.inscricoesHasData>
     <section aria-labelledby="insc-summary">
       <cfoutput>
-      <h2 id="insc-summary">#encodeForHTML(VARIABLES.inscricoesLabels[VARIABLES.cuponsTicketSportsCodEvento])#</h2>
+      <h2 id="insc-summary"><cfif VARIABLES.inscricoesShowWebhook>API · </cfif>#encodeForHTML(VARIABLES.inscricoesLabels[VARIABLES.cuponsTicketSportsCodEvento])#</h2>
       <dl class="rp-insc-totals">
         <div><dt>Inscrições pagas</dt><dd>#LSNumberFormat(VARIABLES.inscricoesTotalPedidos, "9,999,999")#</dd></div>
         <div><dt>Vendas</dt><dd>#lsCurrencyFormat(VARIABLES.inscricoesValorTotal)#</dd></div>

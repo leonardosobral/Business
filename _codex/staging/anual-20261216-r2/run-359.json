@@ -1,0 +1,502 @@
+{
+  "err": "",
+  "ms": 135,
+  "trunc": 0,
+  "hash": "ec57084a0fe3a1652882b2259648e4a00818f4b3b9c2bfe6a22e7f2140f0c1a7",
+  "date": "2026-12-16 20:58:21.367492-03",
+  "status": "ok",
+  "data": [
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 608984,
+        "uf": "SP",
+        "eventos": 193,
+        "ano": 2025,
+        "percentual": 11.685693035450987,
+        "codigo": 3550308,
+        "ordem": 1,
+        "denominador": 5211364,
+        "nome": "SAO PAULO",
+        "rotulo": "São Paulo"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 540569,
+        "uf": "RJ",
+        "eventos": 153,
+        "ano": 2025,
+        "percentual": 10.372888940400248,
+        "codigo": 3304557,
+        "ordem": 2,
+        "denominador": 5211364,
+        "nome": "RIO DE JANEIRO",
+        "rotulo": "Rio de Janeiro"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 265020,
+        "uf": "MG",
+        "eventos": 70,
+        "ano": 2025,
+        "percentual": 5.085424852303543,
+        "codigo": 3106200,
+        "ordem": 3,
+        "denominador": 5211364,
+        "nome": "BELO HORIZONTE",
+        "rotulo": "Belo Horizonte"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 228294,
+        "uf": "DF",
+        "eventos": 102,
+        "ano": 2025,
+        "percentual": 4.380695725725549,
+        "codigo": 5300108,
+        "ordem": 4,
+        "denominador": 5211364,
+        "nome": "BRASILIA",
+        "rotulo": "Brasília"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 151971,
+        "uf": "PR",
+        "eventos": 63,
+        "ano": 2025,
+        "percentual": 2.916146329444652,
+        "codigo": 4106902,
+        "ordem": 5,
+        "denominador": 5211364,
+        "nome": "CURITIBA",
+        "rotulo": "Curitiba"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 145211,
+        "uf": "BA",
+        "eventos": 91,
+        "ano": 2025,
+        "percentual": 2.786429809930759,
+        "codigo": 2927408,
+        "ordem": 6,
+        "denominador": 5211364,
+        "nome": "SALVADOR",
+        "rotulo": "Salvador"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 136386,
+        "uf": "CE",
+        "eventos": 73,
+        "ano": 2025,
+        "percentual": 2.617088347695536,
+        "codigo": 2304400,
+        "ordem": 7,
+        "denominador": 5211364,
+        "nome": "FORTALEZA",
+        "rotulo": "Fortaleza"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 94203,
+        "uf": "RS",
+        "eventos": 55,
+        "ano": 2025,
+        "percentual": 1.8076457526282945,
+        "codigo": 4314902,
+        "ordem": 8,
+        "denominador": 5211364,
+        "nome": "PORTO ALEGRE",
+        "rotulo": "Porto Alegre"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 89706,
+        "uf": "PE",
+        "eventos": 48,
+        "ano": 2025,
+        "percentual": 1.7213535650167595,
+        "codigo": 2611606,
+        "ordem": 9,
+        "denominador": 5211364,
+        "nome": "RECIFE",
+        "rotulo": "Recife"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 79789,
+        "uf": "GO",
+        "eventos": 61,
+        "ano": 2025,
+        "percentual": 1.5310578957831384,
+        "codigo": 5208707,
+        "ordem": 10,
+        "denominador": 5211364,
+        "nome": "GOIANIA",
+        "rotulo": "Goiânia"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 79756,
+        "uf": "PA",
+        "eventos": 40,
+        "ano": 2025,
+        "percentual": 1.5304246642529673,
+        "codigo": 1501402,
+        "ordem": 11,
+        "denominador": 5211364,
+        "nome": "BELEM",
+        "rotulo": "Belém"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 76063,
+        "uf": "SC",
+        "eventos": 52,
+        "ano": 2025,
+        "percentual": 1.4595602993765164,
+        "codigo": 4205407,
+        "ordem": 12,
+        "denominador": 5211364,
+        "nome": "FLORIANOPOLIS",
+        "rotulo": "Florianópolis"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 68830,
+        "uf": "PB",
+        "eventos": 45,
+        "ano": 2025,
+        "percentual": 1.3207674612635003,
+        "codigo": 2507507,
+        "ordem": 13,
+        "denominador": 5211364,
+        "nome": "JOAO PESSOA",
+        "rotulo": "João Pessoa"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 68273,
+        "uf": "SP",
+        "eventos": 21,
+        "ano": 2025,
+        "percentual": 1.3100792805875776,
+        "codigo": 3548500,
+        "ordem": 14,
+        "denominador": 5211364,
+        "nome": "SANTOS",
+        "rotulo": "Santos"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 661646,
+        "uf": "SP",
+        "eventos": 238,
+        "ano": 2026,
+        "percentual": 9.64226422397411,
+        "codigo": 3550308,
+        "ordem": 1,
+        "denominador": 6861936,
+        "nome": "SAO PAULO",
+        "rotulo": "São Paulo"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 580567,
+        "uf": "RJ",
+        "eventos": 178,
+        "ano": 2026,
+        "percentual": 8.46068806237773,
+        "codigo": 3304557,
+        "ordem": 2,
+        "denominador": 6861936,
+        "nome": "RIO DE JANEIRO",
+        "rotulo": "Rio de Janeiro"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 305787,
+        "uf": "DF",
+        "eventos": 172,
+        "ano": 2026,
+        "percentual": 4.456278811111034,
+        "codigo": 5300108,
+        "ordem": 3,
+        "denominador": 6861936,
+        "nome": "BRASILIA",
+        "rotulo": "Brasília"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 253470,
+        "uf": "MG",
+        "eventos": 90,
+        "ano": 2026,
+        "percentual": 3.6938554950089886,
+        "codigo": 3106200,
+        "ordem": 4,
+        "denominador": 6861936,
+        "nome": "BELO HORIZONTE",
+        "rotulo": "Belo Horizonte"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 175411,
+        "uf": "BA",
+        "eventos": 92,
+        "ano": 2026,
+        "percentual": 2.5562902364580493,
+        "codigo": 2927408,
+        "ordem": 5,
+        "denominador": 6861936,
+        "nome": "SALVADOR",
+        "rotulo": "Salvador"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 173460,
+        "uf": "PR",
+        "eventos": 73,
+        "ano": 2026,
+        "percentual": 2.52785802723896,
+        "codigo": 4106902,
+        "ordem": 6,
+        "denominador": 6861936,
+        "nome": "CURITIBA",
+        "rotulo": "Curitiba"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 143762,
+        "uf": "CE",
+        "eventos": 79,
+        "ano": 2026,
+        "percentual": 2.0950647164298823,
+        "codigo": 2304400,
+        "ordem": 7,
+        "denominador": 6861936,
+        "nome": "FORTALEZA",
+        "rotulo": "Fortaleza"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 115185,
+        "uf": "RS",
+        "eventos": 71,
+        "ano": 2026,
+        "percentual": 1.6786079030757501,
+        "codigo": 4314902,
+        "ordem": 8,
+        "denominador": 6861936,
+        "nome": "PORTO ALEGRE",
+        "rotulo": "Porto Alegre"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 106899,
+        "uf": "GO",
+        "eventos": 91,
+        "ano": 2026,
+        "percentual": 1.557854809488168,
+        "codigo": 5208707,
+        "ordem": 9,
+        "denominador": 6861936,
+        "nome": "GOIANIA",
+        "rotulo": "Goiânia"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 103587,
+        "uf": "PA",
+        "eventos": 79,
+        "ano": 2026,
+        "percentual": 1.509588547605224,
+        "codigo": 1501402,
+        "ordem": 10,
+        "denominador": 6861936,
+        "nome": "BELEM",
+        "rotulo": "Belém"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 98615,
+        "uf": "PE",
+        "eventos": 67,
+        "ano": 2026,
+        "percentual": 1.437130862193993,
+        "codigo": 2611606,
+        "ordem": 11,
+        "denominador": 6861936,
+        "nome": "RECIFE",
+        "rotulo": "Recife"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 92451,
+        "uf": "SP",
+        "eventos": 34,
+        "ano": 2026,
+        "percentual": 1.3473019859118476,
+        "codigo": 3548500,
+        "ordem": 12,
+        "denominador": 6861936,
+        "nome": "SANTOS",
+        "rotulo": "Santos"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 86332,
+        "uf": "SE",
+        "eventos": 42,
+        "ano": 2026,
+        "percentual": 1.2581289012313726,
+        "codigo": 2800308,
+        "ordem": 13,
+        "denominador": 6861936,
+        "nome": "ARACAJU",
+        "rotulo": "Aracaju"
+      }
+    },
+    {
+      "bloco": "cidades",
+      "dados": {
+        "total": 85916,
+        "uf": "SC",
+        "eventos": 51,
+        "ano": 2026,
+        "percentual": 1.2520664722025971,
+        "codigo": 4205407,
+        "ordem": 14,
+        "denominador": 6861936,
+        "nome": "FLORIANOPOLIS",
+        "rotulo": "Florianópolis"
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "total": 35014,
+        "eventos": 93,
+        "ano": 2026,
+        "qualidade": "Cidade/UF sem correspondência"
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "total": 31081,
+        "eventos": 26,
+        "ano": 2025,
+        "qualidade": "Código diverge da cidade/UF"
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "total": 5179889,
+        "eventos": 5013,
+        "ano": 2025,
+        "qualidade": "Cidade/UF validada"
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "total": 6826922,
+        "eventos": 7867,
+        "ano": 2026,
+        "qualidade": "Cidade/UF validada"
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "total": 394,
+        "eventos": 3,
+        "ano": 2025,
+        "qualidade": "Cidade/UF sem correspondência"
+      }
+    },
+    {
+      "bloco": "integridade",
+      "dados": {
+        "eventos": 5042,
+        "resultados_antes_do_mapa": 5211364,
+        "ano": 2025,
+        "validas": 5179889,
+        "denominador": 5211364,
+        "cidades_validas": 1301
+      }
+    },
+    {
+      "bloco": "integridade",
+      "dados": {
+        "eventos": 7960,
+        "resultados_antes_do_mapa": 6861936,
+        "ano": 2026,
+        "validas": 6826922,
+        "denominador": 6861936,
+        "cidades_validas": 2024
+      }
+    }
+  ],
+  "version": 1,
+  "id": "421",
+  "cell": "492",
+  "key": 359,
+  "rows": 35
+}

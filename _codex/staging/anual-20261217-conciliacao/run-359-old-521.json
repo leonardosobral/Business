@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-17 08:10:03.9198-03",
+ "status": "error",
+ "err": "Error Executing Database Query. ERROR: operator does not exist: text > integer   Hint: No operator matches the given name and argument types. You might need to add explicit type casts.   Position: 2373",
+ "ms": 7,
+ "version": 1,
+ "trunc": 0,
+ "id": "521",
+ "cell": "537",
+ "key": 359,
+ "rows": 0,
+ "hash": "d9624be5ab06f1f4132e91bc42142a0fed908e410f9d37eabb32e374e09a97e7"
+}

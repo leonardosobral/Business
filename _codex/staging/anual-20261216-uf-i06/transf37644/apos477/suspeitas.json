@@ -1,0 +1,14 @@
+{
+  "total": 21364.0,
+  "filtro": {
+    "Uso parcial. Conferir categorias juvenis e regulamento": 19256.0,
+    "Prova inteira sem outra categoria nem nascimento": 598.0,
+    "Fonte com idade zero em 16/12. Não inferir idade": 1510.0
+  },
+  "anterior": 3455.0,
+  "provas": 796,
+  "sem": 20775.0,
+  "id": "484",
+  "frozen": 1,
+  "cell": "510"
+}

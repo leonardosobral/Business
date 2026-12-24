@@ -1,0 +1,345 @@
+[
+  {
+    "p": 33,
+    "kind": "open",
+    "title": "Distâncias e ritmo"
+  },
+  {
+    "p": 34,
+    "src": 35,
+    "kind": "track",
+    "title": "Os 5 km passam da metade",
+    "big": "56,94%",
+    "caption": "das chegadas de rua com distância válida foram na faixa dos 5 km.",
+    "note": "São 3.842.149 chegadas em percursos de 5 km a menos de 6 km. Com os percursos mais curtos, a parcela sobe para 62,81%.",
+    "a": 7,
+    "value": 56.94
+  },
+  {
+    "p": 35,
+    "src": 37,
+    "kind": "bars",
+    "title": "A geração Z nos percursos curtos",
+    "big": "66,16%",
+    "caption": "das chegadas da geração Z foram em percursos de rua com menos de 6 km.",
+    "note": "A geração Z reúne os nascidos de 1997 a 2009. Aqui entram as 1.205.324 chegadas do grupo com distância válida, inclusive as abaixo de 5 km.",
+    "a": 7,
+    "chart": "Chegadas da geração Z por distância",
+    "rows": [
+      ["Menos de 6 km", 797453, "797.453"],
+      ["6 a menos de 11 km", 294414, "294.414"],
+      ["11 a menos de 30 km", 101448, "101.448"],
+      ["30 km ou mais", 12009, "12.009"]
+    ]
+  },
+  {
+    "p": 36,
+    "src": 38,
+    "kind": "photo",
+    "title": "Os 10 km mudam de direção",
+    "big": "−6,01%",
+    "caption": "foi a variação das chegadas nos 10 km nas 773 provas que repetiram a distância em 2025 e 2026.",
+    "note": "No país, o volume dos 10 km cresceu 10,72%. O calendário de provas e a cobertura dos resultados mudam de um ano para o outro.",
+    "a": 7
+  },
+  {
+    "p": 37,
+    "src": 39,
+    "kind": "slope",
+    "title": "Os 5 km ganham terreno",
+    "big": "72,27%",
+    "caption": "das chegadas nos 5 e 10 km foram no percurso mais curto em 2026. Em 2025, eram 70,36%.",
+    "note": "As 737 provas registraram as duas distâncias nos dois anos. Os totais não revelam se alguém trocou um percurso pelo outro.",
+    "a": 7,
+    "chart": "Chegadas nas mesmas 737 provas",
+    "rows": [
+      ["5 km", 944151, "944.151", 972086, "972.086"],
+      ["10 km", 397761, "397.761", 372928, "372.928"]
+    ]
+  },
+  {
+    "p": 38,
+    "src": 40,
+    "kind": "pair",
+    "title": "A força dos 5 km entre as mulheres",
+    "big": "78,07%",
+    "caption": "das chegadas femininas na soma dos 5 e 10 km foram no percurso mais curto em 2026.",
+    "note": "A comparação reúne as mesmas 737 provas com 5 e 10 km em 2025 e 2026. A parcela dos 5 km cresceu nos dois grupos.",
+    "a": 7,
+    "chart": "Parcela dos 5 km na soma de 5 e 10 km",
+    "rows": [
+      ["Mulheres", 78.07, "78,07%"],
+      ["Homens", 64.92, "64,92%"]
+    ]
+  },
+  {
+    "p": 39,
+    "src": 41,
+    "kind": "photo",
+    "title": "Depois dos 5 km, outra largada",
+    "big": "791",
+    "caption": "das 1.017 contas com 5 km na primeira data de prova do ano registraram outra chegada em até 180 dias.",
+    "note": "Só acompanhamos contas vinculadas com primeiro resultado até 19 de junho. A primeira prova observada no ano pode ser de alguém experiente.",
+    "a": 7
+  },
+  {
+    "p": 40,
+    "src": 42,
+    "kind": "waffle",
+    "title": "Cinco quilômetros em meia hora",
+    "big": "28,2%",
+    "caption": "das chegadas nos 5 km levaram até 30 minutos, pelo tempo líquido.",
+    "note": "São 1.075.487 de 3.812.962 chegadas de rua com tempo válido em percursos de 5 km exatos. A conta inclui quem marcou 30 minutos cravados.",
+    "a": 8,
+    "value": 28.2
+  },
+  {
+    "p": 41,
+    "src": 43,
+    "kind": "ring",
+    "title": "A marca das quatro horas nos 42 km",
+    "big": "41,78%",
+    "caption": "das chegadas nos 42 km ficaram em até quatro horas, incluindo quem marcou 4h em ponto.",
+    "note": "Em revisão. São 79.614 tempos líquidos válidos de rua, de 42 a menos de 43 km. Nas dez maiores maratonas, o corte é abaixo de 4h, de 42 a 42,2 km.",
+    "a": 8,
+    "value": 41.78
+  },
+  {
+    "p": 42,
+    "src": 44,
+    "kind": "type",
+    "title": "A virada de faixa no relógio",
+    "big": "4h00",
+    "caption": "é o início da faixa Branca nos 42 km pelo critério do Corrida no Ar. Um segundo antes, a faixa ainda é Laranja.",
+    "note": "O método segue em revisão. A classificação exige tempo positivo, prova válida no ranking e registro explícito de que a pessoa não tem deficiência.",
+    "a": 8
+  },
+  {
+    "p": 43,
+    "kind": "open",
+    "title": "Meias maratonas"
+  },
+  {
+    "p": 44,
+    "src": 45,
+    "kind": "photo",
+    "title": "A meia cresce pelo país",
+    "big": "409.006",
+    "caption": "chegadas nos 21 km em 503 provas de rua, alta de 21,32% sobre o volume de 2025.",
+    "note": "Comparamos os dois anos até 16 de dezembro. A faixa vai de 21 a menos de 22 km e inclui percursos sem certificação de meia maratona.",
+    "a": 9
+  },
+  {
+    "p": 45,
+    "src": 46,
+    "kind": "ring",
+    "title": "A meia ao lado da maratona",
+    "big": "42,23%",
+    "caption": "das chegadas nos 21 km vieram das 85 provas que também tiveram maratona elegível em 2026.",
+    "note": "Em 173 das 503 provas, ainda falta confirmar se houve maratona. Essas provas respondem por 20,36% das chegadas nos 21 km.",
+    "a": 9,
+    "value": 42.23
+  },
+  {
+    "p": 46,
+    "src": 49,
+    "kind": "list",
+    "title": "O Rio lidera nos 21 km",
+    "big": "18,13%",
+    "caption": "das chegadas nos 21 km se concentraram nas cinco maiores provas do país nessa distância.",
+    "note": "A lista considera apenas as chegadas nos 21 km de cada evento. As cinco primeiras provas reuniram 74.162 das 409.006 chegadas nacionais.",
+    "a": 9,
+    "chart": "Mais chegadas nos 21 km em 2026",
+    "rows": [
+      ["Maratona do Rio", 22584, "22.584"],
+      ["SP City Marathon", 21548, "21.548"],
+      ["Maratona de Porto Alegre", 10935, "10.935"],
+      ["Meia Internacional do Rio", 10428, "10.428"],
+      ["Maratona de Belo Horizonte", 8667, "8.667"]
+    ]
+  },
+  {
+    "p": 47,
+    "kind": "open",
+    "title": "Geografia"
+  },
+  {
+    "p": 48,
+    "src": 51,
+    "kind": "map",
+    "title": "O mapa das linhas de chegada",
+    "big": "65,72%",
+    "caption": "das chegadas do país ocorreram em provas do Sudeste ou do Nordeste.",
+    "note": "O mapa mostra a sede da prova. Quem corre pode vir de outra região. Malha do IBGE de 2022, CC BY 4.0, adaptada pela Road Runners.",
+    "a": 10
+  },
+  {
+    "p": 49,
+    "src": 52,
+    "kind": "pair",
+    "title": "O estado de São Paulo lidera",
+    "big": "264.976",
+    "caption": "chegadas de vantagem para São Paulo sobre o total combinado do Rio de Janeiro e do Paraná.",
+    "note": "Só o estado de São Paulo reúne 23,17% das chegadas brasileiras. A comparação inclui todas as modalidades.",
+    "a": 10,
+    "chart": "Total de chegadas em 2026",
+    "rows": [
+      ["São Paulo", 1578956, "1.578.956"],
+      ["RJ + PR", 1313980, "1.313.980"]
+    ]
+  },
+  {
+    "p": 50,
+    "src": 53,
+    "kind": "list",
+    "title": "Duas capitais puxam a fila",
+    "big": "1.220.862",
+    "caption": "chegadas nas cidades de São Paulo e do Rio de Janeiro, somadas.",
+    "note": "A lista ordena as sedes identificadas pelo total de chegadas. Uma cidade pode receber atletas de outras partes do país.",
+    "a": 10,
+    "chart": "Cidades com mais chegadas em 2026",
+    "rows": [
+      ["São Paulo", 651195, "651.195"],
+      ["Rio de Janeiro", 569667, "569.667"],
+      ["Brasília", 305589, "305.589"],
+      ["Belo Horizonte", 253470, "253.470"],
+      ["Salvador", 175411, "175.411"]
+    ]
+  },
+  {
+    "p": 51,
+    "src": 54,
+    "kind": "photo",
+    "title": "Maioria feminina nas cinco regiões",
+    "big": "57,94%",
+    "caption": "das chegadas no Norte foram de mulheres, a maior participação feminina entre as regiões.",
+    "note": "No Sul, onde essa parcela foi menor, elas chegaram a 52,14%. A conta inclui todas as chegadas da região, mesmo as sem informação de gênero.",
+    "a": 10
+  },
+  {
+    "p": 52,
+    "src": 55,
+    "kind": "bars",
+    "title": "No Sul, a rua é do interior",
+    "big": "68,43%",
+    "caption": "das chegadas de rua no Sul ocorreram fora das capitais. Só nessa região o interior passou da metade.",
+    "note": "Interior inclui os municípios metropolitanos, exceto as capitais. A base de cada região inclui também as chegadas sem tipo de sede definido.",
+    "a": 10,
+    "chart": "Parcela do interior nas chegadas de rua",
+    "rows": [
+      ["Sul", 68.43, "68,43%"],
+      ["Sudeste", 47.08, "47,08%"],
+      ["Nordeste", 46.82, "46,82%"],
+      ["Norte", 35.48, "35,48%"],
+      ["Centro-Oeste", 27.42, "27,42%"]
+    ]
+  },
+  {
+    "p": 53,
+    "src": 57,
+    "kind": "slope",
+    "title": "O interior encosta nas capitais",
+    "big": "+54,20%",
+    "caption": "foi o crescimento das chegadas no interior do Brasil, considerando todas as modalidades.",
+    "note": "Nas capitais, a alta foi de 16,65%. A comparação por tipo de sede exclui 300 chegadas sem município em 2025 e 6.550 em 2026.",
+    "a": 10,
+    "chart": "Chegadas em todas as modalidades",
+    "rows": [
+      ["Capitais", 3006336, "3.006.336", 3506924, "3.506.924"],
+      ["Interior", 2140012, "2.140.012", 3299987, "3.299.987"]
+    ]
+  },
+  {
+    "p": 54,
+    "src": 58,
+    "kind": "photo",
+    "title": "O mapa ganha novas cidades",
+    "big": "2.034",
+    "caption": "municípios registraram ao menos uma chegada em 2026. Em 2025, eram 1.304.",
+    "note": "Das 988 cidades com chegadas só em 2026, 331 já tinham prova cadastrada em 2025. Uma nova coleta pode revelar uma corrida antiga.",
+    "a": 10
+  },
+  {
+    "p": 55,
+    "src": 59,
+    "kind": "waffle",
+    "title": "O fôlego das sedes que se repetem",
+    "big": "78,81%",
+    "caption": "do aumento nacional de chegadas veio dos 1.046 municípios com resultados nos dois anos.",
+    "note": "Essas sedes somaram 1.313.593 chegadas a mais. Uma cidade pode aparecer em 2025 e 2026 com provas diferentes.",
+    "a": 10,
+    "value": 78.81
+  },
+  {
+    "p": 56,
+    "src": 60,
+    "kind": "bib",
+    "title": "Mais provas, média menor",
+    "big": "257",
+    "caption": "dos 517 municípios que ganharam provas de 2025 para 2026 viram cair a média de chegadas por evento.",
+    "note": "Em 232 dessas 257 cidades, o total de chegadas cresceu. Comparamos municípios presentes nos dois anos e contamos só as provas com chegadas.",
+    "a": 10
+  },
+  {
+    "p": 57,
+    "kind": "open",
+    "title": "Calendário"
+  },
+  {
+    "p": 58,
+    "src": 63,
+    "kind": "months",
+    "title": "Novembro cruza a linha na frente",
+    "big": "960.988",
+    "caption": "chegadas em novembro, o mês que liderou tanto em provas cadastradas quanto em chegadas.",
+    "note": "Cada prova entra no mês de encerramento. As listas podem estar incompletas e dezembro inclui apenas os dias 1 a 16.",
+    "a": 11
+  },
+  {
+    "p": 59,
+    "src": 64,
+    "kind": "bars",
+    "title": "O maior salto foi em maio",
+    "big": "+342.681",
+    "caption": "chegadas em maio de 2026 em relação a maio de 2025, uma alta de 80,3%.",
+    "note": "Nove dos onze meses completos ganharam chegadas. Fevereiro e outubro recuaram. A cobertura dos resultados varia entre meses e anos.",
+    "a": 11,
+    "chart": "Maiores ganhos em chegadas sobre 2025",
+    "rows": [
+      ["Maio", 342681, "+342.681"],
+      ["Agosto", 294765, "+294.765"],
+      ["Novembro", 258281, "+258.281"]
+    ]
+  },
+  {
+    "p": 60,
+    "src": 66,
+    "kind": "photo",
+    "title": "O fim de semana mais cheio",
+    "big": "516",
+    "caption": "provas tinham encerramento previsto para 28 ou 29 de novembro, o último fim de semana do mês.",
+    "note": "Em 290 delas encontramos chegadas. O cadastro, por si só, não confirma a realização da prova. Só comparamos fins de semana completos.",
+    "a": 11
+  },
+  {
+    "p": 61,
+    "src": 67,
+    "kind": "ring",
+    "title": "Mesma cidade, mesmo dia",
+    "big": "23,0%",
+    "caption": "das provas com sede cadastrada dividiam a data de encerramento com outra na mesma cidade.",
+    "note": "São 2.845 de 12.374 cadastros. Só entre as provas com chegadas, a parcela cai para 16,0%. As largadas podem ocorrer em horários diferentes.",
+    "a": 11,
+    "value": 23
+  },
+  {
+    "p": 62,
+    "src": 69,
+    "kind": "type",
+    "title": "Uma semana muda a leitura",
+    "big": "−3,70%",
+    "caption": "foi a variação mediana das chegadas nas 123 provas que passaram a dividir data e cidade com outra em 2026.",
+    "note": "Se aceitarmos até sete dias de diferença, o grupo muda e a mediana passa a +5,14%. A coincidência não prova que uma corrida tirou público da outra.",
+    "a": 11
+  }
+]

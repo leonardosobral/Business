@@ -1,0 +1,54 @@
+{
+ "err": "",
+ "ms": 8,
+ "trunc": 0,
+ "hash": "c1447ff7373005920550f73712518ba4cc586a572a50e73504e799dbf3428edd",
+ "date": "2026-12-17 08:11:26.850427-03",
+ "status": "ok",
+ "data": [
+  {
+   "total": 3729310,
+   "jovens": 656714,
+   "ano": 2026,
+   "jovens_base": 448737,
+   "percentual": 17.609530985624687,
+   "ano_base": 2025,
+   "total_base": 2757857,
+   "periodo": "ate_16_12",
+   "sexo": "F",
+   "diferenca_pp": 1.3383102515547185,
+   "percentual_base": 16.271220734069967
+  },
+  {
+   "total": 6858431,
+   "jovens": 1289883,
+   "ano": 2026,
+   "jovens_base": 894461,
+   "percentual": 18.807260727708712,
+   "ano_base": 2025,
+   "total_base": 5212923,
+   "periodo": "ate_16_12",
+   "sexo": "geral",
+   "diferenca_pp": 1.6487298996109265,
+   "percentual_base": 17.15853082809779
+  },
+  {
+   "total": 3126265,
+   "jovens": 632370,
+   "ano": 2026,
+   "jovens_base": 445561,
+   "percentual": 20.227651846532524,
+   "ano_base": 2025,
+   "total_base": 2453128,
+   "periodo": "ate_16_12",
+   "sexo": "M",
+   "diferenca_pp": 2.0646778802331704,
+   "percentual_base": 18.162973966299354
+  }
+ ],
+ "version": 1,
+ "id": "534",
+ "cell": "545",
+ "key": 380,
+ "rows": 3
+}

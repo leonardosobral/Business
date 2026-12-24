@@ -885,6 +885,7 @@ transaction {
     check(queue.saveManualLink(oldSubmission,621,0,123).status EQ "unavailable","Reject saving to an older submission in the same source group");
     check(queue.saveManualLink(newSubmission,622,0,123).status EQ "invalid_event","Reject an inactive destination even when the source is the latest pending item");
     check(queue.saveManualLink(newSubmission,621,0,0).status EQ "unavailable","The link action requires the actual logged-in actor");
+    check(queue.saveManualLink(newSubmission,621,0,123,true).status EQ "unavailable","Batch cannot approve a disabled submission");
     priorPending=queue.submission(newSubmission,true,0);
     check(queue.saveManualLink(newSubmission,621,0,123).status EQ "saved","Save a verified link without importing results");
     linkedPending=queue.submission(newSubmission,true,0);
@@ -1198,6 +1199,63 @@ spCatalogueKey=spPreviewCachePrefix & "catalogue-" & hash("https://resultados.ra
 spRoutesKey=spPreviewCachePrefix & "express-routes-" & hash(trustedExpressTechnical,"SHA-256");
 cachePut(spRoutesKey,{routes=[]},createTimeSpan(0,0,5,0));
 spPreviewService=new services.RaceTagReviewSuggestionService();
+transaction {
+    queryExecute("INSERT INTO public.tb_cidades VALUES (9910001,'Marília','SP'),(9910002,'Parauapebas','PA'),
+        (9910003,'Conceição do Pará','MG')");
+    queryExecute("INSERT INTO public.tb_evento_corridas (id_evento,nome_evento,tag,cidade,estado,data_inicial,data_final)
+        VALUES (991001,'UNIMED RUN','fixture-marilia','Marília','SP','2026-12-19','2026-12-19'),
+               (991002,'CORRIDA BIO-CARAJÁS 2025','fixture-carajas','Parauapebas','PA','2025-10-05','2025-10-05')");
+    for (reviewPlace in [
+        {place="PRAÇA DA AVENIDA CASCATA - MARILIA - SP",explicit=true,id=991001},
+        {place="SERRA DOS CARAJÁS - PARAUAPEBAS - PA",explicit=true,id=991002},
+        {place="SERRA DOS CARAJÁS — PARAUAPEBAS — PARÁ",explicit=true,id=991002},
+        {place="PRAÇA DA AVENIDA CASCATA - MARILIA",explicit=false,id=991001},
+        {place="Marília",explicit=false,id=991001},
+        {place="Conceição do Pará",explicit=false,id=0},
+        {place="PRAÇA DA AVENIDA CASCATA - MARILIA - PA",explicit=true,id=0},
+        {place="Agudos - Marília - SP",explicit=true,id=0}
+    ]) {
+        placeCatalogue={ok=true,items={}};
+        placeCatalogue.items[hash("EXPRESS","SHA-256")]={place=reviewPlace.place,
+            name=reviewPlace.id EQ 991002 ? "CORRIDA BIO-CARAJÁS 2025" : "UNIMED RUN",
+            startDate=reviewPlace.id EQ 991002 ? "2025-10-05" : "2026-12-19"};
+        cachePut(spCatalogueKey,placeCatalogue,createTimeSpan(0,0,5,0));
+        placePreview=spPreviewService.compareSuggestion(expressSource);
+        check(placePreview.source.explicitState EQ reviewPlace.explicit,
+            "Batch review distinguishes an explicit state from a guessed one: " & reviewPlace.place);
+        if (reviewPlace.id) {
+            check(placePreview.status EQ "probable" AND placePreview.events[1].eventId EQ reviewPlace.id
+                AND placePreview.events[1].sameCity,"Verified last municipality for " & reviewPlace.place);
+        } else {
+            check(placePreview.status NEQ "probable","A conflict or ambiguous city must not be promoted: " & reviewPlace.place);
+        }
+    }
+    transaction action="rollback";
+}
+transaction {
+    reviewCatalogue={ok=true,items={}};
+    reviewCatalogue.items[hash("EXPRESS","SHA-256")]={name="Trilha Pedra de Rubi",place="Curitiba - PR",startDate="2031-04-08",endDate="2031-04-09"};
+    cachePut(spCatalogueKey,reviewCatalogue,createTimeSpan(0,0,5,0));
+    cachePut(spRoutesKey,{routes=[],distances=[500,5000],authorization="yes"},createTimeSpan(0,0,5,0));
+    queryExecute("INSERT INTO public.tb_evento_corridas_percursos VALUES (801,5,'km'),(801,500,'m')");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET open_results_enabled=true WHERE public_id=CAST(:id AS uuid)",
+        {id={value=expressSource,cfsqltype="cf_sql_varchar"}});
+    preview=spPreviewService.compareSuggestion(expressSource);
+    check(preview.status EQ "probable" AND preview.source.explicitState AND preview.source.authorization EQ "yes"
+        AND preview.events[1].eventId EQ 801 AND preview.events[1].sameCity AND preview.events[1].sameDate
+        AND arrayToList(preview.events[1].distances) EQ "500,5000","Batch review matches route evidence in meters with one exact event");
+    check(!val(queue.submission(expressSource,true,0).saved_link_event_id[1] ?: ""),"Comparison must not save");
+    check(queue.saveManualLink(expressSource,801,0,123,true).status EQ "saved","Batch accepts reviewed unlinked submission");
+    check(queue.saveManualLink(expressSource,801,0,123,true).status EQ "unchanged","Batch duplicate is idempotent");
+    check(queue.saveManualLink(expressSource,620,0,123,true).status EQ "changed","Batch never overwrites an intervening link");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET open_results_enabled=true WHERE id_resultado_importacao IN (70,73)");
+    check(queue.saveManualLink(staleExpressSource,801,0,123,true).status EQ "unavailable","Batch rejects old webhook");
+    check(queue.saveManualLink(failedLinkSource,801,0,123,true).status EQ "conflict","Batch rejects competing sources");
+    check(queue.submission(expressSource,true,0).queue_status[1] EQ "pendente"
+        AND queue.submission(expressSource,true,0).tentativas[1] EQ 0,"Approval never processes a result");
+    transaction action="rollback";
+}
+cachePut(spRoutesKey,{routes=[]},createTimeSpan(0,0,5,0));
 for (spProviderPlace in ["Agudos - SP","Agudos/SP","Agudos (SP)","Agudos sp","Agudos"]) {
     spCatalogue={ok=true,items={}};
     spCatalogue.items[hash("EXPRESS","SHA-256")]={name="Corrida de Agudos",place=spProviderPlace,startDate="2031-04-08",endDate="",organizer=""};

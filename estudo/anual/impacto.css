@@ -1,0 +1,36 @@
+/* Calendário · coincidências, cobertura e variações nas mesmas provas */
+.id-study [data-id-panel] {min-width:0; max-width:100%}
+.id-study .id-context,.id-study .id-case>span {color:var(--muted);font-size:14px;font-weight:700}
+.id-study .id-context {margin:16px 0;letter-spacing:.005em}
+.id-study .tt-query+.id-context {margin-top:0}
+.id-study .id-reset {margin:10px 0 22px}
+.id-study .tt-toolbar label,.id-study .tt-query label {min-width:0}
+.id-study .id-chart {margin:28px 0 22px}
+.id-study .id-chart .tt-delta {grid-template-columns:minmax(154px,1fr) 2fr minmax(102px,1fr)}
+.id-study .id-chart .tt-delta u {max-width:50%}
+.id-study .id-case {margin:24px 0 0;padding:18px 0;border-top:2px solid var(--yellow)}
+.id-study .id-case h3 {margin:12px 0;font:800 clamp(24px,2.5vw,40px)/1.15 var(--body);letter-spacing:-.025em;overflow-wrap:anywhere}
+.id-study .tt-scroll th:first-child {overflow-wrap:anywhere}
+.id-study .id-matrix td {padding:5px}
+.id-study .id-matrix :is(th,td) {text-align:center}
+.id-study .id-matrix th:first-child {text-align:left}
+.id-study .id-matrix button {width:100%;min-width:115px;font-size:18px;font-variant-numeric:tabular-nums}
+.id-study .id-matrix small {display:block;font-weight:650;font-size:13px;color:var(--muted)}
+.id-study .id-matrix button[aria-pressed=true] small {color:inherit}
+.id-study .tt-actions {gap:12px 24px}
+.id-study .tt-actions a {text-decoration:underline;text-underline-offset:4px}
+.id-study [data-id-choice]>label {display:block}
+.id-study .tt-note {text-wrap:pretty}
+@media(max-width:620px) {
+  .id-study .id-chart .tt-delta {grid-template-columns:1fr 1fr;gap:10px}
+  .id-study .id-chart .tt-delta i {grid-area:2/1/3/-1;height:12px}
+  .id-study .id-chart .tt-delta strong {font-size:26px}
+  .id-study .tt-toolbar label {width:100%}
+  .id-study .id-matrix button {min-width:98px;font-size:15px;padding:8px}
+  .id-study .tt-actions {gap:8px 16px}
+  .id-study .tt-actions a {padding:6px 0}
+}
+@media print {
+  .id-study .id-matrix button {min-width:0;font-size:11px;padding:3px}
+  .id-study .id-matrix small {font-size:9px}
+}

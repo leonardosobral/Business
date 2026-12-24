@@ -39,7 +39,7 @@
     <div>
       <div class="text-warning text-uppercase small fw-bold">Administração</div>
       <h1 class="business-page-title mb-1">Revisão de Agregadores</h1>
-      <p class="text-muted mb-0">Encontre edições anuais da mesma prova e revise os vínculos antes de publicá-los no portal.</p>
+      <p class="text-muted mb-0">Compare edições pelo nome, pela época do ano, pelo porte e pelas distâncias.</p>
     </div>
     <a class="btn btn-outline-light btn-sm" href="/eventos/">Eventos</a>
   </div>
@@ -56,6 +56,8 @@
       Aplique o SQL <code>/administracao/agrega-revisao/agrega_review_schema.sql</code> antes de usar esta revisão.
     </div>
   <cfelse>
+    <cfinclude template="includes/comparison.cfm" />
+    <cfif VARIABLES.agregaReviewTab EQ "fila">
     <div class="foco-review-kpis agrega-review-kpis mb-4">
       <div class="agrega-review-kpi"><small>Para revisão</small><strong><cfoutput>#qAgregaReviewStats.review#</cfoutput></strong></div>
       <div class="agrega-review-kpi"><small>Aplicados</small><strong><cfoutput>#qAgregaReviewStats.applied#</cfoutput></strong></div>
@@ -63,35 +65,37 @@
     </div>
 
     <cfif VARIABLES.agregaReviewFocusGroupId LTE 0>
-    <form class="card shadow-0 mb-4 business-page-card" method="post">
+    <form class="card shadow-0 mb-4 business-page-card" id="agrega-generation" method="post">
       <div class="card-body business-page-body row g-3 align-items-end">
         <input type="hidden" name="acao" value="gerar_sugestoes" />
+        <input type="hidden" name="generation_token" value="<cfoutput>#encodeForHTMLAttribute(agregaGenerationToken)#</cfoutput>" />
         <div class="col-12 col-lg-5">
-          <label class="form-label">Gerar sugestões</label>
-          <div class="text-muted small">Analisa os dois calendários completos, sem limite por cidade. Exige nome normalizado igual, mesma cidade/UF, país e tipo de corrida, uma candidata por ano e datas próximas na temporada. Preserva distâncias e etapas; só sugere eventos ativos. Nenhum vínculo é aplicado automaticamente. Circuitos são mantidos separadamente em Agregadores e circuitos, nas configurações de cada evento.</div>
+          <h2 class="h6 mb-1">Encontrar edições da mesma prova</h2>
+          <div class="text-muted small">Prioridade para 2025 e 2026 com chegadas nos dois anos. A busca cruza até quatro anos, inclusive com intervalos e variações de nome. Só cria sugestões para revisão.</div>
         </div>
         <div class="col-6 col-lg-2">
-          <label class="form-label" for="agrega-year-base">Ano base</label>
-          <input id="agrega-year-base" class="form-control" type="number" min="1900" max="<cfoutput>#year(now())+1#</cfoutput>" name="ano_base" value="<cfoutput>#year(now())-1#</cfoutput>" required />
+          <label class="form-label" for="agrega-year-base">De</label>
+          <input id="agrega-year-base" class="form-control" type="number" min="1900" max="<cfoutput>#year(now())+1#</cfoutput>" name="ano_base" value="2024" required />
         </div>
         <div class="col-6 col-lg-2">
-          <label class="form-label" for="agrega-year-next">Ano comparado</label>
-          <input id="agrega-year-next" class="form-control" type="number" min="1901" max="<cfoutput>#year(now())+2#</cfoutput>" name="ano_comparado" value="<cfoutput>#year(now())#</cfoutput>" required />
+          <label class="form-label" for="agrega-year-next">Até</label>
+          <input id="agrega-year-next" class="form-control" type="number" min="1901" max="<cfoutput>#year(now())+2#</cfoutput>" name="ano_comparado" value="2027" required />
         </div>
         <div class="col-12 col-lg-3">
-          <button class="btn btn-warning w-100" onclick="return confirm('Gerar novas sugestões de agregação? Nenhum evento será alterado agora.');">Gerar sugestões</button>
+          <button class="btn btn-warning w-100" type="submit" onclick="return confirm('Gerar novas sugestões de agregação? Nenhum evento será alterado agora.');">Gerar sugestões</button>
         </div>
       </div>
     </form>
 
-    <div class="card shadow-0 mb-4 business-page-card">
+    <details class="mb-4" <cfif len(VARIABLES.agregaReviewManualName)>open</cfif>>
+      <summary class="text-warning">Criar grupo manual</summary>
+    <div class="card shadow-0 mt-2 business-page-card">
       <div class="card-body business-page-body">
         <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
           <div>
-            <h2 class="h6 mb-1">Criar grupo manual</h2>
             <div class="text-muted small">Busque eventos pelo nome e selecione as edições que devem entrar em uma nova revisão. A cidade ajuda a refinar, mas é opcional.</div>
           </div>
-          <span class="badge badge-warning text-dark">Sem aguardar o cron</span>
+
         </div>
 
         <form method="get" class="row g-3 align-items-end">
@@ -221,11 +225,21 @@
       </form>
     </cfif>
 
+    </details>
     <form class="card shadow-0 mb-4 business-page-card" method="get">
       <div class="card-body business-page-body row g-3 align-items-end">
-        <div class="col-12 col-lg-5">
+        <div class="col-12 col-lg-3">
           <label class="form-label">Evento, ID ou cidade</label>
           <input class="form-control" name="busca" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.agregaReviewSearch)#</cfoutput>" />
+        </div>
+        <div class="col-6 col-lg-2">
+          <label class="form-label" for="agrega-period">Anos</label>
+          <select id="agrega-period" class="form-select" name="recorte">
+            <option value="">Todos</option>
+            <cfloop list="#agregaReviewPeriods#" index="arPeriod">
+              <cfoutput><option value="#arPeriod#" <cfif arPeriod EQ agregaReviewPeriod>selected</cfif>>#replace(arPeriod,"-"," e ")#</option></cfoutput>
+            </cfloop>
+          </select>
         </div>
         <div class="col-6 col-lg-2">
           <label class="form-label">Status</label>
@@ -239,6 +253,7 @@
         <div class="col-6 col-lg-2">
           <label class="form-label">Ordenar por</label>
           <select class="form-select" name="ordenar">
+            <option value="prioridade" <cfif VARIABLES.agregaReviewOrder EQ "prioridade">selected</cfif>>Prioridade</option>
             <option value="score" <cfif VARIABLES.agregaReviewOrder EQ "score">selected</cfif>>Score</option>
             <option value="nome" <cfif VARIABLES.agregaReviewOrder EQ "nome">selected</cfif>>Nome</option>
             <option value="atualizacao" <cfif VARIABLES.agregaReviewOrder EQ "atualizacao">selected</cfif>>Atualização</option>
@@ -251,12 +266,20 @@
             <option value="asc" <cfif VARIABLES.agregaReviewDirection EQ "asc">selected</cfif>>Menor primeiro</option>
           </select>
         </div>
-        <div class="col-6 col-lg-1"><button class="btn btn-warning w-100">Filtrar</button></div>
+        <div class="col-6 col-lg-1"><button class="btn btn-warning px-1 text-nowrap w-100">Filtrar</button></div>
+        <div class="col-12 d-flex gap-4 align-items-center">
+          <label class="small"><input class="form-check-input me-1" type="checkbox" name="chegadas" value="ambas" <cfif len(agregaWithResults)>checked</cfif> /> Com chegadas nos dois anos ao gerar</label>
+          <a class="small text-warning" href="./?recorte=2025-2026&amp;chegadas=ambas">Ver sugestões de 2025 e 2026 com chegadas</a>
+          <a class="small text-reset" href="./">Limpar filtros</a>
+        </div>
       </div>
     </form>
     </cfif>
 
     <div id="agrega-review-list"></div>
+    <cfif VARIABLES.agregaReviewTotal GT 0>
+      <div class="small text-muted mb-3"><cfoutput>#VARIABLES.agregaReviewTotal# <cfif VARIABLES.agregaReviewTotal EQ 1>grupo<cfelse>grupos</cfif></cfoutput> · Os números após cada distância indicam chegadas homologadas. O cadastro informa os percursos previstos. A coleta pode ser parcial.</div>
+    </cfif>
     <cfif len(VARIABLES.agregaReviewNotice) AND listFind("sugestao_aceita,sugestao_vinculada,sugestao_ja_aplicada", URL.sucesso)>
       <div class="alert alert-success" role="status"><cfoutput>#encodeForHTML(VARIABLES.agregaReviewNotice)#</cfoutput></div>
     </cfif>
@@ -270,6 +293,14 @@
           <cfset VARIABLES.agregaReviewSuggestedAggregatorSearch = "" />
           <cfset VARIABLES.agregaReviewIsFocusedGroup = VARIABLES.agregaReviewFocusGroupId EQ val(qAgregaReviewGroups.id_evento_agrega_review_group) />
           <cfset VARIABLES.agregaReviewCurrentGroupKey = toString(qAgregaReviewGroups.id_evento_agrega_review_group) />
+          <cfset VARIABLES.agregaReviewNewName = group_display_name />
+          <cfif structKeyExists(VARIABLES.agregaReviewQuickGroups, VARIABLES.agregaReviewCurrentGroupKey) OR (left(group_key,11) EQ "edicoes-v2:" AND !val(suggested_id_agrega_evento))>
+            <cfset VARIABLES.agregaReviewNewName = agregaReviewCreationName(group_display_name, cidade, group_name_taken) />
+          </cfif>
+          <cfif listFindNoCase("aceitar_sugestao,criar_agregador", FORM.acao) AND structKeyExists(FORM, "id_grupo")
+              AND val(FORM.id_grupo) EQ val(id_evento_agrega_review_group) AND structKeyExists(FORM, "nome_evento_agregado")>
+            <cfset VARIABLES.agregaReviewNewName = FORM.nome_evento_agregado />
+          </cfif>
           <cfset VARIABLES.agregaReviewCurrentAggregatorOptions = {} />
           <cfset VARIABLES.agregaReviewAutoSelectedAggregatorId = 0 />
           <cfset VARIABLES.agregaReviewAutoSelectedAggregatorName = "" />
@@ -303,30 +334,36 @@
                 <div class="small text-muted">Grupo ###id_evento_agrega_review_group# · #encodeForHTML(cidade)#/#encodeForHTML(estado)#</div>
                 <h2 class="h5 mb-1">#encodeForHTML(group_display_name)#</h2>
                 <div class="small text-muted">
-                  #candidate_count# eventos · <cfif left(group_key, 11) EQ "edicoes-v1:">Correspondência exata após normalização<cfelse>Score máximo #numberFormat(max_score, "0.00")#</cfif>
+                  #candidate_count# eventos<cfif left(group_key, 11) EQ "edicoes-v2:"> · Revisão detalhada<cfelseif left(group_key, 11) EQ "edicoes-v1:"> · Nome normalizado idêntico</cfif>
                   <cfif len(suggested_nome_evento_agregado & "")>
                     · Sugerido: #encodeForHTML(suggested_tipo_agregacao)# - #encodeForHTML(suggested_nome_evento_agregado)#
                   </cfif>
                 </div>
               </div>
-              <span class="badge badge-warning text-dark align-self-start">#encodeForHTML(status)#</span>
+              <span class="badge bg-warning text-dark align-self-start"><cfif status EQ "review">Para revisão<cfelseif status EQ "ignored">Ignorado<cfelse>Aplicado</cfif></span>
             </div>
 
-            <cfif left(group_key, 11) EQ "edicoes-v1:">
-              <div class="alert alert-info py-2 small">Nome normalizado idêntico; mesma cidade/UF, país e tipo de corrida; uma candidata por ano; diferença sazonal de até 90 dias; números de edição consecutivos quando informados. Confirme que representam a mesma prova.</div>
+            <cfif left(group_key,8) EQ "edicoes-" AND left(review_note & "",8) EQ "Edições ">
+              <div class="small mb-2">#encodeForHTML(listFirst(review_note,chr(10)))#</div>
             </cfif>
-            <cfif NOT VARIABLES.agregaReviewIsFocusedGroup>
+            <cfset arMembers=[] />
+            <div class="ar-pair mb-2">
               <cfloop query="qAgregaReviewCandidates">
                 <cfif qAgregaReviewCandidates.id_evento_agrega_review_group EQ qAgregaReviewGroups.id_evento_agrega_review_group>
-                  <div class="small mb-1">#encodeForHTML(qAgregaReviewCandidates.nome_evento)# · <cfif isDate(qAgregaReviewCandidates.data_inicial)>#dateFormat(qAgregaReviewCandidates.data_inicial, "dd/mm/yyyy")#<cfelse>Data não informada</cfif> · <cfif val(qAgregaReviewCandidates.id_agrega_evento_atual) GT 0>Agregador ###qAgregaReviewCandidates.id_agrega_evento_atual#<cfelse>Sem agregador</cfif></div>
+                  <cfset arSide={id=qAgregaReviewCandidates.id_evento,name=qAgregaReviewCandidates.live_name,tag=qAgregaReviewCandidates.live_tag,
+                     city=qAgregaReviewCandidates.live_city,uf=qAgregaReviewCandidates.live_state,day=qAgregaReviewCandidates.live_date,
+                     kind=qAgregaReviewCandidates.live_type,aggregateId=val(qAgregaReviewCandidates.id_agrega_evento_atual)} />
+                  <cfset arrayAppend(arMembers,arSide.id) />
+                  #agregaReviewPanel(arSide,agregaQueueMetrics)#
                 </cfif>
               </cfloop>
+            </div>
+            <cfif arrayLen(arMembers) EQ 2>
+              <cfset arResults=agregaReviewCompareResults(agregaReviewMetric(agregaQueueMetrics,arMembers[1]),agregaReviewMetric(agregaQueueMetrics,arMembers[2])) />
+              <cfif arrayLen(arResults.reasons)><div class="ar-notice small">#encodeForHTML(arrayToList(arResults.reasons," "))#</div></cfif>
+            </cfif>
+            <cfif NOT VARIABLES.agregaReviewIsFocusedGroup>
               <cfif structKeyExists(VARIABLES.agregaReviewQuickGroups, VARIABLES.agregaReviewCurrentGroupKey)>
-                <cfset VARIABLES.agregaReviewQuickName = group_display_name />
-                <cfif FORM.acao EQ "aceitar_sugestao" AND structKeyExists(FORM, "id_grupo")
-                    AND val(FORM.id_grupo) EQ val(id_evento_agrega_review_group) AND structKeyExists(FORM, "nome_evento_agregado")>
-                  <cfset VARIABLES.agregaReviewQuickName = FORM.nome_evento_agregado />
-                </cfif>
                 <form method="post" class="agrega-review-quick-form row g-2 align-items-end mt-3">
                   <input type="hidden" name="acao" value="aceitar_sugestao" />
                   <input type="hidden" name="id_grupo" value="#id_evento_agrega_review_group#" />
@@ -334,7 +371,7 @@
                   <input type="hidden" name="quick_token" value="#encodeForHTMLAttribute(VARIABLES.agregaReviewQuickToken)#" />
                   <div class="col-12 col-xl">
                     <label class="form-label" for="agrega-quick-name-#id_evento_agrega_review_group#">Nome do agregador</label>
-                    <input class="form-control" id="agrega-quick-name-#id_evento_agrega_review_group#" name="nome_evento_agregado" value="#encodeForHTMLAttribute(VARIABLES.agregaReviewQuickName)#" maxlength="256" required />
+                    <input class="form-control" id="agrega-quick-name-#id_evento_agrega_review_group#" name="nome_evento_agregado" value="#encodeForHTMLAttribute(VARIABLES.agregaReviewNewName)#" maxlength="256" required />
                   </div>
                   <div class="col-12 col-sm-auto d-flex flex-wrap gap-2">
                     <button class="btn btn-warning btn-sm" type="submit">Aceitar sugestão</button>
@@ -380,7 +417,7 @@
 
                     <div class="col-12 col-xl-4">
                       <label class="form-label">Nome do agregador</label>
-                      <input class="form-control" name="nome_evento_agregado" value="#encodeForHTMLAttribute(group_display_name)#" required />
+                      <input class="form-control" name="nome_evento_agregado" value="#encodeForHTMLAttribute(VARIABLES.agregaReviewNewName)#" maxlength="256" required />
                     </div>
                     <div class="col-6 col-xl-2">
                       <label class="form-label">Tipo</label>
@@ -444,7 +481,7 @@
                         name="evento_busca"
                         minlength="2"
                         value="#encodeForHTMLAttribute(VARIABLES.agregaReviewEventSearchInput)#"
-                        placeholder="Nome do agregador ou parte do nome do evento"
+                        placeholder="ID ou parte do nome do evento"
                         required
                       />
                     </div>
@@ -720,25 +757,26 @@
         <ul class="pagination pagination-sm flex-wrap">
           <cfloop from="#max(1, VARIABLES.agregaReviewPage-3)#" to="#min(VARIABLES.agregaReviewTotalPages, VARIABLES.agregaReviewPage+3)#" index="VARIABLES.agregaReviewPageIndex">
             <li class="page-item <cfif VARIABLES.agregaReviewPageIndex EQ VARIABLES.agregaReviewPage>active</cfif>">
-              <a class="page-link" href="/administracao/agrega-revisao/?pagina=<cfoutput>#VARIABLES.agregaReviewPageIndex#&busca=#urlEncodedFormat(VARIABLES.agregaReviewSearch)#&status=#urlEncodedFormat(VARIABLES.agregaReviewStatus)#&ordenar=#urlEncodedFormat(VARIABLES.agregaReviewOrder)#&direcao=#urlEncodedFormat(VARIABLES.agregaReviewDirection)#</cfoutput>"><cfoutput>#VARIABLES.agregaReviewPageIndex#</cfoutput></a>
+              <a class="page-link" href="/administracao/agrega-revisao/?pagina=<cfoutput>#VARIABLES.agregaReviewPageIndex#&busca=#urlEncodedFormat(VARIABLES.agregaReviewSearch)#&status=#urlEncodedFormat(VARIABLES.agregaReviewStatus)#&ordenar=#urlEncodedFormat(VARIABLES.agregaReviewOrder)#&direcao=#urlEncodedFormat(VARIABLES.agregaReviewDirection)#&recorte=#VARIABLES.agregaReviewPeriod#&chegadas=#VARIABLES.agregaWithResults#</cfoutput>"><cfoutput>#VARIABLES.agregaReviewPageIndex#</cfoutput></a>
             </li>
           </cfloop>
         </ul>
       </nav>
+    </cfif>
     </cfif>
   </cfif>
 </section>
 
 <script>
 (function () {
-  const quickForms = Array.from(document.querySelectorAll('.agrega-review-quick-form'));
+  const quickForms = Array.from(document.querySelectorAll('.agrega-review-quick-form, #agrega-generation'));
   quickForms.forEach(function (form) {
     const submitButton = form.querySelector('button[type="submit"]');
     submitButton.dataset.idleLabel = submitButton.textContent;
     form.addEventListener('submit', function () {
       const button = form.querySelector('button[type="submit"]');
       button.disabled = true;
-      button.textContent = 'Aplicando…';
+      button.textContent = form.id === 'agrega-generation' ? 'Comparando edições…' : 'Aplicando…';
       form.setAttribute('aria-busy', 'true');
     });
   });

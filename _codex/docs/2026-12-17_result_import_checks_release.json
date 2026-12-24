@@ -1,0 +1,75 @@
+{
+  "directory": "/var/backups/business-result-import-checks.cc39a093e0d8",
+  "scriptSHA": "57b99ec808af051745da65bf26a6391b50984e5f577fc92e818e4e9f1cdb191d",
+  "mode": "prepare",
+  "phase": "prepared",
+  "files": [
+    {
+      "after": "6aa081bf4d4533ff8d6fc2222a68de2946d90a552f781798d03b66fe5da7731f",
+      "before": "512424434701b3ae6506518dde6dcb81669f53035ceedaf890bf29cd1759134f",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500498769691,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "services/RaceTagCatalogMatcher.cfc",
+      "site": "Business"
+    },
+    {
+      "after": "5b667cb3bb08a7a387a2cfbf0ac4d2abfbfd6395ed2a99d8b64fd4ec11bd61c0",
+      "before": "e52eb789370a282d8972547eb3a1da002e30a4e4a40b0459116fad3c5886e005",
+      "metadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1797514500518103017,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "path": "administracao/importacoes-resultados/includes/backend.cfm",
+      "site": "Business"
+    },
+    {
+      "after": "c27ec7ea10edf0c8cca9013f52aa5e3ab1326e0d4723eae950e9fed608308845",
+      "before": "f9dd3087edb8712586c225c05f8b407cd364e03755645f82d9ee475e5092cf08",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500492619198,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "assets/css/result-import-review.css",
+      "site": "Business"
+    },
+    {
+      "after": "06e60119200dc743cd63c6c99d8b9ec9fc752dc8173d1dfbd26a9fc6f1b081f4",
+      "before": "30c5f7469266c197b61d81d02bdbd368c4d354b54acaba3200db7d0ebc6378f5",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797525095266343004,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "assets/js/result-import-review.js",
+      "site": "Business"
+    },
+    {
+      "after": "9dc63f660b88bcbfe1abcf76e0394a88449849c0a1b8ed69258ef0bed1bbadb6",
+      "before": "793e819e87167afe52330a28a1363a1f0fa00bdceb635809c9b6f34994c0cd23",
+      "metadata": {
+        "gid": 50,
+        "mode": 420,
+        "mtime_ns": 1797525095273536135,
+        "uid": 501,
+        "xattrs": {}
+      },
+      "path": "administracao/importacoes-resultados/home.cfm",
+      "site": "Business"
+    }
+  ],
+  "guard_count": 209,
+  "compile_log": "/var/backups/business-result-import-checks.cc39a093e0d8/compile.log"
+}

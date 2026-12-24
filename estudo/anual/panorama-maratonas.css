@@ -1,0 +1,81 @@
+/* A dimensão dos 42 km na edição anual. O especial usa apenas maratonas.css. */
+#content .mp h2 { max-width:1070px; font-size:clamp(40px,4.5vw,72px) }
+#content .mp h2 em,.mp-copy b,.mp-geotext b,.mp-ranking p b { color:var(--yellow); font-style:normal }
+.mp-columns,.mp-geography { display:grid; grid-template-columns:minmax(0,43fr) minmax(0,57fr); gap:var(--gap); align-items:center }
+.mp-copy p,.mp-geotext p { margin:0; font:600 clamp(18px,1.55vw,24px)/1.48 var(--body); letter-spacing:-.02em; text-wrap:pretty }
+.mp-copy p+p { margin-top:20px }
+.mp-copy .mp-secondary,.mp .mar-details p,.mp-download { color:var(--muted); font:600 15px/1.6 var(--body); max-width:920px }
+.mp-copy .mp-figure { font:800 clamp(22px,2vw,32px)/1.1 var(--display); text-transform:uppercase }
+.mp-figure strong { display:block; letter-spacing:-.02em; font-size:clamp(76px,8vw,126px); color:var(--yellow); line-height:.98 }
+.mp-compare+.mp-compare { margin-top:24px; padding-top:22px; border-top:1px solid var(--line) }
+.mp-compare figcaption b { color:var(--yellow); font:800 clamp(32px,3vw,46px)/1 var(--display); white-space:nowrap }
+.mp-compare+.mp-compare figcaption b { color:var(--aqua) }
+.mp-line { display:grid; grid-template-columns:3.6em 1fr 4.5em; align-items:center; gap:12px; font-size:clamp(15px,1.2vw,19px); font-weight:700; font-variant-numeric:tabular-nums }
+.mp-line+.mp-line { margin-top:12px }
+.mp-line i { height:20px; background:#272727; border-radius:3px; overflow:hidden }
+.mp-line u { display:block; height:100%; background:var(--yellow); border-radius:inherit }
+.mp-line b,.mp-ranking .mp-line span:last-child { text-align:right }
+.mp-compare .mp-line:first-of-type u { background:#868686 }
+.mp-compare+.mp-compare .mp-line:last-child u { background:var(--aqua) }
+.mp-ranking .mp-line { grid-template-columns:4.5em 1fr 4em 4.1em }
+.mp-ranking .mp-line span:last-child { color:var(--muted); font-size:.93em }
+.mp-ranking .mp-line i { height:13px }
+#maratonas-perfil .mp-ranking { container-type:inline-size }
+.mp-distribution:has(.mp-grid) { display:grid; grid-template-columns:39% 1fr; align-items:center; gap:6% }
+.mp-grid { display:grid; grid-template-columns:repeat(10,1fr); gap:4px }
+.mp-grid span { aspect-ratio:1; border-radius:2px; background:linear-gradient(90deg,var(--yellow) var(--younger),var(--aqua) var(--younger) var(--central),#515151 var(--central)) }
+.mp-distribution dl { margin:0; font:700 clamp(14px,2.65cqw,17px)/1.25 var(--body); font-variant-numeric:tabular-nums }
+.mp-distribution dl>div { display:grid; grid-template-columns:1fr auto 4.4em; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--line) }
+.mp-distribution dd { margin:0; text-align:right }
+.mp-distribution dt::before { content:""; display:inline-block; width:.65em; height:.65em; margin-right:.5em; background:#515151; border-radius:2px }
+.mp-distribution .mp-thirty { color:var(--yellow) }
+.mp-distribution .mp-forty { color:var(--aqua) }
+.mp-distribution :is(.mp-thirty,.mp-forty) dt::before { background:currentColor }
+@container (max-width:530px) {
+  .mp-distribution:has(.mp-grid) { grid-template-columns:1fr; gap:15px }
+  .mp-grid { width:min(70%,220px); justify-self:center }
+}
+.mp-geotext { max-width:860px; margin-bottom:22px }
+.mp-geography .mp-line { grid-template-columns:2em 1fr 4em 4em }
+.mp-geography { margin-top:16px }
+.mp-geography:not(:has(.mp-map)) { display:block }
+.mp-map svg { width:100%; max-height:374px; display:block; margin:auto }
+.mp-map path:hover { stroke:white; stroke-width:3 }
+.mp-map figcaption { justify-content:center; gap:6px 16px; margin:12px 0 0 }
+.mp-map figcaption span { display:flex; align-items:center; gap:6px; font-size:12px }
+.mp-map figcaption i { width:11px; height:11px; border-radius:2px; border:1px solid #ffffff30 }
+.mp-scroll { overflow:auto; max-height:440px; margin:22px 0; border-block:1px solid var(--line) }
+.mp-scroll table { width:100%; color:var(--paper); background:var(--ink); font:600 14px/1.45 var(--body); font-variant-numeric:tabular-nums; border-collapse:collapse }
+.mp-scroll caption { padding:18px 0; font-size:17px; text-align:left; font-weight:750 }
+.mp-scroll th,.mp-scroll td { padding:11px 12px; border-bottom:1px solid var(--line); color:inherit; background:var(--ink); text-align:right; vertical-align:middle }
+.mp-scroll thead th { position:sticky; top:0; background:#272727; color:var(--yellow) }
+.mp-scroll th:first-child { text-align:left; padding-left:8px; min-width:144px; max-width:420px; white-space:normal }
+.mp-download { cursor:pointer; background:transparent; padding:8px 14px; border-radius:8px; border:1px solid #777; color:var(--paper) }
+.mp-special,.mp-links a { display:inline-block; font:800 15px/1.4 var(--body); text-decoration:none; color:var(--paper); padding:12px 0 }
+.mp-links { margin-top:36px; padding:20px 0 0; border-top:1px solid var(--line) }
+.mp-links>a { color:var(--yellow); font:800 clamp(24px,2.3vw,36px)/1.15 var(--display); text-transform:uppercase }
+.mp-links div { display:flex; gap:0 24px; flex-wrap:wrap }
+.mp-links a:target,.mp-links a:hover,.mp-special:hover,.mp-download:hover { color:var(--yellow); text-decoration:underline; text-underline-offset:5px }
+@media(max-width:960px) {
+  .mp-columns,.mp-geography { grid-template-columns:minmax(0,1fr); gap:28px }
+  .mp-map svg { max-height:304px }
+  .mp-copy .mp-figure { display:flex; gap:16px; align-items:center; max-width:360px }
+  .mp-ranking figcaption span { width:100% }
+}
+@media(max-width:560px) {
+  #content .mp h2 { font-size:clamp(33px,9.3vw,48px) }
+  .mp-compare figcaption { font-size:18px; margin-bottom:14px }
+  .mp-compare figcaption b { font-size:30px }
+  .mp-line { gap:7px; font-size:14px }
+  .mp-line i { height:14px }
+  .mp-ranking .mp-line { grid-template-columns:4em 1fr 3.7em 3.7em }
+  .mp-geography .mp-line { grid-template-columns:2em 1fr 3.7em 3.7em }
+  .mp-copy p,.mp-geotext p { font-size:17px }
+  .mp-figure strong { font-size:18vw }
+  .mp-copy .mp-figure { font-size:20px }
+  .mp-links div { gap:0 17px }
+}
+@media print {
+  .mp-download { display:none }
+  .mp-scroll { max-height:none; overflow:visible }
+}

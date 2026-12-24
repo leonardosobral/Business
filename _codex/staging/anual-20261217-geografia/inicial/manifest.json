@@ -1,0 +1,110 @@
+{
+  "cadastro": {
+    "title": "01 · País, datas e calendário",
+    "rules": {
+      "a01": "BLOQUEIO",
+      "a02": "BLOQUEIO",
+      "a03": "BLOQUEIO",
+      "a04": "BLOQUEIO",
+      "a05": "REVISÃO",
+      "a06": "REVISÃO",
+      "a07": "REVISÃO",
+      "a08": "COBERTURA"
+    }
+  },
+  "geografia": {
+    "title": "02 · Cidade, UF e chaves da carga",
+    "rules": {
+      "g01": "BLOQUEIO",
+      "g02": "BLOQUEIO",
+      "g03": "BLOQUEIO",
+      "g04": "REVISÃO",
+      "g05": "BLOQUEIO",
+      "g06": "COBERTURA",
+      "g07": "REVISÃO"
+    }
+  },
+  "organizadores": {
+    "title": "03 · Organizadores e nomes de referência",
+    "rules": {
+      "o01": "BLOQUEIO",
+      "o02": "BLOQUEIO",
+      "o03": "BLOQUEIO",
+      "o04": "BLOQUEIO",
+      "o05": "REVISÃO",
+      "o06": "REVISÃO"
+    }
+  },
+  "resultados": {
+    "title": "04 · Concluintes, status e tempos",
+    "rules": {
+      "r01": "BLOQUEIO",
+      "r02": "BLOQUEIO",
+      "r03": "REVISÃO",
+      "r04": "BLOQUEIO",
+      "r05": "REVISÃO",
+      "r06": "REVISÃO",
+      "r07": "REVISÃO",
+      "r08": "REVISÃO",
+      "r09": "REVISÃO",
+      "r10": "REVISÃO"
+    }
+  },
+  "idades": {
+    "title": "05 · Faixa da categoria e idade em 31/12",
+    "rules": {
+      "i01": "COBERTURA",
+      "i02": "COBERTURA",
+      "i03": "REVISÃO",
+      "i04": "BLOQUEIO",
+      "i05": "BLOQUEIO",
+      "i06": "BLOQUEIO",
+      "i07": "REVISÃO",
+      "i08": "REVISÃO",
+      "i09": "REVISÃO",
+      "i10": "COBERTURA",
+      "i11": "COBERTURA"
+    }
+  },
+  "categorias": {
+    "title": "06 · Fila de categorias para o DBA",
+    "rules": {
+      "c01": "COBERTURA",
+      "c02": "REVISÃO"
+    }
+  },
+  "percursos": {
+    "title": "07 · Percursos, distâncias e maratonas",
+    "rules": {
+      "d01": "BLOQUEIO",
+      "d02": "BLOQUEIO",
+      "d03": "REVISÃO",
+      "d04": "REVISÃO",
+      "d05": "REVISÃO",
+      "d06": "REVISÃO",
+      "d07": "REVISÃO"
+    }
+  },
+  "coleta": {
+    "title": "08 · Coleta, vínculos e duplicidades",
+    "rules": {
+      "v01": "REVISÃO",
+      "v02": "REVISÃO",
+      "v03": "REVISÃO",
+      "v04": "REVISÃO",
+      "v05": "REVISÃO",
+      "v06": "REVISÃO",
+      "v07": "COBERTURA",
+      "v08": "COBERTURA",
+      "v09": "REVISÃO",
+      "v10": "REVISÃO"
+    }
+  },
+  "integridade": {
+    "title": "09 · Integridade e repetição de resultados",
+    "rules": {
+      "z01": "BLOQUEIO",
+      "z02": "REVISÃO"
+    }
+  }
+}

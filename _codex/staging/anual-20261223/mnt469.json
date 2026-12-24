@@ -1,0 +1,29 @@
+{
+ "v": 3,
+ "md": "2cb09e10be5eee18d8198870a1dbebf8",
+ "metrics": {
+  "total": {
+   "a01": 0,
+   "a02": 0,
+   "a03": 0,
+   "a04": 0,
+   "a05": 3,
+   "a06": 2,
+   "a07": 6,
+   "a08": 9266
+  },
+  "nivel": {
+   "a01": "BLOQUEIO",
+   "a02": "BLOQUEIO",
+   "a03": "BLOQUEIO",
+   "a04": "BLOQUEIO",
+   "a05": "REVISÃO",
+   "a06": "REVISÃO",
+   "a07": "REVISÃO",
+   "a08": "COBERTURA"
+  }
+ },
+ "id": "836",
+ "cell": 469,
+ "n": 123
+}

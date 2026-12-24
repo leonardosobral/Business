@@ -1,0 +1,65 @@
+/* Controles do estudo anual. Tabelas largas rolam dentro do painel. */
+#content .cq-panel {
+  width:100%;min-width:0;max-width:100%;margin:clamp(22px,3vw,44px) 0 16px;
+  padding:clamp(15px,2.1vw,32px);border:1px solid #414141;border-top:3px solid var(--yellow);
+  background:#171717;color:var(--paper);font:500 16px/1.5 var(--body);
+  text-align:left;letter-spacing:normal;grid-column:1/-1;overflow-wrap:anywhere
+}
+#content .cq-panel h3 {font:800 clamp(24px,2.45vw,38px)/1.09 var(--body);color:var(--paper);letter-spacing:-.035em;text-transform:none;margin:8px 0 14px;text-wrap:balance}
+#content .cq-panel h4 {color:var(--paper);font:750 17px/1.35 var(--body);margin:0 0 10px}
+#content .cq-panel p {font:500 16px/1.5 var(--body);color:#eee;letter-spacing:0;text-wrap:pretty;margin:10px 0}
+#content .cq-panel .cq-note {font-size:15px;line-height:1.55;color:#ccc}
+.cq-panel .cq-kicker {color:var(--yellow);font:800 13px/1.5 var(--body);text-transform:uppercase;letter-spacing:.055em;display:block}
+#content .cq-panel summary {color:var(--paper);font:700 clamp(16px,1.5vw,21px)/1.4 var(--body);cursor:pointer;text-align:left;list-style:disclosure-closed inside;letter-spacing:normal;display:list-item}
+#content .cq-panel[open]>summary,#content .cq-panel details[open]>summary {list-style:disclosure-open inside;margin-bottom:18px}
+#content .cq-panel summary::marker {color:var(--yellow)}
+.cq-panel summary .cq-kicker {display:inline-block;margin-right:8px}
+#content .cq-panel details {margin-top:18px}
+#content .cq-panel a,#content .cq-links a,#content .ae-achados a.cq-origin {color:var(--yellow);font:730 14px/1.4 var(--body);text-decoration:none;text-underline-offset:4px}
+#content .ae-achados a.cq-origin {color:#d7d7d7;margin-left:0;margin-top:8px;display:block}
+#content .cq-extra a:hover,#content .ae-achados a.cq-origin:hover,#content .cq-panel summary:hover {text-decoration:underline}
+#content .cq-panel button.cq-export,#content .cq-panel select {color:var(--yellow);font:750 15px/1.25 var(--body);background:#181818;border:1px solid #777;border-radius:7px;min-height:42px;max-width:100%;padding:10px 15px;cursor:pointer;text-align:left;margin:14px 0 0;white-space:normal}
+#content .cq-panel select {color:var(--paper);margin:0 0 0 6px}
+#content .cq-panel button.cq-export:hover {background:var(--yellow);color:#111}
+#content .cq-panel :focus-visible,#content .cq-panel summary:focus-visible,#content .cq-extra:focus-visible {outline:2px solid white;outline-offset:3px}
+.cq-fork,.cq-side,.cq-items {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.8vw,44px);align-items:start}
+.cq-side {grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:center}
+#content .cq-fork>div {border-top:1px solid #555;padding-top:16px}
+#content .cq-fork ul,#content .cq-items {list-style:none;padding:0;margin:0}
+#content .cq-fork li {display:flex;align-items:baseline;gap:14px;font:560 16px/1.35 var(--body);color:#ddd;margin-top:8px}
+#content .cq-fork b,#content .cq-side strong {color:var(--yellow);font:800 28px/1.1 var(--display);letter-spacing:0;min-width:4ch;font-variant-numeric:tabular-nums}
+#content .cq-side strong {font-size:clamp(51px,5vw,78px);display:block}
+#content .cq-side p:first-of-type {font-weight:670;font-size:18px}
+#content .cq-links,.cq-between {display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:14px 0}
+.cq-between {justify-content:space-between}
+#content .cq-panel .tt-scroll {max-width:100%;min-width:0;overflow-x:auto;margin:12px 0}
+#content .cq-panel table {width:100%;border-collapse:collapse;table-layout:auto}
+#content .cq-panel caption {color:var(--paper);font:750 17px/1.35 var(--body);text-align:left;padding:10px 0}
+#content .cq-panel :is(th,td) {border-bottom:1px solid #444;font:550 14px/1.35 var(--body);padding:10px;text-align:right;letter-spacing:0;text-transform:none;white-space:nowrap;background:#171717;color:#eee;font-variant-numeric:tabular-nums}
+#content .cq-panel th:first-child {text-align:left;white-space:normal;overflow-wrap:normal;min-width:104px;max-width:240px}
+#content .cq-panel thead th {background:#282828;font-weight:750;color:var(--yellow)}
+#content .cq-items {gap:0 30px;margin:22px 0 8px}
+#content .cq-items li {padding:16px 0 9px;border-top:1px solid #555}
+#content .cq-items a {display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;font-size:17px}
+#content .cq-items span {font:750 13px/1.4 var(--body);color:#ddd}
+#content .cq-items .cq-conferido {color:var(--aqua)}
+#content .cq-items .cq-revisao {color:var(--salmon)}
+#content .cq-items p,#content .cq-list p {font-size:15px;color:#ddd}
+#content .cq-list {padding-left:22px}
+#content .cq-list li {padding:12px 0 16px;border-top:1px solid #484848}
+.cq-list span {display:block;color:#bbb;font-size:14px}
+.cq-list a {display:inline-block;margin-right:20px}
+#content .cq-board {margin-top:0;margin-bottom:32px}
+#content .cq-links button.cq-export {margin:0}
+@media(max-width:850px) {
+  .cq-fork,.cq-side,.cq-items {grid-template-columns:minmax(0,1fr)}
+  #content .cq-panel :is(th,td) {padding:8px 6px;font-size:13px}
+  #content .cq-panel th:first-child {min-width:88px}
+  #content .cq-fork li {font-size:15px}
+}
+@media print {
+  #content .cq-panel .tt-scroll {overflow:visible}
+  #content .cq-panel .cq-export {display:none}
+  #content .cq-panel :is(th,td) {font-size:10px;white-space:normal;padding:4px}
+}
+.cq-panel[id] {scroll-margin-top:100px}

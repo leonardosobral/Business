@@ -1,0 +1,19 @@
+{
+ "err": "",
+ "ms": 88,
+ "trunc": 0,
+ "hash": "f90ab186570d6abc221b52d1a4b93918e7601bb3fcc26f11b13022ea0d5900ad",
+ "date": "2026-12-17 08:10:25.217672-03",
+ "status": "ok",
+ "data": [
+  {
+   "com_5km": 5896,
+   "provas": 7763
+  }
+ ],
+ "version": 1,
+ "id": "529",
+ "cell": "544",
+ "key": 384,
+ "rows": 1
+}

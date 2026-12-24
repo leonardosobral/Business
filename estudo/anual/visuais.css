@@ -1,0 +1,80 @@
+/* A mesma divisão do sumário acompanha a leitura por capítulo e a contínua. */
+#content .section-number { flex-wrap:wrap; row-gap:6px }
+#content .section-number .va-topic {
+  font:750 12px/1.35 var(--body); letter-spacing:.055em; color:var(--aqua);
+  text-transform:uppercase; text-wrap:balance
+}
+#content .va-start:not(.chapter-start)>.wrap {
+  border-image:linear-gradient(to right,var(--aqua) 0 64px,#85ced146 64px, var(--line) 60%) 1;
+  border-width:1px 0 0; border-style:solid
+}
+#content .va-start:not(.chapter-start) { background:radial-gradient(ellipse 52% 230px at 13% 0,#85ced10b,transparent),var(--ink) }
+@media(min-width:701px) {
+  #content .section-number .va-topic { padding-left:12px; border-left:1px solid #666 }
+}
+@media(max-width:700px) {
+  #content .section-number .va-topic { flex-basis:100%; font-size:10px }
+}
+.va-sr { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; white-space:nowrap }
+
+/* Cascata. O nível de saída de uma contribuição é a entrada da seguinte. */
+.va-balance { container-type:inline-size; font-variant-numeric:tabular-nums }
+.va-waterfall {
+  position:relative; display:flex; height:clamp(116px,25cqw,180px);
+  margin:28px 0 14px; background:repeating-linear-gradient(#ffffff13 0 1px,transparent 1px 25%)
+}
+.va-waterfall::before { content:""; position:absolute; inset-inline:0; bottom:var(--zero); border-top:1px solid #888 }
+.va-waterfall::after { content:"0"; position:absolute; bottom:var(--zero); transform:translateY(50%); color:#ccc; background:var(--ink); font:700 11px var(--body); padding-right:4px }
+.va-balance :is(.va-step,li) { --tone:var(--yellow); min-width:0; flex:1; position:relative }
+.va-balance .va-loss { --tone:var(--salmon) }
+.va-balance :is(.va-step,li):last-child { --tone:var(--aqua) }
+.va-step span {
+  position:absolute; bottom:var(--base); height:var(--size); left:19%; width:62%;
+  background:linear-gradient(0deg,color-mix(in srgb,var(--tone) 20%,transparent),color-mix(in srgb,var(--tone) 78%,transparent));
+  border-top:3px solid var(--tone); min-height:3px; box-sizing:border-box
+}
+.va-step.va-loss span { transform:scaleY(-1) }
+.va-step:last-child span { background:var(--tone) }
+.va-step:not(:last-child)::after { content:""; position:absolute; left:81%; bottom:var(--level); width:38%; border-top:1px dashed #aaa }
+.va-balance ol { list-style:none; padding:0; margin:0; color:var(--paper); font:650 clamp(13px,2.5cqw,15px)/1.35 var(--body) }
+.va-balance li { display:grid; grid-template-columns:20px 1fr auto; gap:8px; padding:7px 0; align-items:center; border-bottom:1px solid var(--line) }
+.va-balance li strong { color:var(--tone); font:800 22px/1 var(--display); white-space:nowrap }
+.va-waterfall { margin-bottom:35px }
+.va-step small { position:absolute; top:calc(100% + 6px); left:50%; transform:translateX(-50%) }
+.va-balance small { display:block; font:800 12px/1.35 var(--body); color:var(--tone); text-align:center }
+/* Até quatro colunas e rótulos curtos cabem sob o desenho. */
+@container (min-width:511px) {
+  .va-compact ol { display:flex; text-align:center }
+  .va-compact li { display:flex; flex-direction:column; padding:0 5px; gap:6px; border:none; text-wrap:balance }
+  .va-compact li strong { order:-1; font-size:clamp(21px,4.9cqw,34px) }
+  .va-compact small { display:none }
+  .va-compact .va-waterfall { margin-bottom:14px }
+}
+/* Sazonalidade. A forma dos pontos identifica o ano mesmo sem cor. */
+.va-months,.va-calendar { container-type:inline-size; position:relative; margin:28px auto 12px; padding-top:6px }
+.va-series {
+  height:clamp(142px,32cqw,224px); position:relative; pointer-events:none;
+  background:repeating-linear-gradient(#ffffff1c 0 1px,transparent 1px 25%); border-bottom:1px solid #727272
+}
+.va-series svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible }
+.va-series .va-then { stroke:var(--aqua); stroke-width:2 }
+.va-series .va-now { stroke:var(--yellow); stroke-width:3 }
+.va-series span { position:absolute; height:100%; top:0 }
+.va-series i { position:absolute; transform:translate(-50%,-50%); border-radius:50%; width:clamp(7px,1.8cqw,12px); aspect-ratio:1; background:var(--yellow); border:1.5px solid var(--ink) }
+.va-series i.va-then { border:2px solid var(--aqua); background:var(--ink); transform:translate(-50%,-50%) rotate(45deg); border-radius:0 }
+.va-labels,.va-calendar [role=group] { display:flex; text-align:center; font:750 clamp(9px,2.55cqw,15px)/1.45 var(--body); color:var(--paper) }
+.va-labels>span { flex:1; min-width:0; padding-top:13px }
+.va-calendar [role=group] { position:absolute; inset:0 }
+.va-calendar { padding-bottom:42px }
+.va-calendar [role=group] button {
+  background:none; color:inherit; font:inherit; border:none; border-radius:4px; min-width:0; flex:1;
+  padding:0 0 6px; display:flex; align-items:flex-end; justify-content:center; cursor:pointer
+}
+.va-calendar button:hover { background:#ffffff0e }
+.va-calendar button[aria-pressed=true] { color:var(--yellow); background:#f4b12018; box-shadow:inset 0 -3px var(--yellow) }
+.cal-months .months-cursor span:not(:last-child)::before,.tt-geo figure:has(.va-months) .tt-dot:not(.now) {
+  border:2px solid var(--aqua); background:transparent; border-radius:0; transform:rotate(45deg)
+}
+@media print {
+  .va-waterfall,.va-series { print-color-adjust:exact }
+}

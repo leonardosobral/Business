@@ -393,6 +393,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   .result-import-page [data-result-import-link-open][hidden],
   .result-import-page [data-result-import-resume-data][hidden],
   .result-import-page [data-result-import-suggestions-page][hidden],
+  .result-import-page [data-review-open][hidden],
   .result-import-page [data-result-import-link-feedback][hidden] {
     display: none !important;
   }
@@ -869,6 +870,9 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
               <button class="btn btn-outline-warning btn-sm" type="button" data-result-import-suggestions-page hidden>
                 <i class="fa-solid fa-magnifying-glass me-1" aria-hidden="true"></i>Analisar sugestões desta página
               </button>
+              <button class="btn btn-warning btn-sm" type="button" data-review-open aria-haspopup="dialog" aria-controls="result-import-review" hidden>
+                <i class="fa-solid fa-list-check me-1" aria-hidden="true"></i>Revisar vínculos em lote
+              </button>
               <cfif VARIABLES.resultImportLinkFilter EQ "sem">
                 <cfoutput><a class="btn btn-outline-light btn-sm" href="#encodeForHTMLAttribute(resultImportQueueUrl({pagina=1,id=''}))#"
                     title="Atualizar a ordem da fila usando as sugestões já analisadas">Atualizar ordem</a></cfoutput>
@@ -978,6 +982,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                                 data-result-import-express-allowed="#(resultImportLinkPrimary AND NOT resultImportSavedLink) ? 'true' : 'false'#"
                                 data-result-import-awaiting-allowed="#(resultImportLinkPrimary AND NOT resultImportSavedLink AND NOT val(suggested_event_id ?: 0)) ? 'true' : 'false'#"
                                 data-previous-event-id="#resultImportSavedLink#"
+                                <cfif resultImportLinkPrimary AND NOT resultImportSavedLink AND NOT val(suggested_event_id ?: 0) AND link_source NEQ "ambiguous">data-review-eligible</cfif>
                                 data-current-event-id="#event_active ? val(suggested_event_id) : 0#"
                                 data-current-event-name="#encodeForHTMLAttribute(nome_evento ?: '')#"
                                 <cfif resultImportLinkPrimary>data-link-suggestion="#encodeForHTMLAttribute(serializeJSON(resultImportCachedSuggestion))#"</cfif>
@@ -1106,6 +1111,46 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
     </dialog>
   </cfif>
   <cfif VARIABLES.resultImportCanSaveLink AND NOT len(VARIABLES.resultImportError)>
+    <dialog class="ri-review" id="result-import-review" aria-labelledby="review-title">
+      <header class="ri-review-top">
+        <div class="ri-review-line">
+          <h2 id="review-title" class="h5 m-0">Revisar vínculos em lote</h2>
+          <div class="ri-review-legend">
+            <span>✓ Coincide</span><span>≈ Parcial</span><span>× Diverge</span><span>– Sem dados</span>
+          </div>
+          <button type="button" class="btn btn-sm btn-outline-light" data-review-close>Fechar</button>
+        </div>
+        <div class="ri-review-line">
+          <div class="ri-review-tools">
+            <label for="review-filter" class="small">Exibir</label>
+            <select id="review-filter" class="form-select form-select-sm" autofocus>
+              <option value="matches">Com sugestão</option>
+              <option value="strong">Mais seguras</option>
+              <option value="review">Conferir</option>
+              <option value="none">Sem sugestão</option>
+              <option value="all">Todas desta página</option>
+            </select>
+            <button type="button" class="btn btn-sm btn-outline-warning" data-review-strong disabled>Marcar mais seguras</button>
+            <button type="button" class="btn btn-sm btn-link text-muted" data-review-clear disabled>Limpar seleção</button>
+          </div>
+          <span class="small text-muted" role="status" data-review-progress></span>
+        </div>
+      </header>
+      <div class="ri-review-scroll" tabindex="0" role="region" aria-label="Comparação das provas">
+        <div class="ri-review-head" aria-hidden="true">
+          <span>Origem · RaceTag</span><span>Catálogo · Road Runners</span><span>Conferência</span>
+        </div>
+        <div data-review-list></div>
+        <p class="p-4 text-center text-muted" data-review-empty></p>
+      </div>
+      <footer class="ri-review-line">
+        <div class="small">
+          <strong role="status" data-review-summary></strong>
+          <div class="text-muted">Só salva os vínculos. O cron confere a autorização antes de importar.</div>
+        </div>
+        <button type="button" class="btn btn-warning btn-sm" data-review-save disabled>Confirmar vínculos</button>
+      </footer>
+    </dialog>
     <dialog class="result-import-link-dialog" id="result-import-link-dialog" data-result-import-link-dialog aria-labelledby="result-import-link-title">
       <h2 id="result-import-link-title" class="h5 mb-1" data-result-import-link-title>Vincular prova</h2>
       <p class="small text-muted mb-3" data-result-import-link-source></p>
@@ -1213,5 +1258,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   }
 </script>
 <cfif VARIABLES.resultImportCanSaveLink>
-  <script src="/assets/js/result-import-link.js?v=20261130-dados-origem" defer></script>
+  <link rel="stylesheet" href="/assets/css/result-import-review.css?v=20261217-3"/>
+  <script src="/assets/js/result-import-review.js?v=20261217-3" defer></script>
+  <script src="/assets/js/result-import-link.js?v=20261217-1" defer></script>
 </cfif>

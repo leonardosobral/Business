@@ -1,0 +1,27 @@
+{
+ "v": 3,
+ "md": "c0a738cbfb454cf459544a97bfaae57c",
+ "metrics": {
+  "total": {
+   "g02": 2,
+   "g01": 1,
+   "g04": 12,
+   "g03": 10,
+   "g06": 293,
+   "g05": 0,
+   "g07": 9
+  },
+  "nivel": {
+   "g02": "BLOQUEIO",
+   "g01": "BLOQUEIO",
+   "g04": "REVISÃO",
+   "g03": "BLOQUEIO",
+   "g06": "COBERTURA",
+   "g05": "BLOQUEIO",
+   "g07": "REVISÃO"
+  }
+ },
+ "id": "837",
+ "cell": 470,
+ "n": 10
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "total": 5146794,
+  "ano": 2025,
+  "cadastradas": 9060,
+  "provas": 4986,
+  "coletadas": 4988,
+  "janela": "ate16"
+ },
+ {
+  "total": 24829,
+  "ano": 2025,
+  "cadastradas": 51,
+  "provas": 30,
+  "coletadas": 30,
+  "janela": "fim_semana"
+ },
+ {
+  "total": 44886,
+  "ano": 2025,
+  "cadastradas": 115,
+  "provas": 58,
+  "coletadas": 58,
+  "janela": "outros"
+ },
+ {
+  "total": 6908221,
+  "ano": 2026,
+  "cadastradas": 12421,
+  "provas": 8119,
+  "coletadas": 8165,
+  "janela": "ate16"
+ },
+ {
+  "total": 146078,
+  "ano": 2026,
+  "cadastradas": 287,
+  "provas": 172,
+  "coletadas": 176,
+  "janela": "fim_semana"
+ },
+ {
+  "total": 3169,
+  "ano": 2026,
+  "cadastradas": 20,
+  "provas": 8,
+  "coletadas": 8,
+  "janela": "outros"
+ }
+]

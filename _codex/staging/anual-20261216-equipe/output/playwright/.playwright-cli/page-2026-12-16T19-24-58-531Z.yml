@@ -1,0 +1,812 @@
+- generic [active] [ref=f8e1]:
+  - banner [ref=f8e2]:
+    - generic [ref=f8e3]: ROAD RUNNERS · INTELIGÊNCIA SOBRE CORRIDA
+    - link "Biblioteca de imprensa" [ref=f8e4] [cursor=pointer]:
+      - /url: /brasilquecorreprovas/imprensa/
+  - generic [ref=f8e5]:
+    - paragraph [ref=f8e6]: ESTUDO WEB · MARATONAS DO BRASIL · FONTES RENOVADAS09/11/2026
+    - heading "O que as maratonas revelam." [level=1] [ref=f8e7]
+    - paragraph [ref=f8e8]: A referência de 2025 reúne conclusões, perfil e desempenho do ano completo. Veja todas as maratonas da seleção, os destaques das dez maiores e a comparação com suas edições de 2024.
+    - group "Escolha a edição do estudo" [ref=f8e9]:
+      - button "2025 Referência · ano completo" [pressed] [ref=f8e10] [cursor=pointer]:
+        - text: "2025"
+        - generic [ref=f8e11]: Referência · ano completo
+    - paragraph [ref=f8e12]: Você está lendo 2025 · janeiro a dezembro.
+    - generic [ref=f8e13]:
+      - link "Explorar os dados" [ref=f8e14] [cursor=pointer]:
+        - /url: "#resumo"
+      - link "Fontes e critérios" [ref=f8e15] [cursor=pointer]:
+        - /url: "#fontes"
+  - navigation "Seções do estudo" [ref=f8e16]:
+    - generic [ref=f8e17]:
+      - generic [ref=f8e18]: Edição
+      - combobox "Edição" [ref=f8e19]:
+        - option "2025 · ano completo" [selected]
+    - generic [ref=f8e20]:
+      - link "Resumo" [ref=f8e21] [cursor=pointer]:
+        - /url: "#resumo"
+      - link "42 km e distâncias" [ref=f8e22] [cursor=pointer]:
+        - /url: "#contexto"
+      - link "Perfil por distância" [ref=f8e23] [cursor=pointer]:
+        - /url: "#perfil-distancias"
+      - link "Brasil × Nova York" [ref=f8e24] [cursor=pointer]:
+        - /url: "#nova-york"
+      - link "2024 × 2025" [ref=f8e25] [cursor=pointer]:
+        - /url: "#pares"
+      - link "Dez maiores" [ref=f8e26] [cursor=pointer]:
+        - /url: "#top10"
+      - link "Todas as maratonas" [ref=f8e27] [cursor=pointer]:
+        - /url: "#todas-maratonas"
+      - link "Tempos" [ref=f8e28] [cursor=pointer]:
+        - /url: "#tempos"
+      - link "Sub4/3/2h30" [ref=f8e29] [cursor=pointer]:
+        - /url: "#cortes"
+      - link "Grupos rápidos" [ref=f8e30] [cursor=pointer]:
+        - /url: "#grupos"
+      - link "Pódios" [ref=f8e31] [cursor=pointer]:
+        - /url: "#podios"
+      - link "Idades e gerações" [ref=f8e32] [cursor=pointer]:
+        - /url: "#perfil"
+      - link "Território" [ref=f8e33] [cursor=pointer]:
+        - /url: "#territorio"
+      - link "Fichas · top 10" [ref=f8e34] [cursor=pointer]:
+        - /url: "#catalogo"
+      - link "Faixas 42 km" [ref=f8e35] [cursor=pointer]:
+        - /url: "#base42"
+      - link "Cobertura" [ref=f8e36] [cursor=pointer]:
+        - /url: "#cobertura"
+      - link "Fontes" [ref=f8e37] [cursor=pointer]:
+        - /url: "#fontes"
+  - main [ref=f8e38]:
+    - generic [ref=f8e39]:
+      - paragraph [ref=f8e40]: 2025 · janeiro a dezembro
+      - 'heading "A referência de 2025: o ano completo." [level=2] [ref=f8e41]'
+      - generic [ref=f8e42]:
+        - article [ref=f8e43]:
+          - strong [ref=f8e44]: "41"
+          - heading "Maratonas na seleção" [level=3] [ref=f8e45]
+          - paragraph [ref=f8e46]: Provas de janeiro a dezembro com resultados selecionados.
+        - article [ref=f8e47]:
+          - strong [ref=f8e48]: "54.234"
+          - heading "Conclusões registradas" [level=3] [ref=f8e49]
+          - paragraph [ref=f8e50]: Uma pessoa pode concluir mais de uma maratona.
+        - article [ref=f8e51]:
+          - strong [ref=f8e52]: 22,9%
+          - heading "Participação feminina" [level=3] [ref=f8e53]
+          - paragraph [ref=f8e54]: 12.443 conclusões na seleção.
+      - generic [ref=f8e55]:
+        - heading "Como ler este estudo" [level=3] [ref=f8e56]
+        - paragraph [ref=f8e57]: Os gráficos e as fichas abaixo estão em 2025. O seletor fixo troca toda a edição.
+        - paragraph [ref=f8e58]: Esta edição reúne as provas selecionadas de janeiro a dezembro de 2025. O quadro de evolução compara as mesmas maratonas em 2024 e 2025, com o ano completo dos dois lados. Os gráficos de desempenho comparam as dez maiores dentro de 2025; perfil, calendário e território abrangem toda a seleção.
+      - paragraph [ref=f8e59]:
+        - text: Seleção conciliada com a referência CR; não é um censo nacional. As dez maiores concentram as fichas de desempenho. Todas as provas estão na
+        - link "relação completa das 41 maratonas" [ref=f8e60] [cursor=pointer]:
+          - /url: "#todas-maratonas"
+        - text: e nos consolidados de perfil, calendário e território.
+    - generic [ref=f8e61]:
+      - paragraph [ref=f8e62]: ESCALA DA MARATONA · 2025 · janeiro a dezembro
+      - heading "Quanto os 42 km representam na corrida brasileira?" [level=2] [ref=f8e63]
+      - generic [ref=f8e64]:
+        - article [ref=f8e65]:
+          - strong [ref=f8e66]: 1,14%
+          - heading "Das conclusões são de 42 km" [level=3] [ref=f8e67]
+          - paragraph [ref=f8e68]: Participação na base geral de corrida de rua.
+        - article [ref=f8e69]:
+          - strong [ref=f8e70]: "59.698"
+          - heading "Conclusões nos 42 km" [level=3] [ref=f8e71]
+          - paragraph [ref=f8e72]: Percursos de 42 a 42,2 km, no período desta edição.
+        - article [ref=f8e73]:
+          - strong [ref=f8e74]: 5.238.113
+          - heading "Conclusões com distância válida" [level=3] [ref=f8e75]
+          - paragraph [ref=f8e76]: Base de corrida de rua usada no comparativo abaixo.
+      - paragraph [ref=f8e77]: Os 42 km são uma parte do conjunto das corridas de rua. Aqui entram os resultados da base geral, com os mesmos critérios entre as distâncias; o recorte é mais amplo que as 41 maratonas selecionadas para este estudo. Registros com modalidade ou distância pendente de revisão permanecem nesta base geral.
+      - generic [ref=f8e78]:
+        - generic [ref=f8e79]:
+          - heading "Como as conclusões se distribuem entre as distâncias" [level=3] [ref=f8e80]
+          - img "Como as conclusões se distribuem entre as distâncias" [ref=f8e82]
+        - generic [ref=f8e83]:
+          - heading "Participação feminina dentro de cada distância" [level=3] [ref=f8e84]
+          - img "Participação feminina dentro de cada distância" [ref=f8e86]
+      - paragraph [ref=f8e87]: "Cada barra de participação feminina usa o total da própria distância como denominador. Distâncias: 5 e 10 km exatos; 21 a 21,2 km; 42 a 42,2 km; demais distâncias agrupadas em “Outras”. Conclusões não são pessoas únicas: um corredor pode aparecer em mais de uma prova. A edição de 2025 cobre o ano completo; a de 2026, janeiro a setembro. A troca de edição não constitui uma comparação de crescimento entre períodos equivalentes."
+      - group [ref=f8e88]:
+        - generic "Ver valores e fontes do contexto" [ref=f8e89] [cursor=pointer]
+      - generic [ref=f8e90]:
+        - paragraph [ref=f8e91]: OUTRA MEDIDA · O CALENDÁRIO CADASTRADO
+        - heading "Quantas provas oferecem uma maratona?" [level=3] [ref=f8e92]
+        - generic [ref=f8e93]:
+          - article [ref=f8e94]:
+            - strong [ref=f8e95]: "87"
+            - heading "Provas com 42 km cadastrados" [level=3] [ref=f8e96]
+            - paragraph [ref=f8e97]: Percurso de rua de 42 a 42,2 km informado no cadastro.
+          - article [ref=f8e98]:
+            - strong [ref=f8e99]: 1,0%
+            - heading "Do calendário de corrida de rua" [level=3] [ref=f8e100]
+            - paragraph [ref=f8e101]: 87 de 8.801 provas no mesmo período.
+          - article [ref=f8e102]:
+            - strong [ref=f8e103]: "63"
+            - heading "Com resultados de 42 km coletados" [level=3] [ref=f8e104]
+            - paragraph [ref=f8e105]: A presença de resultados não confirma uma coleta completa.
+        - paragraph [ref=f8e106]: "Cadastro, coleta e seleção editorial são medidas diferentes. Prova cadastrada não confirma realização. Estes números não são o tamanho da seleção de 41 maratonas, e não representam uma contagem de atletas. Fonte do cadastro: principal2025 histórico205, fonte original137; período janeiro a dezembro de 2025."
+    - generic [ref=f8e107]:
+      - paragraph [ref=f8e108]: CONTEXTO DO ESTUDO PRINCIPAL · 2025 · janeiro a dezembro
+      - heading "Quem aparece em cada faixa de distância?" [level=2] [ref=f8e109]
+      - paragraph [ref=f8e110]: Esta leitura coloca as distâncias longas ao lado das mais curtas. 30 km ou mais inclui maratonas e outras distâncias; não é um recorte exclusivo dos 42 km nem da seleção de maratonas deste estudo.
+      - generic [ref=f8e111]:
+        - heading "Gerações dentro de cada faixa de distância" [level=3] [ref=f8e112]
+        - img "Gerações dentro de cada faixa de distância" [ref=f8e114]
+      - paragraph [ref=f8e115]: "São percentuais de participações, não de pessoas únicas. As faixas são: distância positiva abaixo de 6 km; 6 a menos de 11 km; 11 a menos de 30 km; 30 km ou mais. O gráfico de gerações mantém toda a base, inclusive os casos sem classificação."
+      - paragraph [ref=f8e116]: "Cada faixa de distância usa seu próprio total de participações como denominador. Nos 30 km ou mais, 45,5% da base permanece sem geração atribuída. A troca de edição não mede mudança de perfil: 2025 é anual e 2026 cobre janeiro a setembro, com coberturas de idade diferentes."
+      - group [ref=f8e117]:
+        - generic "Valores, composição das gerações e fontes" [ref=f8e118] [cursor=pointer]
+      - group [ref=f8e119]:
+        - 'generic "Outra leitura: como as distâncias se distribuem dentro de cada grupo?" [ref=f8e120] [cursor=pointer]'
+    - generic [ref=f8e121]:
+      - paragraph [ref=f8e122]: REFERÊNCIA INTERNACIONAL · ANO COMPLETO DE 2025
+      - heading "Dez maratonas brasileiras e uma edição de Nova York." [level=2] [ref=f8e123]
+      - paragraph [ref=f8e124]: Em 2025, Nova York reuniu 15.824 concluintes a mais que a soma das dez maratonas brasileiras desta seleção. É uma referência para discutir escala e oportunidades no país.
+      - generic [ref=f8e125]:
+        - article [ref=f8e126]:
+          - strong [ref=f8e127]: "43.395"
+          - heading "Top 10 Brasil · 2025" [level=3] [ref=f8e128]
+          - paragraph [ref=f8e129]: Soma das conclusões das dez provas selecionadas.
+        - article [ref=f8e130]:
+          - strong [ref=f8e131]: "59.219"
+          - heading "Nova York · 2025" [level=3] [ref=f8e132]
+          - paragraph [ref=f8e133]: Concluintes de uma edição, segundo os resultados da NYRR.
+        - article [ref=f8e134]:
+          - strong [ref=f8e135]: 73,3%
+          - heading "É a proporção Brasil Top 10 / NY" [level=3] [ref=f8e136]
+          - paragraph [ref=f8e137]: Referência de escala entre esses dois volumes.
+      - generic [ref=f8e138]:
+        - heading "Conclusões em 2025 · dez provas brasileiras e uma edição de Nova York" [level=3] [ref=f8e139]
+        - img "Conclusões em 2025 · dez provas brasileiras e uma edição de Nova York" [ref=f8e141]
+      - generic [ref=f8e142]:
+        - heading "O mesmo ano, com populações diferentes." [level=3] [ref=f8e143]
+        - paragraph [ref=f8e144]: Nova York reúne participantes internacionais; seu número não representa os Estados Unidos. A soma brasileira reúne dez eventos e pode contar a mesma pessoa mais de uma vez. Os critérios das fontes também diferem.
+        - paragraph [ref=f8e145]: Este quadro não estima crescimento nem o tamanho do mercado nacional.
+      - paragraph [ref=f8e146]:
+        - text: "Fonte:"
+        - link "resultados oficiais da NYRR · edição 2025" [ref=f8e147] [cursor=pointer]:
+          - /url: https://results.nyrr.org/event/M2025/overview
+        - text: · consulta em 2026-10-19 · notebook, congelamento 358.
+      - group [ref=f8e148]:
+        - generic "Conferência da referência de Nova York" [ref=f8e149] [cursor=pointer]
+    - generic [ref=f8e150]:
+      - paragraph [ref=f8e151]: 2024 × 2025 · JANEIRO A DEZEMBRO NOS DOIS ANOS
+      - heading "Como as mesmas maratonas mudaram em 2025." [level=2] [ref=f8e152]
+      - generic [ref=f8e153]:
+        - article [ref=f8e154]:
+          - strong [ref=f8e155]: +29,4%
+          - heading "Conclusões nas mesmas provas" [level=3] [ref=f8e156]
+          - paragraph [ref=f8e157]: 37.001 em 2024 → 47.861 em 2025.
+        - article [ref=f8e158]:
+          - strong [ref=f8e159]: "20"
+          - heading "Provas pareadas" [level=3] [ref=f8e160]
+          - paragraph [ref=f8e161]: Uma edição em 2024 e outra em 2025; ano completo dos dois lados.
+        - article [ref=f8e162]:
+          - strong [ref=f8e163]: 88,2%
+          - heading "Do volume selecionado de 2025" [level=3] [ref=f8e164]
+          - paragraph [ref=f8e165]: 47.861 de 54.234 conclusões da seleção de 2025.
+      - paragraph [ref=f8e166]: O comparativo reúne 20 maratonas com resultados registrados nos dois anos, conciliadas por prova e conferidas na lista individual da Contra-Relógio. Os volumes das barras vêm da base Road Runners. Somamos as conclusões de cada ano antes de calcular a variação; não é a média das porcentagens por prova.
+      - generic [ref=f8e167]:
+        - heading "Os dez maiores pares por volume em 2025 · conclusões registradas" [level=3] [ref=f8e168]
+        - img "Os dez maiores pares por volume em 2025 · conclusões registradas" [ref=f8e170]
+      - paragraph [ref=f8e171]: Cada dupla de barras representa a mesma maratona em 2024 e 2025, considerando janeiro a dezembro. O gráfico destaca os dez maiores pares; os indicadores acima incluem todos os 20.
+      - group [ref=f8e172]:
+        - generic "Abrir os 20 pares e suas variações" [ref=f8e173] [cursor=pointer]
+      - paragraph [ref=f8e174]: "Variação descritiva de conclusões registradas. Diferenças na coleta podem influenciar o resultado; o comparativo não isola crescimento real e não representa o mercado nacional. Fonte: notebook, congelamento 343. A conciliação com a referência CR está detalhada em Fontes."
+    - generic [ref=f8e175]:
+      - paragraph [ref=f8e176]: CAPÍTULO PRINCIPAL · MESMOS CONGELAMENTOS
+      - heading "As dez maiores, vistas por dentro." [level=2] [ref=f8e177]
+      - paragraph [ref=f8e178]: 2025 · janeiro a dezembro. As dez maiores maratonas da seleção, ordenadas por conclusões. Estes gráficos comparam provas dentro de 2025. A evolução em relação a 2024 está no quadro dos 20 pares acima.
+      - generic [ref=f8e179]:
+        - article [ref=f8e180]:
+          - strong [ref=f8e181]: "43.395"
+          - heading "Conclusões nas dez maiores" [level=3] [ref=f8e182]
+          - paragraph [ref=f8e183]: Soma das mesmas dez provas do quadro abaixo.
+        - article [ref=f8e184]:
+          - strong [ref=f8e185]: 24,0%
+          - heading "Participação feminina nas dez" [level=3] [ref=f8e186]
+          - paragraph [ref=f8e187]: 10.420 conclusões femininas na mesma seleção.
+        - article [ref=f8e188]:
+          - strong [ref=f8e189]: 80,0%
+          - heading "Do volume da seleção ampliada" [level=3] [ref=f8e190]
+          - paragraph [ref=f8e191]: 43.395 de 54.234 conclusões nas 41 maratonas selecionadas.
+      - generic [ref=f8e192]:
+        - generic [ref=f8e193]:
+          - heading "Participações por prova" [level=3] [ref=f8e194]
+          - img "Participações por prova" [ref=f8e196]
+        - generic [ref=f8e197]:
+          - heading "Composição por sexo" [level=3] [ref=f8e198]
+          - img "Composição por sexo" [ref=f8e200]
+      - group [ref=f8e201]:
+        - generic "Ver os números das dez maiores" [ref=f8e202] [cursor=pointer]
+      - group [ref=f8e203]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e204] [cursor=pointer]
+    - generic [ref=f8e205]:
+      - paragraph [ref=f8e206]: SELEÇÃO COMPLETA · 2025 · janeiro a dezembro
+      - heading "Todas as 41 maratonas desta edição." [level=2] [ref=f8e207]
+      - paragraph [ref=f8e208]: "Esta é a relação completa das provas incluídas no estudo: 41 maratonas e 54.234 conclusões registradas. Os gráficos e as fichas de desempenho destacam as dez maiores; esta tabela permite consultar cada prova da seleção."
+      - paragraph [ref=f8e209]: Deslize a tabela para o lado para ver todas as colunas.
+      - region "Todas as maratonas da seleção de 2025" [ref=f8e210]:
+        - table [ref=f8e211]:
+          - caption [ref=f8e212]: Ordem por número de concluintes · 2025 · janeiro a dezembro
+          - rowgroup [ref=f8e213]:
+            - row [ref=f8e214]:
+              - columnheader "Maratona · data e local" [ref=f8e215]
+              - columnheader "Concluintes" [ref=f8e216]
+              - columnheader "Mulheres" [ref=f8e217]
+              - columnheader "Homens" [ref=f8e218]
+          - rowgroup [ref=f8e219]:
+            - row [ref=f8e220]:
+              - rowheader "1. Maratona Internacional do Rio de Janeiro 2025 22/06/2025 · Rio de Janeiro/RJ" [ref=f8e221]:
+                - text: 1. Maratona Internacional do Rio de Janeiro 2025
+                - generic [ref=f8e222]: 22/06/2025 · Rio de Janeiro/RJ
+              - cell "13.132" [ref=f8e223]
+              - cell "3.784" [ref=f8e224]
+              - cell "9.348" [ref=f8e225]
+            - row [ref=f8e226]:
+              - rowheader "2. Maratona Internacional de Porto Alegre 2025 08/06/2025 · Porto Alegre/RS" [ref=f8e227]:
+                - text: 2. Maratona Internacional de Porto Alegre 2025
+                - generic [ref=f8e228]: 08/06/2025 · Porto Alegre/RS
+              - cell "5.769" [ref=f8e229]
+              - cell "1.480" [ref=f8e230]
+              - cell "4.289" [ref=f8e231]
+            - row [ref=f8e232]:
+              - rowheader "3. SP City Marathon 2025 27/07/2025 · São Paulo/SP" [ref=f8e233]:
+                - text: 3. SP City Marathon 2025
+                - generic [ref=f8e234]: 27/07/2025 · São Paulo/SP
+              - cell "5.386" [ref=f8e235]
+              - cell "1.093" [ref=f8e236]
+              - cell "4.293" [ref=f8e237]
+            - row [ref=f8e238]:
+              - rowheader "4. Maratona Internacional de Floripa 2025 31/08/2025 · Florianópolis/SC" [ref=f8e239]:
+                - text: 4. Maratona Internacional de Floripa 2025
+                - generic [ref=f8e240]: 31/08/2025 · Florianópolis/SC
+              - cell "5.137" [ref=f8e241]
+              - cell "1.484" [ref=f8e242]
+              - cell "3.653" [ref=f8e243]
+            - row [ref=f8e244]:
+              - rowheader "5. Maratona Internacional de São Paulo 2025 06/04/2025 · São Paulo/SP" [ref=f8e245]:
+                - text: 5. Maratona Internacional de São Paulo 2025
+                - generic [ref=f8e246]: 06/04/2025 · São Paulo/SP
+              - cell "4.856" [ref=f8e247]
+              - cell "769" [ref=f8e248]
+              - cell "4.087" [ref=f8e249]
+            - row [ref=f8e250]:
+              - rowheader "6. Maratona de Curitiba 2025 23/11/2025 · Curitiba/PR" [ref=f8e251]:
+                - text: 6. Maratona de Curitiba 2025
+                - generic [ref=f8e252]: 23/11/2025 · Curitiba/PR
+              - cell "3.034" [ref=f8e253]
+              - cell "602" [ref=f8e254]
+              - cell "2.432" [ref=f8e255]
+            - row [ref=f8e256]:
+              - rowheader "7. Maratona Monumental de Brasília 2025 23/11/2025 · Brasília/DF" [ref=f8e257]:
+                - text: 7. Maratona Monumental de Brasília 2025
+                - generic [ref=f8e258]: 23/11/2025 · Brasília/DF
+              - cell "1.848" [ref=f8e259]
+              - cell "367" [ref=f8e260]
+              - cell "1.481" [ref=f8e261]
+            - row [ref=f8e262]:
+              - rowheader "8. New Balance 42k Porto Alegre 27/04/2025 · Porto Alegre/RS" [ref=f8e263]:
+                - text: 8. New Balance 42k Porto Alegre
+                - generic [ref=f8e264]: 27/04/2025 · Porto Alegre/RS
+              - cell "1.765" [ref=f8e265]
+              - cell "387" [ref=f8e266]
+              - cell "1.378" [ref=f8e267]
+            - row [ref=f8e268]:
+              - rowheader "9. Maratona de Aracaju 2025 26/10/2025 · Aracaju/SE" [ref=f8e269]:
+                - text: 9. Maratona de Aracaju 2025
+                - generic [ref=f8e270]: 26/10/2025 · Aracaju/SE
+              - cell "1.363" [ref=f8e271]
+              - cell "268" [ref=f8e272]
+              - cell "1.095" [ref=f8e273]
+            - row [ref=f8e274]:
+              - rowheader "10. Maratona de Salvador 2025 21/09/2025 · Salvador/BA" [ref=f8e275]:
+                - text: 10. Maratona de Salvador 2025
+                - generic [ref=f8e276]: 21/09/2025 · Salvador/BA
+              - cell "1.105" [ref=f8e277]
+              - cell "186" [ref=f8e278]
+              - cell "919" [ref=f8e279]
+            - row [ref=f8e280]:
+              - rowheader "11. 8º Maratona Sorocaba Novembro Azul 30/11/2025 · Sorocaba/SP" [ref=f8e281]:
+                - text: 11. 8º Maratona Sorocaba Novembro Azul
+                - generic [ref=f8e282]: 30/11/2025 · Sorocaba/SP
+              - cell "1.028" [ref=f8e283]
+              - cell "139" [ref=f8e284]
+              - cell "889" [ref=f8e285]
+            - row [ref=f8e286]:
+              - rowheader "12. Maratona de João Pessoa 2025 20/04/2025 · João Pessoa/PB" [ref=f8e287]:
+                - text: 12. Maratona de João Pessoa 2025
+                - generic [ref=f8e288]: 20/04/2025 · João Pessoa/PB
+              - cell "858" [ref=f8e289]
+              - cell "143" [ref=f8e290]
+              - cell "715" [ref=f8e291]
+            - row [ref=f8e292]:
+              - rowheader "13. Maratona de Vitória 2025 31/08/2025 · Vitória/ES" [ref=f8e293]:
+                - text: 13. Maratona de Vitória 2025
+                - generic [ref=f8e294]: 31/08/2025 · Vitória/ES
+              - cell "744" [ref=f8e295]
+              - cell "169" [ref=f8e296]
+              - cell "575" [ref=f8e297]
+            - row [ref=f8e298]:
+              - rowheader "14. Maratona Internacional de Pomerode 2025 26/10/2025 · Pomerode/SC" [ref=f8e299]:
+                - text: 14. Maratona Internacional de Pomerode 2025
+                - generic [ref=f8e300]: 26/10/2025 · Pomerode/SC
+              - cell "731" [ref=f8e301]
+              - cell "168" [ref=f8e302]
+              - cell "563" [ref=f8e303]
+            - row [ref=f8e304]:
+              - rowheader "15. Maratona Praia Grande 15/06/2025 · Praia Grande/SP" [ref=f8e305]:
+                - text: 15. Maratona Praia Grande
+                - generic [ref=f8e306]: 15/06/2025 · Praia Grande/SP
+              - cell "724" [ref=f8e307]
+              - cell "129" [ref=f8e308]
+              - cell "595" [ref=f8e309]
+            - row [ref=f8e310]:
+              - rowheader "16. Maratona de Jurerê 2025 01/11/2025 · Florianópolis/SC" [ref=f8e311]:
+                - text: 16. Maratona de Jurerê 2025
+                - generic [ref=f8e312]: 01/11/2025 · Florianópolis/SC
+              - cell "691" [ref=f8e313]
+              - cell "201" [ref=f8e314]
+              - cell "490" [ref=f8e315]
+            - row [ref=f8e316]:
+              - rowheader "17. 1ª MARATONA DE SÃO JOSÉ 21/09/2025 · São José dos Campos/SP" [ref=f8e317]:
+                - text: 17. 1ª MARATONA DE SÃO JOSÉ
+                - generic [ref=f8e318]: 21/09/2025 · São José dos Campos/SP
+              - cell "683" [ref=f8e319]
+              - cell "85" [ref=f8e320]
+              - cell "598" [ref=f8e321]
+            - row [ref=f8e322]:
+              - rowheader "18. Maratona de Manaus 13/04/2025 · Manaus/AM" [ref=f8e323]:
+                - text: 18. Maratona de Manaus
+                - generic [ref=f8e324]: 13/04/2025 · Manaus/AM
+              - cell "583" [ref=f8e325]
+              - cell "117" [ref=f8e326]
+              - cell "466" [ref=f8e327]
+            - row [ref=f8e328]:
+              - rowheader "19. Maratona de Londrina 2025 29/06/2025 · Londrina/PR" [ref=f8e329]:
+                - text: 19. Maratona de Londrina 2025
+                - generic [ref=f8e330]: 29/06/2025 · Londrina/PR
+              - cell "449" [ref=f8e331]
+              - cell "85" [ref=f8e332]
+              - cell "364" [ref=f8e333]
+            - row [ref=f8e334]:
+              - rowheader "20. Meia e Maratona Cidade de Florianópolis 2025 22/06/2025 · Florianópolis/SC" [ref=f8e335]:
+                - text: 20. Meia e Maratona Cidade de Florianópolis 2025
+                - generic [ref=f8e336]: 22/06/2025 · Florianópolis/SC
+              - cell "426" [ref=f8e337]
+              - cell "90" [ref=f8e338]
+              - cell "336" [ref=f8e339]
+            - row [ref=f8e340]:
+              - rowheader "21. A Maratona Brasília 2025 21/04/2025 · Brasília/DF" [ref=f8e341]:
+                - text: 21. A Maratona Brasília 2025
+                - generic [ref=f8e342]: 21/04/2025 · Brasília/DF
+              - cell "411" [ref=f8e343]
+              - cell "60" [ref=f8e344]
+              - cell "351" [ref=f8e345]
+            - row [ref=f8e346]:
+              - rowheader "22. 8ª Maratona Nilson Lima de Uberlandia 2025 18/05/2025 · Uberlândia/MG" [ref=f8e347]:
+                - text: 22. 8ª Maratona Nilson Lima de Uberlandia 2025
+                - generic [ref=f8e348]: 18/05/2025 · Uberlândia/MG
+              - cell "397" [ref=f8e349]
+              - cell "95" [ref=f8e350]
+              - cell "302" [ref=f8e351]
+            - row [ref=f8e352]:
+              - rowheader "23. Maratona Internacional de João Pessoa 2025 03/08/2025 · JOÃO PESSOA/PB" [ref=f8e353]:
+                - text: 23. Maratona Internacional de João Pessoa 2025
+                - generic [ref=f8e354]: 03/08/2025 · JOÃO PESSOA/PB
+              - cell "384" [ref=f8e355]
+              - cell "59" [ref=f8e356]
+              - cell "325" [ref=f8e357]
+            - row [ref=f8e358]:
+              - rowheader "24. Maratona Internacional de Piracicaba 03/08/2025 · Piracicaba/SP" [ref=f8e359]:
+                - text: 24. Maratona Internacional de Piracicaba
+                - generic [ref=f8e360]: 03/08/2025 · Piracicaba/SP
+              - cell "358" [ref=f8e361]
+              - cell "54" [ref=f8e362]
+              - cell "304" [ref=f8e363]
+            - row [ref=f8e364]:
+              - rowheader "25. Maratona Oficial de Ribeirão Preto 26/01/2025 · Ribeirão Preto/SP" [ref=f8e365]:
+                - text: 25. Maratona Oficial de Ribeirão Preto
+                - generic [ref=f8e366]: 26/01/2025 · Ribeirão Preto/SP
+              - cell "310" [ref=f8e367]
+              - cell "58" [ref=f8e368]
+              - cell "252" [ref=f8e369]
+            - row [ref=f8e370]:
+              - rowheader "26. Maratona de Campo Grande 2025 06/07/2025 · Campo Grande/MS" [ref=f8e371]:
+                - text: 26. Maratona de Campo Grande 2025
+                - generic [ref=f8e372]: 06/07/2025 · Campo Grande/MS
+              - cell "294" [ref=f8e373]
+              - cell "45" [ref=f8e374]
+              - cell "249" [ref=f8e375]
+            - row [ref=f8e376]:
+              - rowheader "27. Maratona de Campinas 2025 20/07/2025 · Campinas/SP" [ref=f8e377]:
+                - text: 27. Maratona de Campinas 2025
+                - generic [ref=f8e378]: 20/07/2025 · Campinas/SP
+              - cell "215" [ref=f8e379]
+              - cell "26" [ref=f8e380]
+              - cell "189" [ref=f8e381]
+            - row [ref=f8e382]:
+              - rowheader "28. Maratona de Pg - 2025 25/05/2025 · Ponta Grossa/PR" [ref=f8e383]:
+                - text: 28. Maratona de Pg - 2025
+                - generic [ref=f8e384]: 25/05/2025 · Ponta Grossa/PR
+              - cell "198" [ref=f8e385]
+              - cell "44" [ref=f8e386]
+              - cell "154" [ref=f8e387]
+            - row [ref=f8e388]:
+              - rowheader "29. 2ª Maratona Internacional de Goiânia 25/05/2025 · Goiânia/GO" [ref=f8e389]:
+                - text: 29. 2ª Maratona Internacional de Goiânia
+                - generic [ref=f8e390]: 25/05/2025 · Goiânia/GO
+              - cell "187" [ref=f8e391]
+              - cell "35" [ref=f8e392]
+              - cell "152" [ref=f8e393]
+            - row [ref=f8e394]:
+              - rowheader "30. Maratona Internacional do Natal 2025 18/05/2025 · Natal/RN" [ref=f8e395]:
+                - text: 30. Maratona Internacional do Natal 2025
+                - generic [ref=f8e396]: 18/05/2025 · Natal/RN
+              - cell "178" [ref=f8e397]
+              - cell "32" [ref=f8e398]
+              - cell "146" [ref=f8e399]
+            - row [ref=f8e400]:
+              - rowheader "31. Maratona Internacional Fmo de Olinda 2025 18/05/2025 · Olinda/PE" [ref=f8e401]:
+                - text: 31. Maratona Internacional Fmo de Olinda 2025
+                - generic [ref=f8e402]: 18/05/2025 · Olinda/PE
+              - cell "166" [ref=f8e403]
+              - cell "39" [ref=f8e404]
+              - cell "127" [ref=f8e405]
+            - row [ref=f8e406]:
+              - rowheader "32. 1ª Maratona da Cidade de São Luís 28/06/2025 · Açailândia/MA" [ref=f8e407]:
+                - text: 32. 1ª Maratona da Cidade de São Luís
+                - generic [ref=f8e408]: 28/06/2025 · Açailândia/MA
+              - cell "139" [ref=f8e409]
+              - cell "22" [ref=f8e410]
+              - cell "117" [ref=f8e411]
+            - row [ref=f8e412]:
+              - rowheader "33. 3ª Maratona e 8ª Meia Maratona Criciúma 2025 28/09/2025 · Criciúma/SC" [ref=f8e413]:
+                - text: 33. 3ª Maratona e 8ª Meia Maratona Criciúma 2025
+                - generic [ref=f8e414]: 28/09/2025 · Criciúma/SC
+              - cell "112" [ref=f8e415]
+              - cell "25" [ref=f8e416]
+              - cell "87" [ref=f8e417]
+            - row [ref=f8e418]:
+              - rowheader "34. Maratona de Torres 2025 16/03/2025 · Torres/RS" [ref=f8e419]:
+                - text: 34. Maratona de Torres 2025
+                - generic [ref=f8e420]: 16/03/2025 · Torres/RS
+              - cell "110" [ref=f8e421]
+              - cell "17" [ref=f8e422]
+              - cell "93" [ref=f8e423]
+            - row [ref=f8e424]:
+              - rowheader "35. Maratona de Tubarão 2025 25/05/2025 · Tubarão/SC" [ref=f8e425]:
+                - text: 35. Maratona de Tubarão 2025
+                - generic [ref=f8e426]: 25/05/2025 · Tubarão/SC
+              - cell "100" [ref=f8e427]
+              - cell "22" [ref=f8e428]
+              - cell "78" [ref=f8e429]
+            - row [ref=f8e430]:
+              - rowheader "36. Maratona de Feira 2025 18/05/2025 · Feira de Santana/BA" [ref=f8e431]:
+                - text: 36. Maratona de Feira 2025
+                - generic [ref=f8e432]: 18/05/2025 · Feira de Santana/BA
+              - cell "81" [ref=f8e433]
+              - cell "14" [ref=f8e434]
+              - cell "67" [ref=f8e435]
+            - row [ref=f8e436]:
+              - rowheader "37. Maratona Duque de Caxias 26/01/2025 · Duque de Caxias/RJ" [ref=f8e437]:
+                - text: 37. Maratona Duque de Caxias
+                - generic [ref=f8e438]: 26/01/2025 · Duque de Caxias/RJ
+              - cell "76" [ref=f8e439]
+              - cell "11" [ref=f8e440]
+              - cell "65" [ref=f8e441]
+            - row [ref=f8e442]:
+              - rowheader "38. 8ª Jipa City Marathon 20/07/2025 · Ji-Paraná/RO" [ref=f8e443]:
+                - text: 38. 8ª Jipa City Marathon
+                - generic [ref=f8e444]: 20/07/2025 · Ji-Paraná/RO
+              - cell "76" [ref=f8e445]
+              - cell "21" [ref=f8e446]
+              - cell "55" [ref=f8e447]
+            - row [ref=f8e448]:
+              - rowheader "39. 7ª Maratona de Santa Cruz do Sul 09/11/2025 · Santa Cruz do Sul/RS" [ref=f8e449]:
+                - text: 39. 7ª Maratona de Santa Cruz do Sul
+                - generic [ref=f8e450]: 09/11/2025 · Santa Cruz do Sul/RS
+              - cell "72" [ref=f8e451]
+              - cell "8" [ref=f8e452]
+              - cell "64" [ref=f8e453]
+            - row [ref=f8e454]:
+              - rowheader "40. Maratona de Capão da Canoa 03/08/2025 · Capão da Canoa/RS" [ref=f8e455]:
+                - text: 40. Maratona de Capão da Canoa
+                - generic [ref=f8e456]: 03/08/2025 · Capão da Canoa/RS
+              - cell "48" [ref=f8e457]
+              - cell "5" [ref=f8e458]
+              - cell "43" [ref=f8e459]
+            - row [ref=f8e460]:
+              - rowheader "41. 12ª Maratona Internacional de Goiânia em Movimento 2025 31/08/2025 · Goiânia/GO" [ref=f8e461]:
+                - text: 41. 12ª Maratona Internacional de Goiânia em Movimento 2025
+                - generic [ref=f8e462]: 31/08/2025 · Goiânia/GO
+              - cell "10" [ref=f8e463]
+              - cell "5" [ref=f8e464]
+              - cell "5" [ref=f8e465]
+          - rowgroup [ref=f8e466]:
+            - row [ref=f8e467]:
+              - rowheader "Total · 41 maratonas" [ref=f8e468]
+              - cell "54.234" [ref=f8e469]
+              - cell "12.443" [ref=f8e470]
+              - cell "41.791" [ref=f8e471]
+      - paragraph [ref=f8e472]:
+        - text: "Concluintes representam conclusões registradas: a mesma pessoa pode participar de mais de uma prova. Esta seleção não é um censo de todas as maratonas realizadas no Brasil. As candidatas ainda não incluídas estão na seção"
+        - link "Cobertura" [ref=f8e473] [cursor=pointer]:
+          - /url: "#cobertura"
+        - text: .
+      - paragraph [ref=f8e474]: "Fonte: notebook · congelamento 294. Mesma seleção e mesmos totais do resumo desta edição; datas e localidades conforme o cadastro."
+    - generic [ref=f8e475]:
+      - paragraph [ref=f8e476]: DESEMPENHO · DEZ MAIORES
+      - heading "O vencedor não conta a história toda." [level=2] [ref=f8e477]
+      - paragraph [ref=f8e478]: A mediana divide os concluintes em duas metades. A média descreve o conjunto; o menor tempo mostra a ponta. Percurso, clima e composição dos participantes também influenciam o resultado.
+      - generic [ref=f8e479]:
+        - heading "Mínimo, média e mediana por prova" [level=3] [ref=f8e480]
+        - img "Mínimo, média e mediana por prova" [ref=f8e482]
+      - group [ref=f8e483]:
+        - generic "Comparar os tempos das dez maiores" [ref=f8e484] [cursor=pointer]
+      - group [ref=f8e485]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e486] [cursor=pointer]
+    - generic [ref=f8e487]:
+      - paragraph [ref=f8e488]: DESEMPENHO · DEZ MAIORES
+      - heading "Quantos chegam antes das marcas de referência?" [level=2] [ref=f8e489]
+      - paragraph [ref=f8e490]: "Sub4h, sub3h e sub2h30 são cortes cumulativos e estritos: quem corre abaixo de 2h30 também está nos outros dois. A quantidade revela volume; a porcentagem permite comparar tamanhos diferentes."
+      - generic [ref=f8e491]:
+        - heading "Proporção de concluintes por corte" [level=3] [ref=f8e492]
+        - img "Proporção de concluintes por corte" [ref=f8e494]
+      - group [ref=f8e495]:
+        - generic "Ver quantidades e porcentagens por prova" [ref=f8e496] [cursor=pointer]
+      - group [ref=f8e497]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e498] [cursor=pointer]
+    - generic [ref=f8e499]:
+      - paragraph [ref=f8e500]: DESEMPENHO · DEZ MAIORES
+      - heading "Da elite à metade mais rápida." [level=2] [ref=f8e501]
+      - paragraph [ref=f8e502]: "Médias dos menores tempos: os 10 e 100 mais rápidos, depois os melhores 5%, 10% e 50%. Os grupos percentuais usam arredondamento para cima; empates de tempo são ordenados pelo identificador do resultado."
+      - generic [ref=f8e503]:
+        - heading "Tempo médio dos grupos proporcionais" [level=3] [ref=f8e504]
+        - img "Tempo médio dos grupos proporcionais" [ref=f8e506]
+      - group [ref=f8e507]:
+        - generic "Comparar os cinco grupos das dez maiores" [ref=f8e508] [cursor=pointer]
+      - group [ref=f8e509]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e510] [cursor=pointer]
+    - generic [ref=f8e511]:
+      - paragraph [ref=f8e512]: COMPARAÇÃO ENTRE AS DEZ MAIORES
+      - heading "Onze indicadores. Um quadro de pódios." [level=2] [ref=f8e513]
+      - paragraph [ref=f8e514]: Três contagens (sub4h, sub3h, sub2h30) e oito tempos (mínimo, médio, mediano e cinco grupos), com peso igual. Valores empatados compartilham posição. Este quadro compara o desempenho observado; não certifica a qualidade da organização ou do percurso.
+      - generic [ref=f8e515]:
+        - heading "Ouros, pratas e bronzes" [level=3] [ref=f8e516]
+        - img "Ouros, pratas e bronzes" [ref=f8e518]
+      - group [ref=f8e519]:
+        - generic "Ver o quadro de pódios das dez maiores" [ref=f8e520] [cursor=pointer]
+      - group [ref=f8e521]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e522] [cursor=pointer]
+    - generic [ref=f8e523]:
+      - paragraph [ref=f8e524]: PERFIL · SELEÇÃO AMPLIADA
+      - heading "Quem está correndo essas maratonas?" [level=2] [ref=f8e525]
+      - paragraph [ref=f8e526]: Idades em 31/12 do ano da prova; nascimento plausível tem prioridade. Faixas inteiras que cruzam duas gerações seguem a idade central, sem repartir participantes. Idade e geração desconhecidas continuam no denominador.
+      - generic [ref=f8e527]:
+        - generic [ref=f8e528]:
+          - heading "Faixas de dez anos aproveitam a informação disponível." [level=3] [ref=f8e529]
+          - paragraph [ref=f8e530]: Até 29 anos; depois 30–39, 40–49, 50–59, 60–69 e 70+. Categorias como 30–39 e 40–49 entram inteiras, sem inventar idades individuais. O grupo inicial reúne também faixas como 18–24 e 20–29.
+        - generic [ref=f8e531]:
+          - article [ref=f8e532]:
+            - strong [ref=f8e533]: 56,3%
+            - heading "Idade classificada" [level=3] [ref=f8e534]
+            - paragraph [ref=f8e535]: 30.551 de 54.234 participações nos grupos do gráfico.
+          - article [ref=f8e536]:
+            - strong [ref=f8e537]: 43,5%
+            - heading "Sem informação utilizável" [level=3] [ref=f8e538]
+            - paragraph [ref=f8e539]: 23.596 participações sem nascimento plausível nem faixa.
+          - article [ref=f8e540]:
+            - strong [ref=f8e541]: 0,2%
+            - heading "Faixa incompatível" [level=3] [ref=f8e542]
+            - paragraph [ref=f8e543]: 87 participações com informação ampla ou que cruza os limites dos grupos.
+        - paragraph [ref=f8e544]: Os percentuais são de participações, não de provas. Idade não informada continua no denominador. As principais lacunas de 2025 são ausência de nascimento e categoria utilizável na base, detalhadas abaixo.
+        - group [ref=f8e545]:
+          - generic "Quais provas revisar? Ver prioridades e exemplos" [ref=f8e546] [cursor=pointer]
+      - generic [ref=f8e547]:
+        - generic [ref=f8e548]:
+          - heading "Faixas de dez anos · todas as participações" [level=3] [ref=f8e549]
+          - img "Faixas de dez anos · todas as participações" [ref=f8e551]
+        - generic [ref=f8e552]:
+          - heading "Gerações · todas as participações" [level=3] [ref=f8e553]
+          - img "Gerações · todas as participações" [ref=f8e555]
+      - generic [ref=f8e556]:
+        - generic [ref=f8e557]:
+          - heading "Origem da informação de idade" [level=3] [ref=f8e558]
+          - img "Origem da informação de idade" [ref=f8e560]
+        - generic [ref=f8e561]:
+          - heading "Gerações por sexo (%)" [level=3] [ref=f8e562]
+          - img "Gerações por sexo (%)" [ref=f8e564]
+      - paragraph [ref=f8e565]: "População de perfil: 54.234. Alfa ≥2010; Z 1997–2009; Millennials 1981–1996; X 1965–1980; Boomers 1946–1964. Faixas abertas/indeterminadas não recebem geração por palpite."
+      - group [ref=f8e566]:
+        - generic "Todas as idades, gerações e critérios, por sexo" [ref=f8e567] [cursor=pointer]
+    - generic [ref=f8e568]:
+      - paragraph [ref=f8e569]: CALENDÁRIO E TERRITÓRIO · SELEÇÃO AMPLIADA
+      - heading "Onde e quando o volume se concentra." [level=2] [ref=f8e570]
+      - generic [ref=f8e571]:
+        - generic [ref=f8e572]:
+          - heading "Participações por UF da prova" [level=3] [ref=f8e573]
+          - img "Participações por UF da prova" [ref=f8e575]
+        - generic [ref=f8e576]:
+          - heading "Participações por mês da prova" [level=3] [ref=f8e577]
+          - img "Participações por mês da prova" [ref=f8e579]
+      - paragraph [ref=f8e580]: Localização do evento, não residência do atleta. Data final cadastrada. Paraná 2026 está em 28/04 no portal e 03/05 na referência CR; sua atribuição mensal é provisória. O total de janeiro a setembro não muda. Cadastro atual consultado em 19/10/2026.
+    - generic [ref=f8e581]:
+      - paragraph [ref=f8e582]: FICHAS · AS DEZ MAIORES DA EDIÇÃO
+      - heading "Uma prova por vez, com contexto." [level=2] [ref=f8e583]
+      - paragraph [ref=f8e584]:
+        - text: As fichas se concentram nas dez maiores por conclusões em 2025. Escolha uma prova para entender os tempos, os cortes de desempenho e a distribuição dos resultados. Consulte também a
+        - link "relação completa das maratonas e seus concluintes" [ref=f8e585] [cursor=pointer]:
+          - /url: "#todas-maratonas"
+        - text: .
+      - generic [ref=f8e586]: Qual das dez maiores você quer explorar?
+      - combobox "Qual das dez maiores você quer explorar?" [ref=f8e587]:
+        - option "1. Rio de Janeiro · 13.132 conclusões" [selected]
+        - option "2. Porto Alegre · 5.769 conclusões"
+        - option "3. SP City · 5.386 conclusões"
+        - option "4. Floripa · 5.137 conclusões"
+        - option "5. São Paulo · 4.856 conclusões"
+        - option "6. Curitiba · 3.034 conclusões"
+        - option "7. Monumental · Brasília · 1.848 conclusões"
+        - option "8. NB Porto Alegre · 1.765 conclusões"
+        - option "9. Aracaju · 1.363 conclusões"
+        - option "10. Salvador · 1.105 conclusões"
+      - generic [ref=f8e588]:
+        - heading "Maratona Internacional do Rio de Janeiro 2025" [level=3] [ref=f8e589]
+        - paragraph [ref=f8e590]: Rio de Janeiro / RJ · 2025-06-22 · ID 24999
+        - generic [ref=f8e591]:
+          - article [ref=f8e592]:
+            - strong [ref=f8e593]: "13.132"
+            - heading "Conclusões" [level=3] [ref=f8e594]
+          - article [ref=f8e595]:
+            - strong [ref=f8e596]: 28,8%
+            - heading "Mulheres" [level=3] [ref=f8e597]
+            - paragraph [ref=f8e598]: 3.784 mulheres · 9.348 homens · 0 sem classificação F/M
+          - article [ref=f8e599]:
+            - strong [ref=f8e600]: 04:10:21
+            - heading "Tempo mediano" [level=3] [ref=f8e601]
+        - generic [ref=f8e602]:
+          - article [ref=f8e603]:
+            - strong [ref=f8e604]: 02:14:18
+            - heading "Menor tempo" [level=3] [ref=f8e605]
+          - article [ref=f8e606]:
+            - strong [ref=f8e607]: 04:14:42
+            - heading "Tempo médio" [level=3] [ref=f8e608]
+          - article [ref=f8e609]:
+            - strong [ref=f8e610]: 39,9%
+            - heading "Sub4h" [level=3] [ref=f8e611]
+            - paragraph [ref=f8e612]: 5.242 conclusões
+        - table [ref=f8e614]:
+          - rowgroup [ref=f8e615]:
+            - row [ref=f8e616]:
+              - columnheader "Sub2h30" [ref=f8e617]
+              - columnheader "Sub3h" [ref=f8e618]
+              - columnheader "Sub4h" [ref=f8e619]
+          - rowgroup [ref=f8e620]:
+            - row [ref=f8e621]:
+              - cell "11 · 0,1%" [ref=f8e622]
+              - cell "334 · 2,5%" [ref=f8e623]
+              - cell "5.242 · 39,9%" [ref=f8e624]
+        - heading "Os menores tempos, em cinco grupos" [level=3] [ref=f8e625]
+        - paragraph [ref=f8e626]: Cada número é a média dos tempos do grupo nesta prova. Os grupos de 10 e 100 mostram a ponta; os percentuais permitem ler uma parcela proporcional do pelotão. Eles descrevem o desempenho desta edição de 2025, sem comparação com outro ano.
+        - table [ref=f8e628]:
+          - rowgroup [ref=f8e629]:
+            - row [ref=f8e630]:
+              - columnheader "10 mais rápidos" [ref=f8e631]
+              - columnheader "100 mais rápidos" [ref=f8e632]
+              - columnheader "Melhores 5%" [ref=f8e633]
+              - columnheader "Melhores 10%" [ref=f8e634]
+              - columnheader "Melhores 50%" [ref=f8e635]
+          - rowgroup [ref=f8e636]:
+            - row [ref=f8e637]:
+              - cell "02:21:42" [ref=f8e638]
+              - cell "02:41:03" [ref=f8e639]
+              - cell "02:59:02" [ref=f8e640]
+              - cell "03:08:57" [ref=f8e641]
+              - cell "03:41:45" [ref=f8e642]
+        - generic [ref=f8e643]:
+          - heading "Distribuição dos tempos por sexo" [level=3] [ref=f8e644]
+          - img "Distribuição dos tempos por sexo" [ref=f8e646]
+        - paragraph [ref=f8e647]: "Fonte de desempenho: Base2025 · célula436 · congelamento294 · coleta09/11/2026. Histograma: congelamento 294, intervalos com limite inferior inclusivo e superior exclusivo."
+    - generic [ref=f8e648]:
+      - paragraph [ref=f8e649]: CONTEXTO · POPULAÇÕES DA BASE GERAL
+      - heading "Os 42 km além da seleção de provas." [level=2] [ref=f8e650]
+      - paragraph [ref=f8e651]: Estes são os recortes de ritmo e faixas CNA do estudo principal. Eles têm filtros próprios e podem incluir registros em provas ainda não conciliadas. CNA não se restringe a corridas de rua. Não interpretar seus denominadores como total de maratonistas das seleções 41/39.
+      - generic [ref=f8e652]:
+        - generic [ref=f8e653]:
+          - heading "Distribuição de tempo, por sexo" [level=3] [ref=f8e654]
+          - img "Distribuição de tempo, por sexo" [ref=f8e656]
+        - generic [ref=f8e657]:
+          - heading "Faixas CNA de 42 km" [level=3] [ref=f8e658]
+          - img "Faixas CNA de 42 km" [ref=f8e660]
+      - generic [ref=f8e661]:
+        - paragraph [ref=f8e662]: Faixas de Sérgio Rocha, do canal Corrida no Ar. A cor acompanha um intervalo de tempo; nomes e limites permitem ler o gráfico sem depender da cor.
+        - table [ref=f8e664]:
+          - caption [ref=f8e665]: Legenda e valores das faixas CNA · 42 km · 2025 · janeiro a dezembro
+          - rowgroup [ref=f8e666]:
+            - row [ref=f8e667]:
+              - columnheader "Faixa" [ref=f8e668]
+              - columnheader "Tempo de conclusão" [ref=f8e669]
+              - columnheader "Participações (%)" [ref=f8e670]
+              - columnheader "Participações" [ref=f8e671]
+          - rowgroup [ref=f8e672]:
+            - row [ref=f8e673]:
+              - rowheader "Branca" [ref=f8e674]
+              - cell "4h ou mais" [ref=f8e676]
+              - cell "57,8%" [ref=f8e677]
+              - cell "35.077" [ref=f8e678]
+            - row [ref=f8e679]:
+              - rowheader "Laranja" [ref=f8e680]
+              - cell "3h45 até menos de 4h" [ref=f8e682]
+              - cell "15,1%" [ref=f8e683]
+              - cell "9.177" [ref=f8e684]
+            - row [ref=f8e685]:
+              - rowheader "Amarela" [ref=f8e686]
+              - cell "3h30 até menos de 3h45" [ref=f8e688]
+              - cell "11,0%" [ref=f8e689]
+              - cell "6.645" [ref=f8e690]
+            - row [ref=f8e691]:
+              - rowheader "Azul" [ref=f8e692]
+              - cell "3h15 até menos de 3h30" [ref=f8e694]
+              - cell "7,9%" [ref=f8e695]
+              - cell "4.793" [ref=f8e696]
+            - row [ref=f8e697]:
+              - rowheader "Vermelha" [ref=f8e698]
+              - cell "3h até menos de 3h15" [ref=f8e700]
+              - cell "4,5%" [ref=f8e701]
+              - cell "2.730" [ref=f8e702]
+            - row [ref=f8e703]:
+              - rowheader "Marrom" [ref=f8e704]
+              - cell "2h45 até menos de 3h" [ref=f8e706]
+              - cell "2,8%" [ref=f8e707]
+              - cell "1.701" [ref=f8e708]
+            - row [ref=f8e709]:
+              - rowheader "Preta" [ref=f8e710]
+              - cell "2h30 até menos de 2h45" [ref=f8e712]
+              - cell "0,7%" [ref=f8e713]
+              - cell "416" [ref=f8e714]
+            - row [ref=f8e715]:
+              - rowheader "Mestre" [ref=f8e716]
+              - cell "Tempo positivo abaixo de 2h30" [ref=f8e718]
+              - cell "0,2%" [ref=f8e719]
+              - cell "129" [ref=f8e720]
+        - paragraph [ref=f8e721]: "Cada participação ocupa uma única faixa. O limite inicial entra e o final pertence à faixa seguinte: exatamente 4h é Branca; exatamente 2h30 é Preta. Tempos nulos e zero ficam fora."
+        - paragraph [ref=f8e722]: "Base CNA: 60.668 participações de 42–42,2 km. Este recorte não se restringe a corridas de rua e usa PCD=false e ranking elegível. Não equivale à seleção de maratonas revisadas nem a pessoas únicas. As pendências de modalidade e cadastro permanecem documentadas nas fontes."
+      - group [ref=f8e723]:
+        - generic "Como as faixas CNA se distribuem nos 5, 10, 21 e 42 km?" [ref=f8e724] [cursor=pointer]
+      - paragraph [ref=f8e725]: "Performance: classes disjuntas, com limite superior inclusivo. Os rótulos do gráfico mostram os intervalos completos; por exemplo, acima de 3h30 até 4h não é o sub4h cumulativo. Os rótulos históricos ficam preservados na tabela de fontes. CNA: limite inferior inclusivo e superior exclusivo; critérios completos abaixo."
+      - group [ref=f8e726]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e727] [cursor=pointer]
+    - generic [ref=f8e728]:
+      - paragraph [ref=f8e729]: CADASTRO, RESULTADOS E VALIDAÇÃO
+      - heading "Uma prova cadastrada não é uma prova auditada." [level=2] [ref=f8e730]
+      - paragraph [ref=f8e731]: O inventário contém todas as candidatas com percurso cadastrado ou resultados de 42 km na base. Ausência de resultado, distância incorreta, revezamento e importações alternativas exigem revisão antes de somar.
+      - group [ref=f8e732]:
+        - generic "Fontes, critérios e valores completos" [ref=f8e733] [cursor=pointer]
+      - group [ref=f8e734]:
+        - 'generic "Inventário completo: 100 candidatas de 2025" [ref=f8e735] [cursor=pointer]'
+      - paragraph [ref=f8e736]:
+        - link "Ranking CR" [ref=f8e737] [cursor=pointer]:
+          - /url: https://contrarelogio.com.br/ranking-cr/
+        - text: ·
+        - link "Candidatas 2026" [ref=f8e738] [cursor=pointer]:
+          - /url: https://contrarelogio.com.br/veja-as-maratonas-que-devem-ter-percurso-aferido-e-serem-validas-para-o-ranking-cr-2026/
+        - text: ·
+        - link "Atualização parcial 2025" [ref=f8e739] [cursor=pointer]:
+          - /url: https://contrarelogio.com.br/atualizado-o-ranking-brasileiro-de-maratonistas-2025-acrescido-com-os-selecionados-em-manaus-joao-pessoa-brasilia-e-nb-porto-alegre/
+        - text: . Candidatas e atletas ranqueados não equivalem ao censo nacional.
+    - generic [ref=f8e740]:
+      - paragraph [ref=f8e741]: NOTEBOOK COMO FONTE ÚNICA
+      - heading "Publicado a partir de resultados congelados." [level=2] [ref=f8e742]
+      - paragraph [ref=f8e743]: "Caderno 6 · seção 66. Consultas novas e metodologia registradas; nenhuma query anterior do DBA foi substituída. Capítulo: congelamento 357; especiais: 341; desempenho: 294. O principal2025 continua histórico205; os inventários, seleção, perfil e contexto amplo de2025 têm recapturas próprias. Os novos resultados por década e a auditoria de idades estão identificados na seção de perfil e no notebook. Inventários: 292/303; seleções: 339/324; comparação: 340. Capturas oficiais Boston/Floripa permanecem207–210, com data própria. O contexto das distâncias, os cruzamentos e a referência de Nova York estão no congelamento 358, com metodologia na célula 450. O comparativo anual de 2024 × 2025 está no congelamento 343."
+      - group [ref=f8e744]:
+        - generic "Fontes e conciliação do comparativo 2024 × 2025" [ref=f8e745] [cursor=pointer]
+      - paragraph [ref=f8e746]: A revisão atual é feita nesta versão web. Os PDFs anteriores permanecem apenas como arquivo e ainda não refletem esta organização; uma nova versão será gerada depois da validação.
+      - paragraph [ref=f8e747]: "Pendências de dados: cobertura final CR; lacunas em 2025; distância/importação de FILA, Foz e Piracicaba 2026; conciliação de Floripa e nascimento para NB. Este acesso de imprensa não equivale à edição anual fechada."
+      - group [ref=f8e748]:
+        - generic "26 séries do capítulo de maratonas" [ref=f8e749] [cursor=pointer]
+      - group [ref=f8e750]:
+        - generic "Séries auxiliares preservadas no congelamento 358" [ref=f8e751] [cursor=pointer]
+  - contentinfo [ref=f8e752]: Versão web em revisão · acesso imprensa · Road Runners

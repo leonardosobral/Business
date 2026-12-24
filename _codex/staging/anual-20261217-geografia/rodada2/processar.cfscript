@@ -1,0 +1,232 @@
+payload=deserializeJSON(form.batch);
+report={"teste":cfg.sim,"eventos":[]};
+transaction{
+ queryExecute("SET LOCAL lock_timeout='2s'",{},opts);
+ queryExecute("SET LOCAL statement_timeout='20s'",{},opts);
+ for(fn in cfg.funcs){
+  confirm=queryExecute("SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname='public' AND p.proname=:fn AND md5(pg_get_functiondef(p.oid))=:md",{fn=lcase(fn),md=cfg.funcs[fn]},opts);
+  if(confirm.recordcount!=1)throw(message="Procedimento alterado.");
+ }
+ for(v in cfg.b){
+  eid=val(v.id);
+  if(!listFind("59878,59220,46854",eid)||arrayLen(payload[eid])!=v.n)throw(message="Evento ou quantidade inválida.");
+  p={ev={value=eid,cfsqltype="cf_sql_integer"},s={value=toString(eid),cfsqltype="cf_sql_varchar"}};
+  guard=duplicate(p);guard.h=v.hash;guard.rev=v.rev;guard.dia=v.dia;
+  q=queryExecute("SELECT id_evento FROM public.tb_evento_corridas e WHERE id_evento=:ev AND ativo AND pais='BR' AND tipo_corrida='rua' AND e.xmin::text=:rev AND e.data_final=cast(:dia as date) AND e.data_final=e.data_inicial AND md5((to_jsonb(e)-'ativo')::text)=:h AND coalesce(e.categorias,'')='' AND e.id_localidade IS NULL AND e.cod_cidade IS NULL AND nullif(trim(e.cidade),'') IS NULL AND nullif(trim(e.estado),'') IS NULL FOR UPDATE NOWAIT",guard,opts);
+  if(q.recordCount!=1)throw(message="Rever cadastro de "&eid);
+  queryExecute("SELECT id FROM public.tb_evento_geocoding WHERE id_evento=:ev FOR UPDATE NOWAIT",p,opts);
+  livre=queryExecute("SELECT 1 WHERE NOT EXISTS(SELECT FROM public.tb_resultados_temp WHERE id_evento=:s) AND NOT EXISTS(SELECT FROM public.tb_resultados WHERE id_evento=:ev) AND NOT EXISTS(SELECT FROM public.tb_resultados_processa WHERE id_evento=:ev) AND NOT EXISTS(SELECT FROM public.tb_evento_corridas_percursos WHERE id_evento=:ev) AND NOT EXISTS(SELECT FROM public.tb_resultados_resumo WHERE id_evento=:ev) AND NOT EXISTS(SELECT FROM public.tb_resultados_resumo_2025 WHERE id_evento=:ev) AND NOT EXISTS(SELECT FROM public.tb_evento_geocoding WHERE id_evento=:ev AND (status='running' OR lease_until IS NOT NULL))",p,opts);
+  if(livre.recordCount!=1)throw(message="Há captura, percursos ou fila em uso.");
+  pc=duplicate(p);pc.city=v.city;pc.uf=v.uf;pc.ibge=v.ibge;pc.mid=v.mid;pc.completo={value=v.completo,cfsqltype="cf_sql_bit"};pc.nota=v.nota;pc.km=v.kms;
+  evt=queryExecute("UPDATE public.tb_evento_corridas e SET cidade=c.nome_cidade,estado=c.uf,cod_cidade=c.cod_cidade,id_localidade=c.id_localidade,categorias=:km,resultado_completo=:completo,obs_resultado=:nota FROM public.tb_cidades c JOIN public.tbbi_dim_localidade b ON b.id_localidade=c.id_localidade AND b.estado=c.uf AND b.nome_cidade=c.nome_cidade AND b.nome_pais='Brasil' WHERE e.id_evento=:ev AND c.nome_cidade=:city AND c.uf=:uf AND c.cod_cidade=cast(:ibge as int) AND c.id_localidade=cast(:mid as int) AND (SELECT count(*) FROM public.tbbi_dim_localidade l WHERE l.nome_pais='Brasil' AND l.estado=c.uf AND upper(l.nome_cidade)=upper(c.nome_cidade))=1 RETURNING e.id_localidade,e.xmin::text AS rev",pc,opts);
+  if(evt.recordCount!=1||evt.id_localidade[1]!=v.mid)throw(message="Divergência no vínculo municipal.");
+  pe=queryExecute("SELECT percurso_evento FROM public.tb_evento_corridas_percursos WHERE id_evento=:ev AND tipo_corrida='rua' AND unidade_de_medida='km' AND percurso_evento>0",p,opts);
+  if(pe.recordcount!=v.d)throw(message="Rever distâncias.");
+  pi=duplicate(p);pi.src={value=serializeJSON(payload[eid]),cfsqltype="cf_sql_longvarchar"};
+  add=queryExecute("INSERT INTO public.tb_resultados_temp (id_evento,num_peito,nome,modalidade,categoria,percurso,sexo,tempo_bruto,tempo_total,classificacao_total,classificacao_sexo,classificacao_categoria,data_nascimento)
+  SELECT :s,j->>'bib',j->>'nome',j->>'mod',j->>'cat',j->>'km',j->>'sexo',j->>'bruto',j->>'liq',j->>'geral',j->>'possexo',j->>'poscat',CASE WHEN length(j->>'ano')=4 THEN (j->>'ano')||'-12-31' END
+  FROM jsonb_array_elements(cast(:src AS jsonb)) j WHERE length(trim(j->>'nome'))>0 AND (j->>'bib')::integer>0 AND j->>'sexo' IN ('M','F') AND (j->>'liq')::time BETWEEN TIME '00:00:01' AND TIME '03:00:00' AND (j->>'bruto')::time >= (j->>'liq')::time AND EXISTS(SELECT FROM public.tb_evento_corridas_percursos t WHERE t.id_evento=:ev AND t.percurso_evento=(j->>'km')::numeric) RETURNING id_evento",pi,opts);
+  if(add.recordcount!=v.n)throw(message="Importação parcial. Rever a seleção de tempos. "&add.recordcount);
+  queryExecute("INSERT INTO public.tb_resultados_processa(cod_evento,id_evento,data_processamento_inicial,chave_processamento,erro_execucao)
+ VALUES (:s,:ev,now(),md5(concat(now()::varchar,:s))::uuid,false)",p,opts);
+  queryExecute("WITH processado AS (
+ SELECT t.*,upper(trim(replace(t.nome,chr(160),' '))) AS atleta, (t.tempo_total::time / t.percurso::numeric)::time AS ritmo,
+  p.chave_processamento AS chave
+ FROM public.tb_resultados_temp t JOIN public.tb_resultados_processa p ON p.id_evento=:ev AND p.data_processamento_final IS NULL
+ WHERE t.id_evento=:s AND t.chave_processamento IS NULL AND t.modalidade<>'KIDS' AND t.sexo IN ('F','M')
+ AND public.tempo_valido(t.tempo_total) AND public.tempo_valido(t.tempo_bruto)
+ )
+ INSERT INTO public.tb_resultados (id_evento,num_peito,nome,modalidade,pace,percurso,sexo,tempo_bruto,tempo_total,classificacao_categoria,classificacao_sexo,classificacao_total,nome_categoria,homologado,concluinte,data_nascimento,chave_processamento,chave_verificacao,status_final,pcd,idade_range)
+ SELECT :ev,num_peito::int,atleta,modalidade,ritmo,percurso::numeric,sexo,tempo_bruto::time,tempo_total::time,classificacao_categoria::int,classificacao_sexo::int,classificacao_total::int,categoria,true,true,data_nascimento::date,chave,
+ md5(concat(num_peito,atleta,tempo_bruto,ritmo::varchar))::uuid,0,
+ strpos(upper(concat(atleta,' ',categoria,' ',percurso,' ',modalidade)),'PCD')>0,public.extrair_faixa_etaria(categoria)::int4range
+ FROM processado",p,opts);
+  queryExecute("UPDATE public.tb_resultados_temp t SET chave_processamento=r.chave_processamento FROM public.tb_resultados r
+ WHERE t.id_evento=:s AND r.id_evento=:ev AND t.num_peito::int=r.num_peito AND t.percurso::numeric=r.percurso AND t.chave_processamento IS NULL",p,opts);
+  queryExecute("insert into tb_resultados_resumo_2025
+    (   id_evento,
+        percurso,
+        modalidade,
+        sexo,
+        concluintes,
+        inscritos,
+        pace_menor,
+        pace_medio,
+        pace_maior,
+        pace_medio_top_10,
+        pace_medio_top_100,
+        pace_medio_5_porcento,
+        pace_medio_10_porcento,
+        pace_medio_50_porcento,
+        limite_a,
+        limite_a_concluintes,
+        limite_b,
+        limite_b_concluintes,
+        limite_elite,
+        limite_elite_concluintes,
+        percentil,
+        percentil_sem_desvio
+    )
+    WITH tot AS (
+        SELECT
+            id_evento,
+            percurso,
+            modalidade,
+            sexo,
+            count(*) as tot_atletas
+        FROM
+            tb_resultados
+        where
+            id_evento = :ev
+        GROUP BY
+            id_evento,
+            percurso,
+            modalidade,
+            sexo
+    )
+        select
+            res.id_evento,
+            res.percurso,
+            res.modalidade,
+            res.sexo,
+            count(*) FILTER (WHERE homologado = true and concluinte=true and status_final=0) as concluintes,
+            count(*) as inscritos,
+            min(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_menor,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_medio,
+            max(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_maior,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= 10  or classificacao_sexo <= 10)) as pace_medio_top_10,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= 100 or classificacao_sexo <= 100)) as pace_medio_top_100,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= (tot_atletas * 0.05) or classificacao_sexo <= (tot_atletas * 0.05))) as pace_medio_5_porcento,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= (tot_atletas * 0.10) or classificacao_sexo <= (tot_atletas * 0.10))) as pace_medio_10_porcento,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= (tot_atletas * 0.50) or classificacao_sexo <= (tot_atletas * 0.50))) as pace_medio_50_porcento,
+            (select limite_a from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null) order by case when id_evento is null then 1 else 0 end limit 1) as limite_a,
+            count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < (select limite_a from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null))  ) as limite_a_concluintes,
+            (select limite_b from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null) order by case when id_evento is null then 1 else 0 end limit 1) as limite_b,
+            count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < (select limite_b from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null))  ) as limite_b_concluintes,
+            (select limite_elite from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null) order by case when id_evento is null then 1 else 0 end limit 1) as limite_elite,
+            count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < (select limite_elite from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null))  ) as limite_elite_concluintes,
+            percentile_cont(0.5) within group (order by pace asc) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as percentil,
+            ( select percentile_cont(0.5) within group (order by pace asc) 
+              from tb_resultados ris 
+              where ris.id_evento = res.id_evento and 
+              ris.percurso = res.percurso and 
+              ris.modalidade = res.modalidade and 
+              ris.sexo = res.sexo and 
+              ris.pace >= ( select percentile_cont(0.1) within group (order by pace asc) from tb_resultados r1 where r1.id_evento = res.id_evento and r1.percurso = res.percurso and r1.modalidade = res.modalidade and r1.sexo = res.sexo ) and 
+              ris.pace <= ( select percentile_cont(0.7) within group (order by pace asc) from tb_resultados r1 where r1.id_evento = res.id_evento and r1.percurso = res.percurso and r1.modalidade = res.modalidade and r1.sexo = res.sexo )
+            ) as percentil_sem_desvio 
+        from tb_resultados res
+            inner join tot on tot.id_evento = res.id_evento and tot.percurso = res.percurso and tot.modalidade = res.modalidade and tot.sexo = res.sexo
+            where res.id_evento  = :ev
+            group by res.id_evento,res.percurso,res.modalidade,res.sexo",p,opts);
+  queryExecute("insert into tb_resultados_resumo_2025
+    (   id_evento,
+        percurso,
+        modalidade,
+        concluintes,
+        inscritos,
+        pace_menor,
+        pace_medio,
+        pace_maior,
+        pace_medio_top_10,
+        pace_medio_top_100,
+        pace_medio_5_porcento,
+        pace_medio_10_porcento,
+        pace_medio_50_porcento,
+        limite_a,
+        limite_a_concluintes,
+        limite_b,
+        limite_b_concluintes,
+        limite_elite,
+        limite_elite_concluintes,
+        percentil,
+        percentil_sem_desvio
+    )
+    WITH tot AS (
+        SELECT
+            id_evento,
+            percurso,
+            modalidade,
+            count(*) as tot_atletas
+        FROM
+            tb_resultados
+        where
+            id_evento = :ev
+        GROUP BY
+            id_evento,
+            percurso,
+            modalidade
+    )
+        select
+            res.id_evento,
+            res.percurso,
+            res.modalidade,
+            count(*) FILTER (WHERE homologado = true and concluinte=true and status_final=0) as concluintes,
+            count(*) as inscritos,
+            min(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_menor,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_medio,
+            max(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_maior,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= 10  or classificacao_sexo <= 10)) as pace_medio_top_10,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= 100 or classificacao_sexo <= 100)) as pace_medio_top_100,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= (tot_atletas * 0.05) or classificacao_sexo <= (tot_atletas * 0.05))) as pace_medio_5_porcento,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= (tot_atletas * 0.10) or classificacao_sexo <= (tot_atletas * 0.10))) as pace_medio_10_porcento,
+            avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= (tot_atletas * 0.50) or classificacao_sexo <= (tot_atletas * 0.50))) as pace_medio_50_porcento,
+            (select limite_a from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null) order by case when id_evento is null then 1 else 0 end limit 1) as limite_a,
+            count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < (select limite_a from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null))  ) as limite_a_concluintes,
+            (select limite_b from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null) order by case when id_evento is null then 1 else 0 end limit 1) as limite_b,
+            count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < (select limite_b from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null))  ) as limite_b_concluintes,
+            (select limite_elite from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null) order by case when id_evento is null then 1 else 0 end limit 1) as limite_elite,
+            count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < (select limite_elite from tb_resultados_resumo_limites where percurso = res.percurso and (id_evento = res.id_evento or id_evento is null))  ) as limite_elite_concluintes,
+            percentile_cont(0.5) within group (order by pace asc) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as percentil,
+            ( select percentile_cont(0.5) within group (order by pace asc) 
+              from tb_resultados ris 
+              where ris.id_evento = res.id_evento and 
+              ris.percurso = res.percurso and 
+              ris.modalidade = res.modalidade and 
+              ris.pace >= ( select percentile_cont(0.1) within group (order by pace asc) from tb_resultados r1 where r1.id_evento = res.id_evento and r1.percurso = res.percurso and r1.modalidade = res.modalidade) and 
+              ris.pace <= ( select percentile_cont(0.7) within group (order by pace asc) from tb_resultados r1 where r1.id_evento = res.id_evento and r1.percurso = res.percurso and r1.modalidade = res.modalidade)
+            ) as percentil_sem_desvio 
+        from tb_resultados res
+            inner join tot on tot.id_evento = res.id_evento and tot.percurso = res.percurso and tot.modalidade = res.modalidade 
+            where res.id_evento  = :ev
+            group by res.id_evento,res.percurso,res.modalidade",p,opts);
+  queryExecute("insert into tb_resultados_resumo
+    ( id_evento, percurso, modalidade, concluintes,inscritos,pace_medio,pace_medio_top_10,pace_medio_top_100,concluintes_sub3 )
+      select
+        id_evento,
+        percurso,
+        modalidade,
+        count(*) FILTER (WHERE homologado = true and concluinte=true and status_final=0) as concluintes,
+        count(*) as inscritos,
+        avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null) as pace_medio,
+        avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= 10 or classificacao_sexo <= 10) ) as pace_medio_top_10,
+        avg(pace) FILTER (WHERE homologado = true and concluinte=true and status_final=0 and pace is not null and ( classificacao_total <= 100 or classificacao_sexo <= 100)) as pace_medio_top_100,
+        count(*)  FILTER (WHERE homologado = true and concluinte=true and status_final=0 and tempo_total < '03:00:00'::time and percurso >= 42) as concluintes_sub3    from tb_resultados
+    where id_evento  = :ev
+    group by id_evento,percurso,modalidade",p,opts);
+  queryExecute("UPDATE public.tb_resultados_resumo_2025 s SET tipo_corrida=p.tipo_corrida FROM public.tb_evento_corridas_percursos p WHERE s.id_evento=:ev AND p.id_evento=s.id_evento AND s.percurso=p.percurso_evento",p,opts);
+  queryExecute("UPDATE public.tb_resultados_resumo s SET tipo_corrida=d.tipo_corrida FROM public.tb_resultados_resumo_2025 d WHERE s.id_evento=:ev AND s.id_evento=d.id_evento AND s.modalidade=d.modalidade AND d.sexo IS NULL AND d.percurso::int=s.percurso",p,opts);
+  queryExecute("UPDATE public.tb_resultados_processa SET data_processamento_final=clock_timestamp(),chave_verificacao=(SELECT md5(concat(sum(num_peito)::varchar,sum(tempo_bruto)::varchar))::uuid FROM public.tb_resultados WHERE id_evento=:ev) WHERE id_evento=:ev AND cod_evento=:s AND data_processamento_final IS NULL",p,opts);
+  queryExecute("CALL public.atualiza_classific_f1(:ev)",p,opts);
+  proc=queryExecute("SELECT chave_processamento::text as lote FROM public.tb_resultados_processa WHERE id_evento=:ev AND NOT erro_execucao AND data_processamento_final IS NOT NULL",p,opts);
+  if(proc.recordcount!=1)throw(message="Verificar processamento.");
+  diag=queryExecute("WITH exp AS (SELECT j FROM jsonb_array_elements(cast(:src AS jsonb)) j)
+   SELECT count(*) AS ok FROM exp
+   JOIN public.tb_resultados r ON r.id_evento=:ev AND r.num_peito=(j->>'bib')::int AND r.percurso=(j->>'km')::numeric AND r.tempo_total=(j->>'liq')::time AND r.tempo_bruto=(j->>'bruto')::time AND r.sexo=j->>'sexo' AND r.classificacao_total=(j->>'geral')::integer AND r.classificacao_sexo=(j->>'possexo')::integer AND r.classificacao_categoria=(j->>'poscat')::integer
+   JOIN public.tb_evento_corridas_percursos p ON p.id_evento=r.id_evento AND p.percurso_evento=r.percurso AND p.tipo_corrida='rua'
+   JOIN public.tb_resultados_resumo_2025 d ON d.id_evento=r.id_evento AND d.modalidade=r.modalidade AND d.percurso=r.percurso AND d.tipo_corrida='rua' AND d.sexo IS NULL
+   WHERE (SELECT count(*) FROM public.tb_resultados z WHERE z.id_evento=d.id_evento AND z.modalidade=d.modalidade AND z.percurso=d.percurso)=d.concluintes",pi,opts);
+  if(diag.ok[1]!=v.n)throw(message="Divergência em percurso, tempo ou posição de "&eid&" na tabela precisa. "&diag.ok[1]);
+  check=queryExecute("SELECT count(*) AS n,count(*) FILTER(WHERE sexo='F') AS f,count(data_nascimento) AS nasc,count(distinct num_peito) AS bibs,count(*) FILTER (WHERE status_final=0 AND concluinte AND homologado AND tempo_total>time '00:00:00' AND tempo_total<=tempo_bruto AND pace>time '00:00:00' AND classificacao_total>0 AND classificacao_sexo>0 AND classificacao_categoria>0) AS ok,
+ (SELECT sum(concluintes) FROM public.tb_resultados_resumo WHERE id_evento=:ev AND tipo_corrida='rua') AS resumo,
+ (SELECT count(*) FROM public.tb_resultados_temp WHERE id_evento=:s AND chave_processamento IS NOT NULL) AS temp
+ FROM public.tb_resultados WHERE id_evento=:ev",p,opts);
+  if(check.n[1]!=v.n||check.ok[1]!=v.n||check.bibs[1]!=v.n||check.f[1]!=v.f||check.nasc[1]!=v.ano||check.temp[1]!=v.n||check.resumo[1]!=v.n)throw(message="Falha na conferência de volumes. "&check.n[1]&"/"&check.ok[1]&"/"&check.temp[1]&"/"&check.resumo[1]&"/"&check.nasc[1]);
+  queryExecute("INSERT INTO public.tb_log(log_item,log_item_id,log_user,site) VALUES ('editar_evento_basico',:par,:ip,'RH'),('editar_evento_or',:par,:ip,'RH')",{par="139,"&eid,ip=cgi.remote_addr},opts);
+  arrayAppend(report.eventos,{"id":eid,"rev":evt.rev[1],"vol":check.n[1],"f":check.f[1],"perc":pe.recordcount,"lote":proc.lote[1]});
+ }
+ for(tbl in ["tb_resultados_resumo","tb_resultados_resumo_2025"]){
+  if(queryExecute("SELECT 1 FROM public."&tbl&" r WHERE r.xmin::text=pg_current_xact_id()::text AND r.id_evento::text NOT IN ('46854','59220','59878') LIMIT 1",{},opts).recordCount)throw(message="Reverter. Resumo externo ao lote.");
+ }
+ if(cfg.sim)transactionRollback();
+}

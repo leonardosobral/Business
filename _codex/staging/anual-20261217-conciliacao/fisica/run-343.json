@@ -1,0 +1,1470 @@
+{
+ "err": "",
+ "ms": 23629,
+ "trunc": 0,
+ "hash": "45d3cc3deaa106b52cbf39e083d5e0918a9c7d91067cc9489f92cfa65f338501",
+ "date": "2026-12-17 08:31:41.631445-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "populacao": "BR por data_final; status_final=0, homologado=true e concluinte=true. Inclui todas as idades e modalidades; distâncias usam rua/percurso positivo.",
+    "ultima_data_evento": "2026-12-13",
+    "coletado_em": "2026-12-17T08:31:41.633478-03:00",
+    "parametros": {
+     "fim_exclusivo": "2026-12-17",
+     "inicio": "2026-01-01"
+    },
+    "recortes": [
+     {
+      "total": 653123,
+      "percentual": 9.615455678668116,
+      "indicador": "distancia_faixas",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "11 a 29 km"
+     },
+     {
+      "total": 104811,
+      "percentual": 1.5430562468889994,
+      "indicador": "distancia_faixas",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "+30 km"
+     },
+     {
+      "total": 1763856,
+      "percentual": 25.967971104298623,
+      "indicador": "distancia_faixas",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "6 a 10 km"
+     },
+     {
+      "total": 4270639,
+      "percentual": 62.87351697014426,
+      "indicador": "distancia_faixas",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "Até 5 km"
+     },
+     {
+      "total": 5403,
+      "percentual": 0.07954444573509713,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "0"
+     },
+     {
+      "total": 6809,
+      "percentual": 0.10024396280034727,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1"
+     },
+     {
+      "total": 1016742,
+      "percentual": 14.968754182045922,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "10"
+     },
+     {
+      "total": 598,
+      "percentual": 0.008803919775974103,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "100"
+     },
+     {
+      "total": 4,
+      "percentual": 5.888909549146557e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1000914"
+     },
+     {
+      "total": 1,
+      "percentual": 1.4722273872866392e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1011"
+     },
+     {
+      "total": 15,
+      "percentual": 0.0002208341080929959,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1013"
+     },
+     {
+      "total": 50,
+      "percentual": 0.0007361136936433197,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "102"
+     },
+     {
+      "total": 2,
+      "percentual": 2.9444547745732785e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "106"
+     },
+     {
+      "total": 8,
+      "percentual": 0.00011777819098293114,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1060"
+     },
+     {
+      "total": 9286,
+      "percentual": 0.13671103518343733,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "11"
+     },
+     {
+      "total": 32,
+      "percentual": 0.00047111276393172456,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "110"
+     },
+     {
+      "total": 4,
+      "percentual": 5.888909549146557e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1112"
+     },
+     {
+      "total": 10,
+      "percentual": 0.00014722273872866393,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1113"
+     },
+     {
+      "total": 22,
+      "percentual": 0.00032389002520306063,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1115"
+     },
+     {
+      "total": 38886,
+      "percentual": 0.5724903418202826,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "12"
+     },
+     {
+      "total": 109,
+      "percentual": 0.001604727852142437,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "120"
+     },
+     {
+      "total": 28,
+      "percentual": 0.000412223668440259,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1200"
+     },
+     {
+      "total": 8772,
+      "percentual": 0.129143786412784,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "13"
+     },
+     {
+      "total": 2,
+      "percentual": 2.9444547745732785e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "1314"
+     },
+     {
+      "total": 11712,
+      "percentual": 0.1724272715990112,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "14"
+     },
+     {
+      "total": 87240,
+      "percentual": 1.284371172668864,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "15"
+     },
+     {
+      "total": 39464,
+      "percentual": 0.5809998161187994,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "16"
+     },
+     {
+      "total": 48,
+      "percentual": 0.0007066691458975868,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "160"
+     },
+     {
+      "total": 3100,
+      "percentual": 0.04563904900588582,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "17"
+     },
+     {
+      "total": 23065,
+      "percentual": 0.3395692468776634,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "18"
+     },
+     {
+      "total": 1017,
+      "percentual": 0.014972552528705121,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "19"
+     },
+     {
+      "total": 30418,
+      "percentual": 0.44782212666484994,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "2"
+     },
+     {
+      "total": 688,
+      "percentual": 0.010128924424532079,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "20"
+     },
+     {
+      "total": 38,
+      "percentual": 0.0005594464071689229,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "200"
+     },
+     {
+      "total": 410068,
+      "percentual": 6.037133402498576,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "21"
+     },
+     {
+      "total": 3887,
+      "percentual": 0.05722547854383167,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "22"
+     },
+     {
+      "total": 1852,
+      "percentual": 0.02726565121254856,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "23"
+     },
+     {
+      "total": 3134,
+      "percentual": 0.046139606317563274,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "24"
+     },
+     {
+      "total": 4544,
+      "percentual": 0.06689801247830489,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "25"
+     },
+     {
+      "total": 292,
+      "percentual": 0.004298903970876987,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "2575"
+     },
+     {
+      "total": 460,
+      "percentual": 0.006772245981518541,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "26"
+     },
+     {
+      "total": 4,
+      "percentual": 5.888909549146557e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "260"
+     },
+     {
+      "total": 605,
+      "percentual": 0.008906975693084167,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "27"
+     },
+     {
+      "total": 5343,
+      "percentual": 0.07866110930272514,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "28"
+     },
+     {
+      "total": 185471,
+      "percentual": 2.7305548574744027,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "3"
+     },
+     {
+      "total": 12994,
+      "percentual": 0.1913012267040259,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "30"
+     },
+     {
+      "total": 69,
+      "percentual": 0.0010158368972277812,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "300"
+     },
+     {
+      "total": 801,
+      "percentual": 0.01179254137216598,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "32"
+     },
+     {
+      "total": 140,
+      "percentual": 0.002061118342201295,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "33"
+     },
+     {
+      "total": 115,
+      "percentual": 0.0016930614953796351,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "34"
+     },
+     {
+      "total": 1320,
+      "percentual": 0.01943340151218364,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "35"
+     },
+     {
+      "total": 15,
+      "percentual": 0.0002208341080929959,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "36"
+     },
+     {
+      "total": 101,
+      "percentual": 0.0014869496611595056,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "37"
+     },
+     {
+      "total": 28,
+      "percentual": 0.000412223668440259,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "38"
+     },
+     {
+      "total": 175932,
+      "percentual": 2.5901190870011304,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "4"
+     },
+     {
+      "total": 421,
+      "percentual": 0.006198077300476752,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "40"
+     },
+     {
+      "total": 41,
+      "percentual": 0.0006036132287875222,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "400"
+     },
+     {
+      "total": 7,
+      "percentual": 0.00010305591711006475,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "408"
+     },
+     {
+      "total": 79704,
+      "percentual": 1.173424116762943,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "42"
+     },
+     {
+      "total": 83,
+      "percentual": 0.0012219487314479105,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "44"
+     },
+     {
+      "total": 424,
+      "percentual": 0.00624224412209535,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "45"
+     },
+     {
+      "total": 375,
+      "percentual": 0.005520852702324898,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "46"
+     },
+     {
+      "total": 45,
+      "percentual": 0.0006625023242789877,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "47"
+     },
+     {
+      "total": 147,
+      "percentual": 0.0021641742593113598,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "48"
+     },
+     {
+      "total": 1,
+      "percentual": 1.4722273872866392e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "49"
+     },
+     {
+      "total": 3866606,
+      "percentual": 56.92523249046843,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "5"
+     },
+     {
+      "total": 1193,
+      "percentual": 0.017563672730329608,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "50"
+     },
+     {
+      "total": 103,
+      "percentual": 0.0015163942089052385,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "500"
+     },
+     {
+      "total": 133,
+      "percentual": 0.0019580624250912304,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "51"
+     },
+     {
+      "total": 27,
+      "percentual": 0.0003975013945673926,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "510"
+     },
+     {
+      "total": 348,
+      "percentual": 0.005123351307757504,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "5150"
+     },
+     {
+      "total": 83,
+      "percentual": 0.0012219487314479105,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "52"
+     },
+     {
+      "total": 149,
+      "percentual": 0.0021936188070570926,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "53"
+     },
+     {
+      "total": 132,
+      "percentual": 0.0019433401512183638,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "54"
+     },
+     {
+      "total": 645,
+      "percentual": 0.009495866647998823,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "55"
+     },
+     {
+      "total": 8,
+      "percentual": 0.00011777819098293114,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "56"
+     },
+     {
+      "total": 39,
+      "percentual": 0.0005741686810417893,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "560"
+     },
+     {
+      "total": 175,
+      "percentual": 0.002576397927751619,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "57"
+     },
+     {
+      "total": 368543,
+      "percentual": 5.425790979927799,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "6"
+     },
+     {
+      "total": 604,
+      "percentual": 0.008892253419211302,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "60"
+     },
+     {
+      "total": 73,
+      "percentual": 0.0010747259927192468,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "62"
+     },
+     {
+      "total": 44,
+      "percentual": 0.0006477800504061213,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "63"
+     },
+     {
+      "total": 110,
+      "percentual": 0.0016194501260153032,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "64"
+     },
+     {
+      "total": 75,
+      "percentual": 0.0011041705404649794,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "65"
+     },
+     {
+      "total": 429,
+      "percentual": 0.006315855491459682,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "66"
+     },
+     {
+      "total": 2,
+      "percentual": 2.9444547745732785e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "67"
+     },
+     {
+      "total": 8,
+      "percentual": 0.00011777819098293114,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "69"
+     },
+     {
+      "total": 246260,
+      "percentual": 3.625507163932078,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "7"
+     },
+     {
+      "total": 13,
+      "percentual": 0.00019138956034726312,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "70"
+     },
+     {
+      "total": 98,
+      "percentual": 0.0014427828395409065,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "71"
+     },
+     {
+      "total": 967,
+      "percentual": 0.014236438835061802,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "75"
+     },
+     {
+      "total": 28,
+      "percentual": 0.000412223668440259,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "750"
+     },
+     {
+      "total": 56,
+      "percentual": 0.000824447336880518,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "765"
+     },
+     {
+      "total": 9,
+      "percentual": 0.00013250046485579754,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "78"
+     },
+     {
+      "total": 106915,
+      "percentual": 1.5740319111175105,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "8"
+     },
+     {
+      "total": 1095,
+      "percentual": 0.0161208898907887,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "80"
+     },
+     {
+      "total": 16,
+      "percentual": 0.00023555638196586228,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "81"
+     },
+     {
+      "total": 3,
+      "percentual": 4.4166821618599176e-05,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "89"
+     },
+     {
+      "total": 25396,
+      "percentual": 0.3738868672753149,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "9"
+     },
+     {
+      "total": 15,
+      "percentual": 0.0002208341080929959,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "90"
+     },
+     {
+      "total": 7,
+      "percentual": 0.00010305591711006475,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "910"
+     },
+     {
+      "total": 26,
+      "percentual": 0.00038277912069452623,
+      "indicador": "distancia_floor",
+      "segmento": "geral",
+      "denominador": 6792429,
+      "categoria": "914"
+     },
+     {
+      "total": 191347,
+      "percentual": 2.7899529790414164,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "1"
+     },
+     {
+      "total": 502337,
+      "percentual": 7.324372002867712,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "10"
+     },
+     {
+      "total": 967411,
+      "percentual": 14.10542732003865,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "11"
+     },
+     {
+      "total": 377258,
+      "percentual": 5.50064584742487,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "12"
+     },
+     {
+      "total": 185819,
+      "percentual": 2.7093514537071233,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "2"
+     },
+     {
+      "total": 610610,
+      "percentual": 8.903056690371312,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "3"
+     },
+     {
+      "total": 502106,
+      "percentual": 7.321003885582577,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "4"
+     },
+     {
+      "total": 788829,
+      "percentual": 11.501595627338089,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "5"
+     },
+     {
+      "total": 582368,
+      "percentual": 8.491271545926466,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "6"
+     },
+     {
+      "total": 553837,
+      "percentual": 8.075272609726627,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "7"
+     },
+     {
+      "total": 809389,
+      "percentual": 11.801372646309337,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "8"
+     },
+     {
+      "total": 787120,
+      "percentual": 11.47667739166582,
+      "indicador": "mes",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "9"
+     },
+     {
+      "total": 702891,
+      "percentual": 10.248568513702333,
+      "indicador": "regiao",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "CO"
+     },
+     {
+      "total": 423391,
+      "percentual": 6.173292404633071,
+      "indicador": "regiao",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "N"
+     },
+     {
+      "total": 1533378,
+      "percentual": 22.35756253872059,
+      "indicador": "regiao",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "NE"
+     },
+     {
+      "total": 1212942,
+      "percentual": 17.685415221061493,
+      "indicador": "regiao",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "S"
+     },
+     {
+      "total": 2985829,
+      "percentual": 43.53516132188251,
+      "indicador": "regiao",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "SE"
+     },
+     {
+      "total": 3729310,
+      "percentual": 54.375556158544136,
+      "indicador": "sexo",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "F"
+     },
+     {
+      "total": 3126265,
+      "percentual": 45.58280166411239,
+      "indicador": "sexo",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "M"
+     },
+     {
+      "total": 2856,
+      "percentual": 0.04164217734347696,
+      "indicador": "sexo",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "X"
+     },
+     {
+      "total": 257641,
+      "percentual": 39.447546633635625,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "11 a 29 km",
+      "denominador": 653123,
+      "categoria": "F"
+     },
+     {
+      "total": 395134,
+      "percentual": 60.49917090655206,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "11 a 29 km",
+      "denominador": 653123,
+      "categoria": "M"
+     },
+     {
+      "total": 348,
+      "percentual": 0.05328245981231713,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "11 a 29 km",
+      "denominador": 653123,
+      "categoria": "X"
+     },
+     {
+      "total": 26256,
+      "percentual": 25.050805736039155,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "+30 km",
+      "denominador": 104811,
+      "categoria": "F"
+     },
+     {
+      "total": 78230,
+      "percentual": 74.63911230691436,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "+30 km",
+      "denominador": 104811,
+      "categoria": "M"
+     },
+     {
+      "total": 325,
+      "percentual": 0.3100819570464932,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "+30 km",
+      "denominador": 104811,
+      "categoria": "X"
+     },
+     {
+      "total": 857477,
+      "percentual": 48.613775727723805,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "6 a 10 km",
+      "denominador": 1763856,
+      "categoria": "F"
+     },
+     {
+      "total": 905767,
+      "percentual": 51.35152756234069,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "6 a 10 km",
+      "denominador": 1763856,
+      "categoria": "M"
+     },
+     {
+      "total": 612,
+      "percentual": 0.03469670993550494,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "6 a 10 km",
+      "denominador": 1763856,
+      "categoria": "X"
+     },
+     {
+      "total": 2556342,
+      "percentual": 59.858536392329114,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "Até 5 km",
+      "denominador": 4270639,
+      "categoria": "F"
+     },
+     {
+      "total": 1712864,
+      "percentual": 40.1079089101186,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "Até 5 km",
+      "denominador": 4270639,
+      "categoria": "M"
+     },
+     {
+      "total": 1433,
+      "percentual": 0.03355469755228667,
+      "indicador": "sexo_dentro_distancia",
+      "segmento": "Até 5 km",
+      "denominador": 4270639,
+      "categoria": "X"
+     },
+     {
+      "total": 401647,
+      "percentual": 57.14214579500947,
+      "indicador": "sexo_por_regiao",
+      "segmento": "CO",
+      "denominador": 702891,
+      "categoria": "F"
+     },
+     {
+      "total": 300377,
+      "percentual": 42.73450648820372,
+      "indicador": "sexo_por_regiao",
+      "segmento": "CO",
+      "denominador": 702891,
+      "categoria": "M"
+     },
+     {
+      "total": 867,
+      "percentual": 0.12334771678681332,
+      "indicador": "sexo_por_regiao",
+      "segmento": "CO",
+      "denominador": 702891,
+      "categoria": "X"
+     },
+     {
+      "total": 245251,
+      "percentual": 57.92541645901779,
+      "indicador": "sexo_por_regiao",
+      "segmento": "N",
+      "denominador": 423391,
+      "categoria": "F"
+     },
+     {
+      "total": 177636,
+      "percentual": 41.955544638407524,
+      "indicador": "sexo_por_regiao",
+      "segmento": "N",
+      "denominador": 423391,
+      "categoria": "M"
+     },
+     {
+      "total": 504,
+      "percentual": 0.11903890257468865,
+      "indicador": "sexo_por_regiao",
+      "segmento": "N",
+      "denominador": 423391,
+      "categoria": "X"
+     },
+     {
+      "total": 822458,
+      "percentual": 53.63700274818081,
+      "indicador": "sexo_por_regiao",
+      "segmento": "NE",
+      "denominador": 1533378,
+      "categoria": "F"
+     },
+     {
+      "total": 710460,
+      "percentual": 46.33299812570677,
+      "indicador": "sexo_por_regiao",
+      "segmento": "NE",
+      "denominador": 1533378,
+      "categoria": "M"
+     },
+     {
+      "total": 460,
+      "percentual": 0.029999126112413246,
+      "indicador": "sexo_por_regiao",
+      "segmento": "NE",
+      "denominador": 1533378,
+      "categoria": "X"
+     },
+     {
+      "total": 632490,
+      "percentual": 52.14511493542148,
+      "indicador": "sexo_por_regiao",
+      "segmento": "S",
+      "denominador": 1212942,
+      "categoria": "F"
+     },
+     {
+      "total": 579506,
+      "percentual": 47.77689287698835,
+      "indicador": "sexo_por_regiao",
+      "segmento": "S",
+      "denominador": 1212942,
+      "categoria": "M"
+     },
+     {
+      "total": 946,
+      "percentual": 0.07799218759017332,
+      "indicador": "sexo_por_regiao",
+      "segmento": "S",
+      "denominador": 1212942,
+      "categoria": "X"
+     },
+     {
+      "total": 1627464,
+      "percentual": 54.50626944811642,
+      "indicador": "sexo_por_regiao",
+      "segmento": "SE",
+      "denominador": 2985829,
+      "categoria": "F"
+     },
+     {
+      "total": 1358286,
+      "percentual": 45.49108472052485,
+      "indicador": "sexo_por_regiao",
+      "segmento": "SE",
+      "denominador": 2985829,
+      "categoria": "M"
+     },
+     {
+      "total": 79,
+      "percentual": 0.002645831358728179,
+      "indicador": "sexo_por_regiao",
+      "segmento": "SE",
+      "denominador": 2985829,
+      "categoria": "X"
+     },
+     {
+      "total": 987776,
+      "percentual": 14.402361123119851,
+      "indicador": "trimestre",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "1"
+     },
+     {
+      "total": 1873303,
+      "percentual": 27.313871058847134,
+      "indicador": "trimestre",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "2"
+     },
+     {
+      "total": 2150346,
+      "percentual": 31.353322647701784,
+      "indicador": "trimestre",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "3"
+     },
+     {
+      "total": 1847006,
+      "percentual": 26.930445170331232,
+      "indicador": "trimestre",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "4"
+     },
+     {
+      "total": 4666,
+      "percentual": 0.06803305304084856,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "AC"
+     },
+     {
+      "total": 111598,
+      "percentual": 1.6271651635775004,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "AL"
+     },
+     {
+      "total": 92908,
+      "percentual": 1.3546538559620998,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "AM"
+     },
+     {
+      "total": 14032,
+      "percentual": 0.20459489932901562,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "AP"
+     },
+     {
+      "total": 348169,
+      "percentual": 5.0765109396012,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "BA"
+     },
+     {
+      "total": 243211,
+      "percentual": 3.546160922228422,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "CE"
+     },
+     {
+      "total": 306754,
+      "percentual": 4.47265562633786,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "DF"
+     },
+     {
+      "total": 152873,
+      "percentual": 2.2289791936377283,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "ES"
+     },
+     {
+      "total": 233357,
+      "percentual": 3.4024837459179804,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "GO"
+     },
+     {
+      "total": 96471,
+      "percentual": 1.4066045134812903,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "MA"
+     },
+     {
+      "total": 484302,
+      "percentual": 7.061410984524011,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "MG"
+     },
+     {
+      "total": 56504,
+      "percentual": 0.823861900775848,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "MS"
+     },
+     {
+      "total": 106276,
+      "percentual": 1.549567240670643,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "MT"
+     },
+     {
+      "total": 228689,
+      "percentual": 3.3344215316885157,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "PA"
+     },
+     {
+      "total": 184129,
+      "percentual": 2.6847102493267045,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "PB"
+     },
+     {
+      "total": 232203,
+      "percentual": 3.3856577400866175,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "PE"
+     },
+     {
+      "total": 52035,
+      "percentual": 0.7587012248136636,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "PI"
+     },
+     {
+      "total": 570011,
+      "percentual": 8.31109914206325,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "PR"
+     },
+     {
+      "total": 754969,
+      "percentual": 11.007896704071237,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "RJ"
+     },
+     {
+      "total": 158421,
+      "percentual": 2.3098723308581803,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "RN"
+     },
+     {
+      "total": 24343,
+      "percentual": 0.3549354072381861,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "RO"
+     },
+     {
+      "total": 18506,
+      "percentual": 0.2698284782627397,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "RR"
+     },
+     {
+      "total": 268121,
+      "percentual": 3.9093635264392104,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "RS"
+     },
+     {
+      "total": 374810,
+      "percentual": 5.464952552559033,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "SC"
+     },
+     {
+      "total": 107141,
+      "percentual": 1.5621794547470114,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "SE"
+     },
+     {
+      "total": 1593685,
+      "percentual": 23.236874439649537,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "SP"
+     },
+     {
+      "total": 40247,
+      "percentual": 0.5868251791116657,
+      "indicador": "uf",
+      "segmento": "geral",
+      "denominador": 6858431,
+      "categoria": "TO"
+     }
+    ],
+    "resultados": 6858431,
+    "read_only": "on"
+   }
+  }
+ ],
+ "version": 2,
+ "id": "543",
+ "cell": "486",
+ "key": 343,
+ "rows": 1
+}

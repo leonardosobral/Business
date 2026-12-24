@@ -1,0 +1,33 @@
+/* Perguntas e cobertura do quadro atual. Os filtros mantêm seu espaço original. */
+#content .ie17 { margin:0 0 clamp(22px,2.5vw,34px); font-variant-numeric:tabular-nums }
+.ie17 nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px }
+#content .ie17 nav a {
+  display:flex; align-items:baseline; gap:10px; min-width:0; padding:10px 0;
+  color:var(--muted); border-top:2px solid var(--line); text-decoration:none;
+  font:700 15px/1.4 var(--body); text-wrap:balance; overflow-wrap:anywhere
+}
+.ie17 nav span { white-space:nowrap; flex:none; color:inherit; font:800 21px/1 var(--display) }
+#content .ie17 nav a:is([aria-current],:hover,:focus-visible) { color:var(--paper); border-color:var(--yellow) }
+#content .ie17 nav a[aria-current] span,#content .ie17 .ie17-other { color:var(--yellow) }
+.ie17-row { margin-top:9px; padding:14px 18px; background:#1a1a1a; display:flex; align-items:center; flex-wrap:wrap; gap:8px 24px }
+.ie17 [data-ie17-base] { flex:1 1 490px; min-width:0; display:flex; gap:8px 20px; align-items:center; color:#ccc; font:500 15px/1.5 var(--body) }
+.ie17 [data-ie17-base]:empty { display:none }
+.ie17 [data-ie17-base] b { font:800 clamp(30px,3vw,40px)/1 var(--display); color:var(--yellow); white-space:nowrap }
+.ie17 [data-ie17-base] strong { color:var(--paper) }
+.ie17 .ie17-other { font:800 14px/1.4 var(--body); padding:8px 0; text-underline-offset:4px }
+.ie17 .ie17-other:hover { text-decoration:underline }
+@media(max-width:920px) {
+  .ie17 nav { grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 16px }
+}
+@media(max-width:620px) {
+  .ie17 nav { gap:4px 12px }
+  #content .ie17 nav a { gap:6px; padding:8px 0; font-size:13px; min-height:44px }
+  .ie17 nav span { font-size:17px }
+  .ie17-row { padding:12px 14px; gap:4px }
+  .ie17 [data-ie17-base] { display:grid; font-size:14px }
+  .ie17 .ie17-other { padding:12px 0 }
+}
+@media print {
+  .ie17 nav,.ie17 .ie17-other { display:none }
+  .ie17-row { break-inside:avoid }
+}

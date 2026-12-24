@@ -1,0 +1,349 @@
+{
+ "geo": [
+  {
+   "status": "needs_review",
+   "id_evento": 39550,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 42746,
+   "count": 1
+  },
+  {
+   "status": "needs_review",
+   "id_evento": 42842,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 44911,
+   "count": 2
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 45853,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 45856,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 46018,
+   "count": 1
+  },
+  {
+   "status": "needs_review",
+   "id_evento": 46018,
+   "count": 1
+  },
+  {
+   "status": "pending",
+   "id_evento": 46024,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 46320,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 46582,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 46582,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 46604,
+   "count": 1
+  },
+  {
+   "status": "conflict",
+   "id_evento": 46604,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 46604,
+   "count": 1
+  },
+  {
+   "status": "needs_review",
+   "id_evento": 46619,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 46644,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 46740,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 46740,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 47879,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 47879,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48171,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48459,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 48459,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48525,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48737,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48739,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 48739,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 48778,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48798,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48881,
+   "count": 1
+  },
+  {
+   "status": "needs_review",
+   "id_evento": 48881,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48897,
+   "count": 1
+  },
+  {
+   "status": "needs_review",
+   "id_evento": 48897,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 48920,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 48986,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 48986,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 49078,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49109,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49121,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 49203,
+   "count": 2
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 49230,
+   "count": 1
+  },
+  {
+   "status": "needs_review",
+   "id_evento": 49230,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49243,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 49274,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49274,
+   "count": 2
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49367,
+   "count": 2
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49383,
+   "count": 1
+  },
+  {
+   "status": "city_suggestion",
+   "id_evento": 49494,
+   "count": 1
+  },
+  {
+   "status": "insufficient_data",
+   "id_evento": 49544,
+   "count": 1
+  }
+ ],
+ "locs": [
+  [
+   37869,
+   -8.8137173,
+   -36.954107,
+   "-8.8137173, -36.954107",
+   "PRAÇA DUQUE DE CAXIAS: AVENIDA BEIRA MAR"
+  ],
+  [
+   49243,
+   -22.6630151,
+   -45.0070755,
+   "-22.6630151, -45.0070755",
+   "Cachoeira Paulista, SP"
+  ],
+  [
+   49544,
+   -21.7186096,
+   -44.98185669999999,
+   "-21.7186096, -44.98185669999999",
+   "São Thomé das Letras"
+  ],
+  [
+   51239,
+   -21.7186096,
+   -44.98185669999999,
+   "-21.7186096, -44.98185669999999",
+   "São Thomé das Letras - MG"
+  ],
+  [
+   51241,
+   -21.1593113,
+   -46.0905255,
+   "-21.1593113, -46.0905255",
+   "Cavacos, MG (ALTEROSA -MG), Cavaco , Alterosa - MG"
+  ]
+ ],
+ "old": [
+  {
+   "estado": "MT",
+   "rev": "299861325",
+   "ativo": true,
+   "local": null,
+   "cod": null,
+   "id": 32703,
+   "dia": "2025-09-14",
+   "nome": "1ª BOA CORRIDA",
+   "cidade": "Boa Esperança do Norte",
+   "pais": "BR"
+  },
+  {
+   "estado": "MT",
+   "rev": "358338349",
+   "ativo": true,
+   "local": null,
+   "cod": null,
+   "id": 47565,
+   "dia": "2026-09-13",
+   "nome": "2º BOA CORRIDA - BOA ESPERANCA DO NORTE",
+   "cidade": "Boa Esperança do Norte",
+   "pais": "BR"
+  }
+ ],
+ "cidades": [
+  [
+   "MG",
+   "Boa Esperança",
+   "boa-esperanca",
+   3107109
+  ],
+  [
+   "ES",
+   "Boa Esperança",
+   "boa-esperanca",
+   3201001
+  ],
+  [
+   "SP",
+   "Boa Esperança do Sul",
+   "boa-esperanca-do-sul",
+   3506706
+  ],
+  [
+   "PR",
+   "Boa Esperança",
+   "boa-esperanca",
+   4103008
+  ],
+  [
+   "PR",
+   "Boa Esperança do Iguaçu",
+   "boa-esperanca-do-iguacu",
+   4103024
+  ]
+ ]
+}

@@ -1,0 +1,11 @@
+## 16/12 · Conferência da carga física e comparação das mesmas provas
+
+A carga inicial, hoje histórica, está na célula 462 da [seção 63](https://business.roadrunners.run/estudo/?caderno=6&secao=63). Esta base de trabalho usa o corte por data final de 01/01 até 16/12 nos dois anos. O resultado mais recente de 2026 é de uma prova em 13/12. Para o ano fechado, emitir uma nova versão depois das coletas de dezembro.
+
+1. Calendário congelado. A execução 407 aplica o filtro de ativos e o mapa de duplicidades ao calendário original. As 24 linhas conferem com a execução independente 406. Coleta significa ao menos um resultado registrado e pode existir sem nenhuma conclusão válida.
+2. A execução 408 confere a primeira fato restrita aos ativos e às provas únicas validadas. A lista 410 ainda reflete a geografia original. Após a revisão r2 (célula 484), conferir a nova fato com as quantidades de cada prova e revisar tempos zerados e chaves de localidade sem correspondência. A população principal inclui essas participações. Cada indicador deve explicitar seu próprio filtro.
+3. Mesmas provas. Mapa de pares calculado sobre o calendário anual das duas edições, com o mesmo método da execução 329. Uma prova por ano, prioridade para o vínculo cadastrado, excluindo o circuito como chave de edição. Quando não há vínculo utilizável, comparar o nome normalizado, a cidade, a UF e o tipo, com tolerância sazonal e conferência de ordinais. O SQL inclui o mapa dos IDs para reproduzir os volumes na tabela congelada. Regenerar o mapa a cada nova versão.
+
+A variação entre edições é a diferença percentual das somas de conclusões. Os pares com as mesmas distâncias são um subconjunto. A cobertura da coleta pode mudar e uma pessoa pode ter concluído várias provas. Mantenha os indicadores internos até a revisão do ano completo.
+
+**Controle provisório de ativos até 16/12.** 9.180 provas e 5.211.364 conclusões em 2025. Em 2026, 12.495 provas e 6.861.936 conclusões. A execução 409 reúne 980 pares. A execução 411 classifica por década 5.818.682 conclusões, usando a origem de idades revista. Os outros capítulos do leitor preservam seus cortes históricos até o recálculo.

@@ -1,0 +1,13 @@
+{
+ "date": "2026-12-17 08:08:55.61633-03",
+ "status": "error",
+ "err": "A consulta ultrapassou 45 segundos. Reduza o período ou agregue os dados.",
+ "ms": 45027,
+ "version": 2,
+ "trunc": 0,
+ "id": "515",
+ "cell": "530",
+ "key": 357,
+ "rows": 0,
+ "hash": "3285fdc7004cb8cd29ebb2176cdaefc9cf2e9df91378a094ee8269d062e05b38"
+}

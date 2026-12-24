@@ -1,0 +1,60 @@
+{
+  "ready": false,
+  "former": 351,
+  "draft": 442,
+  "valid": true,
+  "blocked": [
+    [
+      "g01",
+      "Sem cidade no Brasil",
+      72
+    ],
+    [
+      "g02",
+      "UF ausente ou inválida",
+      83
+    ],
+    [
+      "g03",
+      "Localidade sem correspondência única na carga",
+      148
+    ],
+    [
+      "o01",
+      "Organizador em branco",
+      6515
+    ],
+    [
+      "o02",
+      "Texto genérico no organizador",
+      33
+    ],
+    [
+      "o03",
+      "Organizador preenchido sem vínculo exato no BI",
+      3501
+    ],
+    [
+      "r01",
+      "Tempo líquido zerado",
+      86
+    ],
+    [
+      "i05",
+      "Faixa vazia ou incompatível com 0–120 anos",
+      254
+    ],
+    [
+      "i06",
+      "Possível perda do último ano da faixa",
+      187288
+    ],
+    [
+      "d02",
+      "42–42,2 km de rua sem percurso correspondente",
+      19
+    ]
+  ],
+  "final": false,
+  "rules": 63.0
+}

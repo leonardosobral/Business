@@ -1,0 +1,121 @@
+{
+  "vinc": 0,
+  "pimenta_tb_rs": null,
+  "desvinc": 3,
+  "tb_resultados_resumo_2025": [
+    [
+      37644,
+      11
+    ]
+  ],
+  "tb_evento_corridas_audits": [
+    [
+      37644,
+      1
+    ]
+  ],
+  "tb_resultado_pistas_historicas": null,
+  "tb_resultados_processa": [
+    [
+      37644,
+      1
+    ]
+  ],
+  "tb_resultados": [
+    [
+      37644,
+      1559
+    ]
+  ],
+  "hora": "2026-12-16T23:16:34.567234",
+  "tb_resultados_autodeclarados": null,
+  "vw_resultados_historico": [
+    [
+      37644,
+      1559
+    ]
+  ],
+  "tb_resultados_importacoes": null,
+  "tb_resultado_alias_confirmado": null,
+  "fatos": [
+    [
+      "vw_resultados_historico",
+      "v"
+    ],
+    [
+      "vw_resultados",
+      "v"
+    ],
+    [
+      "vw_resultados_resumo_2025",
+      "m"
+    ]
+  ],
+  "pimenta_tb_rs_versao": null,
+  "tb_historico_privado_resultado": null,
+  "tb_resultados_importacoes_vinculos": null,
+  "sec": [
+    2,
+    "50315378aeb27af129004272a27ec5ce",
+    "-- Carga anual · Apuração mensal independente na origem. Somente provas ativas.\n-- Reservas de 2026 descontadas após o filtro de atividade. Coleta exige ao menos uma linha.\nWITH reservas AS MATERIALIZED (\n SELECT (x->>'principal')::int AS principal,(x->>'reserva')::int AS id_evento,(x->>'retirar')::int AS retirar,\n        (x->>'data_final')::date AS dia\n FROM estudo.notebook_runs r JOIN estudo.notebook_cells c ON c.id=r.cell_id\n CROSS JOIN jsonb_array_elements(r.result->'rows') x\n WHERE r.id=393 AND r.cell_id=481 AND r.cell_version=1 AND c.version=r.cell_version AND r.sql_text=trim(c.content)\n   AND NOT c.archived AND r.frozen AND r.status='ok' AND NOT r.truncated AND r.row_count=49 AND x->>'decisao'='contar_uma_vez'\n), cadastro AS MATERIALIZED (\n SELECT id_evento,data_final,extract(year FROM data_final)::int AS ano,extract(month FROM data_final)::int AS mes\n FROM public.tb_evento_corridas\n WHERE ativo IS TRUE AND pais='BR' AND ((data_final >= DATE '2025-01-01' AND data_final < DATE '2025-12-17')\n                   OR (data_final >= DATE '2026-01-01' AND data_final < DATE '2026-12-17'))\n), calendario AS MATERIALIZED (\n SELECT e.* FROM cadastro e WHERE (SELECT count(*)=18 AND sum(retirar)=14144 FROM reservas)\n AND NOT EXISTS (SELECT 1 FROM reservas d WHERE d.id_evento=e.id_evento AND e.ano=2026)\n), por_evento AS (\n SELECT e.ano,e.mes,e.id_evento,e.data_final,count(r.id_resultado) AS brutos,\n        count(r.id_resultado) FILTER(WHERE r.status_final=0 AND r.homologado IS TRUE AND r.concluinte IS TRUE) AS conclusoes,\n        count(r.id_resultado) FILTER(WHERE r.status_final=0 AND r.homologado IS TRUE AND r.concluinte IS TRUE AND r.sexo='F') AS femininas\n FROM calendario e LEFT JOIN public.tb_resultados r ON r.id_evento=e.id_evento\n GROUP BY e.ano,e.mes,e.id_evento,e.data_final\n)\nSELECT ano,mes,make_date(ano,12,16) AS corte,count(*) AS cadastradas,\n count(*) FILTER(WHERE brutos>0) AS coletadas,count(*) FILTER(WHERE conclusoes>0) AS com_conclusoes,\n sum(conclusoes) AS participacoes,sum(femininas) AS femininas,\n max(data_final) FILTER(WHERE conclusoes>0) AS ultima_prova\nFROM por_evento GROUP BY ano,mes ORDER BY ano,mes",
+    406
+  ],
+  "tb_resultados_temp": [
+    [
+      "37644",
+      1559
+    ]
+  ],
+  "tb_resultados_usuario_142x": null,
+  "pimenta_tb_rs_temp": null,
+  "tb_resultados_resumo_limites": null,
+  "tabelas": [
+    "id_resultado",
+    "num_peito",
+    "nome",
+    "categoria",
+    "id_evento",
+    "modalidade",
+    "pace",
+    "percurso",
+    "sexo",
+    "tempo_bruto",
+    "tempo_total",
+    "classificacao_categoria",
+    "classificacao_sexo",
+    "classificacao_total",
+    "velocidade_media",
+    "equipe",
+    "chave_processamento",
+    "data_nascimento",
+    "nacionalidade",
+    "hora_largada",
+    "np",
+    "id_usuario",
+    "status_final",
+    "concluinte",
+    "pcd",
+    "auditoria",
+    "data_captura_resultado",
+    "data_auditoria",
+    "homologado_auditoria"
+  ],
+  "vw_resultados_resumo_2025": null,
+  "vw_resultados": [
+    [
+      37644,
+      1559
+    ]
+  ],
+  "tb_resultados_resumo_backup": null,
+  "tb_resultados_processa_logs": null,
+  "tb_resultados_obs": null,
+  "tbbi_fat_resultado": null,
+  "tb_resultado_link_confirmado": null,
+  "tb_resultados_resumo": [
+    [
+      37644,
+      4
+    ]
+  ]
+}

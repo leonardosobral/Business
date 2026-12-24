@@ -1,0 +1,59 @@
+{
+  "geral": [
+    3455,
+    3442,
+    194,
+    5,
+    2108
+  ],
+  "grupos": [
+    [
+      46804,
+      "CORRIDA DO DIA DO SOLDADO - 1ª DIVISÃO DE EXÉRCITO",
+      1062,
+      1062
+    ],
+    [
+      40541,
+      "1ª Corrida e Caminhada Contra o Feminicídio de Niterói",
+      448,
+      448
+    ],
+    [
+      47602,
+      "PX RUN",
+      117,
+      117
+    ],
+    [
+      41495,
+      "WSNET RUN SOLIDÁRIO - 1º EDIÇÃO",
+      357,
+      357
+    ],
+    [
+      43491,
+      "IBBANA RUN",
+      124,
+      124
+    ]
+  ],
+  "fichas": [
+    [
+      46804,
+      "https://esportecorrida.com.br/v3/resultado_.php?evt=2715"
+    ],
+    [
+      40541,
+      "https://esportecorrida.com.br/v3/resultado_.php?evt=2391"
+    ],
+    [
+      41495,
+      "https://globalcronometragem.com.br/evento.php?slug=1%C2%B0+Corrida+Wsnet++Run+2026"
+    ],
+    [
+      41064,
+      "https://globalcronometragem.com.br/evento.php?slug=GMRunCPCA+2026"
+    ]
+  ]
+}

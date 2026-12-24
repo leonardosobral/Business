@@ -1,0 +1,137 @@
+{
+  "err": "",
+  "ms": 72,
+  "trunc": 0,
+  "hash": "fd9513962c78ac71f08530424673d2098ce6e8a575340cb519639104103acd4c",
+  "date": "2026-12-16 20:58:49.273954-03",
+  "status": "ok",
+  "data": [
+    {
+      "payload": {
+        "regra": "Provas ativas BR/rua elegíveis ao ranking (nulo ou diferente de false), pela data final. Uma prova = id_evento; todas as modalidades somadas. Participações com status_final=0, homologado=true e concluinte=true; todas as idades, sem corte 14+, ausentes e faixas amplas continuam explicitamente desconhecidos. São linhas de conclusão registradas, não atletas únicos nem inscrições vendidas; captura parcial pode reduzir o porte observado. Somente provas com ao menos uma conclusão integram média, mediana e faixas. Top 10% usa ceil(0,1*n), ordem por volume decrescente e id_evento para desempate; os empatados no limite não são todos incluídos. Janelas de 01/01 a 16/12 nos dois anos. Alterações na coleta podem afetar a comparação.",
+        "coletado_em": "2026-12-16T20:58:49.275934-03:00",
+        "edicoes": {
+          "2026": {
+            "faixas": [
+              {
+                "percentual_provas": "5.0952135872362326",
+                "ordem": 1,
+                "provas": 396,
+                "percentual_participacoes": "0.39648581299826539296",
+                "rotulo": "1–99",
+                "participacoes": 26942
+              },
+              {
+                "percentual_provas": "52.2645393721049923",
+                "ordem": 2,
+                "provas": 4062,
+                "percentual_participacoes": "16.6363339763853862",
+                "rotulo": "100–499",
+                "participacoes": 1130472
+              },
+              {
+                "percentual_provas": "21.2943901183736490",
+                "ordem": 3,
+                "provas": 1655,
+                "percentual_participacoes": "16.9508060028852724",
+                "rotulo": "500–999",
+                "participacoes": 1151841
+              },
+              {
+                "percentual_provas": "19.1456510550694802",
+                "ordem": 4,
+                "provas": 1488,
+                "percentual_participacoes": "43.3607315988832704",
+                "rotulo": "1.000–4.999",
+                "participacoes": 2946448
+              },
+              {
+                "percentual_provas": "2.2002058672156459",
+                "ordem": 5,
+                "provas": 171,
+                "percentual_participacoes": "22.6556426088478056",
+                "rotulo": "5.000+",
+                "participacoes": 1539496
+              }
+            ],
+            "resumo": {
+              "ano": 2026,
+              "calendario": 12125,
+              "concentracao": "48.4234236554367282",
+              "provas": 7772,
+              "media": "874.3179361811631498",
+              "mediana": "414.0000000000000000",
+              "maiores_participacoes": 3290468,
+              "inicio": "2026-01-01",
+              "fim": "2026-12-16",
+              "participacoes": 6795199,
+              "maiores_provas": 778
+            }
+          },
+          "2025": {
+            "faixas": [
+              {
+                "percentual_provas": "3.6468330134357006",
+                "ordem": 1,
+                "provas": 171,
+                "percentual_participacoes": "0.22650908322968943824",
+                "rotulo": "1–99",
+                "participacoes": 11144
+              },
+              {
+                "percentual_provas": "48.1979100021326509",
+                "ordem": 2,
+                "provas": 2260,
+                "percentual_participacoes": "13.1987476958330987",
+                "rotulo": "100–499",
+                "participacoes": 649364
+              },
+              {
+                "percentual_provas": "21.1985497973981659",
+                "ordem": 3,
+                "provas": 994,
+                "percentual_participacoes": "14.4098314373224935",
+                "rotulo": "500–999",
+                "participacoes": 708948
+              },
+              {
+                "percentual_provas": "23.6937513329068032",
+                "ordem": 4,
+                "provas": 1111,
+                "percentual_participacoes": "44.9949805798543098",
+                "rotulo": "1.000–4.999",
+                "participacoes": 2213704
+              },
+              {
+                "percentual_provas": "3.2629558541266795",
+                "ordem": 5,
+                "provas": 153,
+                "percentual_participacoes": "27.1699312037604085",
+                "rotulo": "5.000+",
+                "participacoes": 1336731
+              }
+            ],
+            "resumo": {
+              "ano": 2025,
+              "calendario": 8562,
+              "concentracao": "48.5880276615884376",
+              "provas": 4689,
+              "media": "1049.2409895500106633",
+              "mediana": "477.0000000000000000",
+              "maiores_participacoes": 2390478,
+              "inicio": "2025-01-01",
+              "fim": "2025-12-16",
+              "participacoes": 4919891,
+              "maiores_provas": 469
+            }
+          }
+        }
+      }
+    }
+  ],
+  "version": 1,
+  "id": "429",
+  "cell": "499",
+  "key": 368,
+  "rows": 1
+}

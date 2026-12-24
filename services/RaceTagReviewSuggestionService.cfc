@@ -37,7 +37,16 @@ component output="false" {
     }
 
     public struct function analyze(required string submissionId) {
-        var context=storedContext(arguments.submissionId);
+        return analyzeContext(storedContext(arguments.submissionId),false);
+    }
+
+    public struct function compareSuggestion(required string submissionId) {
+        var comparison=analyzeContext(storedContext(arguments.submissionId),true);
+        if (!structKeyExists(comparison,"source")) comparison.source={};
+        return comparison;
+    }
+
+    private struct function analyzeContext(required struct context, required boolean comparing) {
         if (structIsEmpty(context)) return emptySuggestion("unsupported");
         var group=context.eventGroup;
         if (structIsEmpty(context.source)) {
@@ -45,11 +54,16 @@ component output="false" {
             remember(variables.groupPrefix & group,unsupported,createTimeSpan(0,3,0,0));
             return unsupported;
         }
-        var result=cachedFor(group);
-        if (result.status NEQ "not_checked" AND result.status NEQ "unsupported") return result;
+        // Refresh the ranking from the cached catalogue for comparisons: a
+        // previous group decision may predate a change to the local event.
+        if (!arguments.comparing) {
+            var previous=cachedFor(group);
+            if (previous.status NEQ "not_checked" AND previous.status NEQ "unsupported") return previous;
+        }
 
         // Derive the catalog path solely from the technical URL accepted by the existing provider policy.
         var catalogue=readCatalogue(context.catalogueUrl);
+        var result={};
         if (NOT catalogue.ok) {
             result=emptySuggestion("unavailable");
             remember(variables.groupPrefix & group,result,createTimeSpan(0,0,5,0));
@@ -58,10 +72,32 @@ component output="false" {
 
         var lookup=hash(context.source.eventId,"SHA-256");
         var event=structKeyExists(catalogue.items,lookup) ? catalogue.items[lookup] : {};
-        result=matchMetadata(event);
+        var metadata=eventMetadata(event);
+        result=matchMetadata(metadata);
         result.metadataRevision=variables.metadataRevision;
         remember(variables.groupPrefix & group,result,createTimeSpan(0,3,0,0));
-        return result;
+        if (!arguments.comparing) return result;
+
+        var matcher=new services.RaceTagCatalogMatcher();
+        var source={name=metadata.title,place=metadata.place,
+            startDate=isDate(metadata.start) ? dateFormat(metadata.start,"yyyy-mm-dd") : "",
+            endDate=isDate(metadata.finish) ? dateFormat(metadata.finish,"yyyy-mm-dd") : "",
+            url=matcher.reviewUrl(context.source.eventUrl,true),publicUrl=matcher.reviewUrl(context.publicUrl),
+            explicitState=metadata.location.explicitState,distances=[],authorization="unknown"};
+        var choices=matcher.comparisonEvents(result.events,source,metadata.location);
+        var status=result.status;
+        if (arrayLen(choices)) {
+            // Even a perfect URL pair is a suggestion for a human, not a
+            // replacement for an existing result or proof of authorization.
+            if (choices[1].urlMatch OR status NEQ "probable") status="review";
+            var preview=routePreview(context.source);
+            source.distances=preview.distances ?: [];
+            source.incomplete=!structKeyExists(preview,"incomplete") OR preview.incomplete;
+            source.authorization=preview.authorization ?: "unknown";
+        } else if (arrayLen(result.events)) {
+            status="no_match";
+        }
+        return {status=status,events=choices,source=source,externalLabel=result.externalLabel};
     }
 
     // Preview only. URL and identity always come from the same stored submission.
@@ -179,32 +215,51 @@ component output="false" {
     }
 
     private array function previewRoutes(required struct source) {
+        return routePreview(arguments.source).routes;
+    }
+
+    private struct function routePreview(required struct source) {
         var key=variables.prefix & "express-routes-" & hash(arguments.source.eventUrl,"SHA-256");
         var previous=readCache(key);
-        if (structKeyExists(previous,"routes")) return previous.routes;
+        if (structKeyExists(previous,"routes")) return previous;
 
         var routes=[];
+        var distances=[];
+        var authorization="unknown";
+        var incomplete=false;
         var ready=false;
         try {
             var response=new services.RaceTagApprovedHostHttp().get(arguments.source.eventUrl,5,8*1024*1024);
             var payload=deserializeJSON(response.fileContent);
             var engine=new services.RaceTagQueueProcessor();
             if (engine.eventMatchesSource(payload,arguments.source.eventId,true) AND arrayLen(payload.routes) LTE 1000) {
+                var state=engine.authorization(payload).eventState;
+                authorization=state EQ "enabled" ? "yes" : (state EQ "disabled" ? "no" : "unknown");
                 for (var route in payload.routes) {
-                    if (!isStruct(route)) continue;
+                    if (!isStruct(route)) {
+                        incomplete=true;
+                        continue;
+                    }
+                    var meters=textField(route,"d",32);
+                    var distance=engine.formatRouteDistance(meters);
+                    if (!len(distance)) incomplete=true;
+                    if (len(distance) AND !arrayFind(distances,val(meters))) arrayAppend(distances,val(meters));
+                    if (arrayLen(routes) GTE 12) continue;
                     var name=textField(route,"n",96);
-                    var distance=engine.formatRouteDistance(textField(route,"d",32));
                     var label=name & (len(name) AND len(distance) ? " · " : "") & distance;
                     if (len(label) AND !arrayFind(routes,label)) arrayAppend(routes,label);
-                    if (arrayLen(routes) GTE 12) break;
                 }
+                arraySort(distances,"numeric");
                 ready=true;
             }
         } catch (any upstream) {
             routes=[];
+            distances=[];
+            authorization="unknown";
         }
-        remember(key,{routes=routes},ready ? createTimeSpan(0,0,10,0) : createTimeSpan(0,0,2,0));
-        return routes;
+        var preview={routes=routes,distances=distances,authorization=authorization,incomplete=incomplete OR !ready};
+        remember(key,preview,ready ? createTimeSpan(0,0,10,0) : createTimeSpan(0,0,2,0));
+        return preview;
     }
 
     // All candidates depend on the whitelisted catalog, never on a submitted display slug.
@@ -247,21 +302,22 @@ component output="false" {
         return result;
     }
 
-    private struct function matchMetadata(required struct event) {
+    private struct function eventMetadata(required struct event) {
         var title=textField(arguments.event,"name",256);
         var place=textField(arguments.event,"place",192);
         var start=parseDay(textField(arguments.event,"startDate",32));
         var suppliedEnd=textField(arguments.event,"endDate",32);
         var finish=len(suppliedEnd) ? parseDay(suppliedEnd) : start;
         var label=title & (isDate(start) ? " · " & dateFormat(start,"dd/mm/yyyy") : "") & (len(place) ? " · " & place : "");
-        var result=emptySuggestion("insufficient",label);
-        if (!len(title) OR !len(place) OR !isDate(start) OR !isDate(finish) OR dateDiff("d",start,finish) LT 0
-            OR dateDiff("d",start,finish) GT 31) return result;
+        return {title=title,place=place,start=start,finish=finish,label=label,location=resolvePlace(place)};
+    }
 
-        var location=resolvePlace(place);
-        if (!len(location.city) OR !len(location.state)) return result;
-        result=new services.RaceTagCatalogMatcher().match(title,location.city,location.state,start,finish);
-        result.externalLabel=label;
+    private struct function matchMetadata(required struct metadata) {
+        var event=arguments.metadata;
+        if (!len(event.title) OR !len(event.location.city) OR !len(event.location.state)
+            OR !isDate(event.start) OR !isDate(event.finish)) return emptySuggestion("insufficient",event.label);
+        var result=new services.RaceTagCatalogMatcher().match(event.title,event.location.city,event.location.state,event.start,event.finish);
+        result.externalLabel=event.label;
         return result;
     }
 
@@ -308,12 +364,15 @@ component output="false" {
           },{timeout=3});
     }
 
-    private struct function exactPlace(required string city, required query matches, required boolean resolveId) {
-        var result={city=arguments.city,state="",cityId=0};
+    private struct function exactPlace(required string city, required query matches, required boolean resolveId, string suppliedState="") {
+        var result={city=arguments.city,state="",cityId=0,explicitState=false};
         var states={};
         for (var row in arguments.matches) states[row.uf]=true;
         if (structCount(states) EQ 1 AND listFind(variables.placeStateCodes,arguments.matches.uf[1])) {
             result.state=arguments.matches.uf[1];
+            // A venue prefix may disappear when resolving the city. Only the
+            // provider's actual suffix, never a city lookup, proves the UF.
+            result.explicitState=result.state EQ arguments.suppliedState;
             if (arguments.resolveId AND arguments.matches.recordcount EQ 1) {
                 result.city=arguments.matches.nome_cidade[1];
                 result.cityId=arguments.matches.cod_cidade[1];
@@ -326,7 +385,7 @@ component output="false" {
         // Use Java's regexp engine for Unicode spaces and dashes on both CF runtimes.
         var city=createObject("java","java.lang.String").init(arguments.place).replaceAll("[\p{Z}\s]+"," ");
         city=trim(createObject("java","java.lang.String").init(city).replaceAll("[\p{Pd}\u2212]","-"));
-        if (!len(city)) return {city="",cityId=0,state=""};
+        if (!len(city)) return {city="",cityId=0,state="",explicitState=false};
         var suffix=placeStateSuffix(city);
         var state=structIsEmpty(suffix) ? "" : suffix.state;
 
@@ -343,17 +402,17 @@ component output="false" {
         var pieces=listToArray(reReplace(city,"\s+-\s*|\s*-\s+|[,/()]","|","all"),"|");
         if (len(state) AND (arguments.resolveId OR arrayLen(pieces) GT 1)) {
             var direct=placeCityMatches([city],state);
-            if (direct.recordcount) return exactPlace(city,direct,arguments.resolveId);
+            if (direct.recordcount) return exactPlace(city,direct,arguments.resolveId,state);
         }
         if (arrayLen(pieces) GTE 2 AND arrayLen(pieces) LTE 8) {
             var related=placeCityMatches(pieces);
             var last=trim(pieces[arrayLen(pieces)]);
             if (related.recordcount EQ 1 AND related.city_key[1] EQ replace(foldedPlace(last)," ","","all")
                 AND (!len(state) OR state EQ related.uf[1])) {
-                return exactPlace(related.nome_cidade[1],related,arguments.resolveId);
+                return exactPlace(related.nome_cidade[1],related,arguments.resolveId,state);
             }
         }
-        return {city=city,cityId=0,state=state};
+        return {city=city,cityId=0,state=state,explicitState=len(state) GT 0};
     }
 
     private string function textField(required struct data, required string field, required numeric limit) {

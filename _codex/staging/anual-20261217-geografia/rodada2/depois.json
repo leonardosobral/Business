@@ -1,0 +1,252 @@
+{
+ "lista": [
+  {
+   "rev": "358591374",
+   "vinculo": true,
+   "f": 0,
+   "chegadas": 94,
+   "completo": false,
+   "lotes": 1,
+   "n": 94,
+   "unicos": 94,
+   "percursos": [
+    [
+     0.3,
+     "km"
+    ],
+    [
+     0.6,
+     "km"
+    ],
+    [
+     0.9,
+     "km"
+    ],
+    [
+     1,
+     "km"
+    ]
+   ],
+   "id_localidade": 935,
+   "estado": "RN",
+   "escolar_acessorios": 0,
+   "ativo": true,
+   "semtempo": 0,
+   "tmp": 94,
+   "chave": "880a7a4a-0d64-97a6-fe10-1a0f7e8f5a04",
+   "id": 46854,
+   "cod_cidade": 2402204,
+   "ok": 1,
+   "cidade": "Canguaretama"
+  },
+  {
+   "rev": "358582285",
+   "vinculo": false,
+   "f": 113,
+   "chegadas": 0,
+   "completo": true,
+   "lotes": 1,
+   "n": 141,
+   "unicos": 141,
+   "percursos": null,
+   "id_localidade": null,
+   "estado": "PE",
+   "escolar_acessorios": 0,
+   "ativo": false,
+   "semtempo": 141,
+   "tmp": 141,
+   "chave": "c7ecfc12-1cfc-3f74-de49-3e95f0d1c625",
+   "id": 49634,
+   "cod_cidade": null,
+   "ok": 2,
+   "cidade": "GOIANIA"
+  },
+  {
+   "rev": "358591374",
+   "vinculo": true,
+   "f": 85,
+   "chegadas": 121,
+   "completo": true,
+   "lotes": 1,
+   "n": 121,
+   "unicos": 121,
+   "percursos": [
+    [
+     5,
+     "km"
+    ]
+   ],
+   "id_localidade": 420,
+   "estado": "MA",
+   "escolar_acessorios": 0,
+   "ativo": true,
+   "semtempo": 0,
+   "tmp": 121,
+   "chave": "ba1694bd-3d54-8496-2d9c-2d5b96ae97a6",
+   "id": 59220,
+   "cod_cidade": 2107506,
+   "ok": 1,
+   "cidade": "Paço do Lumiar"
+  },
+  {
+   "rev": "358591374",
+   "vinculo": true,
+   "f": 16,
+   "chegadas": 25,
+   "completo": false,
+   "lotes": 1,
+   "n": 25,
+   "unicos": 25,
+   "percursos": [
+    [
+     11.4,
+     "km"
+    ]
+   ],
+   "id_localidade": 5486,
+   "estado": "DF",
+   "escolar_acessorios": 0,
+   "ativo": true,
+   "semtempo": 0,
+   "tmp": 25,
+   "chave": "de854a5d-f7b9-de45-60e8-a9638916212c",
+   "id": 59878,
+   "cod_cidade": 5300108,
+   "ok": 1,
+   "cidade": "Brasília"
+  }
+ ],
+ "inteiros": [
+  [
+   46854,
+   0,
+   "300M",
+   5
+  ],
+  [
+   46854,
+   1,
+   "1KM 12-13",
+   25
+  ],
+  [
+   46854,
+   1,
+   "1KM 14-15",
+   15
+  ],
+  [
+   46854,
+   1,
+   "600M",
+   9
+  ],
+  [
+   46854,
+   1,
+   "900M",
+   40
+  ],
+  [
+   59220,
+   5,
+   "5KM",
+   121
+  ],
+  [
+   59878,
+   11,
+   "11.4KM SOLO",
+   25
+  ]
+ ],
+ "repetidos": 0,
+ "resumo": [
+  [
+   46854,
+   0.3,
+   "300M",
+   5
+  ],
+  [
+   46854,
+   0.6,
+   "600M",
+   9
+  ],
+  [
+   46854,
+   0.9,
+   "900M",
+   40
+  ],
+  [
+   46854,
+   1,
+   "1KM 12-13",
+   25
+  ],
+  [
+   46854,
+   1,
+   "1KM 14-15",
+   15
+  ],
+  [
+   59220,
+   5,
+   "5KM",
+   121
+  ],
+  [
+   59878,
+   11.4,
+   "11.4KM SOLO",
+   25
+  ]
+ ],
+ "origem": [
+  [
+   46854,
+   0.3,
+   "300M",
+   5
+  ],
+  [
+   46854,
+   0.6,
+   "600M",
+   9
+  ],
+  [
+   46854,
+   0.9,
+   "900M",
+   40
+  ],
+  [
+   46854,
+   1,
+   "1KM 12-13",
+   25
+  ],
+  [
+   46854,
+   1,
+   "1KM 14-15",
+   15
+  ],
+  [
+   59220,
+   5,
+   "5KM",
+   121
+  ],
+  [
+   59878,
+   11.4,
+   "11.4KM SOLO",
+   25
+  ]
+ ]
+}

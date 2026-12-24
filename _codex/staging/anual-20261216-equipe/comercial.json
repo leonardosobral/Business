@@ -1,0 +1,119 @@
+{
+  "before": {
+    "products": [
+      [
+        "anual-2026",
+        "DRAFT",
+        null
+      ],
+      [
+        "previa-2026-q3",
+        "ACTIVE",
+        42
+      ]
+    ],
+    "beneficios": 1,
+    "emitidos": 0,
+    "acessos": 1,
+    "vouchers": 96,
+    "campaigns": [
+      [
+        "abraceo",
+        "DRAFT",
+        1,
+        50,
+        2,
+        1
+      ],
+      [
+        "editorial",
+        "DRAFT",
+        1,
+        50,
+        2,
+        1
+      ],
+      [
+        "abraceo-primeiro-acesso",
+        "ACTIVE",
+        2,
+        50,
+        2,
+        1
+      ],
+      [
+        "piloto",
+        "ACTIVE",
+        2,
+        50,
+        2,
+        1
+      ]
+    ]
+  },
+  "after": {
+    "products": [
+      [
+        "anual-2026",
+        "DRAFT",
+        null
+      ],
+      [
+        "previa-2026-q3",
+        "ACTIVE",
+        42
+      ],
+      [
+        "previa-anual-2026",
+        "DRAFT",
+        null
+      ]
+    ],
+    "beneficios": 1,
+    "emitidos": 0,
+    "acessos": 1,
+    "vouchers": 96,
+    "campaigns": [
+      [
+        "abraceo",
+        "DRAFT",
+        1,
+        50,
+        2,
+        1
+      ],
+      [
+        "editorial",
+        "DRAFT",
+        1,
+        50,
+        2,
+        1
+      ],
+      [
+        "abraceo-anual-2026",
+        "DRAFT",
+        1,
+        50,
+        2,
+        3
+      ],
+      [
+        "piloto",
+        "PAUSED",
+        3,
+        50,
+        2,
+        1
+      ],
+      [
+        "abraceo-primeiro-acesso",
+        "PAUSED",
+        3,
+        50,
+        2,
+        1
+      ]
+    ]
+  }
+}

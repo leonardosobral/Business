@@ -1,0 +1,25 @@
+{
+ "v": 5,
+ "md": "ec305a062fde2416f1433e894e5e4ecf",
+ "metrics": {
+  "total": {
+   "o02": 34,
+   "o01": 6651,
+   "o04": 0,
+   "o03": 3630,
+   "o06": 13,
+   "o05": 118
+  },
+  "nivel": {
+   "o02": "COBERTURA",
+   "o01": "COBERTURA",
+   "o04": "REVISÃO",
+   "o03": "COBERTURA",
+   "o06": "REVISÃO",
+   "o05": "REVISÃO"
+  }
+ },
+ "id": "844",
+ "cell": 471,
+ "n": 135
+}

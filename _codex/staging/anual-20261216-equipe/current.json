@@ -1,0 +1,177 @@
+{
+  "audit": [
+    [
+      "CAMPAIGN_ANNUAL_BENEFIT",
+      "campaign"
+    ],
+    [
+      "PRESS_CREATE",
+      "press_invite"
+    ],
+    [
+      "ANNUAL_EARLY_PURCHASE_BENEFIT",
+      "benefit"
+    ],
+    [
+      "LAUNCH_STEP_DETAILS",
+      "launch_checklist"
+    ],
+    [
+      "VOUCHER_EXPIRY_RESCHEDULE",
+      "voucher"
+    ],
+    [
+      "CAMPAIGN_STATUS",
+      "campaign"
+    ],
+    [
+      "COMPANY_VOUCHER",
+      "voucher"
+    ],
+    [
+      "CREATE_VOUCHER",
+      "voucher"
+    ],
+    [
+      "REDEEM",
+      "voucher"
+    ],
+    [
+      "PRESS_REDEEM",
+      "press_invite"
+    ]
+  ],
+  "cells": [
+    {
+      "order": 2,
+      "ver": 6,
+      "source_key": "bqc-2026-q3-escopo-final",
+      "id": 419,
+      "content": null,
+      "section": 64,
+      "hash": "fce683af9e88265068550c23a7f208f0"
+    },
+    {
+      "order": 25,
+      "ver": 1,
+      "source_key": null,
+      "id": 383,
+      "content": null,
+      "section": 57,
+      "hash": "d3d5da9b814a34a3724d6dfdd94415e5"
+    },
+    {
+      "order": 26,
+      "ver": 3,
+      "source_key": null,
+      "id": 384,
+      "content": null,
+      "section": 57,
+      "hash": "a4c7dae7b6dabd19a320f60f8ec9ac39"
+    },
+    {
+      "order": 1,
+      "ver": 1,
+      "source_key": "bqc-2026-edicoes-nota",
+      "id": 416,
+      "content": "# 2026 — três edições, uma base de consultas\n\n## 1. Prévia pública — janeiro a setembro\n[Hotsite](https://roadrunners.run/brasilquecorreprovas/2026/). Seis percentuais derivados da mesma publicação congelada da prévia profissional. Sem totais, cruzamentos ou exportações reservadas.\n\n## 2. Prévia profissional — janeiro a setembro\n[Leitor no Business](https://business.roadrunners.run/estudos/leitor/?ano=2026). 37 páginas revisadas, por convite/voucher. Publicação 41, congelamento 233, célula 251 rev39. Fica fixada enquanto o anual evolui. O notebook guarda as fontes de cada indicador.\n\n## 3. Edição anual — janeiro a dezembro, em preparação\n[Rascunho interno](https://business.roadrunners.run/estudo/anual/?ano=2026). Somente administradores. Começa com o pacote integral do congelamento 233: 137 séries, incluindo os temas que não entraram no Q3. O corte efetivo ainda é 30/09; não é um fechamento anual. A seção “2026 — Anual — saída e pendências” contém o SQL de montagem e o plano de cada tema.\n\n## Fluxo de trabalho\n- Continuar usando as consultas existentes nas seções temáticas do mesmo caderno; não criar cópias concorrentes por edição.\n- Sempre ler a revisão atual antes de alterar, respeitar conflitos de versão e manter as correções do DBA.\n- Revisar o resultado, congelar e atualizar a referência na query de montagem do anual. Congelar essa saída atualiza apenas o rascunho interno.\n- Temas adiados têm consultas, pendência e critério de aceite registrados na saída anual. Atualizar esse plano junto com os dados.\n- A publicação pública/profissional exige uma liberação separada; o trabalho do anual não troca o pacote Q3 nem ativa o produto anual.\n- 2025 fica como histórico e comparação dinâmica. Não continuar a reprodução estática nem perseguir os cinco valores antigos do PDF.\n- Manter as regras confirmadas: idades em 31/12, faixa inteira na geração mais próxima, estações por meses inteiros, perfil até o corte, peso 20–300 kg e cobertura sem dupla contagem.\n\nDatas comerciais e materiais da equipe: [Central do lançamento](https://business.roadrunners.run/estudos/lancamento/).\n",
+      "section": 64,
+      "hash": "3e38c4e78f638cb2626e4c3661e7da03"
+    },
+    {
+      "order": 1,
+      "ver": 1,
+      "source_key": "bqc-2026-anual-nota",
+      "id": 417,
+      "content": "# Edição anual em preparação\n\nA query abaixo monta o rascunho a partir de resultados já congelados no notebook. Não recalcula as fontes nem muda o corte para dezembro. Edite `edicao_trabalho.temas` para acompanhar as pendências e os critérios de aceite. Use as células originais de cada tema para os cálculos. Após salvar, executar e congelar esta saída, [abra o rascunho](https://business.roadrunners.run/estudo/anual/?ano=2026).\n\n**Congelar esta saída não publica o anual nem altera a prévia Q3.** Se a última execução falhar ou estiver incompleta, o último congelamento válido continua sendo usado.",
+      "section": 65,
+      "hash": "62bc7b90c558db22a23f832444cd14cb"
+    },
+    {
+      "order": 2,
+      "ver": 3,
+      "source_key": "bqc-2026-anual-output",
+      "id": 418,
+      "content": null,
+      "section": 65,
+      "hash": "331f6762ede00282c9672d1423a11a74"
+    },
+    {
+      "order": 4,
+      "ver": 7,
+      "source_key": "bqc-publico-narrativa-q3",
+      "id": 420,
+      "content": null,
+      "section": 64,
+      "hash": "5b1397734618984d6f9c5d42fdfa0746"
+    },
+    {
+      "order": 5,
+      "ver": 1,
+      "source_key": null,
+      "id": 421,
+      "content": null,
+      "section": 64,
+      "hash": "b6a0d8faa015b640a7f39a598de181c7"
+    },
+    {
+      "order": 11,
+      "ver": 1,
+      "source_key": null,
+      "id": 455,
+      "content": null,
+      "section": 63,
+      "hash": "c428c6a359fff5bd793b66c638e1c263"
+    },
+    {
+      "order": 12,
+      "ver": 1,
+      "source_key": null,
+      "id": 456,
+      "content": null,
+      "section": 63,
+      "hash": "ae51ea659925809bd10cf6b04d04f70b"
+    },
+    {
+      "order": 13,
+      "ver": 1,
+      "source_key": null,
+      "id": 457,
+      "content": null,
+      "section": 63,
+      "hash": "4a0895210f8c8da2321cb343f11c89e2"
+    },
+    {
+      "order": 14,
+      "ver": 1,
+      "source_key": null,
+      "id": 458,
+      "content": null,
+      "section": 63,
+      "hash": "5f291c05131e805c1706d7d12b9cf11e"
+    }
+  ],
+  "temp": 0,
+  "campanhas": [
+    [
+      "abraceo",
+      1,
+      "DRAFT"
+    ],
+    [
+      "editorial",
+      1,
+      "DRAFT"
+    ],
+    [
+      "abraceo-primeiro-acesso",
+      2,
+      "ACTIVE"
+    ],
+    [
+      "piloto",
+      2,
+      "ACTIVE"
+    ]
+  ]
+}

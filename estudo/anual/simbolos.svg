@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="tenis" viewBox="0 0 128 128" fill="#f4b120">
+    <path d="M4 78V44a6 6 0 0 1 10-4.5c10 9 22 5 27-7a7 7 0 0 1 10-3l5 3.2-8 11a3.5 3.5 0 0 0 5.7 4.1l8.2-11.3 7 4.5-8 11a3.5 3.5 0 0 0 5.7 4.1l8.2-11.3 7 4.5-8 11a3.5 3.5 0 0 0 5.7 4.1l8.2-11.3C97 59 101 58 108 59c8 1 14 6 16 13-9 4-21 6-35 6Z"/>
+    <path d="M4 85h85c14 0 26-2 35-6v3c0 6-4 11-10 13-7 2-16 3-25 3H11a7 7 0 0 1-7-7Z"/>
+  </symbol>
+
+  <symbol id="cronometro" viewBox="0 0 128 128">
+    <g fill="#f4b120" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 42h20l-4 6H2zm-2 18h13l-1 6H1zm8 36h10l4 6H7z"/>
+      <g transform="rotate(12 70 71)">
+        <path d="M64 13h12v16H64zM28 33l6-6 10 10-6 6Zm68 4 10-10 6 6-10 10Z"/>
+        <rect x="56" y="5" width="28" height="11" rx="3"/>
+        <path d="m23 30 9-9m76 0 9 9" fill="none" stroke="#f4b120" stroke-width="8"/>
+        <circle cx="70" cy="71" r="48"/>
+        <circle cx="70" cy="71" r="40" fill="#151515"/>
+        <path d="M71 36a35 35 0 0 1 33 26L71 70Z"/>
+        <path d="M35 71h7m56 0h7M70 99v7M45 46l5 5m-5 45 5-5m40 0 5 5" fill="none" stroke="#f4b120" stroke-width="4"/>
+        <path d="m65 68 20-25-10 31Z" stroke="#151515" stroke-width="3"/>
+        <circle cx="70" cy="71" r="7" stroke="#151515" stroke-width="3"/>
+      </g>
+    </g>
+  </symbol>
+
+  <symbol id="medalha" viewBox="0 0 128 128">
+    <g fill="#f4b120" stroke-linejoin="round">
+      <path d="M13 9h34l23 40-28 10Zm68 0h34L86 59 58 49Z"/>
+      <path fill="#151515" d="M23 9h6l25 43-5 3Zm76 0h6L79 55l-5-3ZM64 39l12 21H52Z"/>
+      <circle cx="64" cy="80" r="44" stroke="#151515" stroke-width="4"/>
+      <circle cx="64" cy="80" r="35" fill="none" stroke="#151515" stroke-width="3.5"/>
+      <g fill="#151515" transform="translate(13 0) skewX(-9)">
+        <path fill-rule="evenodd" d="M49 63h11v20h4v7h-4v7h-8v-7H40v-7Zm3 8-6 12h6Z"/>
+        <path d="M67 75v-3q0-10 11-10t11 10q0 6-7 12l-7 6h14v7H67v-7l11-11q3-3 3-7 0-3-3-3t-3 3v3Z"/>
+      </g>
+      <path d="m14 54 2 7 7 2-7 2-2 7-2-7-7-2 7-2Zm97 37 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z"/>
+    </g>
+  </symbol>
+
+  <symbol id="calendario" viewBox="0 0 128 128">
+    <g transform="rotate(-7 64 64)" fill="#f4b120" stroke-linejoin="round">
+      <rect x="11" y="20" width="106" height="94" rx="10"/>
+      <rect x="18" y="45" width="92" height="62" rx="4" fill="#151515"/>
+      <path d="M36 12v17m56-17v17" fill="none" stroke="#151515" stroke-width="17" stroke-linecap="round"/>
+      <path d="M36 12v17m56-17v17" fill="none" stroke="#f4b120" stroke-width="9" stroke-linecap="round"/>
+      <path d="M26 54h10v10H26zm16 0h10v10H42zM26 70h10v10H26zm16 0h10v10H42zM26 86h10v10H26zm16 0h10v10H42z"/>
+      <path d="M61 97V54h41v30H66v13Z"/>
+      <path fill="#151515" d="M66 57h8v8h-8zm16 0h8v8h-8zM74 65h8v8h-8zm16 0h9v8h-9zM66 73h8v8h-8zm16 0h8v8h-8z"/>
+    </g>
+  </symbol>
+
+  <symbol id="corredores" viewBox="0 0 128 128">
+    <g fill="#f4b120" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M36 29C28 16 20 30 10 21c2 10 9 12 16 10 5-2 7-1 10 0Z"/>
+      <circle cx="43" cy="29" r="8"/>
+      <path d="m6 49 12-12q3-3 8-2l12 4q4 1 6 6l3 11 7-5 4 5-11 9q-4 3-6-2l-4-10-6 11 11 8q4 3 1 8L33 95H22l12-18-15-9q-4-3-1-8l11-16-7-2-12 12q-3 2-5 0-2-2 1-5Z"/>
+      <path d="m16 70 9 6-8 8q-3 3-7 0L1 76l4-6 8 4Z"/>
+      <g stroke="#151515" stroke-width="6" paint-order="stroke fill">
+        <circle cx="94" cy="22" r="10"/>
+        <path d="m49 52 15-19q3-4 9-3l15 4q6 2 8 9l4 14 16-10q4-2 6 1 3 4-1 7l-21 15q-5 3-8-3l-5-12-10 16 17 10q5 3 3 9l-8 24H76l8-24-24-11q-7-4-3-12l16-24-4-1-13 15q-3 3-6 1-3-3-1-6Z"/>
+        <path d="M55 80 67 86 51 105q-2 3-7 3H18v-9l24-3Z"/>
+      </g>
+      <path d="M6 114h34l-5 5H1zm48-3h15l-3 5H49z"/>
+    </g>
+  </symbol>
+
+  <symbol id="bandeira" viewBox="0 0 128 128">
+    <g fill="#f4b120" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 115 39 13" stroke="#f4b120" stroke-width="8"/>
+      <circle cx="39" cy="13" r="6"/>
+      <path d="M37 22c35-25 47 15 85-3l-12 60C72 97 60 57 25 82Z"/>
+      <path fill="#151515" d="M43 23q8-4 17-4l-2 13q-9 0-18 4Zm33-1 19 5-3 13-19-5Zm-18 10 15 3-3 14-15-3Zm34 8q12 2 23-3l-3 14q-11 5-23 3ZM37 50q9-4 18-4l-3 14q-9 0-18 4Zm33-1 19 5-3 14-19-5ZM52 60l15 3-2 10-15-3Zm34 8q12 2 23-3l-2 12q-11 5-23 3Z"/>
+      <path d="M6 44h17l-1 6H1zm4 13h10l-1 5H5zm30 37h37l-5 6H35zm-3 13h15l-4 5H33z"/>
+    </g>
+  </symbol>
+
+  <symbol id="prancheta" viewBox="0 0 128 128">
+    <g fill="#f4b120" stroke-linecap="round" stroke-linejoin="round" transform="rotate(8 64 64)">
+      <rect x="20" y="17" width="86" height="100" rx="10"/>
+      <rect x="27" y="24" width="72" height="86" rx="4" fill="#151515"/>
+      <path d="M43 14h10a10 10 0 0 1 20 0h10v18H43Z" stroke="#151515" stroke-width="4"/>
+      <circle cx="63" cy="14" r="3.5" fill="#151515"/>
+      <path d="M36 42h11v11H36zm18 2h34v7H54zM36 62h11v11H36zm18 2h20v7H54zM36 82h11v11H36zm18 2h14v7H54Z"/>
+      <circle cx="96" cy="90" r="28" stroke="#151515" stroke-width="5"/>
+      <path d="m83 90 9 9 17-20" fill="none" stroke="#151515" stroke-width="7"/>
+    </g>
+  </symbol>
+</svg>

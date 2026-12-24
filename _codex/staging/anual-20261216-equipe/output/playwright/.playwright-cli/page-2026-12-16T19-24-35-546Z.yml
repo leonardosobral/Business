@@ -1,0 +1,35 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "ROAD RUNNERS BUSINESS" [ref=f3e3] [cursor=pointer]:
+      - /url: /estudos/
+      - text: ROAD RUNNERS
+      - generic [ref=f3e4]: BUSINESS
+    - link "Minha biblioteca →" [ref=f3e5] [cursor=pointer]:
+      - /url: /estudos/
+  - main [ref=f3e6]:
+    - generic [ref=f3e7]:
+      - text: PRIMEIRO ACESSO · ABRACEO
+      - heading "O ano da corrida, em primeira mão." [level=1] [ref=f3e8]
+      - paragraph [ref=f3e9]:
+        - text: Conheça os destaques de
+        - strong [ref=f3e10]: Brasil que Corre Provas 2026
+        - text: antes da divulgação pública. A prévia traz uma seleção de dados do ano e comparações com 2025.
+    - list "Etapas do primeiro acesso" [ref=f3e11]:
+      - listitem [ref=f3e12]: 1 · Entrar
+      - listitem [ref=f3e13]: 2 · Conferir empresa
+      - listitem [ref=f3e14]: 3 · Confirmar e ler
+    - region [ref=f3e15]:
+      - text: BENEFÍCIO DO PRIMEIRO ACESSO
+      - heading "50% de desconto no estudo completo." [level=2] [ref=f3e16]
+      - paragraph [ref=f3e17]: Quando a campanha abrir, confirme sua empresa com o voucher ou CNPJ. Sua conta pessoal terá acesso antecipado à prévia pública e o desconto ficará registrado para a compra da edição anual completa.
+      - paragraph [ref=f3e18]: A edição anual será comprada separadamente. Datas, preço e prazo de uso do benefício serão informados quando a oferta estiver confirmada.
+    - generic [ref=f3e19]:
+      - text: EM PREPARAÇÃO
+      - heading "Resgates ainda não disponíveis." [level=2] [ref=f3e20]
+      - paragraph [ref=f3e21]: A abertura depende da confirmação da parceria. Os convites da edição anterior expiraram.
+      - link "Registrar interesse no anual →" [ref=f3e22] [cursor=pointer]:
+        - /url: /estudos/?interesse=anual
+    - generic [ref=f3e23]:
+      - paragraph [ref=f3e24]: Road Runners Business · Brasil que Corre Provas
+      - link "Privacidade" [ref=f3e25] [cursor=pointer]:
+        - /url: https://roadrunners.run/privacidade/

@@ -1,0 +1,54 @@
+{
+  "par": [
+    {
+      "diferem": 0,
+      "iguais": 235,
+      "id_evento": 38726,
+      "femininas": 126,
+      "vinculob": 0
+    },
+    {
+      "diferem": 1,
+      "iguais": 438,
+      "id_evento": 43452,
+      "femininas": 242,
+      "vinculob": 0
+    },
+    {
+      "diferem": 0,
+      "iguais": 300,
+      "id_evento": 44174,
+      "femininas": 179,
+      "vinculob": 0
+    }
+  ],
+  "carga": null,
+  "ref": [
+    [
+      478,
+      10,
+      "b561a25bdfd38c9942b5d8561a006a25"
+    ],
+    [
+      515,
+      1,
+      "9e774421f50a833b8334c44f72d1cc54"
+    ],
+    [
+      516,
+      1,
+      "b42268b7c81efefa38915ed801e806e9"
+    ],
+    [
+      517,
+      1,
+      "3a3245ee5179263da640cd3f146dbbac"
+    ],
+    [
+      518,
+      1,
+      "369ab5e297dba6760788cd42aacafa20"
+    ]
+  ],
+  "antes": 0
+}

@@ -1,0 +1,339 @@
+{
+  "err": "",
+  "ms": 7,
+  "trunc": 0,
+  "hash": "00aba0ab24e826556bffd6841a4f06e447b8393205f8a84ef529e2fa694af8e9",
+  "date": "2026-12-16 21:00:36.917882-03",
+  "status": "ok",
+  "data": [
+    {
+      "total": 249202,
+      "percentual": 65.67400969290004,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Run",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 3372
+    },
+    {
+      "total": 45238,
+      "percentual": 11.921898100687041,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "WeightTraining",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 498
+    },
+    {
+      "total": 31184,
+      "percentual": 8.218145593788954,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Walk",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 1136
+    },
+    {
+      "total": 22106,
+      "percentual": 5.8257544412615,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Workout",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 677
+    },
+    {
+      "total": 19108,
+      "percentual": 5.0356697667431805,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Ride",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 666
+    },
+    {
+      "total": 5757,
+      "percentual": 1.5171839463648988,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Swim",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 100
+    },
+    {
+      "total": 1614,
+      "percentual": 0.42534912097150374,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Yoga",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 44
+    },
+    {
+      "total": 848,
+      "percentual": 0.22347958772232662,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "VirtualRide",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 27
+    },
+    {
+      "total": 816,
+      "percentual": 0.21504639573280485,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "VirtualRun",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 10
+    },
+    {
+      "total": 789,
+      "percentual": 0.20793088999164586,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Elliptical",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 8
+    },
+    {
+      "total": 653,
+      "percentual": 0.1720898240361784,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Crossfit",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 6
+    },
+    {
+      "total": 604,
+      "percentual": 0.1591764988022232,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Hike",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 12
+    },
+    {
+      "total": 532,
+      "percentual": 0.14020181682579924,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "StairStepper",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 5
+    },
+    {
+      "total": 378,
+      "percentual": 0.09961708037622578,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Rowing",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 2
+    },
+    {
+      "total": 160,
+      "percentual": 0.04216595994760879,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Soccer",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 29
+    },
+    {
+      "total": 159,
+      "percentual": 0.04190242269793624,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "EBikeRide",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 9
+    },
+    {
+      "total": 58,
+      "percentual": 0.015285160481008189,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "RockClimbing",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 52,
+      "percentual": 0.013703936982972858,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Canoeing",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 2
+    },
+    {
+      "total": 40,
+      "percentual": 0.010541489986902198,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "InlineSkate",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 26,
+      "percentual": 0.006851968491486429,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "StandUpPaddling",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 2
+    },
+    {
+      "total": 25,
+      "percentual": 0.006588431241813874,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Sail",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 1
+    },
+    {
+      "total": 16,
+      "percentual": 0.00421659599476088,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "AlpineSki",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 16,
+      "percentual": 0.00421659599476088,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Kayaking",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 13,
+      "percentual": 0.0034259842457432144,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Surfing",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 13,
+      "percentual": 0.0034259842457432144,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Wheelchair",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 2
+    },
+    {
+      "total": 9,
+      "percentual": 0.002371835247052995,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Skateboard",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 3
+    },
+    {
+      "total": 9,
+      "percentual": 0.002371835247052995,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Velomobile",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 7,
+      "percentual": 0.0018447607477078847,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Handcycle",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 7,
+      "percentual": 0.0018447607477078847,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Kitesurf",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 5,
+      "percentual": 0.0013176862483627748,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "WaterSport",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 3,
+      "percentual": 0.0007906117490176649,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Snowshoe",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 2,
+      "percentual": 0.00052707449934511,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Snowboard",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 1,
+      "percentual": 0.000263537249672555,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "BackcountrySki",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 1,
+      "percentual": 0.000263537249672555,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "Golf",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 1,
+      "percentual": 0.000263537249672555,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "IceSkate",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    },
+    {
+      "total": 1,
+      "percentual": 0.000263537249672555,
+      "registros_no_periodo": 386064,
+      "denominador": 379453,
+      "type": "NordicSki",
+      "tipo_nulo": 0,
+      "com_indicacao_delete": 0
+    }
+  ],
+  "version": 1,
+  "id": "436",
+  "cell": "506",
+  "key": 362,
+  "rows": 36
+}

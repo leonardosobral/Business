@@ -1,0 +1,370 @@
+{
+ "views_before": {
+  "estudo.vwbi_perfil_br_2026": "5960d1f7eebb55b41f3211ea7e3d71c4",
+  "estudo.vw_resultados_2026": "5524665b7c60ed7455fceb7d36b56aca",
+  "public.vwbi_fat_perfil_br_2026": "fddd821daa89826c4284eb5a81b954d0",
+  "estudo.vw_resultados_comparativo_2025_2026": "5d6c7b6d81cbbe774e0963e6e8ab65fb"
+ },
+ "quality": {
+  "null_pcd": 0,
+  "events": 8338,
+  "manutencao": {
+   "sem_idade": 2108,
+   "controle_idades": 805,
+   "idades_execucao": 803,
+   "controle_mensal": 804,
+   "provas_sem_idade": [
+    40541,
+    41495,
+    43491,
+    46804,
+    47602
+   ],
+   "lote_sp_2025": 1559,
+   "faixas_complementadas": 221
+  },
+  "unresolved_timer": 7081005,
+  "null_event_homologated": 7034601,
+  "zero_time": 14,
+  "fact": 7106816,
+  "null_time": 0,
+  "eligible": 7106816,
+  "conciliacao": [
+   {
+    "provas_ativas": 9346,
+    "ano": 2025,
+    "provas_finais": 9346,
+    "conclusoes_inativas": 1094,
+    "conclusoes_ativo_nulo": 0,
+    "provas_ativo_nulo": 0,
+    "conclusoes_ja_excluidas": 0,
+    "fim": "2025-12-22",
+    "reservas_ativas": 0,
+    "provas_brutas": 9356,
+    "conclusoes_brutas": 5287493,
+    "reservas": 0,
+    "reservas_ja_excluidas": 0,
+    "desconto_liquido": 0,
+    "conclusoes_reservas": 0,
+    "conclusoes_finais": 5286399,
+    "provas_inativas": 10,
+    "conclusoes_ativas": 5286399
+   },
+   {
+    "provas_ativas": 9447,
+    "ano": 2025,
+    "provas_finais": 9447,
+    "conclusoes_inativas": 1094,
+    "conclusoes_ativo_nulo": 0,
+    "provas_ativo_nulo": 0,
+    "conclusoes_ja_excluidas": 0,
+    "fim": "2025-12-31",
+    "reservas_ativas": 0,
+    "provas_brutas": 9458,
+    "conclusoes_brutas": 5387012,
+    "reservas": 0,
+    "reservas_ja_excluidas": 0,
+    "desconto_liquido": 0,
+    "conclusoes_reservas": 0,
+    "conclusoes_finais": 5385918,
+    "provas_inativas": 11,
+    "conclusoes_ativas": 5385918
+   },
+   {
+    "provas_ativas": 12815,
+    "ano": 2026,
+    "provas_finais": 12796,
+    "conclusoes_inativas": 2325,
+    "conclusoes_ativo_nulo": 0,
+    "provas_ativo_nulo": 0,
+    "conclusoes_ja_excluidas": 1138,
+    "fim": "2026-12-22",
+    "reservas_ativas": 19,
+    "provas_brutas": 12853,
+    "conclusoes_brutas": 7122902,
+    "reservas": 20,
+    "reservas_ja_excluidas": 1,
+    "desconto_liquido": 13761,
+    "conclusoes_reservas": 14899,
+    "conclusoes_finais": 7106816,
+    "provas_inativas": 38,
+    "conclusoes_ativas": 7120577
+   }
+  ],
+  "missing_date_dimension": 0,
+  "unresolved_locality": 7878,
+  "null_sex": 0,
+  "unresolved_organizer": 4967200,
+  "last_event": "2026-12-20",
+  "duplicidades": {
+   "revisao": "20261223",
+   "celula": 602,
+   "triagem": 801,
+   "mapa": [
+    {
+     "data_final": "2026-03-15",
+     "reserva_ativa": true,
+     "retirar": 837,
+     "reserva": 38000,
+     "principal": 32659,
+     "desconto_liquido": 837
+    },
+    {
+     "data_final": "2026-03-08",
+     "reserva_ativa": true,
+     "retirar": 276,
+     "reserva": 39936,
+     "principal": 38294,
+     "desconto_liquido": 276
+    },
+    {
+     "data_final": "2026-03-28",
+     "reserva_ativa": true,
+     "retirar": 2926,
+     "reserva": 40339,
+     "principal": 38904,
+     "desconto_liquido": 2926
+    },
+    {
+     "data_final": "2026-03-01",
+     "reserva_ativa": true,
+     "retirar": 278,
+     "reserva": 39780,
+     "principal": 38977,
+     "desconto_liquido": 278
+    },
+    {
+     "data_final": "2026-09-20",
+     "reserva_ativa": false,
+     "retirar": 1138,
+     "reserva": 48041,
+     "principal": 38983,
+     "desconto_liquido": 0
+    },
+    {
+     "data_final": "2026-05-01",
+     "reserva_ativa": true,
+     "retirar": 716,
+     "reserva": 41763,
+     "principal": 41589,
+     "desconto_liquido": 716
+    },
+    {
+     "data_final": "2026-05-03",
+     "reserva_ativa": true,
+     "retirar": 324,
+     "reserva": 42218,
+     "principal": 41666,
+     "desconto_liquido": 324
+    },
+    {
+     "data_final": "2026-05-24",
+     "reserva_ativa": true,
+     "retirar": 714,
+     "reserva": 43005,
+     "principal": 42422,
+     "desconto_liquido": 714
+    },
+    {
+     "data_final": "2026-07-19",
+     "reserva_ativa": true,
+     "retirar": 223,
+     "reserva": 45269,
+     "principal": 43055,
+     "desconto_liquido": 223
+    },
+    {
+     "data_final": "2026-07-12",
+     "reserva_ativa": true,
+     "retirar": 1021,
+     "reserva": 43753,
+     "principal": 44967,
+     "desconto_liquido": 1021
+    },
+    {
+     "data_final": "2026-09-06",
+     "reserva_ativa": true,
+     "retirar": 534,
+     "reserva": 47353,
+     "principal": 45955,
+     "desconto_liquido": 534
+    },
+    {
+     "data_final": "2026-09-06",
+     "reserva_ativa": true,
+     "retirar": 900,
+     "reserva": 47355,
+     "principal": 46042,
+     "desconto_liquido": 900
+    },
+    {
+     "data_final": "2026-08-30",
+     "reserva_ativa": true,
+     "retirar": 1684,
+     "reserva": 47112,
+     "principal": 47111,
+     "desconto_liquido": 1684
+    },
+    {
+     "data_final": "2026-08-29",
+     "reserva_ativa": true,
+     "retirar": 140,
+     "reserva": 42267,
+     "principal": 48363,
+     "desconto_liquido": 140
+    },
+    {
+     "data_final": "2026-10-24",
+     "reserva_ativa": true,
+     "retirar": 135,
+     "reserva": 48173,
+     "principal": 48512,
+     "desconto_liquido": 135
+    },
+    {
+     "data_final": "2026-12-06",
+     "reserva_ativa": true,
+     "retirar": 440,
+     "reserva": 59650,
+     "principal": 48744,
+     "desconto_liquido": 440
+    },
+    {
+     "data_final": "2026-11-28",
+     "reserva_ativa": true,
+     "retirar": 1696,
+     "reserva": 59274,
+     "principal": 49056,
+     "desconto_liquido": 1696
+    },
+    {
+     "data_final": "2026-10-16",
+     "reserva_ativa": true,
+     "retirar": 261,
+     "reserva": 49387,
+     "principal": 49283,
+     "desconto_liquido": 261
+    },
+    {
+     "data_final": "2026-11-28",
+     "reserva_ativa": true,
+     "retirar": 221,
+     "reserva": 59171,
+     "principal": 49526,
+     "desconto_liquido": 221
+    },
+    {
+     "data_final": "2026-11-22",
+     "reserva_ativa": true,
+     "retirar": 435,
+     "reserva": 59035,
+     "principal": 51101,
+     "desconto_liquido": 435
+    }
+   ],
+   "execucao": 802,
+   "pares": 20,
+   "conclusoes_ja_excluidas": 1138,
+   "versao": 1,
+   "md5_resultado": "fc1467420295c0e91a246e3f0f3f4705",
+   "reservas_ja_excluidas": 1,
+   "pendentes": 37,
+   "desconto_liquido": 13761,
+   "conclusoes_reservas": 14899,
+   "sha256_sql": "83261a96c4719414797462f900d707ec585fc11e544fdb88cd32704349b6dab3"
+  },
+  "null_distance": 0
+ },
+ "cutoff": "2026-12-22",
+ "periodos": [
+  {
+   "ano": 2025,
+   "com_coleta": 5137,
+   "cadastradas": 9346,
+   "com_concluintes": 5135,
+   "fim": "2025-12-22",
+   "ultima_prova": "2025-12-21",
+   "participacoes": 5286399
+  },
+  {
+   "ano": 2025,
+   "com_coleta": 5185,
+   "cadastradas": 9447,
+   "com_concluintes": 5183,
+   "fim": "2025-12-31",
+   "ultima_prova": "2025-12-31",
+   "participacoes": 5385918
+  },
+  {
+   "ano": 2026,
+   "com_coleta": 8389,
+   "cadastradas": 12796,
+   "com_concluintes": 8338,
+   "fim": "2026-12-22",
+   "ultima_prova": "2026-12-20",
+   "participacoes": 7106816
+  }
+ ],
+ "singleton": true,
+ "source_script_sha256": "d9907382d2de1c9d396d4edb0d23c907c89aa0e74bca62cfa6783c99b34c6a08",
+ "monthly_rows": [
+  {
+   "month": "2026-01-01",
+   "rows": 193558
+  },
+  {
+   "month": "2026-02-01",
+   "rows": 188862
+  },
+  {
+   "month": "2026-03-01",
+   "rows": 617118
+  },
+  {
+   "month": "2026-04-01",
+   "rows": 507423
+  },
+  {
+   "month": "2026-05-01",
+   "rows": 808133
+  },
+  {
+   "month": "2026-06-01",
+   "rows": 588484
+  },
+  {
+   "month": "2026-07-01",
+   "rows": 558014
+  },
+  {
+   "month": "2026-08-01",
+   "rows": 816308
+  },
+  {
+   "month": "2026-09-01",
+   "rows": 794159
+  },
+  {
+   "month": "2026-10-01",
+   "rows": 513563
+  },
+  {
+   "month": "2026-11-01",
+   "rows": 977224
+  },
+  {
+   "month": "2026-12-01",
+   "rows": 543970
+  }
+ ],
+ "snapshot_id": "363004074:363004074:",
+ "status": "ready_for_review",
+ "loaded_at": "2026-12-23T20:11:07.199376-03:00",
+ "function_contract": {
+  "public.get_id_dim_faixa(numeric,time without time zone)": "547a306bfba2b1bd9fe072b76869608d",
+  "public.get_id_geracao(int4range,integer,date,date)": "221972b658c5e11554e75a9b361da415",
+  "public.get_id_categoria_cbat(int4range)": "aa6fe20f75af7d049cc0cb1bb49fbfc5",
+  "public.get_id_geracao(int4range,integer)": "4ceab31871e33e5eb841c16d6e37cd82"
+ },
+ "checked_at": "2026-12-23T20:13:34.159926-03:00"
+}

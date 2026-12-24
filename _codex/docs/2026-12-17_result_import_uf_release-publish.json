@@ -1,0 +1,30 @@
+{
+  "directory": "/var/backups/business-result-import-uf.4938ab81bf8c",
+  "scriptSHA": "85be9304998fab3d0614493d3de1a198f233c71cf9b65141896cf3197bee9886",
+  "mode": "publish",
+  "phase": "published",
+  "files": [
+    {
+      "after": "ba67048a8f882a3f2bd7b1d8592d1c1a7d182d73746d83b5aee4e0750008e35a",
+      "before": "270d6d12302043e7486ffa7c81a06da3cbb9885c60146ca5228e777593e35908",
+      "metadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797514500505079664,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "path": "services/RaceTagReviewSuggestionService.cfc",
+      "publishedMetadata": {
+        "gid": 0,
+        "mode": 420,
+        "mtime_ns": 1797524484497784944,
+        "uid": 0,
+        "xattrs": {}
+      },
+      "site": "Business"
+    }
+  ],
+  "guard_count": 209,
+  "compile_log": "/var/backups/business-result-import-uf.4938ab81bf8c/compile.log"
+}

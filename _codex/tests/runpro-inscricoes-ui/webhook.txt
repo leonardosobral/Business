@@ -1,0 +1,79 @@
+<!--- Executar em aplicação de teste isolada. No componente de teste, substituir apenas
+      o caminho fixo da inbox por request.testInbox. Não publicar a fixture. --->
+<cfscript>
+function checkResult(required boolean valid, required string scenario) {
+    if (!valid) throw(type="WebhookCheck",message=scenario);
+}
+function deliver(required struct o) {
+    var raw=charsetDecode(serializeJSON(o),"UTF-8");
+    var name=request.testInbox & "/" & lCase(hash(raw,"SHA-256")) & ".json";
+    if (!fileExists(name)) {
+        fileWrite(name,raw);
+        fileSetLastModified(name,dateAdd("s",++request.seq,createDate(2026,1,1)));
+    }
+}
+request.seq=0;
+request.testInbox=getTempDirectory() & "business-ts-test-" & createUUID();
+directoryCreate(request.testInbox);
+try {
+    varService=new TicketSportsWebhook();
+    checkResult(varService.snapshot().receipts==0,"início vazio");
+    p={num_inscricao=31,status="Pago",uf="SC",modalidade="21K",categoria="LOTES - INSCRIÇÃO GERAL",itens=[
+        {tipo="Produto",titulo="Camiseta Meia Maratona 21km"},
+        {tipo="Produto",titulo="Gravação de medalha"},
+        {tipo="Produto",titulo="Gravação de medalha"}
+    ]};
+    o={evento={id_evento=88278},id_pedido=1,status="Pendente",data_pagamento="02/12/2026",valor="1.100,40",participantes=[p]};
+    deliver(o);
+    o.status="Pago";
+    deliver(o);
+    deliver(o);
+    o.status="Pendente";
+    o.valor="5,00";
+    deliver(o);
+    s=varService.snapshot();
+    checkResult(s.receipts==3 && s.paid==1 && s.registrations==1 && s.cents==110040 && s.withProducts==1,"pagamento, reenvio e atraso");
+    checkResult(s.unmapped==0 && arrayLen(s.groups[4].rows)==1 && s.groups[4].rows[1].n==1,"kit e produtos");
+    o.status="Pago";
+    o.id_pedido=2;
+    o.valor="1,002.30";
+    o.data_pagamento="03/12/2026";
+    o.participantes[1].modalidade="Desafio 21K + 42K";
+    deliver(o);
+    s=varService.snapshot();
+    checkResult(s.paid==2 && s.cents==210270 && s.registrations==1 && s.repeated==1 && s.groups[1].rows[1].label=="Desafio 21K + 42K","inscrição repetida entre pedidos");
+    o.status="Cancelado";
+    deliver(o);
+    o.status="Pago";
+    o.valor="150.00";
+    deliver(o);
+    o.id_pedido=3;
+    o.valor="inválido";
+    o.data_pagamento="32/05/2026";
+    o.participantes[1].num_inscricao=35;
+    o.participantes[1].uf="ZZ";
+    deliver(o);
+    o.evento.id_evento=72611;
+    deliver(o);
+    fileWrite(request.testInbox & "/" & repeatString("0",64) & ".json","{}");
+    s=varService.snapshot();
+    checkResult(s.paid==2 && s.canceled==1 && s.missingValues==1 && s.invalid==2 && s.days[2].day=="Sem data","cancelamento, dados inválidos e evento divergente");
+    o.evento.id_evento=88278;
+    o.valor="10,50";
+    states="AC,AL,AP,AM,BA,CE,DF,ES,GO,MA,MT,MS";
+    for (i=1;i<=12;i++) {
+        o.id_pedido=100+i;
+        o.data_pagamento=numberFormat(i,"00") & "/11/2026";
+        o.participantes[1].num_inscricao=100+i;
+        o.participantes[1].uf=listGetAt(states,i);
+        deliver(o);
+    }
+    s=varService.snapshot();
+    checkResult(arrayLen(s.days)==14 && s.groups[2].rows[11].label=="Outros" && s.groups[2].rows[11].n==4,"mais de dez estados e datas");
+    checkResult(s.registrations==14 && s.cents==122640 && varService.snapshot().cents==122640,"releitura");
+    writeOutput("OK webhook");
+} finally {
+    directoryDelete(request.testInbox,true);
+    checkResult(!directoryExists(request.testInbox),"limpeza");
+}
+</cfscript>

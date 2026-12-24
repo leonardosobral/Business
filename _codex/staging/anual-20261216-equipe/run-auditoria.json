@@ -1,0 +1,17 @@
+{
+  "id": "362",
+  "frozen": 1,
+  "cell": "465",
+  "rows": [
+    {
+      "divergencias": 0,
+      "com_cidade_uf": 229208,
+      "provas": 7981,
+      "tempo_zero": 86,
+      "provas_sem_localidade": 420,
+      "sem_localidade": 241163,
+      "provas_tempo_zero": 15,
+      "participacoes": 6876963
+    }
+  ]
+}

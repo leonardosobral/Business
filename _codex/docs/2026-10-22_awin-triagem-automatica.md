@@ -11,6 +11,14 @@ Publicado no Business, no mesmo job **24 — Comparador - Campanhas e ofertas Aw
 
 A normalização de acentos passou a remover marcas Unicode pelo Java: o motor de regex CF instalado não reconhecia `\p{M}` e dividia “tênis” em “te nis”. Isso foi corrigido para impedir exclusões erradas em seleções mistas e reconhecer títulos como “calção”. O fingerprint da campanha permanece inalterado.
 
+## Integridade da publicação
+
+O serviço de origem da Awin centraliza a gravação de `snapshot.json`, `publication.json` e `feed-publication.json`. Ele compara o texto gravado em um arquivo temporário privado com o JSON serializado antes de trocar o arquivo ativo. Se a gravação ficar incompleta, a sincronização acusa a falha e mantém a cópia anterior.
+
+As publicações de campanhas e de preços mantêm os 100 registros mais recentes em ordem decrescente. O limite vale apenas para o histórico. Regras, decisões, ofertas e bloqueios são preservados. O teste `_codex/tests/comparador/awin-storage.cfm` usa arquivos temporários e um catálogo simulado.
+
+Se o arquivo ativo já estiver ilegível, preserve uma cópia integral antes de tentar recuperá-lo. Confira as regras atuais, a ordem das entradas e os registros em comum com o backup. Criar um arquivo vazio faria a próxima sincronização perder as decisões editoriais.
+
 ## Avisos sem repetição
 
 Resultado do serviço, API e histórico acrescentam `newReviewCount` e `newReviewCampaignIds`. A API fornece também `new_items`, compatível com o contador já instalado do cron. Esses campos consideram somente entradas novas, alterações de identidade/motivo e reaberturas da fila de revisão. Fora do catálogo e pendências inalteradas não geram esse aviso.

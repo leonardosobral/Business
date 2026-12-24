@@ -3,7 +3,7 @@
 <cfparam name="URL.pagina" default="1" />
 <cfparam name="URL.busca" default="" />
 <cfparam name="URL.status" default="review" />
-<cfparam name="URL.ordenar" default="score" />
+<cfparam name="URL.ordenar" default="prioridade" />
 <cfparam name="URL.direcao" default="desc" />
 <cfparam name="URL.grupo" default="0" />
 <cfparam name="URL.agregador_busca" default="" />
@@ -14,36 +14,19 @@
 <cfparam name="FORM.acao" default="" />
 
 <cfinclude template="matching.cfm" />
+<cfinclude template="audit.cfm" />
+<cfinclude template="analysis.cfm" />
+<cfparam name="URL.aba" default="fila" />
+<cfparam name="URL.recorte" default="" />
+<cfparam name="URL.nivel" default="" />
+<cfparam name="URL.chegadas" default="" />
+<cfset VARIABLES.agregaWithResults = URL.chegadas EQ "ambas" ? "ambas" : "" />
+<cfset VARIABLES.agregaReviewTab = listFindNoCase("auditoria,pistas",URL.aba) AND val(URL.grupo) LTE 0 ? lcase(URL.aba) : "fila" />
+<cfset VARIABLES.agregaReviewPeriods = "2025-2026,2024-2025,2026-2027,2024-2026,2025-2027,2024-2027" />
+<cfset VARIABLES.agregaReviewPeriod = listFind(VARIABLES.agregaReviewPeriods,URL.recorte) ? URL.recorte : "" />
+<cfset VARIABLES.agregaReviewLevel = listFind("alta,atencao,dados,regular", URL.nivel) ? URL.nivel : "" />
 
 <cfscript>
-function agregaReviewDisplayName(value) {
-    var text = trim(toString(value));
-    var words = [];
-    var formattedWords = [];
-    var word = "";
-    var lowerWord = "";
-
-    text = agregaReviewStripEdition(agregaReviewReplace(text, "\b(?:19|20)[0-9]{2}\b", " "));
-    text = trim(agregaReviewReplace(text, "\s+", " "));
-
-    words = listToArray(lCase(text), " ");
-
-    for (word in words) {
-        lowerWord = lCase(trim(word));
-        if (!len(lowerWord)) {
-            continue;
-        }
-
-        if (listFindNoCase("de,da,do,das,dos,e,em,no,na,nos,nas,ao,aos", lowerWord)) {
-            arrayAppend(formattedWords, lowerWord);
-        } else {
-            arrayAppend(formattedWords, uCase(left(lowerWord, 1)) & mid(lowerWord, 2, len(lowerWord)));
-        }
-    }
-
-    return arrayToList(formattedWords, " ");
-}
-
 function agregaReviewTokenScore(leftText, rightText) {
     var leftTokens = listToArray(agregaReviewNormalizeText(leftText), " ");
     var rightTokens = listToArray(agregaReviewNormalizeText(rightText), " ");
@@ -89,9 +72,19 @@ function agregaReviewIdInList(listValue, idValue) {
     return listFind(listValue, toString(val(idValue))) GT 0;
 }
 
+function agregaReviewCreationName(required string baseName, required string city, required boolean nameTaken) {
+    var name = trim(arguments.baseName);
+    var suffix = " - " & trim(arguments.city);
+    if (!arguments.nameTaken OR !len(name) OR !len(trim(arguments.city))
+        OR compareNoCase(right(name, len(suffix)), suffix) EQ 0) {
+        return name;
+    }
+    return rTrim(left(name, 256 - len(suffix))) & suffix;
+}
+
 </cfscript>
 
-<cfset VARIABLES.agregaReviewPage = val(URL.pagina) />
+<cfset VARIABLES.agregaReviewPage = min(100000,int(val(URL.pagina))) />
 <cfif VARIABLES.agregaReviewPage LT 1>
     <cfset VARIABLES.agregaReviewPage = 1 />
 </cfif>
@@ -111,7 +104,7 @@ function agregaReviewIdInList(listValue, idValue) {
 <cfset VARIABLES.agregaReviewManualSearchError = "" />
 <cfset VARIABLES.agregaReviewManualSearchLimit = 100 />
 <cfset VARIABLES.agregaReviewAllowedStatuses = "review,applied,ignored,all" />
-<cfset VARIABLES.agregaReviewAllowedOrders = "score,nome,atualizacao" />
+<cfset VARIABLES.agregaReviewAllowedOrders = "prioridade,score,nome,atualizacao" />
 <cfset VARIABLES.agregaReviewAllowedDirections = "asc,desc" />
 <cfset VARIABLES.agregaReviewNotice = "" />
 <cfset VARIABLES.agregaReviewError = "" />
@@ -194,235 +187,25 @@ function agregaReviewIdInList(listValue, idValue) {
 
     <cftry>
         <cfif VARIABLES.agregaReviewAction EQ "gerar_sugestoes">
-            <cfsetting requesttimeout="120" />
-            <cfparam name="FORM.ano_base" default="#year(now())-1#" />
-            <cfparam name="FORM.ano_comparado" default="#year(now())#" />
-            <cfif NOT reFind("^[0-9]{4}$", FORM.ano_base) OR NOT reFind("^[0-9]{4}$", FORM.ano_comparado)
-                OR val(FORM.ano_base) LT 1900 OR val(FORM.ano_comparado) GT year(now())+2
-                OR val(FORM.ano_comparado) NEQ val(FORM.ano_base)+1>
-                <cfthrow type="AgregaReview.Validation" message="Escolha dois anos consecutivos válidos." />
+            <cfsetting requesttimeout="180" />
+            <cfparam name="FORM.ano_base" default="2024" />
+            <cfparam name="FORM.ano_comparado" default="2027" />
+            <cfif CGI.REQUEST_METHOD NEQ "POST" OR NOT structKeyExists(FORM,"generation_token")
+                OR NOT csrfVerifyToken(FORM.generation_token,"agregaReviewGeneration")>
+                <cfthrow type="AgregaReview.Validation" message="Atualize a página antes de gerar sugestões." />
             </cfif>
-            <cfset VARIABLES.agregaReviewFirstYear = val(FORM.ano_base) />
-            <cfset VARIABLES.agregaReviewSecondYear = val(FORM.ano_comparado) />
-            <cfset VARIABLES.agregaReviewAlreadyReviewed = 0 />
-            <cfquery name="qAgregaReviewSourceEvents" timeout="30">
-                SELECT evt.id_evento, coalesce(evt.nome_evento, '') AS nome_evento,
-                       coalesce(evt.cidade, '') AS cidade, coalesce(evt.estado, '') AS estado,
-                       coalesce(evt.pais, '') AS pais, coalesce(evt.tag, '') AS tag,
-                       evt.data_inicial, coalesce(evt.data_final, evt.data_inicial) AS data_comparacao,
-                       coalesce(evt.id_agrega_evento, 0) AS id_agrega_evento,
-                       coalesce(agr.tipo_agregacao, '') AS tipo_agregacao,
-                       coalesce(evt.ativo, false) AS ativo, coalesce(evt.tipo_corrida, '') AS tipo_corrida
-                FROM tb_evento_corridas evt
-                LEFT JOIN tb_agrega_eventos agr ON agr.id_agrega_evento = evt.id_agrega_evento
-                WHERE coalesce(evt.data_final, evt.data_inicial) >= <cfqueryparam cfsqltype="cf_sql_date" value="#createDate(VARIABLES.agregaReviewFirstYear, 1, 1)#" />
-                  AND coalesce(evt.data_final, evt.data_inicial) < <cfqueryparam cfsqltype="cf_sql_date" value="#createDate(VARIABLES.agregaReviewSecondYear+1, 1, 1)#" />
-                ORDER BY evt.id_evento
-            </cfquery>
-            <cfset VARIABLES.agregaReviewMatch = agregaReviewMatchEditions(qAgregaReviewSourceEvents, VARIABLES.agregaReviewFirstYear, VARIABLES.agregaReviewSecondYear) />
-            <cfset VARIABLES.agregaReviewGroups = VARIABLES.agregaReviewMatch.groups />
-            <cfset VARIABLES.agregaReviewPairs = VARIABLES.agregaReviewMatch.pairs />
-            <cfset VARIABLES.agregaReviewCriteria = "Edições #VARIABLES.agregaReviewFirstYear#–#VARIABLES.agregaReviewSecondYear#: nome normalizado idêntico, mesma cidade/UF, país e tipo de corrida; uma candidata por ano; diferença sazonal de até 90 dias; numeração consecutiva quando informada nas duas edições. Revisão humana obrigatória." />
-
-            <cftransaction>
-                <cfquery name="qAgregaReviewGenerationLock">
-                    SELECT pg_try_advisory_xact_lock(hashtext('business.agrega-review.edicoes-v1')) AS acquired
-                </cfquery>
-                <cfif NOT qAgregaReviewGenerationLock.acquired>
-                    <cfthrow type="AgregaReview.Validation" message="Já existe uma geração em andamento. Aguarde a conclusão." />
-                </cfif>
-                <cfloop collection="#VARIABLES.agregaReviewGroups#" item="VARIABLES.agregaReviewGroupId">
-                    <cfset VARIABLES.agregaReviewEvents = VARIABLES.agregaReviewGroups[VARIABLES.agregaReviewGroupId] />
-                    <cfif arrayLen(VARIABLES.agregaReviewEvents) LT 2>
-                        <cfcontinue />
-                    </cfif>
-
-                    <cfset VARIABLES.agregaReviewFirstEvent = VARIABLES.agregaReviewEvents[1] />
-                    <cfset VARIABLES.agregaReviewNormalizedName = VARIABLES.agregaReviewFirstEvent.normalizedName />
-                    <cfset VARIABLES.agregaReviewGroupKeyValue = VARIABLES.agregaReviewGroupId />
-                    <!--- Preserve review history. A migrated circuit application does not resolve edition matching. --->
-                    <cfquery name="qAgregaReviewExistingPair">
-                        SELECT 1
-                        FROM tb_evento_agrega_review_candidates a
-                        INNER JOIN tb_evento_agrega_review_candidates b
-                          ON b.id_evento_agrega_review_group = a.id_evento_agrega_review_group
-                        WHERE a.id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewEvents[1].idEvento#" />
-                          AND b.id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewEvents[2].idEvento#" />
-                          AND NOT EXISTS (
-                            SELECT 1 FROM tb_evento_agrega_review_groups history
-                            JOIN tb_agregadores circuit ON circuit.id_agrega_evento_legado = history.suggested_id_agrega_evento
-                            WHERE history.id_evento_agrega_review_group = a.id_evento_agrega_review_group
-                              AND history.status = 'applied'
-                          )
-                        UNION ALL
-                        SELECT 1 FROM tb_evento_agrega_review_candidates pending
-                        INNER JOIN tb_evento_agrega_review_groups grp
-                          ON grp.id_evento_agrega_review_group = pending.id_evento_agrega_review_group
-                        WHERE pending.status = 'active' AND grp.status = 'review'
-                          AND pending.id_evento IN (<cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewEvents[1].idEvento#,#VARIABLES.agregaReviewEvents[2].idEvento#" list="true" />)
-                        LIMIT 1
-                    </cfquery>
-                    <cfif qAgregaReviewExistingPair.recordCount>
-                        <cfset VARIABLES.agregaReviewAlreadyReviewed++ />
-                        <cfcontinue />
-                    </cfif>
-                    <cfset VARIABLES.agregaReviewSuggestedId = 0 />
-                    <cfset VARIABLES.agregaReviewMaxScore = 0 />
-                    <cfset VARIABLES.agregaReviewEventIds = "" />
-                    <cfset VARIABLES.agregaReviewExistingAggregatorIds = "" />
-                    <cfset VARIABLES.agregaReviewHasMissingAggregator = false />
-
-                    <cfloop array="#VARIABLES.agregaReviewEvents#" index="VARIABLES.agregaReviewEvent">
-                        <cfset VARIABLES.agregaReviewEventIds = listAppend(VARIABLES.agregaReviewEventIds, VARIABLES.agregaReviewEvent.idEvento) />
-                        <cfif val(VARIABLES.agregaReviewEvent.idAgregaEvento) GT 0>
-                            <cfset VARIABLES.agregaReviewSuggestedId = val(VARIABLES.agregaReviewEvent.idAgregaEvento) />
-                            <cfif NOT listFind(VARIABLES.agregaReviewExistingAggregatorIds, VARIABLES.agregaReviewSuggestedId)>
-                                <cfset VARIABLES.agregaReviewExistingAggregatorIds = listAppend(VARIABLES.agregaReviewExistingAggregatorIds, VARIABLES.agregaReviewSuggestedId) />
-                            </cfif>
-                        <cfelse>
-                            <cfset VARIABLES.agregaReviewHasMissingAggregator = true />
-                        </cfif>
-                    </cfloop>
-
-                    <cfif NOT VARIABLES.agregaReviewHasMissingAggregator AND listLen(VARIABLES.agregaReviewExistingAggregatorIds) EQ 1>
-                        <cfquery>
-                            UPDATE tb_evento_agrega_review_groups
-                            SET status = 'ignored',
-                                review_note = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="Grupo ignorado automaticamente porque todos os eventos ja usam o mesmo agregador." />,
-                                data_atualizacao = now()
-                            WHERE group_key = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewGroupKeyValue#" />
-                              AND status = 'review'
-                        </cfquery>
-                        <cfcontinue />
-                    </cfif>
-
-                    <cfset VARIABLES.agregaReviewMaxScore = 100 />
-                    <cfif listLen(VARIABLES.agregaReviewExistingAggregatorIds) GT 1>
-                        <cfset VARIABLES.agregaReviewSuggestedId = 0 />
-                    </cfif>
-
-                    <cfif VARIABLES.agregaReviewHasDisplayName>
-                        <cfquery name="qAgregaReviewUpsertGroup">
-                            INSERT INTO tb_evento_agrega_review_groups
-                                (group_key, normalized_name, display_name, cidade, estado, candidate_count, max_score, suggested_id_agrega_evento, status, created_by, review_note, data_atualizacao)
-                            VALUES (
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewGroupKeyValue#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewNormalizedName#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#agregaReviewDisplayName(VARIABLES.agregaReviewFirstEvent.nomeEvento)#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewFirstEvent.cidade#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewFirstEvent.estado#" />,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#arrayLen(VARIABLES.agregaReviewEvents)#" />,
-                                <cfqueryparam cfsqltype="cf_sql_decimal" value="#VARIABLES.agregaReviewMaxScore#" />,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewSuggestedId#" null="#VARIABLES.agregaReviewSuggestedId LTE 0#" />,
-                                'review',
-                                <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#" />,
-                                <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.agregaReviewCriteria#" />,
-                                now()
-                            )
-                            ON CONFLICT (group_key)
-                            DO UPDATE SET
-                                candidate_count = excluded.candidate_count,
-                                max_score = excluded.max_score,
-                                display_name = excluded.display_name,
-                                suggested_id_agrega_evento = excluded.suggested_id_agrega_evento,
-                                status = CASE
-                                    WHEN tb_evento_agrega_review_groups.status IN ('applied', 'ignored') THEN tb_evento_agrega_review_groups.status
-                                    ELSE 'review'
-                                END,
-                                data_atualizacao = now()
-                            RETURNING id_evento_agrega_review_group
-                        </cfquery>
-                    <cfelse>
-                        <cfquery name="qAgregaReviewUpsertGroup">
-                            INSERT INTO tb_evento_agrega_review_groups
-                                (group_key, normalized_name, cidade, estado, candidate_count, max_score, suggested_id_agrega_evento, status, created_by, review_note, data_atualizacao)
-                            VALUES (
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewGroupKeyValue#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewNormalizedName#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewFirstEvent.cidade#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewFirstEvent.estado#" />,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#arrayLen(VARIABLES.agregaReviewEvents)#" />,
-                                <cfqueryparam cfsqltype="cf_sql_decimal" value="#VARIABLES.agregaReviewMaxScore#" />,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewSuggestedId#" null="#VARIABLES.agregaReviewSuggestedId LTE 0#" />,
-                                'review',
-                                <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#" />,
-                                <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.agregaReviewCriteria#" />,
-                                now()
-                            )
-                            ON CONFLICT (group_key)
-                            DO UPDATE SET
-                                candidate_count = excluded.candidate_count,
-                                max_score = excluded.max_score,
-                                suggested_id_agrega_evento = excluded.suggested_id_agrega_evento,
-                                status = CASE
-                                    WHEN tb_evento_agrega_review_groups.status IN ('applied', 'ignored') THEN tb_evento_agrega_review_groups.status
-                                    ELSE 'review'
-                                END,
-                                data_atualizacao = now()
-                            RETURNING id_evento_agrega_review_group
-                        </cfquery>
-                    </cfif>
-
-                    <cfquery>
-                        DELETE FROM tb_evento_agrega_review_candidates
-                        WHERE id_evento_agrega_review_group = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qAgregaReviewUpsertGroup.id_evento_agrega_review_group#" />
-                          AND status = 'active'
-                          AND id_evento NOT IN (
-                              <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewEventIds#" list="true" />
-                          )
-                    </cfquery>
-
-                    <cfset VARIABLES.agregaReviewGeneratedGroups = VARIABLES.agregaReviewGeneratedGroups + 1 />
-
-                    <cfloop array="#VARIABLES.agregaReviewEvents#" index="VARIABLES.agregaReviewEvent">
-                        <cfset VARIABLES.agregaReviewCandidateScore = 100 />
-                        <cfset VARIABLES.agregaReviewCandidateNameScore = 100 />
-
-                        <cfquery>
-                            INSERT INTO tb_evento_agrega_review_candidates
-                                (id_evento_agrega_review_group, id_evento, id_agrega_evento_atual, nome_evento,
-                                 normalized_name, cidade, estado, tag, data_inicial, score, name_score, city_score, status, data_atualizacao)
-                            VALUES (
-                                <cfqueryparam cfsqltype="cf_sql_bigint" value="#qAgregaReviewUpsertGroup.id_evento_agrega_review_group#" />,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewEvent.idEvento#" />,
-                                <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewEvent.idAgregaEvento#" null="#val(VARIABLES.agregaReviewEvent.idAgregaEvento) LTE 0#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewEvent.nomeEvento#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewEvent.normalizedName#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewEvent.cidade#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewEvent.estado#" />,
-                                <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewEvent.tag#" null="#!len(trim(VARIABLES.agregaReviewEvent.tag & ''))#" />,
-                                <cfqueryparam cfsqltype="cf_sql_date" value="#VARIABLES.agregaReviewEvent.dataInicial#" null="#!isDate(VARIABLES.agregaReviewEvent.dataInicial)#" />,
-                                <cfqueryparam cfsqltype="cf_sql_decimal" value="#VARIABLES.agregaReviewCandidateScore#" />,
-                                <cfqueryparam cfsqltype="cf_sql_decimal" value="#VARIABLES.agregaReviewCandidateNameScore#" />,
-                                <cfqueryparam cfsqltype="cf_sql_decimal" value="100" />,
-                                'active',
-                                now()
-                            )
-                            ON CONFLICT (id_evento_agrega_review_group, id_evento)
-                            DO UPDATE SET
-                                id_agrega_evento_atual = excluded.id_agrega_evento_atual,
-                                nome_evento = excluded.nome_evento,
-                                normalized_name = excluded.normalized_name,
-                                cidade = excluded.cidade,
-                                estado = excluded.estado,
-                                tag = excluded.tag,
-                                data_inicial = excluded.data_inicial,
-                                score = excluded.score,
-                                name_score = excluded.name_score,
-                                city_score = excluded.city_score,
-                                status = CASE
-                                    WHEN tb_evento_agrega_review_candidates.status IN ('applied', 'ignored') THEN tb_evento_agrega_review_candidates.status
-                                    ELSE 'active'
-                                END,
-                                data_atualizacao = now()
-                        </cfquery>
-                        <cfset VARIABLES.agregaReviewGeneratedCandidates = VARIABLES.agregaReviewGeneratedCandidates + 1 />
-                    </cfloop>
-                </cfloop>
-            </cftransaction>
-
-            <cfset SESSION.agregaReviewGenerationNotice = "#VARIABLES.agregaReviewGeneratedGroups# novos pares enviados para revisão após analisar #VARIABLES.agregaReviewMatch.scanned# eventos de #VARIABLES.agregaReviewFirstYear# e #VARIABLES.agregaReviewSecondYear#. #VARIABLES.agregaReviewAlreadyReviewed# pares já estavam no histórico ou envolvem eventos em outra revisão pendente; #VARIABLES.agregaReviewMatch.alreadyLinked# já tinham o mesmo agregador. #VARIABLES.agregaReviewMatch.ambiguous# nomes com múltiplas edições no mesmo ano e #VARIABLES.agregaReviewMatch.incompatible# pares com datas, numeração ou circuito incompatíveis ficaram fora da geração. Nenhum vínculo foi aplicado." />
-            <cflocation addtoken="false" url="/administracao/agrega-revisao/?sucesso=gerado&ordenar=atualizacao" />
+            <cfset VARIABLES.agregaReviewFirstYear=val(FORM.ano_base) />
+            <cfset VARIABLES.agregaReviewSecondYear=val(FORM.ano_comparado) />
+            <cfif NOT reFind("^[0-9]{4}$", FORM.ano_base) OR NOT reFind("^[0-9]{4}$", FORM.ano_comparado)
+                OR VARIABLES.agregaReviewFirstYear LT 1900 OR VARIABLES.agregaReviewSecondYear GT year(now())+2
+                OR VARIABLES.agregaReviewSecondYear LTE VARIABLES.agregaReviewFirstYear
+                OR VARIABLES.agregaReviewSecondYear GT VARIABLES.agregaReviewFirstYear+3>
+                <cfthrow type="AgregaReview.Validation" message="Escolha um intervalo de dois a quatro anos, em ordem crescente." />
+            </cfif>
+            <cfset VARIABLES.agregaRun=agregaReviewRun(VARIABLES.agregaReviewFirstYear,VARIABLES.agregaReviewSecondYear) />
+            <cfset VARIABLES.agregaPlan=agregaReviewEnqueue(VARIABLES.agregaRun.matches,VARIABLES.agregaRun.metrics,val(qPerfil.id),VARIABLES.agregaReviewHasDisplayName) />
+            <cfset SESSION.agregaReviewGenerationNotice = "#VARIABLES.agregaPlan.inserted# novos pares após analisar #VARIABLES.agregaRun.matches.scanned# provas de #VARIABLES.agregaReviewFirstYear# a #VARIABLES.agregaReviewSecondYear#. Entre 2025 e 2026, #VARIABLES.agregaPlan.focus# novos pares, dos quais #VARIABLES.agregaPlan.both# têm chegadas nos dois anos. Nenhum vínculo foi aplicado." />
+            <cflocation addtoken="false" url="/administracao/agrega-revisao/?sucesso=gerado" />
         <cfelseif VARIABLES.agregaReviewAction EQ "criar_grupo_manual">
             <cfset VARIABLES.agregaReviewManualSelectedEvents = "" />
             <cfif isDefined("FORM.eventos")>
@@ -619,7 +402,7 @@ function agregaReviewIdInList(listValue, idValue) {
             <cfinclude template="quick_accept.cfm" />
             <cfset VARIABLES.agregaReviewQuickResult = agregaReviewAcceptSuggestion(val(FORM.id_grupo), FORM.nome_evento_agregado, val(qPerfil.id), FORM.eventos_esperados, val(FORM.agregador_esperado)) />
             <cfset VARIABLES.agregaReviewQuickSuccess = VARIABLES.agregaReviewQuickResult.alreadyApplied ? "sugestao_ja_aplicada" : (VARIABLES.agregaReviewQuickResult.reusedExisting ? "sugestao_vinculada" : "sugestao_aceita") />
-            <cflocation addtoken="false" url="/administracao/agrega-revisao/?sucesso=#VARIABLES.agregaReviewQuickSuccess#&pagina=#VARIABLES.agregaReviewPage#&busca=#urlEncodedFormat(VARIABLES.agregaReviewSearch)#&status=#urlEncodedFormat(VARIABLES.agregaReviewStatus)#&ordenar=#urlEncodedFormat(VARIABLES.agregaReviewOrder)#&direcao=#urlEncodedFormat(VARIABLES.agregaReviewDirection)###agrega-review-list" />
+            <cflocation addtoken="false" url="/administracao/agrega-revisao/?sucesso=#VARIABLES.agregaReviewQuickSuccess#&pagina=#VARIABLES.agregaReviewPage#&busca=#urlEncodedFormat(VARIABLES.agregaReviewSearch)#&status=#urlEncodedFormat(VARIABLES.agregaReviewStatus)#&ordenar=#urlEncodedFormat(VARIABLES.agregaReviewOrder)#&direcao=#urlEncodedFormat(VARIABLES.agregaReviewDirection)#&recorte=#VARIABLES.agregaReviewPeriod#&chegadas=#VARIABLES.agregaWithResults###agrega-review-list" />
         <cfelseif VARIABLES.agregaReviewAction EQ "criar_agregador">
             <cfset VARIABLES.agregaReviewGroupId = 0 />
             <cfif isDefined("FORM.id_grupo")>
@@ -987,7 +770,7 @@ function agregaReviewIdInList(listValue, idValue) {
                         suggested_id_agrega_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.agregaReviewSelectedAgregaId#" />,
                         reviewed_by = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#" />,
                         reviewed_at = now(),
-                        review_note = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.agregaReviewNote#" null="#!len(VARIABLES.agregaReviewNote)#" />,
+                        review_note = concat_ws(chr(10), nullif(review_note, ''), <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.agregaReviewNote#" null="#!len(VARIABLES.agregaReviewNote)#" />),
                         data_atualizacao = now()
                     WHERE id_evento_agrega_review_group = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.agregaReviewGroupId#" />
                 </cfquery>
@@ -1019,7 +802,7 @@ function agregaReviewIdInList(listValue, idValue) {
                         SET status = 'ignored',
                             reviewed_by = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#" />,
                             reviewed_at = now(),
-                            review_note = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.agregaReviewNote#" null="#!len(VARIABLES.agregaReviewNote)#" />,
+                            review_note = concat_ws(chr(10), nullif(review_note, ''), <cfqueryparam cfsqltype="cf_sql_longvarchar" value="#VARIABLES.agregaReviewNote#" null="#!len(VARIABLES.agregaReviewNote)#" />),
                             data_atualizacao = now()
                         WHERE id_evento_agrega_review_group = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.agregaReviewGroupId#" />
                     </cfquery>
@@ -1058,7 +841,7 @@ function agregaReviewIdInList(listValue, idValue) {
                             SET status = 'ignored',
                                 reviewed_by = <cfqueryparam cfsqltype="cf_sql_bigint" value="#qPerfil.id#" />,
                                 reviewed_at = now(),
-                                review_note = <cfqueryparam cfsqltype="cf_sql_longvarchar" value="Candidatos ativos insuficientes para revisao." />,
+                                review_note = concat_ws(chr(10), nullif(review_note, ''), <cfqueryparam cfsqltype="cf_sql_longvarchar" value="Candidatos ativos insuficientes para revisao." />),
                                 data_atualizacao = now()
                             WHERE id_evento_agrega_review_group = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.agregaReviewGroupId#" />
                         </cfquery>
@@ -1072,12 +855,22 @@ function agregaReviewIdInList(listValue, idValue) {
         </cfif>
 
         <cfcatch type="any">
-            <cfset VARIABLES.agregaReviewError = cfcatch.message />
+            <cfif cfcatch.type EQ "AgregaReview.Validation" OR VARIABLES.agregaReviewAction NEQ "gerar_sugestoes">
+                <cfset VARIABLES.agregaReviewError = cfcatch.message />
+            <cfelse>
+                <cflog file="application" type="error" text="Falha na geração da revisão de edições (#cfcatch.type#) em #getFileFromPath(cfcatch.tagContext[1].template)#, linha #cfcatch.tagContext[1].line#." />
+                <cfset VARIABLES.agregaReviewError = "Não foi possível gerar as sugestões. Confira a fila e tente novamente." />
+            </cfif>
         </cfcatch>
     </cftry>
 </cfif>
 
-<cfif VARIABLES.agregaReviewSchemaReady>
+<cfif VARIABLES.agregaReviewSchemaReady AND VARIABLES.agregaReviewTab NEQ "fila">
+    <cfsetting requesttimeout="130" />
+    <cfset VARIABLES.agregaAnalysis=agregaReviewAnalysis(VARIABLES.agregaReviewTab,VARIABLES.agregaReviewSearch,VARIABLES.agregaReviewLevel,VARIABLES.agregaReviewPeriod,VARIABLES.agregaReviewPage,VARIABLES.agregaReviewPerPage) />
+    <cfset VARIABLES.agregaDayHints=agregaReviewSameDay(structKeyList(VARIABLES.agregaAnalysis.events)) />
+<cfelseif VARIABLES.agregaReviewSchemaReady>
+    <cfset VARIABLES.agregaGenerationToken=csrfGenerateToken("agregaReviewGeneration",false) />
     <cfset VARIABLES.agregaReviewQuickToken = csrfGenerateToken("agregaReviewQuickAccept", false) />
     <cfset VARIABLES.agregaReviewQuickGroups = {} />
     <cfset VARIABLES.agregaReviewQuickExistingGroups = {} />
@@ -1128,9 +921,9 @@ function agregaReviewIdInList(listValue, idValue) {
                 LIMIT 1
             ) pending ON true
             WHERE evt.ativo = true
-              AND coalesce(evt.nome_evento, '') ILIKE <cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.agregaReviewManualName#%" />
+              AND unaccent(coalesce(evt.nome_evento, '')) ILIKE unaccent(<cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.agregaReviewManualName#%" />)
             <cfif len(VARIABLES.agregaReviewManualCity)>
-              AND coalesce(evt.cidade, '') ILIKE <cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.agregaReviewManualCity#%" />
+              AND unaccent(coalesce(evt.cidade, '')) ILIKE unaccent(<cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.agregaReviewManualCity#%" />)
             </cfif>
             ORDER BY
                 CASE
@@ -1193,18 +986,39 @@ function agregaReviewIdInList(listValue, idValue) {
     <cfloop from="1" to="2" index="VARIABLES.agregaReviewPageAttempt">
     <cfquery name="qAgregaReviewGroups">
         SELECT grp.*, count(*) OVER () AS filtered_total,
-               <cfif VARIABLES.agregaReviewHasDisplayName>
-                   coalesce(nullif(trim(grp.display_name), ''), grp.normalized_name) AS group_display_name,
-               <cfelse>
-                   grp.normalized_name AS group_display_name,
-               </cfif>
+               EXISTS (
+                   SELECT 1 FROM tb_agrega_eventos a
+                   WHERE lower(trim(a.nome_evento_agregado)) = lower(trim(grp.group_display_name))
+               ) AS group_name_taken,
                NULL::varchar AS suggested_nome_evento_agregado,
                NULL::varchar AS suggested_tipo_agregacao
-        FROM tb_evento_agrega_review_groups grp
+        FROM (
+            SELECT g.*,
+                   <cfif VARIABLES.agregaReviewHasDisplayName>
+                       coalesce(nullif(trim(g.display_name), ''), g.normalized_name)
+                   <cfelse>
+                       g.normalized_name
+                   </cfif> AS group_display_name
+            FROM tb_evento_agrega_review_groups g
+        ) grp
+        <cfif VARIABLES.agregaReviewOrder EQ "prioridade" OR len(VARIABLES.agregaReviewPeriod)>
+            LEFT JOIN LATERAL (
+                SELECT array_agg(DISTINCT extract(year FROM coalesce(e.data_final,e.data_inicial))::integer) AS years
+                FROM tb_evento_agrega_review_candidates c
+                INNER JOIN tb_evento_corridas e USING(id_evento)
+                WHERE c.id_evento_agrega_review_group=grp.id_evento_agrega_review_group
+            ) cal ON true
+        </cfif>
         WHERE 1 = 1
         <cfif VARIABLES.agregaReviewFocusGroupId GT 0>
             AND grp.id_evento_agrega_review_group = <cfqueryparam cfsqltype="cf_sql_bigint" value="#VARIABLES.agregaReviewFocusGroupId#" />
         <cfelse>
+            <cfif len(VARIABLES.agregaReviewPeriod)>
+                AND cal.years @> ARRAY[<cfqueryparam cfsqltype="cf_sql_integer" value="#listFirst(VARIABLES.agregaReviewPeriod,'-')#" />,<cfqueryparam cfsqltype="cf_sql_integer" value="#listLast(VARIABLES.agregaReviewPeriod,'-')#" />]
+            </cfif>
+            <cfif len(VARIABLES.agregaWithResults)>
+                AND grp.review_note LIKE 'Edições % · Chegadas nas duas provas%'
+            </cfif>
             <cfif VARIABLES.agregaReviewStatus NEQ "all">
                 AND grp.status = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewStatus#" />
             </cfif>
@@ -1224,7 +1038,11 @@ function agregaReviewIdInList(listValue, idValue) {
             ))
         </cfif>
         ORDER BY
-            <cfif VARIABLES.agregaReviewOrder EQ "nome">grp.normalized_name
+            <cfif VARIABLES.agregaReviewOrder EQ "prioridade">
+                (cal.years @> ARRAY[2025,2026]) <cfif VARIABLES.agregaReviewDirection EQ "asc">ASC<cfelse>DESC</cfif>,
+                (coalesce(grp.review_note,'') LIKE 'Edições % · Chegadas nas duas provas%') <cfif VARIABLES.agregaReviewDirection EQ "asc">ASC<cfelse>DESC</cfif>,
+                grp.max_score
+            <cfelseif VARIABLES.agregaReviewOrder EQ "nome">grp.normalized_name
             <cfelseif VARIABLES.agregaReviewOrder EQ "atualizacao">grp.data_atualizacao
             <cfelse>grp.max_score</cfif>
             <cfif VARIABLES.agregaReviewDirection EQ "asc">ASC<cfelse>DESC</cfif>, grp.id_evento_agrega_review_group DESC
@@ -1319,7 +1137,8 @@ function agregaReviewIdInList(listValue, idValue) {
                         LIMIT 1
                     ) pending ON true
                     WHERE evt.ativo = true
-                      AND coalesce(evt.nome_evento, '') ILIKE <cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.agregaReviewEventSearchTerm#%" />
+                      AND (coalesce(evt.nome_evento, '') ILIKE <cfqueryparam cfsqltype="cf_sql_varchar" value="%#VARIABLES.agregaReviewEventSearchTerm#%" />
+                           OR evt.id_evento::text = <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.agregaReviewEventSearchTerm#" />)
                       AND NOT EXISTS (
                           SELECT 1
                           FROM tb_evento_agrega_review_candidates own_cand
@@ -1378,6 +1197,8 @@ function agregaReviewIdInList(listValue, idValue) {
 
         <cfquery name="qAgregaReviewCandidates">
             SELECT cand.*, evt.id_agrega_evento AS live_id_agrega_evento, evt.ativo AS live_ativo,
+                   evt.nome_evento AS live_name, evt.cidade AS live_city, evt.estado AS live_state, evt.tipo_corrida AS live_type,
+                   coalesce(evt.data_final,evt.data_inicial) AS live_date, evt.tag AS live_tag,
                    agr.nome_evento_agregado AS atual_nome_evento_agregado,
                    agr.tipo_agregacao AS atual_tipo_agregacao
             FROM tb_evento_agrega_review_candidates cand
@@ -1386,9 +1207,11 @@ function agregaReviewIdInList(listValue, idValue) {
             WHERE cand.id_evento_agrega_review_group IN (
                 <cfqueryparam cfsqltype="cf_sql_bigint" value="#valueList(qAgregaReviewGroups.id_evento_agrega_review_group)#" list="true" />
             )
-            ORDER BY cand.id_evento_agrega_review_group, cand.id_evento_agrega_review_candidate
+            ORDER BY cand.id_evento_agrega_review_group, coalesce(evt.data_final,evt.data_inicial), cand.id_evento_agrega_review_candidate
         </cfquery>
 
+        <cfset VARIABLES.agregaDayHints=agregaReviewSameDay(valueList(qAgregaReviewCandidates.id_evento)) />
+        <cfset VARIABLES.agregaQueueMetrics=agregaReviewMetrics(valueList(qAgregaReviewCandidates.id_evento)) />
         <cfset VARIABLES.agregaReviewCurrentAggregatorsByGroup = {} />
         <cfloop query="qAgregaReviewCandidates">
             <cfset querySetCell(qAgregaReviewCandidates, "id_agrega_evento_atual", val(qAgregaReviewCandidates.live_id_agrega_evento), qAgregaReviewCandidates.currentRow) />
@@ -1417,15 +1240,15 @@ function agregaReviewIdInList(listValue, idValue) {
             <cfset VARIABLES.agregaReviewCurrentAggregators = "" />
             <cfset VARIABLES.agregaReviewCurrentActiveCandidates = 0 />
             <cfset VARIABLES.agregaReviewCurrentTotalCandidates = 0 />
-            <cfset VARIABLES.agregaReviewCurrentAllActive = true />
+            <cfset VARIABLES.agregaReviewQuickEligible = true />
             <cfset VARIABLES.agregaReviewCurrentEventIds = "" />
 
             <cfloop query="qAgregaReviewCandidates">
                 <cfif qAgregaReviewCandidates.id_evento_agrega_review_group EQ qAgregaReviewGroups.id_evento_agrega_review_group>
                     <cfset VARIABLES.agregaReviewCurrentTotalCandidates++ />
                     <cfset VARIABLES.agregaReviewCurrentEventIds = listAppend(VARIABLES.agregaReviewCurrentEventIds, qAgregaReviewCandidates.id_evento) />
-                    <cfif NOT isBoolean(qAgregaReviewCandidates.live_ativo) OR NOT qAgregaReviewCandidates.live_ativo>
-                        <cfset VARIABLES.agregaReviewCurrentAllActive = false />
+                    <cfif NOT isBoolean(qAgregaReviewCandidates.live_ativo) OR NOT qAgregaReviewCandidates.live_ativo OR structKeyExists(VARIABLES.agregaDayHints,qAgregaReviewCandidates.id_evento)>
+                        <cfset VARIABLES.agregaReviewQuickEligible = false />
                     </cfif>
                 </cfif>
                 <cfif qAgregaReviewCandidates.id_evento_agrega_review_group EQ qAgregaReviewGroups.id_evento_agrega_review_group
@@ -1442,14 +1265,14 @@ function agregaReviewIdInList(listValue, idValue) {
             <cfif qAgregaReviewGroups.status EQ "review" AND left(qAgregaReviewGroups.group_key, 11) EQ "edicoes-v1:"
                 AND val(qAgregaReviewGroups.candidate_count) EQ 2 AND val(qAgregaReviewGroups.suggested_id_agrega_evento) LTE 0
                 AND VARIABLES.agregaReviewCurrentTotalCandidates EQ 2 AND VARIABLES.agregaReviewCurrentActiveCandidates EQ 2
-                AND VARIABLES.agregaReviewCurrentAllActive AND NOT len(VARIABLES.agregaReviewCurrentAggregators)>
+                AND VARIABLES.agregaReviewQuickEligible AND NOT len(VARIABLES.agregaReviewCurrentAggregators)>
                 <cfset VARIABLES.agregaReviewQuickGroups[VARIABLES.agregaReviewCurrentGroupId] = VARIABLES.agregaReviewCurrentEventIds />
             </cfif>
 
             <cfif qAgregaReviewGroups.status EQ "review" AND left(qAgregaReviewGroups.group_key, 11) EQ "edicoes-v1:"
                 AND val(qAgregaReviewGroups.candidate_count) EQ 2
                 AND VARIABLES.agregaReviewCurrentTotalCandidates EQ 2 AND VARIABLES.agregaReviewCurrentActiveCandidates EQ 2
-                AND VARIABLES.agregaReviewCurrentAllActive AND VARIABLES.agregaReviewCurrentHasMissing
+                AND VARIABLES.agregaReviewQuickEligible AND VARIABLES.agregaReviewCurrentHasMissing
                 AND listLen(VARIABLES.agregaReviewCurrentAggregators) EQ 1>
                 <cfset VARIABLES.agregaReviewExistingId = listFirst(VARIABLES.agregaReviewCurrentAggregators) />
                 <cfset VARIABLES.agregaReviewExistingOption = VARIABLES.agregaReviewCurrentAggregatorsByGroup[VARIABLES.agregaReviewCurrentGroupId][VARIABLES.agregaReviewExistingId] />

@@ -1,0 +1,65 @@
+{
+ "p": null,
+ "a": [
+  [
+   37443,
+   "DF",
+   "Brasília",
+   "MR RUNNERS",
+   "2025-12-13",
+   true
+  ]
+ ],
+ "local": [
+  [
+   "GO",
+   "Goiânia",
+   98
+  ],
+  [
+   "DF",
+   "Brasília",
+   76
+  ],
+  [
+   "PA",
+   "Belém",
+   50
+  ],
+  [
+   "AP",
+   "Macapá",
+   24
+  ],
+  [
+   "TO",
+   "Palmas",
+   21
+  ],
+  [
+   "TO",
+   "PALMAS",
+   19
+  ],
+  [
+   "DF",
+   "BRASÍLIA",
+   15
+  ],
+  [
+   "PA",
+   "Marabá",
+   8
+  ],
+  [
+   "RR",
+   "Boa Vista",
+   7
+  ],
+  [
+   "RR",
+   "BOA VISTA",
+   6
+  ]
+ ]
+}

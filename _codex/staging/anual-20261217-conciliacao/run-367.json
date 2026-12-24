@@ -1,0 +1,203 @@
+{
+ "err": "",
+ "ms": 2289,
+ "trunc": 0,
+ "hash": "edf3148843f432d6c67a6c85d7a7a60e7519837799f5acddde2de9f78aef62b2",
+ "date": "2026-12-17 08:10:21.571127-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "regra": "Menor preço acima de R$ 0,01 por id_evento em opção com rótulo geral/adulto explícito. Descontos, PCD, idosos (inclusive faixas 60+), kids, públicos restritos, contrapartidas não monetárias explícitas, modalidades mistas, restrições desconhecidas e indisponibilidade explícita excluídos; moeda BRL/R$, ausente assumida BRL. Identificação textual conservadora, sujeita a revisão; ausência de palavra de desconto não prova generalidade. Ofertas capturadas, sem confirmar disponibilidade atual. Média/mediana não ponderadas por vendas. Taxas não somadas. Distâncias, kits e lotes ainda variam na referência geral. Cortes de kit e lote calculam menor preço por prova dentro de cada rótulo, podem se sobrepor e não garantem composição equivalente. Ausência de kit/lote não é imputada. Não estima ticket de vendas nem mercado nacional.",
+    "ano": 2026,
+    "faixas": [
+     {
+      "contagem": 92,
+      "percentual": "10.1882613510520487",
+      "ordem": 1,
+      "rotulo": "Até R$ 50"
+     },
+     {
+      "contagem": 504,
+      "percentual": "55.8139534883720930",
+      "ordem": 2,
+      "rotulo": "Acima de R$ 50 até R$ 100"
+     },
+     {
+      "contagem": 207,
+      "percentual": "22.9235880398671096",
+      "ordem": 3,
+      "rotulo": "Acima de R$ 100 até R$ 150"
+     },
+     {
+      "contagem": 78,
+      "percentual": "8.6378737541528239",
+      "ordem": 4,
+      "rotulo": "Acima de R$ 150 até R$ 200"
+     },
+     {
+      "contagem": 22,
+      "percentual": "2.4363233665559247",
+      "ordem": 5,
+      "rotulo": "Acima de R$ 200"
+     }
+    ],
+    "resumo": {
+     "analisadas": 903,
+     "calendario": 12111,
+     "media": "100.5970210409745293",
+     "mediana": "90.0000000000000000",
+     "cobertura": "7.4560317067129056",
+     "sem_geral_identificado": 2522,
+     "com_opcoes": 3425,
+     "sem_opcoes": 8686
+    },
+    "cobertura": [
+     {
+      "contagem": 903,
+      "percentual": "7.4560317067129056",
+      "rotulo": "Categoria geral identificada"
+     },
+     {
+      "contagem": 2522,
+      "percentual": "20.8240442572867641",
+      "rotulo": "Com opções, sem geral analisável"
+     },
+     {
+      "contagem": 8686,
+      "percentual": "71.7199240360003303",
+      "rotulo": "Sem opções capturadas"
+     }
+    ],
+    "inicio": "2026-01-01",
+    "coletado_em": "2026-12-17T08:10:21.57285-03:00",
+    "fim": "2026-12-16",
+    "lotes": [
+     {
+      "contagem": 157,
+      "media": "87.6577707006369427",
+      "mediana": "79.9000000000000000",
+      "rotulo": "1º lote"
+     },
+     {
+      "contagem": 84,
+      "media": "103.2489285714285714",
+      "mediana": "95.5000000000000000",
+      "rotulo": "2º lote"
+     },
+     {
+      "contagem": 37,
+      "media": "114.5562162162162162",
+      "mediana": "100.0000000000000000",
+      "rotulo": "3º lote"
+     },
+     {
+      "contagem": 690,
+      "media": "103.8232608695652174",
+      "mediana": "95.0000000000000000",
+      "rotulo": "Lote não informado"
+     },
+     {
+      "contagem": 5,
+      "media": "91.9800000000000000",
+      "mediana": "109.9000000000000000",
+      "rotulo": "Lote promocional"
+     },
+     {
+      "contagem": 7,
+      "media": "69.2428571428571429",
+      "mediana": "80.0000000000000000",
+      "rotulo": "Lote único"
+     },
+     {
+      "contagem": 17,
+      "media": "154.1741176470588235",
+      "mediana": "120.0000000000000000",
+      "rotulo": "Outro lote identificado"
+     }
+    ],
+    "kits": [
+     {
+      "contagem": 96,
+      "media": "87.6330208333333333",
+      "mediana": "84.9950000000000000",
+      "rotulo": "Básico / simples (rótulo)"
+     },
+     {
+      "contagem": 36,
+      "media": "86.0997222222222222",
+      "mediana": "87.4000000000000000",
+      "rotulo": "Com camiseta explícita"
+     },
+     {
+      "contagem": 108,
+      "media": "129.2960185185185185",
+      "mediana": "109.9900000000000000",
+      "rotulo": "Completo / premium (rótulo)"
+     },
+     {
+      "contagem": 735,
+      "media": "106.2190612244897959",
+      "mediana": "99.0000000000000000",
+      "rotulo": "Kit não identificado"
+     },
+     {
+      "contagem": 22,
+      "media": "71.3586363636363636",
+      "mediana": "66.9500000000000000",
+      "rotulo": "Outro kit identificado"
+     },
+     {
+      "contagem": 55,
+      "media": "72.3200000000000000",
+      "mediana": "66.0000000000000000",
+      "rotulo": "Sem camiseta explícita"
+     }
+    ],
+    "opcoes": [
+     {
+      "contagem": 7954,
+      "rotulo": "Categoria geral não identificada"
+     },
+     {
+      "contagem": 117,
+      "rotulo": "Contrapartida não monetária"
+     },
+     {
+      "contagem": 7570,
+      "rotulo": "Desconto ou público restrito"
+     },
+     {
+      "contagem": 2198,
+      "rotulo": "Geral explícita analisável"
+     },
+     {
+      "contagem": 352,
+      "rotulo": "Indisponibilidade explícita"
+     },
+     {
+      "contagem": 2705,
+      "rotulo": "Kids ou menores explícitos"
+     },
+     {
+      "contagem": 2243,
+      "rotulo": "Modalidade mista ou fora de corrida de rua"
+     },
+     {
+      "contagem": 1744,
+      "rotulo": "Preço ausente, inválido ou até R$ 0,01"
+     },
+     {
+      "contagem": 38,
+      "rotulo": "Restrição não interpretada"
+     }
+    ]
+   }
+  }
+ ],
+ "version": 1,
+ "id": "527",
+ "cell": "542",
+ "key": 367,
+ "rows": 1
+}

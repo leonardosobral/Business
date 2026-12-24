@@ -1,7 +1,9 @@
 (function () {
   'use strict';
   const A=window.EstudoData, G=window.EstudoCharts, esc=A.escape, fmt=A.format;
-  const year=new URL(location.href).searchParams.get('ano')==='2026'?2026:2025;
+  // O especial de maratonas também usa o endpoint do anual, mas tem edicao=atual próprio.
+  const guide=document.body.dataset.guiaAnual==='true';
+  const year=guide||new URL(location.href).searchParams.get('ano')==='2026'?2026:2025;
   const PDF='https://roadrunners.run/brasilquecorreprovas/BrasilQueCorreProvas2025_v3.10.3.pdf';
   const palette=['#f5b21b','#666666','#999999','#c6c6c6','#eeeeee'];
   const monthColors=['#adb979','#9eb457','#74ac52','#43a367','#14a18b','#209a9e','#3584a0','#3e769c','#595b9a','#79609a','#a36e9c','#b685ac'];
@@ -455,7 +457,15 @@
   async function load(){
     try {
       const endpoint=document.body.dataset.endpoint;
-      const response=await fetch(endpoint.endsWith('.json')?(year===2026?'dados-2026.json':endpoint):endpoint+'?ano='+year,{credentials:'same-origin',cache:'no-store'});
+      let resource=endpoint.endsWith('.json')?(year===2026?'dados-2026.json':endpoint):endpoint+'?ano='+year;
+      if(guide&&endpoint==='/estudo/anual/dados.cfm'){
+        const url=new URL(location.href);
+        for(const [name,value] of url.searchParams){
+          const key=name.toLowerCase();
+          if(key==='edicao'||key==='pacote')resource+='&'+key+'='+encodeURIComponent(value);
+        }
+      }
+      const response=await fetch(resource,{credentials:'same-origin',cache:'no-store'});
       if(!response.ok)throw new Error('Dados indisponíveis');
       const payload=await response.json();
       if(!payload.meta||payload.meta.ano!==year||!Array.isArray(payload.series)||!Array.isArray(payload.comparacoes))throw new Error('Edição incompatível');
@@ -465,6 +475,8 @@
     }catch(error){
       data=null;document.getElementById('content').setAttribute('aria-busy','false');document.getElementById('source-description').textContent='Não foi possível carregar os dados desta edição.';
       document.getElementById('content').innerHTML='<div class="wrap error-state"><h2>A edição está indisponível.</h2><p>Os gráficos precisam dos dados congelados para serem exibidos.</p><button type="button" id="retry">Tentar novamente</button></div>';document.getElementById('retry').onclick=load;
+      if(guide&&[...new URL(location.href).searchParams.keys()].some(k=>k.toLowerCase()==='edicao'))
+        document.querySelector('.error-state').insertAdjacentHTML('beforeend','<p>A referência solicitada não foi aberta. <a href="?ano=2026#edicoes">Consultar edições disponíveis</a></p>');
     }
   }
   load();

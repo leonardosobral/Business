@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<title>O Brasil que Corre Provas 2026 · Road Runners</title>
+<style>
+:root{--rr-top:64px;--rr-bottom:56px;--rr-gutter:clamp(14px,3.7vw,80px);--rr-yellow:#f4b120;--rr-aqua:#85ced1}
+*{box-sizing:border-box}
+html{scroll-padding-block:var(--rr-top) var(--rr-bottom)}
+body{margin:0;background:#101010;color:#f9f9f6;font-family:Manrope,Arial,sans-serif;display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
+body:has(#rr-index[open]){overflow:hidden}
+#leitura{flex:1 0 auto;width:100%;min-width:0}
+#leitura>.tela{width:100%}
+#leitura>.tela[hidden]{display:none!important}
+#leitura>.tela:focus{outline:0}
+.rr-ui{font:700 13px/1.3 Manrope,Arial,sans-serif;color:#faf9f5;background:#101010}
+.rr-ui a,.rr-ui button,.rr-ui label{display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;color:inherit;font:inherit;text-decoration:none;min-height:42px;background:none;border:0;padding:0}
+.rr-ui svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rr-ui :is(a,button,label):hover{color:var(--rr-yellow)}
+.rr-ui a[aria-disabled="true"]{opacity:.25;pointer-events:none}
+.rr-ui :focus-visible{outline:2px solid var(--rr-aqua);outline-offset:2px}
+.rr-sr{position:absolute;height:1px;width:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#rr-head,#rr-foot{position:sticky;z-index:50;display:flex;align-items:center;padding:0 var(--rr-gutter);gap:clamp(12px,2.25vw,44px);flex:none}
+#rr-head{top:0;height:var(--rr-top);border-bottom:1px solid #393939}
+#rr-foot{bottom:0;height:var(--rr-bottom);border-top:1px solid #383838}
+#rr-brand img{display:block;width:clamp(118px,12vw,162px);height:auto}
+#rr-dl,#rr-open svg,#rr-foot svg{color:var(--rr-yellow)}
+#rr-open{margin-left:auto}
+#rr-mode{border-inline:1px solid #404040;min-height:24px;padding:0 clamp(14px,2vw,32px)}
+.rr-ui input{margin:0;width:17px;height:17px;accent-color:var(--rr-yellow);cursor:pointer}
+#rr-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--rr-yellow);transform-origin:left;transform:scaleX(0)}
+#rr-tabs{display:flex;gap:clamp(15px,2vw,28px);align-items:center;min-width:0;overflow:auto;scrollbar-width:none;height:100%}
+#rr-tabs a{font-size:12px;flex:none;white-space:nowrap;height:100%;color:#c6c6c4}
+#rr-tabs a[aria-current],#rr-tabs a:hover{color:#fff}
+#rr-tabs a[aria-current]{box-shadow:inset 0 -3px var(--rr-yellow)}
+#rr-tabs a b,#rr-index a b{color:var(--rr-yellow);font:800 17px/1 Barlow,Impact,sans-serif}
+#rr-foot #rr-place{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;display:block;text-align:left;min-width:0;flex:1}
+#rr-foot #rr-place b{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--rr-aqua);margin-right:14px}
+#rr-pages{display:flex;gap:10px;align-items:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+#rr-pages a,#rr-close{min-width:42px}
+#rr-pages span{color:#ccc;font-size:12px}
+#rr-index{padding:0 26px 22px;width:min(490px,100vw);max-width:100%;max-height:100dvh;height:100dvh;margin:0 0 0 auto;overscroll-behavior:contain;border:0;border-left:1px solid #373737;scroll-padding-top:90px}
+#rr-index::backdrop{background:#000b;backdrop-filter:blur(5px)}
+#rr-index>div{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#101010;padding:16px 0;border-bottom:1px solid #424242}
+#rr-index h2{font:800 37px/1 Barlow,Impact,sans-serif;text-transform:uppercase;margin:0}
+#rr-index h3{margin:26px 0 7px;font:800 19px/1.2 Manrope,sans-serif;color:var(--rr-yellow)}
+#rr-index nav>a{padding:10px 0;width:100%;justify-content:flex-start;text-align:left;border-top:1px solid #323232}
+#rr-index a[aria-current]{color:var(--rr-aqua)}
+#rr-index nav>a b{flex:0 0 24px}
+#rr-index nav>a[aria-current]::after{content:"•";margin-left:auto}
+#rr-appendix[hidden]{display:none}
+@media(min-width:921px){#rr-appendix.rr-tabbed{display:none}}
+@media(max-width:920px){#rr-tabs{display:none}#rr-head{gap:18px}}
+@media(max-width:660px){
+ :root{--rr-top:54px;--rr-bottom:calc(50px + env(safe-area-inset-bottom))}
+ #rr-head,#rr-foot{gap:6px;padding-inline:12px}
+ #rr-head #rr-mode,#rr-head #rr-appendix,#rr-head .rr-caption{display:none}
+ #rr-head #rr-open,#rr-head #rr-dl{min-width:42px}
+ #rr-head #rr-open{gap:6px}
+ #rr-foot{padding-bottom:env(safe-area-inset-bottom)}
+ #rr-foot #rr-place b{display:block;margin:0 0 2px;font-size:9px;overflow:hidden;text-overflow:ellipsis}
+ #rr-foot #rr-place{font-size:11px;line-height:1.4}
+ #rr-pages{gap:2px}
+}
+@media print{#rr-head,#rr-foot,#rr-index{display:none!important}#leitura>.tela[hidden]{display:block!important}#leitura>.tela{break-after:page}}
+<!--ESTILOS-->
+</style>
+</head>
+<body>
+<header id="rr-head" class="rr-ui">
+<a id="rr-brand" href="#p1" aria-label="Road Runners · início do estudo"><img src="<!--LOGO-->" alt="Road Runners"></a>
+<nav id="rr-tabs" aria-label="Capítulos"></nav>
+<button type="button" id="rr-open" aria-haspopup="dialog" aria-controls="rr-index"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h1m4 0h13M3 12h1m4 0h13M3 18h1m4 0h13"/></svg>Sumário</button>
+<a id="rr-appendix" hidden>Anexos</a>
+<label id="rr-mode"><input type="checkbox" class="rr-cont">Leitura contínua</label>
+<a href="<!--PDF-->" download="Brasil-que-Corre-2026-Piloto-Fotografia.pdf" id="rr-dl" aria-label="Baixar PDF" title="Baixar PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="rr-caption">PDF</span></a>
+<div aria-hidden="true" id="rr-progress"></div>
+</header>
+<main id="leitura">
+<!--CONTEUDO-->
+</main>
+<footer id="rr-foot" class="rr-ui">
+<button type="button" id="rr-place" aria-label="Abrir sumário" aria-haspopup="dialog" aria-controls="rr-index"><b></b><span></span></button>
+<nav id="rr-pages" aria-label="Páginas">
+<a id="rr-prev" aria-label="Página anterior" title="Página anterior (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></a>
+<span></span>
+<a id="rr-next" aria-label="Próxima página" title="Próxima página (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</nav>
+<span class="rr-sr" id="rr-status" aria-live="polite" aria-atomic="true"></span>
+</footer>
+<dialog id="rr-index" class="rr-ui" aria-labelledby="rr-index-title">
+<div><h2 id="rr-index-title">Sumário</h2><button type="button" aria-label="Fechar sumário" id="rr-close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<label><input type="checkbox" class="rr-cont">Leitura contínua</label>
+<nav aria-label="Sumário do estudo"></nav>
+</dialog>
+<script>
+(()=>{
+ const $=s=>document.querySelector(s), pages=[...document.querySelectorAll('#leitura>.tela')], menu=$('#rr-index'), tabs=$('#rr-tabs'), toc=$('#rr-index nav');
+ if(!pages.length)return;
+ const pad=n=>String(n).padStart(2,'0'), idx=hash=>pages.findIndex(p=>'#'+p.id===hash);
+ const chapters=[],links=[], modes=[...document.querySelectorAll('.rr-cont')];
+ let current=-1,continuous=false,frame=0;
+ function make(tag,text,parent){const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+ pages.forEach((p,i)=>{
+   const title=p.dataset.title, chapter=p.dataset.chapter;
+   p.tabIndex=-1;p.setAttribute('aria-label',(i+1)+' · '+title);
+   if(!i||pages[i-1].dataset.chapter!==chapter){
+     const a=make('a','',tabs);a.href='#'+p.id;
+     make('b',pad(chapters.length+1),a);a.append(chapter);
+     const h=make('h3','',toc);make('a',chapter,h).href=a.hash;
+     chapters.push({a,start:i});
+   }
+   const el=make('a','',toc);el.href='#'+p.id;make('b',pad(i+1),el);el.append(title);links.push(el);
+ });
+ const annex=idx('#p17');
+ if(annex>=0){
+   const a=$('#rr-appendix');
+   a.href='#p17';a.hidden=false;
+   if(chapters.some(c=>c.start===annex))a.classList.add('rr-tabbed');
+   const jump=make('a','Ver anexos',menu);
+   jump.href='#p17';jump.style.cssText='margin-left:24px;color:var(--rr-aqua)';
+   toc.before(jump);
+ }
+ function update(i){
+   if(i===current)return;
+   current=i;
+   const p=pages[i],title=p.dataset.title;
+   const group=chapters.filter(g=>g.start<=i).pop();
+   for(const {a} of chapters)if(a===group.a)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
+   for(const a of links)if(a===links[i])a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+   $('#rr-place b').textContent=p.dataset.chapter;
+   $('#rr-place span').textContent=title;
+   $('#rr-pages span').textContent=pad(i+1)+' / '+pad(pages.length);
+   $('#rr-status').textContent='Página '+(i+1)+' de '+pages.length+'. '+title;
+   $('#rr-progress').style.transform='scaleX('+((i+1)/pages.length)+')';
+   document.title=title+' · O Brasil que Corre Provas 2026';
+   for(const [id,j] of [['prev',i-1],['next',i+1]]){
+     const a=$('#rr-'+id);
+     if(pages[j]){a.href='#'+pages[j].id;a.removeAttribute('aria-disabled')}
+     else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
+   }
+ }
+ function go(i,focus=true){
+   if(!pages[i])return;
+   if(menu.open)menu.close();
+   pages.forEach((p,j)=>p.hidden=!continuous&&j!==i);
+   update(i);
+   if(focus)pages[i].focus({preventScroll:true});
+   const top=continuous?pages[i].getBoundingClientRect().top+scrollY-$('#rr-head').offsetHeight:0;
+   window.scrollTo(0,Math.round(top));
+ }
+ function navigate(i){
+   if(!pages[i])return;
+   const h='#'+pages[i].id;
+   if(location.hash!==h)history.pushState(null,'',h);
+   go(i);
+ }
+ function show(){
+   menu.showModal();
+   menu.scrollTop=Math.max(0,links[current].offsetTop-menu.clientHeight/2);
+ }
+ $('#rr-open').onclick=$('#rr-place').onclick=show;
+ $('#rr-close').onclick=()=>menu.close();
+ menu.onclick=e=>{if(e.target===menu&&e.clientX<menu.getBoundingClientRect().left)menu.close()};
+ modes.forEach(input=>input.onchange=()=>{
+   continuous=input.checked;modes.forEach(other=>other.checked=continuous);go(current);
+ });
+ document.addEventListener('click',e=>{
+   if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button)return;
+   const a=e.target.closest('a[href^="#p"]');
+   if(!a)return;
+   const i=idx(a.hash);if(i<0)return;
+   e.preventDefault();navigate(i);
+ });
+ addEventListener('keydown',e=>{
+   if(menu.open||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented||e.target.closest('input,textarea,select,[contenteditable]'))return;
+   const dest={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:pages.length-1}[e.key];
+   if(dest!==undefined){e.preventDefault();navigate(dest)}
+ });
+ addEventListener('scroll',()=>{
+   if(!continuous||frame)return;
+   frame=requestAnimationFrame(()=>{
+     frame=0;if(!continuous||menu.open)return;
+     const line=$('#rr-head').offsetHeight+Math.min(innerHeight*.23,150);
+     let i=0;
+     while(i+1<pages.length&&pages[i+1].getBoundingClientRect().top<=line)i++;
+     if(innerHeight+scrollY>=document.documentElement.scrollHeight-2)i=pages.length-1;
+     if(current!==i){update(i);history.replaceState(null,'','#'+pages[i].id)}
+   });
+ },{passive:true});
+ history.scrollRestoration='manual';
+ addEventListener('hashchange',()=>go(Math.max(0,idx(location.hash))));
+ go(Math.max(0,idx(location.hash)),false);
+})();
+</script>
+</body>
+</html>

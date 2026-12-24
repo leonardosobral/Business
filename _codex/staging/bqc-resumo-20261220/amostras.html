@@ -1,0 +1,42 @@
+<dialog id="amostra" aria-labelledby="amostra-nome">
+  <button type="button" class="fechar" aria-label="Fechar miniatura">×</button>
+  <img alt="">
+  <div>
+    <button type="button" class="antes" aria-label="Amostra anterior">←</button>
+    <b id="amostra-nome" aria-live="polite"></b>
+    <button type="button" class="depois" aria-label="Próxima amostra">→</button>
+  </div>
+</dialog>
+<script>
+(()=>{
+  const list=[...document.querySelectorAll('.amostras figure')], dialog=document.getElementById('amostra');
+  let position=0;
+  function show(i){
+    position=(i+list.length)%list.length;
+    const figure=list[position], img=figure.querySelector('img');
+    dialog.querySelector('img').src=img.src;
+    dialog.querySelector('img').alt=img.alt;
+    dialog.querySelector('b').textContent=figure.querySelector('figcaption').textContent;
+    if(!dialog.open)dialog.showModal();
+  }
+  list.forEach((figure,i)=>{
+    const btn=document.createElement('button');
+    const img=figure.querySelector('img');
+    btn.type='button';
+    btn.setAttribute('aria-label','Ampliar miniatura de '+img.alt);
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.onclick=()=>show(i);
+    img.replaceWith(btn);
+    btn.append(img);
+  });
+  dialog.querySelector('.antes').onclick=()=>show(position-1);
+  dialog.querySelector('.depois').onclick=()=>show(position+1);
+  dialog.querySelector('.fechar').onclick=()=>dialog.close();
+  dialog.onkeydown=e=>{
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();e.stopPropagation();show(position+(e.key==='ArrowLeft'?-1:1));
+    }
+  };
+  dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+})();
+</script>

@@ -1,0 +1,131 @@
+{
+ "tg": null,
+ "tipo": [
+  [
+   "tb_evento_corridas_percursos",
+   "percurso_evento",
+   "numeric",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_evento_corridas_percursos",
+   "tipo_corrida",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados",
+   "modalidade",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados",
+   "percurso",
+   "numeric",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados",
+   "sexo",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "percurso",
+   "integer",
+   0,
+   32,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "modalidade",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "tipo_corrida",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "percurso",
+   "numeric",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "modalidade",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "sexo",
+   "character varying",
+   null,
+   null,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "tipo_corrida",
+   "character varying",
+   null,
+   null,
+   null
+  ]
+ ],
+ "apos": [
+  [
+   46854,
+   "",
+   "",
+   true,
+   0
+  ],
+  [
+   49634,
+   "GOIANIA",
+   "PE",
+   false,
+   141
+  ],
+  [
+   59220,
+   "",
+   "",
+   true,
+   0
+  ],
+  [
+   59878,
+   "",
+   "",
+   true,
+   0
+  ]
+ ]
+}

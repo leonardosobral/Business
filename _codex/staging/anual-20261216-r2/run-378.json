@@ -1,0 +1,1881 @@
+{
+  "err": "",
+  "ms": 173,
+  "trunc": 0,
+  "hash": "7e364079442853630a05e233474d88909ba4609865a4272135106836de4fbc8f",
+  "date": "2026-12-16 20:58:22.143922-03",
+  "status": "ok",
+  "data": [
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 3023076,
+        "ano": 2025,
+        "tipo": "Capital",
+        "percentual": 58.499833387064875,
+        "regiao": "Brasil",
+        "denominador": 5167666
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 28082,
+        "ano": 2025,
+        "tipo": "Não classificada",
+        "percentual": 0.5434174731880892,
+        "regiao": "Brasil",
+        "denominador": 5167666
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 2116508,
+        "ano": 2025,
+        "tipo": "Interior",
+        "percentual": 40.95674913974703,
+        "regiao": "Brasil",
+        "denominador": 5167666
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 3262,
+        "ano": 2025,
+        "tipo": "Não classificada",
+        "percentual": 0.6693300338768818,
+        "regiao": "CO",
+        "denominador": 487353
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 378966,
+        "ano": 2025,
+        "tipo": "Capital",
+        "percentual": 77.7600630343919,
+        "regiao": "CO",
+        "denominador": 487353
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 105125,
+        "ano": 2025,
+        "tipo": "Interior",
+        "percentual": 21.57060693173121,
+        "regiao": "CO",
+        "denominador": 487353
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 3044,
+        "ano": 2025,
+        "tipo": "Não classificada",
+        "percentual": 1.017587141763528,
+        "regiao": "N",
+        "denominador": 299139
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 212663,
+        "ano": 2025,
+        "tipo": "Capital",
+        "percentual": 71.09169984522245,
+        "regiao": "N",
+        "denominador": 299139
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 83432,
+        "ano": 2025,
+        "tipo": "Interior",
+        "percentual": 27.890713013014018,
+        "regiao": "N",
+        "denominador": 299139
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 3237,
+        "ano": 2025,
+        "tipo": "Não classificada",
+        "percentual": 0.3094394814952896,
+        "regiao": "NE",
+        "denominador": 1046085
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 399826,
+        "ano": 2025,
+        "tipo": "Interior",
+        "percentual": 38.22117705540181,
+        "regiao": "NE",
+        "denominador": 1046085
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 643022,
+        "ano": 2025,
+        "tipo": "Capital",
+        "percentual": 61.4693834631029,
+        "regiao": "NE",
+        "denominador": 1046085
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 320112,
+        "ano": 2025,
+        "tipo": "Capital",
+        "percentual": 35.50787333448694,
+        "regiao": "S",
+        "denominador": 901524
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 6271,
+        "ano": 2025,
+        "tipo": "Não classificada",
+        "percentual": 0.6955998952884227,
+        "regiao": "S",
+        "denominador": 901524
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 575141,
+        "ano": 2025,
+        "tipo": "Interior",
+        "percentual": 63.796526770224645,
+        "regiao": "S",
+        "denominador": 901524
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 952984,
+        "ano": 2025,
+        "tipo": "Interior",
+        "percentual": 39.15999778103318,
+        "regiao": "SE",
+        "denominador": 2433565
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 1468313,
+        "ano": 2025,
+        "tipo": "Capital",
+        "percentual": 60.33588583004769,
+        "regiao": "SE",
+        "denominador": 2433565
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 12268,
+        "ano": 2025,
+        "tipo": "Não classificada",
+        "percentual": 0.5041163889191371,
+        "regiao": "SE",
+        "denominador": 2433565
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 33676,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 0.49548762847903277,
+        "regiao": "Brasil",
+        "denominador": 6796537
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 3232139,
+        "ano": 2026,
+        "tipo": "Interior",
+        "percentual": 47.55567430884287,
+        "regiao": "Brasil",
+        "denominador": 6796537
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 3530722,
+        "ano": 2026,
+        "tipo": "Capital",
+        "percentual": 51.9488380626781,
+        "regiao": "Brasil",
+        "denominador": 6796537
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 504542,
+        "ano": 2026,
+        "tipo": "Capital",
+        "percentual": 72.20605850708333,
+        "regiao": "CO",
+        "denominador": 698753
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 4634,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 0.6631814103123708,
+        "regiao": "CO",
+        "denominador": 698753
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 189577,
+        "ano": 2026,
+        "tipo": "Interior",
+        "percentual": 27.130760082604297,
+        "regiao": "CO",
+        "denominador": 698753
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 271463,
+        "ano": 2026,
+        "tipo": "Capital",
+        "percentual": 64.25874594333571,
+        "regiao": "N",
+        "denominador": 422453
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 5222,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 1.23611383988278,
+        "regiao": "N",
+        "denominador": 422453
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 145768,
+        "ano": 2026,
+        "tipo": "Interior",
+        "percentual": 34.50514021678151,
+        "regiao": "N",
+        "denominador": 422453
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 4698,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 100.0,
+        "regiao": "Não classificada",
+        "denominador": 4698
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 9217,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 0.6064103036459622,
+        "regiao": "NE",
+        "denominador": 1519928
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 807151,
+        "ano": 2026,
+        "tipo": "Capital",
+        "percentual": 53.10455495260302,
+        "regiao": "NE",
+        "denominador": 1519928
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 703560,
+        "ano": 2026,
+        "tipo": "Interior",
+        "percentual": 46.28903474375102,
+        "regiao": "NE",
+        "denominador": 1519928
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 812221,
+        "ano": 2026,
+        "tipo": "Interior",
+        "percentual": 68.14374754073879,
+        "regiao": "S",
+        "denominador": 1191923
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 5352,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 0.44902229422538203,
+        "regiao": "S",
+        "denominador": 1191923
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 374350,
+        "ano": 2026,
+        "tipo": "Capital",
+        "percentual": 31.407230165035827,
+        "regiao": "S",
+        "denominador": 1191923
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 1573216,
+        "ano": 2026,
+        "tipo": "Capital",
+        "percentual": 53.17106836529356,
+        "regiao": "SE",
+        "denominador": 2958782
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 4553,
+        "ano": 2026,
+        "tipo": "Não classificada",
+        "percentual": 0.15388088747329137,
+        "regiao": "SE",
+        "denominador": 2958782
+      }
+    },
+    {
+      "bloco": "geografia",
+      "dados": {
+        "total": 1381013,
+        "ano": 2026,
+        "tipo": "Interior",
+        "percentual": 46.67505074723315,
+        "regiao": "SE",
+        "denominador": 2958782
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 1565,
+        "ano": 2026,
+        "qualidade": "Cidade/UF única; evento sem código",
+        "participacoes": 1249848
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 2,
+        "ano": 2025,
+        "qualidade": "Cidade/UF sem correspondência",
+        "participacoes": 181
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 21,
+        "ano": 2025,
+        "qualidade": "Cidade/UF única; evento sem código",
+        "participacoes": 24656
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 89,
+        "ano": 2026,
+        "qualidade": "Cidade/UF sem correspondência",
+        "participacoes": 33676
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 24,
+        "ano": 2025,
+        "qualidade": "Código diverge da cidade/UF",
+        "participacoes": 27901
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 4879,
+        "ano": 2025,
+        "qualidade": "Código e cidade/UF validados",
+        "participacoes": 5114928
+      }
+    },
+    {
+      "bloco": "qualidade",
+      "dados": {
+        "eventos": 6119,
+        "ano": 2026,
+        "qualidade": "Código e cidade/UF validados",
+        "participacoes": 5513013
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SC",
+        "ano": 2025,
+        "codigo": 4200051,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "ITAJAI",
+        "evento": 27508,
+        "participacoes": 1010
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "AM",
+        "ano": 2025,
+        "codigo": 1300029,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "IRANDUBA",
+        "evento": 26862,
+        "participacoes": 476
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2025,
+        "codigo": 3500105,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "MAIRIPORA",
+        "evento": 27303,
+        "participacoes": 417
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2025,
+        "codigo": 4100103,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "PONTA GROSSA",
+        "evento": 28827,
+        "participacoes": 321
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "ES",
+        "ano": 2025,
+        "codigo": 3200102,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "PIUMA",
+        "evento": 27190,
+        "participacoes": 56
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2025,
+        "codigo": 3500105,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "MARILIA",
+        "evento": 26576,
+        "participacoes": 294
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2025,
+        "codigo": 2900108,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "PORTO SEGURO",
+        "evento": 28835,
+        "participacoes": 171
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2025,
+        "codigo": 3100104,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "BELO HORIZONTE",
+        "evento": 27852,
+        "participacoes": 692
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "AM",
+        "ano": 2025,
+        "codigo": 1300029,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "MANAUS",
+        "evento": 27737,
+        "participacoes": 367
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2025,
+        "codigo": 3500105,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "INDAIATUBA",
+        "evento": 24177,
+        "participacoes": 636
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2025,
+        "codigo": 3100104,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "SAO TOME DAS LETRAS",
+        "evento": 26516,
+        "participacoes": 393
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2025,
+        "codigo": 3500105,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "LIMEIRA",
+        "evento": 27302,
+        "participacoes": 697
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2025,
+        "codigo": 4100103,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "CURITIBA",
+        "evento": 24085,
+        "participacoes": 3351
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SC",
+        "ano": 2025,
+        "codigo": 4200051,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "FLORIANOPOLIS",
+        "evento": 28949,
+        "participacoes": 446
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MS",
+        "ano": 2025,
+        "codigo": 5000203,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "CAMPO GRANDE",
+        "evento": 27747,
+        "participacoes": 3168
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2025,
+        "codigo": 3500105,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "SAO BERNARDO DO CAMPO",
+        "evento": 26580,
+        "participacoes": 1955
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PA",
+        "ano": 2025,
+        "codigo": 1500107,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "MARABA",
+        "evento": 27185,
+        "participacoes": 225
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RO",
+        "ano": 2025,
+        "codigo": 1100015,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "JI-PARANA",
+        "evento": 26537,
+        "participacoes": 1976
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "ES",
+        "ano": 2025,
+        "codigo": 3200102,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "MARATAIZES",
+        "evento": 26591,
+        "participacoes": 618
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MA",
+        "ano": 2025,
+        "codigo": 2100055,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "SAO LUIS",
+        "evento": 25948,
+        "participacoes": 768
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MA",
+        "ano": 2025,
+        "codigo": 2100055,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "SAO LUIS",
+        "evento": 28136,
+        "participacoes": 2298
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SC",
+        "ano": 2025,
+        "codigo": 4200051,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "ITUPORANGA",
+        "evento": 27529,
+        "participacoes": 345
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RJ",
+        "ano": 2025,
+        "codigo": 3300100,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "RIO DE JANEIRO",
+        "evento": 24087,
+        "participacoes": 6423
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SC",
+        "ano": 2025,
+        "codigo": 4200051,
+        "motivo": "Código diverge da cidade/UF",
+        "cidade": "BLUMENAU",
+        "evento": 26542,
+        "participacoes": 798
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "LETHEM",
+        "evento": 49630,
+        "participacoes": 147
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "CORRIDA RUSTICA DE SAO JOSE - IMBAU",
+        "evento": 49732,
+        "participacoes": 277
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "AC",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "IGARA",
+        "evento": 36922,
+        "participacoes": 356
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "JI - PARANA",
+        "evento": 48930,
+        "participacoes": 122
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "JI - PARANA",
+        "evento": 51977,
+        "participacoes": 1630
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50411,
+        "participacoes": 472
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50388,
+        "participacoes": 445
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50386,
+        "participacoes": 705
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50380,
+        "participacoes": 194
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50377,
+        "participacoes": 162
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50370,
+        "participacoes": 596
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAJ",
+        "evento": 50364,
+        "participacoes": 434
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MT",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "📍VARZEA GRANDE",
+        "evento": 49230,
+        "participacoes": 543
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "MAUA –",
+        "evento": 59337,
+        "participacoes": 1577
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "TOME ACU",
+        "evento": 48131,
+        "participacoes": 461
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "TOME ACU",
+        "evento": 51049,
+        "participacoes": 460
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 42789,
+        "participacoes": 265
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 46827,
+        "participacoes": 784
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 47353,
+        "participacoes": 534
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 49526,
+        "participacoes": 221
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 51960,
+        "participacoes": 161
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59938,
+        "participacoes": 131
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59928,
+        "participacoes": 120
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59927,
+        "participacoes": 137
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59901,
+        "participacoes": 164
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59866,
+        "participacoes": 326
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59856,
+        "participacoes": 103
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59218,
+        "participacoes": 839
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "PRAIA DO FORTE",
+        "evento": 51179,
+        "participacoes": 152
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAO BERNARDO DO CAMPO",
+        "evento": 59310,
+        "participacoes": 80
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "MONTE ALEGRE",
+        "evento": 59557,
+        "participacoes": 169
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "RUA DOS JASMINS - CENTRO",
+        "evento": 47565,
+        "participacoes": 236
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 39772,
+        "participacoes": 399
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 43015,
+        "participacoes": 134
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PB",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "PREFEITURA MUNICIPAL DE CARRAPATEIRA",
+        "evento": 50861,
+        "participacoes": 105
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SANTA JULIANA MG",
+        "evento": 59309,
+        "participacoes": 148
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2025,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "FBV",
+        "evento": 32218,
+        "participacoes": 87
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "DISTRIBUIDORA DO BAHIA",
+        "evento": 59924,
+        "participacoes": 139
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "DR. CAMARGO",
+        "evento": 50441,
+        "participacoes": 367
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "CAVACO",
+        "evento": 51241,
+        "participacoes": 170
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ALPHAVILLE",
+        "evento": 51177,
+        "participacoes": 97
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ALPHAVILLE",
+        "evento": 51116,
+        "participacoes": 152
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SANTANA DO LIVRAMENTO",
+        "evento": 50353,
+        "participacoes": 327
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SANTANA DO LIVRAMENTO",
+        "evento": 50751,
+        "participacoes": 289
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SANTANA DO LIVRAMENTO",
+        "evento": 59181,
+        "participacoes": 227
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RJ",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 38817,
+        "participacoes": 138
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "VILA OPHELIA - ITAPEVA",
+        "evento": 48751,
+        "participacoes": 286
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "RIVERLANDIA, RIO VERDE",
+        "evento": 49903,
+        "participacoes": 147
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "TRES LAGOAS MS",
+        "evento": 51952,
+        "participacoes": 163
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "BELA VISTA DE",
+        "evento": 59312,
+        "participacoes": 352
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "TO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 59926,
+        "participacoes": 1237
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "60 - AIMORES",
+        "evento": 48787,
+        "participacoes": 306
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "DF",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "TAGUATINGA",
+        "evento": 51087,
+        "participacoes": 967
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "XX",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "COCOA BEACH",
+        "evento": 42139,
+        "participacoes": 71
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ESTANCIA DAS AMENDOEIRAS - LAGOA SANTA",
+        "evento": 49490,
+        "participacoes": 146
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SANTA HELENA",
+        "evento": 52045,
+        "participacoes": 409
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PB",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "JOAO PESSOA OU CABEDELO",
+        "evento": 59909,
+        "participacoes": 2607
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "BARAO DO COTEGIPE",
+        "evento": 49876,
+        "participacoes": 205
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "- RJ",
+        "evento": 59875,
+        "participacoes": 239
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "AC",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SANTA ELENA DE UAIREN",
+        "evento": 47128,
+        "participacoes": 220
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "ES",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "108 - VENDA NOVA DO IMIGRANTE",
+        "evento": 49841,
+        "participacoes": 328
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "CONCEICAO DE FEIRA",
+        "evento": 50369,
+        "participacoes": 239
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ITAPEJARA D OESTE",
+        "evento": 45342,
+        "participacoes": 182
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "RUA MANOEL RAMIRES, PR 323, N°1544 - PARQUE INDUSTRIAL, UMUARAMA",
+        "evento": 50128,
+        "participacoes": 360
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SC",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "HERVAL D` OESTE",
+        "evento": 43871,
+        "participacoes": 120
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "CAMPESTRE",
+        "evento": 50950,
+        "participacoes": 366
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MT",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 52232,
+        "participacoes": 333
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 37644,
+        "participacoes": 1559
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ATLANTIDA",
+        "evento": 49383,
+        "participacoes": 239
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SC",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "PICARRAS",
+        "evento": 50792,
+        "participacoes": 650
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "CORRIDA E CAMINHADA GB - REGISTRO",
+        "evento": 59154,
+        "participacoes": 170
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MG",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAO THOME DAS LETRAS",
+        "evento": 51239,
+        "participacoes": 114
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 44217,
+        "participacoes": 234
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "",
+        "evento": 44984,
+        "participacoes": 221
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "PIRAPO",
+        "evento": 50423,
+        "participacoes": 311
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAO LUIS DO PARAITINGA",
+        "evento": 48836,
+        "participacoes": 42
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "SP",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "SAO LUIS DO PARAITINGA",
+        "evento": 59601,
+        "participacoes": 92
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RN",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "CEARA MIRIM",
+        "evento": 44408,
+        "participacoes": 451
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "PR",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "AGUA BOA",
+        "evento": 50140,
+        "participacoes": 300
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RN",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ASSU",
+        "evento": 48881,
+        "participacoes": 860
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RN",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "ASSU",
+        "evento": 49778,
+        "participacoes": 134
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MT",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "5º BBM - AV. LUIZ AMADEU LODI, 470 - JD ALVORADA CENTRO SUL - SORRISO",
+        "evento": 59151,
+        "participacoes": 1016
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MT",
+        "ano": 2025,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "BOA ESPERANCA DO NORTE",
+        "evento": 32703,
+        "participacoes": 94
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "OUROANA, DISTRITO DE RIO VERDE",
+        "evento": 49897,
+        "participacoes": 149
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "JI PARANA",
+        "evento": 46786,
+        "participacoes": 218
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "JI PARANA",
+        "evento": 51150,
+        "participacoes": 371
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "RS",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "PORTOALEGRE",
+        "evento": 51933,
+        "participacoes": 1276
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "LAGOA DO BAUZINHO, RIO VERDE",
+        "evento": 49907,
+        "participacoes": 134
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "GO",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "BOM JESUS DE",
+        "evento": 50938,
+        "participacoes": 41
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "MT",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "AV. MATO GROSSO, Nº66 - CENTRO - CAMPO NOVO DO PARECIS",
+        "evento": 51600,
+        "participacoes": 14
+      }
+    },
+    {
+      "bloco": "pendencias",
+      "dados": {
+        "uf": "BA",
+        "ano": 2026,
+        "codigo": null,
+        "motivo": "Cidade/UF sem correspondência",
+        "cidade": "JENIPAPO - UBAIRA",
+        "evento": 50375,
+        "participacoes": 102
+      }
+    },
+    {
+      "bloco": "integridade",
+      "dados": {
+        "eventos": 7773,
+        "ano": 2026,
+        "participacoes": 6796537
+      }
+    },
+    {
+      "bloco": "integridade",
+      "dados": {
+        "eventos": 4926,
+        "ano": 2025,
+        "participacoes": 5167666
+      }
+    }
+  ],
+  "version": 1,
+  "id": "422",
+  "cell": "493",
+  "key": 378,
+  "rows": 161
+}

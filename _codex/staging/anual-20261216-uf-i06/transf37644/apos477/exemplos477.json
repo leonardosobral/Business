@@ -1,0 +1,350 @@
+{
+  "cats": [
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 161,
+      "faixa": "[30,35)",
+      "nome_categoria": "F3034"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 4,
+      "faixa": "[75,80)",
+      "nome_categoria": "M7579"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 29,
+      "faixa": "[60,65)",
+      "nome_categoria": "M6064"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 177,
+      "faixa": "[40,45)",
+      "nome_categoria": "F4044"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 132,
+      "faixa": "[45,50)",
+      "nome_categoria": "F4549"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 63,
+      "faixa": "[0,15)",
+      "nome_categoria": "F0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 136,
+      "faixa": "[30,35)",
+      "nome_categoria": "M3034"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 153,
+      "faixa": "[35,40)",
+      "nome_categoria": "M3539"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41064,
+      "n": 156,
+      "faixa": "[0,15)",
+      "nome_categoria": "M0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 46804,
+      "n": 260,
+      "faixa": "[0,15)",
+      "nome_categoria": "F0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 15,
+      "faixa": "[18,20)",
+      "nome_categoria": "F1819"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 168,
+      "faixa": "[35,40)",
+      "nome_categoria": "F3539"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 116,
+      "faixa": "[25,30)",
+      "nome_categoria": "M2529"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 12,
+      "faixa": "[65,70)",
+      "nome_categoria": "M6569"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 46,
+      "faixa": "[55,60)",
+      "nome_categoria": "M5559"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 63,
+      "faixa": "[50,55)",
+      "nome_categoria": "F5054"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41495,
+      "n": 193,
+      "faixa": "[0,15)",
+      "nome_categoria": "F0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41064,
+      "n": 25,
+      "faixa": "[0,15)",
+      "nome_categoria": "F0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 77,
+      "faixa": "[0,15)",
+      "nome_categoria": "M0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 126,
+      "faixa": "[45,50)",
+      "nome_categoria": "M4549"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 74,
+      "faixa": "[20,25)",
+      "nome_categoria": "M2024"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41064,
+      "n": 1,
+      "faixa": "[35,40)",
+      "nome_categoria": "M3539"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 10,
+      "faixa": "[70,75)",
+      "nome_categoria": "M7074"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 58,
+      "faixa": "[20,25)",
+      "nome_categoria": "F2024"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 17,
+      "faixa": "[18,20)",
+      "nome_categoria": "M1819"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 9,
+      "faixa": "[65,70)",
+      "nome_categoria": "F6569"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 40541,
+      "n": 69,
+      "faixa": "[0,15)",
+      "nome_categoria": "M0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 12,
+      "faixa": "[70,100)",
+      "nome_categoria": "F7099"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 60,
+      "faixa": "[55,60)",
+      "nome_categoria": "F5559"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 40541,
+      "n": 379,
+      "faixa": "[0,15)",
+      "nome_categoria": "F0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41064,
+      "n": 1,
+      "faixa": "[55,60)",
+      "nome_categoria": "M5559"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 46804,
+      "n": 802,
+      "faixa": "[0,15)",
+      "nome_categoria": "M0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 154,
+      "faixa": "[40,45)",
+      "nome_categoria": "M4044"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 23,
+      "faixa": "[60,65)",
+      "nome_categoria": "F6064"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 67,
+      "faixa": "[50,55)",
+      "nome_categoria": "M5054"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41495,
+      "n": 164,
+      "faixa": "[0,15)",
+      "nome_categoria": "M0015"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 47201,
+      "n": 100,
+      "faixa": "[25,30)",
+      "nome_categoria": "F2529"
+    },
+    {
+      "nasc": 0,
+      "id_evento": 41064,
+      "n": 2,
+      "faixa": "[20,25)",
+      "nome_categoria": "M2024"
+    }
+  ],
+  "pares": [
+    {
+      "a": 45955,
+      "b": 47353,
+      "na": 534,
+      "nb": 534,
+      "nasc": 0,
+      "bruto": 0,
+      "pares": 534,
+      "categoria": 0
+    },
+    {
+      "a": 49526,
+      "b": 59171,
+      "na": 221,
+      "nb": 221,
+      "nasc": 0,
+      "bruto": 0,
+      "pares": 221,
+      "categoria": 221
+    }
+  ],
+  "fichas": [
+    {
+      "resultado_completo": true,
+      "id_evento": 45955,
+      "url_igual": false,
+      "links": 0,
+      "id_agrega_evento": null,
+      "n": 534,
+      "estado": "SP",
+      "data_final": "2026-09-06",
+      "nome_evento": "1ª CORRIDA DA PADROEIRA - NOSSA SENHORA DO MONTE SERRAT",
+      "ativo": true,
+      "dominio": "www.apuracaodetempos.com.br",
+      "cidade": "Santos"
+    },
+    {
+      "resultado_completo": true,
+      "id_evento": 47353,
+      "url_igual": false,
+      "links": 0,
+      "id_agrega_evento": null,
+      "n": 534,
+      "estado": "SP",
+      "data_final": "2026-09-06",
+      "nome_evento": "1ª Corrida da Padroeira",
+      "ativo": true,
+      "dominio": "www.apuracaodetempos.com.br",
+      "cidade": "Santos"
+    },
+    {
+      "resultado_completo": true,
+      "id_evento": 49526,
+      "url_igual": false,
+      "links": 0,
+      "id_agrega_evento": null,
+      "n": 221,
+      "estado": "SP",
+      "data_final": "2026-11-28",
+      "nome_evento": "Track&Field SUNSET ARARAQUARA",
+      "ativo": true,
+      "dominio": "",
+      "cidade": "Araraquara"
+    },
+    {
+      "resultado_completo": true,
+      "id_evento": 59171,
+      "url_igual": false,
+      "links": 0,
+      "id_agrega_evento": null,
+      "n": 221,
+      "estado": "SP",
+      "data_final": "2026-11-28",
+      "nome_evento": "DESAFIO FIT TRACK&FIELD ARARAQUARA 2026",
+      "ativo": true,
+      "dominio": "resultado.chiptiming.com.br",
+      "cidade": "Araraquara"
+    }
+  ]
+}

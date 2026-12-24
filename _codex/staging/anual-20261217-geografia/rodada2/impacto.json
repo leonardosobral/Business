@@ -1,0 +1,273 @@
+{
+ "medidas": [
+  {
+   "eventos": 249,
+   "zerado": 96,
+   "classificaveis": 106193,
+   "semtipo": 243,
+   "maratona": null,
+   "mistura": 12,
+   "linhas": 358,
+   "semper": 243,
+   "alinhados": 352,
+   "tipo": 138,
+   "meia": 5501,
+   "elegiveis": 106682,
+   "sem_resumo": 4,
+   "periodo": "2025",
+   "colisao": 0
+  },
+  {
+   "eventos": 506,
+   "zerado": 3048,
+   "classificaveis": 183038,
+   "semtipo": 737,
+   "maratona": 6187,
+   "mistura": 60,
+   "linhas": 899,
+   "semper": 737,
+   "alinhados": 886,
+   "tipo": 235,
+   "meia": 15935,
+   "elegiveis": 187834,
+   "sem_resumo": 12,
+   "periodo": "2026",
+   "colisao": 0
+  },
+  {
+   "eventos": 1007,
+   "zerado": 3444,
+   "classificaveis": 638969,
+   "semtipo": 1239,
+   "maratona": 251290,
+   "mistura": 79,
+   "linhas": 1612,
+   "semper": 1239,
+   "alinhados": 1570,
+   "tipo": 494,
+   "meia": 33780,
+   "elegiveis": 667337,
+   "sem_resumo": 34,
+   "periodo": "geral",
+   "colisao": 0
+  }
+ ],
+ "sem_resumo": 130,
+ "todos": 47689,
+ "excecoes": [
+  {
+   "q": null,
+   "inteiro": 8,
+   "duplas": 1,
+   "id_evento": 22564,
+   "ok": 7651,
+   "n": null,
+   "percurso": 7.5,
+   "ins": 7651
+  },
+  {
+   "q": null,
+   "inteiro": 8,
+   "duplas": 1,
+   "id_evento": 11162,
+   "ok": 4219,
+   "n": null,
+   "percurso": 7.5,
+   "ins": 4219
+  },
+  {
+   "q": 3785,
+   "inteiro": 8,
+   "duplas": 1,
+   "id_evento": 2995,
+   "ok": 3785,
+   "n": 4522,
+   "percurso": 7.5,
+   "ins": 4462
+  },
+  {
+   "q": null,
+   "inteiro": 6,
+   "duplas": 1,
+   "id_evento": 33016,
+   "ok": 2784,
+   "n": null,
+   "percurso": 6.1,
+   "ins": 2784
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 1093,
+   "ok": 1593,
+   "n": null,
+   "percurso": 4.8,
+   "ins": 1593
+  },
+  {
+   "q": null,
+   "inteiro": 8,
+   "duplas": 1,
+   "id_evento": 9459,
+   "ok": 1537,
+   "n": null,
+   "percurso": 7.5,
+   "ins": 1537
+  },
+  {
+   "q": 1237,
+   "inteiro": 8,
+   "duplas": 1,
+   "id_evento": 14125,
+   "ok": 1237,
+   "n": 1462,
+   "percurso": 7.5,
+   "ins": 1459
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 11102,
+   "ok": 932,
+   "n": null,
+   "percurso": 4.5,
+   "ins": 932
+  },
+  {
+   "q": null,
+   "inteiro": 10,
+   "duplas": 1,
+   "id_evento": 1093,
+   "ok": 862,
+   "n": null,
+   "percurso": 9.6,
+   "ins": 862
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 13509,
+   "ok": 617,
+   "n": null,
+   "percurso": 4.5,
+   "ins": 617
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 47858,
+   "ok": 570,
+   "n": null,
+   "percurso": 5.2,
+   "ins": 570
+  },
+  {
+   "q": 256,
+   "inteiro": 11,
+   "duplas": 1,
+   "id_evento": 46568,
+   "ok": 507,
+   "n": 256,
+   "percurso": 10.5,
+   "ins": 507
+  },
+  {
+   "q": null,
+   "inteiro": 6,
+   "duplas": 1,
+   "id_evento": 41599,
+   "ok": 288,
+   "n": null,
+   "percurso": 5.5,
+   "ins": 288
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 38628,
+   "ok": 240,
+   "n": null,
+   "percurso": 5.4,
+   "ins": 240
+  },
+  {
+   "q": null,
+   "inteiro": 4,
+   "duplas": 1,
+   "id_evento": 25648,
+   "ok": 204,
+   "n": null,
+   "percurso": 3.5,
+   "ins": 204
+  }
+ ],
+ "dists": [
+  {
+   "eventos": 24,
+   "inteiro": 8,
+   "elegiveis": 32228,
+   "percurso": 7.5
+  },
+  {
+   "eventos": 103,
+   "inteiro": 3,
+   "elegiveis": 18167,
+   "percurso": 2.5
+  },
+  {
+   "eventos": 4,
+   "inteiro": 21,
+   "elegiveis": 11326,
+   "percurso": 21.1
+  },
+  {
+   "eventos": 27,
+   "inteiro": 6,
+   "elegiveis": 9734,
+   "percurso": 5.5
+  },
+  {
+   "eventos": 16,
+   "inteiro": 7,
+   "elegiveis": 6724,
+   "percurso": 6.5
+  },
+  {
+   "eventos": 6,
+   "inteiro": 11,
+   "elegiveis": 5096,
+   "percurso": 10.5
+  },
+  {
+   "eventos": 10,
+   "inteiro": 5,
+   "elegiveis": 4343,
+   "percurso": 5.2
+  },
+  {
+   "eventos": 9,
+   "inteiro": 5,
+   "elegiveis": 4278,
+   "percurso": 5.3
+  },
+  {
+   "eventos": 7,
+   "inteiro": 6,
+   "elegiveis": 4204,
+   "percurso": 6.2
+  },
+  {
+   "eventos": 2,
+   "inteiro": 4,
+   "elegiveis": 4100,
+   "percurso": 4.1
+  }
+ ],
+ "sem_origem": 178,
+ "dif_total": 399
+}

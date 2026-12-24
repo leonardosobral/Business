@@ -1,0 +1,15 @@
+{
+  "meta": {
+    "hash": "de4a4c10962c2a0ff1dc3ba6ed163a3e",
+    "lotes": {
+      "corrigir": 179611,
+      "revisar_codigo": 13,
+      "revisar_vizinha": 7188,
+      "revisar_sobreposicao": 468
+    },
+    "signature": "b3802b5a3dc1fed17fdad65159a67bdcd2de080785bc204267adddd3f15c7232"
+  },
+  "grupos": 10659,
+  "size": 521269,
+  "sha": "71ff8dfc7fcfe83b0da8bef2f98b83c51db8c46540cf7e69d1e645684f6dc97a"
+}

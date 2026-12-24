@@ -1,0 +1,101 @@
+/* Quem corre · mesma amostra na matriz, na consulta e nos arquivos. */
+.wm a { color:var(--yellow); font-weight:750; text-underline-offset:4px }
+.wm .pc-big { font-size:clamp(74px,7.8vw,122px) }
+.wm .pc-grid { grid-template-columns:minmax(0,42fr) minmax(0,58fr) }
+.wm .pc-ledger>div { padding-block:11px }
+.wm-manteve { --flow:var(--yellow) }
+.wm-entrou { --flow:var(--aqua) }
+.wm-saiu { --flow:var(--salmon) }
+.wm-sem { --flow:#909090 }
+.wm-ends { display:grid; grid-template-columns:1fr auto 1fr; align-items:baseline; gap:6px; color:var(--muted); font:700 clamp(12px,1.1vw,15px)/1.25 var(--body) }
+.wm-ends :last-child { text-align:right }
+.wm-ends b { color:var(--paper); font:800 clamp(19px,2vw,28px)/1 var(--display) }
+.wm-flow { width:100%; display:block; height:clamp(136px,14vw,220px); margin-block:9px }
+.wm-flow g { fill:var(--flow) }
+.wm-flow path { fill-opacity:.75; stroke:var(--ink); stroke-width:1.2; vector-effect:non-scaling-stroke }
+.wm-key { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:24px; margin-top:20px }
+.wm-key>div:not(.pc-total) { display:grid; grid-template-columns:auto 1fr auto; gap:9px; font-size:clamp(14px,1.12vw,18px) }
+.wm-key>div:not(.pc-total)::before { content:""; width:10px; height:10px; background:var(--flow) }
+.wm-key>div:not(.pc-total)>b { color:var(--flow) }
+.wm-key .pc-total { grid-column:1/-1 }
+.wm .pc-actions { gap:16px; margin-top:22px }
+.wm .pc-scroll { max-height:58vh; margin-top:22px }
+.wm .pc-scroll caption { font-size:17px }
+.wm .pc-scroll th:first-child { min-width:132px; font-weight:750 }
+.wm .pc-scroll :is(th,td) { padding:13px 10px }
+.wm .pc-scroll thead th { position:sticky; top:0; z-index:1 }
+.wm .pc-summary { justify-content:space-between; line-height:1.6 }
+.wm a:hover { text-decoration:underline }
+#content .wm .wm-call { margin-top:26px; padding:16px 22px; background:#1c1c1c; border-left:4px solid var(--yellow); font-size:clamp(16px,1.32vw,21px); line-height:1.55; text-wrap:pretty }
+.wm-call b { color:var(--yellow) }
+.wm-matrix table { table-layout:fixed; width:100%; border-collapse:collapse; font-size:15px; font-weight:700 }
+.wm-matrix caption { text-align:left; font-size:clamp(17px,1.6vw,22px); line-height:1.3; margin-bottom:20px }
+.wm-matrix :is(th,td) { color:inherit; text-align:center; border-bottom:1px solid var(--line); padding:9px 3px; background:transparent; white-space:normal }
+.wm-matrix th { color:var(--muted); font-size:14px; font-weight:650 }
+.wm-matrix :is(tbody,tfoot) th { text-align:left }
+.wm-matrix .pc-note { font-size:14px }
+.wm-matrix tfoot td { border-top:2px solid var(--paper) }
+.wm-matrix tbody button { color:var(--text); background:rgba(244,177,32,var(--weight)); background:color-mix(in srgb,var(--yellow) calc(var(--weight)*100%),#191919); border-color:#444; width:100%; padding:10px 0; font:800 clamp(22px,2.2vw,32px)/1 var(--display) }
+.wm-matrix tbody button:is(:hover,:focus-visible):enabled { outline:2px solid var(--paper); outline-offset:1px }
+.wm .pc-filters { align-items:end }
+.wm .pc-filters label:nth-child(n) { grid-column:auto; grid-row:auto }
+.wm .wm-axis { grid-template-columns:minmax(205px,300px) }
+.wm .wm-query { grid-template-columns:1.6fr .63fr 1.35fr .95fr 1fr }
+.wm-pages { display:flex; align-items:center; gap:12px; margin:16px 0; font-size:14px; color:var(--muted) }
+.wm-race { border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+.wm-race summary { display:grid; grid-template-columns:auto minmax(0,2fr) 1fr 1fr; gap:16px; align-items:center; font-weight:750; cursor:pointer; padding:18px 0; font-size:17px; list-style:none }
+.wm-race summary::-webkit-details-marker { display:none }
+.wm-race summary::before { content:"+"; color:var(--yellow); font-size:25px }
+.wm-race[open] summary::before { content:"−" }
+.wm-race small { display:block; margin-top:6px; font-size:13px; line-height:1.5; font-weight:550; color:var(--muted) }
+.wm-race summary span+span { text-align:right; white-space:nowrap }
+.wm-race summary:hover,.wm-race[open] summary,.wm-race summary span:nth-child(2) { color:var(--yellow) }
+.wm-pair { display:grid; grid-template-columns:1fr 1fr; gap:18px; font-size:15px; line-height:1.55 }
+.wm-pair>div { background:#202020; padding:16px }
+.wm-pair p { margin-top:8px }
+@media(max-width:980px) {
+  .wm .pc-grid { grid-template-columns:1fr }
+  .wm .wm-query { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .wm-race summary { font-size:15px }
+}
+@media(max-width:740px) {
+  .wm .wm-stack { max-height:none; overflow:visible }
+  .wm-stack :is(table,caption,tbody,tr,th) { display:block }
+  .wm-stack thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .wm .wm-stack tbody th { background:#252525; color:var(--yellow); padding:12px; font-size:15px }
+  .wm .wm-stack td { display:flex; justify-content:space-between; padding:9px 4px; gap:8px; font-size:13px }
+  .wm-stack td::before { content:attr(data-label); white-space:normal; text-align:left; color:var(--muted) }
+  .wm-stack tr { margin-bottom:16px }
+  .wm .wm-axis { grid-template-columns:1fr }
+  .wm .wm-query { gap:12px 9px; grid-template-columns:minmax(0,1fr) minmax(0,.78fr) }
+  .wm .wm-query label:is(:nth-child(3),:nth-child(6),:nth-child(9)),.wm .wm-query button { grid-column:1/-1 }
+  .wm-race summary { grid-template-columns:auto 1fr 1fr; gap:8px; line-height:1.4 }
+  .wm-race summary span:first-child { grid-column:2/-1; font-size:16px }
+  .wm-race summary span+span { text-align:left; white-space:normal; font-size:14px }
+  .wm-race summary span:nth-child(2) { grid-column:2 }
+  .wm-pair { grid-template-columns:1fr }
+  .wm-pages { justify-content:space-between; gap:4px; font-size:12px }
+  .wm-pages button { padding:8px; font-size:13px }
+  .wm-matrix :is(th,td) { padding:6px 2px; font-size:clamp(11px,3.1vw,14px) }
+  .wm-matrix tbody button { font-size:21px }
+  .wm-matrix thead th:first-child[rowspan] { width:24% }
+  #content .wm .wm-call { padding:14px }
+  .wm .pc-big { font-size:clamp(60px,17vw,84px) }
+}
+@media(max-width:560px) {
+  .wm-key { grid-template-columns:minmax(0,1fr) }
+  .wm-key>div:not(.pc-total) { font-size:15px }
+}
+@media(max-width:370px) {
+  .wm-ends { font-size:11px; gap:4px }
+  .wm .wm-query { grid-template-columns:1fr }
+  .wm-matrix :is(th,td) { padding-inline:1px }
+  .wm-matrix th { overflow-wrap:anywhere }
+}
+@media print {
+  .wm .pc-scroll { max-height:none; overflow:visible }
+  .wm-flow,.wm-key { print-color-adjust:exact }
+  .wm-matrix tbody button { display:inline-block; background:none; border:none; color:inherit }
+  .wm-pages,.wm .pc-actions,.wm .pc-filters,.wm .pc-save { display:none }
+  .wm-race { break-inside:avoid }
+}

@@ -1,0 +1,243 @@
+{
+  "proc": [
+    [
+      37644,
+      "2026-11-09T19:47:27.229812",
+      "2026-11-09T19:47:27.229812",
+      false
+    ],
+    [
+      46229,
+      "2026-11-23T16:02:33.49847",
+      "2026-11-23T16:02:33.49847",
+      true
+    ],
+    [
+      46229,
+      "2026-11-23T16:04:05.710054",
+      "2026-11-23T16:04:05.710054",
+      true
+    ],
+    [
+      46229,
+      "2026-11-23T19:27:31.566624",
+      "2026-11-23T19:27:31.566624",
+      true
+    ]
+  ],
+  "g": [
+    [
+      "city_suggestion",
+      38,
+      "2026-10-23T02:03:11.191035-03:00"
+    ],
+    [
+      "insufficient_data",
+      14,
+      null
+    ],
+    [
+      "needs_review",
+      1,
+      null
+    ]
+  ],
+  "cols": {
+    "tb_resultados_logs": [
+      "log_id",
+      "trace_id",
+      "run_id",
+      "cod_evento",
+      "percurso",
+      "num_peito",
+      "service_name",
+      "service_version",
+      "environment",
+      "severity",
+      "processing_stage",
+      "error_code",
+      "rule_version",
+      "event_timestamp",
+      "payload"
+    ],
+    "tb_evento_fatos_historico": [
+      "id_historico",
+      "registrado_em",
+      "entidade",
+      "id_entidade",
+      "id_evento",
+      "id_evento_anterior",
+      "operacao",
+      "alteracoes"
+    ],
+    "tb_evento_importacao_historico": [
+      "id_historico",
+      "id_evento",
+      "id_temp",
+      "id_webhook",
+      "id_execucao",
+      "actor_execution_id",
+      "tipo_ator",
+      "usuario_ator",
+      "decisao",
+      "antes",
+      "depois",
+      "campos",
+      "motivo",
+      "versao",
+      "evidencia",
+      "chave_idempotencia",
+      "registrado_em"
+    ],
+    "tb_resultados_processa_logs": [
+      "id_resultado_processa_log",
+      "id_evento",
+      "cod_evento",
+      "data_processamento",
+      "chave_processamento",
+      "erro_execucao",
+      "log_execucao"
+    ],
+    "tb_resultados_obs": [
+      "id_evento",
+      "num_peito",
+      "obs"
+    ],
+    "tb_resultados_importacoes": [
+      "id_resultado_importacao",
+      "public_id",
+      "id_evento",
+      "client_id",
+      "cod_timer",
+      "external_event_id",
+      "url_resultado",
+      "url_resultado_publica",
+      "status_publicacao",
+      "status_processamento",
+      "idempotency_key",
+      "payload_hash",
+      "tentativas",
+      "total_resultados",
+      "erro_codigo",
+      "erro_detalhe",
+      "data_recebimento",
+      "data_inicio",
+      "data_processamento",
+      "data_atualizacao",
+      "id_evento_informado",
+      "tag_evento_informada",
+      "external_account_id",
+      "open_results_enabled"
+    ],
+    "tb_evento_corridas_audits": [
+      "id_evento_corrida_audit",
+      "id_evento",
+      "source",
+      "status",
+      "recomendacao",
+      "limite_percentual_erros",
+      "percentual_erros",
+      "total_resultados_analisados",
+      "total_resultados_com_erro",
+      "total_resultados_gravados",
+      "tipos_erro_contabilizados",
+      "resumo_erros",
+      "detalhes",
+      "data_auditoria",
+      "criado_em",
+      "criado_por",
+      "status_alterado_em",
+      "status_alterado_por",
+      "observacao_status"
+    ],
+    "tb_resultados_importacoes_vinculos": [
+      "event_group",
+      "id_evento",
+      "id_resultado_importacao",
+      "vinculado_por",
+      "data_vinculo"
+    ]
+  },
+  "info": [
+    {
+      "r2": 32570086,
+      "vinculados": 0,
+      "chaves": 1,
+      "homologado": true,
+      "nasc": 0,
+      "id_evento": 37644,
+      "origem_resultado": "oficial",
+      "n": 953,
+      "percurso": 5,
+      "tempo2": "01:11:16",
+      "tempo1": "00:16:51",
+      "concluinte": true,
+      "status_final": 0,
+      "r1": 32568628
+    },
+    {
+      "r2": 32569997,
+      "vinculados": 0,
+      "chaves": 1,
+      "homologado": true,
+      "nasc": 0,
+      "id_evento": 37644,
+      "origem_resultado": "oficial",
+      "n": 606,
+      "percurso": 10,
+      "tempo2": "01:29:22",
+      "tempo1": "00:27:24",
+      "concluinte": true,
+      "status_final": 0,
+      "r1": 32568528
+    },
+    {
+      "r2": 33951708,
+      "vinculados": 0,
+      "chaves": 1,
+      "homologado": true,
+      "nasc": 0,
+      "id_evento": 46229,
+      "origem_resultado": "oficial",
+      "n": 98,
+      "percurso": 3,
+      "tempo2": "01:22:40",
+      "tempo1": "00:19:57",
+      "concluinte": true,
+      "status_final": 0,
+      "r1": 33950497
+    },
+    {
+      "r2": 33951714,
+      "vinculados": 3,
+      "chaves": 1,
+      "homologado": true,
+      "nasc": 0,
+      "id_evento": 46229,
+      "origem_resultado": "oficial",
+      "n": 843,
+      "percurso": 5,
+      "tempo2": "01:35:53",
+      "tempo1": "00:17:15",
+      "concluinte": true,
+      "status_final": 0,
+      "r1": 33950474
+    },
+    {
+      "r2": 33951368,
+      "vinculados": 1,
+      "chaves": 1,
+      "homologado": true,
+      "nasc": 0,
+      "id_evento": 46229,
+      "origem_resultado": "oficial",
+      "n": 263,
+      "percurso": 10,
+      "tempo2": "01:36:38",
+      "tempo1": "00:36:32",
+      "concluinte": true,
+      "status_final": 0,
+      "r1": 33950473
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+[
+  {
+    "id": 46453,
+    "cidade": "Santo Antônio",
+    "uf": "RN",
+    "confirma": true,
+    "url": "https://www.ingresso84.com.br/static/uploads/eventos/821/2026-08-16%20144028.jpg",
+    "evidencia": "Cartaz da Ingresso84 confirma Capim Açu em Santo Antônio/RN em 16/08/2026."
+  },
+  {
+    "id": 47124,
+    "cidade": "João Câmara",
+    "uf": "RN",
+    "confirma": true,
+    "url": "https://www.ingresso84.com.br/static/uploads/eventos/767/2026-06-22%20162753.jpg",
+    "evidencia": "Cartaz da Ingresso84 indica João Câmara para a edição de 30/08/2026."
+  },
+  {
+    "id": 49628,
+    "cidade": "Anápolis",
+    "uf": "GO",
+    "confirma": true,
+    "url": "https://www.anapolisesportes.com.br/ekiden/",
+    "evidencia": "A organização de Anápolis e a cronometragem de 24/10 têm 30 equipes em comum. A galeria da prova confirma a data de outubro. A inscrição tem data anterior. Revisar o revezamento."
+  },
+  {
+    "id": 47106,
+    "cidade": "São Lourenço",
+    "uf": "MG",
+    "url": "https://www.xcmcrono.com.br/img/events/199fc52b6d68c5fab8527301cadc6b73.jpeg",
+    "evidencia": "O cartaz da própria edição na XCM confirma São Lourenço, 6 km e 30/08/2026.",
+    "confirma": true
+  },
+  {
+    "id": 47319,
+    "cidade": "Umirim",
+    "uf": "CE",
+    "url": "https://www.xcmcrono.com.br/img/events/53b575806234befe25f8f0dcf8365bb3.png",
+    "evidencia": "Cartaz da Champions Run 2026 vinculado à ficha da XCM confirma Umirim/CE.",
+    "confirma": true
+  },
+  {
+    "id": 47356,
+    "cidade": "Tamboril",
+    "uf": "CE",
+    "url": "https://www.xcmcrono.com.br/img/events/7b348ca947f36eddfed02e2cfd4f4bd8.png",
+    "evidencia": "O cartaz da XCM confirma Oliveiras, Tamboril, e 06/09 às 17h. Manter a data do cadastro em 07/09 para revisão.",
+    "confirma": true
+  },
+  {
+    "id": 47343,
+    "cidade": "Tangará",
+    "uf": "RN",
+    "url": "https://running.life/pt/event/corrida-da-independencia-de-tangara",
+    "evidencia": "Calendário de 05/09 menciona Tangará/RN. Condiz com a etapa pedestre da Ingresso84 e a categoria Tangaraense do cartaz.",
+    "confirma": true
+  },
+  {
+    "id": 48671,
+    "cidade": "Fortaleza",
+    "uf": "CE",
+    "url": "https://mpce.mp.br/corrida-do-mp-fortalece-vinculos-e-destaca-importancia-do-cuidado-com-a-saude-fisica-e-mental/",
+    "evidencia": "Capa da XCM traz Corrida do MP. O MPCE confirma a corrida no Cambeba em Fortaleza no dia 26/09.",
+    "confirma": true
+  },
+  {
+    "id": 47352,
+    "cidade": "Cruz",
+    "uf": "CE",
+    "url": "https://www.xcmcrono.com.br/resultados?id=243",
+    "confirma": true,
+    "evidencia": "Cartaz da XCM identifica a equipe de Cruz/CE e apoio da prefeitura. Entre 96 resultados locais, 92 identificam Cruz no campo de cidade. https://www.xcmcrono.com.br/img/events/9705d4dd5116537f35b6fc99b71bed95.png"
+  },
+  {
+    "id": 52235,
+    "cidade": "Chapada dos Guimarães",
+    "uf": "MT",
+    "url": "https://www.acronoesportes.com.br/painel/upload/doc/inscricao/doc-53-50d76dbf397787e4f546d4fbb2e6d42a.pdf#page=3",
+    "confirma": true,
+    "evidencia": "Regulamento localiza a largada no condomínio do Manso em Chapada dos Guimarães (https://site.sorriso.mt.gov.br/dl/61160#page=1). A entrega de kits em Cuiabá não indica a largada. Revisar 21/03 no cadastro e 22/03 no regulamento."
+  }
+]

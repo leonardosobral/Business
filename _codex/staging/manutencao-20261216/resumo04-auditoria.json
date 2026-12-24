@@ -1,0 +1,15 @@
+{
+  "ms": 5772.0,
+  "rows": [
+    {
+      "divergencias": 0,
+      "com_cidade_uf": 228930,
+      "provas": 7960,
+      "tempo_zero": 86,
+      "provas_sem_localidade": 418,
+      "sem_localidade": 240609,
+      "provas_tempo_zero": 15,
+      "participacoes": 6861936
+    }
+  ]
+}

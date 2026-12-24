@@ -1,0 +1,640 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: ADMINISTRAÇÃO · PESQUISA E DADOS
+        - heading "Estudo" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Edição anual de 2026 em preparação. Consultas, conferência e resultados congelados no mesmo caderno.
+      - generic [ref=e9]:
+        - button "Renomear caderno" [ref=e10]
+        - button "Novo caderno" [ref=e11]
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - text: Caderno
+        - combobox "Caderno" [ref=e14]:
+          - option "Brasil que Corre Provas — Estudo e publicação" [selected]
+      - generic [ref=e15]:
+        - text: Seção
+        - combobox "Seção" [ref=e16]:
+          - option "2026 — Manutenção da base · antes de publicar" [selected]
+      - button "Nova seção" [ref=e17]
+    - status [ref=e18]: Células carregadas. Nenhuma query foi executada ao abrir.
+    - tablist "Visualização do caderno" [ref=e19]:
+      - tab "Caderno" [selected] [ref=e20]
+      - tab "Execuções e congelados" [ref=e21]
+      - tab "Edições de 2026" [ref=e22]
+      - tab "Como usar" [ref=e23]
+  - tabpanel "Caderno" [ref=e24]:
+    - generic [ref=e25]:
+      - heading "2026 — Manutenção da base · antes de publicar" [level=2] [ref=e26]
+      - generic [ref=e27]:
+        - button "Células arquivadas" [ref=e28]
+        - button "Renomear" [ref=e29]
+        - button "+ SQL" [ref=e30]
+        - button "+ Texto" [ref=e31]
+        - button "+ HTML" [ref=e32]
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]: CONTROLE DE QUALIDADE · 2026
+            - heading "Há bloqueios para publicação" [level=3] [ref=e38]
+            - paragraph [ref=e39]: 9 de 9 consultas atuais congeladas. A aprovação editorial é separada.
+          - button "Rodar verificação" [ref=e40] [cursor=pointer]
+        - paragraph [ref=e41]: A verificação consulta a base e congela os resultados no histórico. Os mesmos registros podem aparecer em várias regras. O impacto conta conclusões.
+        - status
+        - generic [ref=e42]:
+          - button "Pendentes · 46" [ref=e43] [cursor=pointer]
+          - button "Bloqueios · 11" [pressed] [ref=e44] [cursor=pointer]
+          - button "Revisão · 28" [ref=e45] [cursor=pointer]
+          - button "Cobertura · 7" [ref=e46] [cursor=pointer]
+          - button "Zeradas · 15" [ref=e47] [cursor=pointer]
+        - generic [ref=e48]:
+          - generic [ref=e747]:
+            - generic [ref=e748]: Regra
+            - generic [ref=e749]: Quantidade
+            - generic [ref=e750]: Impacto
+            - generic [ref=e751]: Variação
+            - generic [ref=e752]: Ações
+          - generic [ref=e753]:
+            - generic [ref=e754]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #367"
+              - strong [ref=e755]: Organizador em branco
+              - text: Checar o fornecedor formal, regulamento e site oficial. Separar organizador de cronometragem e venda.
+            - generic [ref=e756]:
+              - strong [ref=e757]: "6.525"
+              - text: provas
+            - generic [ref=e758]:
+              - strong [ref=e759]: 3.653.851
+              - text: conclusões
+            - generic [ref=e760]:
+              - strong [ref=e761]: —
+              - text: sem referência
+            - generic [ref=e762]:
+              - button "Detalhes de Organizador em branco" [ref=e763] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Organizador em branco" [ref=e764] [cursor=pointer]: SQL
+          - generic [ref=e765]:
+            - generic [ref=e766]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #367"
+              - strong [ref=e767]: Organizador preenchido sem vínculo exato no BI
+              - text: Cadastrar o nome original na dimensão após confirmar a entidade. A sugestão ignora caixa, acentos e pontuação.
+            - generic [ref=e768]:
+              - strong [ref=e769]: "3.680"
+              - text: provas
+            - generic [ref=e770]:
+              - strong [ref=e771]: 1.206.915
+              - text: conclusões
+            - generic [ref=e772]:
+              - strong [ref=e773]: —
+              - text: sem referência
+            - generic [ref=e774]:
+              - button "Detalhes de Organizador preenchido sem vínculo exato no BI" [ref=e775] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Organizador preenchido sem vínculo exato no BI" [ref=e776] [cursor=pointer]: SQL
+          - generic [ref=e777]:
+            - generic [ref=e778]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #366"
+              - strong [ref=e779]: Localidade sem correspondência única na carga
+              - text: Usar a sugestão por cidade e UF como pista. Conferir grafia e dimensão BI.
+            - generic [ref=e780]:
+              - strong [ref=e781]: "420"
+              - text: provas
+            - generic [ref=e782]:
+              - strong [ref=e783]: "241.163"
+              - text: conclusões
+            - generic [ref=e784]:
+              - strong [ref=e785]: —
+              - text: sem referência
+            - generic [ref=e786]:
+              - button "Detalhes de Localidade sem correspondência única na carga" [expanded] [active] [ref=e787] [cursor=pointer]: Recolher
+              - button "Ver SQL de Localidade sem correspondência única na carga" [ref=e788] [cursor=pointer]: SQL
+            - generic [ref=e885]:
+              - generic [ref=e886]:
+                - searchbox "Buscar nos detalhes de Localidade sem correspondência única na carga" [ref=e887]
+                - button "Exportar lista completa em CSV" [ref=e888] [cursor=pointer]
+              - region "Detalhamento de Localidade sem correspondência única na carga" [ref=e889]:
+                - table [ref=e890]:
+                  - rowgroup [ref=e891]:
+                    - row [ref=e892]:
+                      - columnheader "id evento" [ref=e893]
+                      - columnheader "prova" [ref=e894]
+                      - columnheader "cidade" [ref=e895]
+                      - columnheader "uf" [ref=e896]
+                      - columnheader "conclusoes" [ref=e897]
+                  - rowgroup [ref=e898]:
+                    - row [ref=e899]:
+                      - cell [ref=e900]:
+                        - link "Abrir evento 1 em nova aba" [ref=e901] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=1&sessao=dados
+                          - text: "#1 ↗"
+                      - cell "Corrida de teste 1" [ref=e902]
+                      - cell "São Paulo" [ref=e903]
+                      - cell "SP" [ref=e904]
+                      - cell "5" [ref=e905]
+                    - row [ref=e906]:
+                      - cell [ref=e907]:
+                        - link "Abrir evento 2 em nova aba" [ref=e908] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=2&sessao=dados
+                          - text: "#2 ↗"
+                      - cell "Corrida de teste 2" [ref=e909]
+                      - cell "Brasília" [ref=e910]
+                      - cell "DF" [ref=e911]
+                      - cell "10" [ref=e912]
+                    - row [ref=e913]:
+                      - cell [ref=e914]:
+                        - link "Abrir evento 3 em nova aba" [ref=e915] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=3&sessao=dados
+                          - text: "#3 ↗"
+                      - cell "Corrida de teste 3" [ref=e916]
+                      - cell "São Paulo" [ref=e917]
+                      - cell "SP" [ref=e918]
+                      - cell "15" [ref=e919]
+                    - row [ref=e920]:
+                      - cell [ref=e921]:
+                        - link "Abrir evento 4 em nova aba" [ref=e922] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=4&sessao=dados
+                          - text: "#4 ↗"
+                      - cell "Corrida de teste 4" [ref=e923]
+                      - cell "Brasília" [ref=e924]
+                      - cell "DF" [ref=e925]
+                      - cell "20" [ref=e926]
+                    - row [ref=e927]:
+                      - cell [ref=e928]:
+                        - link "Abrir evento 5 em nova aba" [ref=e929] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=5&sessao=dados
+                          - text: "#5 ↗"
+                      - cell "Corrida de teste 5" [ref=e930]
+                      - cell "São Paulo" [ref=e931]
+                      - cell "SP" [ref=e932]
+                      - cell "25" [ref=e933]
+                    - row [ref=e934]:
+                      - cell [ref=e935]:
+                        - link "Abrir evento 6 em nova aba" [ref=e936] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=6&sessao=dados
+                          - text: "#6 ↗"
+                      - cell "Corrida de teste 6" [ref=e937]
+                      - cell "Brasília" [ref=e938]
+                      - cell "DF" [ref=e939]
+                      - cell "30" [ref=e940]
+                    - row [ref=e941]:
+                      - cell [ref=e942]:
+                        - link "Abrir evento 7 em nova aba" [ref=e943] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=7&sessao=dados
+                          - text: "#7 ↗"
+                      - cell "Corrida de teste 7" [ref=e944]
+                      - cell "São Paulo" [ref=e945]
+                      - cell "SP" [ref=e946]
+                      - cell "35" [ref=e947]
+                    - row [ref=e948]:
+                      - cell [ref=e949]:
+                        - link "Abrir evento 8 em nova aba" [ref=e950] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=8&sessao=dados
+                          - text: "#8 ↗"
+                      - cell "Corrida de teste 8" [ref=e951]
+                      - cell "Brasília" [ref=e952]
+                      - cell "DF" [ref=e953]
+                      - cell "40" [ref=e954]
+                    - row [ref=e955]:
+                      - cell [ref=e956]:
+                        - link "Abrir evento 9 em nova aba" [ref=e957] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=9&sessao=dados
+                          - text: "#9 ↗"
+                      - cell "Corrida de teste 9" [ref=e958]
+                      - cell "São Paulo" [ref=e959]
+                      - cell "SP" [ref=e960]
+                      - cell "45" [ref=e961]
+                    - row [ref=e962]:
+                      - cell [ref=e963]:
+                        - link "Abrir evento 10 em nova aba" [ref=e964] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=10&sessao=dados
+                          - text: "#10 ↗"
+                      - cell "Corrida de teste 10" [ref=e965]
+                      - cell "Brasília" [ref=e966]
+                      - cell "DF" [ref=e967]
+                      - cell "50" [ref=e968]
+                    - row [ref=e969]:
+                      - cell [ref=e970]:
+                        - link "Abrir evento 11 em nova aba" [ref=e971] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=11&sessao=dados
+                          - text: "#11 ↗"
+                      - cell "Corrida de teste 11" [ref=e972]
+                      - cell "São Paulo" [ref=e973]
+                      - cell "SP" [ref=e974]
+                      - cell "55" [ref=e975]
+                    - row [ref=e976]:
+                      - cell [ref=e977]:
+                        - link "Abrir evento 12 em nova aba" [ref=e978] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=12&sessao=dados
+                          - text: "#12 ↗"
+                      - cell "Corrida de teste 12" [ref=e979]
+                      - cell "Brasília" [ref=e980]
+                      - cell "DF" [ref=e981]
+                      - cell "60" [ref=e982]
+                    - row [ref=e983]:
+                      - cell [ref=e984]:
+                        - link "Abrir evento 13 em nova aba" [ref=e985] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=13&sessao=dados
+                          - text: "#13 ↗"
+                      - cell "Corrida de teste 13" [ref=e986]
+                      - cell "São Paulo" [ref=e987]
+                      - cell "SP" [ref=e988]
+                      - cell "65" [ref=e989]
+                    - row [ref=e990]:
+                      - cell [ref=e991]:
+                        - link "Abrir evento 14 em nova aba" [ref=e992] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=14&sessao=dados
+                          - text: "#14 ↗"
+                      - cell "Corrida de teste 14" [ref=e993]
+                      - cell "Brasília" [ref=e994]
+                      - cell "DF" [ref=e995]
+                      - cell "70" [ref=e996]
+                    - row [ref=e997]:
+                      - cell [ref=e998]:
+                        - link "Abrir evento 15 em nova aba" [ref=e999] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=15&sessao=dados
+                          - text: "#15 ↗"
+                      - cell "Corrida de teste 15" [ref=e1000]
+                      - cell "São Paulo" [ref=e1001]
+                      - cell "SP" [ref=e1002]
+                      - cell "75" [ref=e1003]
+                    - row [ref=e1004]:
+                      - cell [ref=e1005]:
+                        - link "Abrir evento 16 em nova aba" [ref=e1006] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=16&sessao=dados
+                          - text: "#16 ↗"
+                      - cell "Corrida de teste 16" [ref=e1007]
+                      - cell "Brasília" [ref=e1008]
+                      - cell "DF" [ref=e1009]
+                      - cell "80" [ref=e1010]
+                    - row [ref=e1011]:
+                      - cell [ref=e1012]:
+                        - link "Abrir evento 17 em nova aba" [ref=e1013] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=17&sessao=dados
+                          - text: "#17 ↗"
+                      - cell "Corrida de teste 17" [ref=e1014]
+                      - cell "São Paulo" [ref=e1015]
+                      - cell "SP" [ref=e1016]
+                      - cell "85" [ref=e1017]
+                    - row [ref=e1018]:
+                      - cell [ref=e1019]:
+                        - link "Abrir evento 18 em nova aba" [ref=e1020] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=18&sessao=dados
+                          - text: "#18 ↗"
+                      - cell "Corrida de teste 18" [ref=e1021]
+                      - cell "Brasília" [ref=e1022]
+                      - cell "DF" [ref=e1023]
+                      - cell "90" [ref=e1024]
+                    - row [ref=e1025]:
+                      - cell [ref=e1026]:
+                        - link "Abrir evento 19 em nova aba" [ref=e1027] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=19&sessao=dados
+                          - text: "#19 ↗"
+                      - cell "Corrida de teste 19" [ref=e1028]
+                      - cell "São Paulo" [ref=e1029]
+                      - cell "SP" [ref=e1030]
+                      - cell "95" [ref=e1031]
+                    - row [ref=e1032]:
+                      - cell [ref=e1033]:
+                        - link "Abrir evento 20 em nova aba" [ref=e1034] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=20&sessao=dados
+                          - text: "#20 ↗"
+                      - cell "Corrida de teste 20" [ref=e1035]
+                      - cell "Brasília" [ref=e1036]
+                      - cell "DF" [ref=e1037]
+                      - cell "100" [ref=e1038]
+                    - row [ref=e1039]:
+                      - cell [ref=e1040]:
+                        - link "Abrir evento 21 em nova aba" [ref=e1041] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=21&sessao=dados
+                          - text: "#21 ↗"
+                      - cell "Corrida de teste 21" [ref=e1042]
+                      - cell "São Paulo" [ref=e1043]
+                      - cell "SP" [ref=e1044]
+                      - cell "105" [ref=e1045]
+                    - row [ref=e1046]:
+                      - cell [ref=e1047]:
+                        - link "Abrir evento 22 em nova aba" [ref=e1048] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=22&sessao=dados
+                          - text: "#22 ↗"
+                      - cell "Corrida de teste 22" [ref=e1049]
+                      - cell "Brasília" [ref=e1050]
+                      - cell "DF" [ref=e1051]
+                      - cell "110" [ref=e1052]
+                    - row [ref=e1053]:
+                      - cell [ref=e1054]:
+                        - link "Abrir evento 23 em nova aba" [ref=e1055] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=23&sessao=dados
+                          - text: "#23 ↗"
+                      - cell "Corrida de teste 23" [ref=e1056]
+                      - cell "São Paulo" [ref=e1057]
+                      - cell "SP" [ref=e1058]
+                      - cell "115" [ref=e1059]
+                    - row [ref=e1060]:
+                      - cell [ref=e1061]:
+                        - link "Abrir evento 24 em nova aba" [ref=e1062] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=24&sessao=dados
+                          - text: "#24 ↗"
+                      - cell "Corrida de teste 24" [ref=e1063]
+                      - cell "Brasília" [ref=e1064]
+                      - cell "DF" [ref=e1065]
+                      - cell "120" [ref=e1066]
+                    - row [ref=e1067]:
+                      - cell [ref=e1068]:
+                        - link "Abrir evento 25 em nova aba" [ref=e1069] [cursor=pointer]:
+                          - /url: /eventos/?id_evento=25&sessao=dados
+                          - text: "#25 ↗"
+                      - cell "Corrida de teste 25" [ref=e1070]
+                      - cell "São Paulo" [ref=e1071]
+                      - cell "SP" [ref=e1072]
+                      - cell "125" [ref=e1073]
+              - generic [ref=e1074]:
+                - generic [ref=e1075]: 1–25 de 420 linhas
+                - button "Anterior" [disabled] [ref=e1076]
+                - button "Próxima" [ref=e1077] [cursor=pointer]
+          - generic [ref=e789]:
+            - generic [ref=e790]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #369"
+              - strong [ref=e791]: Possível perda do último ano da faixa
+              - text: Uma faixa de 40 a 44 inclusive precisa de [40,45). Conferir rótulos e regulamento.
+            - generic [ref=e792]:
+              - strong [ref=e793]: "187.288"
+              - text: resultados
+            - generic [ref=e794]:
+              - strong [ref=e795]: "187.288"
+              - text: conclusões
+            - generic [ref=e796]:
+              - strong [ref=e797]: —
+              - text: sem referência
+            - generic [ref=e798]:
+              - button "Detalhes de Possível perda do último ano da faixa" [ref=e799] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Possível perda do último ano da faixa" [ref=e800] [cursor=pointer]: SQL
+          - generic [ref=e801]:
+            - generic [ref=e802]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #371"
+              - strong [ref=e803]: 42–42,2 km de rua sem percurso correspondente
+              - text: Confirmar rua individual, modalidade e homologação. Pode ser revezamento, trail ou erro de distância.
+            - generic [ref=e804]:
+              - strong [ref=e805]: "19"
+              - text: provas
+            - generic [ref=e806]:
+              - strong [ref=e807]: "16.489"
+              - text: conclusões
+            - generic [ref=e808]:
+              - strong [ref=e809]: —
+              - text: sem referência
+            - generic [ref=e810]:
+              - button "Detalhes de 42–42,2 km de rua sem percurso correspondente" [ref=e811] [cursor=pointer]: Detalhes
+              - button "Ver SQL de 42–42,2 km de rua sem percurso correspondente" [ref=e812] [cursor=pointer]: SQL
+          - generic [ref=e813]:
+            - generic [ref=e814]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #366"
+              - strong [ref=e815]: Sem cidade no Brasil
+              - text: Consultar o regulamento ou o endereço de largada. Confirmar município e UF.
+            - generic [ref=e816]:
+              - strong [ref=e817]: "74"
+              - text: provas
+            - generic [ref=e818]:
+              - strong [ref=e819]: "11.113"
+              - text: conclusões
+            - generic [ref=e820]:
+              - strong [ref=e821]: —
+              - text: sem referência
+            - generic [ref=e822]:
+              - button "Detalhes de Sem cidade no Brasil" [ref=e823] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem cidade no Brasil" [ref=e824] [cursor=pointer]: SQL
+          - generic [ref=e825]:
+            - generic [ref=e826]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #367"
+              - strong [ref=e827]: Texto genérico no organizador
+              - text: Buscar o responsável real pelo evento e a fonte.
+            - generic [ref=e828]:
+              - strong [ref=e829]: "33"
+              - text: provas
+            - generic [ref=e830]:
+              - strong [ref=e831]: "6.909"
+              - text: conclusões
+            - generic [ref=e832]:
+              - strong [ref=e833]: —
+              - text: sem referência
+            - generic [ref=e834]:
+              - button "Detalhes de Texto genérico no organizador" [ref=e835] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Texto genérico no organizador" [ref=e836] [cursor=pointer]: SQL
+          - generic [ref=e837]:
+            - generic [ref=e838]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #366"
+              - strong [ref=e839]: UF ausente ou inválida
+              - text: Conferir UF com endereço e município.
+            - generic [ref=e840]:
+              - strong [ref=e841]: "83"
+              - text: provas
+            - generic [ref=e842]:
+              - strong [ref=e843]: "4.698"
+              - text: conclusões
+            - generic [ref=e844]:
+              - strong [ref=e845]: —
+              - text: sem referência
+            - generic [ref=e846]:
+              - button "Detalhes de UF ausente ou inválida" [ref=e847] [cursor=pointer]: Detalhes
+              - button "Ver SQL de UF ausente ou inválida" [ref=e848] [cursor=pointer]: SQL
+          - generic [ref=e849]:
+            - generic [ref=e850]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #369"
+              - strong [ref=e851]: Faixa vazia ou incompatível com 0–120 anos
+              - text: Revisar importação e limites. Uma categoria aberta pode ser legítima.
+            - generic [ref=e852]:
+              - strong [ref=e853]: "254"
+              - text: resultados
+            - generic [ref=e854]:
+              - strong [ref=e855]: "254"
+              - text: conclusões
+            - generic [ref=e856]:
+              - strong [ref=e857]: —
+              - text: sem referência
+            - generic [ref=e858]:
+              - button "Detalhes de Faixa vazia ou incompatível com 0–120 anos" [ref=e859] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Faixa vazia ou incompatível com 0–120 anos" [ref=e860] [cursor=pointer]: SQL
+          - generic [ref=e861]:
+            - generic [ref=e862]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #368"
+              - strong [ref=e863]: Tempo líquido zerado
+              - text: Conferir o arquivo da cronometragem e a coluna importada.
+            - generic [ref=e864]:
+              - strong [ref=e865]: "86"
+              - text: resultados
+            - generic [ref=e866]:
+              - strong [ref=e867]: "86"
+              - text: conclusões
+            - generic [ref=e868]:
+              - strong [ref=e869]: —
+              - text: sem referência
+            - generic [ref=e870]:
+              - button "Detalhes de Tempo líquido zerado" [ref=e871] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Tempo líquido zerado" [ref=e872] [cursor=pointer]: SQL
+          - generic [ref=e873]:
+            - generic [ref=e874]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #365"
+              - strong [ref=e875]: Cód. de país fora do padrão
+              - text: Conferir código ISO e país real. Não presumir Brasil.
+            - generic [ref=e876]:
+              - strong [ref=e877]: "1"
+              - text: prova
+            - generic [ref=e878]:
+              - strong [ref=e879]: —
+              - text: conclusões
+            - generic [ref=e880]:
+              - strong [ref=e881]: —
+              - text: sem referência
+            - generic [ref=e882]:
+              - button "Detalhes de Cód. de país fora do padrão" [ref=e883] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Cód. de país fora do padrão" [ref=e884] [cursor=pointer]: SQL
+      - article [ref=e607]:
+        - generic [ref=e608]:
+          - strong [ref=e609]: Texto
+          - generic [ref=e610]: Célula 468 · revisão 1
+          - generic [ref=e611]:
+            - button "Salvar" [ref=e612]
+            - button "Visualizar" [ref=e613]
+            - button "Revisões" [ref=e614]
+            - button "↑" [ref=e615]
+            - button "↓" [ref=e616]
+            - button "Arquivar" [ref=e617]
+        - generic [ref=e618]:
+          - textbox [ref=e619]
+          - generic [ref=e622]:
+            - generic [ref=e623]:
+              - generic [ref=e624]: "1"
+              - text: "## Manutenção da base de 2026"
+            - generic [ref=e625]: "2"
+            - generic [ref=e627]:
+              - generic [ref=e628]: "3"
+              - text: "**Rodar verificação** lê os cadastros atuais, executa as consultas em sequência e congela os diagnósticos. Use **Detalhes** para filtrar, exportar a lista e abrir a prova pelo ID. O comparativo usa a rodada anterior da mesma revisão. Se precisar alterar um critério, confira a revisão vigente e salve a alteração no notebook."
+            - generic [ref=e629]: "4"
+            - generic [ref=e631]:
+              - generic [ref=e632]: "5"
+              - text: "- **Bloqueio** exige zero antes de validar a aprovação e a abertura anual. Resolva na origem e rode novamente. Se for falso positivo, ajuste o critério com o DBA, registre a justificativa e rode a versão corrigida."
+            - generic [ref=e633]:
+              - generic [ref=e634]: "6"
+              - text: "- **Revisão** exige conferência do caso. Pode ser uma regra da prova, como coorganização ou faixa aberta."
+            - generic [ref=e635]:
+              - generic [ref=e636]: "7"
+              - text: "- **Cobertura** mede ausência de evidência. Procure o regulamento, a classificação e o organizador. Registre as limitações e o denominador de cada análise. Não invente dados para zerar a lista."
+            - generic [ref=e637]: "8"
+            - generic [ref=e639]:
+              - generic [ref=e640]: "9"
+              - text: "### De onde vêm os números"
+            - generic [ref=e641]:
+              - generic [ref=e642]: "10"
+              - text: Usamos o calendário pela data final de 01/01/2026 até hoje em Brasília, limitado a 31/12/2026. A primeira consulta verifica país e datas antes do filtro Brasil. As demais usam BR, inclusive inativos e cancelados. Conclusões exigem status 0, homologação e marca de concluinte. Para regras por prova, impacto é o volume inteiro das provas listadas. Para resultados, são as linhas afetadas que integram o panorama. O traço indica que o impacto não foi calculado. As listas se sobrepõem.
+            - generic [ref=e643]: "11"
+            - generic [ref=e645]:
+              - generic [ref=e646]: "12"
+              - text: "### Como corrigir"
+            - generic [ref=e647]:
+              - generic [ref=e648]: "13"
+              - text: 1. Comece por eventos com mais conclusões e grafias recorrentes. Confira a sugestão por UF ou nome normalizado com a fonte oficial. Uma IA pode localizar evidências públicas e agrupar variantes. Confirme a fonte antes de editar. Não forneça dados individuais a serviços externos.
+            - generic [ref=e649]:
+              - generic [ref=e650]: "14"
+              - text: "2. Na idade, a referência é 31/12. O intervalo de 40 a 44 anos inclusive é representado por `[40,45)`. A categoria GERAL F SOCIO, sozinha, não comprova idade. Uma data de nascimento plausível pode permitir a classificação geracional."
+            - generic [ref=e651]:
+              - generic [ref=e652]: "15"
+              - text: 3. Registre abaixo a fonte, ação e validação. Volte a conferir a base e gere uma nova carga versionada após o tratamento. A correção no cadastro não altera os resultados já congelados. Ao fechar o ano, confira os dois períodos na [conferência anual](/estudo/anual/carga.cfm) e registre a aprovação na [central](/estudos/lancamento/).
+        - generic [ref=e656]:
+          - heading "Manutenção da base de 2026" [level=2] [ref=e657]
+          - paragraph [ref=e658]:
+            - strong [ref=e659]: Rodar verificação
+            - text: lê os cadastros atuais, executa as consultas em sequência e congela os diagnósticos. Use
+            - strong [ref=e660]: Detalhes
+            - text: para filtrar, exportar a lista e abrir a prova pelo ID. O comparativo usa a rodada anterior da mesma revisão. Se precisar alterar um critério, confira a revisão vigente e salve a alteração no notebook.
+          - list [ref=e661]:
+            - listitem [ref=e662]:
+              - strong [ref=e663]: Bloqueio
+              - text: exige zero antes de validar a aprovação e a abertura anual. Resolva na origem e rode novamente. Se for falso positivo, ajuste o critério com o DBA, registre a justificativa e rode a versão corrigida.
+            - listitem [ref=e664]:
+              - strong [ref=e665]: Revisão
+              - text: exige conferência do caso. Pode ser uma regra da prova, como coorganização ou faixa aberta.
+            - listitem [ref=e666]:
+              - strong [ref=e667]: Cobertura
+              - text: mede ausência de evidência. Procure o regulamento, a classificação e o organizador. Registre as limitações e o denominador de cada análise. Não invente dados para zerar a lista.
+          - heading "De onde vêm os números" [level=3] [ref=e668]
+          - paragraph [ref=e669]: Usamos o calendário pela data final de 01/01/2026 até hoje em Brasília, limitado a 31/12/2026. A primeira consulta verifica país e datas antes do filtro Brasil. As demais usam BR, inclusive inativos e cancelados. Conclusões exigem status 0, homologação e marca de concluinte. Para regras por prova, impacto é o volume inteiro das provas listadas. Para resultados, são as linhas afetadas que integram o panorama. O traço indica que o impacto não foi calculado. As listas se sobrepõem.
+          - heading "Como corrigir" [level=3] [ref=e670]
+          - list [ref=e671]:
+            - listitem [ref=e672]: Comece por eventos com mais conclusões e grafias recorrentes. Confira a sugestão por UF ou nome normalizado com a fonte oficial. Uma IA pode localizar evidências públicas e agrupar variantes. Confirme a fonte antes de editar. Não forneça dados individuais a serviços externos.
+            - listitem [ref=e673]:
+              - text: Na idade, a referência é 31/12. O intervalo de 40 a 44 anos inclusive é representado por
+              - code [ref=e674]: "[40,45)"
+              - text: . A categoria GERAL F SOCIO, sozinha, não comprova idade. Uma data de nascimento plausível pode permitir a classificação geracional.
+            - listitem [ref=e675]:
+              - text: Registre abaixo a fonte, ação e validação. Volte a conferir a base e gere uma nova carga versionada após o tratamento. A correção no cadastro não altera os resultados já congelados. Ao fechar o ano, confira os dois períodos na
+              - link "conferência anual" [ref=e676] [cursor=pointer]:
+                - /url: /estudo/anual/carga.cfm
+              - text: e registre a aprovação na
+              - link "central" [ref=e677] [cursor=pointer]:
+                - /url: /estudos/lancamento/
+              - text: .
+      - group [ref=e678]:
+        - generic "01 · País, datas e calendário · SQL 469" [ref=e679] [cursor=pointer]
+      - group [ref=e680]:
+        - generic "02 · Cidade, UF e chaves da carga · SQL 470" [ref=e681] [cursor=pointer]
+      - group [ref=e682]:
+        - generic "03 · Organizadores e nomes de referência · SQL 471" [ref=e683] [cursor=pointer]
+      - group [ref=e684]:
+        - generic "04 · Concluintes, status e tempos · SQL 472" [ref=e685] [cursor=pointer]
+      - group [ref=e686]:
+        - generic "05 · Faixa da categoria e idade em 31/12 · SQL 473" [ref=e687] [cursor=pointer]
+      - group [ref=e688]:
+        - generic "06 · Fila de categorias para o DBA · SQL 474" [ref=e689] [cursor=pointer]
+      - group [ref=e690]:
+        - generic "07 · Percursos, distâncias e maratonas · SQL 475" [ref=e691] [cursor=pointer]
+      - group [ref=e692]:
+        - generic "08 · Coleta, vínculos e duplicidades · SQL 476" [ref=e693] [cursor=pointer]
+      - group [ref=e694]:
+        - generic "09 · Integridade e repetição de resultados · SQL 477" [ref=e695] [cursor=pointer]
+      - article [ref=e696]:
+        - generic [ref=e697]:
+          - strong [ref=e698]: Texto
+          - generic [ref=e699]: Célula 478 · revisão 1
+          - generic [ref=e700]:
+            - button "Salvar" [ref=e701]
+            - button "Visualizar" [ref=e702]
+            - button "Revisões" [ref=e703]
+            - button "↑" [ref=e704]
+            - button "↓" [ref=e705]
+            - button "Arquivar" [ref=e706]
+        - generic [ref=e707]:
+          - textbox [ref=e708]
+          - generic [ref=e711]:
+            - generic [ref=e712]:
+              - generic [ref=e713]: "1"
+              - text: "## Registro de decisões e fontes"
+            - generic [ref=e714]: "2"
+            - generic [ref=e716]:
+              - generic [ref=e717]: "3"
+              - text: Edite esta célula a cada lote revisado. As versões anteriores ficam nas revisões do notebook. Não inclua nomes, contatos ou datas de nascimento de atletas.
+            - generic [ref=e718]: "4"
+            - generic [ref=e720]:
+              - generic [ref=e721]: "5"
+              - text: "| Data e responsável | Regra e IDs das provas | Fonte e evidência | Decisão e ação na origem | Execução de conferência |"
+            - generic [ref=e722]:
+              - generic [ref=e723]: "6"
+              - text: "|---|---|---|---|---|"
+            - generic [ref=e724]:
+              - generic [ref=e725]: "7"
+              - text: "| | | | | |"
+        - generic [ref=e729]:
+          - heading "Registro de decisões e fontes" [level=2] [ref=e730]
+          - paragraph [ref=e731]: Edite esta célula a cada lote revisado. As versões anteriores ficam nas revisões do notebook. Não inclua nomes, contatos ou datas de nascimento de atletas.
+          - table [ref=e732]:
+            - rowgroup [ref=e733]:
+              - row [ref=e734]:
+                - columnheader "Data e responsável" [ref=e735]
+                - columnheader "Regra e IDs das provas" [ref=e736]
+                - columnheader "Fonte e evidência" [ref=e737]
+                - columnheader "Decisão e ação na origem" [ref=e738]
+                - columnheader "Execução de conferência" [ref=e739]
+            - rowgroup [ref=e740]:
+              - row [ref=e741]:
+                - cell [ref=e742]
+                - cell [ref=e743]
+                - cell [ref=e744]
+                - cell [ref=e745]
+                - cell [ref=e746]

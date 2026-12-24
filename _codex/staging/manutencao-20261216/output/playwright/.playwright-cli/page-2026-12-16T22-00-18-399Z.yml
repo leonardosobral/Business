@@ -1,0 +1,992 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: ADMINISTRAÇÃO · PESQUISA E DADOS
+        - heading "Estudo" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Edição anual de 2026 em preparação. Consultas, conferência e resultados congelados no mesmo caderno.
+      - generic [ref=e9]:
+        - button "Renomear caderno" [ref=e10]
+        - button "Novo caderno" [ref=e11]
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - text: Caderno
+        - combobox "Caderno" [ref=e14]:
+          - option "Brasil que Corre Provas — Estudo e publicação" [selected]
+      - generic [ref=e15]:
+        - text: Seção
+        - combobox "Seção" [ref=e16]:
+          - option "2026 — Manutenção da base · antes de publicar" [selected]
+      - button "Nova seção" [ref=e17]
+    - status [ref=e18]: Células carregadas. Nenhuma query foi executada ao abrir.
+    - tablist "Visualização do caderno" [ref=e19]:
+      - tab "Caderno" [selected] [ref=e20]
+      - tab "Execuções e congelados" [ref=e21]
+      - tab "Edições de 2026" [ref=e22]
+      - tab "Como usar" [ref=e23]
+  - tabpanel "Caderno" [ref=e24]:
+    - generic [ref=e25]:
+      - heading "2026 — Manutenção da base · antes de publicar" [level=2] [ref=e26]
+      - generic [ref=e27]:
+        - button "Células arquivadas" [ref=e28]
+        - button "Renomear" [ref=e29]
+        - button "+ SQL" [ref=e30]
+        - button "+ Texto" [ref=e31]
+        - button "+ HTML" [ref=e32]
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]: CONTROLE DE QUALIDADE · 2026
+            - heading "Há bloqueios para publicação" [level=3] [ref=e38]
+            - paragraph [ref=e39]: 9 de 9 consultas atuais congeladas. A aprovação editorial é separada.
+          - button "Rodar verificação" [ref=e40] [cursor=pointer]
+        - paragraph [ref=e41]: A verificação consulta a base e congela os resultados no histórico. Os mesmos registros podem aparecer em várias regras. O impacto conta conclusões.
+        - status
+        - generic [ref=e42]:
+          - button "Pendentes · 46" [pressed] [ref=e43] [cursor=pointer]
+          - button "Bloqueios · 11" [ref=e44] [cursor=pointer]
+          - button "Revisão · 28" [ref=e45] [cursor=pointer]
+          - button "Cobertura · 7" [ref=e46] [cursor=pointer]
+          - button "Zeradas · 15" [ref=e47] [cursor=pointer]
+        - generic [ref=e48]:
+          - generic [ref=e49]:
+            - generic [ref=e50]: Regra
+            - generic [ref=e51]: Quantidade
+            - generic [ref=e52]: Impacto
+            - generic [ref=e53]: Variação
+            - generic [ref=e54]: Ações
+          - generic [ref=e55]:
+            - generic [ref=e56]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #367"
+              - strong [ref=e57]: Organizador em branco
+              - text: Checar o fornecedor formal, regulamento e site oficial. Separar organizador de cronometragem e venda.
+            - generic [ref=e58]:
+              - strong [ref=e59]: "6.525"
+              - text: provas
+            - generic [ref=e60]:
+              - strong [ref=e61]: 3.653.851
+              - text: conclusões
+            - generic [ref=e62]:
+              - strong [ref=e63]: —
+              - text: sem referência
+            - generic [ref=e64]:
+              - button "Detalhes de Organizador em branco" [ref=e65] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Organizador em branco" [ref=e66] [cursor=pointer]: SQL
+          - generic [ref=e67]:
+            - generic [ref=e68]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #367"
+              - strong [ref=e69]: Organizador preenchido sem vínculo exato no BI
+              - text: Cadastrar o nome original na dimensão após confirmar a entidade. A sugestão ignora caixa, acentos e pontuação.
+            - generic [ref=e70]:
+              - strong [ref=e71]: "3.680"
+              - text: provas
+            - generic [ref=e72]:
+              - strong [ref=e73]: 1.206.915
+              - text: conclusões
+            - generic [ref=e74]:
+              - strong [ref=e75]: —
+              - text: sem referência
+            - generic [ref=e76]:
+              - button "Detalhes de Organizador preenchido sem vínculo exato no BI" [ref=e77] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Organizador preenchido sem vínculo exato no BI" [ref=e78] [cursor=pointer]: SQL
+          - generic [ref=e79]:
+            - generic [ref=e80]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #366"
+              - strong [ref=e81]: Localidade sem correspondência única na carga
+              - text: Usar a sugestão por cidade e UF como pista. Conferir grafia e dimensão BI.
+            - generic [ref=e82]:
+              - strong [ref=e83]: "420"
+              - text: provas
+            - generic [ref=e84]:
+              - strong [ref=e85]: "241.163"
+              - text: conclusões
+            - generic [ref=e86]:
+              - strong [ref=e87]: —
+              - text: sem referência
+            - generic [ref=e88]:
+              - button "Detalhes de Localidade sem correspondência única na carga" [ref=e89] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Localidade sem correspondência única na carga" [ref=e90] [cursor=pointer]: SQL
+          - generic [ref=e91]:
+            - generic [ref=e92]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #369"
+              - strong [ref=e93]: Possível perda do último ano da faixa
+              - text: Uma faixa de 40 a 44 inclusive precisa de [40,45). Conferir rótulos e regulamento.
+            - generic [ref=e94]:
+              - strong [ref=e95]: "187.288"
+              - text: resultados
+            - generic [ref=e96]:
+              - strong [ref=e97]: "187.288"
+              - text: conclusões
+            - generic [ref=e98]:
+              - strong [ref=e99]: —
+              - text: sem referência
+            - generic [ref=e100]:
+              - button "Detalhes de Possível perda do último ano da faixa" [ref=e101] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Possível perda do último ano da faixa" [ref=e102] [cursor=pointer]: SQL
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #371"
+              - strong [ref=e105]: 42–42,2 km de rua sem percurso correspondente
+              - text: Confirmar rua individual, modalidade e homologação. Pode ser revezamento, trail ou erro de distância.
+            - generic [ref=e106]:
+              - strong [ref=e107]: "19"
+              - text: provas
+            - generic [ref=e108]:
+              - strong [ref=e109]: "16.489"
+              - text: conclusões
+            - generic [ref=e110]:
+              - strong [ref=e111]: —
+              - text: sem referência
+            - generic [ref=e112]:
+              - button "Detalhes de 42–42,2 km de rua sem percurso correspondente" [ref=e113] [cursor=pointer]: Detalhes
+              - button "Ver SQL de 42–42,2 km de rua sem percurso correspondente" [ref=e114] [cursor=pointer]: SQL
+          - generic [ref=e115]:
+            - generic [ref=e116]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #366"
+              - strong [ref=e117]: Sem cidade no Brasil
+              - text: Consultar o regulamento ou o endereço de largada. Confirmar município e UF.
+            - generic [ref=e118]:
+              - strong [ref=e119]: "74"
+              - text: provas
+            - generic [ref=e120]:
+              - strong [ref=e121]: "11.113"
+              - text: conclusões
+            - generic [ref=e122]:
+              - strong [ref=e123]: —
+              - text: sem referência
+            - generic [ref=e124]:
+              - button "Detalhes de Sem cidade no Brasil" [ref=e125] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem cidade no Brasil" [ref=e126] [cursor=pointer]: SQL
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #367"
+              - strong [ref=e129]: Texto genérico no organizador
+              - text: Buscar o responsável real pelo evento e a fonte.
+            - generic [ref=e130]:
+              - strong [ref=e131]: "33"
+              - text: provas
+            - generic [ref=e132]:
+              - strong [ref=e133]: "6.909"
+              - text: conclusões
+            - generic [ref=e134]:
+              - strong [ref=e135]: —
+              - text: sem referência
+            - generic [ref=e136]:
+              - button "Detalhes de Texto genérico no organizador" [ref=e137] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Texto genérico no organizador" [ref=e138] [cursor=pointer]: SQL
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #366"
+              - strong [ref=e141]: UF ausente ou inválida
+              - text: Conferir UF com endereço e município.
+            - generic [ref=e142]:
+              - strong [ref=e143]: "83"
+              - text: provas
+            - generic [ref=e144]:
+              - strong [ref=e145]: "4.698"
+              - text: conclusões
+            - generic [ref=e146]:
+              - strong [ref=e147]: —
+              - text: sem referência
+            - generic [ref=e148]:
+              - button "Detalhes de UF ausente ou inválida" [ref=e149] [cursor=pointer]: Detalhes
+              - button "Ver SQL de UF ausente ou inválida" [ref=e150] [cursor=pointer]: SQL
+          - generic [ref=e151]:
+            - generic [ref=e152]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #369"
+              - strong [ref=e153]: Faixa vazia ou incompatível com 0–120 anos
+              - text: Revisar importação e limites. Uma categoria aberta pode ser legítima.
+            - generic [ref=e154]:
+              - strong [ref=e155]: "254"
+              - text: resultados
+            - generic [ref=e156]:
+              - strong [ref=e157]: "254"
+              - text: conclusões
+            - generic [ref=e158]:
+              - strong [ref=e159]: —
+              - text: sem referência
+            - generic [ref=e160]:
+              - button "Detalhes de Faixa vazia ou incompatível com 0–120 anos" [ref=e161] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Faixa vazia ou incompatível com 0–120 anos" [ref=e162] [cursor=pointer]: SQL
+          - generic [ref=e163]:
+            - generic [ref=e164]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #368"
+              - strong [ref=e165]: Tempo líquido zerado
+              - text: Conferir o arquivo da cronometragem e a coluna importada.
+            - generic [ref=e166]:
+              - strong [ref=e167]: "86"
+              - text: resultados
+            - generic [ref=e168]:
+              - strong [ref=e169]: "86"
+              - text: conclusões
+            - generic [ref=e170]:
+              - strong [ref=e171]: —
+              - text: sem referência
+            - generic [ref=e172]:
+              - button "Detalhes de Tempo líquido zerado" [ref=e173] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Tempo líquido zerado" [ref=e174] [cursor=pointer]: SQL
+          - generic [ref=e175]:
+            - generic [ref=e176]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #365"
+              - strong [ref=e177]: Cód. de país fora do padrão
+              - text: Conferir código ISO e país real. Não presumir Brasil.
+            - generic [ref=e178]:
+              - strong [ref=e179]: "1"
+              - text: prova
+            - generic [ref=e180]:
+              - strong [ref=e181]: —
+              - text: conclusões
+            - generic [ref=e182]:
+              - strong [ref=e183]: —
+              - text: sem referência
+            - generic [ref=e184]:
+              - button "Detalhes de Cód. de país fora do padrão" [ref=e185] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Cód. de país fora do padrão" [ref=e186] [cursor=pointer]: SQL
+          - generic [ref=e187]:
+            - generic [ref=e188]:
+              - text: "REVISÃO · Até 16/12/2026 · #371"
+              - strong [ref=e189]: Resultados em prova sem percurso cadastrado
+              - text: Comparar o cadastro com o regulamento e a classificação.
+            - generic [ref=e190]:
+              - strong [ref=e191]: "4.206"
+              - text: provas
+            - generic [ref=e192]:
+              - strong [ref=e193]: 2.966.297
+              - text: conclusões
+            - generic [ref=e194]:
+              - strong [ref=e195]: —
+              - text: sem referência
+            - generic [ref=e196]:
+              - button "Detalhes de Resultados em prova sem percurso cadastrado" [ref=e197] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Resultados em prova sem percurso cadastrado" [ref=e198] [cursor=pointer]: SQL
+          - generic [ref=e199]:
+            - generic [ref=e200]:
+              - text: "REVISÃO · Até 16/12/2026 · #372"
+              - strong [ref=e201]: Último processamento com erro
+              - text: Revisar o último processamento e a completude antes de importar novamente.
+            - generic [ref=e202]:
+              - strong [ref=e203]: "2.830"
+              - text: provas
+            - generic [ref=e204]:
+              - strong [ref=e205]: 2.518.774
+              - text: conclusões
+            - generic [ref=e206]:
+              - strong [ref=e207]: —
+              - text: sem referência
+            - generic [ref=e208]:
+              - button "Detalhes de Último processamento com erro" [ref=e209] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Último processamento com erro" [ref=e210] [cursor=pointer]: SQL
+          - generic [ref=e211]:
+            - generic [ref=e212]:
+              - text: "REVISÃO · Até 16/12/2026 · #371"
+              - strong [ref=e213]: Ritmo extremo em 1 a 42,2 km de rua
+              - text: Abaixo de 2 ou acima de 30 min/km. Investigar a prova, sem excluir automaticamente.
+            - generic [ref=e214]:
+              - strong [ref=e215]: "678"
+              - text: provas
+            - generic [ref=e216]:
+              - strong [ref=e217]: 1.182.029
+              - text: conclusões
+            - generic [ref=e218]:
+              - strong [ref=e219]: —
+              - text: sem referência
+            - generic [ref=e220]:
+              - button "Detalhes de Ritmo extremo em 1 a 42,2 km de rua" [ref=e221] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Ritmo extremo em 1 a 42,2 km de rua" [ref=e222] [cursor=pointer]: SQL
+          - generic [ref=e223]:
+            - generic [ref=e224]:
+              - text: "REVISÃO · Até 16/12/2026 · #369"
+              - strong [ref=e225]: Sem faixa nem nascimento utilizável, sem rótulo simples
+              - text: Buscar a classificação por categoria com a cronometragem. Se não houver, documentar a limitação.
+            - generic [ref=e226]:
+              - strong [ref=e227]: "568.016"
+              - text: resultados
+            - generic [ref=e228]:
+              - strong [ref=e229]: "568.016"
+              - text: conclusões
+            - generic [ref=e230]:
+              - strong [ref=e231]: —
+              - text: sem referência
+            - generic [ref=e232]:
+              - button "Detalhes de Sem faixa nem nascimento utilizável, sem rótulo simples" [ref=e233] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem faixa nem nascimento utilizável, sem rótulo simples" [ref=e234] [cursor=pointer]: SQL
+          - generic [ref=e235]:
+            - generic [ref=e236]:
+              - text: "REVISÃO · Até 16/12/2026 · #368"
+              - strong [ref=e237]: Tempo líquido maior que o bruto
+              - text: Checar troca de colunas e arredondamento.
+            - generic [ref=e238]:
+              - strong [ref=e239]: "298.345"
+              - text: resultados
+            - generic [ref=e240]:
+              - strong [ref=e241]: "298.345"
+              - text: conclusões
+            - generic [ref=e242]:
+              - strong [ref=e243]: —
+              - text: sem referência
+            - generic [ref=e244]:
+              - button "Detalhes de Tempo líquido maior que o bruto" [ref=e245] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Tempo líquido maior que o bruto" [ref=e246] [cursor=pointer]: SQL
+          - generic [ref=e247]:
+            - generic [ref=e248]:
+              - text: "REVISÃO · Até 16/12/2026 · #370"
+              - strong [ref=e249]: Categorias com faixa a revisar, agrupadas pelo texto
+              - text: Revisar faixa atual e proposta inclusiva por categoria. Conferir os regulamentos antes de qualquer ajuste.
+            - generic [ref=e250]:
+              - strong [ref=e251]: "189.305"
+              - text: resultados
+            - generic [ref=e252]:
+              - strong [ref=e253]: "189.305"
+              - text: conclusões
+            - generic [ref=e254]:
+              - strong [ref=e255]: —
+              - text: sem referência
+            - generic [ref=e256]:
+              - button "Detalhes de Categorias com faixa a revisar, agrupadas pelo texto" [ref=e257] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Categorias com faixa a revisar, agrupadas pelo texto" [ref=e258] [cursor=pointer]: SQL
+          - generic [ref=e259]:
+            - generic [ref=e260]:
+              - text: "REVISÃO · Até 16/12/2026 · #372"
+              - strong [ref=e261]: Link de resultado compartilhado
+              - text: Comparar o destino e as distâncias. Um cronometrista pode usar o mesmo link para mais de uma prova.
+            - generic [ref=e262]:
+              - strong [ref=e263]: "192"
+              - text: provas
+            - generic [ref=e264]:
+              - strong [ref=e265]: "135.327"
+              - text: conclusões
+            - generic [ref=e266]:
+              - strong [ref=e267]: —
+              - text: sem referência
+            - generic [ref=e268]:
+              - button "Detalhes de Link de resultado compartilhado" [ref=e269] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Link de resultado compartilhado" [ref=e270] [cursor=pointer]: SQL
+          - generic [ref=e271]:
+            - generic [ref=e272]:
+              - text: "REVISÃO · Até 16/12/2026 · #371"
+              - strong [ref=e273]: Resultados de rua com 43 km ou mais
+              - text: Validar unidade, ultramaratona e distância no regulamento.
+            - generic [ref=e274]:
+              - strong [ref=e275]: "95"
+              - text: provas
+            - generic [ref=e276]:
+              - strong [ref=e277]: "44.908"
+              - text: conclusões
+            - generic [ref=e278]:
+              - strong [ref=e279]: —
+              - text: sem referência
+            - generic [ref=e280]:
+              - button "Detalhes de Resultados de rua com 43 km ou mais" [ref=e281] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Resultados de rua com 43 km ou mais" [ref=e282] [cursor=pointer]: SQL
+          - generic [ref=e283]:
+            - generic [ref=e284]:
+              - text: "REVISÃO · Até 16/12/2026 · #367"
+              - strong [ref=e285]: Mais de um padrão para a grafia normalizada
+              - text: Distinguir homônimos, empresas diferentes e grafias variantes com o site e o regulamento.
+            - generic [ref=e286]:
+              - strong [ref=e287]: "117"
+              - text: provas
+            - generic [ref=e288]:
+              - strong [ref=e289]: "43.376"
+              - text: conclusões
+            - generic [ref=e290]:
+              - strong [ref=e291]: —
+              - text: sem referência
+            - generic [ref=e292]:
+              - button "Detalhes de Mais de um padrão para a grafia normalizada" [ref=e293] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Mais de um padrão para a grafia normalizada" [ref=e294] [cursor=pointer]: SQL
+          - generic [ref=e295]:
+            - generic [ref=e296]:
+              - text: "REVISÃO · Até 16/12/2026 · #372"
+              - strong [ref=e297]: Mais de uma edição no mesmo agrupador
+              - text: Conferir vínculos no Business. Não selecionar pares ambíguos.
+            - generic [ref=e298]:
+              - strong [ref=e299]: "37"
+              - text: provas
+            - generic [ref=e300]:
+              - strong [ref=e301]: "42.706"
+              - text: conclusões
+            - generic [ref=e302]:
+              - strong [ref=e303]: —
+              - text: sem referência
+            - generic [ref=e304]:
+              - button "Detalhes de Mais de uma edição no mesmo agrupador" [ref=e305] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Mais de uma edição no mesmo agrupador" [ref=e306] [cursor=pointer]: SQL
+          - generic [ref=e307]:
+            - generic [ref=e308]:
+              - text: "REVISÃO · Até 16/12/2026 · #366"
+              - strong [ref=e309]: Localidade do cadastro ausente
+              - text: Conferir a chave com a cidade e a UF, inclusive em eventos sem resultados.
+            - generic [ref=e310]:
+              - strong [ref=e311]: "182"
+              - text: provas
+            - generic [ref=e312]:
+              - strong [ref=e313]: "38.243"
+              - text: conclusões
+            - generic [ref=e314]:
+              - strong [ref=e315]: —
+              - text: sem referência
+            - generic [ref=e316]:
+              - button "Detalhes de Localidade do cadastro ausente" [ref=e317] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Localidade do cadastro ausente" [ref=e318] [cursor=pointer]: SQL
+          - generic [ref=e319]:
+            - generic [ref=e320]:
+              - text: "REVISÃO · Até 16/12/2026 · #369"
+              - strong [ref=e321]: Idade em 31/12 fora da categoria
+              - text: Verificar se o organizador usou idade no dia da prova ou no ano.
+            - generic [ref=e322]:
+              - strong [ref=e323]: "17.438"
+              - text: resultados
+            - generic [ref=e324]:
+              - strong [ref=e325]: "17.438"
+              - text: conclusões
+            - generic [ref=e326]:
+              - strong [ref=e327]: —
+              - text: sem referência
+            - generic [ref=e328]:
+              - button "Detalhes de Idade em 31/12 fora da categoria" [ref=e329] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Idade em 31/12 fora da categoria" [ref=e330] [cursor=pointer]: SQL
+          - generic [ref=e331]:
+            - generic [ref=e332]:
+              - text: "REVISÃO · Até 16/12/2026 · #371"
+              - strong [ref=e333]: Percurso de maratona sem conclusões de 42 km
+              - text: Checar se houve 42 km, se o resultado foi carregado e se a distância foi lida corretamente.
+            - generic [ref=e334]:
+              - strong [ref=e335]: "28"
+              - text: provas
+            - generic [ref=e336]:
+              - strong [ref=e337]: "6.817"
+              - text: conclusões
+            - generic [ref=e338]:
+              - strong [ref=e339]: —
+              - text: sem referência
+            - generic [ref=e340]:
+              - button "Detalhes de Percurso de maratona sem conclusões de 42 km" [ref=e341] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Percurso de maratona sem conclusões de 42 km" [ref=e342] [cursor=pointer]: SQL
+          - generic [ref=e343]:
+            - generic [ref=e344]:
+              - text: "REVISÃO · Até 16/12/2026 · #372"
+              - strong [ref=e345]: Mesmo nome, data, cidade e UF
+              - text: Conferir IDs e se as edições são distintas. Não somar calendários duplicados.
+            - generic [ref=e346]:
+              - strong [ref=e347]: "8"
+              - text: provas
+            - generic [ref=e348]:
+              - strong [ref=e349]: "4.184"
+              - text: conclusões
+            - generic [ref=e350]:
+              - strong [ref=e351]: —
+              - text: sem referência
+            - generic [ref=e352]:
+              - button "Detalhes de Mesmo nome, data, cidade e UF" [ref=e353] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Mesmo nome, data, cidade e UF" [ref=e354] [cursor=pointer]: SQL
+          - generic [ref=e355]:
+            - generic [ref=e356]:
+              - text: "REVISÃO · Até 16/12/2026 · #369"
+              - strong [ref=e357]: Nascimento futuro ou idade fora de 0–120
+              - text: Conferir dia, mês, ano e datas padrão da importação.
+            - generic [ref=e358]:
+              - strong [ref=e359]: "3.722"
+              - text: resultados
+            - generic [ref=e360]:
+              - strong [ref=e361]: "3.722"
+              - text: conclusões
+            - generic [ref=e362]:
+              - strong [ref=e363]: —
+              - text: sem referência
+            - generic [ref=e364]:
+              - button "Detalhes de Nascimento futuro ou idade fora de 0–120" [ref=e365] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Nascimento futuro ou idade fora de 0–120" [ref=e366] [cursor=pointer]: SQL
+          - generic [ref=e367]:
+            - generic [ref=e368]:
+              - text: "REVISÃO · Até 16/12/2026 · #367"
+              - strong [ref=e369]: Mais de um fornecedor de organização
+              - text: Verificar se existe coorganização, sem excluir parceiros válidos.
+            - generic [ref=e370]:
+              - strong [ref=e371]: "13"
+              - text: provas
+            - generic [ref=e372]:
+              - strong [ref=e373]: "3.494"
+              - text: conclusões
+            - generic [ref=e374]:
+              - strong [ref=e375]: —
+              - text: sem referência
+            - generic [ref=e376]:
+              - button "Detalhes de Mais de um fornecedor de organização" [ref=e377] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Mais de um fornecedor de organização" [ref=e378] [cursor=pointer]: SQL
+          - generic [ref=e379]:
+            - generic [ref=e380]:
+              - text: "REVISÃO · Até 16/12/2026 · #368"
+              - strong [ref=e381]: Sexo ausente ou outro código
+              - text: Conferir o código da fonte sem inferir sexo pelo nome.
+            - generic [ref=e382]:
+              - strong [ref=e383]: "2.857"
+              - text: resultados
+            - generic [ref=e384]:
+              - strong [ref=e385]: "2.857"
+              - text: conclusões
+            - generic [ref=e386]:
+              - strong [ref=e387]: —
+              - text: sem referência
+            - generic [ref=e388]:
+              - button "Detalhes de Sexo ausente ou outro código" [ref=e389] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sexo ausente ou outro código" [ref=e390] [cursor=pointer]: SQL
+          - generic [ref=e391]:
+            - generic [ref=e392]:
+              - text: "REVISÃO · Até 16/12/2026 · #369"
+              - strong [ref=e393]: Outros conflitos do rótulo com a faixa
+              - text: Conferir regra da categoria e mapeamento do DBA.
+            - generic [ref=e394]:
+              - strong [ref=e395]: "1.763"
+              - text: resultados
+            - generic [ref=e396]:
+              - strong [ref=e397]: "1.763"
+              - text: conclusões
+            - generic [ref=e398]:
+              - strong [ref=e399]: —
+              - text: sem referência
+            - generic [ref=e400]:
+              - button "Detalhes de Outros conflitos do rótulo com a faixa" [ref=e401] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Outros conflitos do rótulo com a faixa" [ref=e402] [cursor=pointer]: SQL
+          - generic [ref=e403]:
+            - generic [ref=e404]:
+              - text: "REVISÃO · Até 16/12/2026 · #371"
+              - strong [ref=e405]: Distância de cadastro nula, zerada ou acima de 1.000 km
+              - text: Conferir unidade e possíveis dígitos concatenados.
+            - generic [ref=e406]:
+              - strong [ref=e407]: "5"
+              - text: provas
+            - generic [ref=e408]:
+              - strong [ref=e409]: "1.493"
+              - text: conclusões
+            - generic [ref=e410]:
+              - strong [ref=e411]: —
+              - text: sem referência
+            - generic [ref=e412]:
+              - button "Detalhes de Distância de cadastro nula, zerada ou acima de 1.000 km" [ref=e413] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Distância de cadastro nula, zerada ou acima de 1.000 km" [ref=e414] [cursor=pointer]: SQL
+          - generic [ref=e415]:
+            - generic [ref=e416]:
+              - text: "REVISÃO · Até 16/12/2026 · #368"
+              - strong [ref=e417]: Categoria ou modalidade indica desclassificação ou abandono
+              - text: Confirmar o status no resultado original antes de excluir.
+            - generic [ref=e418]:
+              - strong [ref=e419]: "1.010"
+              - text: resultados
+            - generic [ref=e420]:
+              - strong [ref=e421]: "1.010"
+              - text: conclusões
+            - generic [ref=e422]:
+              - strong [ref=e423]: —
+              - text: sem referência
+            - generic [ref=e424]:
+              - button "Detalhes de Categoria ou modalidade indica desclassificação ou abandono" [ref=e425] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Categoria ou modalidade indica desclassificação ou abandono" [ref=e426] [cursor=pointer]: SQL
+          - generic [ref=e427]:
+            - generic [ref=e428]:
+              - text: "REVISÃO · Até 16/12/2026 · #368"
+              - strong [ref=e429]: Modalidade ou categoria especial sem marcação
+              - text: Conferir classificação da prova. Não deduzir deficiência de uma pessoa pelo texto.
+            - generic [ref=e430]:
+              - strong [ref=e431]: "399"
+              - text: resultados
+            - generic [ref=e432]:
+              - strong [ref=e433]: "399"
+              - text: conclusões
+            - generic [ref=e434]:
+              - strong [ref=e435]: —
+              - text: sem referência
+            - generic [ref=e436]:
+              - button "Detalhes de Modalidade ou categoria especial sem marcação" [ref=e437] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Modalidade ou categoria especial sem marcação" [ref=e438] [cursor=pointer]: SQL
+          - generic [ref=e439]:
+            - generic [ref=e440]:
+              - text: "REVISÃO · Até 16/12/2026 · #368"
+              - strong [ref=e441]: Status 0 homologado sem conclusão
+              - text: Checar a marca de conclusão com a cronometragem.
+            - generic [ref=e442]:
+              - strong [ref=e443]: "516"
+              - text: resultados
+            - generic [ref=e444]:
+              - strong [ref=e445]: "0"
+              - text: conclusões
+            - generic [ref=e446]:
+              - strong [ref=e447]: —
+              - text: sem referência
+            - generic [ref=e448]:
+              - button "Detalhes de Status 0 homologado sem conclusão" [ref=e449] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Status 0 homologado sem conclusão" [ref=e450] [cursor=pointer]: SQL
+          - generic [ref=e451]:
+            - generic [ref=e452]:
+              - text: "REVISÃO · Até 16/12/2026 · #366"
+              - strong [ref=e453]: Cidade preenchida fora do BI, sem conclusões
+              - text: Corrigir cadastro antes de nova coleta.
+            - generic [ref=e454]:
+              - strong [ref=e455]: "227"
+              - text: provas
+            - generic [ref=e456]:
+              - strong [ref=e457]: "0"
+              - text: conclusões
+            - generic [ref=e458]:
+              - strong [ref=e459]: —
+              - text: sem referência
+            - generic [ref=e460]:
+              - button "Detalhes de Cidade preenchida fora do BI, sem conclusões" [ref=e461] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Cidade preenchida fora do BI, sem conclusões" [ref=e462] [cursor=pointer]: SQL
+          - generic [ref=e463]:
+            - generic [ref=e464]:
+              - text: "REVISÃO · Até 16/12/2026 · #372"
+              - strong [ref=e465]: Há coleta, mas nenhuma conclusão válida
+              - text: Checar homologação, status e se a coleta contém apenas inscritos.
+            - generic [ref=e466]:
+              - strong [ref=e467]: "48"
+              - text: provas
+            - generic [ref=e468]:
+              - strong [ref=e469]: "0"
+              - text: conclusões
+            - generic [ref=e470]:
+              - strong [ref=e471]: —
+              - text: sem referência
+            - generic [ref=e472]:
+              - button "Detalhes de Há coleta, mas nenhuma conclusão válida" [ref=e473] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Há coleta, mas nenhuma conclusão válida" [ref=e474] [cursor=pointer]: SQL
+          - generic [ref=e475]:
+            - generic [ref=e476]:
+              - text: "REVISÃO · Até 16/12/2026 · #365"
+              - strong [ref=e477]: Nome sugere treino, trail ou triatlo
+              - text: Validar regulamento e superfície. Pode ser uma marca ou evento misto.
+            - generic [ref=e478]:
+              - strong [ref=e479]: "11"
+              - text: provas
+            - generic [ref=e480]:
+              - strong [ref=e481]: —
+              - text: conclusões
+            - generic [ref=e482]:
+              - strong [ref=e483]: —
+              - text: sem referência
+            - generic [ref=e484]:
+              - button "Detalhes de Nome sugere treino, trail ou triatlo" [ref=e485] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Nome sugere treino, trail ou triatlo" [ref=e486] [cursor=pointer]: SQL
+          - generic [ref=e487]:
+            - generic [ref=e488]:
+              - text: "REVISÃO · Até 16/12/2026 · #365"
+              - strong [ref=e489]: Tag ausente, repetida ou com espaços
+              - text: Conferir a página do evento e as possíveis duplicidades antes de mudar uma URL.
+            - generic [ref=e490]:
+              - strong [ref=e491]: "3"
+              - text: provas
+            - generic [ref=e492]:
+              - strong [ref=e493]: —
+              - text: conclusões
+            - generic [ref=e494]:
+              - strong [ref=e495]: —
+              - text: sem referência
+            - generic [ref=e496]:
+              - button "Detalhes de Tag ausente, repetida ou com espaços" [ref=e497] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Tag ausente, repetida ou com espaços" [ref=e498] [cursor=pointer]: SQL
+          - generic [ref=e499]:
+            - generic [ref=e500]:
+              - text: "REVISÃO · Até 16/12/2026 · #368"
+              - strong [ref=e501]: Concluinte com outra situação final
+              - text: Conferir conflito de status fora do total oficial.
+            - generic [ref=e502]:
+              - strong [ref=e503]: "3"
+              - text: resultados
+            - generic [ref=e504]:
+              - strong [ref=e505]: "0"
+              - text: conclusões
+            - generic [ref=e506]:
+              - strong [ref=e507]: —
+              - text: sem referência
+            - generic [ref=e508]:
+              - button "Detalhes de Concluinte com outra situação final" [ref=e509] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Concluinte com outra situação final" [ref=e510] [cursor=pointer]: SQL
+          - generic [ref=e511]:
+            - generic [ref=e512]:
+              - text: "REVISÃO · Até 16/12/2026 · #365"
+              - strong [ref=e513]: Tipo de corrida fora do padrão
+              - text: Checar tipo, modalidade e percurso.
+            - generic [ref=e514]:
+              - strong [ref=e515]: "2"
+              - text: provas
+            - generic [ref=e516]:
+              - strong [ref=e517]: —
+              - text: conclusões
+            - generic [ref=e518]:
+              - strong [ref=e519]: —
+              - text: sem referência
+            - generic [ref=e520]:
+              - button "Detalhes de Tipo de corrida fora do padrão" [ref=e521] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Tipo de corrida fora do padrão" [ref=e522] [cursor=pointer]: SQL
+          - generic [ref=e523]:
+            - generic [ref=e524]:
+              - text: "COBERTURA · Até 16/12/2026 · #366"
+              - strong [ref=e525]: Município sem código IBGE
+              - text: Checar o código sugerido pelo vínculo existente. A carga BI usa nome e UF.
+            - generic [ref=e526]:
+              - strong [ref=e527]: "11.018"
+              - text: provas
+            - generic [ref=e528]:
+              - strong [ref=e529]: 5.327.882
+              - text: conclusões
+            - generic [ref=e530]:
+              - strong [ref=e531]: —
+              - text: sem referência
+            - generic [ref=e532]:
+              - button "Detalhes de Município sem código IBGE" [ref=e533] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Município sem código IBGE" [ref=e534] [cursor=pointer]: SQL
+          - generic [ref=e535]:
+            - generic [ref=e536]:
+              - text: "COBERTURA · Até 16/12/2026 · #369"
+              - strong [ref=e537]: Todos os resultados sem faixa da categoria
+              - text: Acompanhar a cobertura bruta. Ver recortes abaixo e categorias na lista específica.
+            - generic [ref=e538]:
+              - strong [ref=e539]: "975.817"
+              - text: resultados
+            - generic [ref=e540]:
+              - strong [ref=e541]: "975.817"
+              - text: conclusões
+            - generic [ref=e542]:
+              - strong [ref=e543]: —
+              - text: sem referência
+            - generic [ref=e544]:
+              - button "Detalhes de Todos os resultados sem faixa da categoria" [ref=e545] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Todos os resultados sem faixa da categoria" [ref=e546] [cursor=pointer]: SQL
+          - generic [ref=e547]:
+            - generic [ref=e548]:
+              - text: "COBERTURA · Até 16/12/2026 · #370"
+              - strong [ref=e549]: Categorias sem faixa, agrupadas pelo texto
+              - text: Conferir os rótulos de maior impacto. A linha aponta à prova com mais ocorrências e lista os demais IDs.
+            - generic [ref=e550]:
+              - strong [ref=e551]: "975.817"
+              - text: resultados
+            - generic [ref=e552]:
+              - strong [ref=e553]: "975.817"
+              - text: conclusões
+            - generic [ref=e554]:
+              - strong [ref=e555]: —
+              - text: sem referência
+            - generic [ref=e556]:
+              - button "Detalhes de Categorias sem faixa, agrupadas pelo texto" [ref=e557] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Categorias sem faixa, agrupadas pelo texto" [ref=e558] [cursor=pointer]: SQL
+          - generic [ref=e559]:
+            - generic [ref=e560]:
+              - text: "COBERTURA · Até 16/12/2026 · #369"
+              - strong [ref=e561]: Sem faixa, com nascimento plausível
+              - text: A idade em 31/12 é utilizável para gerações. Não inventar a categoria original.
+            - generic [ref=e562]:
+              - strong [ref=e563]: "407.801"
+              - text: resultados
+            - generic [ref=e564]:
+              - strong [ref=e565]: "407.801"
+              - text: conclusões
+            - generic [ref=e566]:
+              - strong [ref=e567]: —
+              - text: sem referência
+            - generic [ref=e568]:
+              - button "Detalhes de Sem faixa, com nascimento plausível" [ref=e569] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem faixa, com nascimento plausível" [ref=e570] [cursor=pointer]: SQL
+          - generic [ref=e571]:
+            - generic [ref=e572]:
+              - text: "COBERTURA · Até 16/12/2026 · #365"
+              - strong [ref=e573]: Preço nulo, zero ou simbólico em prova ativa
+              - text: Buscar lote geral. Distinguir gratuidade, desconto e cadastro ausente.
+            - generic [ref=e574]:
+              - strong [ref=e575]: "9.109"
+              - text: provas
+            - generic [ref=e576]:
+              - strong [ref=e577]: —
+              - text: conclusões
+            - generic [ref=e578]:
+              - strong [ref=e579]: —
+              - text: sem referência
+            - generic [ref=e580]:
+              - button "Detalhes de Preço nulo, zero ou simbólico em prova ativa" [ref=e581] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Preço nulo, zero ou simbólico em prova ativa" [ref=e582] [cursor=pointer]: SQL
+          - generic [ref=e583]:
+            - generic [ref=e584]:
+              - text: "COBERTURA · Até 16/12/2026 · #372"
+              - strong [ref=e585]: Sem coleta e sem link de resultado
+              - text: Pesquisar a realização e a cronometragem. Não presumir que a prova aconteceu.
+            - generic [ref=e586]:
+              - strong [ref=e587]: "3.015"
+              - text: provas
+            - generic [ref=e588]:
+              - strong [ref=e589]: "0"
+              - text: conclusões
+            - generic [ref=e590]:
+              - strong [ref=e591]: —
+              - text: sem referência
+            - generic [ref=e592]:
+              - button "Detalhes de Sem coleta e sem link de resultado" [ref=e593] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem coleta e sem link de resultado" [ref=e594] [cursor=pointer]: SQL
+          - generic [ref=e595]:
+            - generic [ref=e596]:
+              - text: "COBERTURA · Até 16/12/2026 · #372"
+              - strong [ref=e597]: Link disponível sem coleta
+              - text: Conferir a classificação e priorizar a coleta.
+            - generic [ref=e598]:
+              - strong [ref=e599]: "1.417"
+              - text: provas
+            - generic [ref=e600]:
+              - strong [ref=e601]: "0"
+              - text: conclusões
+            - generic [ref=e602]:
+              - strong [ref=e603]: —
+              - text: sem referência
+            - generic [ref=e604]:
+              - button "Detalhes de Link disponível sem coleta" [ref=e605] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Link disponível sem coleta" [ref=e606] [cursor=pointer]: SQL
+      - article [ref=e607]:
+        - generic [ref=e608]:
+          - strong [ref=e609]: Texto
+          - generic [ref=e610]: Célula 468 · revisão 1
+          - generic [ref=e611]:
+            - button "Salvar" [ref=e612]
+            - button "Visualizar" [ref=e613]
+            - button "Revisões" [ref=e614]
+            - button "↑" [ref=e615]
+            - button "↓" [ref=e616]
+            - button "Arquivar" [ref=e617]
+        - generic [ref=e618]:
+          - textbox [ref=e619]
+          - generic [ref=e622]:
+            - generic [ref=e623]:
+              - generic [ref=e624]: "1"
+              - text: "## Manutenção da base de 2026"
+            - generic [ref=e625]: "2"
+            - generic [ref=e627]:
+              - generic [ref=e628]: "3"
+              - text: "**Rodar verificação** lê os cadastros atuais, executa as consultas em sequência e congela os diagnósticos. Use **Detalhes** para filtrar, exportar a lista e abrir a prova pelo ID. O comparativo usa a rodada anterior da mesma revisão. Se precisar alterar um critério, confira a revisão vigente e salve a alteração no notebook."
+            - generic [ref=e629]: "4"
+            - generic [ref=e631]:
+              - generic [ref=e632]: "5"
+              - text: "- **Bloqueio** exige zero antes de validar a aprovação e a abertura anual. Resolva na origem e rode novamente. Se for falso positivo, ajuste o critério com o DBA, registre a justificativa e rode a versão corrigida."
+            - generic [ref=e633]:
+              - generic [ref=e634]: "6"
+              - text: "- **Revisão** exige conferência do caso. Pode ser uma regra da prova, como coorganização ou faixa aberta."
+            - generic [ref=e635]:
+              - generic [ref=e636]: "7"
+              - text: "- **Cobertura** mede ausência de evidência. Procure o regulamento, a classificação e o organizador. Registre as limitações e o denominador de cada análise. Não invente dados para zerar a lista."
+            - generic [ref=e637]: "8"
+            - generic [ref=e639]:
+              - generic [ref=e640]: "9"
+              - text: "### De onde vêm os números"
+            - generic [ref=e641]:
+              - generic [ref=e642]: "10"
+              - text: Usamos o calendário pela data final de 01/01/2026 até hoje em Brasília, limitado a 31/12/2026. A primeira consulta verifica país e datas antes do filtro Brasil. As demais usam BR, inclusive inativos e cancelados. Conclusões exigem status 0, homologação e marca de concluinte. Para regras por prova, impacto é o volume inteiro das provas listadas. Para resultados, são as linhas afetadas que integram o panorama. O traço indica que o impacto não foi calculado. As listas se sobrepõem.
+            - generic [ref=e643]: "11"
+            - generic [ref=e645]:
+              - generic [ref=e646]: "12"
+              - text: "### Como corrigir"
+            - generic [ref=e647]:
+              - generic [ref=e648]: "13"
+              - text: 1. Comece por eventos com mais conclusões e grafias recorrentes. Confira a sugestão por UF ou nome normalizado com a fonte oficial. Uma IA pode localizar evidências públicas e agrupar variantes. Confirme a fonte antes de editar. Não forneça dados individuais a serviços externos.
+            - generic [ref=e649]:
+              - generic [ref=e650]: "14"
+              - text: "2. Na idade, a referência é 31/12. O intervalo de 40 a 44 anos inclusive é representado por `[40,45)`. A categoria GERAL F SOCIO, sozinha, não comprova idade. Uma data de nascimento plausível pode permitir a classificação geracional."
+            - generic [ref=e651]:
+              - generic [ref=e652]: "15"
+              - text: 3. Registre abaixo a fonte, ação e validação. Volte a conferir a base e gere uma nova carga versionada após o tratamento. A correção no cadastro não altera os resultados já congelados. Ao fechar o ano, confira os dois períodos na [conferência anual](/estudo/anual/carga.cfm) e registre a aprovação na [central](/estudos/lancamento/).
+        - generic [ref=e656]:
+          - heading "Manutenção da base de 2026" [level=2] [ref=e657]
+          - paragraph [ref=e658]:
+            - strong [ref=e659]: Rodar verificação
+            - text: lê os cadastros atuais, executa as consultas em sequência e congela os diagnósticos. Use
+            - strong [ref=e660]: Detalhes
+            - text: para filtrar, exportar a lista e abrir a prova pelo ID. O comparativo usa a rodada anterior da mesma revisão. Se precisar alterar um critério, confira a revisão vigente e salve a alteração no notebook.
+          - list [ref=e661]:
+            - listitem [ref=e662]:
+              - strong [ref=e663]: Bloqueio
+              - text: exige zero antes de validar a aprovação e a abertura anual. Resolva na origem e rode novamente. Se for falso positivo, ajuste o critério com o DBA, registre a justificativa e rode a versão corrigida.
+            - listitem [ref=e664]:
+              - strong [ref=e665]: Revisão
+              - text: exige conferência do caso. Pode ser uma regra da prova, como coorganização ou faixa aberta.
+            - listitem [ref=e666]:
+              - strong [ref=e667]: Cobertura
+              - text: mede ausência de evidência. Procure o regulamento, a classificação e o organizador. Registre as limitações e o denominador de cada análise. Não invente dados para zerar a lista.
+          - heading "De onde vêm os números" [level=3] [ref=e668]
+          - paragraph [ref=e669]: Usamos o calendário pela data final de 01/01/2026 até hoje em Brasília, limitado a 31/12/2026. A primeira consulta verifica país e datas antes do filtro Brasil. As demais usam BR, inclusive inativos e cancelados. Conclusões exigem status 0, homologação e marca de concluinte. Para regras por prova, impacto é o volume inteiro das provas listadas. Para resultados, são as linhas afetadas que integram o panorama. O traço indica que o impacto não foi calculado. As listas se sobrepõem.
+          - heading "Como corrigir" [level=3] [ref=e670]
+          - list [ref=e671]:
+            - listitem [ref=e672]: Comece por eventos com mais conclusões e grafias recorrentes. Confira a sugestão por UF ou nome normalizado com a fonte oficial. Uma IA pode localizar evidências públicas e agrupar variantes. Confirme a fonte antes de editar. Não forneça dados individuais a serviços externos.
+            - listitem [ref=e673]:
+              - text: Na idade, a referência é 31/12. O intervalo de 40 a 44 anos inclusive é representado por
+              - code [ref=e674]: "[40,45)"
+              - text: . A categoria GERAL F SOCIO, sozinha, não comprova idade. Uma data de nascimento plausível pode permitir a classificação geracional.
+            - listitem [ref=e675]:
+              - text: Registre abaixo a fonte, ação e validação. Volte a conferir a base e gere uma nova carga versionada após o tratamento. A correção no cadastro não altera os resultados já congelados. Ao fechar o ano, confira os dois períodos na
+              - link "conferência anual" [ref=e676] [cursor=pointer]:
+                - /url: /estudo/anual/carga.cfm
+              - text: e registre a aprovação na
+              - link "central" [ref=e677] [cursor=pointer]:
+                - /url: /estudos/lancamento/
+              - text: .
+      - group [ref=e678]:
+        - generic "01 · País, datas e calendário · SQL 469" [ref=e679] [cursor=pointer]
+      - group [ref=e680]:
+        - generic "02 · Cidade, UF e chaves da carga · SQL 470" [ref=e681] [cursor=pointer]
+      - group [ref=e682]:
+        - generic "03 · Organizadores e nomes de referência · SQL 471" [ref=e683] [cursor=pointer]
+      - group [ref=e684]:
+        - generic "04 · Concluintes, status e tempos · SQL 472" [ref=e685] [cursor=pointer]
+      - group [ref=e686]:
+        - generic "05 · Faixa da categoria e idade em 31/12 · SQL 473" [ref=e687] [cursor=pointer]
+      - group [ref=e688]:
+        - generic "06 · Fila de categorias para o DBA · SQL 474" [ref=e689] [cursor=pointer]
+      - group [ref=e690]:
+        - generic "07 · Percursos, distâncias e maratonas · SQL 475" [ref=e691] [cursor=pointer]
+      - group [ref=e692]:
+        - generic "08 · Coleta, vínculos e duplicidades · SQL 476" [ref=e693] [cursor=pointer]
+      - group [ref=e694]:
+        - generic "09 · Integridade e repetição de resultados · SQL 477" [ref=e695] [cursor=pointer]
+      - article [ref=e696]:
+        - generic [ref=e697]:
+          - strong [ref=e698]: Texto
+          - generic [ref=e699]: Célula 478 · revisão 1
+          - generic [ref=e700]:
+            - button "Salvar" [ref=e701]
+            - button "Visualizar" [ref=e702]
+            - button "Revisões" [ref=e703]
+            - button "↑" [ref=e704]
+            - button "↓" [ref=e705]
+            - button "Arquivar" [ref=e706]
+        - generic [ref=e707]:
+          - textbox [ref=e708]
+          - generic [ref=e711]:
+            - generic [ref=e712]:
+              - generic [ref=e713]: "1"
+              - text: "## Registro de decisões e fontes"
+            - generic [ref=e714]: "2"
+            - generic [ref=e716]:
+              - generic [ref=e717]: "3"
+              - text: Edite esta célula a cada lote revisado. As versões anteriores ficam nas revisões do notebook. Não inclua nomes, contatos ou datas de nascimento de atletas.
+            - generic [ref=e718]: "4"
+            - generic [ref=e720]:
+              - generic [ref=e721]: "5"
+              - text: "| Data e responsável | Regra e IDs das provas | Fonte e evidência | Decisão e ação na origem | Execução de conferência |"
+            - generic [ref=e722]:
+              - generic [ref=e723]: "6"
+              - text: "|---|---|---|---|---|"
+            - generic [ref=e724]:
+              - generic [ref=e725]: "7"
+              - text: "| | | | | |"
+        - generic [ref=e729]:
+          - heading "Registro de decisões e fontes" [level=2] [ref=e730]
+          - paragraph [ref=e731]: Edite esta célula a cada lote revisado. As versões anteriores ficam nas revisões do notebook. Não inclua nomes, contatos ou datas de nascimento de atletas.
+          - table [ref=e732]:
+            - rowgroup [ref=e733]:
+              - row [ref=e734]:
+                - columnheader "Data e responsável" [ref=e735]
+                - columnheader "Regra e IDs das provas" [ref=e736]
+                - columnheader "Fonte e evidência" [ref=e737]
+                - columnheader "Decisão e ação na origem" [ref=e738]
+                - columnheader "Execução de conferência" [ref=e739]
+            - rowgroup [ref=e740]:
+              - row [ref=e741]:
+                - cell [ref=e742]
+                - cell [ref=e743]
+                - cell [ref=e744]
+                - cell [ref=e745]
+                - cell [ref=e746]

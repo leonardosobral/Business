@@ -1,0 +1,265 @@
+{
+ "vwmd": "99daa03ed09115d228959b5f0e85f88c",
+ "vw_checks": [
+  29,
+  0
+ ],
+ "medidas": [
+  {
+   "linhas": 886,
+   "estado": "confere",
+   "eventos": 498,
+   "linhas_mistas": 135,
+   "elegiveis_mistas": 7034,
+   "resumo": 183038,
+   "elegiveis": 183038,
+   "kmzero": 3040,
+   "periodo": "2026",
+   "perderia_tipo": 78,
+   "tipo_alterado": 154
+  },
+  {
+   "linhas": 1,
+   "estado": "divergência",
+   "eventos": 1,
+   "linhas_mistas": 0,
+   "elegiveis_mistas": null,
+   "resumo": 256,
+   "elegiveis": 507,
+   "kmzero": null,
+   "periodo": "2026",
+   "perderia_tipo": 0,
+   "tipo_alterado": 0
+  },
+  {
+   "linhas": 12,
+   "estado": "sem resumo",
+   "eventos": 8,
+   "linhas_mistas": 0,
+   "elegiveis_mistas": null,
+   "resumo": null,
+   "elegiveis": 4289,
+   "kmzero": 8,
+   "periodo": "2026",
+   "perderia_tipo": 0,
+   "tipo_alterado": 3
+  },
+  {
+   "linhas": 1570,
+   "estado": "confere",
+   "eventos": 977,
+   "linhas_mistas": 168,
+   "elegiveis_mistas": 8149,
+   "resumo": 638969,
+   "elegiveis": 638969,
+   "kmzero": 3436,
+   "periodo": "geral",
+   "perderia_tipo": 130,
+   "tipo_alterado": 353
+  },
+  {
+   "linhas": 8,
+   "estado": "divergência",
+   "eventos": 8,
+   "linhas_mistas": 0,
+   "elegiveis_mistas": null,
+   "resumo": 5548,
+   "elegiveis": 5797,
+   "kmzero": null,
+   "periodo": "geral",
+   "perderia_tipo": 1,
+   "tipo_alterado": 2
+  },
+  {
+   "linhas": 34,
+   "estado": "sem resumo",
+   "eventos": 26,
+   "linhas_mistas": 4,
+   "elegiveis_mistas": 141,
+   "resumo": null,
+   "elegiveis": 22571,
+   "kmzero": 8,
+   "periodo": "geral",
+   "perderia_tipo": 0,
+   "tipo_alterado": 8
+  }
+ ],
+ "check": [
+  16,
+  "e695a0ff64ee30411189b234bfca5987"
+ ],
+ "excecoes": [
+  {
+   "q": null,
+   "inteiro": 6,
+   "duplas": 1,
+   "id_evento": 33016,
+   "ok": 2784,
+   "n": null,
+   "percurso": 6.1,
+   "ins": 2784
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 47858,
+   "ok": 570,
+   "n": null,
+   "percurso": 5.2,
+   "ins": 570
+  },
+  {
+   "q": 256,
+   "inteiro": 11,
+   "duplas": 1,
+   "id_evento": 46568,
+   "ok": 507,
+   "n": 256,
+   "percurso": 10.5,
+   "ins": 507
+  },
+  {
+   "q": null,
+   "inteiro": 6,
+   "duplas": 1,
+   "id_evento": 41599,
+   "ok": 288,
+   "n": null,
+   "percurso": 5.5,
+   "ins": 288
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 38628,
+   "ok": 240,
+   "n": null,
+   "percurso": 5.4,
+   "ins": 240
+  },
+  {
+   "q": null,
+   "inteiro": 4,
+   "duplas": 1,
+   "id_evento": 45016,
+   "ok": 174,
+   "n": null,
+   "percurso": 3.5,
+   "ins": 174
+  },
+  {
+   "q": null,
+   "inteiro": 9,
+   "duplas": 1,
+   "id_evento": 40551,
+   "ok": 118,
+   "n": null,
+   "percurso": 8.7,
+   "ins": 118
+  },
+  {
+   "q": null,
+   "inteiro": 9,
+   "duplas": 1,
+   "id_evento": 40551,
+   "ok": 73,
+   "n": null,
+   "percurso": 8.7,
+   "ins": 73
+  },
+  {
+   "q": null,
+   "inteiro": 5,
+   "duplas": 1,
+   "id_evento": 47858,
+   "ok": 16,
+   "n": null,
+   "percurso": 5.2,
+   "ins": 16
+  },
+  {
+   "q": null,
+   "inteiro": 9,
+   "duplas": 1,
+   "id_evento": 40551,
+   "ok": 8,
+   "n": null,
+   "percurso": 8.7,
+   "ins": 8
+  },
+  {
+   "q": null,
+   "inteiro": 0,
+   "duplas": 1,
+   "id_evento": 38132,
+   "ok": 8,
+   "n": null,
+   "percurso": 0.3,
+   "ins": 8
+  },
+  {
+   "q": null,
+   "inteiro": 1,
+   "duplas": 1,
+   "id_evento": 37982,
+   "ok": 6,
+   "n": null,
+   "percurso": 0.5,
+   "ins": 30
+  },
+  {
+   "q": null,
+   "inteiro": 9,
+   "duplas": 1,
+   "id_evento": 40551,
+   "ok": 4,
+   "n": null,
+   "percurso": 8.7,
+   "ins": 4
+  }
+ ],
+ "decimal_21_42": [
+  {
+   "elegiveis": 91,
+   "percurso": 20.81
+  },
+  {
+   "elegiveis": 1,
+   "percurso": 20.95
+  },
+  {
+   "elegiveis": 4095,
+   "percurso": 21.097
+  },
+  {
+   "elegiveis": 11326,
+   "percurso": 21.1
+  },
+  {
+   "elegiveis": 317,
+   "percurso": 21.2
+  },
+  {
+   "elegiveis": 105,
+   "percurso": 21.3
+  },
+  {
+   "elegiveis": 821,
+   "percurso": 42.19
+  },
+  {
+   "elegiveis": 2977,
+   "percurso": 42.195
+  },
+  {
+   "elegiveis": 2336,
+   "percurso": 42.2
+  },
+  {
+   "elegiveis": 53,
+   "percurso": 42.4
+  }
+ ]
+}

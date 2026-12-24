@@ -1,0 +1,35 @@
+/* Guia · catálogo de arquivos e gráficos. */
+.e16-page .e16-source {color:var(--yellow);font-size:15px;font-weight:750;margin-top:14px}
+.e16-page [data-e16-files] {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:34px 0 50px}
+.e16-page [data-e16-files]>div {border-block:1px solid var(--line);padding:20px 0;display:flex;flex-direction:column;align-items:flex-start;gap:15px}
+.e16-page :is([data-e16-files],.e16-heading) h3 {font:800 clamp(25px,2vw,32px)/1.15 var(--body);letter-spacing:-.04em;color:var(--paper);margin:0}
+.e16-page [data-e16-files] p {flex:1;color:var(--muted);font:600 15px/1.6 var(--body)}
+.e16-page [data-e16-files] button {color:var(--yellow)}
+.e16-page .e16-heading,.e16-page .e16-pages {display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;margin:20px 0}
+.e16-page .e16-heading span,.e16-page .e16-pages span {font-size:15px;font-weight:700}
+.e16-page [data-e16-count] {color:var(--yellow)}
+.e16-page .e16-controls {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(0,1fr) minmax(0,.75fr) auto;gap:15px;align-items:end;margin-top:24px}
+.e16-page .e16-controls label {min-width:0}
+.e16-controls select {text-overflow:ellipsis}
+.e16-page .e16-item {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px;border-top:1px solid var(--line);padding:18px 0}
+.e16-item :is(small,span) {display:block;color:var(--muted);font:650 13px/1.5 var(--body);overflow-wrap:anywhere}
+.e16-item strong {display:block;font:800 clamp(17px,1.35vw,22px)/1.35 var(--body);margin:4px 0;overflow-wrap:anywhere}
+.e16-item a {font:650 14px/1.5 var(--body)}
+.e16-item span {margin-top:6px}
+.e16-page .e16-pages {justify-content:center;border-top:1px solid var(--line);padding-top:24px}
+@media (max-width:960px) {
+  .e16-page .e16-controls {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .e16-page .e16-controls>label:first-child {grid-column:1/-1}
+}
+@media (max-width:720px) {
+  .e16-page [data-e16-files] {grid-template-columns:minmax(0,1fr);gap:0}
+  .e16-page [data-e16-files]>div+div {border-top:0}
+  .e16-page .e16-pages {gap:7px}
+}
+@media (max-width:420px) {
+  .e16-page .e16-controls {grid-template-columns:minmax(0,1fr)}
+  .e16-page .e16-pages button {padding:8px}
+}
+@media print {
+  .e16-page :is(.e16-controls,.e16-pages,button) {display:none}
+}

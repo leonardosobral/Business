@@ -1,0 +1,60 @@
+/* Panorama · série histórica */
+.hx-study .hx-filters {grid-template-columns:repeat(3,minmax(0,1fr))}
+.hx-study :is([data-hx-panel="0"],[data-hx-panel="1"]) .hx-filters {grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.hx-study .hx-filters label {min-width:0}
+.hx-study .tt-metrics strong {font-size:clamp(30px,3.5vw,56px);letter-spacing:-.025em}
+.hx-study .tt-scroll {scrollbar-color:var(--muted) var(--ink)}
+.hx-study .hx-series {min-width:0;break-inside:avoid}
+.hx-study .hx-series figcaption {display:grid;gap:5px;justify-content:start;margin-bottom:22px}
+.hx-study .hx-paired {margin-block:30px}
+.hx-study .hx-paired figcaption {display:flex;justify-content:space-between;margin-bottom:12px}
+.hx-gold {color:var(--yellow)}
+.hx-aqua {color:var(--aqua)}
+.hx-coral {color:var(--salmon)}
+.hx-plot {position:relative;height:clamp(125px,13vw,195px);border-block:1px solid var(--line)}
+.hx-paired .hx-plot {height:clamp(160px,19vw,275px)}
+.hx-guide {position:absolute;inset-block:0;border-left:1px dashed var(--line)}
+.hx-level {position:absolute;width:100%;border-top:1px dashed #696969}
+.hx-level span {position:absolute;left:0;transform:translateY(-55%);font:650 12px/1 var(--body);color:var(--muted);background:var(--ink)}
+.hx-plot svg {position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hx-line {fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
+.hx-area {fill:currentColor;fill-opacity:.12}
+.hx-paired .hx-aqua .hx-line {stroke-dasharray:7 7}
+.hx-point {position:absolute;transform:translate(-50%,-50%);width:13px;aspect-ratio:1;border:2px solid var(--ink);border-radius:50%;background:currentColor}
+.hx-paired .hx-point.hx-gold {width:19px}
+.hx-paired .hx-point.hx-aqua {width:10px;border-radius:0;transform:translate(-50%,-50%) rotate(45deg)}
+.hx-legend {display:flex;flex-wrap:wrap;gap:8px 25px;margin-bottom:24px;font:750 14px/1.35 var(--body)}
+.hx-legend span,.hx-years strong {display:flex;align-items:center;gap:7px}
+.hx-legend span::before,.hx-paired .hx-years strong::before {content:"";flex:none;width:8px;aspect-ratio:1;border-radius:50%;background:currentColor}
+.hx-legend .hx-aqua::before,.hx-paired .hx-years strong.hx-aqua::before {border-radius:0;transform:rotate(45deg)}
+.hx-years {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:14px;text-align:center;font:700 clamp(13px,1.2vw,16px)/1.2 var(--body);color:var(--muted);font-variant-numeric:tabular-nums}
+.hx-years strong {justify-content:center;margin-top:6px;font:800 clamp(18px,2.1vw,30px)/1.08 var(--display);letter-spacing:-.015em}
+.hx-only {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.hx-study :is(th,td) {vertical-align:top}
+.hx-study .hx-selection {margin-top:24px}
+.hx-study .hx-races th:first-child {min-width:230px;max-width:340px;overflow-wrap:anywhere}
+.hx-study .hx-races details {margin:0}
+.hx-study .hx-races summary {padding:5px 0}
+.hx-study .hx-races span {display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.hx-study .hx-races details span {padding:8px 0}
+.hx-study .hx-races b {display:block;color:var(--paper)}
+.hx-study .hx-races td {padding-top:18px}
+@media(max-width:900px) {
+  .hx-study .hx-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px) {
+  .hx-study .hx-filters,.hx-study :is([data-hx-panel="0"],[data-hx-panel="1"]) .hx-filters {grid-template-columns:minmax(0,1fr)}
+  .hx-years strong {font-size:clamp(15px,5vw,24px);gap:5px}
+  .hx-legend {gap:8px 15px;font-size:13px}
+  .hx-level span {font-size:11px}
+  .hx-study .tt-metrics strong {font-size:clamp(23px,7.4vw,36px)}
+  .hx-study .hx-races th:first-child {min-width:132px;max-width:150px}
+  .hx-study .hx-races summary {font-size:13px}
+  .hx-study .hx-races span {font-size:12px}
+  .hx-study .hx-races td {padding-top:15px}
+  .hx-study .tt-scroll:not(.hx-races) th:first-child {min-width:60px;max-width:115px}
+}
+@media print {
+  .hx-study .hx-races th:first-child {min-width:0}
+  .hx-study .hx-series {print-color-adjust:exact}
+}

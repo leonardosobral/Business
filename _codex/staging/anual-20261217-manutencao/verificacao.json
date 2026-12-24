@@ -1,0 +1,130 @@
+{
+  "idades": [
+    {
+      "corte": "2026-12-16",
+      "contagem": 4982392,
+      "percentual": 72.6359,
+      "ordem": 1,
+      "denominador": 6859404,
+      "serie": "cobertura_idades_geral",
+      "rotulo": "Faixas de 5 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 5771445,
+      "percentual": 84.1392,
+      "ordem": 2,
+      "denominador": 6859404,
+      "serie": "cobertura_idades_geral",
+      "rotulo": "Faixas de 10 anos"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 2113901,
+      "percentual": 30.8176,
+      "ordem": 1,
+      "denominador": 6859404,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Nascimento plausível"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 3657544,
+      "percentual": 53.3216,
+      "ordem": 2,
+      "denominador": 6859404,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Faixa da categoria"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 521130,
+      "percentual": 7.5973,
+      "ordem": 3,
+      "denominador": 6859404,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Faixa ampla"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 566646,
+      "percentual": 8.2609,
+      "ordem": 4,
+      "denominador": 6859404,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Sem idade informada"
+    },
+    {
+      "corte": "2026-12-16",
+      "contagem": 183,
+      "percentual": 0.0027,
+      "ordem": 5,
+      "denominador": 6859404,
+      "serie": "qualidade_idades_geral",
+      "rotulo": "Faixa inválida"
+    }
+  ],
+  "alertas": [
+    [
+      "g01",
+      "Sem cidade no Brasil",
+      "10",
+      "0"
+    ],
+    [
+      "g02",
+      "UF ausente ou inválida",
+      "5",
+      "0"
+    ],
+    [
+      "g03",
+      "Localidade sem correspondência única na carga",
+      "26",
+      "7629"
+    ],
+    [
+      "o01",
+      "Organizador em branco",
+      "6512",
+      "3650053"
+    ],
+    [
+      "o02",
+      "Texto genérico no organizador",
+      "33",
+      "6909"
+    ],
+    [
+      "o03",
+      "Organizador preenchido sem vínculo exato no BI",
+      "3504",
+      "1146060"
+    ],
+    [
+      "r01",
+      "Tempo líquido zerado",
+      "86",
+      "86"
+    ],
+    [
+      "i05",
+      "Faixa vazia ou incompatível com 0–120 anos",
+      "254",
+      "254"
+    ],
+    [
+      "i06",
+      "Possível perda do último ano da faixa",
+      "7669",
+      "7669"
+    ],
+    [
+      "d02",
+      "42–42,2 km de rua sem percurso correspondente",
+      "19",
+      "16489"
+    ]
+  ],
+  "recibo": null
+}

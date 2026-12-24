@@ -1,0 +1,110 @@
+{
+ "forms": [
+  {
+   "categorias": "5km",
+   "n": 2853
+  },
+  {
+   "categorias": "5KM",
+   "n": 12
+  },
+  {
+   "categorias": "5 km",
+   "n": 1
+  },
+  {
+   "categorias": "70.3km",
+   "n": 1
+  }
+ ],
+ "events": [
+  [
+   46854,
+   "2026-08-23",
+   "2026-08-23",
+   true,
+   null,
+   ""
+  ],
+  [
+   59220,
+   "2026-11-29",
+   "2026-11-29",
+   true,
+   null,
+   ""
+  ],
+  [
+   59878,
+   "2026-12-12",
+   "2026-12-12",
+   true,
+   null,
+   ""
+  ]
+ ],
+ "atual": [
+  [
+   478,
+   15,
+   "4e08f7c98d5aac695301ec8e89b81ac4",
+   70
+  ],
+  [
+   548,
+   1,
+   "bbee86165bc896d4b459cea4ae553e5b",
+   70
+  ]
+ ],
+ "formados": [
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "MEIA MILHA",
+   "n": 937,
+   "percurso": 0.8
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "400 METROS",
+   "n": 686,
+   "percurso": 0.4
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "200 METROS",
+   "n": 625,
+   "percurso": 0.2
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "100M",
+   "n": 383,
+   "percurso": 0.1
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "CAMINHADA",
+   "n": 322,
+   "percurso": 0.004
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "CORRIDA 8KM",
+   "n": 322,
+   "percurso": 0.008
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "0.5K",
+   "n": 311,
+   "percurso": 0.5
+  },
+  {
+   "tipo_corrida": "rua",
+   "modalidade": "200M",
+   "n": 284,
+   "percurso": 0.2
+  }
+ ]
+}

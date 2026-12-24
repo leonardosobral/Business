@@ -1,0 +1,4 @@
+from ops import *
+from comum import query
+sql=(W/'locais-01.sql').read_text()
+print(query(sql+"""SELECT jsonb_build_object('tipos',(SELECT jsonb_agg(t) FROM (SELECT tipo,count(*) AS qtd,count(distinct id_evento) AS ids,sum(conclusoes) AS impacto,count(*) FILTER(WHERE cod_cidade IS NULL) AS novos FROM plan GROUP BY 1)t), 'exemplos',(SELECT jsonb_agg(t) FROM (SELECT cidade,nova_cidade,estado,count(*) AS qt FROM plan WHERE tipo='grafia' GROUP BY 1,2,3 ORDER BY 4 DESC LIMIT 10)t),'mun',(SELECT jsonb_build_array(count(*),min(cod_cidade),max(cod_cidade)) FROM mun),'geos',(SELECT jsonb_agg(jsonb_build_array(e.id_evento,e.data_final,e.estado,e.cidade,e.cod_cidade,e.id_localidade,e.url_hotsite is not null,g.status)) FROM public.tb_evento_corridas e LEFT JOIN public.tb_evento_geocoding g USING(id_evento) WHERE e.id_evento IN(51993,59151,50387,50392,37644,44752,59909)))::text AS payload"""))

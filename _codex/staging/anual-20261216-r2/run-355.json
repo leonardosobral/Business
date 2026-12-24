@@ -1,0 +1,74 @@
+{
+  "err": "",
+  "ms": 22,
+  "trunc": 0,
+  "hash": "608d4a55f38bf24afb641f259b35d82e86b3ebbc7ea2c209890638ebd46f23e1",
+  "date": "2026-12-16 20:58:20.822349-03",
+  "status": "ok",
+  "data": [
+    {
+      "payload": {
+        "cobertura": [
+          {
+            "coleta_pct": 55.3749862742945,
+            "ano": 2025,
+            "cadastradas": 9107,
+            "fim_exclusivo": "2025-12-17",
+            "escopo": "2025 · até 16/12",
+            "universo": "Rua/trail",
+            "coletadas": 5043,
+            "inicio": "2025-01-01",
+            "com_concluintes": 5041,
+            "resultados_brutos": 5525680,
+            "concluintes": 5211217
+          },
+          {
+            "coleta_pct": 54.94553376906318,
+            "ano": 2025,
+            "cadastradas": 9180,
+            "fim_exclusivo": "2025-12-17",
+            "escopo": "2025 · até 16/12",
+            "universo": "Todas as modalidades",
+            "coletadas": 5044,
+            "inicio": "2025-01-01",
+            "com_concluintes": 5042,
+            "resultados_brutos": 5525862,
+            "concluintes": 5211364
+          },
+          {
+            "coleta_pct": 64.30005622038391,
+            "ano": 2026,
+            "cadastradas": 12451,
+            "fim_exclusivo": "2026-12-17",
+            "escopo": "2026 · até 16/12",
+            "universo": "Rua/trail",
+            "coletadas": 8006,
+            "inicio": "2026-01-01",
+            "com_concluintes": 7958,
+            "resultados_brutos": 7348891,
+            "concluintes": 6858212
+          },
+          {
+            "coleta_pct": 64.08963585434174,
+            "ano": 2026,
+            "cadastradas": 12495,
+            "fim_exclusivo": "2026-12-17",
+            "escopo": "2026 · até 16/12",
+            "universo": "Todas as modalidades",
+            "coletadas": 8008,
+            "inicio": "2026-01-01",
+            "com_concluintes": 7960,
+            "resultados_brutos": 7353037,
+            "concluintes": 6861936
+          }
+        ],
+        "coletado_em": "2026-12-16T20:58:20.82381-03:00"
+      }
+    }
+  ],
+  "version": 1,
+  "id": "420",
+  "cell": "491",
+  "key": 355,
+  "rows": 1
+}

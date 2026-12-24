@@ -1,0 +1,99 @@
+.ri-review {
+    --ri-accent: var(--business-accent, #f4b120);
+    width: min(94vw, 82rem);
+    height: min(90dvh, 60rem);
+    max-width: none;
+    padding: 0;
+    border-radius: .75rem;
+    border: 1px solid var(--business-ui-border-strong);
+    color: var(--mdb-body-color, #eee);
+    background: var(--business-panel, #262626);
+    color-scheme: dark;
+}
+.ri-review::backdrop { background: rgba(0,0,0,.72); }
+.ri-review[open] { display: flex; flex-direction: column; }
+.ri-review [hidden] { display: none !important; }
+.ri-review-top, .ri-review footer { padding: 1rem 1.25rem; }
+.ri-review-top { border-bottom: 1px solid var(--business-ui-border); }
+.ri-review footer { border-top: 1px solid var(--business-ui-border-strong); }
+.ri-review-line, .ri-review-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+.ri-review-line { justify-content: space-between; }
+.ri-review-line + .ri-review-line { margin-top: .7rem; }
+.ri-review-tools select { width: auto; }
+.ri-review-scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.ri-review-head, .ri-review-row {
+    display: grid;
+    grid-template-columns: 1.5rem minmax(0, 1fr) minmax(0, 1.1fr) clamp(15rem, 24vw, 18rem);
+    gap: 1rem;
+    padding: .9rem 1.25rem;
+    font-size: .875rem;
+    border-bottom: 1px solid var(--business-ui-border);
+}
+.ri-review-head {
+    position: sticky; top: 0; z-index: 1; padding-block: .55rem;
+    background: var(--business-field, #1f1f1f);
+    color: var(--business-ui-muted-strong); font-weight: 600;
+}
+.ri-review-head::before { content: ""; }
+.ri-review-row { overflow-wrap: anywhere; align-items: start; }
+.ri-review-row.is-marked { background: rgba(244,177,32,.07); box-shadow: inset 3px 0 var(--ri-accent); }
+.ri-review-row input[type=checkbox] {
+    appearance: auto; width: 1.15rem; height: 1.15rem; margin: .15rem 0 0; cursor: pointer; accent-color: var(--ri-accent);
+}
+.ri-review-row label { font-weight: 600; cursor: pointer; display: block; }
+.ri-review-row small, .ri-review-row summary { color: var(--business-ui-muted); font-size: .8rem; }
+.ri-review-row summary { cursor: pointer; }
+.ri-review-row select { max-width: 100%; margin-bottom: .35rem; text-overflow: ellipsis; }
+.ri-review-row details { margin-top: .25rem; font-size: .8rem; }
+.ri-review-row details div { margin-top: .25rem; user-select: text; }
+.ri-checks {
+    display: grid;
+    grid-template-columns: 1fr 1.45fr 1.1fr;
+    gap: .25rem;
+}
+.ri-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    padding: .24rem .15rem;
+    border-radius: .3rem;
+    font-size: .75rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+.ri-check [aria-hidden] { font-size: .9rem; line-height: 1; }
+.ri-check.ri-match { color: #80e3ad; background: #103624; }
+.ri-check.ri-partial { color: #ffb86b; background: #48290d; }
+.ri-check.ri-different { color: #ff99a4; background: #4c1821; }
+.ri-check.ri-missing { color: var(--business-ui-muted); background: rgba(255,255,255,.06); }
+.ri-alerts { display: flex; flex-wrap: wrap; gap: .25rem .6rem; font-size: .76rem; line-height: 1.3; color: var(--ri-accent); }
+.ri-alerts .ri-strong { color: #80e3ad; }
+.ri-review-row .ri-notes { font-size: .81rem; }
+.ri-review-row :is(.ri-notes, .ri-alerts):not(:empty) { margin-top: .4rem; }
+.ri-review-legend { display: flex; flex-wrap: wrap; column-gap: .8rem; font-size: .8rem; color: var(--business-ui-muted); }
+.ri-review-row button { margin-top: .35rem; }
+.ri-review :focus-visible { outline: 2px solid var(--ri-accent); outline-offset: 2px; }
+@media (max-width: 800px) {
+    .ri-review { height: 95dvh; }
+    .ri-review-top, .ri-review footer { padding: .75rem; }
+    .ri-review-head { display: none; }
+    .ri-review-row { grid-template-columns: 1.25rem minmax(0,1fr); gap: .55rem; padding: .9rem .75rem; }
+    .ri-review-row > div { grid-column: 2; }
+    .ri-review-row > div:nth-child(2)::before, .ri-review-row > div:nth-child(3)::before {
+        display: block; color: var(--business-ui-muted); font-size: .73rem; font-weight: 600;
+    }
+    .ri-review-row > div:nth-child(2)::before { content: "RaceTag"; }
+    .ri-review-row > div:nth-child(3)::before { content: "Road Runners"; }
+    .ri-review-tools { gap: .4rem; }
+    .ri-review-legend { order: 1; width: 100%; column-gap: .6rem; font-size: .73rem; }
+    .ri-review .btn { padding: .45rem .65rem; }
+    .ri-review footer .btn { width: 100%; }
+}
+@media (max-width: 355px) {
+    .ri-checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-height: 540px) {
+    .ri-review[open] { display: block; overflow-y: auto; }
+    .ri-review-scroll { overflow: visible; }
+}

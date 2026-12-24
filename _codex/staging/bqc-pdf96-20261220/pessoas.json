@@ -1,0 +1,1184 @@
+[
+  {
+    "p": 19,
+    "title": "Dos 30 aos 49 anos, mais da metade das chegadas",
+    "lead": "O grupo de 30 a 39 anos é o maior, com 1.943.241 chegadas. Somadas às 1.669.376 de quem tem de 40 a 49 anos, são 3.612.617 participações.",
+    "big": "53,0%",
+    "caption": "das chegadas registradas em 2026 são de pessoas de 30 a 49 anos.",
+    "chart": "Parcela das chegadas por idade em 2026",
+    "kind": "bars",
+    "rows": [
+      [
+        "Até 19 anos",
+        2.74,
+        "2,74%"
+      ],
+      [
+        "20 a 29",
+        13.69,
+        "13,69%"
+      ],
+      [
+        "30 a 39",
+        28.52,
+        "28,52%"
+      ],
+      [
+        "40 a 49",
+        24.5,
+        "24,50%"
+      ],
+      [
+        "50 a 59",
+        9.83,
+        "9,83%"
+      ],
+      [
+        "60 a 69",
+        3.96,
+        "3,96%"
+      ],
+      [
+        "70 ou mais",
+        0.95,
+        "0,95%"
+      ],
+      [
+        "Sem faixa",
+        15.79,
+        "15,79%"
+      ]
+    ],
+    "head": [
+      "Idade",
+      "Do total"
+    ],
+    "note": "Se considerássemos apenas as chegadas com idade conhecida, os mesmos dois grupos representariam 63,0% do total classificado.",
+    "base": "Brasil, 6.813.461 chegadas até 16/12/2026, incluindo 1.076.184 sem faixa. A idade de referência é a de 31 de dezembro.",
+    "web": [
+      39
+    ]
+  },
+  {
+    "p": 20,
+    "title": "Uma faixa mais ampla recupera 779 mil chegadas",
+    "lead": "Uma categoria de 30 a 39 anos permite classificar a chegada por década. Sem a data de nascimento, não dá para distinguir quem tem de 30 a 34 anos de quem tem de 35 a 39.",
+    "big": "+779.338",
+    "caption": "chegadas ganham uma faixa quando o intervalo passa de cinco para dez anos.",
+    "chart": "Cobertura da classificação etária em 2026",
+    "kind": "dots",
+    "rows": [
+      [
+        "Faixas de 5 anos",
+        72.77,
+        "72,77%"
+      ],
+      [
+        "Faixas de 10 anos",
+        84.21,
+        "84,21%"
+      ]
+    ],
+    "head": [
+      "Intervalo",
+      "Cobertura"
+    ],
+    "note": "Nos 1.611 pares, a cobertura por década subiu de 74,63% para 87,65%. Houve 322.003 registros a menos sem faixa, o que também contribuiu para os ganhos por idade.",
+    "base": "Brasil, 6.813.461 chegadas. Com a divisão por década, 5.737.277 têm faixa definida e 1.076.184 ficam sem classificação.",
+    "web": [
+      40,
+      16
+    ]
+  },
+  {
+    "p": 21,
+    "title": "O grupo de 50 anos ou mais passa de 1 milhão",
+    "lead": "Em 2026, o grupo somou 304.146 chegadas a mais. Quase todo o ganho de participação veio da melhora na identificação das idades, que explica 1,04 dos 1,13 pontos percentuais de alta.",
+    "big": "14,75%",
+    "caption": "das chegadas são do grupo de 50 anos ou mais. Em 2025, eram 13,62%.",
+    "chart": "Chegadas no Brasil e participação no total",
+    "kind": "table",
+    "rows": [
+      [
+        "50+",
+        "700.748",
+        "1.004.894",
+        "13,62 → 14,75"
+      ],
+      [
+        "60+",
+        "235.774",
+        "334.950",
+        "4,58 → 4,92"
+      ],
+      [
+        "70+",
+        "44.356",
+        "64.908",
+        "0,86 → 0,95"
+      ]
+    ],
+    "head": [
+      "Idade",
+      "2025",
+      "2026",
+      "% 2025 → 2026"
+    ],
+    "note": "Nas 375 provas com idade em todas as chegadas, a parcela de 50+ nos 10 km passou de 17,23% para 18,62%. Foram 10.191 chegadas de 50+ entre as 54.735 de 2026.",
+    "base": "Fatia do total nacional até 16/12 de cada ano. As faixas se sobrepõem. Quem tem 70 anos também entra em 60+ e 50+.",
+    "web": [
+      41,
+      42
+    ]
+  },
+  {
+    "p": 22,
+    "title": "Em 237 provas, a parcela de 50+ aumentou",
+    "lead": "A participação de uma faixa muda por dois motivos. Ela pode ganhar espaço dentro de cada prova. E as provas que mais atraem essa faixa podem crescer mais que as demais.",
+    "big": "+0,86 p.p.",
+    "caption": "foi a variação de 50+ no conjunto das provas com idade completa.",
+    "chart": "Variação de 2025 a 2026 em pontos percentuais",
+    "kind": "table",
+    "rows": [
+      [
+        "Até 19",
+        "+0,16",
+        "−0,10",
+        "+0,07"
+      ],
+      [
+        "20 a 29",
+        "−2,45",
+        "−0,05",
+        "−2,51"
+      ],
+      [
+        "30 a 39",
+        "−0,45",
+        "+0,17",
+        "−0,28"
+      ],
+      [
+        "40 a 49",
+        "+1,81",
+        "+0,04",
+        "+1,85"
+      ],
+      [
+        "50+",
+        "+0,93",
+        "−0,06",
+        "+0,86"
+      ]
+    ],
+    "head": [
+      "Idade",
+      "Dentro da prova",
+      "Peso da prova",
+      "Variação"
+    ],
+    "note": "No grupo 50+, o peso das provas reduziu o ganho em 0,06 ponto. A participação caiu em 137 provas, ficou estável em uma e subiu nas outras 237.",
+    "base": "375 provas com idade em todas as chegadas dos dois anos. O peso é a fração de chegadas de cada prova. Valores arredondados.",
+    "web": [
+      43
+    ]
+  },
+  {
+    "p": 23,
+    "title": "De 20 a 29 anos, quase 8 mil chegadas a menos",
+    "lead": "A diferença aparece nas 375 provas com faixa etária completa. Quem tinha de 20 a 29 anos registrou 7.945 chegadas a menos. Já o grupo de 40 a 49 anos somou 6.977 a mais.",
+    "big": "−2,51 p.p.",
+    "caption": "foi a queda de participação dos 20 a 29 anos nessas provas.",
+    "chart": "Participação nas chegadas com idade completa",
+    "kind": "slope",
+    "rows": [
+      [
+        "20 a 29 anos",
+        20.78,
+        "20,78%",
+        18.28,
+        "18,28%"
+      ],
+      [
+        "40 a 49 anos",
+        26.02,
+        "26,02%",
+        27.87,
+        "27,87%"
+      ]
+    ],
+    "head": [
+      "Idade",
+      "2025",
+      "2026"
+    ],
+    "note": "No país, houve 201.484 chegadas a mais dos 20 aos 29 anos. O calendário e a cobertura mudaram. Mesmo com o aumento, a participação nacional da faixa caiu 0,52 ponto.",
+    "base": "336.402 chegadas em 2025 e 339.065 em 2026. Uma pessoa pode mudar de faixa etária. Sua geração continua a mesma.",
+    "web": [
+      44
+    ]
+  },
+  {
+    "p": 24,
+    "title": "Os millennials concentram 45,9% das chegadas",
+    "lead": "Nascidos entre 1981 e 1996, os millennials registraram 3.129.875 chegadas. As gerações Alfa e Z, juntas, passaram de 17,11% do total em 2025 para 18,84% em 2026.",
+    "big": "1.283.614",
+    "caption": "chegadas das gerações Alfa e Z em 2026. Veja as distâncias nas páginas 36 e 37.",
+    "chart": "Gerações nas chegadas de 2026",
+    "kind": "stack",
+    "rows": [
+      [
+        "Alfa",
+        69008,
+        "1,0%"
+      ],
+      [
+        "Geração Z",
+        1214606,
+        "17,8%"
+      ],
+      [
+        "Millennials",
+        3129875,
+        "45,9%"
+      ],
+      [
+        "Geração X",
+        1279903,
+        "18,8%"
+      ],
+      [
+        "Boomers",
+        275212,
+        "4,0%"
+      ],
+      [
+        "Pré-1946",
+        35929,
+        "0,5%"
+      ],
+      [
+        "Demais casos",
+        808928,
+        "11,9%"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "Do total"
+    ],
+    "note": "Em 2026, os nascidos em 2012 atingiram a idade mínima de 14 anos. A cobertura etária também mudou. A alta de 1,73 ponto de Alfa e Z não mede quantos começaram a correr.",
+    "base": "6.813.461 chegadas. Demais casos incluem menores de 14 anos ou geração indefinida. A estimativa de 2025 parte da variação publicada.",
+    "web": [
+      45,
+      46
+    ]
+  },
+  {
+    "p": 25,
+    "title": "Mais de um quarto das contas já associou resultados",
+    "lead": "O comportamento dos usuários do Road Runners também aparece fora das provas. Entre as contas cadastradas, 10.784 incluíram eventos no calendário e 7.046 indicaram equipe ou assessoria.",
+    "big": "64.360",
+    "caption": "contas cadastradas no Road Runners até 16 de dezembro de 2026.",
+    "chart": "Ações registradas nas contas da plataforma",
+    "kind": "dots",
+    "rows": [
+      [
+        "Associaram resultados",
+        27.5,
+        "27,5%"
+      ],
+      [
+        "Usaram o calendário",
+        16.8,
+        "16,8%"
+      ],
+      [
+        "Conectaram o Strava",
+        13.1,
+        "13,1%"
+      ],
+      [
+        "Equipe ou assessoria",
+        10.9,
+        "10,9%"
+      ],
+      [
+        "Entraram em desafios",
+        7.3,
+        "7,3%"
+      ]
+    ],
+    "head": [
+      "Ação",
+      "Das contas"
+    ],
+    "note": "Entre as 8.341 contas com dados de tênis, a média foi de 2,4 pares ativos. Em 20.249 pares analisados, a distância média registrada chegou a 408 km por par.",
+    "base": "Perfis consultados em 17/12/2026. As 17.692 contas que já associaram resultados também podem aparecer nas demais ações.",
+    "web": [
+      48
+    ]
+  },
+  {
+    "p": 26,
+    "title": "Além da corrida, o fortalecimento lidera",
+    "lead": "O fortalecimento aparece em quase 12 de cada 100 atividades registradas na plataforma. Foram 14.054 sessões a mais que as de caminhada, segunda colocada entre as 11 modalidades analisadas.",
+    "big": "45.238",
+    "caption": "atividades de fortalecimento registradas até 16/12/2026.",
+    "chart": "Atividades mais frequentes além da corrida",
+    "kind": "bars",
+    "rows": [
+      [
+        "Fortalecimento",
+        45238,
+        "45.238"
+      ],
+      [
+        "Caminhada",
+        31184,
+        "31.184"
+      ],
+      [
+        "Treino livre",
+        22106,
+        "22.106"
+      ],
+      [
+        "Pedal",
+        19108,
+        "19.108"
+      ],
+      [
+        "Natação",
+        5757,
+        "5.757"
+      ]
+    ],
+    "head": [
+      "Modalidade",
+      "Atividades"
+    ],
+    "note": "Treino livre e pedal somaram 41.214 sessões. Uma pessoa pode registrar várias atividades, mesmo sem participar de nenhuma prova.",
+    "base": "379.453 atividades no Road Runners de 01/01 a 16/12/2026, incluindo corrida. A versão web detalha as 11 modalidades.",
+    "web": [
+      49
+    ]
+  },
+  {
+    "p": 27,
+    "title": "Em 53% das contas vinculadas, duas ou mais provas",
+    "lead": "Em 2026, só 19.965 das 6.813.461 chegadas tinham vínculo verificado com uma conta. A cobertura caiu de 1,00% para 0,29% em um ano e variou de 0,15% nos 5 km a 4,13% nos 42 km.",
+    "big": "53,23%",
+    "caption": "das 5.612 contas vinculadas registraram ao menos duas provas. São 2.987 contas.",
+    "chart": "Distribuição de contas por número de provas",
+    "kind": "waffle",
+    "rows": [
+      [
+        "Uma prova",
+        2625,
+        "2.625"
+      ],
+      [
+        "Duas provas",
+        814,
+        "814"
+      ],
+      [
+        "De 3 a 5",
+        1115,
+        "1.115"
+      ],
+      [
+        "De 6 a 9",
+        610,
+        "610"
+      ],
+      [
+        "10 ou mais",
+        448,
+        "448"
+      ]
+    ],
+    "head": [
+      "Provas em 2026",
+      "Contas"
+    ],
+    "note": "Nas 2.982 contas com provas em dias diferentes, o intervalo mediano entre a primeira e a segunda data foi de 35 dias. Essa frequência descreve só o público vinculado.",
+    "base": "Vínculos consultados em 19/12/2026. Dois percursos na mesma prova contam uma vez. As 5.612 contas somam 19.499 participações.",
+    "web": [
+      50,
+      51
+    ]
+  },
+  {
+    "p": 28,
+    "title": "Uma em dez participações se repetiu no ano seguinte",
+    "lead": "Em 2025, identificamos 27.372 combinações de conta e prova nos eventos comparáveis. Em 2026, 2.700 delas voltaram a aparecer na mesma prova.",
+    "big": "9,86%",
+    "caption": "das participações vinculadas de 2025 tiveram retorno observado em 2026.",
+    "chart": "Distância nos 2.700 retornos observados",
+    "kind": "stack",
+    "rows": [
+      [
+        "Repetiram a distância",
+        1850,
+        "1.850"
+      ],
+      [
+        "Sem repetição identificada",
+        850,
+        "850"
+      ]
+    ],
+    "head": [
+      "Percurso",
+      "Retornos"
+    ],
+    "note": "Contando cada conta apenas uma vez, 1.543 das 9.957 voltaram a pelo menos uma prova, ou 15,50%. Entre os retornos, 68,5% repetiram uma distância exata.",
+    "base": "Dos 1.611 pares, 1.387 tinham vínculos em 2025. Um retorno pode ficar invisível se a conta não associar o resultado de 2026.",
+    "web": [
+      52
+    ]
+  },
+  {
+    "p": 29,
+    "title": "As mulheres responderam por 93,4% da alta nas mesmas provas",
+    "lead": "Nas 1.611 provas comparáveis, as mulheres passaram de 52,23% para 53,11% das chegadas. O volume feminino subiu 3,93%, enquanto o masculino avançou 0,29%.",
+    "big": "+51.831",
+    "caption": "chegadas femininas em um saldo de 55.487 nas provas comparáveis.",
+    "chart": "Saldo de chegadas por gênero, de 2025 a 2026",
+    "kind": "waterfall",
+    "rows": [
+      [
+        "Feminino",
+        51831,
+        "+51.831"
+      ],
+      [
+        "Masculino",
+        3518,
+        "+3.518"
+      ],
+      [
+        "Sem classificação F/M",
+        138,
+        "+138"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "Chegadas"
+    ],
+    "note": "Na base nacional, as mulheres responderam por 981.723 das 1.666.813 chegadas adicionais, ou 58,9% do aumento. A participação feminina no total chegou a 54,36%.",
+    "base": "Provas comparáveis, de 2.526.043 a 2.581.530 chegadas. Os totais nacionais também refletem mudanças de calendário e cobertura.",
+    "web": [
+      15
+    ]
+  },
+  {
+    "p": 30,
+    "title": "Elas são maioria na faixa até 5 km",
+    "lead": "Das 4.237.964 chegadas na faixa mais curta, 2.536.375 foram femininas. Na faixa seguinte a proporção fica próxima da metade. A partir dos 30 km, cai para cerca de uma em quatro.",
+    "big": "59,85%",
+    "caption": "das chegadas de rua na faixa até 5 km são de mulheres.",
+    "chart": "Participação feminina em cada faixa de rua",
+    "kind": "dots",
+    "rows": [
+      [
+        "Até 5 km",
+        59.85,
+        "59,85%"
+      ],
+      [
+        "6 a 10 km",
+        48.64,
+        "48,64%"
+      ],
+      [
+        "11 a 29 km",
+        39.44,
+        "39,44%"
+      ],
+      [
+        "30 km ou mais",
+        25.06,
+        "25,06%"
+      ]
+    ],
+    "head": [
+      "Faixa",
+      "Feminino"
+    ],
+    "note": "Nas 1.611 provas comparáveis, a faixa até 5 km ganhou 17.849 chegadas femininas e perdeu 2.176 masculinas. A página 35 mostra as distâncias dentro de cada gênero.",
+    "base": "Brasil, 6.747.479 chegadas de rua com distância válida em 2026. Cada percentual usa todas as chegadas da faixa, inclusive sem gênero.",
+    "web": [
+      21,
+      17
+    ]
+  },
+  {
+    "p": 31,
+    "title": "A maioria feminina passou de 815 para 959 provas",
+    "lead": "Em 2025, 815 provas tinham mais de metade das chegadas femininas. Em 2026, foram 959. Entre as duas edições, 247 provas passaram a ter maioria feminina e 103 deixaram de ter.",
+    "big": "59,53%",
+    "caption": "das provas comparáveis tiveram maioria feminina em 2026, ante 50,59% em 2025.",
+    "chart": "Maioria feminina nas 1.611 provas comparáveis",
+    "kind": "flow",
+    "rows": [
+      [
+        "Nos dois anos",
+        712,
+        "712"
+      ],
+      [
+        "Passaram a ter",
+        247,
+        "247"
+      ],
+      [
+        "Deixaram de ter",
+        103,
+        "103"
+      ],
+      [
+        "Em nenhum ano",
+        549,
+        "549"
+      ]
+    ],
+    "head": [
+      "Situação",
+      "Provas"
+    ],
+    "note": "O cálculo inclui todas as chegadas, mesmo sem gênero identificado. Empates em 50% ficam fora da maioria. Foram 10 empates em 2025 e 11 em 2026.",
+    "base": "Cada prova tem o mesmo peso, independentemente do público. Período de 1º de janeiro a 16 de dezembro nos dois anos.",
+    "web": [
+      54
+    ]
+  },
+  {
+    "p": 32,
+    "title": "Menos chegadas femininas, maior participação",
+    "lead": "Em 1.010 provas, a participação das mulheres aumentou. Em 717 delas também houve mais chegadas femininas, mas em outras 289 o volume caiu. Nessas provas, o total caiu mais depressa.",
+    "big": "289",
+    "caption": "provas ganharam participação feminina mesmo com menos chegadas de mulheres.",
+    "chart": "Provas por mudança na parcela e no volume feminino",
+    "kind": "table",
+    "rows": [
+      [
+        "Subiu",
+        "717",
+        "4",
+        "289"
+      ],
+      [
+        "Estável",
+        "18",
+        "1",
+        "13"
+      ],
+      [
+        "Caiu",
+        "204",
+        "1",
+        "364"
+      ]
+    ],
+    "head": [
+      "Parcela",
+      "Mais chegadas",
+      "Mesmo nº",
+      "Menos"
+    ],
+    "note": "Entre 213 provas com 100 a 499 chegadas em 2025, as mulheres de 40 a 49 anos na faixa até 5 km passaram de 5.626 a 7.861 chegadas. Nas 10 de 5 mil ou mais, de 7.294 a 6.340.",
+    "base": "Matriz de 1.611 pares. O exemplo usa 375 pares com idade completa, porte de 2025 e percursos de rua. A web permite refazer o recorte.",
+    "web": [
+      55,
+      18,
+      19
+    ]
+  },
+  {
+    "p": 33,
+    "title": "No interior, elas são maioria em 55,5% das provas",
+    "lead": "Fora das capitais, a parcela de provas com maioria feminina avançou de 44,68% para 55,50%. Entre as 1.063 provas do interior, 195 passaram a ter maioria feminina e 80 deixaram de ter.",
+    "big": "+115",
+    "caption": "provas com maioria feminina no interior. Nas capitais, o saldo foi de 29.",
+    "chart": "Provas com maioria feminina em cada recorte",
+    "kind": "table",
+    "rows": [
+      [
+        "Capitais",
+        "548",
+        "340",
+        "369"
+      ],
+      [
+        "Interior",
+        "1.063",
+        "475",
+        "590"
+      ],
+      [
+        "100 a 499 chegadas",
+        "622",
+        "245",
+        "323"
+      ],
+      [
+        "5 mil ou mais",
+        "106",
+        "54",
+        "62"
+      ],
+      [
+        "5 km",
+        "1.148",
+        "853",
+        "905"
+      ],
+      [
+        "10 km",
+        "773",
+        "97",
+        "114"
+      ],
+      [
+        "21 km",
+        "170",
+        "3",
+        "5"
+      ],
+      [
+        "42 km",
+        "41",
+        "0",
+        "0"
+      ]
+    ],
+    "head": [
+      "Recorte",
+      "Pares",
+      "2025",
+      "2026"
+    ],
+    "note": "Nos 5 km, 905 das 1.148 provas tiveram maioria feminina em 2026. Nos 10 km, foram 114 de 773. Cada cálculo considera só as chegadas da distância indicada.",
+    "base": "Sede da prova, porte em 2025 ou distância de rua presente em ambos os anos. Os recortes se sobrepõem. Porte em chegadas.",
+    "web": [
+      56
+    ]
+  },
+  {
+    "p": 34,
+    "title": "O avanço persiste sem as exclusivas confirmadas",
+    "lead": "Oito provas declararam exclusividade feminina em pelo menos uma edição. Mesmo ao retirar esses oito pares, a proporção de provas com maioria feminina avançou de 50,34% para 59,33%.",
+    "big": "951",
+    "caption": "das 1.603 provas restantes tiveram maioria feminina em 2026.",
+    "chart": "Provas com maioria feminina em cada seleção",
+    "kind": "slope",
+    "rows": [
+      [
+        "Todas as 1.611",
+        50.59,
+        "50,59%",
+        59.53,
+        "59,53%"
+      ],
+      [
+        "Sem as 8 exclusivas",
+        50.34,
+        "50,34%",
+        59.33,
+        "59,33%"
+      ]
+    ],
+    "head": [
+      "Provas",
+      "2025",
+      "2026"
+    ],
+    "note": "Em 1.515 pares faltou uma declaração nos dois anos. A ausência de confirmação limita a comparação. Na web, filtre cada prova por transição, parcela, volume, sede ou porte.",
+    "base": "A exclusividade exige declaração expressa nas regras ou no cadastro. O título e a presença de mulheres em todas as chegadas não bastam.",
+    "web": [
+      57,
+      58
+    ]
+  },
+  {
+    "p": 35,
+    "title": "Os 5 km superam as demais distâncias juntas",
+    "lead": "Pelo quilômetro inteiro, os 5 km reúnem 3.842.149 chegadas, ou 56,94% do total. Ao incluir os percursos mais curtos, a faixa até 5 km alcança 62,81% das chegadas de rua com distância válida.",
+    "big": "56,94%",
+    "caption": "das chegadas de rua ocorreram em percursos de 5 km a menos de 6 km.",
+    "chart": "Distância dentro de cada gênero em 2026",
+    "kind": "dots",
+    "rows": [
+      [
+        "Até 5 km",
+        69.1,
+        "69,1%",
+        55.3,
+        "55,3%"
+      ],
+      [
+        "6 a 10 km",
+        23.2,
+        "23,2%",
+        29.3,
+        "29,3%"
+      ],
+      [
+        "11 a 29 km",
+        7,
+        "7,0%",
+        12.8,
+        "12,8%"
+      ],
+      [
+        "30 km ou mais",
+        0.7,
+        "0,7%",
+        2.5,
+        "2,5%"
+      ]
+    ],
+    "head": [
+      "Faixa",
+      "Feminino",
+      "Masculino"
+    ],
+    "note": "A página 30 parte da distância. Aqui, a comparação é entre as 3.672.520 chegadas femininas e as 3.072.244 masculinas. Para os dois grupos, a faixa mais curta lidera.",
+    "base": "6.747.479 chegadas de rua com distância válida. A conta geral inclui 2.715 sem classificação feminina ou masculina.",
+    "web": [
+      59,
+      60
+    ]
+  },
+  {
+    "p": 36,
+    "title": "Até 5 km, quase uma em cinco chegadas é da geração Z",
+    "lead": "Ao reunir todas as chegadas de rua em percursos de menos de 6 km, encontramos 797.453 da geração Z. Só os millennials, com 1.892.829, têm participação maior nessa faixa.",
+    "big": "18,82%",
+    "caption": "das 4.237.964 chegadas na faixa até 5 km são da geração Z.",
+    "chart": "Gerações na faixa até 5 km em 2026",
+    "kind": "stack",
+    "rows": [
+      [
+        "Alfa",
+        59617,
+        "1,4%"
+      ],
+      [
+        "Geração Z",
+        797453,
+        "18,8%"
+      ],
+      [
+        "Millennials",
+        1892829,
+        "44,7%"
+      ],
+      [
+        "Geração X",
+        768929,
+        "18,1%"
+      ],
+      [
+        "Boomers",
+        172413,
+        "4,1%"
+      ],
+      [
+        "Pré-1946",
+        24245,
+        "0,6%"
+      ],
+      [
+        "Demais casos",
+        522478,
+        "12,3%"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "Da distância"
+    ],
+    "note": "No extremo oposto, a geração Z responde por 11,5% das 104.658 chegadas de 30 km ou mais. Os millennials sobem de 44,7% na faixa curta para 55,0% na longa.",
+    "base": "O total da distância inclui menores de 14 anos e chegadas sem geração definida, agrupados em demais casos. Veja a leitura inversa na página 37 e os critérios na página 92.",
+    "web": [
+      61
+    ]
+  },
+  {
+    "p": 37,
+    "title": "Na geração Z, duas em três chegadas são até 5 km",
+    "lead": "Partimos das 797.453 chegadas da página 36. Agora o ponto de partida são as 1.205.324 chegadas da geração Z em todas as distâncias de rua válidas.",
+    "big": "66,16%",
+    "caption": "das chegadas de rua da geração Z se concentram na faixa até 5 km.",
+    "chart": "Distâncias da geração Z em 2026",
+    "kind": "stack",
+    "rows": [
+      [
+        "Até 5 km",
+        797453,
+        "66,2%"
+      ],
+      [
+        "6 a 10 km",
+        294414,
+        "24,4%"
+      ],
+      [
+        "11 a 29 km",
+        101448,
+        "8,4%"
+      ],
+      [
+        "30 km ou mais",
+        12009,
+        "1,0%"
+      ]
+    ],
+    "head": [
+      "Faixa",
+      "Da geração"
+    ],
+    "note": "A faixa até 5 km lidera nas seis gerações. Sua parcela nas chegadas vai de 60,7% entre os nascidos na geração X a 87,0% na geração Alfa. Entre os millennials, é de 61,1%.",
+    "base": "O total de cada geração reúne apenas as chegadas de rua com distância válida. A geração Z inclui os nascidos de 1997 a 2009.",
+    "web": [
+      62
+    ]
+  },
+  {
+    "p": 38,
+    "title": "Os 10 km crescem no país e recuam nas mesmas provas",
+    "lead": "Na base nacional, as chegadas nos 10 km aumentaram 10,72%. Quando acompanhamos as 773 provas que registraram essa distância nos dois anos, o resultado muda de sinal.",
+    "big": "−6,01%",
+    "caption": "foi a variação dos 10 km nas provas comparáveis com essa distância.",
+    "chart": "Variação das chegadas de 2025 a 2026",
+    "kind": "dots",
+    "rows": [
+      [
+        "5 km · 1.148 pares",
+        39.17,
+        "+39,17%",
+        3.24,
+        "+3,24%"
+      ],
+      [
+        "10 km · 773 pares",
+        10.72,
+        "+10,72%",
+        -6.01,
+        "−6,01%"
+      ],
+      [
+        "21 km · 170 pares",
+        21.32,
+        "+21,32%",
+        11.01,
+        "+11,01%"
+      ]
+    ],
+    "head": [
+      "Distância",
+      "Brasil",
+      "Mesmas provas"
+    ],
+    "note": "Nos 5 km, a alta nacional de 39,17% fica em 3,24% entre os pares. O calendário, os percursos e a cobertura dos resultados podem mudar de um ano a outro.",
+    "base": "Cada linha usa as provas com chegadas nessa distância nos dois anos, de 01/01 a 16/12. Uma prova pode entrar em mais de uma linha.",
+    "web": [
+      63
+    ]
+  },
+  {
+    "p": 39,
+    "title": "Quando 5 e 10 km convivem, os 5 km ganham espaço",
+    "lead": "Nas 737 provas que reuniram as duas distâncias em ambos os anos, os 5 km passaram de 70,36% para 72,27% da soma. A parcela cresceu em 508 provas, caiu em 228 e ficou estável em uma.",
+    "big": "+3.102",
+    "caption": "chegadas nas duas distâncias somadas, uma alta de 0,23%.",
+    "chart": "Chegadas em provas com 5 e 10 km nos dois anos",
+    "kind": "table",
+    "rows": [
+      [
+        "5 km",
+        "944.151",
+        "972.086",
+        "+2,96%"
+      ],
+      [
+        "10 km",
+        "397.761",
+        "372.928",
+        "−6,24%"
+      ],
+      [
+        "Soma",
+        "1.341.912",
+        "1.345.014",
+        "+0,23%"
+      ]
+    ],
+    "head": [
+      "Distância",
+      "2025",
+      "2026",
+      "Variação"
+    ],
+    "note": "Nas 103 provas com 5, 10 e 21 km em ambos os anos, o total dos três percursos subiu de 375.194 para 391.716. Os 21 km responderam por 14.349 das 16.522 chegadas a mais.",
+    "base": "Os dois grupos podem se sobrepor. As contagens não permitem acompanhar mudanças individuais de distância.",
+    "web": [
+      64,
+      65
+    ]
+  },
+  {
+    "p": 40,
+    "title": "Os 5 km ganham espaço entre mulheres e homens",
+    "lead": "Nas provas com 5 e 10 km nos dois anos, as chegadas femininas nos 5 km passaram de 562.770 a 587.150. Nos 10 km, caíram de 172.752 a 164.951. Entre os homens, o movimento foi semelhante.",
+    "big": "78,07%",
+    "caption": "das chegadas femininas na dupla de percursos foram nos 5 km em 2026.",
+    "chart": "Variação das chegadas por gênero de 2025 a 2026",
+    "kind": "dots",
+    "rows": [
+      [
+        "Feminino",
+        4.33,
+        "+4,33%",
+        -4.52,
+        "−4,52%"
+      ],
+      [
+        "Masculino",
+        0.93,
+        "+0,93%",
+        -7.57,
+        "−7,57%"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "5 km",
+      "10 km"
+    ],
+    "note": "Nos 10 km, a queda foi maior entre os homens. Considerando só essas duas distâncias, a parcela dos 5 km nas chegadas masculinas passou de 62,89% para 64,92%.",
+    "base": "737 provas, recorte distinto do nacional da página 35. Na web, filtre por percurso, sede, porte, variação ou cobertura das listas.",
+    "web": [
+      66,
+      67
+    ]
+  },
+  {
+    "p": 41,
+    "title": "Depois dos 5 km, 791 contas voltaram em até 180 dias",
+    "lead": "Acompanhamos 1.017 contas com 5 km na primeira data de prova observada no ano. Nos 180 dias seguintes, os 10 km apareceram em 343 delas e os 21 km, em 231.",
+    "big": "35 dias",
+    "caption": "foi o intervalo mediano até a próxima chegada entre as contas que voltaram.",
+    "chart": "Contas com outra chegada nos 180 dias seguintes",
+    "kind": "dots",
+    "rows": [
+      [
+        "Qualquer distância",
+        77.8,
+        "77,8%"
+      ],
+      [
+        "10 km",
+        33.7,
+        "33,7%"
+      ],
+      [
+        "21 km",
+        22.7,
+        "22,7%"
+      ],
+      [
+        "42 km",
+        10,
+        "10,0%"
+      ]
+    ],
+    "head": [
+      "Percurso",
+      "Das 1.017 contas"
+    ],
+    "note": "Uma conta pode aparecer em vários percursos, em qualquer ordem. Em 2026, a cobertura dos vínculos variou de 0,15% nos 5 km a 4,13% nos 42 km.",
+    "base": "Primeira data de 01/01 a 19/06/2026. O registro inicial pode ser de alguém experiente. Participações sem vínculo ficam fora.",
+    "web": [
+      53
+    ]
+  },
+  {
+    "p": 42,
+    "title": "Nos 5 km, mais de 1 milhão de chegadas em até meia hora",
+    "lead": "Dos 3.812.962 resultados de 5 km com tempo válido, 1.075.487 ficaram em até 30 minutos. Nos 10 km, 489.373 de 1.001.938 chegaram em até uma hora.",
+    "big": "28,2%",
+    "caption": "das chegadas de 5 km tiveram tempo de até 30 minutos.",
+    "chart": "Chegadas por intervalo de tempo líquido",
+    "kind": "table",
+    "rows": [
+      [
+        "1º intervalo",
+        "Até 20 min",
+        "Até 40 min",
+        "Até 1h30"
+      ],
+      [
+        "Parcela",
+        "2,31%",
+        "2,95%",
+        "4,14%"
+      ],
+      [
+        "2º intervalo",
+        "20 a 25 min",
+        "40 a 50 min",
+        "1h30 a 2h"
+      ],
+      [
+        "Parcela",
+        "9,03%",
+        "14,87%",
+        "39,92%"
+      ],
+      [
+        "3º intervalo",
+        "25 a 30 min",
+        "50 a 60 min",
+        "2h a 2h30"
+      ],
+      [
+        "Parcela",
+        "16,86%",
+        "31,02%",
+        "41,76%"
+      ],
+      [
+        "4º intervalo",
+        "Mais de 30 min",
+        "Mais de 60 min",
+        "Mais de 2h30"
+      ],
+      [
+        "Parcela",
+        "71,79%",
+        "51,16%",
+        "14,17%"
+      ],
+      [
+        "Base válida",
+        "3.812.962",
+        "1.001.938",
+        "409.006"
+      ]
+    ],
+    "head": [
+      "Faixa",
+      "5 km",
+      "10 km",
+      "21 km"
+    ],
+    "note": "O limite superior pertence à faixa que termina nele. Nos 21 km, 180.228 chegadas ficaram em até duas horas, incluindo as que marcaram duas horas exatas.",
+    "base": "Rua, tempo líquido positivo em 2026. Percursos exatos de 5 e 10 km. Nos 21 km, entram distâncias de 21 a menos de 22 km.",
+    "web": [
+      73
+    ]
+  },
+  {
+    "p": 43,
+    "title": "Nos 42 km, 41,78% terminaram em até quatro horas",
+    "lead": "O relógio nacional inclui quatro horas exatas. Entre as 79.614 chegadas com tempo válido nos 42 km, 33.262 ficaram dentro desse limite. A distância e a modalidade seguem em revisão.",
+    "big": "33.262",
+    "caption": "chegadas em até quatro horas na distribuição nacional, ainda em revisão.",
+    "chart": "Distribuição dos tempos líquidos nos 42 km",
+    "kind": "bars",
+    "rows": [
+      [
+        "Até 3h",
+        3464,
+        "3.464"
+      ],
+      [
+        "Acima de 3h até 3h30",
+        9572,
+        "9.572"
+      ],
+      [
+        "Acima de 3h30 até 4h",
+        20226,
+        "20.226"
+      ],
+      [
+        "Acima de 4h até 4h30",
+        19387,
+        "19.387"
+      ],
+      [
+        "Mais de 4h30",
+        26965,
+        "26.965"
+      ]
+    ],
+    "head": [
+      "Tempo",
+      "Chegadas"
+    ],
+    "note": "O especial das dez maiores conta apenas tempos abaixo de 4h. São 22.207 de 50.743 chegadas, ou 43,76%. Também mudam as provas, as distâncias e os critérios de inclusão.",
+    "base": "Em revisão. Rua, 42 a menos de 43 km e tempo líquido positivo. O especial adota 42 a 42,2 km. Veja os critérios na página 85.",
+    "web": [
+      74
+    ]
+  },
+  {
+    "p": 44,
+    "title": "Quatro horas exatas mudam de faixa nos 42 km",
+    "lead": "O Corrida no Ar divide os tempos em oito faixas. Cada limite abre a faixa seguinte. Nas provas de 42 km, por exemplo, a marca de quatro horas já entra na Branca.",
+    "big": "4h00",
+    "caption": "é o início da faixa Branca nos 42 km, segundo a regra que o estudo aplica.",
+    "chart": "Exemplo de classificação em minutos nos 42 km",
+    "kind": "table",
+    "rows": [
+      [
+        "Mestre",
+        "Menos de 150"
+      ],
+      [
+        "Preta",
+        "150 a menos de 165"
+      ],
+      [
+        "Marrom",
+        "165 a menos de 180"
+      ],
+      [
+        "Vermelha",
+        "180 a menos de 195"
+      ],
+      [
+        "Azul",
+        "195 a menos de 210"
+      ],
+      [
+        "Amarela",
+        "210 a menos de 225"
+      ],
+      [
+        "Laranja",
+        "225 a menos de 240"
+      ],
+      [
+        "Branca",
+        "240 ou mais"
+      ]
+    ],
+    "head": [
+      "Faixa",
+      "Tempo líquido em minutos"
+    ],
+    "note": "O Corrida no Ar exige tempo positivo, prova elegível no ranking e indicação explícita de que a pessoa não tem deficiência. Aceita outras modalidades além da rua.",
+    "base": "Método em revisão. A divulgação dos volumes depende da conferência das regras, dos tempos e da identificação de pessoas com deficiência.",
+    "web": [
+      75
+    ]
+  }
+]

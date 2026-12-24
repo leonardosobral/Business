@@ -15,6 +15,7 @@ CREATE TABLE public.tb_evento_corridas (
     url_wiclax text,
     url_resultado text
 );
+CREATE TABLE public.tb_evento_corridas_percursos (id_evento integer, percurso_evento numeric, unidade_de_medida text);
 CREATE TABLE public.tb_cidades (cod_cidade integer NOT NULL, nome_cidade text NOT NULL, uf text NOT NULL);
 INSERT INTO public.tb_cidades VALUES (4106902,'Curitiba','PR'),(4209102,'Joinville','SC'),(4304606,'Canoas','RS'),(4102109,'Balsa Nova','PR'),(4113700,'Londrina','PR'),(4205407,'Florianópolis','SC');
 CREATE TABLE public.tb_log (

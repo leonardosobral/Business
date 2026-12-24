@@ -1,0 +1,72 @@
+{
+  "fonte": "estudo.edicoes_2025_2026_20261216_r2",
+  "matcher_sha256": "8fbb97997c443f76099491c1f2cc43e9f45bf304da62c80dae8efd1a34880fcf",
+  "corte": "2026-12-16",
+  "referencia": "2025-12-16",
+  "metodologia": "Eventos ativos na carga física r2. As reservas da execução 393 já saíram do calendário de 2026. Unicidade no calendário anual por cidade, UF e tipo. Prioridade para o vínculo cadastrado, exceto circuitos. Segunda passagem pelo nome normalizado. Até 90 dias de diferença sazonal e ordinais consecutivos quando ambos disponíveis. Variação das somas das conclusões nos pares. A cobertura da coleta pode variar.",
+  "pares_fora_da_janela": 52,
+  "pares_so_2025_com_resultados": 111,
+  "pares_so_2026_com_resultados": 209,
+  "calendario": {
+    "2025": {
+      "cadastradas": 9180,
+      "com_coleta": 5044,
+      "com_concluintes": 5042,
+      "participacoes": 5211364,
+      "ultima_prova": "2025-12-16"
+    },
+    "2026": {
+      "cadastradas": 12495,
+      "com_coleta": 8008,
+      "com_concluintes": 7960,
+      "participacoes": 6861936,
+      "ultima_prova": "2026-12-13"
+    }
+  },
+  "totais": {
+    "2025": 5211364,
+    "2026": 6861936
+  },
+  "coorte_pareada": {
+    "pares": 982,
+    "concluintes_2025": 1764735,
+    "concluintes_2026": 1787292,
+    "delta": 22557,
+    "variacao_pct": "1.278208909552992375625802200",
+    "cresceram": 520,
+    "cairam": 460,
+    "iguais": 2,
+    "cobertura_2025_pct": "33.86320740596895553640083479",
+    "cobertura_2026_pct": "26.04646851850556461033737418"
+  },
+  "somente_vinculo_cadastrado": {
+    "pares": 907,
+    "concluintes_2025": 1678042,
+    "concluintes_2026": 1695691,
+    "delta": 17649,
+    "variacao_pct": "1.051761517292177430600664300",
+    "cresceram": 483,
+    "cairam": 422,
+    "iguais": 2
+  },
+  "somente_nome_normalizado": {
+    "pares": 75,
+    "concluintes_2025": 86693,
+    "concluintes_2026": 91601,
+    "delta": 4908,
+    "variacao_pct": "5.661356741605435271590555200",
+    "cresceram": 37,
+    "cairam": 38,
+    "iguais": 0
+  },
+  "coorte_mesmos_percursos": {
+    "pares": 710,
+    "concluintes_2025": 1419943,
+    "concluintes_2026": 1419561,
+    "delta": -382,
+    "variacao_pct": "-0.0269024883393206628716786500",
+    "cresceram": 357,
+    "cairam": 351,
+    "iguais": 2
+  }
+}

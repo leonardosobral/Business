@@ -1,0 +1,1126 @@
+[
+  {
+    "p": 71,
+    "title": "Mais da metade das provas tem menos de 500 chegadas",
+    "lead": "As 4.437 corridas de rua com até 499 chegadas somam 17,1% das participações. No outro extremo, apenas 168 provas chegam à marca de 5 mil e reúnem 22,6% das chegadas.",
+    "big": "57,4%",
+    "caption": "das corridas de rua do ranking têm menos de 500 chegadas.",
+    "chart": "Peso de cada faixa nas provas e nas chegadas",
+    "kind": "dots",
+    "rows": [
+      [
+        "1 a 99",
+        5.1,
+        "5,1%",
+        0.4,
+        "0,4%"
+      ],
+      [
+        "100 a 499",
+        52.3,
+        "52,3%",
+        16.7,
+        "16,7%"
+      ],
+      [
+        "500 a 999",
+        21.3,
+        "21,3%",
+        17,
+        "17,0%"
+      ],
+      [
+        "1.000 a 4.999",
+        19.1,
+        "19,1%",
+        43.4,
+        "43,4%"
+      ],
+      [
+        "5.000 ou mais",
+        2.2,
+        "2,2%",
+        22.6,
+        "22,6%"
+      ]
+    ],
+    "head": [
+      "Chegadas por prova",
+      "Provas",
+      "Chegadas"
+    ],
+    "note": "A mediana é de 414 chegadas por prova. O peso das maiores eleva a média para 872,5. As páginas 10 a 12 mostram como o porte mudou entre 2025 e 2026.",
+    "base": "7.732 provas de rua elegíveis ao ranking em 2026. Somamos todas as distâncias de cada evento. Listas parciais podem reduzir o porte observado.",
+    "web": [
+      102
+    ]
+  },
+  {
+    "p": 72,
+    "title": "As 774 maiores corridas reúnem quase metade das chegadas",
+    "lead": "Das 7.732 corridas de rua do ranking, as 774 maiores somam mais de 3,26 milhões de chegadas. Outras 6.958 provas dividiram os 51,6% restantes.",
+    "big": "48,4%",
+    "caption": "das 6.746.141 chegadas nas corridas de rua elegíveis ao ranking.",
+    "chart": "Como se distribuem as chegadas de rua",
+    "kind": "waffle",
+    "rows": [
+      [
+        "774 maiores",
+        3264435,
+        "3.264.435"
+      ],
+      [
+        "Demais provas",
+        3481706,
+        "3.481.706"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "Chegadas"
+    ],
+    "note": "Uma prova de rua com 1.338 chegadas ficou fora do ranking. Seus resultados permanecem no total nacional. Na página 76 a unidade de comparação passa a ser o organizador.",
+    "base": "Classificamos as provas pelo total de chegadas em 2026. Para obter o grupo dos 10% maiores eventos, arredondamos o número de provas para cima.",
+    "web": [
+      103
+    ]
+  },
+  {
+    "p": 73,
+    "title": "De 800 para 920 chegadas. É muito para essa prova?",
+    "lead": "Uma equipe precisa definir o espaço para a chegada na próxima edição. Para avaliar se 920 conclusões indicam um público grande, ela busca eventos de porte semelhante.",
+    "big": "+15%",
+    "caption": "de crescimento no cenário simulado. São 120 chegadas a mais em um ano.",
+    "chart": "Como escolher o grupo de referência",
+    "kind": "table",
+    "rows": [
+      [
+        "Ano que define o porte",
+        "2026",
+        "2025"
+      ],
+      [
+        "Chegadas no exemplo",
+        "920",
+        "800"
+      ],
+      [
+        "Faixa de chegadas",
+        "500 a 999",
+        "500 a 999"
+      ],
+      [
+        "Grupo de referência",
+        "1.669 provas",
+        "343 pares"
+      ],
+      [
+        "Mediana do grupo",
+        "672 chegadas",
+        "+0,95%"
+      ]
+    ],
+    "head": [
+      "Critério",
+      "Público atual",
+      "Crescimento"
+    ],
+    "note": "Na versão web, escolha a sede, o mês e a modalidade. Ao selecionar uma prova cadastrada, ela sai da referência. A simulação mantém todos os eventos.",
+    "base": "Cenário fictício. Brasil, todas as modalidades, de 1º de janeiro a 16 de dezembro em cada ano. O porte considera todas as distâncias da prova.",
+    "web": [
+      28
+    ]
+  },
+  {
+    "p": 74,
+    "title": "A mesma prova se destaca mais pelo público que pela alta",
+    "lead": "Com 920 chegadas, o exemplo supera 1.534 das 1.669 provas da mesma faixa de porte e empata com uma. Já a alta de 15% supera a de 216 dos 343 pares, sem empate.",
+    "big": "62,97",
+    "caption": "é o percentil do crescimento simulado. Em volume, a prova alcança 91,94.",
+    "chart": "Posição do exemplo em percentis, de 0 a 100",
+    "kind": "dots",
+    "rows": [
+      [
+        "Chegadas em 2026",
+        91.94,
+        "91,94"
+      ],
+      [
+        "Crescimento anual",
+        62.97,
+        "62,97"
+      ]
+    ],
+    "head": [
+      "Indicador",
+      "Percentil"
+    ],
+    "note": "A metade central das variações vai de −13,89% a +26,75%. No comparador da versão web, abra a lista de provas de cada grupo e baixe os critérios para repetir a seleção.",
+    "base": "O percentil conta a parcela de provas abaixo do valor, com metade do peso para empates. Cada prova contribui uma vez. Exemplo da página 73.",
+    "web": [
+      29,
+      30
+    ]
+  },
+  {
+    "p": 75,
+    "title": "Em 79% das provas, falta identificar quem organiza",
+    "lead": "Em 2026, identificamos o organizador de 2.464 provas pelos nomes padronizados. O cadastro de fornecedores permitiu identificar outras 145. As fontes se sobrepõem em 73 eventos.",
+    "big": "9.812",
+    "caption": "provas ficaram sem identificação do organizador, de um total de 12.421.",
+    "chart": "Identificação do organizador nos cadastros de 2026",
+    "kind": "stack",
+    "rows": [
+      [
+        "Só nome padronizado",
+        2391,
+        "2.391"
+      ],
+      [
+        "Só fornecedor",
+        145,
+        "145"
+      ],
+      [
+        "Ambas as fontes",
+        73,
+        "73"
+      ],
+      [
+        "Sem identificação",
+        9812,
+        "9.812"
+      ]
+    ],
+    "head": [
+      "Fonte",
+      "Provas"
+    ],
+    "note": "Cronometrar é uma função distinta. Só seis provas tinham fornecedor de cronometragem identificado. A falta desse registro deixa em aberto quem prestou o serviço.",
+    "base": "Calendário nacional de 2026. Cada prova entra em uma categoria. A parcela com nome padronizado passou de 55,73% em 2025 para 19,84% em 2026.",
+    "web": [
+      31
+    ]
+  },
+  {
+    "p": 76,
+    "title": "Dez organizadores respondem por 641 mil chegadas",
+    "lead": "Entre as 2.071.352 chegadas com organizador identificado pelo nome padronizado, os dez maiores somam 641.197. Ao incluir todas as chegadas do país, a parcela desse grupo cai para 9,41%.",
+    "big": "30,96%",
+    "caption": "das chegadas atribuídas a um organizador estão nas provas dos dez maiores.",
+    "chart": "Participação dos maiores no volume atribuído em 2026",
+    "kind": "dots",
+    "rows": [
+      [
+        "Maior",
+        2.44,
+        "2,44%",
+        6.55,
+        "6,55%"
+      ],
+      [
+        "5 maiores",
+        9.13,
+        "9,13%",
+        21.19,
+        "21,19%"
+      ],
+      [
+        "10 maiores",
+        14.12,
+        "14,12%",
+        30.96,
+        "30,96%"
+      ],
+      [
+        "20 maiores",
+        22.24,
+        "22,24%",
+        43.03,
+        "43,03%"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "Provas",
+      "Chegadas"
+    ],
+    "note": "Por número de eventos, os dez maiores reúnem 348 das 2.464 provas atribuídas. A ordem pode mudar conforme o critério. As lacunas impedem estimar a participação no mercado.",
+    "base": "672 nomes padronizados em 2026. Ordenamos separadamente por provas e por chegadas, sem somar os vínculos do cadastro de fornecedores.",
+    "web": [
+      32
+    ]
+  },
+  {
+    "p": 77,
+    "title": "O mapa dos circuitos tem 39 sedes a menos nas mesmas 27 UFs",
+    "lead": "Há registros de circuito em 117 municípios em 2025 e 78 em 2026. Entre eles, 66 aparecem nos dois anos, 51 só em 2025 e 12 só em 2026.",
+    "big": "195",
+    "caption": "provas com vínculo explícito a um circuito somaram 466.379 chegadas em 2026.",
+    "chart": "Provas de circuito por região da sede",
+    "kind": "slope",
+    "rows": [
+      [
+        "Sudeste",
+        163,
+        "163",
+        70,
+        "70"
+      ],
+      [
+        "Sul",
+        46,
+        "46",
+        50,
+        "50"
+      ],
+      [
+        "Nordeste",
+        83,
+        "83",
+        43,
+        "43"
+      ],
+      [
+        "Centro-Oeste",
+        31,
+        "31",
+        20,
+        "20"
+      ],
+      [
+        "Norte",
+        22,
+        "22",
+        12,
+        "12"
+      ]
+    ],
+    "head": [
+      "Região",
+      "2025",
+      "2026"
+    ],
+    "note": "O Sul foi a única região com mais provas vinculadas. No país, o Circuito Live! Run XP ampliou sua presença de 44 para 53 municípios.",
+    "base": "Cada prova conta uma vez. O vínculo de 12.226 eventos em 2026 ficou desconhecido. Mudanças nos cadastros podem alterar a presença observada.",
+    "web": [
+      33
+    ]
+  },
+  {
+    "p": 78,
+    "title": "102 etapas voltam ao mesmo circuito",
+    "lead": "Receber provas de circuito em dois anos seguidos não garante que uma cidade manteve a mesma etapa. Para medir a continuidade, comparamos edições da mesma prova vinculadas ao mesmo circuito.",
+    "big": "52,04%",
+    "caption": "dos 196 vínculos de 2026 também aparecem na edição de 2025 da mesma prova.",
+    "chart": "Vínculos de 2026 com edição anterior no circuito",
+    "kind": "ring",
+    "rows": [
+      [
+        "Mesmo circuito nos dois anos",
+        52.04081632653062,
+        "52,04%"
+      ]
+    ],
+    "head": [
+      "Recorrência",
+      "Parcela"
+    ],
+    "note": "Oito etapas mudaram de título. Em Florianópolis, a etapa do Circuito Angeloni passou a usar o nome Floripa. Foram 897 chegadas em 2025 e 800 em 2026.",
+    "base": "Cada vínculo entre prova e circuito conta uma vez por ano. Dos 94 vistos só em 2026, nove têm par em 2025 sem esse vínculo. Pode haver lacunas.",
+    "web": [
+      34
+    ]
+  },
+  {
+    "p": 79,
+    "title": "O menor preço geral tem mediana de R$ 90",
+    "lead": "Encontramos preço geral ou adulto em 902 das 12.045 provas de rua elegíveis ao ranking. Em 504 delas, o menor anúncio ficou acima de R$ 50 e até R$ 100.",
+    "big": "7,49%",
+    "caption": "das provas de rua elegíveis ao ranking tinham preço geral identificável.",
+    "chart": "Menor preço geral em 2026, por número de provas",
+    "kind": "bars",
+    "rows": [
+      [
+        "Até R$ 50",
+        92,
+        "92"
+      ],
+      [
+        "Mais de R$ 50 até R$ 100",
+        504,
+        "504"
+      ],
+      [
+        "Mais de R$ 100 até R$ 150",
+        206,
+        "206"
+      ],
+      [
+        "Mais de R$ 150 até R$ 200",
+        78,
+        "78"
+      ],
+      [
+        "Mais de R$ 200",
+        22,
+        "22"
+      ]
+    ],
+    "head": [
+      "Faixa de preço",
+      "Provas"
+    ],
+    "note": "Em 2.517 provas havia ofertas sem preço geral identificável. Para outras 8.626, faltavam as opções de inscrição. A mediana descreve só a parcela observada.",
+    "base": "Menor anúncio geral acima de R$ 0,01 por prova de rua elegível ao ranking. Sem taxas adicionais. O valor pago é desconhecido. Amostra em revisão.",
+    "web": [
+      104
+    ]
+  },
+  {
+    "p": 80,
+    "title": "O preço de entrada tem mediana de R$ 60",
+    "lead": "O cadastro pode exibir um preço especial para uma faixa etária ou um grupo com desconto. Entre as 3.257 provas com preço de entrada utilizável, 1.224 anunciaram até R$ 50.",
+    "big": "27,04%",
+    "caption": "das 12.045 provas de rua elegíveis tinham entrada acima de R$ 0,01.",
+    "chart": "Preços de entrada anunciados no cadastro",
+    "kind": "stack",
+    "rows": [
+      [
+        "Até R$ 50",
+        1224,
+        "1.224"
+      ],
+      [
+        "Mais de R$ 50 até R$ 100",
+        1528,
+        "1.528"
+      ],
+      [
+        "Acima de R$ 100",
+        505,
+        "505"
+      ]
+    ],
+    "head": [
+      "Faixa de preço",
+      "Provas"
+    ],
+    "note": "Nas provas com ambos os preços, a entrada mediana muda para R$ 59. A página 84 compara a entrada e a oferta geral dentro de cada prova.",
+    "base": "Valores anunciados em 2026. Excluímos 8.785 cadastros sem preço e três valores de até R$ 0,01. O campo mistura kits, lotes e categorias.",
+    "web": [
+      105
+    ]
+  },
+  {
+    "p": 81,
+    "title": "A mediana vai de R$ 82,50 a R$ 95 entre regiões",
+    "lead": "O Norte registrou a menor mediana da amostra. Centro-Oeste e Sudeste dividiram a maior. A cobertura do preço geral variou de 4% das provas no Centro-Oeste a 10,61% no Nordeste.",
+    "big": "564",
+    "caption": "das 902 provas com preço geral também têm chegadas para medir o porte.",
+    "chart": "Menor preço geral em reais, por região",
+    "kind": "interval",
+    "rows": [
+      [
+        "Centro-Oeste",
+        70,
+        95,
+        139,
+        "44 provas"
+      ],
+      [
+        "Nordeste",
+        69.9,
+        90,
+        120,
+        "345 provas"
+      ],
+      [
+        "Norte",
+        75,
+        82.5,
+        99.9,
+        "81 provas"
+      ],
+      [
+        "Sudeste",
+        69.9,
+        95,
+        119,
+        "263 provas"
+      ],
+      [
+        "Sul",
+        70,
+        90,
+        109.9,
+        "169 provas"
+      ]
+    ],
+    "head": [
+      "Região",
+      "25º percentil",
+      "Mediana",
+      "75º percentil",
+      "Amostra"
+    ],
+    "note": "A mediana foi de R$ 80 nas 294 provas com 100 a 499 chegadas e de R$ 110 nas 129 com 1.000 a 4.999 chegadas. Para medir o porte, somamos todos os percursos de cada evento.",
+    "base": "Ofertas de 2026. A faixa entre os percentis 25 e 75 contém a metade central dos preços. As amostras variam conforme as ofertas disponíveis.",
+    "web": [
+      106
+    ]
+  },
+  {
+    "p": 82,
+    "title": "Os 5 e os 10 km têm o mesmo preço mínimo em 267 provas",
+    "lead": "Das 279 provas com oferta geral nos dois percursos, 267 anunciaram o mesmo preço mínimo. Em nove, os 10 km custavam mais. Em três, custavam menos. A mediana de ambos ficou em R$ 109,90.",
+    "big": "95,7%",
+    "caption": "das provas com as duas distâncias anunciaram o mesmo mínimo nos 5 e 10 km.",
+    "chart": "Preço geral por percurso em toda a amostra de 2026",
+    "kind": "table",
+    "rows": [
+      [
+        "3 km",
+        "85",
+        "R$ 84,90"
+      ],
+      [
+        "5 km",
+        "606",
+        "R$ 95,00"
+      ],
+      [
+        "10 km",
+        "287",
+        "R$ 109,90"
+      ],
+      [
+        "15 km",
+        "16",
+        "R$ 169,92"
+      ],
+      [
+        "21 km",
+        "28",
+        "R$ 142,45"
+      ],
+      [
+        "42 km",
+        "6",
+        "R$ 239,45"
+      ]
+    ],
+    "head": [
+      "Distância",
+      "Provas",
+      "Mediana"
+    ],
+    "note": "Das 902 provas com 2.197 ofertas, 784 informam distância válida. Só 27 reúnem distância, kit e lote na mesma oferta. A tabela inclui provas com um único percurso.",
+    "base": "Mínimo por prova e percurso. Uma prova pode entrar em várias linhas. A classificação de anúncios com a expressão “meia maratona” está em revisão.",
+    "web": [
+      107
+    ]
+  },
+  {
+    "p": 83,
+    "title": "Só 211 provas identificam o kit em alguma oferta",
+    "lead": "Das 902 provas da amostra, 211 informaram o kit e 214 informaram o lote em alguma oferta. Em 734 provas, ao menos uma opção deixou de indicar o kit. Uma prova pode ter ofertas com e sem essa informação.",
+    "big": "23,39%",
+    "caption": "das provas com preço geral identificam ao menos um tipo de kit.",
+    "chart": "Mediana do menor anúncio por rótulo, em reais",
+    "kind": "dots",
+    "rows": [
+      [
+        "Completo ou premium · 108",
+        109.99,
+        "R$ 109,99"
+      ],
+      [
+        "Básico ou simples · 96",
+        85,
+        "R$ 85,00"
+      ],
+      [
+        "Com camiseta · 36",
+        87.4,
+        "R$ 87,40"
+      ],
+      [
+        "Sem camiseta · 55",
+        66,
+        "R$ 66,00"
+      ],
+      [
+        "1º lote · 157",
+        79.9,
+        "R$ 79,90"
+      ],
+      [
+        "2º lote · 84",
+        95.5,
+        "R$ 95,50"
+      ],
+      [
+        "3º lote · 37",
+        100,
+        "R$ 100,00"
+      ]
+    ],
+    "head": [
+      "Rótulo e amostra",
+      "Mediana"
+    ],
+    "note": "A mediana passa de R$ 79,90 no primeiro lote a R$ 100 no terceiro. As amostras mudam de 157 para 37 provas. Para medir um reajuste, seria preciso acompanhar as mesmas ofertas.",
+    "base": "Em cada linha, o número ao lado do rótulo conta provas em 2026. Uma prova pode aparecer em vários grupos. O conteúdo dos kits varia por evento.",
+    "web": [
+      108
+    ]
+  },
+  {
+    "p": 84,
+    "title": "Na mesma prova, a diferença mediana é de R$ 30",
+    "lead": "Em 901 provas, os dois preços estavam disponíveis. Subtraímos a entrada do cadastro do menor preço geral em cada evento. Em 654 casos, o preço geral foi maior.",
+    "big": "72,59%",
+    "caption": "das provas com ambos os valores anunciaram preço geral acima da entrada.",
+    "chart": "Preço geral em relação à entrada na mesma prova",
+    "kind": "waffle",
+    "rows": [
+      [
+        "Acima da entrada",
+        654,
+        "654"
+      ],
+      [
+        "Igual à entrada",
+        243,
+        "243"
+      ],
+      [
+        "Abaixo da entrada",
+        4,
+        "4"
+      ]
+    ],
+    "head": [
+      "Comparação",
+      "Provas"
+    ],
+    "note": "Na mesma amostra, as medianas são R$ 90 e R$ 59. Subtraí-las daria R$ 31. A mediana das diferenças individuais é R$ 30 porque preserva a comparação dentro de cada evento.",
+    "base": "901 de 12.045 provas de rua em 2026. Os anúncios podem ter restrições. Faltam referências de preço em 2025 para medir reajuste anual.",
+    "web": [
+      109
+    ]
+  },
+  {
+    "p": 85,
+    "title": "Os 42 km somam 79.090 chegadas em 96 provas",
+    "lead": "Somamos 79.090 chegadas em 96 provas em 2026, ante 58.832 em 71 provas um ano antes. A maratona respondeu por 1,16% das chegadas do país, ante 1,14% no mesmo período de 2025.",
+    "big": "560",
+    "caption": "resultados de revezamento permanecem na contagem de 2026, ainda em revisão.",
+    "chart": "Como se chega ao total de 2026",
+    "kind": "table",
+    "rows": [
+      [
+        "Rua, de 42 a menos de 43 km",
+        "79.614",
+        "—"
+      ],
+      [
+        "Até 42,2 km inclusive",
+        "79.561",
+        "−53"
+      ],
+      [
+        "Após os filtros da maratona",
+        "79.106",
+        "−455"
+      ],
+      [
+        "Após o ajuste de Floripa",
+        "79.090",
+        "−16"
+      ]
+    ],
+    "head": [
+      "Critério aplicado",
+      "Chegadas",
+      "Diferença"
+    ],
+    "note": "Exigimos tempo positivo e registro explícito fora da categoria PCD. Também filtramos modalidades especiais. Em Floripa, 3.592 resultados oficiais substituíram 3.608 uma única vez.",
+    "base": "Recorte provisório de rua. A seleção dos 42 km inclui equipes e pode mudar com a revisão de modalidade e terreno. Para tempos, consulte a p. 43.",
+    "web": [
+      110
+    ]
+  },
+  {
+    "p": 86,
+    "title": "Nas mesmas 39 maratonas, o volume cresce 11,3%",
+    "lead": "Nos dois anos, 39 maratonas tiveram chegadas comparáveis. Nessas provas, os registros passaram de 53.562 para 59.624. Houve alta em 23 eventos e queda em 16.",
+    "big": "+6.062",
+    "caption": "chegadas nas mesmas provas, de um saldo nacional de 20.258 nos 42 km.",
+    "chart": "Contribuição para o saldo de chegadas, 2025 a 2026",
+    "kind": "waterfall",
+    "rows": [
+      [
+        "Mesmas 39 provas",
+        6062,
+        "+6.062"
+      ],
+      [
+        "Fora dos pares em 2026",
+        19466,
+        "+19.466"
+      ],
+      [
+        "Fora dos pares em 2025",
+        -5270,
+        "−5.270"
+      ]
+    ],
+    "head": [
+      "Grupo",
+      "Chegadas"
+    ],
+    "note": "Considerando todas as provas, o total avançou de 58.832 para 79.090, alta de 34,4%. A diferença entre os dois ritmos de crescimento também pode refletir uma coleta mais ampla.",
+    "base": "Maratonas com chegadas de 1º de janeiro a 16 de dezembro em cada ano. Uma prova sem par pode estar ausente por falta de dados. Ver p. 85.",
+    "web": [
+      110
+    ]
+  },
+  {
+    "p": 87,
+    "title": "Os 42 km chegam a 78 cidades de 24 UFs",
+    "lead": "Em 2025, 59 cidades em 21 UFs tinham resultados de maratona. Em 2026, a distância alcançou mais sedes, mas São Paulo, Rio de Janeiro e Rio Grande do Sul ainda concentraram a maioria das chegadas.",
+    "big": "56,5%",
+    "caption": "das 79.090 chegadas ocorreram nas provas de SP, RJ e RS.",
+    "chart": "Sete UFs com mais chegadas de maratona em 2026",
+    "kind": "slope",
+    "rows": [
+      [
+        "SP",
+        14470,
+        "14.470",
+        15981,
+        "15.981"
+      ],
+      [
+        "RJ",
+        14135,
+        "14.135",
+        15338,
+        "15.338"
+      ],
+      [
+        "RS",
+        8222,
+        "8.222",
+        13388,
+        "13.388"
+      ],
+      [
+        "SC",
+        8519,
+        "8.519",
+        7165,
+        "7.165"
+      ],
+      [
+        "PR",
+        4136,
+        "4.136",
+        7126,
+        "7.126"
+      ],
+      [
+        "MG",
+        397,
+        "397",
+        4684,
+        "4.684"
+      ],
+      [
+        "DF",
+        2259,
+        "2.259",
+        2726,
+        "2.726"
+      ]
+    ],
+    "head": [
+      "UF",
+      "2025",
+      "2026"
+    ],
+    "note": "O Rio Grande do Sul passou de oito para sete provas com resultados. Ainda assim, registrou 5.166 chegadas a mais. Duas provas em Porto Alegre somaram 12.662.",
+    "base": "A UF corresponde à sede do evento. A residência dos participantes pode ser outra. Ausências podem refletir lacunas de coleta. Critérios na p. 85.",
+    "web": [
+      111
+    ]
+  },
+  {
+    "p": 88,
+    "title": "A faixa dos 40 aos 49 anos lidera nas maratonas",
+    "lead": "Das 72.334 chegadas com idade conhecida, 26.697 vieram de pessoas entre 40 e 49 anos. Na faixa dos 30 aos 39, foram outras 24.481.",
+    "big": "70,8%",
+    "caption": "das chegadas com idade conhecida estão na faixa de 30 a 49 anos.",
+    "chart": "Chegadas com idade conhecida em 2026",
+    "kind": "waffle",
+    "rows": [
+      [
+        "30 a 39 anos",
+        24481,
+        "24.481"
+      ],
+      [
+        "40 a 49 anos",
+        26697,
+        "26.697"
+      ],
+      [
+        "Até 29 anos",
+        8265,
+        "8.265"
+      ],
+      [
+        "50 anos ou mais",
+        12891,
+        "12.891"
+      ]
+    ],
+    "head": [
+      "Idade",
+      "Chegadas"
+    ],
+    "note": "Do total de 79.090 chegadas, 18.520 foram de mulheres (23,4%), 60.500 de homens e 70 ficaram sem sexo informado. A parcela feminina foi de 25,1% nas dez maiores e 20,4% nas demais.",
+    "base": "Idade disponível em 91,5%. Os 3.592 resultados oficiais de Floripa, da RaceTag, entram no total por sexo e ficam fora da distribuição etária.",
+    "web": [
+      112
+    ]
+  },
+  {
+    "p": 89,
+    "title": "85 das 96 maratonas também têm chegadas nos 21 km",
+    "lead": "Partindo das maratonas, a presença dos 21 km passou de 60 em 71 provas em 2025 para 85 em 96 em 2026. Em cada ano, apenas 11 maratonas ficaram sem registro de meia.",
+    "big": "88,54%",
+    "caption": "das maratonas de 2026 tiveram chegadas nos 21 km, ante 84,51% em 2025.",
+    "chart": "Chegadas nas 35 provas com ambas as distâncias nos dois anos",
+    "kind": "dots",
+    "rows": [
+      [
+        "21 km",
+        104821,
+        "104.821",
+        124766,
+        "124.766"
+      ],
+      [
+        "Maratona",
+        52182,
+        "52.182",
+        57902,
+        "57.902"
+      ]
+    ],
+    "head": [
+      "Percurso",
+      "2025",
+      "2026"
+    ],
+    "note": "As mesmas 35 provas representam 89,74% dos 39 pares de maratonas e 20,59% dos 170 pares de meias. A página 47 começa pelo universo das meias.",
+    "base": "Em cada edição, as duas distâncias pertencem ao mesmo evento. Meias de 21 a menos de 22 km. Maratonas conforme a seleção da p. 85.",
+    "web": [
+      113
+    ]
+  },
+  {
+    "p": 90,
+    "title": "Dez maratonas concentram 64,2% das chegadas",
+    "lead": "A Maratona Internacional do Rio de Janeiro lidera com 14.120 chegadas. Só essa prova responde por 27,8% do volume das dez maiores, grupo que inclui duas corridas de Porto Alegre.",
+    "big": "50.743",
+    "caption": "chegadas nas dez maiores, entre 79.090 nas 96 maratonas com resultados.",
+    "chart": "As dez maiores maratonas por chegadas em 2026",
+    "kind": "table",
+    "rows": [
+      [
+        "01",
+        "Internacional do Rio de Janeiro",
+        "14.120",
+        "27,5%"
+      ],
+      [
+        "02",
+        "Internacional de Porto Alegre",
+        "7.452",
+        "28,6%"
+      ],
+      [
+        "03",
+        "SP City Marathon",
+        "6.642",
+        "20,4%"
+      ],
+      [
+        "04",
+        "New Balance 42k Porto Alegre",
+        "5.210",
+        "27,2%"
+      ],
+      [
+        "05",
+        "Internacional de São Paulo",
+        "4.266",
+        "16,7%"
+      ],
+      [
+        "06",
+        "Internacional de Floripa",
+        "3.592",
+        "31,4%"
+      ],
+      [
+        "07",
+        "Curitiba",
+        "2.763",
+        "20,7%"
+      ],
+      [
+        "08",
+        "Belo Horizonte",
+        "2.393",
+        "21,9%"
+      ],
+      [
+        "09",
+        "Internacional do Paraná",
+        "2.245",
+        "25,1%"
+      ],
+      [
+        "10",
+        "Monumental de Brasília",
+        "2.060",
+        "22,6%"
+      ]
+    ],
+    "head": [
+      "Posição",
+      "Prova",
+      "Chegadas",
+      "Mulheres"
+    ],
+    "note": "O especial Maratonas do Brasil detalha os tempos de cada prova. A distribuição nacional da página 43 usa outra seleção de percursos e inclui o tempo exato de quatro horas.",
+    "base": "Ordem provisória até 16 de dezembro de 2026. A participação feminina usa o total da respectiva prova. Floripa segue os dados da RaceTag.",
+    "web": [
+      114
+    ]
+  },
+  {
+    "p": 91,
+    "title": "Quem conclui três provas soma três chegadas",
+    "lead": "Contamos os resultados de quem concluiu o percurso, com homologação e código final zero. Uma pessoa pode contribuir várias vezes no ano. O período segue a data de encerramento da prova.",
+    "big": "6.813.461",
+    "caption": "chegadas de 1º de janeiro a 16 de dezembro de 2026, em 7.922 provas.",
+    "chart": "Chegadas de 2025 segundo o período de comparação",
+    "kind": "stack",
+    "rows": [
+      [
+        "1º de jan. a 16 de dez.",
+        5146648,
+        "5.146.648"
+      ],
+      [
+        "17 a 31 de dezembro",
+        169234,
+        "169.234"
+      ]
+    ],
+    "head": [
+      "Período de 2025",
+      "Chegadas"
+    ],
+    "note": "Na base revista de 2025, o ano inteiro soma 5.315.882 chegadas. Para comparar períodos iguais, deixamos de fora as 169.234 dos últimos 15 dias e usamos 5.146.648.",
+    "base": "Calendário nacional revisto. Os dados anuais de 2025 refletem a consulta desta edição. A última prova com chegadas em 2026 terminou em 13/12.",
+    "web": [
+      115
+    ]
+  },
+  {
+    "p": 92,
+    "title": "Em uma de cada sete chegadas, estimamos a geração",
+    "lead": "Usamos o ano de nascimento ou a faixa etária. Se a faixa tem limite superior, começa aos 14 anos ou mais e abrange duas gerações, adotamos a idade central. No empate, vale a menor.",
+    "big": "976.056",
+    "caption": "chegadas classificadas por aproximação, ou 14,3% do total nacional.",
+    "chart": "Anos de nascimento adotados em 2026",
+    "kind": "table",
+    "rows": [
+      [
+        "Alfa",
+        "2010 a 2012",
+        "69.008"
+      ],
+      [
+        "Z",
+        "1997 a 2009",
+        "1.214.606"
+      ],
+      [
+        "Millennials",
+        "1981 a 1996",
+        "3.129.875"
+      ],
+      [
+        "X",
+        "1965 a 1980",
+        "1.279.903"
+      ],
+      [
+        "Boomers",
+        "1946 a 1964",
+        "275.212"
+      ],
+      [
+        "Pré-1946",
+        "Até 1945",
+        "35.929"
+      ],
+      [
+        "Menores de 14 anos",
+        "A partir de 2013",
+        "16.569"
+      ],
+      [
+        "Sem classificação",
+        "—",
+        "792.359"
+      ]
+    ],
+    "head": [
+      "Geração",
+      "Nascimento",
+      "Chegadas"
+    ],
+    "note": "Em 2.112.802 chegadas havia data de nascimento. Em outras 2.932.244, toda a faixa etária cabia em uma geração. Os 792.359 casos sem classificação permanecem no total.",
+    "base": "Idade em 31 de dezembro de cada ano. A geração Alfa entra a partir dos 14 anos. Em 2026, os nascidos em 2012 atingem essa idade.",
+    "web": [
+      115,
+      47
+    ]
+  },
+  {
+    "p": 93,
+    "title": "Uma em cada cinco provas mapeadas está sem coleta",
+    "lead": "Das 12.416 provas com UF reconhecida, 10.114 tinham resultado coletado, link para a classificação ou situação conhecida. Contamos cada evento uma vez, pela primeira condição que ele atende.",
+    "big": "81,46%",
+    "caption": "das provas com UF reconhecida estavam mapeadas em 2026.",
+    "chart": "Situação das provas com UF reconhecida",
+    "kind": "waffle",
+    "rows": [
+      [
+        "Com coleta",
+        7969,
+        "7.969"
+      ],
+      [
+        "Só link, sem coleta",
+        1400,
+        "1.400"
+      ],
+      [
+        "Situação conhecida",
+        745,
+        "745"
+      ],
+      [
+        "Informação insuficiente",
+        2302,
+        "2.302"
+      ]
+    ],
+    "head": [
+      "Critério",
+      "Provas"
+    ],
+    "note": "Há 2.145 provas mapeadas sem coleta, ou 21,21%. A base de cálculo dos 84,1% publicados no estudo de 2025 permanece desconhecida, o que impede comparar os índices.",
+    "base": "Cinco cadastros de 2026 ficaram fora do mapa por falta de UF reconhecida. Os cinco entram no calendário nacional da página 94.",
+    "web": [
+      116
+    ]
+  },
+  {
+    "p": 94,
+    "title": "A coleta alcançou 64,16% das provas do calendário",
+    "lead": "Uma linha de resultado já caracteriza coleta, mesmo quando a lista é parcial. Em 47 das 7.969 provas com resultados registrados em 2026, nenhuma chegada passou pelos critérios da página 91.",
+    "big": "+9,1 p.p.",
+    "caption": "na parcela com coleta, que passou de 55,04% em 2025 para 64,16% em 2026.",
+    "chart": "Do cadastro à chegada, em número de provas",
+    "kind": "slope",
+    "rows": [
+      [
+        "Cadastradas",
+        9061,
+        "9.061",
+        12421,
+        "12.421"
+      ],
+      [
+        "Com coleta",
+        4987,
+        "4.987",
+        7969,
+        "7.969"
+      ],
+      [
+        "Com chegada elegível",
+        4985,
+        "4.985",
+        7922,
+        "7.922"
+      ]
+    ],
+    "head": [
+      "Etapa",
+      "2025",
+      "2026"
+    ],
+    "note": "Faltavam resultados de 4.452 provas em 2026, ante 4.074 no ano anterior. O calendário cresceu o bastante para que a cobertura avançasse apesar do aumento desse grupo.",
+    "base": "Eventos de todas as modalidades, inclusive sem UF, de 1º de janeiro a 16 de dezembro em cada ano. Um cadastro pode indicar uma prova cancelada.",
+    "web": [
+      117
+    ]
+  },
+  {
+    "p": 95,
+    "title": "A revisão retirou 1.007 registros em 38 provas",
+    "lead": "Encontramos registros de desclassificação, ausência na largada e abandono entre os resultados marcados como concluídos. A correção levou o total de 6.814.468 para 6.813.461 chegadas em 2026.",
+    "big": "1.007",
+    "caption": "registros saíram da soma nacional. As 7.922 provas com chegadas permaneceram na base.",
+    "chart": "Registros retirados da contagem de 2026",
+    "kind": "stack",
+    "rows": [
+      [
+        "Desclassificação",
+        965,
+        "965"
+      ],
+      [
+        "Não largou",
+        26,
+        "26"
+      ],
+      [
+        "Não concluiu",
+        16,
+        "16"
+      ]
+    ],
+    "head": [
+      "Motivo",
+      "Registros"
+    ],
+    "note": "Em uma mesma prova, atualizar uma lista parcial pode acrescentar chegadas e rever uma classificação pode retirar registros. Nos dois casos, a cobertura da coleta permanece igual.",
+    "base": "Resultados até 16 de dezembro. A revisão ajustou a contagem do estudo. Listas parciais e novas coletas podem alterar os totais de outra edição.",
+    "web": [
+      117
+    ]
+  }
+]

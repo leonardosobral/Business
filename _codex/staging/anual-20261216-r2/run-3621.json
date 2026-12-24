@@ -1,0 +1,253 @@
+{
+  "err": "",
+  "ms": 35354,
+  "trunc": 0,
+  "hash": "f7490c6d9bbd5ff2f3157e5a52b232f00a44ce029aaf8413fe2fef194dce04d4",
+  "date": "2026-12-16 20:58:50.639745-03",
+  "status": "ok",
+  "data": [
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 7,
+      "inicio": "2026-01-01",
+      "type": "AlpineSki",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 25,
+      "inicio": "2026-01-01",
+      "type": "Canoeing",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 395,
+      "inicio": "2026-01-01",
+      "type": "Crossfit",
+      "com_indicacao_delete": 5
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 74,
+      "inicio": "2026-01-01",
+      "type": "EBikeRide",
+      "com_indicacao_delete": 7
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 444,
+      "inicio": "2026-01-01",
+      "type": "Elliptical",
+      "com_indicacao_delete": 5
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 1,
+      "inicio": "2026-01-01",
+      "type": "Golf",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 4,
+      "inicio": "2026-01-01",
+      "type": "Handcycle",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 337,
+      "inicio": "2026-01-01",
+      "type": "Hike",
+      "com_indicacao_delete": 3
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 1,
+      "inicio": "2026-01-01",
+      "type": "IceSkate",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 30,
+      "inicio": "2026-01-01",
+      "type": "InlineSkate",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 6,
+      "inicio": "2026-01-01",
+      "type": "Kayaking",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 7,
+      "inicio": "2026-01-01",
+      "type": "Kitesurf",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 1,
+      "inicio": "2026-01-01",
+      "type": "NordicSki",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 11469,
+      "inicio": "2026-01-01",
+      "type": "Ride",
+      "com_indicacao_delete": 164
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 31,
+      "inicio": "2026-01-01",
+      "type": "RockClimbing",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 200,
+      "inicio": "2026-01-01",
+      "type": "Rowing",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 132217,
+      "inicio": "2026-01-01",
+      "type": "Run",
+      "com_indicacao_delete": 1964
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 20,
+      "inicio": "2026-01-01",
+      "type": "Sail",
+      "com_indicacao_delete": 1
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 2,
+      "inicio": "2026-01-01",
+      "type": "Skateboard",
+      "com_indicacao_delete": 1
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 1,
+      "inicio": "2026-01-01",
+      "type": "Snowshoe",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 102,
+      "inicio": "2026-01-01",
+      "type": "Soccer",
+      "com_indicacao_delete": 9
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 299,
+      "inicio": "2026-01-01",
+      "type": "StairStepper",
+      "com_indicacao_delete": 2
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 22,
+      "inicio": "2026-01-01",
+      "type": "StandUpPaddling",
+      "com_indicacao_delete": 2
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 12,
+      "inicio": "2026-01-01",
+      "type": "Surfing",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 3403,
+      "inicio": "2026-01-01",
+      "type": "Swim",
+      "com_indicacao_delete": 59
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 6,
+      "inicio": "2026-01-01",
+      "type": "Velomobile",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 455,
+      "inicio": "2026-01-01",
+      "type": "VirtualRide",
+      "com_indicacao_delete": 2
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 409,
+      "inicio": "2026-01-01",
+      "type": "VirtualRun",
+      "com_indicacao_delete": 7
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 18113,
+      "inicio": "2026-01-01",
+      "type": "Walk",
+      "com_indicacao_delete": 410
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 5,
+      "inicio": "2026-01-01",
+      "type": "WaterSport",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 24279,
+      "inicio": "2026-01-01",
+      "type": "WeightTraining",
+      "com_indicacao_delete": 196
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 12,
+      "inicio": "2026-01-01",
+      "type": "Wheelchair",
+      "com_indicacao_delete": 0
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 12467,
+      "inicio": "2026-01-01",
+      "type": "Workout",
+      "com_indicacao_delete": 338
+    },
+    {
+      "fim_exclusivo": "2026-05-01",
+      "brutos": 775,
+      "inicio": "2026-01-01",
+      "type": "Yoga",
+      "com_indicacao_delete": 23
+    }
+  ],
+  "version": 1,
+  "id": "431",
+  "cell": "501",
+  "key": 3621,
+  "rows": 34
+}

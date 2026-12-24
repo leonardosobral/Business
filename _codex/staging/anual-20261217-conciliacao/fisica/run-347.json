@@ -1,0 +1,30 @@
+{
+ "err": "",
+ "ms": 14,
+ "trunc": 0,
+ "hash": "75900012fda530040db37a6ddcb24f5a9d7eefc4eada00b5a786bab05c61299c",
+ "date": "2026-12-17 08:33:38.342162-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "ultima_data_evento": "2025-12-16",
+    "recortes": [
+     {
+      "total": 2757857,
+      "percentual": 52.90423434222988,
+      "indicador": "sexo",
+      "denominador": 5212923,
+      "categoria": "F"
+     }
+    ],
+    "resultados": 5212923
+   }
+  }
+ ],
+ "version": 2,
+ "id": "549",
+ "cell": "485",
+ "key": 347,
+ "rows": 1
+}

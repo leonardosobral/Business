@@ -1,0 +1,188 @@
+/* Capítulo 02, exclusivo da edição anual. */
+#content .qc { --mint:var(--aqua); --coral:var(--salmon); --gap:clamp(28px,5vw,80px) }
+.qc figure,.qc .qc-pair p { margin:0 }
+.qc figure,.qc .qc-pair>* { min-width:0 }
+#content .qc .chapter-heading { align-items:center; justify-content:space-between }
+#content .qc h2 { font:800 clamp(46px,5vw,80px)/1 var(--display); text-transform:uppercase; text-wrap:balance }
+.qc-pair { display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:var(--gap); align-items:center; break-inside:avoid }
+.qc-pair p,.qc-note,.qc-bubbles figcaption,.qc-sport-intro { color:#ccc; font-size:clamp(16px,1.3vw,20px); text-wrap:pretty; line-height:1.52 }
+#content .qc-pair p+p,#content .qc-pair h3+p { margin-top:14px }
+.qc-note b,.qc-bubbles figcaption b { color:var(--paper) }
+#content .qc .qc-note { margin:26px 0 0; font-size:14px; color:var(--muted) }
+#content .qc .qc-lead { font-weight:700; font-size:clamp(21px,1.9vw,30px); line-height:1.3; color:var(--paper); letter-spacing:-.03em }
+.qc .qc-lead b,.qc-method p b { color:var(--yellow) }
+.qc-pair figcaption,.qc-ages figcaption { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:4px 15px; font:800 clamp(18px,1.55vw,25px)/1.3 var(--body); letter-spacing:-.035em; margin-bottom:18px }
+.qc-pair figcaption span,.qc-ages figcaption span { color:var(--muted); font-size:14px; font-weight:600; letter-spacing:0 }
+.qc-details { margin-top:12px; clear:both }
+.qc-details>summary { width:fit-content; cursor:pointer; color:var(--yellow); font-weight:800; font-size:15px; padding-block:10px }
+.qc-details>summary:hover { text-decoration:underline; text-underline-offset:4px }
+.qc-details[open]>summary { margin-bottom:20px }
+#content .qc .segmented { flex:none; margin:0 }
+
+/* Faixas etárias. A altura usa a mesma escala em todos os gêneros. */
+#content .qc-age .chapter-heading {
+  display:grid; grid-template-columns:minmax(0,4fr) minmax(0,6fr); gap:0 var(--gap);
+  grid-template-areas:"statement filter" "statement graphic"; margin:0; break-inside:avoid;
+}
+#content .qc-age .chapter-heading>div:first-child { grid-area:statement; display:block }
+.qc-age .segmented { grid-area:filter; justify-self:end }
+.qc-age .chapter-heading>figure { grid-area:graphic }
+#content .qc-age h2 { font:800 clamp(35px,3.6vw,56px)/1.03 var(--display); text-transform:uppercase; letter-spacing:-.015em; margin-bottom:22px; text-wrap:pretty }
+#content .qc-age h2 em { display:flex; align-items:center; gap:.14em; font:800 clamp(96px,10.7vw,170px)/1 var(--display); letter-spacing:-.025em; margin:8px 0 14px }
+.qc-age h2 b { color:var(--yellow); white-space:nowrap }
+.qc-age h2 .symbol { width:.72em; transform:rotate(-5deg); flex:none }
+#content .qc-age .chapter-heading p { color:var(--muted); font-size:15px; margin:0 }
+.qc-ages { container-type:inline-size }
+.qc-ages figcaption { margin:18px 0 0 }
+.qc-columns { display:flex; gap:1%; margin-top:clamp(40px,4vw,62px) }
+.qc-columns button { min-width:0; flex:1; border:0; background:none; color:var(--paper); cursor:pointer; padding:0; font-size:clamp(10px,2.25cqw,16px); font-weight:700 }
+.qc-columns .qc-stem { display:block; position:relative; height:clamp(130px,32cqw,245px); border-bottom:1px solid var(--line); margin-bottom:9px }
+.qc-stem i { position:absolute; width:70%; height:var(--height); bottom:0; left:15%; background:var(--mint); border-radius:999px 999px 6px 6px }
+.qc-middle .qc-stem i { background:var(--yellow) }
+.qc-stem b { position:absolute; left:0; width:100%; bottom:var(--height); margin-bottom:8px; font:800 clamp(14px,4.5cqw,35px)/1 var(--display); white-space:nowrap }
+.qc-columns button span+span { display:inline-block; padding:3px 5px; border-radius:5px }
+.qc-columns button:is(:hover,[aria-pressed=true]) span+span { background:var(--paper); color:var(--ink) }
+.qc-columns button:focus-visible { outline:2px solid var(--yellow); outline-offset:0 }
+.qc-columns button[aria-pressed=true] .qc-stem b { color:var(--mint) }
+.qc-columns .qc-middle[aria-pressed=true] .qc-stem b { color:var(--yellow) }
+.qc-ages output { margin-top:16px; display:block; text-align:center; font-size:15px; font-weight:700; color:#ddd }
+.qc-ages output::before { content:""; display:inline-block; margin:0 9px 1px 0; width:8px; height:8px; border-radius:50%; background:var(--paper) }
+@container (max-width:450px) {
+  .qc-columns { gap:0 }
+  .qc-columns button span+span { padding:4px 1px; font-size:clamp(10px,3cqw,13px) }
+  .qc-columns .qc-stem b { letter-spacing:-.02em }
+  .qc-ages output { font-size:13px }
+}
+
+/* Notas de método em escala reduzida. A ligação direta continua na seção. */
+#content .qc-method>.wrap { padding-block:clamp(28px,2.6vw,42px) }
+#content .qc-method .chapter-heading { margin-bottom:22px }
+#content .qc-method h2 { text-transform:none; font:800 clamp(26px,2.5vw,38px)/1.15 var(--body); letter-spacing:-.04em }
+#content .qc-method h3 { font-size:18px; font-weight:700; letter-spacing:-.015em; margin:0 }
+.qc-method h3 strong,.qc-accounts,.qc-delta { display:block; font:800 clamp(64px,6vw,94px)/1 var(--display); letter-spacing:-.01em; color:var(--mint); margin-bottom:6px }
+#content .qc-method .qc-pair p { font-size:clamp(15px,1.17vw,18px) }
+.qc-coverage>div,.qc-rank>div { display:grid; grid-template-columns:var(--name,4.4em) 1fr 4.15em; align-items:center; gap:14px; padding-block:6px; font-size:clamp(14px,1.15vw,18px); font-weight:700; line-height:1.25 }
+.qc-coverage i,.qc-rank i { display:block; background:#ffffff12; border-radius:999px; height:clamp(16px,1.5vw,24px) }
+.qc-coverage i i { background:#ddd }
+.qc-coverage>div:last-child i i { background:var(--mint) }
+.qc-coverage b,.qc-rank b { text-align:right; font:800 clamp(22px,2vw,31px)/1 var(--display) }
+.qc-criteria>div { display:flex; overflow:hidden; border-radius:20px; height:25px }
+.qc-criteria :is(i,li):nth-child(1) { --swatch:var(--yellow) }
+.qc-criteria :is(i,li):nth-child(2) { --swatch:var(--mint) }
+.qc-criteria :is(i,li):nth-child(3) { --swatch:var(--coral) }
+.qc-criteria :is(i,li):nth-child(4) { --swatch:#929292 }
+.qc-criteria i,.qc-criteria li::before { background:var(--swatch) }
+.qc-criteria i+i { box-shadow:inset 1px 0 var(--ink) }
+.qc-criteria ul { display:grid; grid-template-columns:1fr 1fr; gap:8px 22px; margin:18px 0 0; padding:0; list-style:none }
+.qc-criteria li { display:flex; gap:7px; align-items:center; font-size:14px }
+.qc-criteria li::before { content:""; width:9px; height:9px; border-radius:50%; flex:none }
+.qc-criteria li b { margin-left:auto }
+
+/* Gerações. O número de peito indica os anos de nascimento. */
+.qc-cohorts { --name:8em }
+.qc-rank i { background:none }
+.qc-rank i i { background:var(--mint) }
+.qc-rank .qc-first i i { background:var(--yellow) }
+.qc-rank .qc-first b { color:var(--yellow) }
+.qc-rank small { display:block; color:var(--muted); font-size:12px; margin-top:3px; font-weight:500 }
+.qc-bib {
+  width:min(92%,350px); margin:8px 0 34px 5px; padding:12px 18px 18px; color:var(--ink); font-weight:800; text-align:center;
+  transform:rotate(-4deg); border-radius:6px; box-shadow:0 10px 20px #0003;
+  background:radial-gradient(circle at 13px 13px,#222 3px,transparent 4px),
+    radial-gradient(circle at calc(100% - 13px) 13px,#222 3px,transparent 4px),
+    radial-gradient(circle at 13px calc(100% - 13px),#222 3px,transparent 4px),
+    radial-gradient(circle at calc(100% - 13px) calc(100% - 13px),#222 3px,transparent 4px),
+    linear-gradient(var(--yellow) 0 42px,var(--paper) 42px);
+}
+.qc-bib small { display:block; font-size:12px; letter-spacing:.14em; text-transform:uppercase }
+.qc-bib strong { display:block; font:800 clamp(50px,5vw,76px)/1 var(--display); margin-top:17px }
+.qc-young .qc-delta small { font-size:.55em }
+.qc-years { display:grid; grid-template-columns:1fr 1fr; gap:6px 9% }
+.qc-years figcaption { grid-column:1/-1 }
+.qc-years>div { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px 6px; font:800 16px/1 var(--body) }
+.qc-years b { font:800 clamp(22px,2.5vw,38px)/1 var(--display) }
+.qc-years svg { width:100%; grid-column:1/-1; fill:#383838 }
+.qc-years>div:last-child { color:var(--mint) }
+#content .qc-change { font:700 clamp(19px,1.65vw,25px)/1.4 var(--body); letter-spacing:-.025em; color:var(--paper); margin-top:18px }
+.qc-change b { color:var(--mint) }
+.qc-platform .qc-pair p b { color:var(--paper) }
+/* O perfil mede contas. Nas modalidades, o tamanho dos círculos mede atividades. */
+.qc-accounts { color:var(--yellow); font-size:clamp(78px,8.3vw,132px) }
+.qc-actions { --name:12em }
+.qc-actions>div { padding-block:11px }
+.qc-gear { display:flex; align-items:center; justify-content:space-evenly; gap:6%; padding:clamp(24px,3vw,48px) 3%; border-block:1px solid var(--line); margin-top:38px; text-align:center }
+.qc-gear .symbol { filter:none; width:clamp(94px,10vw,148px) }
+.qc-gear strong { display:block; font:800 clamp(60px,6.5vw,108px)/1 var(--display); color:var(--yellow) }
+.qc-gear small { font-size:.55em }
+.qc-gear b { display:block; margin:7px 0 4px; font-size:clamp(17px,1.55vw,24px); letter-spacing:-.02em }
+.qc-gear span { display:block; font-size:14px; color:var(--muted) }
+.qc-bubbles { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(10px,3vw,42px); align-items:start }
+.qc-bubbles>div { text-align:center; --bubble:var(--mint) }
+.qc-bubbles>div:first-child { --bubble:var(--yellow) }
+.qc-bubbles>div:nth-child(3) { --bubble:var(--coral) }
+.qc-bubbles>div:nth-child(4) { --bubble:var(--paper) }
+.qc-orbit { width:88%; aspect-ratio:1; margin:auto; display:grid; place-items:center; background:radial-gradient(closest-side,#ffffff08 0 99%,transparent); border:1px solid #ffffff18; border-radius:100% }
+.qc-orbit i { display:grid; place-items:center; aspect-ratio:1; background:var(--bubble); border-radius:50%; color:var(--ink) }
+.qc-sport-icon { display:block; width:52%; height:auto }
+#content .qc-bubbles h3 { margin:18px 0 5px; font-size:clamp(16px,1.7vw,27px); line-height:1.35 }
+.qc-bubbles strong { display:block; color:var(--bubble); font:800 clamp(42px,4.2vw,68px)/1 var(--display) }
+.qc-bubbles span { font-size:14px; color:var(--muted); display:block; margin-top:6px }
+.qc-bubbles figcaption { grid-column:1/-1; border-top:1px solid var(--line); font-size:15px; padding-top:18px }
+#content .qc-sport-intro { margin:-10px 0 38px }
+@media(max-width:1080px) {
+  .qc-bib strong { font-size:54px }
+  .qc-criteria ul { gap:8px 16px }
+  .qc-criteria li { font-size:13px }
+  #content .qc-gen h2 { font-size:4.3vw }
+  .qc-actions { --name:10em }
+}
+@media(max-width:880px) {
+  #content .qc .chapter-heading { flex-direction:column; align-items:start; gap:20px }
+  .qc-pair { grid-template-columns:1fr; gap:28px }
+  #content .qc-gen h2,#content .qc h2 { font-size:clamp(36px,7vw,53px) }
+  #content .qc-method h2 { font-size:clamp(25px,4.6vw,34px) }
+  #content .qc-age .chapter-heading {
+    grid-template-areas:"statement" "filter" "graphic"; grid-template-columns:1fr; gap:0;
+  }
+  #content .qc-age .segmented { justify-self:start; margin:16px 0 10px }
+  #content .qc-age h2 { font-size:clamp(34px,8.8vw,44px); margin-bottom:14px }
+  #content .qc-age h2 em { font-size:clamp(88px,19vw,120px) }
+  #content .qc-age .chapter-heading p { font-size:14px }
+  .qc-age .chapter-heading>figure { width:100% }
+  .qc .segmented { min-width:275px }
+  .qc-bib { float:left; width:39%; margin:7px 32px 18px 5px }
+  .qc-bib strong { font-size:6.5vw }
+  .qc-gear { gap:4%; padding-inline:0 }
+  .qc-gear .symbol { width:16% }
+  .qc-sports .qc-bubbles { gap:12px }
+  .qc-bubbles figcaption { margin-top:14px }
+}
+@media(max-width:680px) {
+  #content .qc .segmented { width:100%; min-width:0 }
+  #content .qc .segmented button { flex:1; font-size:13px; padding:9px 6px }
+  .qc-details>summary { font-size:14px }
+  #content .qc .qc-note { margin-top:20px; font-size:13px }
+  .qc-pair figcaption,.qc-ages figcaption { font-size:17px }
+  .qc-ages figcaption span,.qc-pair figcaption span { font-size:12px }
+  .qc-coverage>div,.qc-rank>div { gap:7px; font-size:13px; grid-template-columns:var(--name,4em) 1fr 3.8em }
+  .qc-coverage b,.qc-rank b { font-size:20px }
+  .qc-coverage i,.qc-rank i { height:14px }
+  .qc-bib { float:none; width:78%; max-width:285px; margin:8px auto 28px }
+  .qc-bib strong { font-size:clamp(38px,11vw,56px) }
+  .qc-bib small { font-size:11px }
+  .qc-criteria ul { grid-template-columns:1fr }
+  .qc-criteria li { font-size:14px }
+  .qc-gear { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:28px }
+  .qc-gear .symbol { grid-area:1/1/2/3; width:74px; justify-self:center }
+  .qc-gear strong { font-size:clamp(38px,10vw,56px) }
+  .qc-gear b { font-size:14px; line-height:1.25 }
+  .qc-gear span { font-size:12px }
+  .qc-sports .qc-bubbles { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 10px }
+  .qc-bubbles span { font-size:12px }
+  .qc-bubbles strong { font-size:36px }
+  .qc-bubbles figcaption { font-size:14px; margin-top:0 }
+  #content .qc-bubbles h3 { margin:10px 0 3px; font-size:clamp(14px,3.9vw,19px) }
+}
+@media print {
+  .qc-gear,.qc-bubbles,.qc-bib,.qc-ages { break-inside:avoid }
+}

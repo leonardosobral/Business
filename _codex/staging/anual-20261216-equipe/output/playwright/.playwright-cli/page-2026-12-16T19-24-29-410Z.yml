@@ -1,0 +1,50 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link "Road Runners" [ref=e4] [cursor=pointer]:
+        - /url: /
+        - strong [ref=e5]: ROADRUNNERS
+        - generic [ref=e7]: INTELIGÊNCIASOBRE A CORRIDA
+      - navigation "Estudos" [ref=e8]:
+        - link "Edição de 2025" [ref=e9] [cursor=pointer]:
+          - /url: "#edicao-2025"
+        - link "Imprensa" [ref=e10] [cursor=pointer]:
+          - /url: "#imprensa"
+  - main [ref=e11]:
+    - region [ref=e12]:
+      - generic [ref=e13]:
+        - generic [ref=e14]:
+          - paragraph [ref=e15]: Edição anual · Em preparação
+          - heading "O Brasil que Corre Provas. 2026" [level=1] [ref=e16]: O Brasil queCorre Provas.2026
+          - paragraph [ref=e17]: Quais distâncias ganharam espaço? Onde surgiram mais provas? Estamos reunindo os resultados de janeiro a dezembro para mostrar como a corrida mudou em relação a 2025.
+          - link "Quero ser avisado" [ref=e18] [cursor=pointer]:
+            - /url: https://business.roadrunners.run/estudos/?interesse=anual
+            - text: Quero ser avisado
+            - generic [ref=e19]: ↗
+          - paragraph [ref=e20]: Lançamento previsto para janeiro de 2027.
+        - img [ref=e22]:
+          - generic [ref=e24]:
+            - generic [ref=e25]: ROAD RUNNERS
+            - generic [ref=e26]: JAN — DEZ
+          - generic [ref=e27]:
+            - generic [ref=e28]: O BRASIL
+            - generic [ref=e29]: QUE CORRE
+            - generic [ref=e30]: PROVAS.
+            - generic [ref=e31]: "2026"
+    - generic "Acervo de 2025" [ref=e36]:
+      - link "Estudo anual · 2025 Como foi a corrida em 2025? Explore o perfil dos concluintes, as distâncias e o calendário de provas no Brasil. Ver o estudo de 2025" [ref=e37] [cursor=pointer]:
+        - /url: /brasilquecorreprovas/web/?ano=2025&fonte=atual
+        - generic [ref=e38]: Estudo anual · 2025
+        - heading "Como foi a corrida em 2025?" [level=2] [ref=e39]
+        - paragraph [ref=e40]: Explore o perfil dos concluintes, as distâncias e o calendário de provas no Brasil.
+        - strong [ref=e41]: Ver o estudo de 2025 →
+      - link "Sala de imprensa Dados para sua próxima pauta Consulte os estudos de 2025 sobre corridas e maratonas, com as fontes e os critérios de cada levantamento. Abrir o acervo de imprensa" [ref=e42] [cursor=pointer]:
+        - /url: /brasilquecorreprovas/imprensa/
+        - generic [ref=e43]: Sala de imprensa
+        - heading "Dados para sua próxima pauta" [level=2] [ref=e44]
+        - paragraph [ref=e45]: Consulte os estudos de 2025 sobre corridas e maratonas, com as fontes e os critérios de cada levantamento.
+        - strong [ref=e46]: Abrir o acervo de imprensa →
+  - contentinfo [ref=e47]:
+    - generic [ref=e48]: Road Runners · Inteligência sobre a corrida
+    - link "Privacidade" [ref=e49] [cursor=pointer]:
+      - /url: /privacidade/

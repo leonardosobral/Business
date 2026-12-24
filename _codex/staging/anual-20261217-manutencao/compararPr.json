@@ -1,0 +1,68 @@
+{
+  "teste": [
+    300,
+    300,
+    300,
+    300,
+    13,
+    300,
+    300,
+    0,
+    300
+  ],
+  "geral": [
+    {
+      "organizador": "ATIVAMENTE EVENTOS ESPORTIVOS",
+      "faixas": 46,
+      "contas": 0,
+      "peitos": 46,
+      "id_evento": 44174,
+      "nascimentos": 46,
+      "id_agrega_evento": 1032,
+      "url_resultado": "https://feraesportes.com.br/resultados/resultados/2026/ago/2%C2%AA_corrida_pace_e_poeira_.clax",
+      "n": 46,
+      "percurso": 4,
+      "id_localidade": 3983
+    },
+    {
+      "organizador": "ATIVAMENTE EVENTOS ESPORTIVOS",
+      "faixas": 244,
+      "contas": 0,
+      "peitos": 254,
+      "id_evento": 44174,
+      "nascimentos": 254,
+      "id_agrega_evento": 1032,
+      "url_resultado": "https://feraesportes.com.br/resultados/resultados/2026/ago/2%C2%AA_corrida_pace_e_poeira_.clax",
+      "n": 254,
+      "percurso": 8,
+      "id_localidade": 3983
+    },
+    {
+      "organizador": "",
+      "faixas": 46,
+      "contas": 0,
+      "peitos": 46,
+      "id_evento": 50140,
+      "nascimentos": 46,
+      "id_agrega_evento": null,
+      "url_resultado": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/ago/2%C2%AA_corrida_pace_e_poeira_.clax",
+      "n": 46,
+      "percurso": 4,
+      "id_localidade": null
+    },
+    {
+      "organizador": "",
+      "faixas": 244,
+      "contas": 0,
+      "peitos": 254,
+      "id_evento": 50140,
+      "nascimentos": 254,
+      "id_agrega_evento": null,
+      "url_resultado": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/ago/2%C2%AA_corrida_pace_e_poeira_.clax",
+      "n": 254,
+      "percurso": 8,
+      "id_localidade": null
+    }
+  ],
+  "decisoes": null
+}

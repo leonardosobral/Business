@@ -1,0 +1,303 @@
+{
+ "uso": [
+  [
+   "fat_perfil_br_2026_20261216",
+   12
+  ],
+  [
+   "fat_perfil_br_2026_20261216_audit",
+   1
+  ],
+  [
+   "edicoes_2025_2026_20261216",
+   23
+  ],
+  [
+   "vwbi_perfil_br_2026_20261216",
+   2
+  ],
+  [
+   "vw_resultados_2026_20261216",
+   2
+  ],
+  [
+   "vw_resultados_comparativo_2025_2026_20261216",
+   2
+  ],
+  [
+   "fat_perfil_br_2026_20261216_r2",
+   11
+  ],
+  [
+   "fat_perfil_br_2026_20261216_r2_audit",
+   3
+  ],
+  [
+   "edicoes_2025_2026_20261216_r2",
+   21
+  ],
+  [
+   "vwbi_perfil_br_2026_20261216_r2",
+   1
+  ],
+  [
+   "vw_resultados_2026_20261216_r2",
+   1
+  ],
+  [
+   "vw_resultados_comparativo_2025_2026_20261216_r2",
+   1
+  ],
+  [
+   "fat_perfil_br_2026_20261217",
+   2
+  ],
+  [
+   "fat_perfil_br_2026_20261217_audit",
+   2
+  ],
+  [
+   "edicoes_2025_2026_20261217",
+   1
+  ],
+  [
+   "vwbi_perfil_br_2026_20261217",
+   1
+  ],
+  [
+   "vw_resultados_2026_20261217",
+   1
+  ],
+  [
+   "vw_resultados_comparativo_2025_2026_20261217",
+   1
+  ]
+ ],
+ "refs": [
+  [
+   482,
+   70,
+   2
+  ],
+  [
+   485,
+   69,
+   1
+  ],
+  [
+   497,
+   69,
+   1
+  ],
+  [
+   500,
+   69,
+   1
+  ],
+  [
+   251,
+   55,
+   42
+  ],
+  [
+   413,
+   63,
+   2
+  ],
+  [
+   458,
+   63,
+   1
+  ],
+  [
+   454,
+   63,
+   2
+  ],
+  [
+   465,
+   69,
+   3
+  ],
+  [
+   462,
+   63,
+   1
+  ],
+  [
+   487,
+   69,
+   1
+  ],
+  [
+   488,
+   69,
+   1
+  ],
+  [
+   479,
+   69,
+   3
+  ],
+  [
+   464,
+   69,
+   3
+  ],
+  [
+   507,
+   69,
+   1
+  ],
+  [
+   466,
+   69,
+   3
+  ],
+  [
+   467,
+   69,
+   3
+  ],
+  [
+   495,
+   69,
+   1
+  ],
+  [
+   496,
+   69,
+   1
+  ],
+  [
+   498,
+   69,
+   1
+  ],
+  [
+   499,
+   69,
+   1
+  ],
+  [
+   484,
+   63,
+   1
+  ],
+  [
+   486,
+   69,
+   1
+  ],
+  [
+   489,
+   69,
+   1
+  ],
+  [
+   490,
+   69,
+   1
+  ],
+  [
+   491,
+   69,
+   1
+  ],
+  [
+   492,
+   69,
+   1
+  ],
+  [
+   493,
+   69,
+   1
+  ],
+  [
+   494,
+   69,
+   1
+  ],
+  [
+   515,
+   63,
+   1
+  ]
+ ],
+ "dbUser": true,
+ "deps": [
+  {
+   "destino": "vwbi_perfil_br_2026_20261109",
+   "origem": "fat_perfil_br_2026_20261109"
+  },
+  {
+   "destino": "vwbi_perfil_br_2026_20261216",
+   "origem": "fat_perfil_br_2026_20261216"
+  },
+  {
+   "destino": "vwbi_perfil_br_2026_20261216_r2",
+   "origem": "fat_perfil_br_2026_20261216_r2"
+  },
+  {
+   "destino": "vwbi_perfil_br_2026_20261217",
+   "origem": "fat_perfil_br_2026_20261217"
+  },
+  {
+   "destino": "lancamento_publico",
+   "origem": "notebook_runs"
+  },
+  {
+   "destino": "lancamento_publico",
+   "origem": "produtos"
+  },
+  {
+   "destino": "vw_resultados_comparativo_2025_2026",
+   "origem": "vw_resultados_2026"
+  },
+  {
+   "destino": "vw_resultados_2026",
+   "origem": "vw_resultados_2026_20261109"
+  },
+  {
+   "destino": "vw_resultados_comparativo_2025_2026_20261216",
+   "origem": "vw_resultados_2026_20261216"
+  },
+  {
+   "destino": "vw_resultados_comparativo_2025_2026_20261216_r2",
+   "origem": "vw_resultados_2026_20261216_r2"
+  },
+  {
+   "destino": "vw_resultados_comparativo_2025_2026_20261217",
+   "origem": "vw_resultados_2026_20261217"
+  },
+  {
+   "destino": "vw_resultados_2026_20261109",
+   "origem": "vwbi_perfil_br_2026_20261109"
+  },
+  {
+   "destino": "vwbi_perfil_br_2026",
+   "origem": "vwbi_perfil_br_2026_20261109"
+  },
+  {
+   "destino": "vw_resultados_2026_20261216",
+   "origem": "vwbi_perfil_br_2026_20261216"
+  },
+  {
+   "destino": "vw_resultados_2026_20261216_r2",
+   "origem": "vwbi_perfil_br_2026_20261216_r2"
+  },
+  {
+   "destino": "vw_resultados_2026_20261217",
+   "origem": "vwbi_perfil_br_2026_20261217"
+  },
+  {
+   "destino": "web_payloads",
+   "origem": "web_destinos"
+  },
+  {
+   "destino": "web_payloads",
+   "origem": "web_publicacoes"
+  }
+ ]
+}

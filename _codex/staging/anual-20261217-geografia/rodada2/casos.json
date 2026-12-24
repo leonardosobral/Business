@@ -1,0 +1,523 @@
+{
+ "total": 47737,
+ "eventos": [
+  {
+   "r25": [
+    [
+     10,
+     "10k",
+     1719,
+     1719
+    ],
+    [
+     15,
+     "15k",
+     1106,
+     1106
+    ],
+    [
+     61,
+     "6.1k",
+     2784,
+     2784
+    ]
+   ],
+   "prova": "TROFÉU CIDADE DE SÃO PAULO 2026",
+   "resumo": [
+    [
+     10,
+     "10k",
+     1719,
+     1719
+    ],
+    [
+     15,
+     "15k",
+     1106,
+     1106
+    ],
+    [
+     61,
+     "6.1k",
+     2784,
+     2784
+    ]
+   ],
+   "id": 33016,
+   "origem": [
+    {
+     "c": 2784,
+     "modalidade": "6.1k",
+     "i": 2784,
+     "percurso": 6.1
+    },
+    {
+     "c": 1719,
+     "modalidade": "10k",
+     "i": 1719,
+     "percurso": 10
+    },
+    {
+     "c": 1106,
+     "modalidade": "15k",
+     "i": 1106,
+     "percurso": 15
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     5,
+     "5 KM - CORRIDA",
+     270,
+     221
+    ],
+    [
+     500,
+     "500 M - KIDS",
+     30,
+     6
+    ]
+   ],
+   "prova": "Prime Run Family",
+   "resumo": [
+    [
+     5,
+     "5 KM - CORRIDA",
+     270,
+     221
+    ],
+    [
+     500,
+     "500 M - KIDS",
+     30,
+     6
+    ]
+   ],
+   "id": 37982,
+   "origem": [
+    {
+     "c": 6,
+     "modalidade": "500 M - KIDS",
+     "i": 30,
+     "percurso": 0.5
+    },
+    {
+     "c": 221,
+     "modalidade": "5 KM - CORRIDA",
+     "i": 270,
+     "percurso": 5
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     3,
+     "3 KM - CAMINHADA",
+     45,
+     38
+    ],
+    [
+     6,
+     "6 KM - LOCAL",
+     102,
+     92
+    ],
+    [
+     6,
+     "6 KM - PCD",
+     14,
+     13
+    ],
+    [
+     6,
+     "6 KM - VISITANTE",
+     540,
+     493
+    ],
+    [
+     300,
+     "300 M - KIDS",
+     8,
+     8
+    ]
+   ],
+   "prova": "Corrida da Renovação 2026",
+   "resumo": [
+    [
+     3,
+     "3 KM - CAMINHADA",
+     45,
+     38
+    ],
+    [
+     6,
+     "6 KM - LOCAL",
+     102,
+     92
+    ],
+    [
+     6,
+     "6 KM - PCD",
+     14,
+     13
+    ],
+    [
+     6,
+     "6 KM - VISITANTE",
+     540,
+     493
+    ],
+    [
+     300,
+     "300 M - KIDS",
+     8,
+     8
+    ]
+   ],
+   "id": 38132,
+   "origem": [
+    {
+     "c": 8,
+     "modalidade": "300 M - KIDS",
+     "i": 8,
+     "percurso": 0.3
+    },
+    {
+     "c": 38,
+     "modalidade": "3 KM - CAMINHADA",
+     "i": 45,
+     "percurso": 3
+    },
+    {
+     "c": 92,
+     "modalidade": "6 KM - LOCAL",
+     "i": 102,
+     "percurso": 6
+    },
+    {
+     "c": 13,
+     "modalidade": "6 KM - PCD",
+     "i": 14,
+     "percurso": 6
+    },
+    {
+     "c": 493,
+     "modalidade": "6 KM - VISITANTE",
+     "i": 540,
+     "percurso": 6
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     54,
+     "5.4K",
+     240,
+     240
+    ]
+   ],
+   "prova": "4ª Corrida ACOB Desafie-se",
+   "resumo": [
+    [
+     54,
+     "5.4K",
+     240,
+     240
+    ]
+   ],
+   "id": 38628,
+   "origem": [
+    {
+     "c": 240,
+     "modalidade": "5.4K",
+     "i": 240,
+     "percurso": 5.4
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     8.7,
+     "8.7KM 8.7",
+     118,
+     118
+    ],
+    [
+     8.7,
+     "8.7KM 8.7 LOCAL",
+     73,
+     73
+    ],
+    [
+     8.7,
+     "8.7KM 8.7 PCD",
+     4,
+     4
+    ],
+    [
+     8.7,
+     "8.7KM 8.7 SEGURANÇA PÚBLICA",
+     8,
+     8
+    ]
+   ],
+   "prova": "23ª CORRIDA DE EMANCIPÇÃO DE ACARI",
+   "resumo": [
+    [
+     9,
+     "8.7KM 8.7",
+     118,
+     118
+    ],
+    [
+     9,
+     "8.7KM 8.7 LOCAL",
+     73,
+     73
+    ],
+    [
+     9,
+     "8.7KM 8.7 PCD",
+     4,
+     4
+    ],
+    [
+     9,
+     "8.7KM 8.7 SEGURANÇA PÚBLICA",
+     8,
+     8
+    ]
+   ],
+   "id": 40551,
+   "origem": [
+    {
+     "c": 118,
+     "modalidade": "8.7KM",
+     "i": 118,
+     "percurso": 8.7
+    },
+    {
+     "c": 73,
+     "modalidade": "8.7KM LOCAL",
+     "i": 73,
+     "percurso": 8.7
+    },
+    {
+     "c": 4,
+     "modalidade": "8.7KM PCD",
+     "i": 4,
+     "percurso": 8.7
+    },
+    {
+     "c": 8,
+     "modalidade": "8.7KM SEGURANÇA PÚBLICA",
+     "i": 8,
+     "percurso": 8.7
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     5.5,
+     "5,5KM",
+     288,
+     288
+    ]
+   ],
+   "prova": "41ª CORRIDA DO TRABALHADOR",
+   "resumo": [
+    [
+     6,
+     "5,5KM",
+     288,
+     288
+    ]
+   ],
+   "id": 41599,
+   "origem": [
+    {
+     "c": 288,
+     "modalidade": "5.5KM",
+     "i": 288,
+     "percurso": 5.5
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     3.5,
+     "3.5KM 3.5KM",
+     174,
+     174
+    ],
+    [
+     7,
+     "7KM 7KM",
+     177,
+     177
+    ]
+   ],
+   "prova": "3ª CORRIDA DA AMIZADE DO ROTARY CLUB DE CAMPO MOURÃO LAGO AZUL",
+   "resumo": [
+    [
+     4,
+     "3.5KM 3.5KM",
+     174,
+     174
+    ],
+    [
+     7,
+     "7KM 7KM",
+     177,
+     177
+    ]
+   ],
+   "id": 45016,
+   "origem": [
+    {
+     "c": 174,
+     "modalidade": "3.5KM",
+     "i": 174,
+     "percurso": 3.5
+    },
+    {
+     "c": 177,
+     "modalidade": "7KM",
+     "i": 177,
+     "percurso": 7
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     6.5,
+     "6.5KM TRAIL RUN CURTO CURTO",
+     697,
+     697
+    ],
+    [
+     10.5,
+     "10.5KM TRAIL RUN INTERMEDIÁRIO INTERMEDIARIO",
+     256,
+     256
+    ],
+    [
+     10.5,
+     "10.5KM TRAIL RUN INTERMEDIÁRIO INTERMEDIÁRIO",
+     251,
+     251
+    ],
+    [
+     20.3,
+     "20.3KM TRAIL RUN LONGO LONGO",
+     70,
+     70
+    ]
+   ],
+   "prova": "CIRCUITO UNIMED OFF ROAD - ETAPA PEDREIRA",
+   "resumo": [
+    [
+     7,
+     "6.5KM TRAIL RUN CURTO CURTO",
+     697,
+     697
+    ],
+    [
+     11,
+     "10.5KM TRAIL RUN INTERMEDIÁRIO INTERMEDIARIO",
+     256,
+     256
+    ],
+    [
+     11,
+     "10.5KM TRAIL RUN INTERMEDIÁRIO INTERMEDIÁRIO",
+     251,
+     251
+    ],
+    [
+     20,
+     "20.3KM TRAIL RUN LONGO LONGO",
+     70,
+     70
+    ]
+   ],
+   "id": 46568,
+   "origem": [
+    {
+     "c": 697,
+     "modalidade": "6.5KM TRAIL RUN CURTO CURTO",
+     "i": 697,
+     "percurso": 6.5
+    },
+    {
+     "c": 507,
+     "modalidade": "10.5KM TRAIL RUN INTERMEDIÁRIO INTERMEDIARIO",
+     "i": 507,
+     "percurso": 10.5
+    },
+    {
+     "c": 70,
+     "modalidade": "20.3KM TRAIL RUN LONGO LONGO",
+     "i": 70,
+     "percurso": 20.3
+    }
+   ]
+  },
+  {
+   "r25": [
+    [
+     5.2,
+     "5.2KM 5.2KM",
+     570,
+     570
+    ],
+    [
+     5.2,
+     "5.2KM PCD 5.2KM",
+     16,
+     16
+    ]
+   ],
+   "prova": "CORRIDA PELA VIDA",
+   "resumo": [
+    [
+     5,
+     "5.2KM 5.2KM",
+     570,
+     570
+    ],
+    [
+     5,
+     "5.2KM PCD 5.2KM",
+     16,
+     16
+    ]
+   ],
+   "id": 47858,
+   "origem": [
+    {
+     "c": 570,
+     "modalidade": "5.2KM",
+     "i": 570,
+     "percurso": 5.2
+    },
+    {
+     "c": 16,
+     "modalidade": "5.2KM PCD",
+     "i": 16,
+     "percurso": 5.2
+    }
+   ]
+  }
+ ],
+ "situacao": 47737,
+ "view": " SELECT id_evento,\n    nome_evento,\n    cidade,\n    estado,\n    pais,\n    categorias,\n    coordenadas,\n    data_inicial,\n    data_final,\n    tag,\n    destaque,\n    tipo_corrida,\n    url_inscricao,\n    url_resultado,\n    status_evento,\n    id_tema,\n    id_agrega_evento,\n    ''::text AS id_foco_radical,\n    date_part('week'::text, data_final) AS week,\n    date_part('month'::text, data_final) AS month,\n    date_part('year'::text, data_final) AS year,\n    translate(lower((cidade)::text), ' ''àáâãäéèëêíìïîóòõöôúùüûçÇ%.+!&ªº°'::text, '--aaaaaeeeeiiiiooooouuuucc'::text) AS tag_cidade,\n    ( SELECT json_agg(row_to_json(linha.*)) AS json_agg\n           FROM ( SELECT DISTINCT bd.badge,\n                    bd.valor_badge,\n                    bd.percurso,\n                    tip.badge_tooltip,\n                    tip.ordem\n                   FROM (tb_badges bd\n                     JOIN tb_badges_tipos tip ON (((tip.badge)::text = (bd.badge)::text)))\n                  WHERE ((bd.id_evento = evt.id_evento) AND (tip.ativo = true))\n                  ORDER BY tip.ordem) linha) AS badges,\n    ( SELECT sum(res.concluintes) AS sum\n           FROM tb_resultados_resumo res\n          WHERE (res.id_evento = evt.id_evento)) AS concluintes,\n    ( SELECT json_agg(json_build_object('percurso', pcr.percurso_evento, 'unidade', pcr.unidade_de_medida, 'tipo_corrida', pcr.tipo_corrida, 'mapa', pcr.mapa) ORDER BY pcr.percurso_evento) AS json_agg\n           FROM tb_evento_corridas_percursos pcr\n          WHERE (pcr.id_evento = evt.id_evento)) AS lista_percursos,\n    ( SELECT max(pcr.percurso_evento) AS max\n           FROM tb_evento_corridas_percursos pcr\n          WHERE (pcr.id_evento = evt.id_evento)) AS max_percurso,\n    ( SELECT vw_evento_corridas_cupom.condicoes\n           FROM vw_evento_corridas_cupom\n          WHERE ((((vw_evento_corridas_cupom.id_evento_agrega = evt.id_evento) AND (vw_evento_corridas_cupom.tipo_evento = 1)) OR ((vw_evento_corridas_cupom.id_evento_agrega = evt.id_agrega_evento) AND (vw_evento_corridas_cupom.tipo_evento = 2))) AND (CURRENT_DATE >= vw_evento_corridas_cupom.data_validade_inicio) AND (CURRENT_DATE <= vw_evento_corridas_cupom.data_validade_fim))) AS cupom,\n    ( SELECT json_agg(json_build_object('percurso', pcr.percurso, 'modalidade', pcr.modalidade, 'concluintes', pcr.concluintes) ORDER BY pcr.percurso) AS json_agg\n           FROM tb_resultados_resumo pcr\n          WHERE (pcr.id_evento = evt.id_evento)) AS lista_percursos_resultado,\n    ( SELECT pcr.percurso_evento\n           FROM tb_evento_corridas_percursos pcr\n          WHERE ((pcr.id_evento = evt.id_evento) AND (pcr.percurso_evento = (42)::numeric))\n         LIMIT 1) AS is_maratona\n   FROM tb_evento_corridas evt\n  WHERE (ativo = true);"
+}

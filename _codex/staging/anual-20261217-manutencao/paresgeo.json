@@ -1,0 +1,34 @@
+{
+  "provas": [
+    [
+      50140,
+      "2ª Corrida Pace Poeira",
+      "Água Boa",
+      "PR",
+      true,
+      "2026-08-23",
+      300
+    ],
+    [
+      44174,
+      "2º CORRIDA PACE E POEIRA",
+      "Paiçandu",
+      "PR",
+      true,
+      "2026-08-23",
+      300
+    ]
+  ],
+  "nova": null,
+  "desafio": [
+    [
+      47128,
+      "1ª EDIÇÃO DESAFIO ELITE",
+      "Santa Elena de Uairén",
+      "AC",
+      "BR",
+      "2026-08-29"
+    ]
+  ],
+  "decisoes": null
+}

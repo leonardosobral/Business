@@ -1,0 +1,76 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - link "← Biblioteca de imprensa" [ref=f7e3] [cursor=pointer]:
+      - /url: /brasilquecorreprovas/imprensa/
+    - generic [ref=f7e4]: Acesso imprensa · 2025 · ano completo
+  - link "Pular para os dados do estudo" [ref=f7e5] [cursor=pointer]:
+    - /url: "#estudo"
+  - banner [ref=f7e6]:
+    - generic [ref=f7e7]:
+      - link "Road Runners — página do estudo" [ref=f7e8] [cursor=pointer]:
+        - /url: https://roadrunners.run/brasilquecorreprovas/
+        - img "Road Runners" [ref=f7e9]
+      - link "Fontes e critérios" [ref=f7e10] [cursor=pointer]:
+        - /url: "#fontes"
+        - text: Fontes e critérios
+        - generic [ref=f7e11]: ↓
+  - generic [ref=f7e14]:
+    - generic [ref=f7e15]:
+      - generic [ref=f7e16]: "2025"
+      - text: UM ESTUDO SOBRE O
+    - heading [level=1] [ref=f7e17]:
+      - text: BRASIL QUECORRE
+      - emphasis [ref=f7e18]: PROVAS.
+    - paragraph [ref=f7e19]: Quem corre. Onde corre. Até onde vai.Os números que ajudam a entender a corrida no Brasil.
+    - link "Explorar o estudo" [ref=f7e20] [cursor=pointer]:
+      - /url: "#estudo"
+      - text: Explorar o estudo
+      - generic [ref=f7e21]: ↓
+    - generic [ref=f7e22]: EDIÇÃO DIGITAL • ACESSO IMPRENSA
+  - generic [ref=f7e24]:
+    - generic [ref=f7e25]:
+      - generic [ref=f7e26]: VOCÊ ESTÁ EXPLORANDO
+      - combobox "Edição do estudo" [ref=f7e27]:
+        - option "2025 · ano completo" [selected]
+    - group "Fonte dos valores" [ref=f7e28]:
+      - generic [ref=f7e30] [cursor=pointer]:
+        - radio "Publicado no PDF" [checked] [ref=f7e31]
+        - generic [ref=f7e32]: Publicado no PDF
+      - generic [ref=f7e33] [cursor=pointer]:
+        - radio "Recálculo atual" [ref=f7e34]
+        - generic [ref=f7e35]: Recálculo atual
+    - button "Exportar dados" [disabled] [ref=f7e36]: Exportar dados ↓
+  - status [ref=f7e38]: Carregando a edição congelada de 2025…
+  - navigation "Capítulos do estudo" [ref=f7e39]:
+    - link "Panorama" [ref=f7e40] [cursor=pointer]:
+      - /url: "#panorama"
+    - link "Idades" [ref=f7e41] [cursor=pointer]:
+      - /url: "#idades"
+    - link "Gerações" [ref=f7e42] [cursor=pointer]:
+      - /url: "#geracoes"
+    - link "Distâncias" [ref=f7e43] [cursor=pointer]:
+      - /url: "#distancias"
+    - link "Ritmo" [ref=f7e44] [cursor=pointer]:
+      - /url: "#ritmo"
+    - link "Geografia" [ref=f7e45] [cursor=pointer]:
+      - /url: "#geografia"
+    - link "Calendário" [ref=f7e46] [cursor=pointer]:
+      - /url: "#calendario"
+    - link "Maratonas" [ref=f7e47] [cursor=pointer]:
+      - /url: "#maratonas"
+    - link "Faixas de tempo" [ref=f7e48] [cursor=pointer]:
+      - /url: "#faixas"
+    - link "Road Runners" [ref=f7e49] [cursor=pointer]:
+      - /url: "#perfil"
+    - link "Fontes e critérios" [ref=f7e50] [cursor=pointer]:
+      - /url: "#fontes"
+  - main "Páginas do estudo" [ref=f7e51]:
+    - generic [ref=f7e52]: Preparando os gráficos…
+  - contentinfo [ref=f7e53]:
+    - generic [ref=f7e54]:
+      - generic [ref=f7e55]:
+        - img "Road Runners" [ref=f7e56]
+        - link "Voltar ao início ↑" [ref=f7e57] [cursor=pointer]:
+          - /url: "#estudo"
+      - paragraph [ref=f7e58]: O Brasil que Corre Provas · Edição 2025
+      - paragraph [ref=f7e59]: Uma leitura dos resultados publicados no Open Results e do perfil de usuários Road Runners. Fontes e critérios permanecem em revisão nesta prévia.

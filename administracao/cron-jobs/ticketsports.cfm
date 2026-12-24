@@ -111,7 +111,7 @@ try {
     <h2>Recebimento de pedidos</h2>
     <p><strong><cfif tsAnswered>Solicitação de validação respondida<cfelseif tsConfigured>Chave salva. Aguardando validação na Ticket<cfelse>Aguardando a chave da Ticket</cfif></strong></p>
     <cfoutput>#tsReceipts.recordCount# <cfif tsReceipts.recordCount EQ 1>entrega distinta<cfelse>entregas distintas</cfif><cfif tsReceipts.recordCount> · Última em #dateTimeFormat(tsReceipts.dateLastModified[1],"dd/mm/yyyy HH:nn:ss","America/Sao_Paulo")# (Brasília)</cfif></cfoutput>
-    <p>Reenvios idênticos contam uma vez. Alterações e cancelamentos geram novas entregas. Os dados ficam separados das vendas até conferirmos os campos do primeiro pedido.</p>
+    <p>Reenvios idênticos contam uma vez. Alterações e cancelamentos geram novas entregas. Consulte os pedidos pagos e as inscrições no <a href="/inscricoes/?cod_evento=88278">painel de Floripa 2027</a>.</p>
     <a href="ticketsports.cfm">Atualizar status</a>
   </section>
 </main></body></html>

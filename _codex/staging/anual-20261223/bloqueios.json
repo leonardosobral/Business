@@ -1,0 +1,58 @@
+[
+ {
+  "regra": "Sem cidade no Brasil",
+  "total": "1",
+  "impacto": "0",
+  "cod": "g01",
+  "id": 837
+ },
+ {
+  "regra": "UF ausente ou inválida",
+  "total": "2",
+  "impacto": "0",
+  "cod": "g02",
+  "id": 837
+ },
+ {
+  "regra": "Localidade sem correspondência única na carga",
+  "total": "10",
+  "impacto": "7878",
+  "cod": "g03",
+  "id": 837
+ },
+ {
+  "regra": "Tempo líquido zerado",
+  "total": "14",
+  "impacto": "14",
+  "cod": "r01",
+  "id": 838
+ },
+ {
+  "regra": "Indício de desclassificação, ausência ou não conclusão no nome, modalidade ou categoria",
+  "total": "1061",
+  "impacto": "1061",
+  "cod": "r09",
+  "id": 838
+ },
+ {
+  "regra": "Modalidade ou categoria especial sem marcação",
+  "total": "34",
+  "impacto": "34",
+  "cod": "r10",
+  "id": 838
+ },
+ {
+  "regra": "42–42,2 km de rua sem percurso correspondente",
+  "total": "4",
+  "impacto": "1256",
+  "cod": "d02",
+  "id": 839
+ },
+ {
+  "regra": "Possível perda do último ano da faixa",
+  "total": "7667",
+  "impacto": "7667",
+  "cod": "i06",
+  "id": 841
+ }
+]

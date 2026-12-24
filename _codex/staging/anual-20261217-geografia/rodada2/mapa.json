@@ -1,0 +1,330 @@
+{
+ "sample": [
+  {
+   "concluintes_sub3": 0,
+   "inscritos": 5,
+   "tipo_corrida": "rua",
+   "pace_medio_top_100": "00:04:55.571333",
+   "modalidade": "300M",
+   "id_resultado_resumo": 170604,
+   "id_evento": 46854,
+   "pace_medio": "00:04:55.571333",
+   "percurso": 0,
+   "concluintes": 5,
+   "pace_medio_top_10": "00:04:55.571333"
+  },
+  {
+   "concluintes_sub3": 0,
+   "inscritos": 25,
+   "tipo_corrida": "rua",
+   "pace_medio_top_100": "00:07:21.6712",
+   "modalidade": "1KM 12-13",
+   "id_resultado_resumo": 170607,
+   "id_evento": 46854,
+   "pace_medio": "00:07:21.6712",
+   "percurso": 1,
+   "concluintes": 25,
+   "pace_medio_top_10": "00:05:08.3336"
+  },
+  {
+   "concluintes_sub3": 0,
+   "inscritos": 15,
+   "tipo_corrida": "rua",
+   "pace_medio_top_100": "00:05:37.3176",
+   "modalidade": "1KM 14-15",
+   "id_resultado_resumo": 170608,
+   "id_evento": 46854,
+   "pace_medio": "00:05:37.3176",
+   "percurso": 1,
+   "concluintes": 15,
+   "pace_medio_top_10": "00:04:57.2422"
+  },
+  {
+   "concluintes_sub3": 0,
+   "inscritos": 9,
+   "tipo_corrida": "rua",
+   "pace_medio_top_100": "00:04:14.175556",
+   "modalidade": "600M",
+   "id_resultado_resumo": 170605,
+   "id_evento": 46854,
+   "pace_medio": "00:04:14.175556",
+   "percurso": 1,
+   "concluintes": 9,
+   "pace_medio_top_10": "00:04:14.175556"
+  },
+  {
+   "concluintes_sub3": 0,
+   "inscritos": 40,
+   "tipo_corrida": "rua",
+   "pace_medio_top_100": "00:06:03.476167",
+   "modalidade": "900M",
+   "id_resultado_resumo": 170606,
+   "id_evento": 46854,
+   "pace_medio": "00:06:03.476167",
+   "percurso": 1,
+   "concluintes": 40,
+   "pace_medio_top_10": "00:04:54.725556"
+  },
+  {
+   "concluintes_sub3": 0,
+   "inscritos": 25,
+   "tipo_corrida": "rua",
+   "pace_medio_top_100": "00:06:12.122807",
+   "modalidade": "11.4KM SOLO",
+   "id_resultado_resumo": 170603,
+   "id_evento": 59878,
+   "pace_medio": "00:06:12.122807",
+   "percurso": 11,
+   "concluintes": 25,
+   "pace_medio_top_10": "00:05:28.831948"
+  }
+ ],
+ "routines": [
+  [
+   "gera_resultados(character varying)",
+   "ddcf6d160dedfb90815dba4f3bc7363b"
+  ],
+  [
+   "atualiza_resultados_resumo(integer)",
+   "37e726e43ad2472120f47910638eebd9"
+  ],
+  [
+   "atualiza_resultados_resumo_2025(integer)",
+   "4bef5b9be6ac4ecd1251923cd075b9a0"
+  ],
+  [
+   "grava_evento_corridas_percursos()",
+   "c1ccec397e94d1a2378ac61bbf043a2e"
+  ],
+  [
+   "grava_evento_corridas_percursos(integer,character varying,date,date,character varying)",
+   "6d20c72ba9fb7b07afa4b6187afc4147"
+  ],
+  [
+   "rh_conciliacao_transferir_vinculos(integer,integer,boolean,boolean,text,text,boolean,text,date,date)",
+   "94fa20ed6c5d59ed885f59fbcdac0562"
+  ],
+  [
+   "rh_conciliacao_comparar_resultados(integer,integer)",
+   "5a2ecf34a60b3b6aa5d3c3ee0e107f34"
+  ],
+  [
+   "rh_conciliacao_consolidar_resultados(integer,integer,text,boolean,text,text)",
+   "1ce9a3ef0ac3659b4ab0879ee049a66f"
+  ]
+ ],
+ "size": [
+  "36 MB",
+  "17.6 (Ubuntu 17.6-2.pgdg24.04+1)",
+  47737,
+  18724,
+  19289662
+ ],
+ "deps": [
+  [
+   0,
+   "toast table pg_toast.pg_toast_827250"
+  ],
+  [
+   0,
+   "type tb_resultados_resumo"
+  ],
+  [
+   1,
+   "default value for column id_resultado_resumo of table tb_resultados_resumo"
+  ],
+  [
+   1,
+   "sequence tb_resultados_resumo_id_resultado_resumo_seq"
+  ],
+  [
+   2,
+   "constraint tb_resultados_resumo_tb_evento_corridas_id_evento_fk on table tb_resultados_resumo"
+  ],
+  [
+   2,
+   "index tb_resultados_resumo_id_evento_percurso_uindex"
+  ],
+  [
+   2,
+   "rule _RETURN on view vw_evento_corridas"
+  ],
+  [
+   3,
+   "index tb_resultados_resumo_id_evento_percurso_uindex"
+  ],
+  [
+   3,
+   "rule _RETURN on view vw_evento_corridas"
+  ],
+  [
+   4,
+   "index tb_resultados_resumo_id_evento_percurso_uindex"
+  ],
+  [
+   4,
+   "rule _RETURN on view vw_evento_corridas"
+  ],
+  [
+   5,
+   "rule _RETURN on view vw_evento_corridas"
+  ]
+ ],
+ "idx": [
+  "CREATE UNIQUE INDEX tb_evento_corridas_percursos_pk ON public.tb_evento_corridas_percursos USING btree (id_evento_percurso)",
+  "CREATE UNIQUE INDEX tb_evento_corridas_percursos_id_evento_percurso_uindex ON public.tb_evento_corridas_percursos USING btree (id_evento_percurso)",
+  "CREATE UNIQUE INDEX tb_evento_corridas_percursos_id_evento_percurso_uindex_2 ON public.tb_evento_corridas_percursos USING btree (id_evento, percurso_evento)",
+  "CREATE INDEX tb_evento_percursos_agenda_lookup_idx ON public.tb_evento_corridas_percursos USING btree (id_evento, percurso_evento, unidade_de_medida)",
+  "CREATE UNIQUE INDEX tb_resultados_resumo_id_evento_percurso_uindex ON public.tb_resultados_resumo USING btree (id_evento, percurso, modalidade)"
+ ],
+ "cols": [
+  [
+   "tb_evento_corridas_percursos",
+   "percurso_evento",
+   "numeric",
+   true,
+   null
+  ],
+  [
+   "tb_evento_corridas_percursos",
+   "id_evento",
+   "integer",
+   true,
+   null
+  ],
+  [
+   "tb_evento_corridas_percursos",
+   "tipo_corrida",
+   "character varying",
+   false,
+   null
+  ],
+  [
+   "tb_resultados",
+   "id_evento",
+   "integer",
+   false,
+   null
+  ],
+  [
+   "tb_resultados",
+   "modalidade",
+   "character varying",
+   false,
+   null
+  ],
+  [
+   "tb_resultados",
+   "percurso",
+   "numeric",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "id_resultado_resumo",
+   "integer",
+   true,
+   "nextval('tb_resultados_resumo_id_resultado_resumo_seq'::regclass)"
+  ],
+  [
+   "tb_resultados_resumo",
+   "id_evento",
+   "integer",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "percurso",
+   "integer",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "modalidade",
+   "character varying",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "concluintes",
+   "integer",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "tipo_corrida",
+   "character varying",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "inscritos",
+   "integer",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "pace_medio",
+   "time without time zone",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "pace_medio_top_10",
+   "time without time zone",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "pace_medio_top_100",
+   "time without time zone",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo",
+   "concluintes_sub3",
+   "integer",
+   false,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "id_evento",
+   "integer",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "percurso",
+   "numeric",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "modalidade",
+   "character varying",
+   true,
+   null
+  ],
+  [
+   "tb_resultados_resumo_2025",
+   "tipo_corrida",
+   "character varying",
+   false,
+   null
+  ]
+ ],
+ "notebooks": null
+}

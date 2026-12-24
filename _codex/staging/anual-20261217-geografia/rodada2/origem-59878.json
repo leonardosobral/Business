@@ -1,0 +1,17 @@
+{
+ "fonte": "b9795446f78c633fad09832ea805d42fbb8b7405bd9ce8ab864c7315f063d48b",
+ "recebidas": 87,
+ "excluidas": {
+  "trios": 53,
+  "sem_modalidade": 2,
+  "incompletas": 3,
+  "DSQ": 4
+ },
+ "alertas": {},
+ "validadas": 25,
+ "f": 16,
+ "provas": {
+  "11.4KM SOLO": 25
+ },
+ "ano": 0
+}

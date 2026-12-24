@@ -1,0 +1,137 @@
+{
+ "err": "",
+ "ms": 60,
+ "trunc": 0,
+ "hash": "6d2136dd6459b0b7a7790d8f605a6754ee70213d18f896f7679a05cca41072bd",
+ "date": "2026-12-17 08:33:52.212872-03",
+ "status": "ok",
+ "data": [
+  {
+   "payload": {
+    "regra": "Provas ativas BR/rua elegíveis ao ranking (nulo ou diferente de false), pela data final. Uma prova = id_evento; todas as modalidades somadas. Participações com status_final=0, homologado=true e concluinte=true; todas as idades, sem corte 14+, ausentes e faixas amplas continuam explicitamente desconhecidos. São linhas de conclusão registradas, não atletas únicos nem inscrições vendidas; captura parcial pode reduzir o porte observado. Somente provas com ao menos uma conclusão integram média, mediana e faixas. Top 10% usa ceil(0,1*n), ordem por volume decrescente e id_evento para desempate; os empatados no limite não são todos incluídos. Janelas de 01/01 a 16/12 nos dois anos. Alterações na coleta podem afetar a comparação.",
+    "coletado_em": "2026-12-17T08:33:52.214204-03:00",
+    "edicoes": {
+     "2026": {
+      "faixas": [
+       {
+        "percentual_provas": "5.0888946147900026",
+        "ordem": 1,
+        "provas": 395,
+        "percentual_participacoes": "0.39568016390886236100",
+        "rotulo": "1–99",
+        "participacoes": 26871
+       },
+       {
+        "percentual_provas": "52.2416902860087606",
+        "ordem": 2,
+        "provas": 4055,
+        "percentual_participacoes": "16.6177717247493812",
+        "rotulo": "100–499",
+        "participacoes": 1128528
+       },
+       {
+        "percentual_provas": "21.3089409945890234",
+        "ordem": 3,
+        "provas": 1654,
+        "percentual_participacoes": "16.9531964746165233",
+        "rotulo": "500–999",
+        "participacoes": 1151307
+       },
+       {
+        "percentual_provas": "19.1574336511208451",
+        "ordem": 4,
+        "provas": 1487,
+        "percentual_participacoes": "43.3640043992931327",
+        "rotulo": "1.000–4.999",
+        "participacoes": 2944889
+       },
+       {
+        "percentual_provas": "2.2030404534913682",
+        "ordem": 5,
+        "provas": 171,
+        "percentual_participacoes": "22.6693472374321004",
+        "rotulo": "5.000+",
+        "participacoes": 1539496
+       }
+      ],
+      "resumo": {
+       "ano": 2026,
+       "calendario": 12111,
+       "concentracao": "48.4251499501331966",
+       "provas": 7762,
+       "media": "874.9150992012367946",
+       "mediana": "414.0000000000000000",
+       "maiores_participacoes": 3288596,
+       "inicio": "2026-01-01",
+       "fim": "2026-12-16",
+       "participacoes": 6791091,
+       "maiores_provas": 777
+      }
+     },
+     "2025": {
+      "faixas": [
+       {
+        "percentual_provas": "3.6262798634812287",
+        "ordem": 1,
+        "provas": 170,
+        "percentual_participacoes": "0.22623170084662636777",
+        "rotulo": "1–99",
+        "participacoes": 11133
+       },
+       {
+        "percentual_provas": "48.1868600682593857",
+        "ordem": 2,
+        "provas": 2259,
+        "percentual_participacoes": "13.1879283756084308",
+        "rotulo": "100–499",
+        "participacoes": 648986
+       },
+       {
+        "percentual_provas": "21.2030716723549488",
+        "ordem": 3,
+        "provas": 994,
+        "percentual_participacoes": "14.4064054479308426",
+        "rotulo": "500–999",
+        "participacoes": 708948
+       },
+       {
+        "percentual_provas": "23.7201365187713311",
+        "ordem": 4,
+        "provas": 1112,
+        "percentual_participacoes": "45.0159630209826702",
+        "rotulo": "1.000–4.999",
+        "participacoes": 2215263
+       },
+       {
+        "percentual_provas": "3.2636518771331058",
+        "ordem": 5,
+        "provas": 153,
+        "percentual_participacoes": "27.1634714546314301",
+        "rotulo": "5.000+",
+        "participacoes": 1336731
+       }
+      ],
+      "resumo": {
+       "ano": 2025,
+       "calendario": 8559,
+       "concentracao": "48.5764756827846678",
+       "provas": 4688,
+       "media": "1049.7143771331058020",
+       "mediana": "477.0000000000000000",
+       "maiores_participacoes": 2390478,
+       "inicio": "2025-01-01",
+       "fim": "2025-12-16",
+       "participacoes": 4921061,
+       "maiores_provas": 469
+      }
+     }
+    }
+   }
+  }
+ ],
+ "version": 2,
+ "id": "556",
+ "cell": "499",
+ "key": 368,
+ "rows": 1
+}

@@ -1,0 +1,127 @@
+{
+  "par": [
+    {
+      "pcd": 0,
+      "datas": 0,
+      "reserva": 50138,
+      "principal": 38726,
+      "ua": 235,
+      "ub": 235,
+      "conflito": 0,
+      "divergencia": 0
+    },
+    {
+      "pcd": 0,
+      "datas": 0,
+      "reserva": 48389,
+      "principal": 43452,
+      "ua": 438,
+      "ub": 438,
+      "conflito": 0,
+      "divergencia": 0
+    },
+    {
+      "pcd": 0,
+      "datas": 0,
+      "reserva": 50140,
+      "principal": 44174,
+      "ua": 300,
+      "ub": 300,
+      "conflito": 0,
+      "divergencia": 0
+    }
+  ],
+  "carga": null,
+  "fichas": [
+    {
+      "zero": 0,
+      "org": "",
+      "nasc": 234,
+      "id_evento": 50138,
+      "erro": 207,
+      "agrega": null,
+      "url": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/mai/amapai_-_run.clax",
+      "n": 235,
+      "faixas": 221,
+      "contas": 1,
+      "local": 3983,
+      "cidade": "PAIÇANDU",
+      "vinculos": 0
+    },
+    {
+      "zero": 0,
+      "org": "ATIVAMENTE EVENTOS ESPORTIVOS",
+      "nasc": 234,
+      "id_evento": 38726,
+      "erro": 0,
+      "agrega": null,
+      "url": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/mai/amapai_-_run.clax",
+      "n": 235,
+      "faixas": 221,
+      "contas": 1,
+      "local": 3983,
+      "cidade": "Paiçandu",
+      "vinculos": 0
+    },
+    {
+      "zero": 0,
+      "org": "",
+      "nasc": 300,
+      "id_evento": 50140,
+      "erro": 287,
+      "agrega": null,
+      "url": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/ago/2%C2%AA_corrida_pace_e_poeira_.clax",
+      "n": 300,
+      "faixas": 290,
+      "contas": 0,
+      "local": null,
+      "cidade": "Água Boa",
+      "vinculos": 0
+    },
+    {
+      "zero": 0,
+      "org": "",
+      "nasc": 438,
+      "id_evento": 48389,
+      "erro": 397,
+      "agrega": null,
+      "url": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/ago/3%C2%BA_kr_run.clax",
+      "n": 438,
+      "faixas": 418,
+      "contas": 3,
+      "local": 3899,
+      "cidade": "Ivaiporã",
+      "vinculos": 0
+    },
+    {
+      "zero": 0,
+      "org": "Studio Corpo e Movimento",
+      "nasc": 438,
+      "id_evento": 43452,
+      "erro": 0,
+      "agrega": null,
+      "url": "https://feraesportes.com.br/resultados/?f=../../../resultados/resultados/2026/ago/3%C2%BA_kr_run.clax",
+      "n": 438,
+      "faixas": 418,
+      "contas": 4,
+      "local": 3899,
+      "cidade": "Ivaiporã",
+      "vinculos": 0
+    },
+    {
+      "zero": 0,
+      "org": "ATIVAMENTE EVENTOS ESPORTIVOS",
+      "nasc": 300,
+      "id_evento": 44174,
+      "erro": 0,
+      "agrega": 1032,
+      "url": "https://feraesportes.com.br/resultados/resultados/2026/ago/2%C2%AA_corrida_pace_e_poeira_.clax",
+      "n": 300,
+      "faixas": 290,
+      "contas": 0,
+      "local": 3983,
+      "cidade": "Paiçandu",
+      "vinculos": 0
+    }
+  ]
+}

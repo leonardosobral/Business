@@ -1,0 +1,20 @@
+    // Preserva o JSON gerado pelo PostgreSQL (inclusive null, IDs e contagens).
+    // Só campos textuais do diagnóstico podem carregar contatos copiados da origem.
+    private string function protectMaintenance(required string raw){
+        if(!len(arguments.raw))return arguments.raw;
+        var pattern=createObject("java","java.util.regex.Pattern");
+        var fields=pattern.compile('(?i)(?<!\\)("(?:organizador|categoria|fornecedor|padrao_bi|sugestao|prova|prova_a|prova_b|cidade|cidade_por_codigo|cidade_por_id|tag)"\s*:\s*)("(?:[^"\\]++|\\.)*+")');
+        var sensitive=pattern.compile('(?i)@|[?&](?:access_token|token|signature|fbclid|authorization|key|email)=|(?:[0-9][\s()+./-]*+){10,}|(?:tel|fone|whats(?:app)?|celular)\s*[:.]?\s*(?:[0-9][\s()+.-]*+){8,}');
+        var scan=fields.matcher(arguments.raw);
+        var buffer=createObject("java","java.lang.StringBuffer").init();
+        var quote=createObject("java","java.util.regex.Matcher");
+        while(scan.find()){
+            var value=scan.group(2);
+            if(find(chr(92),value))value=deserializeJSON(value);
+            if(sensitive.matcher(value).find()){
+                scan.appendReplacement(buffer,quote.quoteReplacement(scan.group(1)&'"[dado protegido]"'));
+            }
+        }
+        scan.appendTail(buffer);
+        return buffer.toString();
+    }

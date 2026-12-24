@@ -1,0 +1,23 @@
+{
+  "v": 1,
+  "md": "5f6c6ad53076b88fd8bd7f03106d46ad",
+  "metrics": {
+    "2026": {
+      "com_conclusoes": 7952.0,
+      "cadastradas": 12487.0,
+      "coletadas": 8000.0,
+      "femininas": 3729310.0,
+      "participacoes": 6858431.0
+    },
+    "2025": {
+      "com_conclusoes": 5043.0,
+      "cadastradas": 9180.0,
+      "coletadas": 5045.0,
+      "femininas": 2757857.0,
+      "participacoes": 5212923.0
+    }
+  },
+  "id": "503",
+  "cell": 520,
+  "n": 24
+}

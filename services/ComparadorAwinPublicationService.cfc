@@ -112,13 +112,6 @@ component output="false" {
         return value;
     }
     private string function stateToken() {return fileExists(variables.stateFile)?lCase(hash(fileRead(variables.stateFile,'utf-8'),'SHA-256')):lCase(hash('empty','SHA-256'));}
-    private void function writeState(required struct value) {
-        var temporary=variables.stateFile & '.' & createUUID();
-        try {
-            fileWrite(temporary,serializeJSON(value),'utf-8');fileSetAccessMode(temporary,'600');
-            if(!createObject('java','java.io.File').init(temporary).renameTo(createObject('java','java.io.File').init(variables.stateFile))) throw(message='Atomic publication failed');
-        } finally {if(fileExists(temporary))fileDelete(temporary);}
-    }
     public struct function plan(required struct data,required array products,required struct rules) {
         var byId={};for(var product in products)byId[product.id]=product;
         var result={offers=[],decisions=[],published=0,pending=0,outsideCatalog=0,blocked=0};
@@ -166,8 +159,8 @@ component output="false" {
         var instant=createObject('java','java.time.Instant').now().toString();
         var value={schemaVersion=1,publisherId=data.publisherId,sourceUpdatedAt=data.updatedAt,publishedAt=instant,rules=previous.rules,offers=result.offers,decisions=result.decisions,history=previous.history};
         arrayPrepend(value.history,{at=instant,actorId=actorId,action=action,offers=arrayLen(result.offers),pending=result.pending,outsideCatalog=result.outsideCatalog,newReviewCount=arrayLen(newReviews),newReviewCampaignIds=newReviews,rules=duplicate(previous.rules)});
-        if(arrayLen(value.history)>100)arrayResize(value.history,100);
-        writeState(value);return {offers=arrayLen(result.offers),campaigns=result.published,pending=result.pending,outsideCatalog=result.outsideCatalog,blocked=result.blocked,newReviewCount=arrayLen(newReviews),newReviewCampaignIds=newReviews,publishedAt=instant};
+        variables.source.writePublication(value);
+        return {offers=arrayLen(result.offers),campaigns=result.published,pending=result.pending,outsideCatalog=result.outsideCatalog,blocked=result.blocked,newReviewCount=arrayLen(newReviews),newReviewCampaignIds=newReviews,publishedAt=instant};
     }
     public struct function synchronize(required struct context,required struct data) {
         variables.guard.authorize(context,true);

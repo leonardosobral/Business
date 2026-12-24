@@ -1,0 +1,502 @@
+- generic [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - generic [ref=e6]: ADMINISTRAÇÃO · PESQUISA E DADOS
+        - heading "Estudo" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Edição anual de 2026 em preparação. Consultas, conferência e resultados congelados no mesmo caderno.
+      - generic [ref=e9]:
+        - button "Renomear caderno" [ref=e10]
+        - button "Novo caderno" [ref=e11]
+    - generic [ref=e12]:
+      - generic [ref=e13]:
+        - text: Caderno
+        - combobox "Caderno" [ref=e14]:
+          - option "Brasil que Corre Provas — Estudo e publicação" [selected]
+      - generic [ref=e15]:
+        - text: Seção
+        - combobox "Seção" [ref=e16]:
+          - option "2026 — Manutenção da base · antes de publicar" [selected]
+      - button "Nova seção" [ref=e17]
+    - status [ref=e18]: Células carregadas. Nenhuma query foi executada ao abrir.
+    - tablist "Visualização do caderno" [ref=e19]:
+      - tab "Caderno" [selected] [ref=e20]
+      - tab "Execuções e congelados" [ref=e21]
+      - tab "Edições de 2026" [ref=e22]
+      - tab "Como usar" [ref=e23]
+  - tabpanel "Caderno" [ref=e24]:
+    - generic [ref=e25]:
+      - heading "2026 — Manutenção da base · antes de publicar" [level=2] [ref=e26]
+      - generic [ref=e27]:
+        - button "Células arquivadas" [ref=e28]
+        - button "Renomear" [ref=e29]
+        - button "+ SQL" [ref=e30]
+        - button "+ Texto" [ref=e31]
+        - button "+ HTML" [ref=e32]
+    - generic [ref=e33]:
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e36]:
+            - generic [ref=e37]: CONTROLE DE QUALIDADE · 2026
+            - heading "Há bloqueios para publicação" [level=3] [ref=e38]
+            - paragraph [ref=e39]: 9 de 9 consultas atuais congeladas. A aprovação editorial é separada.
+          - button "Rodar verificação" [ref=e40] [cursor=pointer]
+        - group "Cobertura dos dados" [ref=e41]:
+          - button "País informado · Completo · 12.556 / 12.556 · 100%. Ver regras relacionadas" [ref=e42] [cursor=pointer]:
+            - generic [ref=e44]: País informado
+            - generic [ref=e45]: 12.556 / 12.556
+            - strong [ref=e46]: 100%
+          - button "Cidade informada · Pendente · 12.472 / 12.546 · 99,4%. Ver regras relacionadas" [ref=e47] [cursor=pointer]:
+            - generic [ref=e49]: Cidade informada
+            - generic [ref=e50]: 12.472 / 12.546
+            - strong [ref=e51]: 99,4%
+          - button "UF válida · Pendente · 12.463 / 12.546 · 99,3%. Ver regras relacionadas" [ref=e52] [cursor=pointer]:
+            - generic [ref=e54]: UF válida
+            - generic [ref=e55]: 12.463 / 12.546
+            - strong [ref=e56]: 99,3%
+          - button "Organizador informado · Pendente · 6.021 / 12.546 · 48%. Ver regras relacionadas" [ref=e57] [cursor=pointer]:
+            - generic [ref=e59]: Organizador informado
+            - generic [ref=e60]: 6.021 / 12.546
+            - strong [ref=e61]: 48%
+          - button "Organizador padronizado no BI · Pendente · 2.330 / 12.546 · 18,6%. Ver regras relacionadas" [ref=e62] [cursor=pointer]:
+            - generic [ref=e64]: Organizador padronizado no BI
+            - generic [ref=e65]: 2.330 / 12.546
+            - strong [ref=e66]: 18,6%
+          - button "Categoria com faixa preenchida · Pendente · 5.901.146 / 6.876.963 · 85,8%. Ver regras relacionadas" [ref=e67] [cursor=pointer]:
+            - generic [ref=e69]: Categoria com faixa preenchida
+            - generic [ref=e70]: 5.901.146 / 6.876.963
+            - strong [ref=e71]: 85,8%
+          - button "Idade em faixas de 5 anos · Pendente · 5.011.289 / 6.876.963 · 72,9%. Ver regras relacionadas" [ref=e72] [cursor=pointer]:
+            - generic [ref=e74]: Idade em faixas de 5 anos
+            - generic [ref=e75]: 5.011.289 / 6.876.963
+            - strong [ref=e76]: 72,9%
+          - button "Idade em faixas de 10 anos · Pendente · 5.832.167 / 6.876.963 · 84,8%. Ver regras relacionadas" [pressed] [ref=e77] [cursor=pointer]:
+            - generic [ref=e79]: Idade em faixas de 10 anos
+            - generic [ref=e80]: 5.832.167 / 6.876.963
+            - strong [ref=e81]: 84,8%
+        - paragraph [ref=e82]: Cobertura dos eventos no Brasil. País inclui todos os eventos auditados. Os três indicadores de idade consideram as conclusões no Brasil. A classificação prioriza o nascimento e aceita a faixa da categoria quando ela cabe inteira no grupo. Selecione uma linha para ver as regras.
+        - paragraph [ref=e83]:
+          - text: Cada verificação fica no histórico. As regras podem se sobrepor. O impacto conta conclusões.
+          - link "Prioridades e fontes ↓" [ref=e84] [cursor=pointer]:
+            - /url: "#registro-manutencao"
+        - status
+        - generic [ref=e85]:
+          - button "Pendentes · 48" [ref=e86] [cursor=pointer]
+          - button "Bloqueios · 11" [ref=e87] [cursor=pointer]
+          - button "Revisão · 28" [ref=e88] [cursor=pointer]
+          - button "Cobertura · 9" [ref=e89] [cursor=pointer]
+          - button "Zeradas · 15" [ref=e90] [cursor=pointer]
+        - generic [active] [ref=e91]:
+          - heading "Regras relacionadas · Idade em faixas de 10 anos" [level=4] [ref=e905]
+          - generic [ref=e906]:
+            - generic [ref=e907]: Regra
+            - generic [ref=e908]: Quantidade
+            - generic [ref=e909]: Impacto
+            - generic [ref=e910]: Variação
+            - generic [ref=e911]: Ações
+          - generic [ref=e912]:
+            - generic [ref=e913]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #377"
+              - strong [ref=e914]: Possível perda do último ano da faixa
+              - text: Uma faixa de 40 a 44 inclusive precisa de [40,45). Conferir rótulos e regulamento.
+            - generic [ref=e915]:
+              - strong [ref=e916]: "187.288"
+              - text: resultados
+            - generic [ref=e917]:
+              - strong [ref=e918]: "187.288"
+              - text: conclusões
+            - generic [ref=e919]:
+              - strong [ref=e920]: —
+              - text: sem referência
+            - generic [ref=e921]:
+              - button "Detalhes de Possível perda do último ano da faixa" [ref=e922] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Possível perda do último ano da faixa" [ref=e923] [cursor=pointer]: SQL
+          - generic [ref=e924]:
+            - generic [ref=e925]:
+              - text: "BLOQUEIO · Até 16/12/2026 · #377"
+              - strong [ref=e926]: Faixa vazia ou incompatível com 0–120 anos
+              - text: Revisar importação e limites. Uma categoria aberta pode ser legítima.
+            - generic [ref=e927]:
+              - strong [ref=e928]: "254"
+              - text: resultados
+            - generic [ref=e929]:
+              - strong [ref=e930]: "254"
+              - text: conclusões
+            - generic [ref=e931]:
+              - strong [ref=e932]: —
+              - text: sem referência
+            - generic [ref=e933]:
+              - button "Detalhes de Faixa vazia ou incompatível com 0–120 anos" [ref=e934] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Faixa vazia ou incompatível com 0–120 anos" [ref=e935] [cursor=pointer]: SQL
+          - generic [ref=e936]:
+            - generic [ref=e937]:
+              - text: "REVISÃO · Até 16/12/2026 · #377"
+              - strong [ref=e938]: Sem faixa nem nascimento utilizável, sem rótulo simples
+              - text: Buscar a classificação por categoria com a cronometragem. Se não houver, documentar a limitação.
+            - generic [ref=e939]:
+              - strong [ref=e940]: "568.016"
+              - text: resultados
+            - generic [ref=e941]:
+              - strong [ref=e942]: "568.016"
+              - text: conclusões
+            - generic [ref=e943]:
+              - strong [ref=e944]: —
+              - text: sem referência
+            - generic [ref=e945]:
+              - button "Detalhes de Sem faixa nem nascimento utilizável, sem rótulo simples" [ref=e946] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem faixa nem nascimento utilizável, sem rótulo simples" [ref=e947] [cursor=pointer]: SQL
+          - generic [ref=e948]:
+            - generic [ref=e949]:
+              - text: "REVISÃO · Até 16/12/2026 · #370"
+              - strong [ref=e950]: Categorias com faixa a revisar, agrupadas pelo texto
+              - text: Revisar faixa atual e proposta inclusiva por categoria. Conferir os regulamentos antes de qualquer ajuste.
+            - generic [ref=e951]:
+              - strong [ref=e952]: "189.305"
+              - text: resultados
+            - generic [ref=e953]:
+              - strong [ref=e954]: "189.305"
+              - text: conclusões
+            - generic [ref=e955]:
+              - strong [ref=e956]: —
+              - text: sem referência
+            - generic [ref=e957]:
+              - button "Detalhes de Categorias com faixa a revisar, agrupadas pelo texto" [ref=e958] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Categorias com faixa a revisar, agrupadas pelo texto" [ref=e959] [cursor=pointer]: SQL
+          - generic [ref=e960]:
+            - generic [ref=e961]:
+              - text: "REVISÃO · Até 16/12/2026 · #377"
+              - strong [ref=e962]: Idade em 31/12 fora da categoria
+              - text: Verificar se o organizador usou idade no dia da prova ou no ano.
+            - generic [ref=e963]:
+              - strong [ref=e964]: "17.438"
+              - text: resultados
+            - generic [ref=e965]:
+              - strong [ref=e966]: "17.438"
+              - text: conclusões
+            - generic [ref=e967]:
+              - strong [ref=e968]: —
+              - text: sem referência
+            - generic [ref=e969]:
+              - button "Detalhes de Idade em 31/12 fora da categoria" [ref=e970] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Idade em 31/12 fora da categoria" [ref=e971] [cursor=pointer]: SQL
+          - generic [ref=e972]:
+            - generic [ref=e973]:
+              - text: "REVISÃO · Até 16/12/2026 · #377"
+              - strong [ref=e974]: Nascimento futuro ou idade fora de 0–120
+              - text: Conferir dia, mês, ano e datas padrão da importação.
+            - generic [ref=e975]:
+              - strong [ref=e976]: "3.722"
+              - text: resultados
+            - generic [ref=e977]:
+              - strong [ref=e978]: "3.722"
+              - text: conclusões
+            - generic [ref=e979]:
+              - strong [ref=e980]: —
+              - text: sem referência
+            - generic [ref=e981]:
+              - button "Detalhes de Nascimento futuro ou idade fora de 0–120" [ref=e982] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Nascimento futuro ou idade fora de 0–120" [ref=e983] [cursor=pointer]: SQL
+          - generic [ref=e984]:
+            - generic [ref=e985]:
+              - text: "COBERTURA · Até 16/12/2026 · #377"
+              - strong [ref=e986]: Sem classificação nas faixas de dez anos
+              - text: Priorizar estas provas na recoleta. Buscar idade ou categoria específica, mantendo o que não for demonstrável na base.
+            - generic [ref=e987]:
+              - strong [ref=e988]: 1.044.796
+              - text: resultados
+            - generic [ref=e989]:
+              - strong [ref=e990]: 1.044.796
+              - text: conclusões
+            - generic [ref=e991]:
+              - strong [ref=e992]: —
+              - text: sem referência
+            - generic [ref=e993]:
+              - button "Detalhes de Sem classificação nas faixas de dez anos" [ref=e994] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Sem classificação nas faixas de dez anos" [ref=e995] [cursor=pointer]: SQL
+          - generic [ref=e996]:
+            - generic [ref=e997]:
+              - text: "COBERTURA · Até 16/12/2026 · #370"
+              - strong [ref=e998]: Categorias sem faixa, agrupadas pelo texto
+              - text: Conferir os rótulos de maior impacto. A linha aponta à prova com mais ocorrências e lista os demais IDs.
+            - generic [ref=e999]:
+              - strong [ref=e1000]: "975.817"
+              - text: resultados
+            - generic [ref=e1001]:
+              - strong [ref=e1002]: "975.817"
+              - text: conclusões
+            - generic [ref=e1003]:
+              - strong [ref=e1004]: —
+              - text: sem referência
+            - generic [ref=e1005]:
+              - button "Detalhes de Categorias sem faixa, agrupadas pelo texto" [ref=e1006] [cursor=pointer]: Detalhes
+              - button "Ver SQL de Categorias sem faixa, agrupadas pelo texto" [ref=e1007] [cursor=pointer]: SQL
+      - article [ref=e674]:
+        - generic [ref=e675]:
+          - strong [ref=e676]: Texto
+          - generic [ref=e677]: Célula 468 · revisão 1
+          - generic [ref=e678]:
+            - button "Salvar" [ref=e679]
+            - button "Visualizar" [ref=e680]
+            - button "Revisões" [ref=e681]
+            - button "↑" [ref=e682]
+            - button "↓" [ref=e683]
+            - button "Arquivar" [ref=e684]
+        - generic [ref=e685]:
+          - textbox [ref=e686]
+          - generic [ref=e689]:
+            - generic [ref=e690]:
+              - generic [ref=e691]: "1"
+              - text: "## Manutenção da base de 2026"
+            - generic [ref=e692]: "2"
+            - generic [ref=e694]:
+              - generic [ref=e695]: "3"
+              - text: "**Rodar verificação** lê os cadastros atuais, executa as consultas em sequência e congela os diagnósticos. Use **Detalhes** para filtrar, exportar a lista e abrir a prova pelo ID. O comparativo usa a rodada anterior da mesma revisão. Se precisar alterar um critério, confira a revisão vigente e salve a alteração no notebook."
+            - generic [ref=e696]: "4"
+            - generic [ref=e698]:
+              - generic [ref=e699]: "5"
+              - text: "- **Bloqueio** exige zero antes de validar a aprovação e a abertura anual. Resolva na origem e rode novamente. Se for falso positivo, ajuste o critério com o DBA, registre a justificativa e rode a versão corrigida."
+            - generic [ref=e700]:
+              - generic [ref=e701]: "6"
+              - text: "- **Revisão** exige conferência do caso. Pode ser uma regra da prova, como coorganização ou faixa aberta."
+            - generic [ref=e702]:
+              - generic [ref=e703]: "7"
+              - text: "- **Cobertura** mede ausência de evidência. Procure o regulamento, a classificação e o organizador. Registre as limitações e o denominador de cada análise. Não invente dados para zerar a lista."
+            - generic [ref=e704]: "8"
+            - generic [ref=e706]:
+              - generic [ref=e707]: "9"
+              - text: "### De onde vêm os números"
+            - generic [ref=e708]:
+              - generic [ref=e709]: "10"
+              - text: Usamos o calendário pela data final de 01/01/2026 até hoje em Brasília, limitado a 31/12/2026. A primeira consulta verifica país e datas antes do filtro Brasil. As demais usam BR, inclusive inativos e cancelados. Conclusões exigem status 0, homologação e marca de concluinte. Para regras por prova, impacto é o volume inteiro das provas listadas. Para resultados, são as linhas afetadas que integram o panorama. O traço indica que o impacto não foi calculado. As listas se sobrepõem.
+            - generic [ref=e710]: "11"
+            - generic [ref=e712]:
+              - generic [ref=e713]: "12"
+              - text: "### Como corrigir"
+            - generic [ref=e714]:
+              - generic [ref=e715]: "13"
+              - text: 1. Comece por eventos com mais conclusões e grafias recorrentes. Confira a sugestão por UF ou nome normalizado com a fonte oficial. Uma IA pode localizar evidências públicas e agrupar variantes. Confirme a fonte antes de editar. Não forneça dados individuais a serviços externos.
+            - generic [ref=e716]:
+              - generic [ref=e717]: "14"
+              - text: "2. Na idade, a referência é 31/12. O intervalo de 40 a 44 anos inclusive é representado por `[40,45)`. A categoria GERAL F SOCIO, sozinha, não comprova idade. Uma data de nascimento plausível pode permitir a classificação geracional."
+            - generic [ref=e718]:
+              - generic [ref=e719]: "15"
+              - text: 3. Registre abaixo a fonte, ação e validação. Volte a conferir a base e gere uma nova carga versionada após o tratamento. A correção no cadastro não altera os resultados já congelados. Ao fechar o ano, confira os dois períodos na [conferência anual](/estudo/anual/carga.cfm) e registre a aprovação na [central](/estudos/lancamento/).
+        - generic [ref=e723]:
+          - heading "Manutenção da base de 2026" [level=2] [ref=e724]
+          - paragraph [ref=e725]:
+            - strong [ref=e726]: Rodar verificação
+            - text: lê os cadastros atuais, executa as consultas em sequência e congela os diagnósticos. Use
+            - strong [ref=e727]: Detalhes
+            - text: para filtrar, exportar a lista e abrir a prova pelo ID. O comparativo usa a rodada anterior da mesma revisão. Se precisar alterar um critério, confira a revisão vigente e salve a alteração no notebook.
+          - list [ref=e728]:
+            - listitem [ref=e729]:
+              - strong [ref=e730]: Bloqueio
+              - text: exige zero antes de validar a aprovação e a abertura anual. Resolva na origem e rode novamente. Se for falso positivo, ajuste o critério com o DBA, registre a justificativa e rode a versão corrigida.
+            - listitem [ref=e731]:
+              - strong [ref=e732]: Revisão
+              - text: exige conferência do caso. Pode ser uma regra da prova, como coorganização ou faixa aberta.
+            - listitem [ref=e733]:
+              - strong [ref=e734]: Cobertura
+              - text: mede ausência de evidência. Procure o regulamento, a classificação e o organizador. Registre as limitações e o denominador de cada análise. Não invente dados para zerar a lista.
+          - heading "De onde vêm os números" [level=3] [ref=e735]
+          - paragraph [ref=e736]: Usamos o calendário pela data final de 01/01/2026 até hoje em Brasília, limitado a 31/12/2026. A primeira consulta verifica país e datas antes do filtro Brasil. As demais usam BR, inclusive inativos e cancelados. Conclusões exigem status 0, homologação e marca de concluinte. Para regras por prova, impacto é o volume inteiro das provas listadas. Para resultados, são as linhas afetadas que integram o panorama. O traço indica que o impacto não foi calculado. As listas se sobrepõem.
+          - heading "Como corrigir" [level=3] [ref=e737]
+          - list [ref=e738]:
+            - listitem [ref=e739]: Comece por eventos com mais conclusões e grafias recorrentes. Confira a sugestão por UF ou nome normalizado com a fonte oficial. Uma IA pode localizar evidências públicas e agrupar variantes. Confirme a fonte antes de editar. Não forneça dados individuais a serviços externos.
+            - listitem [ref=e740]:
+              - text: Na idade, a referência é 31/12. O intervalo de 40 a 44 anos inclusive é representado por
+              - code [ref=e741]: "[40,45)"
+              - text: . A categoria GERAL F SOCIO, sozinha, não comprova idade. Uma data de nascimento plausível pode permitir a classificação geracional.
+            - listitem [ref=e742]:
+              - text: Registre abaixo a fonte, ação e validação. Volte a conferir a base e gere uma nova carga versionada após o tratamento. A correção no cadastro não altera os resultados já congelados. Ao fechar o ano, confira os dois períodos na
+              - link "conferência anual" [ref=e743] [cursor=pointer]:
+                - /url: /estudo/anual/carga.cfm
+              - text: e registre a aprovação na
+              - link "central" [ref=e744] [cursor=pointer]:
+                - /url: /estudos/lancamento/
+              - text: .
+      - group [ref=e745]:
+        - generic "01 · País, datas e calendário · SQL 469" [ref=e746] [cursor=pointer]
+      - group [ref=e747]:
+        - generic "02 · Cidade, UF e chaves da carga · SQL 470" [ref=e748] [cursor=pointer]
+      - group [ref=e749]:
+        - generic "03 · Organizadores e nomes de referência · SQL 471" [ref=e750] [cursor=pointer]
+      - group [ref=e751]:
+        - generic "04 · Concluintes, status e tempos · SQL 472" [ref=e752] [cursor=pointer]
+      - group [ref=e753]:
+        - generic "05 · Faixa da categoria e idade em 31/12 · SQL 473" [ref=e754] [cursor=pointer]
+      - group [ref=e755]:
+        - generic "06 · Fila de categorias para o DBA · SQL 474" [ref=e756] [cursor=pointer]
+      - group [ref=e757]:
+        - generic "07 · Percursos, distâncias e maratonas · SQL 475" [ref=e758] [cursor=pointer]
+      - group [ref=e759]:
+        - generic "08 · Coleta, vínculos e duplicidades · SQL 476" [ref=e760] [cursor=pointer]
+      - group [ref=e761]:
+        - generic "09 · Integridade e repetição de resultados · SQL 477" [ref=e762] [cursor=pointer]
+      - article [ref=e763]:
+        - generic [ref=e764]:
+          - strong [ref=e765]: Texto
+          - generic [ref=e766]: Célula 478 · revisão 1
+          - generic [ref=e767]:
+            - button "Salvar" [ref=e768]
+            - button "Visualizar" [ref=e769]
+            - button "Revisões" [ref=e770]
+            - button "↑" [ref=e771]
+            - button "↓" [ref=e772]
+            - button "Arquivar" [ref=e773]
+        - generic [ref=e774]:
+          - textbox [ref=e775]
+          - generic [ref=e778]:
+            - generic [ref=e779]:
+              - generic [ref=e780]: "1"
+              - text: "## Registro de decisões e fontes"
+            - generic [ref=e781]: "2"
+            - generic [ref=e783]:
+              - generic [ref=e784]: "3"
+              - text: "### Idades · primeira fila para recoleta em 16/12/2026"
+            - generic [ref=e785]: "4"
+            - generic [ref=e787]:
+              - generic [ref=e788]: "5"
+              - text: As execuções 377 e 378 concordam no total de 6.876.963 conclusões e nas 5.832.167 classificáveis por década. A primeira consulta mostra quais provas revisar. A segunda usa a carga versionada no [capítulo de idades do anual](/estudo/anual/?ano=2026#idades). A idade é calculada em 31/12 do ano da prova. Refaça a conferência no fechamento.
+            - generic [ref=e789]: "6"
+            - generic [ref=e791]:
+              - generic [ref=e792]: "7"
+              - text: Em cinco provas verificadas na base, as 47.219 conclusões estão sem categoria preenchida, sem faixa e sem data de nascimento. Os links indicam **onde procurar**. A disponibilidade da classificação por idade ainda precisa ser confirmada.
+            - generic [ref=e793]: "8"
+            - generic [ref=e795]:
+              - generic [ref=e796]: "9"
+              - text: "| Prova no Business | Conclusões a revisar | Fonte cadastrada |"
+            - generic [ref=e797]:
+              - generic [ref=e798]: "10"
+              - text: "|---|---:|---|"
+            - generic [ref=e799]:
+              - generic [ref=e800]: "11"
+              - text: "| [41ª Corrida Cidade de Aracaju](/eventos/?id_evento=40289&sessao=dados) | 11.000 | [RunKing](https://resultados.runking.com.br/Speed/41-corrida-cidade-de-aracaju) |"
+            - generic [ref=e801]:
+              - generic [ref=e802]: "12"
+              - text: "| [Corrida e Caminhada pela Inclusão · RJ](/eventos/?id_evento=37896&sessao=dados) | 10.000 | [ChipVale](https://www.chipvale.com.br/resultado/olgarj) |"
+            - generic [ref=e803]:
+              - generic [ref=e804]: "13"
+              - text: "| [Corrida e Caminhada pela Inclusão · SP](/eventos/?id_evento=37320&sessao=dados) | 9.234 | [ChipVale](https://www.chipvale.com.br/resultado/olgasp) |"
+            - generic [ref=e805]:
+              - generic [ref=e806]: "14"
+              - text: "| [New Balance 15K São Paulo](/eventos/?id_evento=37904&sessao=dados) | 8.896 | [RunKing](https://resultados.runking.com.br/run-sports/new-balance-15k-sao-paulo-2026) |"
+            - generic [ref=e807]:
+              - generic [ref=e808]: "15"
+              - text: "| [Athenas Run Faster](/eventos/?id_evento=39975&sessao=dados) | 8.089 | [RunKing](https://resultados.runking.com.br/iguana-sports/athenas-run-faster-2026) |"
+            - generic [ref=e809]: "16"
+            - generic [ref=e811]:
+              - generic [ref=e812]: "17"
+              - text: 1. Procurar as classificações por categoria em todas as distâncias da prova. Conferir se a coleta guardou o nome da categoria além da colocação. Um valor numérico de colocação não revela a faixa.
+            - generic [ref=e813]:
+              - generic [ref=e814]: "18"
+              - text: 2. Se houver fonte mais detalhada, conferir modalidade, número de peito, gênero e tempo. Tratar duplicidades e comparar totais antes e depois. Uma correspondência por nome isolado é insuficiente.
+            - generic [ref=e815]:
+              - generic [ref=e816]: "19"
+              - text: 3. Quando a categoria atravessa a fronteira de uma década, buscar recorte mais preciso. Exemplo de base com faixa já preenchida é [Inclusão a Toda Prova · SP](/eventos/?id_evento=40170&sessao=dados), com 9.897 de 9.909 conclusões ainda sem classificação por década.
+            - generic [ref=e817]:
+              - generic [ref=e818]: "20"
+              - text: 4. Para cada caso sem evidência suficiente, registrar a limitação. Reexecutar as verificações após as correções e atualizar a carga versionada antes de gerar a próxima saída.
+            - generic [ref=e819]: "21"
+            - generic [ref=e821]:
+              - generic [ref=e822]: "22"
+              - text: "### Histórico da equipe"
+            - generic [ref=e823]: "23"
+            - generic [ref=e825]:
+              - generic [ref=e826]: "24"
+              - text: Edite esta célula a cada lote revisado. Não inclua nomes, contatos ou datas de nascimento de atletas.
+            - generic [ref=e827]: "25"
+            - generic [ref=e829]:
+              - generic [ref=e830]: "26"
+              - text: "| Data e responsável | Regra e IDs das provas | Fonte e evidência | Decisão e ação na origem | Execução de conferência |"
+            - generic [ref=e901]:
+              - generic [ref=e902]: "27"
+              - text: "|---|---|---|---|---|"
+            - generic [ref=e903]:
+              - generic [ref=e904]: "28"
+              - text: "| 16/12/2026 · diagnóstico inicial | i10 e i11 | Fato anual e base operacional conciliadas | Rascunho por década. Preservados os dados originais. Recoleta pendente | 377, 378 e 379 |"
+        - generic [ref=e834]:
+          - heading "Registro de decisões e fontes" [level=2] [ref=e835]
+          - heading "Idades · primeira fila para recoleta em 16/12/2026" [level=3] [ref=e836]
+          - paragraph [ref=e837]:
+            - text: As execuções 377 e 378 concordam no total de 6.876.963 conclusões e nas 5.832.167 classificáveis por década. A primeira consulta mostra quais provas revisar. A segunda usa a carga versionada no
+            - link "capítulo de idades do anual" [ref=e838] [cursor=pointer]:
+              - /url: /estudo/anual/?ano=2026#idades
+            - text: . A idade é calculada em 31/12 do ano da prova. Refaça a conferência no fechamento.
+          - paragraph [ref=e839]:
+            - text: Em cinco provas verificadas na base, as 47.219 conclusões estão sem categoria preenchida, sem faixa e sem data de nascimento. Os links indicam
+            - strong [ref=e840]: onde procurar
+            - text: . A disponibilidade da classificação por idade ainda precisa ser confirmada.
+          - table [ref=e841]:
+            - rowgroup [ref=e842]:
+              - row [ref=e843]:
+                - columnheader "Prova no Business" [ref=e844]
+                - columnheader "Conclusões a revisar" [ref=e845]
+                - columnheader "Fonte cadastrada" [ref=e846]
+            - rowgroup [ref=e847]:
+              - row [ref=e848]:
+                - cell [ref=e849]:
+                  - link "41ª Corrida Cidade de Aracaju" [ref=e850] [cursor=pointer]:
+                    - /url: /eventos/?id_evento=40289&sessao=dados
+                - cell "11.000" [ref=e851]
+                - cell [ref=e852]:
+                  - link "RunKing" [ref=e853] [cursor=pointer]:
+                    - /url: https://resultados.runking.com.br/Speed/41-corrida-cidade-de-aracaju
+              - row [ref=e854]:
+                - cell [ref=e855]:
+                  - link "Corrida e Caminhada pela Inclusão · RJ" [ref=e856] [cursor=pointer]:
+                    - /url: /eventos/?id_evento=37896&sessao=dados
+                - cell "10.000" [ref=e857]
+                - cell [ref=e858]:
+                  - link "ChipVale" [ref=e859] [cursor=pointer]:
+                    - /url: https://www.chipvale.com.br/resultado/olgarj
+              - row [ref=e860]:
+                - cell [ref=e861]:
+                  - link "Corrida e Caminhada pela Inclusão · SP" [ref=e862] [cursor=pointer]:
+                    - /url: /eventos/?id_evento=37320&sessao=dados
+                - cell "9.234" [ref=e863]
+                - cell [ref=e864]:
+                  - link "ChipVale" [ref=e865] [cursor=pointer]:
+                    - /url: https://www.chipvale.com.br/resultado/olgasp
+              - row [ref=e866]:
+                - cell [ref=e867]:
+                  - link "New Balance 15K São Paulo" [ref=e868] [cursor=pointer]:
+                    - /url: /eventos/?id_evento=37904&sessao=dados
+                - cell "8.896" [ref=e869]
+                - cell [ref=e870]:
+                  - link "RunKing" [ref=e871] [cursor=pointer]:
+                    - /url: https://resultados.runking.com.br/run-sports/new-balance-15k-sao-paulo-2026
+              - row [ref=e872]:
+                - cell [ref=e873]:
+                  - link "Athenas Run Faster" [ref=e874] [cursor=pointer]:
+                    - /url: /eventos/?id_evento=39975&sessao=dados
+                - cell "8.089" [ref=e875]
+                - cell [ref=e876]:
+                  - link "RunKing" [ref=e877] [cursor=pointer]:
+                    - /url: https://resultados.runking.com.br/iguana-sports/athenas-run-faster-2026
+          - list [ref=e878]:
+            - listitem [ref=e879]: Procurar as classificações por categoria em todas as distâncias da prova. Conferir se a coleta guardou o nome da categoria além da colocação. Um valor numérico de colocação não revela a faixa.
+            - listitem [ref=e880]: Se houver fonte mais detalhada, conferir modalidade, número de peito, gênero e tempo. Tratar duplicidades e comparar totais antes e depois. Uma correspondência por nome isolado é insuficiente.
+            - listitem [ref=e881]:
+              - text: Quando a categoria atravessa a fronteira de uma década, buscar recorte mais preciso. Exemplo de base com faixa já preenchida é
+              - link "Inclusão a Toda Prova · SP" [ref=e882] [cursor=pointer]:
+                - /url: /eventos/?id_evento=40170&sessao=dados
+              - text: ", com 9.897 de 9.909 conclusões ainda sem classificação por década."
+            - listitem [ref=e883]: Para cada caso sem evidência suficiente, registrar a limitação. Reexecutar as verificações após as correções e atualizar a carga versionada antes de gerar a próxima saída.
+          - heading "Histórico da equipe" [level=3] [ref=e884]
+          - paragraph [ref=e885]: Edite esta célula a cada lote revisado. Não inclua nomes, contatos ou datas de nascimento de atletas.
+          - table [ref=e886]:
+            - rowgroup [ref=e887]:
+              - row [ref=e888]:
+                - columnheader "Data e responsável" [ref=e889]
+                - columnheader "Regra e IDs das provas" [ref=e890]
+                - columnheader "Fonte e evidência" [ref=e891]
+                - columnheader "Decisão e ação na origem" [ref=e892]
+                - columnheader "Execução de conferência" [ref=e893]
+            - rowgroup [ref=e894]:
+              - row [ref=e895]:
+                - cell "16/12/2026 · diagnóstico inicial" [ref=e896]
+                - cell "i10 e i11" [ref=e897]
+                - cell "Fato anual e base operacional conciliadas" [ref=e898]
+                - cell "Rascunho por década. Preservados os dados originais. Recoleta pendente" [ref=e899]
+                - cell "377, 378 e 379" [ref=e900]

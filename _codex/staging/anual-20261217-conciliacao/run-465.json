@@ -1,0 +1,25 @@
+{
+ "err": "",
+ "ms": 14479,
+ "trunc": 0,
+ "hash": "95637ad5ee202fd1cd9354c34ed44f5c5cb9cfd5d8d69b22b96e08fc40cea121",
+ "date": "2026-12-17 08:06:34.42724-03",
+ "status": "ok",
+ "data": [
+  {
+   "divergencias": 0,
+   "com_cidade_uf": 7329,
+   "provas": 7952,
+   "tempo_zero": 86,
+   "provas_sem_localidade": 25,
+   "sem_localidade": 7329,
+   "provas_tempo_zero": 15,
+   "participacoes": 6858431
+  }
+ ],
+ "version": 1,
+ "id": "508",
+ "cell": "525",
+ "key": 465,
+ "rows": 1
+}

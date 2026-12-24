@@ -1,0 +1,51 @@
+{
+ "r": 0,
+ "r25": 0,
+ "decimal": 0,
+ "cols": [
+  [
+   "id_resultado_resumo",
+   "NO"
+  ],
+  [
+   "id_evento",
+   "NO"
+  ],
+  [
+   "percurso",
+   "NO"
+  ],
+  [
+   "modalidade",
+   "NO"
+  ],
+  [
+   "concluintes",
+   "NO"
+  ],
+  [
+   "tipo_corrida",
+   "YES"
+  ],
+  [
+   "inscritos",
+   "YES"
+  ],
+  [
+   "pace_medio",
+   "YES"
+  ],
+  [
+   "pace_medio_top_10",
+   "YES"
+  ],
+  [
+   "pace_medio_top_100",
+   "YES"
+  ],
+  [
+   "concluintes_sub3",
+   "YES"
+  ]
+ ]
+}

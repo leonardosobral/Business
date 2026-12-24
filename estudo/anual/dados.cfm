@@ -1,3 +1,11 @@
 <cfinclude template="_guard.cfm"/>
+<cfheader name="Cache-Control" value="private, no-store"/>
 <cfcontent type="application/json; charset=utf-8" reset="true"/>
-<cftry><cfset annual=new estudo.includes.StudyEditions().annual()/><cfoutput>#annual.payload_json#</cfoutput><cfcatch><cfheader statuscode="409"/><cfoutput>#serializeJSON({error="Congele uma saída anual válida no notebook antes de abrir o rascunho."})#</cfoutput></cfcatch></cftry>
+<cftry>
+    <cfset annualContent=new estudo.includes.AnnualWeb().read(URL.edicao ?: "",true,URL.pacote ?: "")/>
+    <cfoutput>#annualContent#</cfoutput>
+    <cfcatch>
+        <cflog file="estudo" type="error" text="Leitor anual. #left(cfcatch.message,200)#"/>
+        <cfheader statuscode="409"/><cfoutput>#serializeJSON({error="Não foi possível abrir a edição anual completa."})#</cfoutput>
+    </cfcatch>
+</cftry>

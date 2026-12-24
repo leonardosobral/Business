@@ -1,0 +1,30 @@
+{
+ "digest": "74326fd8723da4fc49ad255e5cff5b47fd3cdcef31a9a476dcb416c13a5a391c",
+ "eventos": [
+  {
+   "rev": "358591374",
+   "vol": 121,
+   "perc": 1,
+   "f": 85,
+   "lote": "ba1694bd-3d54-8496-2d9c-2d5b96ae97a6",
+   "id": 59220.0
+  },
+  {
+   "rev": "358591374",
+   "vol": 25,
+   "perc": 1,
+   "f": 16,
+   "lote": "de854a5d-f7b9-de45-60e8-a9638916212c",
+   "id": 59878.0
+  },
+  {
+   "rev": "358591374",
+   "vol": 94,
+   "perc": 4,
+   "f": 0,
+   "lote": "880a7a4a-0d64-97a6-fe10-1a0f7e8f5a04",
+   "id": 46854.0
+  }
+ ],
+ "teste": false
+}
