@@ -102,14 +102,31 @@ component output=false {
 
     private query function candidates(required boolean historical) {
         // As execuções agendadas consultam apenas a fila. A recuperação histórica é explícita.
+        var pageOrder = historical ? "id_lead DESC,destino" : "due,id_lead,destino";
         var source = "
             FROM ultimo m
             INNER JOIN public.tb_leads l ON l.id_lead=m.id_lead
-            CROSS JOIN LATERAL (SELECT m.destino) d
+            CROSS JOIN LATERAL (SELECT m.destino, false AS wrapped) d
             WHERE cast(m.doc->>'proxima_consulta' AS bigint)<=extract(epoch FROM now())
         ";
+        // A fila encolhe quando encontramos um recibo. Continuar pela chave do último
+        // destinatário examinado evita saltos e permite rever os inconclusivos no ciclo seguinte.
         if (historical) source = "
-            FROM public.tb_leads l CROSS JOIN (VALUES ('comercial'),('organizador')) d(destino)
+            FROM public.tb_leads l
+            LEFT JOIN (
+                SELECT cast(log_item_id AS jsonb) AS pos
+                FROM public.tb_log
+                WHERE log_item='runtv_orcamento_cursor' AND site='RunTV' AND log_user='RunTV'
+                  AND pg_input_is_valid(log_item_id,'jsonb')
+                ORDER BY id_log DESC LIMIT 1
+            ) c ON true
+            CROSS JOIN LATERAL (
+                SELECT v.destino, coalesce(
+                    l.id_lead > cast(c.pos->>'id_lead' AS integer)
+                    OR (l.id_lead = cast(c.pos->>'id_lead' AS integer) AND v.destino <= c.pos->>'destino'),
+                    false) AS wrapped
+                FROM (VALUES ('comercial'),('organizador')) v(destino)
+            ) d
             LEFT JOIN ultimo m ON m.id_lead=l.id_lead AND m.destino=d.destino
             WHERE m.id_lead IS NULL AND l.data_inclusao BETWEEN localtimestamp-interval '29 days' AND localtimestamp-interval '2 minutes'
             AND (replace(l.body,chr(13),'') LIKE 'Produto: RunTV'||chr(10)||'Origem: /runtv/'||chr(10)||'%'
@@ -119,12 +136,12 @@ component output=false {
         ";
         return queryExecute("
             WITH " & latestEvents() & ", lote AS (
-                SELECT l.id_lead, d.destino, l.empresa, l.email, l.data_inclusao,
+                SELECT l.id_lead, d.destino, d.wrapped, l.empresa, l.email, l.data_inclusao,
                        CASE WHEN l.body LIKE 'Produto: Pacote RunTV%' THEN 'Pacote RunTV' ELSE 'RunTV' END AS produto,
                        coalesce(m.doc->>'message_id','') AS message_id, coalesce(m.id_log,0) AS id_log,
                        cast(m.doc->>'proxima_consulta' AS bigint) AS due
                 " & source & "
-                ORDER BY cast(m.doc->>'proxima_consulta' AS bigint) ASC,l.id_lead DESC,d.destino LIMIT 20
+                ORDER BY d.wrapped,due,l.id_lead DESC,d.destino LIMIT 20
             )
             SELECT lote.*, to_char(data_inclusao AT TIME ZONE 'America/Sao_Paulo' AT TIME ZONE 'UTC','YYYY-MM-DD') AS day_utc,
                    extract(epoch FROM data_inclusao AT TIME ZONE 'America/Sao_Paulo') AS created_epoch,
@@ -136,8 +153,25 @@ component output=false {
                        AND other.data_inclusao BETWEEN lote.data_inclusao-interval '62 seconds' AND lote.data_inclusao+interval '62 seconds'
                        AND (CASE WHEN lote.destino='comercial' THEN other.empresa=lote.empresa ELSE lower(other.email)=lower(lote.email) END)
                    ) ELSE false END AS ambiguous
-            FROM lote ORDER BY due,id_lead,destino
+            FROM lote
+            WHERE NOT wrapped OR NOT EXISTS (SELECT 1 FROM lote WHERE NOT wrapped)
+            ORDER BY " & pageOrder & "
         ",{},variables.db);
+    }
+
+    private void function saveCursor(required struct position) {
+        // O painel e a fila de entrega leem apenas runtv_orcamento_email.
+        queryExecute("
+            /* begin-runtv-cursor */
+            INSERT INTO public.tb_log (log_item,log_item_id,site,log_user)
+            VALUES ('runtv_orcamento_cursor',cast(jsonb_build_object(
+                'id_lead',cast(:id_lead AS integer),'destino',cast(:destino AS text)
+            ) AS text),'RunTV','RunTV')
+            /* end-runtv-cursor */
+        ",{
+            id_lead={value=position.id_lead,cfsqltype="cf_sql_integer"},
+            destino={value=position.destino,cfsqltype="cf_sql_varchar"}
+        },variables.db);
     }
 
     // Cada observação é acrescentada ao histórico. Uma leitura concorrente ou um
@@ -198,6 +232,7 @@ component output=false {
         var apiKey=keyForBrevo();
         var queue=candidates(historical);
         var historyCache={};
+        var lastExamined={};
         for (var row in queue) {
             if (getTickCount()-started>33000 || result.matched>=4) break;
             result.checked++;
@@ -220,9 +255,12 @@ component output=false {
                 result.errors++;
                 result.success=false;
                 // Uma falha na leitura não comprova falha no envio.
-                if (unavailable.type=="RunTVMail.RateLimit" || result.errors>=3) break;
+                if (unavailable.type=="RunTVMail.RateLimit") break;
             }
+            if (historical && !dryRun) lastExamined={id_lead=row.id_lead,destino=row.destino};
+            if (result.errors>=3) break;
         }
+        if (!structIsEmpty(lastExamined)) saveCursor(lastExamined);
         return result;
     }
 }

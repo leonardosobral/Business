@@ -179,3 +179,70 @@ test('a conciliação recusa evento obsoleto ou repetido e preserva o envio ante
   assert.equal(rows[1].event.envio,'enviado');
   assert.equal((await report()).pedidos[0].organizador,null);
 });
+
+// Execute the service's actual statements in a disposable PostgreSQL database.
+const mail = read('../../services/RunTVQuoteMail.cfc');
+const latestEvents = mail.match(/function latestEvents\(\)\s*\{\s*return "([^"]+)"/)[1];
+async function candidates(historical=true) {
+  const body = mail.split('function candidates(')[1].split('private void function')[0];
+  const branches = [...body.matchAll(/\bsource = "([^"]+)"/g)];
+  const orders = body.match(/var pageOrder = historical \? "([^"]+)" : "([^"]+)"/);
+  const query = body.split('return queryExecute("')[1].split('",{},variables.db)')[0]
+    .replace('" & latestEvents() & "', latestEvents)
+    .replace('" & source & "', branches[historical ? 1 : 0][1])
+    .replace('" & pageOrder & "', orders[historical ? 1 : 2]);
+  return (await db.query(query)).rows;
+}
+async function progress(row) {
+  const args=[];
+  const statement=mail.split('/* begin-runtv-cursor */')[1].split('/* end-runtv-cursor */')[0]
+    .replace(/:(id_lead|destino)\b/g,(_,key)=>'$'+args.push(key));
+  await db.query(statement,args.map(k=>row[k]));
+}
+const pair=row=>row.id_lead+'-'+row.destino;
+async function missing(count) {
+  await db.query(`INSERT INTO tb_leads(empresa,email,body,data_inclusao)
+    SELECT 'Teste '||i,i||'@example.invalid',$1,localtimestamp-(i+1)*interval '10 minutes'
+    FROM generate_series(1,$2::integer) AS i`,[prefixes.runtv,count]);
+}
+test('a busca histórica chega ao 11º pedido mesmo sem receber nenhum recibo',async()=>{
+  await missing(11);
+  const first=await candidates();
+  assert.equal(first.length,20);
+  assert.equal(new Set(first.map(x=>x.id_lead)).size,10);
+  assert.deepEqual((await candidates()).map(pair),first.map(pair),'a leitura não avança o histórico');
+  await progress(first.at(-1));
+  const last=await candidates();
+  assert.equal(last.length,2);
+  assert.equal(new Set([...first,...last].map(pair)).size,22);
+  await progress(last.at(-1));
+  assert.deepEqual((await candidates()).map(pair),first.map(pair),'o ciclo seguinte revê inconclusivos');
+  assert.deepEqual(await candidates(false),[],'o cursor não vira envio na fila normal');
+  for (const entry of (await report()).pedidos) {
+    assert.equal(entry.comercial,null);
+    assert.equal(entry.organizador,null);
+  }
+  for (const row of (await db.query('SELECT log_item_id::jsonb AS doc FROM tb_log')).rows)
+    assert.deepEqual(Object.keys(row.doc).sort(),['destino','id_lead']);
+});
+test('uma página interrompida entre dois destinatários retoma o próximo mesmo com mudanças na fila',async()=>{
+  await missing(23);
+  const first=await candidates();
+  await progress(first[2]);
+  await missing(1);
+  await db.query(`INSERT INTO tb_log(log_item,site,log_user,log_item_id)
+    VALUES ('runtv_orcamento_email','RunTV','RunTV',$1)`,
+    [JSON.stringify({id_lead:first[2].id_lead,destino:first[2].destino,proxima_consulta:1})]);
+  const next=await candidates();
+  assert.deepEqual(next.slice(0,17).map(pair),first.slice(3).map(pair));
+  assert.deepEqual((await candidates(false)).map(pair),[pair(first[2])]);
+  await progress(next.at(-1));
+  const third=await candidates();
+  await progress(third.at(-1));
+  const last=await candidates();
+  assert.equal(new Set([...first.slice(0,3),...next,...third,...last].map(pair)).size,46);
+  await progress(last.at(-1));
+  const restart=await candidates();
+  assert.equal(restart[0].id_lead,first[0].id_lead+1);
+  assert.ok(!restart.some(r=>pair(r)===pair(first[2])));
+});

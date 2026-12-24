@@ -14,4 +14,8 @@ O agendador interno chama `POST /api/runtv/status-emails.cfm` a cada minuto com 
 
 A recuperação de um recibo ausente exige um único e-mail com destinatário, assunto e horário compatíveis, sem outro pedido concorrente. O modo autenticado `{"historico":true,"dryRun":true}` verifica pedidos sem registro dos últimos 29 dias. Remova `dryRun` para gravar somente os vínculos inequívocos. Sem evidência, o painel conserva “Sem histórico”. O modo normal recebe `{}`.
 
+Cada execução histórica examina até 20 destinatários, com limite de quatro vínculos encontrados e orçamento de tempo. A busca segue do pedido mais recente para o mais antigo, primeiro o comercial e depois o organizador. O registro `runtv_orcamento_cursor` em `tb_log` guarda apenas o identificador do último pedido examinado e o destino. Assim, a busca avança mesmo quando os primeiros pedidos não têm recibo e pode continuar entre os dois destinatários de um mesmo pedido. A simulação e a fila normal não alteram essa posição.
+
+Ao chegar ao fim, a execução histórica seguinte volta ao início para incluir pedidos novos e rever casos inconclusivos. Se a Brevo limitar as consultas, a próxima execução retoma o destinatário que recebeu a limitação. A perda do cursor por retenção do log reinicia a busca. A posição não representa envio nem entrega.
+
 Para interromper a atualização automática, desative apenas o job dessa URL. Antes de uma reversão de arquivos, preserve as entradas já gravadas. O formulário e a lista funcionam independentemente da consulta de entregas.
