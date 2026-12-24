@@ -8,11 +8,15 @@ hdData={stats={total=0,pendentes=0,em_atendimento=0,aguardando_cliente=0,encerra
 qHelpdeskChamados=queryNew('id_chamado');
 qHelpdeskSetores=queryNew('id_setor,nome_setor,ativo,descricao_setor,nome_responsavel','integer,varchar,bit,varchar,varchar',[{id_setor=1,nome_setor='Atendimento',ativo=true,descricao_setor='',nome_responsavel='Equipe'}]);
 qHelpdeskSetorEdit=queryNew('id_setor');qHelpdeskAdmins=queryNew('id,name');
-qHelpdeskTicketEdit=queryNew('id_chamado,id_usuario,perfil_tag,perfil_tag_prefix,protocolo,status,assunto,nome_usuario,email_usuario,created_at,nome_setor,nome_responsavel,revision,last_message_id,id_setor','integer,integer,varchar,varchar,varchar,varchar,varchar,varchar,varchar,timestamp,varchar,varchar,varchar,integer,integer',[{id_chamado=999,id_usuario=999,perfil_tag='',perfil_tag_prefix='',protocolo='TESTE-PRIVADO',status='fechado',assunto='Chamado sintético',nome_usuario='Solicitante sintético',email_usuario='',created_at=now(),nome_setor='Atendimento',nome_responsavel='Equipe',revision='test',last_message_id=1,id_setor=1}]);
+qHelpdeskTicketEdit=queryNew('id_chamado,id_usuario,perfil_tag,perfil_tag_prefix,protocolo,status,assunto,nome_usuario,email_usuario,created_at,nome_setor,nome_responsavel,responsavel_id,revision,last_message_id,id_setor','integer,integer,varchar,varchar,varchar,varchar,varchar,varchar,varchar,timestamp,varchar,varchar,integer,varchar,integer,integer',[{id_chamado=999,id_usuario=999,perfil_tag='',perfil_tag_prefix='',protocolo='TESTE-PRIVADO',status='fechado',assunto='Chamado sintético',nome_usuario='Solicitante sintético',email_usuario='',created_at=now(),nome_setor='Atendimento',nome_responsavel='Equipe',responsavel_id=27,revision='test',last_message_id=1,id_setor=1}]);
 qHelpdeskMensagens=queryNew('id_mensagem,id_usuario,interno,is_admin,nome_usuario,created_at,mensagem','integer,integer,bit,bit,varchar,timestamp,varchar',[{id_mensagem=1,id_usuario=17,interno=true,is_admin=true,nome_usuario='Atendente sintético',created_at=now(),mensagem='<script>alert(1)</script>'&chr(10)&'Nota interna sintética'}]);
 savecontent variable='page'{include '../helpdesk/includes/workspace.cfm';}
 if(!find('Nota interna · Somente equipe',page) OR !find('&lt;script&gt;',page) OR find('data-helpdesk-ai',page) OR !find('data-text=',page))throw(message='Render da conversa/escape/notas/respostas falhou');
 if (find('hd-close-menu',page)) throw(message='Chamado fechado não deve oferecer encerramento');
+if (find('hd-user-seals',page)) throw(message='Pessoas sem selo não devem mostrar ícones');
+hdBadges['999']={verified=true,contributor=true};
+hdBadges['17']={verified=true,contributor=false};
+hdBadges['27']={verified=false,contributor=true};
 qHelpdeskTicketEdit.status[1]='aberto';
 qHelpdeskTicketEdit.email_usuario[1]='solicitante@example.invalid';
 qHelpdeskTicketEdit.perfil_tag[1]='teste';
@@ -22,6 +26,11 @@ hdFilters.status='aberto';
 hdFilters.setor=1;
 hdFilters.busca='Busca que deve sair';
 savecontent variable='openPage'{include '../helpdesk/includes/workspace.cfm';}
+if (!find(encodeForHTML(qHelpdeskTicketEdit.nome_usuario[1]) & '</span>' & hdUserSeals(999),openPage)
+    OR !find(encodeForHTML(qHelpdeskMensagens.nome_usuario[1]) & '</span>' & hdUserSeals(17),openPage)
+    OR !find('Equipe</span>' & hdUserSeals(27),openPage)
+    OR !find('Atleta Verificado',hdUserSeals(999)) OR !find('Atleta Colaborador',hdUserSeals(999))
+    OR find('Atleta Colaborador',hdUserSeals(17)) OR find('Atleta Verificado',hdUserSeals(27))) throw(message='Selos devem acompanhar o dono, o responsável e o autor corretos');
 if (!find(encodeForHTML(qHelpdeskTicketEdit.email_usuario[1]),openPage) OR !find('Perfil público',openPage) OR find('>Detalhes <',openPage))
   throw(message='Dados do solicitante devem estar no cabeçalho');
 if (!find('name="ticket_close_reason" value="sem_interacao"',openPage) OR !find('name="ticket_close_reason" value="repetido"',openPage)
@@ -55,13 +64,16 @@ URL.respostas=0;
 hdFilters.fila='pendentes';
 hdData.total=2;
 hdData.stats.pendentes=2;
-qHelpdeskChamados=queryNew("id_chamado,nome_usuario,nome_setor,sem_atualizacao,updated_at,assunto,status,protocolo,mensagens",
-  "integer,varchar,varchar,bit,timestamp,varchar,varchar,varchar,integer",[
-    {id_chamado=999,nome_usuario="Pessoa A",nome_setor="Atendimento",sem_atualizacao=false,updated_at=now(),assunto="Primeiro",status="cliente_respondeu",protocolo="A",mensagens=2},
-    {id_chamado=123,nome_usuario="Pessoa B",nome_setor="Atendimento",sem_atualizacao=true,updated_at=now(),assunto="Outro",status="aberto",protocolo="B",mensagens=1}
+qHelpdeskChamados=queryNew("id_chamado,id_usuario,nome_usuario,nome_setor,sem_atualizacao,updated_at,assunto,status,protocolo,mensagens",
+  "integer,integer,varchar,varchar,bit,timestamp,varchar,varchar,varchar,integer",[
+    {id_chamado=999,id_usuario=999,nome_usuario="Pessoa A",nome_setor="Atendimento",sem_atualizacao=false,updated_at=now(),assunto="Primeiro",status="cliente_respondeu",protocolo="A",mensagens=2},
+    {id_chamado=123,id_usuario=123,nome_usuario="Pessoa B",nome_setor="Atendimento",sem_atualizacao=true,updated_at=now(),assunto="Outro",status="aberto",protocolo="B",mensagens=1}
   ]);
 savecontent variable='selectedPage'{include '../helpdesk/includes/workspace.cfm';}
 if(hdNextId NEQ 123 OR NOT find('hd-ticket is-active',selectedPage) OR NOT find('Próximo',selectedPage))throw(message='Navegação na fila');
+if (!find('Pessoa A</span>' & hdUserSeals(999),selectedPage) OR !find('Pessoa B</span></span>',selectedPage)
+    OR reFind('<a[^>]*>[^<]*(?:<[^>]+>[^<]*){0,3}<span class="hd-user-seals">[^<]*<(?:i|img)[^>]+>[^<]*</a>',selectedPage))
+  throw(message='A fila deve exibir apenas os selos daquele usuário, sem links nos ícones');
 URL.ticket_id=0;
 qHelpdeskTicketEdit=queryNew("id_chamado");
 savecontent variable='queuePage'{include '../helpdesk/includes/workspace.cfm';}

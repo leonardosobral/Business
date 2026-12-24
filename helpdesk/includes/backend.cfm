@@ -60,7 +60,7 @@
 <cfset qHelpdeskAdmins = QueryNew("id,name")/>
 <cfset qHelpdeskSetores = QueryNew("id_setor,nome_setor,descricao_setor,id_usuario_responsavel,nome_responsavel,ativo,created_at,updated_at")/>
 <cfset qHelpdeskChamados = QueryNew("id_chamado,protocolo,id_usuario,id_setor,assunto,status,created_at,updated_at,nome_setor,nome_usuario,nome_responsavel")/>
-<cfset qHelpdeskTicketEdit = QueryNew("id_chamado,protocolo,id_usuario,id_setor,assunto,status,created_at,updated_at,nome_setor,nome_usuario,email_usuario,nome_responsavel,perfil_tag,perfil_tag_prefix")/>
+<cfset qHelpdeskTicketEdit = QueryNew("id_chamado,protocolo,id_usuario,id_setor,assunto,status,created_at,updated_at,nome_setor,nome_usuario,email_usuario,nome_responsavel,responsavel_id,perfil_tag,perfil_tag_prefix")/>
 <cfset qHelpdeskMensagens = QueryNew("id_mensagem,id_chamado,id_usuario,mensagem,interno,created_at,is_admin,nome_usuario,email_usuario")/>
 <cfset qHelpdeskSetorEdit = QueryNew("id_setor,nome_setor,descricao_setor,id_usuario_responsavel,ativo")/>
 <cfset qHelpdeskStats = QueryNew("total_chamados,total_abertos,total_setores", "integer,integer,integer")/>
@@ -533,6 +533,7 @@
                    to_char(cham.updated_at,'YYYY-MM-DD HH24:MI:SS.US') AS revision,
                    (SELECT coalesce(max(id_mensagem),0) FROM tb_helpdesk_mensagens WHERE id_chamado=cham.id_chamado) AS last_message_id,
                    setr.nome_setor,
+                   coalesce(resp.id,0) AS responsavel_id,
                    coalesce(resp.name, '') as nome_responsavel
             FROM tb_helpdesk_chamados cham
             INNER JOIN tb_usuarios usr ON usr.id = cham.id_usuario
@@ -585,6 +586,15 @@
                 ORDER BY msg.created_at ASC, msg.id_mensagem ASC
             </cfquery>
         </cfif>
+    </cfif>
+
+    <cfif VARIABLES.helpdeskCanManage>
+        <cfset hdBadgeUserIds=listAppend(valueList(qHelpdeskChamados.id_usuario),valueList(qHelpdeskMensagens.id_usuario))/>
+        <cfif qHelpdeskTicketEdit.recordcount>
+            <cfset hdBadgeUserIds=listAppend(hdBadgeUserIds,qHelpdeskTicketEdit.id_usuario)/>
+            <cfif qHelpdeskTicketEdit.responsavel_id GT 0><cfset hdBadgeUserIds=listAppend(hdBadgeUserIds,qHelpdeskTicketEdit.responsavel_id)/></cfif>
+        </cfif>
+        <cfset hdBadges=hdService.userBadges(hdBadgeUserIds)/>
     </cfif>
 
     <cfif VARIABLES.helpdeskCanManage

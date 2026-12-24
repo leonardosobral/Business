@@ -55,7 +55,7 @@ component output="false" {
     result.page=min(arguments.filters.pagina,result.pages);
     p.params.limite={value=20,cfsqltype="cf_sql_integer"};
     p.params.deslocamento={value=(result.page-1)*20,cfsqltype="cf_sql_integer"};
-    result.tickets=queryExecute("SELECT cham.id_chamado,cham.protocolo,cham.assunto,cham.status,cham.id_setor,cham.created_at,cham.updated_at,usr.name AS nome_usuario,usr.email AS email_usuario,setr.nome_setor,coalesce(resp.name,'Sem responsável') AS nome_responsavel,
+    result.tickets=queryExecute("SELECT cham.id_chamado,cham.id_usuario,cham.protocolo,cham.assunto,cham.status,cham.id_setor,cham.created_at,cham.updated_at,usr.name AS nome_usuario,usr.email AS email_usuario,setr.nome_setor,coalesce(resp.name,'Sem responsável') AS nome_responsavel,
       (SELECT count(*) FROM tb_helpdesk_mensagens m WHERE m.id_chamado=cham.id_chamado) AS mensagens,
       (cham.status NOT IN ('resolvido','fechado') AND cham.updated_at < now()-interval '48 hours') AS sem_atualizacao"
       & base & p.sql & " ORDER BY " & p.order & " LIMIT :limite OFFSET :deslocamento",p.params,options);
@@ -68,5 +68,30 @@ component output="false" {
       & base & " WHERE " & triage.staffScope(),
       {helpdesk_actor={value=arguments.userId,cfsqltype="cf_sql_integer"}},options);
     return result;
+  }
+
+  public struct function userBadges(required string userIds) {
+    var badges={};
+    if (!len(arguments.userIds)) return badges;
+
+    try {
+      var profiles=queryExecute("SELECT p.id_usuario_cadastro AS user_id,
+        bool_or(rr_verified.is_active(p.id_pagina,p.verificado)) AS verified,
+        bool_or(badge.id_pagina IS NOT NULL) AS contributor
+        FROM public.tb_paginas p
+        LEFT JOIN public.tb_paginas_badges badge ON badge.id_pagina=p.id_pagina AND badge.badge='atleta_colaborador'
+        WHERE p.id_usuario_cadastro=ANY(string_to_array(:userIds, ',')::integer[])
+          AND p.tag_prefix='atleta'
+          AND NOT EXISTS (SELECT 1 FROM public.tb_paginas_gestao g WHERE g.id_pagina=p.id_pagina
+            AND (NOT coalesce(g.ativo,true) OR coalesce(g.excluido,false)))
+        GROUP BY p.id_usuario_cadastro",
+        {userIds={value=arguments.userIds,cfsqltype="cf_sql_varchar"}}, {datasource="runner_dba",timeout=3});
+      for (var profile in profiles) {
+        badges[profile.user_id]={verified=profile.verified,contributor=profile.contributor};
+      }
+    } catch (database unavailable) {
+      writeLog(file="application",type="warning",text="Help Desk: consulta de selos de atletas indisponível.");
+    }
+    return badges;
   }
 }

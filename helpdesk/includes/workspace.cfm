@@ -1,5 +1,6 @@
 <cfif NOT structKeyExists(VARIABLES,"helpdeskCanManage") OR NOT VARIABLES.helpdeskCanManage><cfheader statuscode="403"/><cfabort/></cfif>
-<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261217-8cc322d4"/>
+<link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css"/>
+<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261219-84aaaed2"/>
 <section class="hd-workspace" aria-label="Central de atendimento">
 <cfoutput>
   <cfset hdSectorsView=val(URL.gestao ?: 0) OR val(URL.setor_novo ?: 0) OR val(URL.setor_id ?: 0)/>
@@ -65,7 +66,7 @@
           </form>
           <cfif hdOwnerFilter>
             <div class="hd-owner-filter">
-              <span><i class="fa-solid fa-user" aria-hidden="true"></i> <cfif qHelpdeskChamados.recordcount>#encodeForHTML(qHelpdeskChamados.nome_usuario[1])#<cfelse>Usuário #hdOwnerFilter#</cfif></span>
+              <span><i class="fa-solid fa-user" aria-hidden="true"></i> <cfif qHelpdeskChamados.recordcount>#encodeForHTML(qHelpdeskChamados.nome_usuario[1])# #hdUserSeals(qHelpdeskChamados.id_usuario[1])#<cfelse>Usuário #hdOwnerFilter#</cfif></span>
               <a href="#encodeForHTMLAttribute(hdUrl({usuario_id=0,pagina=1}))#" aria-label="Remover filtro de usuário"><i class="fa-solid fa-xmark" aria-hidden="true"></i></a>
             </div>
           </cfif>
@@ -80,16 +81,16 @@
             <cfif NOT hdFirstOther><cfset hdFirstOther=qHelpdeskChamados.id_chamado/></cfif>
             <cfif hdInQueue AND NOT hdNextId><cfset hdNextId=qHelpdeskChamados.id_chamado/></cfif>
           </cfif>
-          <a class="hd-ticket <cfif val(URL.ticket_id ?: 0) EQ qHelpdeskChamados.id_chamado>is-active</cfif>" href="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskChamados.id_chamado}))###hd-conversa" <cfif val(URL.ticket_id ?: 0) EQ qHelpdeskChamados.id_chamado>aria-current="page"</cfif>>
-            <div class="hd-row"><span class="hd-truncate">#encodeForHTML(qHelpdeskChamados.nome_usuario)#</span>
+          <article class="hd-ticket <cfif val(URL.ticket_id ?: 0) EQ qHelpdeskChamados.id_chamado>is-active</cfif>">
+            <div class="hd-row"><span class="hd-user-name"><span class="hd-truncate">#encodeForHTML(qHelpdeskChamados.nome_usuario)#</span>#hdUserSeals(qHelpdeskChamados.id_usuario)#</span>
               <time class="<cfif qHelpdeskChamados.sem_atualizacao>hd-stale</cfif>" title="Atualizado em #dateTimeFormat(qHelpdeskChamados.updated_at,'dd/mm/yyyy HH:nn')#"><cfif qHelpdeskChamados.sem_atualizacao><i class="fa-regular fa-clock" aria-hidden="true"></i> </cfif>#hdAge(qHelpdeskChamados.updated_at)#</time>
             </div>
-            <h3 title="#encodeForHTMLAttribute(qHelpdeskChamados.assunto)#">#encodeForHTML(qHelpdeskChamados.assunto)#</h3>
+            <h3 title="#encodeForHTMLAttribute(qHelpdeskChamados.assunto)#"><a class="hd-ticket-link" href="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskChamados.id_chamado}))###hd-conversa" <cfif val(URL.ticket_id ?: 0) EQ qHelpdeskChamados.id_chamado>aria-current="page"</cfif>>#encodeForHTML(qHelpdeskChamados.assunto)#</a></h3>
             <div class="hd-row"><span class="hd-badge" data-status="#encodeForHTMLAttribute(qHelpdeskChamados.status)#">#encodeForHTML(hdStatus(qHelpdeskChamados.status))#</span>
               <small class="hd-truncate">#encodeForHTML(qHelpdeskChamados.nome_setor)#</small>
             </div>
             <small class="hd-ticket-ref">#encodeForHTML(qHelpdeskChamados.protocolo)# · #qHelpdeskChamados.mensagens# <cfif qHelpdeskChamados.mensagens EQ 1>mensagem<cfelse>mensagens</cfif></small>
-          </a>
+          </article>
         </cfloop>
         </div>
         <cfif hdData.pages GT 1><nav class="hd-pagination" aria-label="Páginas da fila"><cfif hdData.page GT 1><a href="#encodeForHTMLAttribute(hdUrl({pagina=hdData.page-1}))#" aria-label="Página anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a><cfelse><span aria-hidden="true">—</span></cfif><span>Página #hdData.page# de #hdData.pages#</span><cfif hdData.page LT hdData.pages><a href="#encodeForHTMLAttribute(hdUrl({pagina=hdData.page+1}))#" aria-label="Próxima página"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a><cfelse><span aria-hidden="true">—</span></cfif></nav></cfif>
@@ -125,12 +126,12 @@
             </div>
             <h2>#encodeForHTML(qHelpdeskTicketEdit.assunto)#</h2>
             <div class="hd-person">
-              <strong>#encodeForHTML(qHelpdeskTicketEdit.nome_usuario)#</strong>
+              <strong class="hd-user-name"><span>#encodeForHTML(qHelpdeskTicketEdit.nome_usuario)#</span>#hdUserSeals(qHelpdeskTicketEdit.id_usuario)#</strong>
               <cfif len(trim(qHelpdeskTicketEdit.email_usuario))><span>#encodeForHTML(qHelpdeskTicketEdit.email_usuario)#</span></cfif>
             </div>
             <div class="hd-detail-meta">
               <span>Setor <strong>#encodeForHTML(qHelpdeskTicketEdit.nome_setor)#</strong></span>
-              <span>Responsável <strong>#len(trim(qHelpdeskTicketEdit.nome_responsavel)) ? encodeForHTML(qHelpdeskTicketEdit.nome_responsavel) : 'Não definido'#</strong></span>
+              <span>Responsável <strong class="hd-user-name"><span>#len(trim(qHelpdeskTicketEdit.nome_responsavel)) ? encodeForHTML(qHelpdeskTicketEdit.nome_responsavel) : 'Não definido'#</span>#hdUserSeals(qHelpdeskTicketEdit.responsavel_id)#</strong></span>
               <span>Aberto em <time datetime="#dateTimeFormat(qHelpdeskTicketEdit.created_at,"yyyy-mm-dd'T'HH:nn:ss")#">#dateTimeFormat(qHelpdeskTicketEdit.created_at,'dd/mm/yyyy HH:nn')#</time></span>
             </div>
             <div class="hd-contact-actions" aria-label="Atalhos do chamado">
@@ -203,7 +204,19 @@
           </header>
           <div class="hd-thread" role="region" tabindex="0" aria-label="Histórico da conversa">
             <cfif NOT qHelpdeskMensagens.recordcount><p class="text-muted">Nenhuma mensagem registrada.</p></cfif>
-            <cfloop query="qHelpdeskMensagens"><article class="hd-message <cfif qHelpdeskMensagens.interno>is-internal<cfelseif qHelpdeskMensagens.is_admin>is-team</cfif>"><header><span class="hd-avatar" aria-hidden="true">#encodeForHTML(uCase(left(qHelpdeskMensagens.nome_usuario,1)))#</span><div><strong>#encodeForHTML(qHelpdeskMensagens.nome_usuario)#</strong><small><cfif qHelpdeskMensagens.interno><i class="fa-solid fa-lock" aria-hidden="true"></i> Nota interna · Somente equipe<cfelseif qHelpdeskMensagens.is_admin>Equipe de atendimento<cfelse>Solicitante</cfif></small></div><time datetime="#dateTimeFormat(qHelpdeskMensagens.created_at,"yyyy-mm-dd'T'HH:nn:ss")#">#dateTimeFormat(qHelpdeskMensagens.created_at,'dd/mm HH:nn')#</time></header><div class="hd-message-body">#encodeForHTML(qHelpdeskMensagens.mensagem)#</div></article></cfloop>
+            <cfloop query="qHelpdeskMensagens">
+              <article class="hd-message <cfif qHelpdeskMensagens.interno>is-internal<cfelseif qHelpdeskMensagens.is_admin>is-team</cfif>">
+                <header>
+                  <span class="hd-avatar" aria-hidden="true">#encodeForHTML(uCase(left(qHelpdeskMensagens.nome_usuario,1)))#</span>
+                  <div>
+                    <strong class="hd-user-name"><span>#encodeForHTML(qHelpdeskMensagens.nome_usuario)#</span>#hdUserSeals(qHelpdeskMensagens.id_usuario)#</strong>
+                    <small><cfif qHelpdeskMensagens.interno><i class="fa-solid fa-lock" aria-hidden="true"></i> Nota interna · Somente equipe<cfelseif qHelpdeskMensagens.is_admin>Equipe de atendimento<cfelse>Solicitante</cfif></small>
+                  </div>
+                  <time datetime="#dateTimeFormat(qHelpdeskMensagens.created_at,"yyyy-mm-dd'T'HH:nn:ss")#">#dateTimeFormat(qHelpdeskMensagens.created_at,'dd/mm HH:nn')#</time>
+                </header>
+                <div class="hd-message-body">#encodeForHTML(qHelpdeskMensagens.mensagem)#</div>
+              </article>
+            </cfloop>
           </div>
           <form method="post" action="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskTicketEdit.id_chamado}))###hd-editor" class="hd-editor" id="hd-editor" autocomplete="off" data-hd-reply
                 data-recipient="#encodeForHTMLAttribute(qHelpdeskTicketEdit.nome_usuario)#" data-status="#encodeForHTMLAttribute(qHelpdeskTicketEdit.status)#" data-sector="#qHelpdeskTicketEdit.id_setor#" data-retry="#len(hdError) ? 1 : 0#">
@@ -281,7 +294,7 @@
             <cfelseif hdFirstOther>
               <p>Primeiro chamado <cfif hdData.page GT 1>da página #hdData.page#<cfelse>da fila</cfif></p>
               <h2>#encodeForHTML(qHelpdeskChamados.assunto[1])#</h2>
-              <p>#encodeForHTML(qHelpdeskChamados.nome_usuario[1])# · #encodeForHTML(hdStatus(qHelpdeskChamados.status[1]))#</p>
+              <p>#encodeForHTML(qHelpdeskChamados.nome_usuario[1])# #hdUserSeals(qHelpdeskChamados.id_usuario[1])# · #encodeForHTML(hdStatus(qHelpdeskChamados.status[1]))#</p>
               <a class="btn btn-warning" href="#encodeForHTMLAttribute(hdUrl({ticket_id=hdFirstOther}))###hd-conversa">Abrir chamado <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             <cfelse><h2>Nenhum chamado nesta fila</h2><a href="./">Consultar todos os chamados</a></cfif>
           </div>

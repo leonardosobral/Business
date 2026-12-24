@@ -2,6 +2,7 @@
 <cfscript>
 hdService=createObject("component","helpdesk.includes.HelpdeskWorkspace");
 hdFilters=hdService.filters(URL);
+hdBadges={};
 hdError="";
 hdLibraryError="";
 hdReplies=createObject('component','helpdesk.includes.HelpdeskReplies').init();
@@ -43,5 +44,16 @@ function hdAge(required any value) {
   if (minutes LT 60) return "há " & minutes & " min";
   if (minutes LT 1440) return "há " & int(minutes/60) & " h";
   return "há " & int(minutes/1440) & " dias";
+}
+function hdUserSeals(required numeric userId) {
+  var badges=VARIABLES.hdBadges[arguments.userId] ?: {};
+  var icons="";
+  if (badges.verified ?: false) {
+    icons &= '<i class="bi bi-patch-check-fill" role="img" aria-label="Atleta Verificado" title="Atleta Verificado"></i>';
+  }
+  if (badges.contributor ?: false) {
+    icons &= '<img src="https://roadrunners.run/assets/icons/atleta-colaborador.svg?v=2" width="14" height="14" alt="Atleta Colaborador" title="Atleta Colaborador"/>';
+  }
+  return len(icons) ? '<span class="hd-user-seals">' & icons & '</span>' : "";
 }
 </cfscript>
