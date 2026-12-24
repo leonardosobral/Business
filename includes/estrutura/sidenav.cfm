@@ -576,6 +576,15 @@
                 </a>
             </li>
 
+            <cfif VARIABLES.businessCanShowAdminNavigation AND VARIABLES.businessInternalPrivilegesAllowed
+                AND NOT len(trim(VARIABLES.businessActiveAccountId ?: "")) AND NOT structKeyExists(SESSION,"businessSupportSession")>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif VARIABLES.template EQ "/administracao/fila-strava/">link-warning</cfif>" href="/administracao/fila-strava/" data-menu-aliases="atividades sincronização integrações fila atletas desafios">
+                        <i class="fa-brands fa-strava fa-fw me-3"></i><span>Fila Strava</span>
+                    </a>
+                </li>
+            </cfif>
+
             <li class="sidenav-item">
                 <a class="sidenav-link <cfif VARIABLES.template EQ "/portal/erros/">link-warning</cfif>" href="/portal/erros/" data-menu-aliases="falhas logs exceções portal">
                     <i class="fa-solid fa-triangle-exclamation fa-fw me-3"></i><span>Erros do portal</span>
