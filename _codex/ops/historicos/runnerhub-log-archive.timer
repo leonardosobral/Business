@@ -1,0 +1,10 @@
+[Unit]
+Description=Archive RunnerHub logs after the daily rotation
+
+[Timer]
+OnCalendar=*-*-* 03:15:00 UTC
+AccuracySec=1min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

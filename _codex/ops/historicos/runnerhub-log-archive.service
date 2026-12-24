@@ -1,0 +1,18 @@
+[Unit]
+Description=Archive closed Apache and ColdFusion logs on the RunnerHub data volume
+After=logrotate.service
+ConditionPathIsMountPoint=/mnt/linode-dados
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/runnerhub-log-archive.conf
+ExecStart=/usr/bin/python3 -I -B /usr/local/sbin/runnerhub-log-archive --daily
+Nice=15
+IOSchedulingClass=idle
+UMask=0077
+TimeoutStartSec=10min
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/mnt/linode-dados/runnerhub-historicos /var/log/apache2 /opt/coldfusion2025/cfusion/logs
