@@ -72,7 +72,13 @@ component output="false" {
 
   public struct function userBadges(required string userIds) {
     var badges={};
-    if (!len(arguments.userIds)) return badges;
+    // listAppend pode acrescentar uma vírgula vazia quando o chamado não tem mensagens.
+    var ids={};
+    for (var item in listToArray(arguments.userIds, ",", false)) {
+      var id=trim(item);
+      if (reFind("^[1-9][0-9]{0,9}$",id) && val(id) LTE 2147483647) ids[id]=true;
+    }
+    if (structIsEmpty(ids)) return badges;
 
     try {
       var profiles=queryExecute("SELECT p.id_usuario_cadastro AS user_id,
@@ -80,12 +86,12 @@ component output="false" {
         bool_or(badge.id_pagina IS NOT NULL) AS contributor
         FROM public.tb_paginas p
         LEFT JOIN public.tb_paginas_badges badge ON badge.id_pagina=p.id_pagina AND badge.badge='atleta_colaborador'
-        WHERE p.id_usuario_cadastro=ANY(string_to_array(:userIds, ',')::integer[])
+        WHERE p.id_usuario_cadastro IN (:userIds)
           AND p.tag_prefix='atleta'
           AND NOT EXISTS (SELECT 1 FROM public.tb_paginas_gestao g WHERE g.id_pagina=p.id_pagina
             AND (NOT coalesce(g.ativo,true) OR coalesce(g.excluido,false)))
         GROUP BY p.id_usuario_cadastro",
-        {userIds={value=arguments.userIds,cfsqltype="cf_sql_varchar"}}, {datasource="runner_dba",timeout=3});
+        {userIds={value=structKeyList(ids),list=true,cfsqltype="cf_sql_integer"}}, {datasource="runner_dba",timeout=3});
       for (var profile in profiles) {
         badges[profile.user_id]={verified=profile.verified,contributor=profile.contributor};
       }

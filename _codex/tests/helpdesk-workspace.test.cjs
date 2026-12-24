@@ -50,5 +50,13 @@ test('ações administrativas exigem POST, CSRF, revisão e transação',()=>{
   assert.match(source,/<cfif hdActionReply OR hdActionClose><cftry><cfset helpdeskNotifyTicketOwner/);
 });
 test('paginação no servidor e busca parametrizada compartilham o filtro',()=>{const source=fs.readFileSync('helpdesk/includes/HelpdeskWorkspace.cfc','utf8');assert.match(source,/LIMIT :limite OFFSET :deslocamento/);assert.match(source,/ESCAPE '!'/);assert.match(source,/p.params.busca=/);assert.match(source,/result.total=queryExecute\("SELECT count\(\*\) AS total" & base & p.sql/);assert.match(source,/result.page=min\(arguments.filters.pagina,result.pages\)/);});
+test('selos ignoram os itens vazios da lista de mensagens e vinculam IDs inteiros únicos',()=>{
+  const source=fs.readFileSync('helpdesk/includes/HelpdeskWorkspace.cfc','utf8').split('function userBadges(')[1];
+  assert.match(source,/listToArray\(arguments.userIds,\s*",",\s*false\)/);
+  assert.match(source,/if \(structIsEmpty\(ids\)\) return badges;\s*try/);
+  assert.match(source,/id_usuario_cadastro IN \(:userIds\)/);
+  assert.match(source,/userIds=\{value=structKeyList\(ids\),list=true,cfsqltype="cf_sql_integer"\}/);
+  assert.doesNotMatch(source,/string_to_array/);
+});
 test('área do usuário preserva escopo por dono e oculta mensagens internas',()=>{const source=fs.readFileSync('helpdesk/includes/backend.cfm','utf8');assert.match(source,/VARIABLES.helpdeskCanManage><cfinclude template="workspace-init.cfm"/);assert.match(source,/AND cham.id_usuario = <cfqueryparam/);assert.match(source,/<cfelse>\s*AND cham.id_usuario = <cfqueryparam [^>]*value="#qPerfil.id#"\/>\s*AND msg.interno=false\s*<\/cfif>/);assert.doesNotMatch(source,/SET ativo =[^\n]*URL.setor_status/);});
 test('editor oferece respostas rápidas e distingue resposta pública de nota interna',()=>{const source=fs.readFileSync('helpdesk/includes/workspace.cfm','utf8');assert.match(source,/template="workspace-replies.cfm"/);assert.match(source,/data-hd-template/);assert.match(source,/value="publica"/);assert.match(source,/value="nota"/);assert.match(source,/value="nota_ticket"/);assert.match(source,/indicadores não usam os filtros da fila/);assert.match(source,/encodeForHTML\(qHelpdeskMensagens.mensagem\)/);assert.match(source,/name="ticket_mensagem"/);});
