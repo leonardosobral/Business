@@ -107,7 +107,7 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
             INSERT INTO tb_log
             (log_item, log_item_id, log_user, site)
             VALUES
-            (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#FORM.nome_evento#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
+            (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#new services.LogItemValue().limit(FORM.nome_evento, 512)#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
         </cfquery>
 
     <cfelse>
@@ -143,7 +143,7 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
             INSERT INTO tb_log
             (log_item, log_item_id, log_user, site)
             VALUES
-            (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#FORM.nome_evento#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
+            (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#new services.LogItemValue().limit(FORM.nome_evento, 512)#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
         </cfquery>
 
     </cfif>
@@ -219,7 +219,7 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
         INSERT INTO tb_log
         (log_item, log_item_id, log_user, site)
         VALUES
-        (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#FORM.resumo#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
+        (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#new services.LogItemValue().limit(FORM.resumo, 1000)#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
     </cfquery>
 
 </cfif>
@@ -236,7 +236,7 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
         INSERT INTO tb_log
         (log_item, log_item_id, log_user, site)
         VALUES
-        (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#FORM.categorias#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
+        (<cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.action#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#new services.LogItemValue().limit(FORM.categorias, 512)#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, 'RH')
     </cfquery>
 
 </cfif>

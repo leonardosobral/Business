@@ -69,6 +69,7 @@ function boundaryAdapt(required string source) {
         adapted = reReplaceNoCase(adapted,"\b" & scopeName & "(?=\s*\[)","VARIABLES.boundary" & scopeName,"all");
     }
     adapted = replace(adapted,'"services.','"authBoundaryRoot.services.',"all");
+    adapted = replace(adapted,'new services.LogItemValue()','new authBoundaryRoot.services.LogItemValue()',"all");
     adapted = replace(adapted,'"authBoundaryRoot.services.BusinessRememberDevice").init()',
         '"authBoundaryRoot.services.BusinessRememberDevice").init("remember_test")',"all");
     adapted = replaceNoCase(adapted,'scope="session"','name="BusinessRememberOfflineSession"',"all");

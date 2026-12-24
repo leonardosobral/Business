@@ -148,7 +148,7 @@
         INSERT INTO tb_log
         (log_item, log_item_id, log_user, site)
         VALUES
-        ('googlesignin',<cfqueryparam cfsqltype="cf_sql_varchar" value="#qPerfil.id#,#qPerfil.name#,#qPerfil.email#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, <cfqueryparam cfsqltype="cf_sql_varchar" value="#APPLICATION.codSite#"/>)
+        ('googlesignin',<cfqueryparam cfsqltype="cf_sql_varchar" value="#qPerfil.id#,#new services.LogItemValue().limit(qPerfil.name, 256)#,#new services.LogItemValue().limit(qPerfil.email, 320)#"/>,<cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>, <cfqueryparam cfsqltype="cf_sql_varchar" value="#APPLICATION.codSite#"/>)
     </cfquery>
 
     <!--- Count only completed sign-ins from the home, independently of access permissions. --->

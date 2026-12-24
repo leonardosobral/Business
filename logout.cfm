@@ -23,7 +23,7 @@
             VALUES
             (
                 'googlesignout',
-                <cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#VARIABLES.logoutName#,#VARIABLES.logoutEmail#"/>,
+                <cfqueryparam cfsqltype="cf_sql_varchar" value="#REQUEST.businessIdentity.id#,#new services.LogItemValue().limit(VARIABLES.logoutName, 256)#,#new services.LogItemValue().limit(VARIABLES.logoutEmail, 320)#"/>,
                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#cgi.remote_addr#"/>,
                 <cfqueryparam cfsqltype="cf_sql_varchar" value="#VARIABLES.logoutCodSite#"/>
             )

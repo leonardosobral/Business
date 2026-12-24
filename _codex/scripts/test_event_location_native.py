@@ -9,8 +9,9 @@ mode=sys.argv[1] if len(sys.argv)>1 else 'event_location'
 tree=ast.parse((ROOT/'_codex/scripts/test_geocoding_native.py').read_text())
 remote=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='REMOTE' for t in n.targets))
 anchor="content=content.replace('services.geocoding.','_codex.'+name+'.services.geocoding.')"
-remote=remote.replace(anchor,anchor+"\n  content=content.replace('services.EventLocationPolicy','_codex.'+name+'.services.EventLocationPolicy')",1)
-paths=['services/EventLocationPolicy.cfc','services/geocoding/Policy.cfc','services/geocoding/RegionNames.cfc',
+for service in ('EventLocationPolicy','LogItemValue'):
+ remote=remote.replace(anchor,anchor+f"\n  content=content.replace('services.{service}','_codex.'+name+'.services.{service}')",1)
+paths=['services/EventLocationPolicy.cfc','services/LogItemValue.cfc','services/geocoding/Policy.cfc','services/geocoding/RegionNames.cfc',
        'eventos/includes/backend/event_mutations.cfm','eventos/includes/backend/event_delegation.cfm',
        'eventos/includes/event_location_fields.cfm','eventos/form_edicao.cfm',
        'eventos/includes/localizacoes_confirmadas.cfm','eventos/includes/enriquecimento_confirmado.cfm',

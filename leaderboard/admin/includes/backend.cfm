@@ -186,7 +186,7 @@
                 VALUES
                 (
                     'leaderboard_manual_user_create',
-                    <cfqueryparam cfsqltype="cf_sql_varchar" value="#qLeaderboardAdminInsertUser.id#,#qLeaderboardAdminInsertUser.email#,#qLeaderboardAdminInsertPage.id_pagina#,#qLeaderboardAdminInsertPage.tag#"/>,
+                    <cfqueryparam cfsqltype="cf_sql_varchar" value="#qLeaderboardAdminInsertUser.id#,#new services.LogItemValue().limit(qLeaderboardAdminInsertUser.email, 320)#,#qLeaderboardAdminInsertPage.id_pagina#,#new services.LogItemValue().limit(qLeaderboardAdminInsertPage.tag, 256)#"/>,
                     <cfqueryparam cfsqltype="cf_sql_varchar" value="#isDefined('REQUEST.businessIdentity.id') ? REQUEST.businessIdentity.id : cgi.remote_addr#"/>,
                     <cfqueryparam cfsqltype="cf_sql_varchar" value="#APPLICATION.codSite#"/>
                 )
