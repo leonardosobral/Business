@@ -443,6 +443,12 @@
             </li>
 
             <li class="sidenav-item">
+                <a class="sidenav-link <cfif VARIABLES.template EQ "/portal/runtv/">link-warning</cfif>" href="/portal/runtv/" data-menu-aliases="run tv orçamentos pedidos propostas transmissão pacote contatos">
+                    <i class="fa-solid fa-tv fa-fw me-3"></i><span>RunTV</span>
+                </a>
+            </li>
+
+            <li class="sidenav-item">
                 <a class="sidenav-link <cfif VARIABLES.template EQ "/portal/audiencia/">link-warning</cfif>" href="/portal/audiencia/" data-menu-aliases="audiência inventário posições acessos analytics potencial regional">
                     <i class="fa-solid fa-chart-area fa-fw me-3"></i><span>Audiência e inventário</span>
                 </a>
