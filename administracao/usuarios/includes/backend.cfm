@@ -37,7 +37,7 @@ function userManagerPlaceholderEmail() {
     return "atleta-manual-" & left(lCase(replace(createUUID(), "-", "", "all")), 12) & "@temporario.roadrunners.invalid";
 }
 
-function userManagerAudit(
+numeric function userManagerAudit(
     required string actionName,
     required numeric targetUserId,
     required numeric targetPageId,
@@ -45,14 +45,15 @@ function userManagerAudit(
     required struct afterData
 ) {
     if (!VARIABLES.userManagerSchemaReady) {
-        return;
+        return 0;
     }
 
-    queryExecute(
+    var audit = queryExecute(
         "INSERT INTO tb_usuarios_gestao_auditoria
             (id_usuario_alvo, id_pagina_alvo, id_usuario_autor, acao, dados_anteriores, dados_novos, endereco_ip, user_agent)
          VALUES
-            (:target_user_id, :target_page_id, :actor_user_id, :action_name, cast(:before_json AS jsonb), cast(:after_json AS jsonb), :remote_ip, :user_agent)",
+            (:target_user_id, :target_page_id, :actor_user_id, :action_name, cast(:before_json AS jsonb), cast(:after_json AS jsonb), :remote_ip, :user_agent)
+         RETURNING id_auditoria",
         {
             target_user_id = { value = arguments.targetUserId GT 0 ? arguments.targetUserId : 0, cfsqltype = "cf_sql_integer", null = arguments.targetUserId LTE 0 },
             target_page_id = { value = arguments.targetPageId GT 0 ? arguments.targetPageId : 0, cfsqltype = "cf_sql_integer", null = arguments.targetPageId LTE 0 },
@@ -64,9 +65,10 @@ function userManagerAudit(
             user_agent = { value = left(structKeyExists(CGI, "http_user_agent") ? CGI.http_user_agent : "", 512), cfsqltype = "cf_sql_varchar" }
         }
     );
+    return audit.id_auditoria[1];
 }
 
-function userManagerMutationAccess(required numeric targetUserId, boolean destructive = false, boolean allowDeleted = false) {
+function userManagerMutationAccess(required numeric targetUserId, boolean destructive = false, boolean allowDeleted = false, boolean lockTarget = false) {
     var result = { allowed = false, message = "Usuário não encontrado." };
     var targetQuery = queryExecute(
         "SELECT usr.id, usr.name, usr.email,
@@ -75,7 +77,7 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
                 coalesce(gest.excluido, false) AS gestao_excluido
          FROM tb_usuarios usr
          LEFT JOIN tb_usuarios_gestao gest ON gest.id_usuario = usr.id
-         WHERE usr.id = :target_user_id",
+         WHERE usr.id = :target_user_id" & (arguments.lockTarget ? " FOR UPDATE OF usr" : ""),
         { target_user_id = { value = arguments.targetUserId, cfsqltype = "cf_sql_integer" } }
     );
 
@@ -98,6 +100,101 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
     result.allowed = true;
     result.message = "";
     return result;
+}
+
+struct function userManagerDeletionMailState(required numeric userId) {
+    // Match both older single-row records and results linked to a specific attempt.
+    var attempt = queryExecute(
+        "WITH events AS (
+             SELECT a.id_auditoria, a.data_criacao, a.acao,
+                    coalesce(a.dados_novos->>'status', a.dados_novos->>'STATUS', '') AS status,
+                    coalesce(a.dados_novos->>'tentativa_id', a.dados_novos->>'TENTATIVA_ID') AS attempt_id,
+                    coalesce(a.dados_novos->>'message_id', a.dados_novos->>'MESSAGE_ID') AS message_id,
+                    coalesce(a.dados_novos->>'resultado_id', a.dados_novos->>'RESULTADO_ID') AS result_id
+             FROM tb_usuarios_gestao_auditoria a
+             JOIN tb_usuarios_gestao g ON g.id_usuario = a.id_usuario_alvo
+             WHERE g.id_usuario = :userId AND g.excluido AND a.data_criacao >= g.data_exclusao
+               AND a.acao IN ('usuario_exclusao_email_tentativa', 'usuario_exclusao_email', 'usuario_exclusao_email_entrega')
+         )
+         SELECT coalesce(d.status, r.status, t.status) AS status,
+                coalesce(r.id_auditoria,t.id_auditoria) AS receipt_id,
+                coalesce(r.message_id,t.message_id,'') AS message_id,
+                t.data_criacao < now() - interval '5 minutes' AS expired,
+                coalesce(r.data_criacao,t.data_criacao) >= now() - interval '90 days' AS in_provider_window
+         FROM events t
+         LEFT JOIN events r ON r.acao='usuario_exclusao_email' AND r.attempt_id = cast(t.id_auditoria AS text)
+         LEFT JOIN events d ON d.acao='usuario_exclusao_email_entrega' AND d.result_id = cast(coalesce(r.id_auditoria,t.id_auditoria) AS text)
+         WHERE t.acao <> 'usuario_exclusao_email_entrega' AND t.attempt_id IS NULL
+         ORDER BY (coalesce(d.status, r.status, t.status) IN ('aceito','entregue')) DESC, t.id_auditoria DESC, d.id_auditoria DESC
+         LIMIT 1",
+        {userId={value=arguments.userId, cfsqltype="cf_sql_integer"}}
+    );
+    return attempt.recordcount ? queryGetRow(attempt, 1) : {status="", expired=false};
+}
+
+boolean function userManagerCanRetryDeletionMail(required struct attempt) {
+    return listFindNoCase("falhou,endereco_invalido,devolvido", arguments.attempt.status) GT 0
+        || (arguments.attempt.status EQ "enviando" && userManagerBoolean(arguments.attempt.expired));
+}
+
+struct function userManagerRefreshDeletionMail(required numeric userId) {
+    var attempt = userManagerDeletionMailState(arguments.userId);
+    if (attempt.status NEQ "aceito" || !len(attempt.message_id) || !userManagerBoolean(attempt.in_provider_window)) return attempt;
+
+    var delivery = new services.TransactionalMail().deliveryStatus(attempt.message_id);
+    if (delivery EQ "pendente") return attempt;
+
+    // Read the provider outside the lock. Record a terminal result only if the
+    // same receipt is still current after acquiring the retry/restore lock.
+    try {
+        transaction {
+            queryExecute("SELECT id FROM tb_usuarios WHERE id=:userId FOR UPDATE",
+                {userId={value=arguments.userId, cfsqltype="cf_sql_integer"}});
+            var current = userManagerDeletionMailState(arguments.userId);
+            if (current.status EQ "aceito" && current.receipt_id EQ attempt.receipt_id) {
+                userManagerAudit("usuario_exclusao_email_entrega", arguments.userId, 0, {},
+                    {"status"=delivery, "resultado_id"=toString(attempt.receipt_id)});
+            }
+        }
+    } catch (any auditUnavailable) {
+        writeLog(file="application", type="error", text="Falha ao registrar a entrega do e-mail de exclusão para o usuário #arguments.userId# (#auditUnavailable.type#).");
+        return attempt;
+    }
+    return userManagerDeletionMailState(arguments.userId);
+}
+
+struct function userManagerSendDeletionMail(required numeric attemptId, required numeric userId, required string email, boolean retry = false) {
+    var address = trim(arguments.email);
+    var outcome = {"status"="falhou", "reenvio"=arguments.retry};
+    var feedback = {level="aviso", message="Conta excluída. Não foi possível confirmar o envio do e-mail."};
+    if (isValid("email", address) && !reFind("[,;<>[:space:]]", address) && !reFindNoCase("[.]invalid$", address)) {
+        try {
+            var receipt = new services.TransactionalMail().send({
+                to=address,
+                subject="Road Runners | Confirmação de exclusão da conta",
+                body="Sua conta Road Runners foi excluída. O perfil associado foi desativado e o acesso à conta foi bloqueado."
+                    & chr(10) & chr(10) & "Se você não reconhece esta exclusão ou tem dúvidas, escreva para privacidade@runnerhub.run."
+                    & chr(10) & chr(10) & "Equipe Road Runners",
+                text=true
+            });
+            outcome.status = "aceito";
+            outcome["message_id"] = receipt.messageId;
+            feedback = {level="sucesso", message=arguments.retry ? "A confirmação de exclusão foi reenviada." : "Conta excluída. O e-mail de confirmação foi encaminhado para entrega."};
+        } catch (any failure) {
+            writeLog(file="application", type="error", text="Falha no e-mail de exclusão para o usuário #arguments.userId# (#failure.type#).");
+        }
+    } else {
+        outcome.status = "endereco_invalido";
+        feedback.message = "Conta excluída. Não há um e-mail válido cadastrado para enviar a confirmação.";
+    }
+
+    try {
+        outcome["tentativa_id"] = toString(arguments.attemptId);
+        userManagerAudit("usuario_exclusao_email", arguments.userId, 0, {}, outcome);
+    } catch (any failure) {
+        writeLog(file="application", type="error", text="Falha ao auditar o e-mail de exclusão para o usuário #arguments.userId# (#failure.type#).");
+    }
+    return feedback;
 }
 </cfscript>
 
@@ -734,69 +831,103 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
             </cfcase>
 
             <cfcase value="excluir_usuario">
-                <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(VARIABLES.userManagerActionUserId, true)/>
-                <cfif !VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
-                <cfquery>
-                    INSERT INTO tb_usuarios_gestao
-                        (id_usuario, ativo, excluido, motivo, data_alteracao, id_usuario_alteracao, data_exclusao, id_usuario_exclusao)
-                    VALUES (
-                        <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>,
-                        false,
-                        true,
-                        <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('motivo', 'Exclusão administrativa')#"/>,
-                        now(),
-                        <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>,
-                        now(),
-                        <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>
-                    )
-                    ON CONFLICT (id_usuario)
-                    DO UPDATE SET ativo = false,
-                                  excluido = true,
-                                  motivo = excluded.motivo,
-                                  data_alteracao = now(),
-                                  id_usuario_alteracao = excluded.id_usuario_alteracao,
-                                  data_exclusao = now(),
-                                  id_usuario_exclusao = excluded.id_usuario_exclusao
-                </cfquery>
-                <cfquery>
-                    INSERT INTO tb_paginas_gestao
-                        (id_pagina, ativo, excluido, motivo, data_alteracao, id_usuario_alteracao, data_exclusao, id_usuario_exclusao)
-                    SELECT pu.id_pagina, false, true,
-                           <cfqueryparam cfsqltype="cf_sql_varchar" value="Conta proprietária excluída"/>,
-                           now(),
-                           <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>,
-                           now(),
-                           <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>
-                    FROM tb_paginas_usuarios pu
-                    WHERE pu.id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
-                    ON CONFLICT (id_pagina)
-                    DO UPDATE SET ativo = false,
-                                  excluido = true,
-                                  motivo = excluded.motivo,
-                                  data_alteracao = now(),
-                                  id_usuario_alteracao = excluded.id_usuario_alteracao,
-                                  data_exclusao = now(),
-                                  id_usuario_exclusao = excluded.id_usuario_exclusao
-                </cfquery>
-                <cfset userManagerAudit("usuario_excluido", VARIABLES.userManagerActionUserId, 0, {}, { excluido = true, preservou_historico = true })/>
-                <cflocation addtoken="false" url="./?status=excluidos&feedback=sucesso&mensagem=#urlEncodedFormat('Conta excluída logicamente. Os dados históricos foram preservados.')#"/>
+                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerActorCanManageAll>
+                    <cfheader statuscode="403"/><cfabort/>
+                </cfif>
+                <cftransaction>
+                    <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(targetUserId=VARIABLES.userManagerActionUserId, destructive=true, lockTarget=true)/>
+                    <cfif !VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
+                    <cfquery name="qUserManagerDeleted">
+                        INSERT INTO tb_usuarios_gestao
+                            (id_usuario, ativo, excluido, motivo, data_alteracao, id_usuario_alteracao, data_exclusao, id_usuario_exclusao)
+                        VALUES (
+                            <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>,
+                            false,
+                            true,
+                            <cfqueryparam cfsqltype="cf_sql_varchar" value="#userManagerFormValue('motivo', 'Exclusão administrativa')#"/>,
+                            now(),
+                            <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>,
+                            now(),
+                            <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>
+                        )
+                        ON CONFLICT (id_usuario)
+                        DO UPDATE SET ativo = false,
+                                      excluido = true,
+                                      motivo = excluded.motivo,
+                                      data_alteracao = now(),
+                                      id_usuario_alteracao = excluded.id_usuario_alteracao,
+                                      data_exclusao = now(),
+                                      id_usuario_exclusao = excluded.id_usuario_exclusao
+                        WHERE NOT tb_usuarios_gestao.excluido
+                        RETURNING id_usuario
+                    </cfquery>
+                    <cfif NOT qUserManagerDeleted.recordcount><cfthrow message="Esta conta já foi excluída."/></cfif>
+                    <cfquery>
+                        INSERT INTO tb_paginas_gestao
+                            (id_pagina, ativo, excluido, motivo, data_alteracao, id_usuario_alteracao, data_exclusao, id_usuario_exclusao)
+                        SELECT DISTINCT pu.id_pagina, false, true,
+                               <cfqueryparam cfsqltype="cf_sql_varchar" value="Conta proprietária excluída"/>,
+                               now(),
+                               <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>,
+                               now(),
+                               <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>
+                        FROM tb_paginas_usuarios pu
+                        WHERE pu.id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
+                        ON CONFLICT (id_pagina)
+                        DO UPDATE SET ativo = false,
+                                      excluido = true,
+                                      motivo = excluded.motivo,
+                                      data_alteracao = now(),
+                                      id_usuario_alteracao = excluded.id_usuario_alteracao,
+                                      data_exclusao = now(),
+                                      id_usuario_exclusao = excluded.id_usuario_exclusao
+                    </cfquery>
+                    <cfset userManagerAudit("usuario_excluido", VARIABLES.userManagerActionUserId, 0, {}, { excluido = true, preservou_historico = true })/>
+                    <cfset VARIABLES.userManagerMailAttempt = userManagerAudit("usuario_exclusao_email_tentativa", VARIABLES.userManagerActionUserId, 0, {}, {"status"="enviando"})/>
+                </cftransaction>
+
+                <cfset VARIABLES.userManagerMailFeedback = userManagerSendDeletionMail(VARIABLES.userManagerMailAttempt,
+                    VARIABLES.userManagerActionUserId, VARIABLES.userManagerAccess.target.email ?: "")/>
+                <cfset VARIABLES.userManagerDeletionRedirect = VARIABLES.userManagerMailFeedback.level EQ "sucesso"
+                    ? "./?status=excluidos" : "./?user_id=" & VARIABLES.userManagerActionUserId & "&aba=conta"/>
+                <cflocation addtoken="false" url="#VARIABLES.userManagerDeletionRedirect#&feedback=#VARIABLES.userManagerMailFeedback.level#&mensagem=#urlEncodedFormat(VARIABLES.userManagerMailFeedback.message)#"/>
+            </cfcase>
+
+            <cfcase value="reenviar_email_exclusao">
+                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerActorCanManageAll>
+                    <cfheader statuscode="403"/><cfabort/>
+                </cfif>
+                <cftransaction>
+                    <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(targetUserId=VARIABLES.userManagerActionUserId,
+                        destructive=true, allowDeleted=true, lockTarget=true)/>
+                    <cfif NOT VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
+                    <cfif NOT userManagerCanRetryDeletionMail(userManagerDeletionMailState(VARIABLES.userManagerActionUserId))>
+                        <cfthrow message="A conta não tem um e-mail de exclusão pendente de reenvio."/>
+                    </cfif>
+                    <cfset VARIABLES.userManagerMailAttempt = userManagerAudit("usuario_exclusao_email_tentativa", VARIABLES.userManagerActionUserId, 0, {}, {"status"="enviando", "reenvio"=true})/>
+                </cftransaction>
+                <cfset VARIABLES.userManagerMailFeedback = userManagerSendDeletionMail(VARIABLES.userManagerMailAttempt,
+                    VARIABLES.userManagerActionUserId, VARIABLES.userManagerAccess.target.email ?: "", true)/>
+                <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=#VARIABLES.userManagerMailFeedback.level#&mensagem=#urlEncodedFormat(VARIABLES.userManagerMailFeedback.message)#"/>
             </cfcase>
 
             <cfcase value="restaurar_usuario">
-                <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(VARIABLES.userManagerActionUserId, false, true)/>
-                <cfif !VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
-                <cfquery>
-                    UPDATE tb_usuarios_gestao
-                    SET ativo = true,
-                        excluido = false,
-                        motivo = null,
-                        data_alteracao = now(),
-                        id_usuario_alteracao = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>,
-                        data_exclusao = null,
-                        id_usuario_exclusao = null
-                    WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
-                </cfquery>
-                <cfset userManagerAudit("usuario_restaurado", VARIABLES.userManagerActionUserId, 0, { excluido = true }, { ativo = true, excluido = false })/>
+                <cftransaction>
+                    <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(targetUserId=VARIABLES.userManagerActionUserId, allowDeleted=true, lockTarget=true)/>
+                    <cfif !VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
+                    <cfquery>
+                        UPDATE tb_usuarios_gestao
+                        SET ativo = true,
+                            excluido = false,
+                            motivo = null,
+                            data_alteracao = now(),
+                            id_usuario_alteracao = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActorId#"/>,
+                            data_exclusao = null,
+                            id_usuario_exclusao = null
+                        WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
+                    </cfquery>
+                    <cfset userManagerAudit("usuario_restaurado", VARIABLES.userManagerActionUserId, 0, { excluido = true }, { ativo = true, excluido = false })/>
+                </cftransaction>
                 <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&feedback=sucesso&mensagem=#urlEncodedFormat('Conta restaurada. Reative os perfis desejados na aba Páginas.')#"/>
             </cfcase>
 
@@ -1366,6 +1497,11 @@ function userManagerMutationAccess(required numeric targetUserId, boolean destru
 
     <cfif NOT qUserManagerUser.recordcount>
         <cflocation addtoken="false" url="./?feedback=erro&mensagem=#urlEncodedFormat('Usuário não encontrado.')#"/>
+    </cfif>
+    <cfif VARIABLES.userManagerSchemaReady AND VARIABLES.userManagerTab EQ "conta" AND VARIABLES.userManagerActorCanManageAll
+        AND userManagerBoolean(qUserManagerUser.gestao_excluido)>
+        <cfset VARIABLES.userManagerDeletionMailView = userManagerRefreshDeletionMail(VARIABLES.userManagerUserId)/>
+        <cfset VARIABLES.userManagerDeletionMailRetry = userManagerCanRetryDeletionMail(VARIABLES.userManagerDeletionMailView)/>
     </cfif>
 
     <cfif VARIABLES.userManagerStravaAllowed AND qUserManagerUser.strava_status EQ "ativo"

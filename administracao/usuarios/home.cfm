@@ -606,9 +606,20 @@ function userManagerDateInput(any value = "") {
                   <div>
                     <div class="user-manager-form-section-title text-danger mb-1">Controle de acesso</div>
                     <p class="small text-muted mb-0">Desativar bloqueia o login. Excluir é uma exclusão lógica: preserva resultados, agendas e auditoria.</p>
+                    <cfif structKeyExists(VARIABLES,"userManagerDeletionMailView") AND VARIABLES.userManagerDeletionMailView.status EQ "devolvido">
+                      <p class="small text-warning-emphasis mt-2 mb-0" role="status">O e-mail de confirmação não foi entregue. Confira o endereço cadastrado antes de reenviar.</p>
+                    </cfif>
                   </div>
                   <div class="d-flex flex-wrap gap-2">
                     <cfif VARIABLES.userManagerFormIsDeleted>
+                      <cfif VARIABLES.userManagerDeletionMailRetry ?: false>
+                        <form method="post" action="./" data-confirm="Reenviar a confirmação de exclusão para o e-mail cadastrado?">
+                          <input type="hidden" name="user_manager_action" value="reenviar_email_exclusao"/>
+                          <input type="hidden" name="user_manager_csrf" value="<cfoutput>#VARIABLES.userManagerCsrf#</cfoutput>"/>
+                          <input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/>
+                          <button class="btn btn-outline-warning" type="submit"><i class="fa-regular fa-envelope me-2" aria-hidden="true"></i>Reenviar e-mail de confirmação</button>
+                        </form>
+                      </cfif>
                       <form method="post" action="./">
                         <input type="hidden" name="user_manager_action" value="restaurar_usuario"/><input type="hidden" name="user_manager_csrf" value="<cfoutput>#VARIABLES.userManagerCsrf#</cfoutput>"/><input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/>
                         <button class="btn btn-outline-success" type="submit"><i class="fa-solid fa-rotate-left me-2"></i>Restaurar conta</button>
@@ -618,7 +629,7 @@ function userManagerDateInput(any value = "") {
                         <input type="hidden" name="user_manager_action" value="alternar_usuario"/><input type="hidden" name="user_manager_csrf" value="<cfoutput>#VARIABLES.userManagerCsrf#</cfoutput>"/><input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/><input type="hidden" name="ativo" value="<cfif VARIABLES.userManagerFormIsActive>false<cfelse>true</cfif>"/>
                         <button class="btn btn-outline-warning" type="submit"><cfif VARIABLES.userManagerFormIsActive>Desativar<cfelse>Ativar</cfif></button>
                       </form>
-                      <form method="post" action="./" data-confirm="Excluir logicamente esta conta e todas as páginas vinculadas? O histórico será preservado.">
+                      <form method="post" action="./" data-confirm="Excluir esta conta e todas as páginas vinculadas? O histórico será preservado. Se houver um e-mail válido, enviaremos a confirmação ao titular.">
                         <input type="hidden" name="user_manager_action" value="excluir_usuario"/><input type="hidden" name="user_manager_csrf" value="<cfoutput>#VARIABLES.userManagerCsrf#</cfoutput>"/><input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/><input type="hidden" name="motivo" value="Exclusão administrativa pelo gerenciador"/>
                         <button class="btn btn-outline-danger" type="submit"><i class="fa-regular fa-trash-can me-2"></i>Excluir conta</button>
                       </form>

@@ -29,6 +29,52 @@ component output=false {
         return usable(settings());
     }
 
+    public string function deliveryStatus(required string messageId) {
+        var config = settings();
+        if (!usable(config) || !len(trim(arguments.messageId))) return "pendente";
+
+        var cacheKey = "rr-transactional-delivery:" & arguments.messageId;
+        try {
+            var cached = cacheGet(cacheKey) ?: "";
+            if (len(cached)) return cached;
+        } catch (any cacheUnavailable) {}
+
+        var status = "pendente";
+        try {
+            cfhttp(method="GET", url="https://api.brevo.com/v3/smtp/statistics/events", timeout=4,
+                result="local.response", throwOnError=false, redirect=false, charset="utf-8") {
+                cfhttpparam(type="header", name="api-key", value=trim(config.apiKey));
+                cfhttpparam(type="header", name="accept", value="application/json");
+                cfhttpparam(type="url", name="messageId", value=arguments.messageId);
+                cfhttpparam(type="url", name="days", value="90");
+                cfhttpparam(type="url", name="limit", value="100");
+                cfhttpparam(type="url", name="sort", value="desc");
+            }
+            if (val(local.response.statusCode) EQ 200) {
+                var report = deserializeJSON(local.response.fileContent);
+                if (isStruct(report) && isArray(report.events ?: "")) {
+                    status = classifyDelivery(report.events, arguments.messageId);
+                }
+            }
+        } catch (any lookupUnavailable) {
+            // A failed lookup is not evidence of a failed delivery.
+        }
+
+        try { cachePut(cacheKey, status, createTimeSpan(0,0,0,30)); } catch (any cacheUnavailable) {}
+        return status;
+    }
+
+    private string function classifyDelivery(required array events, required string messageId) {
+        // The report is ordered newest first. Ignore intermediate delivery attempts.
+        for (var event in arguments.events) {
+            if (compare(event.messageId ?: "", arguments.messageId) NEQ 0) continue;
+            var kind = lCase(reReplace(event.event ?: "", "[^a-zA-Z]", "", "all"));
+            if (kind EQ "delivered") return "entregue";
+            if (listFind("hardbounce,hardbounces,softbounce,softbounces,invalid,invalidemail,blocked,error", kind)) return "devolvido";
+        }
+        return "pendente";
+    }
+
     private array function addresses(required string emails) {
         var result = [];
         for (var item in listToArray(emails, ",;")) {
