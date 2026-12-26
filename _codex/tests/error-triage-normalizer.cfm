@@ -93,4 +93,18 @@ legacyPlain=legacyFixture(1108);legacyPlain.log_item_id=replace(legacyPlain.log_
 triageAssert(n.normalize(legacyPlain).signature==legacyA.signature,"Encoded and plain legacy paths group equally");
 legacyDifferentDetail=legacyFixture(1109);legacyDifferentDetail.log_item_id=replace(legacyDifferentDetail.log_item_id,'Ensure that the component exists.','Different diagnostic detail.');
 triageAssert(n.normalize(legacyDifferentDetail).signature!=legacyA.signature,"Different legacy diagnostic details stay separate");
+oversized=legacyFixture(1110);
+oversized.log_item_id=repeatString(" ",120000) & oversized.log_item_id;
+triageAssert(n.normalize(oversized).signature==legacyA.signature,"Large CF dumps keep late exception fields");
+dbLegacy=legacyFixture(1111);
+dbLegacy.log_item_id=replace(dbLegacy.log_item_id,">CFML<",">org.postgresql.util.PSQLException<");
+dbLegacy.log_item_id &= "<table><tr><td>SQLSTATE</td><td>53300</td></tr></table>";
+dbSmall=n.normalize(dbLegacy);
+dbLegacy.log_item_id=replace(dbLegacy.log_item_id,"<td>SQLSTATE",repeatString(" ",132000) & "<td>SQLSTATE");
+triageAssert(n.normalize(dbLegacy).signature==dbSmall.signature && dbSmall.suggestedCategory=="database","SQLSTATE at the end of a large dump matches its compact form");
+dbLegacy.log_item_id=replace(dbLegacy.log_item_id,"53300","08006");
+triageAssert(n.normalize(dbLegacy).signature!=dbSmall.signature,"Large dumps with different SQLSTATEs are distinct");
+dbLegacy.log_item_id=replace(dbLegacy.log_item_id,"08006","n/a");
+dbLegacy.log_item_id=replace(dbLegacy.log_item_id,">org.postgresql.util.PSQLException<",">Database<");
+triageAssert(n.normalize(dbLegacy).confidence=="individual","Large database errors with missing identity stay separate");
 </cfscript>

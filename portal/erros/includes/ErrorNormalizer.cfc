@@ -7,6 +7,15 @@ component output="false" {
     }
     private string function field(required string html, required string label) {
         var pattern='<td[^>]*>\s*(?:<[^>]+>\s*)*' & arguments.label & '\s*(?:</[^>]+>\s*)*</td>\s*<td[^>]*>([\s\S]*?)</td>';
+        // Adobe CF can report no match anywhere in a large dump, even for fields near the start.
+        // Search the complete bounded input so that a late SQLSTATE or detail isn't lost.
+        if (len(arguments.html)>100000) {
+            var matcher=createObject("java","java.util.regex.Pattern").compile("(?i)" & pattern).matcher(left(arguments.html,200000));
+            if (!matcher.find()) return "";
+            var content=matcher.group(javaCast("int",1));
+            if (len(content)>100000) return "";
+            return trim(reReplace(content,'<[^>]*>',' ','all'));
+        }
         var match=reFindNoCase(pattern,arguments.html,1,true);
         if(arrayLen(match.pos)<2 || match.pos[2]==0) return "";
         return trim(reReplace(mid(arguments.html,match.pos[2],match.len[2]),'<[^>]*>',' ','all'));
