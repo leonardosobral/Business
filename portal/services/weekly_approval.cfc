@@ -1,4 +1,24 @@
 component output="false" {
+    // The first 19:50 issue starts at the last 18:00 cutoff, including the transition interval.
+    public string function scheduledSql() {
+        return "(r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY') AND
+          ((r.source_ids->>'schedule'='friday_v1'
+            AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
+            AND r.period_start=r.period_end-interval '7 days')
+          OR (r.source_ids->>'schedule'='friday_v2' AND r.period_end>=timestamptz '2026-12-25 19:50-03'
+            AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 19:50:00.000000'
+            AND r.period_start=CASE WHEN r.period_end=timestamptz '2026-12-25 19:50-03' THEN timestamptz '2026-12-18 18:00-03' ELSE r.period_end-interval '7 days' END)))";
+    }
+
+    public string function dueSql() {
+        return "(r.period_end+CASE r.source_ids->>'schedule' WHEN 'friday_v2' THEN interval '10 minutes'
+            WHEN 'sunday_v1' THEN interval '3 hours' ELSE interval '2 hours' END)";
+    }
+
+    public string function reviewStartSql() {
+        return "(r.period_end+CASE WHEN r.source_ids->>'schedule'='friday_v2' THEN interval '0' ELSE interval '5 minutes' END)";
+    }
+
     // Dates are derived from the stored Friday, never from the browser.
     public boolean function approveRetro(required string selection, required numeric reviewer) {
         return publishReviewed(selection,reviewer,false);
@@ -11,11 +31,7 @@ component output="false" {
     private boolean function publishReviewed(required string selection, required numeric reviewer, required boolean late) {
         if (!reFind("^[1-9][0-9]{0,8}:[0-9]{1,10}$", selection) OR reviewer LTE 0) return false;
         var eligibility = late
-            ? "r.source_ids->>'schedule'='friday_v1'
-               AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
-               AND r.period_start=r.period_end-interval '7 days'
-               AND r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY')
-               AND c.featured_media_id>0"
+            ? scheduledSql() & " AND c.featured_media_id>0"
             : "((c.id=3199 AND r.id=36 AND r.source_ids->>'schedule'='friday_retro_v1' AND r.edition='50/2026'
                 AND r.period_start=TIMESTAMPTZ '2026-12-04 18:00:00-03'
                 AND r.period_end=TIMESTAMPTZ '2026-12-11 18:00:00-03')
@@ -31,13 +47,13 @@ component output="false" {
             WITH published AS (
                 UPDATE news.tb_content c
                    SET editorial_status='published', published=true,
-                       published_at=timezone('America/Sao_Paulo',r.period_end+interval '2 hours'),
+                       published_at=timezone('America/Sao_Paulo'," & dueSql() & "),
                        updated_at=timezone('America/Sao_Paulo',statement_timestamp())
                   FROM news.tb_weekly_digest_runs r
                  WHERE c.id=:id AND CAST(c.xmin AS text)=:revision
                    AND c.editorial_status='review' AND NOT c.published AND c.published_at IS NULL
                    AND r.content_id=c.id AND NOT r.is_test AND r.status='draft'
-                   AND statement_timestamp()>=r.period_end+interval '2 hours'
+                   AND statement_timestamp()>=" & dueSql() & "
                    AND (" & eligibility & ")
                 RETURNING r.id AS run_id, CAST(c.xmin AS text) AS revision,c.featured_media_id
             )
@@ -68,9 +84,9 @@ component output="false" {
                  WHERE c.id=:id AND CAST(c.xmin AS text)=:revision
                    AND c.editorial_status='review' AND NOT c.published
                    AND r.content_id=c.id AND NOT r.is_test AND r.status='draft'
-                   AND r.source_ids->>'schedule'='friday_v1'
-                   AND statement_timestamp()>=r.period_end+interval '5 minutes'
-                   AND statement_timestamp()<r.period_end+interval '2 hours'
+                   AND " & scheduledSql() & "
+                   AND statement_timestamp()>=" & reviewStartSql() & "
+                   AND statement_timestamp()<" & dueSql() & "
                 RETURNING r.id AS run_id,CAST(c.xmin AS text) AS revision
             )
             UPDATE news.tb_weekly_digest_runs r

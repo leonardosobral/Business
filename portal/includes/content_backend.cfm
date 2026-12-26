@@ -679,6 +679,12 @@ function contentReimportProcess(required numeric contentId) {
   </cfquery>
 </cfif>
 
+<cfif qContentSummarySchema.weekly_ready>
+    <cfset VARIABLES.weeklyClock = new portal.services.weekly_approval()/>
+    <cfset VARIABLES.wcscheduledSql=VARIABLES.weeklyClock.scheduledSql()/>
+    <cfset VARIABLES.wcreviewStartSql=VARIABLES.weeklyClock.reviewStartSql()/>
+    <cfset VARIABLES.wcdueSql=VARIABLES.weeklyClock.dueSql()/>
+</cfif>
 <cfquery name="qContents">
     SELECT cnt.id,
            <cfif qContentSummarySchema.weekly_ready>
@@ -687,7 +693,7 @@ function contentReimportProcess(required numeric contentId) {
              COALESCE(wk.retro,false) AS weekly_retro,
              COALESCE(wk.late,false) AS weekly_late,
              to_char(timezone('America/Sao_Paulo',wk.due_at),'DD/MM/YYYY HH24:MI') AS weekly_due,
-             COALESCE(wk.status='draft' AND ((wk.scheduled AND statement_timestamp()>=wk.period_end+interval '5 minutes'
+             COALESCE(wk.status='draft' AND ((wk.scheduled AND statement_timestamp()>=wk.review_start
                       AND statement_timestamp()<wk.due_at) OR wk.late OR (wk.retro AND statement_timestamp()>=wk.due_at)),false) AS weekly_open,
              COALESCE(wk.approved_revision=CAST(cnt.xmin AS text),false) AS weekly_valid,
            <cfelse>
@@ -731,12 +737,10 @@ function contentReimportProcess(required numeric contentId) {
     FROM news.tb_content cnt
     <cfif qContentSummarySchema.weekly_ready>
         LEFT JOIN LATERAL (
-            SELECT r.id,r.status,r.period_end,r.source_ids->>'schedule'='friday_v1' AS scheduled,
-                   (r.source_ids->>'schedule'='friday_v1' AND r.status='draft'
-                    AND statement_timestamp()>=r.period_end+interval '2 hours'
-                    AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
-                    AND r.period_start=r.period_end-interval '7 days'
-                    AND r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY')
+            SELECT r.id,r.status,r.period_end,#preserveSingleQuotes(VARIABLES.wcscheduledSql)# AS scheduled,
+                   #preserveSingleQuotes(VARIABLES.wcreviewStartSql)# AS review_start,
+                   (#preserveSingleQuotes(VARIABLES.wcscheduledSql)# AND r.status='draft'
+                    AND statement_timestamp()>=#preserveSingleQuotes(VARIABLES.wcdueSql)#
                     AND cnt.editorial_status='review' AND NOT cnt.published AND cnt.published_at IS NULL
                     AND cnt.featured_media_id>0) AS late,
                    (((r.id=36 AND r.content_id=3199 AND r.edition='50/2026' AND r.source_ids->>'schedule'='friday_retro_v1'
@@ -747,7 +751,7 @@ function contentReimportProcess(required numeric contentId) {
                     AND r.period_start=r.period_end-interval '7 days' AND r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY')))
                     AND r.source_ids->>'approved_revision' IS NULL AND (r.source_ids->>'cover_id'=CAST(cnt.featured_media_id AS text)
                     OR r.source_ids->'cover_id'=to_jsonb(cnt.featured_media_id))) AS retro,
-                   r.period_end+CASE WHEN r.source_ids->>'schedule'='sunday_v1' THEN interval '3 hours' ELSE interval '2 hours' END AS due_at,
+                   #preserveSingleQuotes(VARIABLES.wcdueSql)# AS due_at,
                    r.source_ids->>'approved_revision' AS approved_revision
             FROM news.tb_weekly_digest_runs r WHERE r.content_id=cnt.id AND NOT r.is_test
             ORDER BY r.id DESC LIMIT 1
