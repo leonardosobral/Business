@@ -556,16 +556,25 @@ function userManagerDateInput(any value = "") {
                       <cfif val(qUserManagerUser.strava_id) GT 0><cfoutput> · atleta ## #qUserManagerUser.strava_id#</cfoutput></cfif>
                     </div>
                     <cfif userManagerBoolean(qUserManagerUser.strava_conectado)
-                        AND VARIABLES.userManagerCanMutateDetail
-                        AND NOT VARIABLES.userManagerFormIsDeleted
-                        AND VARIABLES.userManagerSchemaReady>
-                      <form method="post" action="./" class="mt-2" data-confirm="Desvincular o Strava deste usuário? As credenciais e os dados do perfil Strava serão removidos. As atividades já importadas serão preservadas. O atleta poderá autorizar a conexão novamente no Road Runners.">
-                        <input type="hidden" name="user_manager_action" value="desvincular_strava"/>
-                        <input type="hidden" name="user_manager_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.userManagerCsrf)#</cfoutput>"/>
-                        <input type="hidden" name="user_id" value="<cfoutput>#qUserManagerUser.id#</cfoutput>"/>
-                        <input type="hidden" name="return_tab" value="conta"/>
-                        <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-link-slash me-2"></i>Desvincular Strava</button>
-                      </form>
+                        AND VARIABLES.userManagerStravaAllowed AND NOT VARIABLES.userManagerFormIsDeleted>
+                      <cfif userManagerBoolean(qUserManagerUser.strava_shared)>
+                        <p class="mt-2 mb-0 text-warning">Outra conta usa o mesmo atleta do Strava. Revise os vínculos antes de revogar o acesso.</p>
+                      <cfelseif NOT userManagerBoolean(qUserManagerUser.strava_revocable)>
+                        <p class="mt-2 mb-0 text-warning">Faltam dados para revogar o acesso. O atleta pode removê-lo em Meus aplicativos no Strava.</p>
+                      <cfelse>
+                        <cfoutput>
+                          <form method="post" action="./?user_id=#qUserManagerUser.id#&amp;aba=conta" class="mt-2" data-strava-revoke
+                              data-confirm="#encodeForHTMLAttribute('Desvincular o Strava de ' & qUserManagerUser.name & ' e liberar a vaga? O Road Runners pedirá a revogação ao Strava antes de apagar as credenciais e os dados de perfil da integração. As atividades importadas serão mantidas. Para voltar a sincronizar, o atleta precisará autorizar o acesso novamente.')#">
+                            <input type="hidden" name="user_manager_action" value="desvincular_strava"/>
+                            <input type="hidden" name="user_manager_csrf" value="#encodeForHTMLAttribute(VARIABLES.userManagerCsrf)#"/>
+                            <input type="hidden" name="user_id" value="#qUserManagerUser.id#"/>
+                            <input type="hidden" name="strava_revision" value="#encodeForHTMLAttribute(qUserManagerUser.strava_revision)#"/>
+                            <input type="hidden" name="strava_confirmed" value="0"/>
+                            <input type="hidden" name="return_tab" value="conta"/>
+                            <button class="btn btn-sm btn-outline-danger" type="submit"><i class="fa-solid fa-link-slash me-2" aria-hidden="true"></i>Desvincular e liberar vaga</button>
+                          </form>
+                        </cfoutput>
+                      </cfif>
                     </cfif>
                   </div>
                   <div class="col-12 col-md-4"><div class="text-muted">Última alteração da conta</div><div class="fw-semibold"><cfif isDate(qUserManagerUser.data_alteracao)><cfoutput>#dateTimeFormat(qUserManagerUser.data_alteracao, "dd/mm/yyyy HH:nn")#</cfoutput><cfelse>-</cfif></div></div>
@@ -976,13 +985,30 @@ document.addEventListener("DOMContentLoaded", function () {
     update();
   });
   document.querySelectorAll("form[data-confirm]").forEach(function (form) {
+    const revoke = form.hasAttribute("data-strava-revoke");
+    if (revoke) {
+      window.addEventListener("pageshow", function () {
+        form.elements.namedItem("strava_confirmed").value = "0";
+        form.removeAttribute("aria-busy");
+        form.querySelector("button").disabled = false;
+      });
+    }
     form.addEventListener("submit", function (event) {
+      if (revoke && (form.hasAttribute("aria-busy") || sync?.hasAttribute("aria-busy"))) {
+        event.preventDefault();
+        return;
+      }
       if (!window.confirm(form.getAttribute("data-confirm"))) {
         event.preventDefault();
         return;
       }
       if (form.hasAttribute("data-dev-login")) {
         form.elements.namedItem("dev_login_confirmed").value = "1";
+      }
+      if (revoke) {
+        form.elements.namedItem("strava_confirmed").value = "1";
+        form.setAttribute("aria-busy", "true");
+        form.querySelector("button").disabled = true;
       }
     });
   });

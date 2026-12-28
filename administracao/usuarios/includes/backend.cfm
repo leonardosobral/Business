@@ -731,103 +731,113 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
             </cfcase>
 
             <cfcase value="desvincular_strava">
-                <cfif CGI.request_method NEQ "POST" OR NOT isValid("integer", userManagerFormValue("user_id")) OR VARIABLES.userManagerActionUserId LTE 0>
-                    <cfthrow message="Selecione um usuário válido para desvincular o Strava."/>
+                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerStravaAllowed
+                    OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
+                    OR compare(userManagerFormValue("user_id"),VARIABLES.userManagerUserId & "") NEQ 0
+                    OR compare(userManagerFormValue("strava_confirmed"),"1") NEQ 0
+                    OR NOT len(userManagerFormValue("strava_revision"))>
+                    <cfheader statuscode="403"/><cfabort/>
                 </cfif>
-                <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(VARIABLES.userManagerActionUserId)/>
-                <cfif !VARIABLES.userManagerAccess.allowed><cfthrow message="#VARIABLES.userManagerAccess.message#"/></cfif>
+                <cfsetting showdebugoutput="false" requesttimeout="30"/>
+                <cfset VARIABLES.userManagerRevocationAccepted = false/>
+                <cfset VARIABLES.unlinkLevel = "erro"/>
+                <cftry>
+                    <cfinclude template="strava_revoke.cfm"/>
+                    <cflock name="rr-strava-oauth-#VARIABLES.userManagerActionUserId#" timeout="3" type="exclusive" throwontimeout="true">
+                        <cftransaction>
+                            <cfquery name="qUserManagerStravaLock">
+                                SELECT pg_try_advisory_xact_lock(
+                                    941100000::bigint + <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
+                                ) AS acquired
+                            </cfquery>
+                            <cfif NOT userManagerBoolean(qUserManagerStravaLock.acquired)>
+                                <cfthrow type="UserStrava.Unlink" message="Há uma sincronização em andamento. Aguarde e tente novamente."/>
+                            </cfif>
+                            <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(targetUserId=VARIABLES.userManagerActionUserId, lockTarget=true)/>
+                            <cfif NOT VARIABLES.userManagerAccess.allowed>
+                                <cfthrow type="UserStrava.Unlink" message="#VARIABLES.userManagerAccess.message#"/>
+                            </cfif>
+                            <cfset VARIABLES.userManagerPreviousStravaId = userManagerStravaRevoke(VARIABLES.userManagerActionUserId,userManagerFormValue("strava_revision"))/>
+                            <cfset VARIABLES.userManagerRevocationAccepted = true/>
+                            <cfquery name="qUserManagerUnlinked">
+                                UPDATE tb_usuarios
+                                SET strava_code = NULL,
+                                    strava_scope = NULL,
+                                    strava_access_token = NULL,
+                                    strava_expires_at = NULL,
+                                    strava_expires_in = NULL,
+                                    strava_refresh_token = NULL,
+                                    strava_token_type = NULL,
+                                    strava_id = NULL,
+                                    strava_bio = NULL,
+                                    strava_city = NULL,
+                                    strava_country = NULL,
+                                    strava_created_at = NULL,
+                                    strava_firstname = NULL,
+                                    strava_follower = NULL,
+                                    strava_friend = NULL,
+                                    strava_badge_type_id = NULL,
+                                    strava_lastname = NULL,
+                                    strava_premium = NULL,
+                                    strava_profile = NULL,
+                                    strava_profile_medium = NULL,
+                                    strava_resource_state = NULL,
+                                    strava_sex = NULL,
+                                    strava_state = NULL,
+                                    strava_summit = NULL,
+                                    strava_updated_at = NULL,
+                                    strava_username = NULL,
+                                    strava_weight = NULL,
+                                    strava_full_athlete_type = NULL,
+                                    strava_full_can_follow = NULL,
+                                    strava_full_blocked = NULL,
+                                    strava_full_date_preference = NULL,
+                                    strava_full_follower_count = NULL,
+                                    strava_full_friend_count = NULL,
+                                    strava_full_ftp = NULL,
+                                    strava_full_is_winback_via_upload = NULL,
+                                    strava_full_is_winback_via_view = NULL,
+                                    strava_full_measurement_preference = NULL,
+                                    strava_full_mutual_friend_count = NULL,
+                                    strava_full_clubs = NULL,
+                                    strava_full_shoes = NULL,
+                                    strava_full_bikes = NULL,
+                                    data_alteracao = now()
+                                WHERE id = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
+                                  AND strava_id = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerPreviousStravaId#"/>
+                                RETURNING id
+                            </cfquery>
+                            <cfif qUserManagerUnlinked.recordCount NEQ 1>
+                                <cfthrow message="Falha ao concluir a desvinculação local."/>
+                            </cfif>
 
-                <cftransaction>
-                    <cfquery name="qUserManagerStravaLock">
-                        SELECT pg_try_advisory_xact_lock(
-                            941100000::bigint + <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
-                        ) AS acquired
-                    </cfquery>
-                    <cfif NOT userManagerBoolean(qUserManagerStravaLock.acquired)>
-                        <cfthrow message="A fila está processando este vínculo. Tente desvincular novamente em instantes."/>
-                    </cfif>
-                    <cfquery name="qUserManagerStravaBefore">
-                        SELECT strava_id,
-                               (
-                                   strava_id IS NOT NULL
-                                   OR nullif(trim(strava_code), '') IS NOT NULL
-                                   OR nullif(trim(strava_access_token), '') IS NOT NULL
-                                   OR nullif(trim(strava_refresh_token), '') IS NOT NULL
-                               ) AS conectado
-                        FROM tb_usuarios
-                        WHERE id = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
-                        FOR UPDATE
-                    </cfquery>
-                    <cfif NOT qUserManagerStravaBefore.recordcount>
-                        <cfthrow message="Usuário não encontrado."/>
-                    </cfif>
-
-                    <cfquery>
-                        UPDATE tb_usuarios
-                        SET strava_code = NULL,
-                            strava_scope = NULL,
-                            strava_access_token = NULL,
-                            strava_expires_at = NULL,
-                            strava_expires_in = NULL,
-                            strava_refresh_token = NULL,
-                            strava_token_type = NULL,
-                            strava_id = NULL,
-                            strava_bio = NULL,
-                            strava_city = NULL,
-                            strava_country = NULL,
-                            strava_created_at = NULL,
-                            strava_firstname = NULL,
-                            strava_follower = NULL,
-                            strava_friend = NULL,
-                            strava_badge_type_id = NULL,
-                            strava_lastname = NULL,
-                            strava_premium = NULL,
-                            strava_profile = NULL,
-                            strava_profile_medium = NULL,
-                            strava_resource_state = NULL,
-                            strava_sex = NULL,
-                            strava_state = NULL,
-                            strava_summit = NULL,
-                            strava_updated_at = NULL,
-                            strava_username = NULL,
-                            strava_weight = NULL,
-                            strava_full_athlete_type = NULL,
-                            strava_full_can_follow = NULL,
-                            strava_full_blocked = NULL,
-                            strava_full_date_preference = NULL,
-                            strava_full_follower_count = NULL,
-                            strava_full_friend_count = NULL,
-                            strava_full_ftp = NULL,
-                            strava_full_is_winback_via_upload = NULL,
-                            strava_full_is_winback_via_view = NULL,
-                            strava_full_measurement_preference = NULL,
-                            strava_full_mutual_friend_count = NULL,
-                            strava_full_clubs = NULL,
-                            strava_full_shoes = NULL,
-                            strava_full_bikes = NULL,
-                            data_alteracao = now()
-                        WHERE id = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
-                    </cfquery>
-
-                    <cfif VARIABLES.userManagerHasStravaBatch>
-                        <cfquery>
-                            DELETE FROM public.tb_strava_batch_attempts
-                            WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
-                        </cfquery>
-                    </cfif>
-                    <cfset VARIABLES.userManagerPreviousStravaId = isNull(qUserManagerStravaBefore.strava_id) ? 0 : val(qUserManagerStravaBefore.strava_id)/>
-                    <cfset userManagerAudit(
-                        "integracao_strava_desvinculada",
-                        VARIABLES.userManagerActionUserId,
-                        0,
-                        {
-                            conectado = userManagerBoolean(qUserManagerStravaBefore.conectado),
-                            strava_id = VARIABLES.userManagerPreviousStravaId
-                        },
-                        { conectado = false }
-                    )/>
-                </cftransaction>
-                <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=sucesso&mensagem=#urlEncodedFormat('Strava desvinculado. O atleta já pode conectar novamente pelo Road Runners.')#"/>
+                            <cfif VARIABLES.userManagerHasStravaBatch>
+                                <cfquery>
+                                    DELETE FROM public.tb_strava_batch_attempts
+                                    WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
+                                </cfquery>
+                            </cfif>
+                            <cfset userManagerAudit(
+                                "integracao_strava_desvinculada", VARIABLES.userManagerActionUserId, 0,
+                                { conectado=true, strava_id=VARIABLES.userManagerPreviousStravaId },
+                                { conectado=false, revogacao_aceita=true }
+                            )/>
+                        </cftransaction>
+                    </cflock>
+                    <cfset VARIABLES.unlinkLevel = "sucesso"/>
+                    <cfset VARIABLES.unlinkMessage = "O Strava aceitou a revogação e a conta foi desvinculada. A atualização das vagas pode demorar."/>
+                    <cfcatch type="UserStrava.Unlink">
+                        <cfset VARIABLES.unlinkMessage = cfcatch.message/>
+                    </cfcatch>
+                    <cfcatch type="any">
+                        <!--- HTTP exceptions may contain credentials. Never forward them to the browser or logs. --->
+                        <cfset VARIABLES.unlinkMessage = VARIABLES.userManagerRevocationAccepted
+                            ? "O Strava aceitou a revogação, mas a limpeza local não foi confirmada. Recarregue a ficha e tente novamente."
+                            : "Não foi possível confirmar a revogação no Strava. Os dados locais foram preservados. Tente novamente."/>
+                        <cflog file="application" type="error" text="Falha ao desvincular Strava do usuário #VARIABLES.userManagerActionUserId#. Revogação aceita pelo provedor = #VARIABLES.userManagerRevocationAccepted#."/>
+                    </cfcatch>
+                </cftry>
+                <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=#VARIABLES.unlinkLevel#&mensagem=#urlEncodedFormat(VARIABLES.unlinkMessage)#"/>
             </cfcase>
 
             <cfcase value="excluir_usuario">
@@ -1450,6 +1460,14 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
                    OR nullif(trim(usr.strava_access_token), '') IS NOT NULL
                    OR nullif(trim(usr.strava_refresh_token), '') IS NOT NULL
                ) AS strava_conectado,
+               concat(usr.id,':',usr.strava_id,':',usr.xmin) AS strava_revision,
+               EXISTS (SELECT 1 FROM tb_usuarios other
+                       WHERE other.strava_id=usr.strava_id AND other.id<>usr.id) AS strava_shared,
+               (coalesce(usr.strava_id,0)>0 AND (
+                   nullif(trim(usr.strava_refresh_token),'') IS NOT NULL OR
+                   (nullif(trim(usr.strava_access_token),'') IS NOT NULL
+                    AND coalesce(usr.strava_expires_at,0)>extract(epoch FROM now()))
+               )) AS strava_revocable,
                #preserveSingleQuotes(VARIABLES.businessStravaStatusSql)# AS strava_status,
                usr.url_usuario, usr.fonte_lead, usr.cidade, usr.estado, usr.data_nascimento, usr.aka,
                usr.assessoria, usr.is_dev, usr.is_partner, usr.genero, usr.cbat, usr.pais, usr.cep,
