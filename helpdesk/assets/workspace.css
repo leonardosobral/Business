@@ -200,7 +200,7 @@
 .hd-detail-meta { gap: .1rem .9rem; margin-top: .2rem; }
 .hd-detail-meta strong { color: var(--hd-text); font-weight: 550; }
 .hd-contact-actions { gap: .38rem; margin-top: .6rem; }
-.hd-contact-actions > .btn, .hd-contact-actions > details > summary {
+.hd-contact-actions > .btn, .hd-contact-actions > form > .btn, .hd-contact-actions > details > summary {
   display: inline-flex;
   align-items: center;
   min-height: 2rem;

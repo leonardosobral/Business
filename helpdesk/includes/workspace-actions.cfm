@@ -18,9 +18,11 @@
       <cfcatch type="any"><cfset hdError="Não foi possível salvar a nota interna. Seu texto foi preservado; tente novamente."/></cfcatch>
     </cftry>
   </cfif>
-  <cfif listFindNoCase("responder_ticket,atualizar_ticket,fechar_ticket",FORM.helpdesk_action)>
+  <cfif listFindNoCase("responder_ticket,atualizar_ticket,fechar_ticket,resolver_ticket",FORM.helpdesk_action)>
     <cfset helpdeskAdminHandled=true/>
     <cfset hdActionClose=FORM.helpdesk_action EQ "fechar_ticket"/>
+    <cfset hdActionResolve=FORM.helpdesk_action EQ "resolver_ticket"/>
+    <cfset hdActionFinalizes=hdActionClose OR hdActionResolve/>
     <cfset hdActionReply=FORM.helpdesk_action EQ "responder_ticket"/>
     <cfset hdMessage=trim(FORM.ticket_mensagem ?: "")/>
     <cfset hdNextStatus=lCase(trim(FORM.ticket_status ?: ""))/>
@@ -36,12 +38,15 @@
       </cfif>
       <cfset hdMessage=hdCloseOption.message ?: ""/>
       <cfset hdNextStatus="fechado"/>
+    <cfelseif hdActionResolve>
+      <cfset hdMessage=helpdeskTriage.resolutionMessage()/>
+      <cfset hdNextStatus="resolvido"/>
     </cfif>
-    <cfif NOT reFind("^[0-9]{1,9}$",FORM.ticket_id ?: "") OR (hdActionClose AND NOT reFind("^[0-9]{1,12}$",hdLastMessage))>
+    <cfif NOT reFind("^[0-9]{1,9}$",FORM.ticket_id ?: "") OR (hdActionFinalizes AND NOT reFind("^[0-9]{1,12}$",hdLastMessage))>
       <cfset hdError="Selecione um chamado válido e recarregue a conversa antes de tentar novamente."/>
     <cfelseif hdActionClose AND structIsEmpty(hdCloseOption)>
       <cfset hdError="Selecione um motivo de encerramento válido."/>
-    <cfelseif NOT hdActionClose AND (NOT reFind("^[0-9]{1,9}$",FORM.ticket_setor_id ?: "") OR NOT listFindNoCase("aberto,cliente_respondeu,em_atendimento,aguardando_cliente,resolvido,fechado",hdNextStatus))>
+    <cfelseif NOT hdActionFinalizes AND (NOT reFind("^[0-9]{1,9}$",FORM.ticket_setor_id ?: "") OR NOT listFindNoCase("aberto,cliente_respondeu,em_atendimento,aguardando_cliente,resolvido,fechado",hdNextStatus))>
       <cfset hdError="Selecione um chamado, um setor e um status válidos."/>
     <cfelseif hdActionReply AND (FORM.message_kind ?: '') EQ 'nota'>
       <cfset hdError="Para manter esta mensagem privada, use Salvar nota interna. Seu texto foi preservado."/>
@@ -55,13 +60,16 @@
           <cfif NOT hdLocked.recordcount>
             <cfthrow type="Helpdesk.Validation" message="Chamado indisponível para este atendimento."/>
           </cfif>
-          <cfif hdActionClose AND hdLocked.status EQ "fechado">
+          <cfif hdActionFinalizes AND hdLocked.status EQ "fechado">
             <cfthrow type="Helpdesk.Validation" message="Este chamado já está fechado."/>
+          </cfif>
+          <cfif hdActionResolve AND hdLocked.status EQ "resolvido">
+            <cfthrow type="Helpdesk.Validation" message="Este chamado já foi marcado como resolvido."/>
           </cfif>
           <cfif compare(hdLocked.revision,FORM.ticket_revision ?: "") NEQ 0 OR NOT len(hdLastMessage) OR hdLocked.last_message_id NEQ val(hdLastMessage)>
             <cfthrow type="Helpdesk.Conflict" message="O chamado recebeu uma atualização enquanto você atendia. Leia a conversa atualizada e revise sua resposta antes de tentar novamente. Seu texto foi preservado."/>
           </cfif>
-          <cfset hdForwarding=NOT hdActionClose AND val(FORM.ticket_setor_id ?: 0) NEQ hdLocked.id_setor/>
+          <cfset hdForwarding=NOT hdActionFinalizes AND val(FORM.ticket_setor_id ?: 0) NEQ hdLocked.id_setor/>
           <cfif hdForwarding>
             <cfset hdDestination=helpdeskTriage.lockDestination(val(FORM.ticket_setor_id))/>
             <cfif NOT hdDestination.recordcount>
@@ -73,11 +81,11 @@
           </cfif>
           <cfquery>
             UPDATE tb_helpdesk_chamados SET status=<cfqueryparam value="#hdNextStatus#" cfsqltype="cf_sql_varchar"/>,
-            <cfif NOT hdActionClose>id_setor=<cfqueryparam value="#FORM.ticket_setor_id#" cfsqltype="cf_sql_integer"/>,</cfif>
+            <cfif NOT hdActionFinalizes>id_setor=<cfqueryparam value="#FORM.ticket_setor_id#" cfsqltype="cf_sql_integer"/>,</cfif>
             updated_at=now()
             WHERE id_chamado=<cfqueryparam value="#FORM.ticket_id#" cfsqltype="cf_sql_integer"/>
           </cfquery>
-          <cfif hdActionReply OR hdActionClose>
+          <cfif hdActionReply OR hdActionFinalizes>
             <cfquery>
               INSERT INTO tb_helpdesk_mensagens (id_chamado,id_usuario,mensagem,interno,created_at)
               VALUES (<cfqueryparam value="#FORM.ticket_id#" cfsqltype="cf_sql_integer"/>,<cfqueryparam value="#qPerfil.id#" cfsqltype="cf_sql_integer"/>,<cfqueryparam value="#hdMessage#" cfsqltype="cf_sql_longvarchar"/>,false,now())
@@ -94,6 +102,8 @@
         <cfset hdSavedAction="status"/>
         <cfif hdActionClose>
           <cfset hdSavedAction=hdCloseOption.value EQ "repetido" ? "fechado_repetido" : "fechado"/>
+        <cfelseif hdActionResolve>
+          <cfset hdSavedAction="resolvido"/>
         <cfelseif hdActionReply>
           <cfset hdSavedAction="resposta"/>
         <cfelseif hdForwarding>

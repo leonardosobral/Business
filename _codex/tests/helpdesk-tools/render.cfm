@@ -12,7 +12,7 @@ qHelpdeskTicketEdit=queryNew('id_chamado,id_usuario,perfil_tag,perfil_tag_prefix
 qHelpdeskMensagens=queryNew('id_mensagem,id_usuario,interno,is_admin,nome_usuario,created_at,mensagem','integer,integer,bit,bit,varchar,timestamp,varchar',[{id_mensagem=1,id_usuario=17,interno=true,is_admin=true,nome_usuario='Atendente sintético',created_at=now(),mensagem='<script>alert(1)</script>'&chr(10)&'Nota interna sintética'}]);
 savecontent variable='page'{include '../helpdesk/includes/workspace.cfm';}
 if(!find('Nota interna · Somente equipe',page) OR !find('&lt;script&gt;',page) OR find('data-helpdesk-ai',page) OR !find('data-text=',page))throw(message='Render da conversa/escape/notas/respostas falhou');
-if (find('hd-close-menu',page)) throw(message='Chamado fechado não deve oferecer encerramento');
+if (find('hd-close-menu',page) OR find('value="resolver_ticket"',page)) throw(message='Chamado fechado não deve oferecer encerramento');
 if (find('hd-user-seals',page)) throw(message='Pessoas sem selo não devem mostrar ícones');
 hdBadges['999']={verified=true,contributor=true};
 hdBadges['17']={verified=true,contributor=false};
@@ -26,6 +26,12 @@ hdFilters.status='aberto';
 hdFilters.setor=1;
 hdFilters.busca='Busca que deve sair';
 savecontent variable='openPage'{include '../helpdesk/includes/workspace.cfm';}
+if (!find('value="resolver_ticket"',openPage) OR !find('> Resolvido</button>',openPage) OR !find('hd-close-menu',openPage))
+  throw(message='A conversa aberta deve oferecer ação Resolvido ao lado do encerramento');
+qHelpdeskTicketEdit.status[1]='resolvido';
+savecontent variable='resolvedPage'{include '../helpdesk/includes/workspace.cfm';}
+if (find('value="resolver_ticket"',resolvedPage)) throw(message='Chamado já resolvido não deve oferecer a mesma ação');
+qHelpdeskTicketEdit.status[1]='aberto';
 if (!find(encodeForHTML(qHelpdeskTicketEdit.nome_usuario[1]) & '</span>' & hdUserSeals(999),openPage)
     OR !find(encodeForHTML(qHelpdeskMensagens.nome_usuario[1]) & '</span>' & hdUserSeals(17),openPage)
     OR !find('Equipe</span>' & hdUserSeals(27),openPage)

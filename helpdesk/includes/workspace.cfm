@@ -1,6 +1,6 @@
 <cfif NOT structKeyExists(VARIABLES,"helpdeskCanManage") OR NOT VARIABLES.helpdeskCanManage><cfheader statuscode="403"/><cfabort/></cfif>
 <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css"/>
-<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261219-84aaaed2"/>
+<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261226-736ee891"/>
 <section class="hd-workspace" aria-label="Central de atendimento">
 <cfoutput>
   <cfset hdSectorsView=val(URL.gestao ?: 0) OR val(URL.setor_novo ?: 0) OR val(URL.setor_id ?: 0)/>
@@ -26,7 +26,7 @@
     <cfif (URL.salvo ?: '') EQ 'nota'><div class="alert alert-success" role="status">Nota interna salva. Visível somente à equipe. Nenhuma notificação foi enviada ao usuário.</div></cfif>
     <cfif (URL.salvo ?: "") EQ "resposta"><div class="alert alert-success" role="status">Resposta registrada no chamado.</div><cfelseif (URL.salvo ?: "") EQ "status"><div class="alert alert-success" role="status">Status e setor atualizados. Nenhuma mensagem foi enviada.</div></cfif>
     <cfif (URL.salvo ?: "") EQ "encaminhado"><div class="alert alert-success" role="status">Chamado encaminhado ao setor selecionado.</div></cfif>
-    <cfif (URL.salvo ?: "") EQ "fechado"><div class="alert alert-success" role="status">Chamado fechado. A mensagem de encerramento foi registrada na conversa.</div><cfelseif (URL.salvo ?: "") EQ "fechado_repetido"><div class="alert alert-success" role="status">Chamado repetido encerrado. A orientação para continuar no chamado original foi registrada na conversa.</div></cfif>
+    <cfif (URL.salvo ?: "") EQ "fechado"><div class="alert alert-success" role="status">Chamado fechado. A mensagem de encerramento foi registrada na conversa.</div><cfelseif (URL.salvo ?: "") EQ "fechado_repetido"><div class="alert alert-success" role="status">Chamado repetido encerrado. A orientação para continuar no chamado original foi registrada na conversa.</div><cfelseif (URL.salvo ?: "") EQ "resolvido"><div class="alert alert-success" role="status">Chamado marcado como resolvido. A mensagem de sistema foi registrada na conversa.</div></cfif>
     <cfset hdQueueNames={pendentes="A responder",meus="Meus setores",triagem="Triagem",sem_atualizacao="Sem atualização há 48 h"}/>
     <cfset hdOwnerFilter=hdFilters.usuario_id ?: 0/>
     <cfset hdQueueName=len(hdFilters.fila) ? hdQueueNames[hdFilters.fila] : "Todos os chamados"/>
@@ -141,6 +141,16 @@
                 <a class="btn btn-sm btn-outline-secondary" href="#encodeForHTMLAttribute(hdPublicProfileUrl)#" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Perfil público</a>
               </cfif>
               <cfif qHelpdeskTicketEdit.status NEQ "fechado">
+                <cfif qHelpdeskTicketEdit.status NEQ "resolvido">
+                  <form method="post" action="#encodeForHTMLAttribute(hdUrl({ticket_id=qHelpdeskTicketEdit.id_chamado}))###hd-conversa">
+                    <input type="hidden" name="helpdesk_action" value="resolver_ticket"/>
+                    <input type="hidden" name="helpdesk_csrf" value="#encodeForHTMLAttribute(SESSION.helpdeskCsrf)#"/>
+                    <input type="hidden" name="ticket_id" value="#qHelpdeskTicketEdit.id_chamado#"/>
+                    <input type="hidden" name="ticket_revision" value="#encodeForHTMLAttribute(qHelpdeskTicketEdit.revision)#"/>
+                    <input type="hidden" name="ticket_last_message" value="#qHelpdeskTicketEdit.last_message_id#"/>
+                    <button class="btn btn-sm btn-outline-secondary" type="submit"><i class="fa-solid fa-check" aria-hidden="true"></i> Resolvido</button>
+                  </form>
+                </cfif>
                 <details class="hd-pop hd-header-menu hd-close-menu">
                   <summary class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Encerrar chamado <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></summary>
                   <div class="hd-float">

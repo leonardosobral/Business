@@ -28,14 +28,16 @@ component output="false" {
       WHERE cham.status IN ('aberto','cliente_respondeu','aguardando_cliente','resolvido')
       AND coalesce(staff.is_admin,false) AND last_reply.id_usuario<>cham.id_usuario
       AND last_reply.created_at < localtimestamp-interval '48 hours'
-      AND last_reply.mensagem<>:message";
+      AND last_reply.mensagem<>:message
+      AND NOT (cham.status='resolvido' AND last_reply.mensagem=:resolvedMessage)";
   }
   public string function candidatesSql(boolean locking=false){
     return eligibleSql() & ' ORDER BY last_reply.created_at,cham.id_chamado LIMIT :limit' & (arguments.locking?' FOR UPDATE OF cham SKIP LOCKED':'');
   }
   public struct function run(numeric limit=50,boolean dryRun=false){
     if(arguments.limit LT 1 OR arguments.limit GT 100 OR arguments.limit NEQ int(arguments.limit))throw(type='HelpdeskAutoClose.InvalidLimit',message='Invalid batch limit');
-    var params={limit={value=arguments.limit,cfsqltype='cf_sql_integer'},message={value=message(),cfsqltype='cf_sql_longvarchar'}};
+    var params={limit={value=arguments.limit,cfsqltype='cf_sql_integer'},message={value=message(),cfsqltype='cf_sql_longvarchar'},
+      resolvedMessage={value=new services.HelpdeskTriage().resolutionMessage(),cfsqltype='cf_sql_longvarchar'}};
     var options={datasource=variables.datasource,timeout=10};var closed=[];var selected=0;var ticket={};
     if(arguments.dryRun){
       var preview=queryExecute(candidatesSql(false),params,options);var ids=[];
@@ -48,7 +50,7 @@ component output="false" {
         // A fresh READ COMMITTED statement after the parent lock sees replies
         // committed between selection's snapshot and acquisition of that lock.
         var guard=queryExecute(eligibleSql() & ' AND cham.id_chamado=:id',
-          {id={value=ticket.id_chamado,cfsqltype='cf_sql_integer'},message=params.message},options);
+          {id={value=ticket.id_chamado,cfsqltype='cf_sql_integer'},message=params.message,resolvedMessage=params.resolvedMessage},options);
         if(!guard.recordCount OR guard.id_mensagem NEQ ticket.id_mensagem)continue;
         queryExecute("INSERT INTO tb_helpdesk_mensagens(id_chamado,id_usuario,mensagem,interno,created_at) VALUES(:id,:author,:message,false,localtimestamp)",
           {id={value=ticket.id_chamado,cfsqltype='cf_sql_integer'},author={value=guard.id_usuario,cfsqltype='cf_sql_integer'},message=params.message},options);

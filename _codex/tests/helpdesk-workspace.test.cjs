@@ -46,8 +46,10 @@ test('ações administrativas exigem POST, CSRF, revisão e transação',()=>{
   assert.match(triage,/function lockTicket\([^}]+staffScope\(\)[^}]+FOR UPDATE OF cham FOR SHARE OF setr/);
   assert.match(source,/compare\(hdLocked.revision,FORM.ticket_revision/);
   assert.match(source,/hdLocked.last_message_id NEQ val\(hdLastMessage\)/);
-  assert.match(source,/<cfif hdActionReply OR hdActionClose>\s*<cfquery>\s*INSERT INTO tb_helpdesk_mensagens/);
+  assert.match(source,/<cfif hdActionReply OR hdActionFinalizes>\s*<cfquery>\s*INSERT INTO tb_helpdesk_mensagens/);
   assert.match(source,/<cfif hdActionReply OR hdActionClose><cftry><cfset helpdeskNotifyTicketOwner/);
+  assert.match(source,/<cfelseif hdActionResolve>\s*<cfset hdMessage=helpdeskTriage\.resolutionMessage\(\)\/>\s*<cfset hdNextStatus="resolvido"\/>/);
+  assert.match(source,/hdForwarding=NOT hdActionFinalizes/);
 });
 test('paginação no servidor e busca parametrizada compartilham o filtro',()=>{const source=fs.readFileSync('helpdesk/includes/HelpdeskWorkspace.cfc','utf8');assert.match(source,/LIMIT :limite OFFSET :deslocamento/);assert.match(source,/ESCAPE '!'/);assert.match(source,/p.params.busca=/);assert.match(source,/result.total=queryExecute\("SELECT count\(\*\) AS total" & base & p.sql/);assert.match(source,/result.page=min\(arguments.filters.pagina,result.pages\)/);});
 test('selos ignoram os itens vazios da lista de mensagens e vinculam IDs inteiros únicos',()=>{

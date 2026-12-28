@@ -11,6 +11,10 @@ component output="false" {
         return "1,3";
     }
 
+    public string function resolutionMessage() {
+        return "[Mensagem do sistema] Este chamado foi encerrado por ser considerado resolvido. Se ainda precisar de ajuda, responda a este chamado para continuar o atendimento.";
+    }
+
     // Usar somente em consultas internas com o setor atual no alias setr.
     public string function staffScope() {
         return "(setr.id_setor NOT IN (" & sectorIds() & ") OR setr.id_usuario_responsavel = :helpdesk_actor)";
