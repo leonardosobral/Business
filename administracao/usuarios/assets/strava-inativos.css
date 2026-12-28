@@ -1,0 +1,125 @@
+.si-panel {
+  accent-color: var(--business-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.si-panel [hidden], #strava-inativos [hidden] { display: none !important; }
+.si-panel :focus-visible { outline: 2px solid var(--business-accent); outline-offset: 2px; }
+.si-panel .btn, #strava-inativos .btn { white-space: normal; }
+#si-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+}
+
+#si-fields label {
+  min-width: 0;
+  margin: 0;
+  color: var(--business-ui-muted-strong);
+  font-size: .85rem;
+}
+
+#si-fields :is(select, input) {
+  margin-top: .2rem;
+  font-size: .9rem;
+  background-color: var(--business-field);
+  min-height: 2.45rem;
+}
+
+#si-fields button { min-height: 2.45rem; }
+#strava-inativos .si-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+#strava-inativos .si-toolbar > :first-child { flex: 1 1 16rem; min-width: 0; }
+#strava-inativos .si-toolbar > button { max-width: 100%; }
+#strava-inativos .si-global {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  margin: .75rem 0;
+}
+
+#si-all-hint { flex: 1 1 20rem; }
+#si-applied, #si-exceptions { overflow-wrap: anywhere; }
+#si-exceptions { max-height: 30vh; overflow: auto; }
+#strava-inativos .si-check {
+  display: inline-flex;
+  gap: .65rem;
+  align-items: center;
+  min-height: 2rem;
+  margin: 0;
+  cursor: pointer;
+}
+
+#strava-inativos input[type="checkbox"] { width: 1.1rem; height: 1.1rem; flex: none; }
+#si-selected, #si-clear, #strava-inativos .si-athlete { color: var(--business-accent); }
+#strava-inativos .si-athlete:hover { text-decoration: underline; }
+#strava-inativos .si-scroll {
+  max-height: 60vh;
+  overflow: auto;
+  scroll-padding-top: 3rem;
+}
+
+#strava-inativos thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--business-panel);
+}
+
+#strava-inativos td:first-child { width: 1%; white-space: nowrap; }
+#strava-inativos tr:has(.si-pick:checked) { background: rgba(244,177,32,.08); }
+#strava-inativos .si-result { width: 14%; color: var(--business-muted); }
+#strava-inativos tr[data-eligible="1"]:not([data-status]) .si-result { color: var(--business-accent); }
+#strava-inativos tr[data-eligible="0"] .si-check { cursor: not-allowed; }
+#strava-inativos tr[data-status="ok"] .si-result { color: #51cf86; }
+#strava-inativos tr[data-status="skipped"] .si-result { color: var(--business-accent); }
+#strava-inativos tr:is([data-status="error"], [data-status="uncertain"]) .si-result { color: #ff8787; }
+
+#si-dialog {
+  width: min(42rem, 94vw);
+  max-height: 90vh;
+  margin: auto;
+  border: 1px solid var(--business-ui-border-strong);
+  border-radius: .75rem;
+  padding: 1.25rem;
+  background: var(--business-panel);
+  color: inherit;
+}
+
+#si-dialog::backdrop { background: rgba(0,0,0,.72); }
+#si-risk { padding: .6rem .8rem; }
+#si-list li { content-visibility: auto; contain-intrinsic-size: auto 1.5rem; }
+#si-list {
+  max-height: 25vh;
+  padding: .6rem .8rem .6rem 2.5rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--business-field);
+  border-radius: .5rem;
+}
+
+@media (min-width: 768px) {
+  #strava-inativos table { min-width: 48rem; }
+  #strava-inativos td:nth-child(2) { width: 25%; }
+  #strava-inativos td:nth-child(4) { white-space: nowrap; }
+}
+
+@media (max-width: 767.98px) {
+  #strava-inativos .si-toolbar > *, #strava-inativos .si-global button { width: 100%; }
+  #strava-inativos .si-scroll { scroll-padding-top: .5rem; }
+  #strava-inativos tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #strava-inativos td:first-child,
+  #strava-inativos td:nth-child(2),
+  #strava-inativos .si-result { grid-column: 1 / -1; width: 100%; }
+}

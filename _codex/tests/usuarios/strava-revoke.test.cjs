@@ -9,7 +9,7 @@ const read = file => readFileSync(join(__dirname, '../../..', file), 'utf8');
 const backend = read('administracao/usuarios/includes/backend.cfm');
 const helper = read('administracao/usuarios/includes/strava_revoke.cfm');
 const ddl = read('_codex/sql/ddl.sql');
-const action = backend.match(/<cfcase value="desvincular_strava">([\s\S]*?)<\/cfcase>/i)[1];
+const action = backend.match(/<cfcase value="desvincular_strava,desvincular_strava_lote">([\s\S]*?)<\/cfcase>/i)[1];
 const revoke = helper.slice(helper.indexOf('function userManagerStravaRevoke('));
 
 function ordered(source, ...steps) {

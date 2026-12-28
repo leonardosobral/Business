@@ -251,12 +251,16 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
 <cfinclude template="../../../includes/backend/business_strava_status_sql.cfm"/>
 
 <cfset VARIABLES.userManagerStravaAllowed = false/>
+<cfset VARIABLES.userManagerStravaBatchAllowed = false/>
+<cfset VARIABLES.userManagerListMode = VARIABLES.userManagerUserId EQ 0 AND NOT VARIABLES.userManagerIsNew AND NOT VARIABLES.userManagerMergeMode/>
+<cfset VARIABLES.userManagerInactiveTab = VARIABLES.userManagerListMode AND URL.aba EQ "strava_inativos"/>
 <cfset qUserManagerStravaChallenges = queryNew("tag,titulo")/>
-<cfif VARIABLES.userManagerUserId GT 0 AND VARIABLES.userManagerTab EQ "conta"
+<cfif (VARIABLES.userManagerUserId EQ 0 OR (VARIABLES.userManagerUserId GT 0 AND VARIABLES.userManagerTab EQ "conta"))
     AND NOT VARIABLES.userManagerIsNew AND NOT VARIABLES.userManagerMergeMode
     AND VARIABLES.userManagerActorCanManageAll AND VARIABLES.userManagerSchemaReady>
     <cfinclude template="../../../includes/backend/business_internal_privileges.cfm"/>
-    <cfset VARIABLES.userManagerStravaAllowed = VARIABLES.businessInternalPrivilegesAllowed/>
+    <cfset VARIABLES.userManagerStravaBatchAllowed = VARIABLES.userManagerListMode AND VARIABLES.businessInternalPrivilegesAllowed AND VARIABLES.userManagerHasStravaBatch/>
+    <cfset VARIABLES.userManagerStravaAllowed = NOT VARIABLES.userManagerListMode AND VARIABLES.businessInternalPrivilegesAllowed/>
     <cfif VARIABLES.userManagerStravaAllowed>
         <cfinclude template="strava_sync.cfm"/>
     </cfif>
@@ -266,6 +270,57 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
     <cfset SESSION.businessUserManagerCsrf = hash(createUUID() & now() & VARIABLES.userManagerActorId, "SHA-256")/>
 </cfif>
 <cfset VARIABLES.userManagerCsrf = SESSION.businessUserManagerCsrf/>
+
+<cfset VARIABLES.userManagerBatchRequest = userManagerFormValue("user_manager_action") EQ "desvincular_strava_lote"/>
+<cfset VARIABLES.userManagerBatchPreview = userManagerFormValue("user_manager_action") EQ "preparar_strava_lote"/>
+<cfif VARIABLES.userManagerInactiveTab OR VARIABLES.userManagerBatchRequest OR VARIABLES.userManagerBatchPreview>
+    <cfsetting showdebugoutput="false"/>
+    <cfheader name="Cache-Control" value="private, no-store"/>
+    <cfif NOT VARIABLES.userManagerInactiveTab OR NOT VARIABLES.userManagerStravaBatchAllowed
+        OR (CGI.request_method NEQ "GET" AND NOT VARIABLES.userManagerBatchRequest AND NOT VARIABLES.userManagerBatchPreview)>
+        <cfheader statuscode="403"/><cfabort/>
+    </cfif>
+    <cfinclude template="strava_inativos.cfm"/>
+    <cflock scope="session" type="exclusive" timeout="5">
+        <cfif NOT structKeyExists(SESSION,"stravaBatchSigningSeed")>
+            <cfset SESSION.stravaBatchSigningSeed = generateSecretKey("AES",256)/>
+        </cfif>
+        <cfset VARIABLES.siSigningKey = hmac("strava-batch:" & VARIABLES.userManagerActorId,SESSION.stravaBatchSigningSeed,"HmacSHA256")/>
+    </cflock>
+    <cfif VARIABLES.userManagerBatchRequest OR VARIABLES.userManagerBatchPreview>
+        <cfif CGI.request_method NEQ "POST"
+            OR compare(userManagerFormValue("user_manager_csrf"),VARIABLES.userManagerCsrf) NEQ 0
+            OR NOT reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$",userManagerFormValue("batch_id"))>
+            <cfheader statuscode="403"/><cfabort/>
+        </cfif>
+        <cftry>
+            <cfset VARIABLES.siBatchContext = userManagerFormValue("strava_context")/>
+            <cfset VARIABLES.siView = userManagerStravaReadView(VARIABLES.siBatchContext)/>
+            <cfset VARIABLES.siPreviewKey = hmac("preview:" & userManagerFormValue("batch_id") & ":" & VARIABLES.siBatchContext,VARIABLES.siSigningKey,"HmacSHA256")/>
+            <cfcatch type="any">
+                <cfheader statuscode="403"/><cfabort/>
+            </cfcatch>
+        </cftry>
+        <cfif VARIABLES.userManagerBatchPreview>
+            <cfsetting requesttimeout="55"/>
+            <cftry>
+                <cfset VARIABLES.siPreview = userManagerStravaPreview(VARIABLES.siView,userManagerFormValue("strava_scope"),userManagerFormValue("strava_selection"))/>
+                <cfcatch type="any">
+                    <cfset VARIABLES.siPreview = {"status"="error","message"="Não foi possível verificar a seleção. Atualize a lista e tente novamente."}/>
+                    <cflog file="application" type="warning" text="Falha ao preparar lote do Strava (#cfcatch.type#)."/>
+                </cfcatch>
+            </cftry>
+            <cfcontent type="application/json; charset=utf-8" reset="true"/>
+            <cfoutput>#serializeJSON(VARIABLES.siPreview)#</cfoutput><cfabort/>
+        </cfif>
+        <cfif NOT reFind("^[1-9][0-9]{0,9}$",userManagerFormValue("user_id"))
+            OR NOT isValid("integer",userManagerFormValue("user_id"))
+            OR compare(listFirst(userManagerFormValue("strava_revision"),":"),userManagerFormValue("user_id")) NEQ 0
+            OR compare(userManagerFormValue("strava_ticket"),userManagerStravaTicket(userManagerFormValue("strava_revision"))) NEQ 0>
+            <cfheader statuscode="403"/><cfabort/>
+        </cfif>
+    </cfif>
+</cfif>
 
 <cfset VARIABLES.userManagerContributors = {}/>
 <cfset VARIABLES.userManagerVerifiedProfiles = {}/>
@@ -730,10 +785,11 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
                 <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=#VARIABLES.syncResult.level#&mensagem=#urlEncodedFormat(VARIABLES.syncResult.message)#"/>
             </cfcase>
 
-            <cfcase value="desvincular_strava">
-                <cfif CGI.request_method NEQ "POST" OR NOT VARIABLES.userManagerStravaAllowed
+            <cfcase value="desvincular_strava,desvincular_strava_lote">
+                <cfif CGI.request_method NEQ "POST"
+                    OR (NOT VARIABLES.userManagerBatchRequest AND NOT VARIABLES.userManagerStravaAllowed)
                     OR compare(VARIABLES.userManagerPostedToken,VARIABLES.userManagerCsrf) NEQ 0
-                    OR compare(userManagerFormValue("user_id"),VARIABLES.userManagerUserId & "") NEQ 0
+                    OR (NOT VARIABLES.userManagerBatchRequest AND compare(userManagerFormValue("user_id"),VARIABLES.userManagerUserId & "") NEQ 0)
                     OR compare(userManagerFormValue("strava_confirmed"),"1") NEQ 0
                     OR NOT len(userManagerFormValue("strava_revision"))>
                     <cfheader statuscode="403"/><cfabort/>
@@ -741,6 +797,7 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
                 <cfsetting showdebugoutput="false" requesttimeout="30"/>
                 <cfset VARIABLES.userManagerRevocationAccepted = false/>
                 <cfset VARIABLES.unlinkLevel = "erro"/>
+                <cfset VARIABLES.unlinkStatus = "error"/>
                 <cftry>
                     <cfinclude template="strava_revoke.cfm"/>
                     <cflock name="rr-strava-oauth-#VARIABLES.userManagerActionUserId#" timeout="3" type="exclusive" throwontimeout="true">
@@ -755,7 +812,17 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
                             </cfif>
                             <cfset VARIABLES.userManagerAccess = userManagerMutationAccess(targetUserId=VARIABLES.userManagerActionUserId, lockTarget=true)/>
                             <cfif NOT VARIABLES.userManagerAccess.allowed>
+                                <cfif VARIABLES.userManagerBatchRequest>
+                                    <cfthrow type="UserStrava.Skip" message="Conta indisponível para desvinculação."/>
+                                </cfif>
                                 <cfthrow type="UserStrava.Unlink" message="#VARIABLES.userManagerAccess.message#"/>
+                            </cfif>
+                            <cfif VARIABLES.userManagerBatchRequest>
+                                <cfset qEligibleStrava = userManagerStravaInactive(VARIABLES.userManagerActionUserId,VARIABLES.siView.filters)/>
+                                <cfif qEligibleStrava.recordCount NEQ 1 OR qEligibleStrava.id NEQ VARIABLES.userManagerActionUserId
+                                    OR compare(qEligibleStrava.strava_revision,userManagerFormValue("strava_revision")) NEQ 0>
+                                    <cfthrow type="UserStrava.Skip" message="A conta mudou ou deixou de atender aos critérios. Vínculo preservado."/>
+                                </cfif>
                             </cfif>
                             <cfset VARIABLES.userManagerPreviousStravaId = userManagerStravaRevoke(VARIABLES.userManagerActionUserId,userManagerFormValue("strava_revision"))/>
                             <cfset VARIABLES.userManagerRevocationAccepted = true/>
@@ -817,26 +884,45 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
                                     WHERE id_usuario = <cfqueryparam cfsqltype="cf_sql_integer" value="#VARIABLES.userManagerActionUserId#"/>
                                 </cfquery>
                             </cfif>
+                            <cfset VARIABLES.unlinkAudit = { conectado=false, revogacao_aceita=true }/>
+                            <cfif VARIABLES.userManagerBatchRequest>
+                                <cfset VARIABLES.unlinkAudit.lote_id = userManagerFormValue("batch_id")/>
+                                <cfset VARIABLES.unlinkAudit.filtros = duplicate(VARIABLES.siView.filters)/>
+                                <cfset VARIABLES.unlinkAudit.busca_aplicada = len(VARIABLES.unlinkAudit.filtros.busca) GT 0/>
+                                <cfset structDelete(VARIABLES.unlinkAudit.filtros,"busca")/>
+                                <cfset VARIABLES.unlinkAudit.corte_seis_meses = qEligibleStrava.cutoff[1]/>
+                            </cfif>
                             <cfset userManagerAudit(
                                 "integracao_strava_desvinculada", VARIABLES.userManagerActionUserId, 0,
                                 { conectado=true, strava_id=VARIABLES.userManagerPreviousStravaId },
-                                { conectado=false, revogacao_aceita=true }
+                                VARIABLES.unlinkAudit
                             )/>
                         </cftransaction>
                     </cflock>
                     <cfset VARIABLES.unlinkLevel = "sucesso"/>
+                    <cfset VARIABLES.unlinkStatus = "ok"/>
                     <cfset VARIABLES.unlinkMessage = "O Strava aceitou a revogação e a conta foi desvinculada. A atualização das vagas pode demorar."/>
+                    <cfcatch type="UserStrava.Skip">
+                        <cfset VARIABLES.unlinkStatus = "skipped"/>
+                        <cfset VARIABLES.unlinkMessage = cfcatch.message/>
+                    </cfcatch>
                     <cfcatch type="UserStrava.Unlink">
                         <cfset VARIABLES.unlinkMessage = cfcatch.message/>
                     </cfcatch>
                     <cfcatch type="any">
                         <!--- HTTP exceptions may contain credentials. Never forward them to the browser or logs. --->
+                        <cfset VARIABLES.unlinkStatus = "uncertain"/>
                         <cfset VARIABLES.unlinkMessage = VARIABLES.userManagerRevocationAccepted
                             ? "O Strava aceitou a revogação, mas a limpeza local não foi confirmada. Recarregue a ficha e tente novamente."
                             : "Não foi possível confirmar a revogação no Strava. Os dados locais foram preservados. Tente novamente."/>
                         <cflog file="application" type="error" text="Falha ao desvincular Strava do usuário #VARIABLES.userManagerActionUserId#. Revogação aceita pelo provedor = #VARIABLES.userManagerRevocationAccepted#."/>
                     </cfcatch>
                 </cftry>
+                <cfif VARIABLES.userManagerBatchRequest>
+                    <cfcontent type="application/json; charset=utf-8" reset="true"/>
+                    <cfset VARIABLES.unlinkReply = {"status"=VARIABLES.unlinkStatus,"message"=VARIABLES.unlinkMessage}/>
+                    <cfoutput>#serializeJSON(VARIABLES.unlinkReply)#</cfoutput><cfabort/>
+                </cfif>
                 <cflocation addtoken="false" url="./?user_id=#VARIABLES.userManagerActionUserId#&aba=conta&feedback=#VARIABLES.unlinkLevel#&mensagem=#urlEncodedFormat(VARIABLES.unlinkMessage)#"/>
             </cfcase>
 
@@ -1644,6 +1730,42 @@ struct function userManagerSendDeletionMail(required numeric attemptId, required
             </cfquery>
         </cfif>
     </cfif>
+<cfelseif VARIABLES.userManagerInactiveTab>
+    <cfsetting requesttimeout="50"/>
+    <cfset VARIABLES.stravaListError = false/>
+    <cfset VARIABLES.stravaCutoff = ""/>
+    <cfset VARIABLES.siPage = 1/>
+    <cfset VARIABLES.siPages = 1/>
+    <cfset VARIABLES.siTotal = 0/>
+    <cfset VARIABLES.siEligibleTotal = 0/>
+    <cfset VARIABLES.siBatchContext = ""/>
+    <cfset VARIABLES.siFilters = userManagerStravaFilters({})/>
+    <cftry>
+        <cfset VARIABLES.siFilters = userManagerStravaFilters(URL)/>
+        <cfset VARIABLES.siRequestedPage = structKeyExists(URL,"si_pagina") AND reFind("^[1-9][0-9]{0,5}$",URL.si_pagina) ? val(URL.si_pagina) : 1/>
+        <cfset qStravaInativos = userManagerStravaInactive(filters=VARIABLES.siFilters,requestedPage=VARIABLES.siRequestedPage)/>
+        <cfif qStravaInativos.recordCount>
+            <cfset VARIABLES.stravaCutoff = qStravaInativos.cutoff[1]/>
+            <cfset VARIABLES.siTotal = qStravaInativos.total_rows[1]/>
+            <cfset VARIABLES.siEligibleTotal = qStravaInativos.eligible_total[1]/>
+            <cfset VARIABLES.siPage = qStravaInativos.page_no[1]/>
+            <cfset VARIABLES.siPages = qStravaInativos.pages[1]/>
+            <cfset VARIABLES.siBatchContext = userManagerStravaView(VARIABLES.siFilters,VARIABLES.siPage)/>
+        </cfif>
+        <cfcatch type="any">
+            <cfset VARIABLES.stravaListError = true/>
+            <cfset qStravaInativos = queryNew("id")/>
+            <cflog file="application" type="error" text="Falha na consulta de inativos do Strava (#cfcatch.type#)."/>
+        </cfcatch>
+    </cftry>
+    <cfset VARIABLES.siPageHref = "./?aba=strava_inativos&pagina=" & VARIABLES.userManagerPage
+        & "&busca=" & urlEncodedFormat(VARIABLES.userManagerSearch) & "&status=" & VARIABLES.userManagerStatus
+        & "&papel=" & VARIABLES.userManagerRole & "&aquisicao_dias=" & (structKeyExists(URL,"aquisicao_dias") ? val(URL.aquisicao_dias) : 30)/>
+    <cfloop list="desafios,go,atividade,cadastro,vinculo,busca" index="VARIABLES.siKey">
+        <cfset VARIABLES.siPageHref &= "&si_" & VARIABLES.siKey & "=" & urlEncodedFormat(VARIABLES.siFilters[VARIABLES.siKey])/>
+    </cfloop>
+    <cfset VARIABLES.siPageHref &= "&si_pagina="/>
+    <cfset VARIABLES.siCurrentHref = VARIABLES.siPageHref & VARIABLES.siPage/>
 <cfelseif !VARIABLES.userManagerIsNew>
     <cfquery name="qUserManagerStats">
         SELECT count(*) AS total,

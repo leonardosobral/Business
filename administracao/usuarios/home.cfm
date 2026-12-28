@@ -837,6 +837,26 @@ function userManagerDateInput(any value = "") {
           <div class="d-flex gap-2 align-self-lg-start"><a class="btn btn-outline-warning" href="./?merge=1"><i class="fa-solid fa-code-merge me-2"></i>Mesclar duplicados</a><a class="btn btn-warning" href="./?novo=1"><i class="fa-solid fa-user-plus me-2"></i>Novo usuário</a></div>
         </div>
 
+        <cfif VARIABLES.userManagerStravaBatchAllowed>
+          <cfset VARIABLES.userManagerListHref = "./?pagina=" & VARIABLES.userManagerPage & "&busca=" & urlEncodedFormat(VARIABLES.userManagerSearch)
+              & "&status=" & VARIABLES.userManagerStatus & "&papel=" & VARIABLES.userManagerRole
+              & "&aquisicao_dias=" & (structKeyExists(URL,"aquisicao_dias") ? val(URL.aquisicao_dias) : 30)/>
+          <nav class="user-manager-tabs mb-3" aria-label="Administração de usuários">
+            <cfoutput>
+              <a class="btn btn-sm #VARIABLES.userManagerInactiveTab ? 'btn-outline-secondary' : 'btn-warning'#"
+                 href="#encodeForHTMLAttribute(VARIABLES.userManagerListHref)#" <cfif NOT VARIABLES.userManagerInactiveTab>aria-current="page"</cfif>>
+                <i class="fa-solid fa-users me-2" aria-hidden="true"></i>Usuários
+              </a>
+              <a class="btn btn-sm #VARIABLES.userManagerInactiveTab ? 'btn-warning' : 'btn-outline-secondary'#"
+                 href="#encodeForHTMLAttribute(VARIABLES.userManagerListHref & '&aba=strava_inativos')#" <cfif VARIABLES.userManagerInactiveTab>aria-current="page"</cfif>>
+                <i class="fa-brands fa-strava me-2" aria-hidden="true"></i>Strava inativos
+              </a>
+            </cfoutput>
+          </nav>
+        </cfif>
+        <cfif VARIABLES.userManagerInactiveTab>
+          <cfinclude template="includes/strava_inativos_view.cfm"/>
+        <cfelse>
         <div class="row g-3 mb-4">
           <div class="col-6 col-lg"><div class="user-manager-metric"><div class="d-flex justify-content-between"><span class="small text-muted">Total</span><span class="user-manager-metric-icon"><i class="fa-solid fa-users"></i></span></div><div class="h3 mt-2 mb-0"><cfoutput>#LSNumberFormat(qUserManagerStats.total)#</cfoutput></div></div></div>
           <div class="col-6 col-lg"><div class="user-manager-metric"><div class="d-flex justify-content-between"><span class="small text-muted">Ativos</span><span class="user-manager-metric-icon"><i class="fa-solid fa-user-check"></i></span></div><div class="h3 mt-2 mb-0"><cfoutput>#LSNumberFormat(qUserManagerStats.ativos)#</cfoutput></div></div></div>
@@ -929,6 +949,7 @@ function userManagerDateInput(any value = "") {
             </ul></nav>
           </cfif>
         </div>
+        </cfif>
       </cfif>
       </cfif>
     </div>
