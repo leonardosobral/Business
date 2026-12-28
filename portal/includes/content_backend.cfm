@@ -301,8 +301,8 @@ function contentReimportProcess(required numeric contentId) {
         <cfset VARIABLES.weeklyApproved = new portal.services.weekly_approval().approve(FORM.weekly_approval,qPerfil.id)/>
     </cfif>
     <cfset VARIABLES.contentWeeklyNotice = VARIABLES.weeklyApproved
-        ? ((VARIABLES.weeklyRetro OR VARIABLES.weeklyLate) ? "Edição aprovada e publicada com a data da sexta-feira da edição às 20h de Brasília."
-           : "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília desta sexta-feira.")
+        ? ((VARIABLES.weeklyRetro OR VARIABLES.weeklyLate) ? "Edição aprovada e publicada com a data original do fechamento às 20h de Brasília."
+           : "Fechamento aprovado. A matéria permanece oculta até as 20h de Brasília do dia do fechamento.")
         : "Não foi possível aprovar. Confira a versão e o status na lista atualizada. Após as 20h, use Aprovar e publicar agora."/>
     <cflocation addtoken="false" url="#VARIABLES.contentReturnUrl#&summary_result=#VARIABLES.weeklyApproved ? 'success' : 'warning'#&summary_notice=#urlEncodedFormat(VARIABLES.contentWeeklyNotice)#"/>
 </cfif>

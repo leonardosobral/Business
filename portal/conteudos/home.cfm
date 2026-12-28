@@ -421,7 +421,7 @@
                                   name="weekly_retro_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar e publicar com data de #encodeForHTML(qContents.weekly_due)#</button>
                                 <cfelse>
                                 <button class="btn btn-sm btn-success" type="submit" formnovalidate data-weekly-approve
-                                  name="weekly_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar para sexta-feira às 20h</button>
+                                  name="weekly_approval" value="#qContents.id#:#qContents.weekly_revision#">Aprovar para #encodeForHTML(qContents.weekly_due)#</button>
                                 <button class="btn btn-sm btn-outline-secondary" type="submit" formnovalidate data-weekly-cover
                                   name="weekly_cover" value="#qContents.id#:#qContents.weekly_revision#">Gerar outra capa</button>
                                 </cfif>
@@ -594,7 +594,7 @@
           return;
         }
         if (event.submitter && event.submitter.matches('[data-weekly-approve]')) {
-          if (!window.confirm('Aprovar esta versão para publicação nesta sexta-feira às 20h de Brasília?')) event.preventDefault();
+          if (!window.confirm(event.submitter.textContent.trim() + ' (horário de Brasília)?')) event.preventDefault();
           return;
         }
         const summaryButton = event.submitter && event.submitter.matches('[data-summary-action]')

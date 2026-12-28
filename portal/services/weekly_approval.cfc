@@ -1,13 +1,22 @@
 component output="false" {
-    // The first 19:50 issue starts at the last 18:00 cutoff, including the transition interval.
+    // Keep the same exact windows as the News clock, including the two year-end exceptions.
     public string function scheduledSql() {
-        return "(r.edition=to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY') AND
+        return "(r.edition=CASE WHEN r.period_end>=timestamptz '2027-01-08 00:00-03' THEN
+          CAST(54 + (CAST(timezone('America/Sao_Paulo',r.period_end) AS date) - date '2027-01-08') / 7 AS text)
+            || to_char(timezone('America/Sao_Paulo',r.period_end),'/YYYY')
+          ELSE to_char(timezone('America/Sao_Paulo',r.period_end),'IW/IYYY') END AND
           ((r.source_ids->>'schedule'='friday_v1'
+            AND r.period_end<timestamptz '2026-12-25 18:00-03'
             AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 18:00:00.000000'
             AND r.period_start=r.period_end-interval '7 days')
-          OR (r.source_ids->>'schedule'='friday_v2' AND r.period_end>=timestamptz '2026-12-25 19:50-03'
-            AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 19:50:00.000000'
-            AND r.period_start=CASE WHEN r.period_end=timestamptz '2026-12-25 19:50-03' THEN timestamptz '2026-12-18 18:00-03' ELSE r.period_end-interval '7 days' END)))";
+          OR (r.source_ids->>'schedule'='friday_v2'
+            AND CASE r.period_end
+              WHEN timestamptz '2026-12-25 19:50-03' THEN r.period_start=timestamptz '2026-12-18 18:00-03'
+              WHEN timestamptz '2026-12-31 19:50-03' THEN r.period_start=timestamptz '2026-12-25 19:50-03'
+              WHEN timestamptz '2027-01-08 19:50-03' THEN r.period_start=timestamptz '2026-12-31 19:50-03'
+              ELSE r.period_end>timestamptz '2027-01-08 19:50-03'
+                AND to_char(timezone('America/Sao_Paulo',r.period_end),'ID HH24:MI:SS.US')='5 19:50:00.000000'
+                AND r.period_start=r.period_end-interval '7 days' END)))";
     }
 
     public string function dueSql() {
@@ -19,7 +28,7 @@ component output="false" {
         return "(r.period_end+CASE WHEN r.source_ids->>'schedule'='friday_v2' THEN interval '0' ELSE interval '5 minutes' END)";
     }
 
-    // Dates are derived from the stored Friday, never from the browser.
+    // Dates are derived from the stored cutoff, never from the browser.
     public boolean function approveRetro(required string selection, required numeric reviewer) {
         return publishReviewed(selection,reviewer,false);
     }
