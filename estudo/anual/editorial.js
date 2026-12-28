@@ -90,13 +90,23 @@
     return {n:byDistance.count,distance:byDistance.denominator,generation:byAge.denominator};
   }
 
+  // O leitor comum também escreve notas de fonte fora das tabelas.
+  // Preservar a data da coleta, o escopo e as ressalvas em cada ocorrência.
+  const code=/Notebook · célula \d+ rev\d+ · congelamento \d+ · (?=coleta )| · notebook, execução \d+|, célula \d+(?: rev\d+)?(?: · congelamento \d+)?(?:, execução \d+)?/i;
+  function notaLeitura(text) {
+    return text.replace(code,'')
+      .replace(/Consulta \d+ do notebook, execução congelada \d+\. /i,'')
+      .replace('Os números ficam congelados no notebook até a próxima atualização.','O link fixo preserva os números desta edição.')
+      .replace('Rascunho anual até ','Dados até ');
+  }
   if(typeof module==='object'&&module.exports) {
-    module.exports={order,matches,seasonModel,calendarFacts,intersection,prices,team,groups};
+    module.exports={order,matches,seasonModel,calendarFacts,intersection,prices,team,groups,notaLeitura};
     return;
   }
 
   const $=id=>document.getElementById(id);
   const esc=window.EstudoData.escape;
+  const revisao=window.LeituraAnual?.revisao===true;
   const main=$('content');
   const link=(id,label,current)=>`<a href="#${esc(id)}"${current===id?' aria-current="location"':''}>${esc(label)}</a>`;
   function insert(page,html,after) {
@@ -235,15 +245,20 @@
     insert(page,`<div class="ed17-context"><b class="ed17-kicker">42 km · Bases em revisão</b>
       <p>Aqui, as faixas de tempo cobrem o recorte nacional de 42 km e incluem a marca de 4h na soma até esse limite. O especial calcula o sub-4h entre as dez provas selecionadas, com tempo estritamente inferior a 4h. Confira os critérios de percurso e revezamento antes de comparar os números.</p>
       <nav class="ed17-jump" aria-label="Outras leituras de maratonas">${link('maratonas','Panorama dos 42 km')}
-        <a href="${path}#maratonas-2">Tempos no especial ↗</a><a href="${path}#maratonas-3">Sub-4h no especial ↗</a></nav>
-      <small>${legacy?'O especial abre o arquivo da edição 733.':'Os links do especial acompanham a edição mais recente, mesmo quando o anual está fixado.'}</small></div>`);
+        ${revisao?`<a href="${path}#maratonas-2">Tempos no especial ↗</a><a href="${path}#maratonas-3">Sub-4h no especial ↗</a>`:''}</nav>
+      ${revisao?`<small>${legacy?'O especial abre o arquivo da edição 733.':'Os links do especial acompanham a edição mais recente, mesmo quando o anual está fixado.'}</small>`:''}</div>`);
   }
 
   // Preservar a ressalva e a data da coleta em cada linha. Isolar apenas os
   // identificadores do notebook, sem mexer nas linhas de origem dos CSVs.
   function sources(root) {
-    const code=/Notebook · célula \d+ rev\d+ · congelamento \d+ · (?=coleta )| · notebook, execução \d+|, célula \d+(?: rev\d+)?(?: · congelamento \d+)?(?:, execução \d+)?/i;
-    for(const details of root.querySelectorAll('details.data-details')) {
+    if (!revisao) {
+      for (const node of root.querySelectorAll('#fontes p, .paired-method p, .data-details .detail-note, .data-details td:last-child, .data-details td:last-child small')) {
+        for (const text of node.childNodes) {
+          if (text.nodeType===3) text.data=notaLeitura(text.data);
+        }
+      }
+    } else for(const details of root.querySelectorAll('details.data-details')) {
       let found=false;
       for(const node of details.querySelectorAll('td:last-child,td:last-child small,.detail-note')) {
         for(const text of [...node.childNodes]) {
@@ -274,7 +289,7 @@
       const context=internal?`<b class="ed17-kicker">Equipe · Uso interno</b>
         <p>${id==='plano-anual'?'Acompanhe os pontos que exigem validação antes do fechamento.':'A triagem por prova orienta a conferência da equipe. O efeito dos critérios nos resultados é explicado no panorama de maratonas.'}</p>`:
         `<b class="ed17-kicker">Metodologia e fontes do estudo</b>`;
-      insert(page,context+links(root,internal?staff:list,id,'Fontes e revisão')+
+      insert(page,context+links(root,internal?staff:list,id,revisao?'Fontes e revisão':'Fontes e critérios')+
         (id==='plano-anual'?`<nav class="ed17-jump" aria-label="Operação da equipe"><a href="/estudo/anual/carga.cfm">Carga e importações ↗</a>
         <a href="/estudo/">Notebook ↗</a><a href="/estudos/lancamento/">Aprovação e lançamento ↗</a></nav>`:''));
     }
@@ -308,7 +323,8 @@
       container.hidden=!entries;
       n+=entries;
     }
-    $('ed17-team').hidden=view!=='equipe'||!!query.value.trim();
+    const equipe=$('ed17-team');
+    if (equipe) equipe.hidden=view!=='equipe'||!!query.value.trim();
     status.textContent=n?count(n)+(n===1?' seção':' seções'):'Nenhum quadro encontrado';
     for(const button of index.querySelectorAll('[data-ed17-view]'))
       button.setAttribute('aria-pressed',String(view===button.dataset.ed17View));

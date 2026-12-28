@@ -2,7 +2,7 @@
 <div class="business-page-card">
   <div class="business-page-header">
     <div><div class="study-eyebrow">ADMINISTRAÇÃO · PESQUISA E DADOS</div><h1 class="business-page-title">Estudo</h1><p class="text-muted mb-0">Edição anual de 2026 em preparação. Consultas, conferência e resultados congelados no mesmo caderno.</p></div>
-    <div class="study-actions"><a href="/estudo/bases/" class="btn btn-outline-light btn-sm">Bases e espaço</a><button type="button" class="btn btn-link btn-sm" id="rename-book">Renomear caderno</button><button type="button" class="btn btn-outline-warning btn-sm" id="new-book">Novo caderno</button></div>
+    <div class="study-actions"><a href="/estudo/central/" class="btn btn-warning btn-sm">Central de estudos</a><a href="/estudo/bases/" class="btn btn-outline-light btn-sm">Bases e espaço</a><button type="button" class="btn btn-link btn-sm" id="rename-book">Renomear caderno</button><button type="button" class="btn btn-outline-warning btn-sm" id="new-book">Novo caderno</button></div>
   </div>
   <div class="study-selectors">
     <label>Caderno<select id="study-book" class="form-select" aria-label="Caderno"></select></label>

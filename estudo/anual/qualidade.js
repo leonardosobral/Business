@@ -129,8 +129,9 @@
 
   const {escape:esc}=window.EstudoData;
   const main=document.getElementById('content');
+  const revisao=window.LeituraAnual?.revisao===true;
   const button=(key,name)=>`<button type="button" class="cq-export" data-cq-csv="${key}">${name} ↓</button>`;
-  const tag=(key,text)=>`<span class="cq-kicker">${key} · ${text}</span>`;
+  const tag=(key,text)=>`<span class="cq-kicker">${revisao?key+' · ':''}${text}</span>`;
   const refs='<a href="#mapeamento">Mapeamento →</a> <a href="#coleta">Coleta →</a>';
   const files=new Map();
   let session,selection='';
@@ -215,6 +216,9 @@
     if(rows) collection(session);
     if(maps) mapping(session);
     else addPanel(ctx.root,'mapeamento',tag('Q01','Revisão')+'<p class="cq-note">Não foi possível conciliar o mapa e o calendário nos dois anos. Confira a fonte de cada quadro separadamente.</p>');
+    // O funil territorial e a metodologia são do leitor. A verificação
+    // operacional dos indicadores pertence somente à revisão.
+    if (!revisao) return;
     controls.push({id:'Q01',title:'Cobertura',target:'mapeamento',status:maps?'conferido':'revisao',
       summary:maps?number(rows[2026].map.mapped)+' mapeadas entre '+number(rows[2026].map.base)+' com UF. Há coleta em '+number(rows[2026].all.col)+' de '+number(rows[2026].all.reg)+' cadastros.':'Rever os totais, as fontes e os períodos de coleta e mapeamento.'});
     for(const group of [window.QualidadeProvas,window.QualidadePublicos]) {
@@ -245,7 +249,7 @@
     ];
     const note=whole?'Os períodos cobrem os doze meses.':'Os dias após '+end(corte)+' ficam fora da janela usada na comparação.';
     const why='A publicação anterior trouxe volumes arredondados e não informou a base exata dos 84,1%. Novas coletas podem ampliar a série, enquanto a remoção de duplicidades reduz o total. Correções também podem mudar o resultado de uma prova. Os três destaques antigos não permitem atribuir uma diferença a cada causa.';
-    const html=`<div id="controle-q08" class="cq-extra cq-panel">${tag('Q08','Edição de 2025 · PDF v3.10.3, p. 3')}
+    const html=`<div ${revisao?'id="controle-q08"':''} class="cq-extra cq-panel">${tag('Q08','Edição de 2025 · PDF v3.10.3, p. 3')}
       <h3>O que é possível comparar com o ano publicado?</h3>
       ${ui.table('Brasil · referências de 2025',['Indicador','Publicação · ano completo','Série revisada · '+period],content)}
       <p class="cq-note">${note} ${why} O índice revisto conta cada prova uma vez. Os totais de chegadas contam participações, e a mesma pessoa pode aparecer em provas diferentes. ${refs}</p>
@@ -275,17 +279,19 @@
     });
     const group=root.querySelector('#metodologia .ae-confianca');
     if(group&&records.length) {
-      group.insertAdjacentHTML('afterend',`<div id="controle-q10" class="cq-extra cq-panel">${tag('Q10','Alcance das conclusões')}
+      group.insertAdjacentHTML('afterend',`<div ${revisao?'id="controle-q10"':''} class="cq-extra cq-panel">${tag('Q10','Alcance das conclusões')}
         <h3>Onde cada conclusão se sustenta</h3>
-        <p class="cq-note">${Object.entries(statuses).map(([k,n])=>esc(k)+' · '+n).join(' &nbsp; / &nbsp; ')}. A classificação descreve a evidência. O estado do controle indica o que a equipe ainda precisa revisar.</p>
+        <p class="cq-note">${Object.entries(statuses).map(([k,n])=>esc(k)+' · '+n).join(' &nbsp; / &nbsp; ')}. A classificação descreve a evidência.${revisao?' O estado do controle indica o que a equipe ainda precisa revisar.':''}</p>
         <details><summary>Rastrear ${claims.length} conclusões até os dados</summary>
           <ol class="cq-list">${claims.map(c=>`<li><b>${esc(c.titulo)}</b>
           <span>${esc(c.confianca)} · ${esc(c.periodo)}</span>
           <p>${esc(c.base)} ${esc(c.limite)}</p><a href="#${esc(c.alvo)}">Ver análise →</a>
           ${related(c)?`<a href="#${esc(related(c).target)}">${esc(c.id+' · '+c.why)} →</a>`:''}</li>`).join('')}</ol></details>
           ${button('q10-confianca','Evidências e limites em CSV')}</div>`);
-      files.set('q10-confianca',()=>[['Edição','Pacote','Corte','Conclusão','Valor','Período','Base','Confiança proposta','Limite','Controle','Critério','Estado do controle','Quadro'],
-        ...records.map(r=>[pub.edicao,pub.pacote,cut,...r])]);
+      const header=['Edição','Pacote','Corte','Conclusão','Valor','Período','Base',revisao?'Confiança proposta':'Confiança','Limite'];
+      files.set('q10-confianca',()=>revisao?
+        [[...header,'Controle','Critério','Estado do controle','Quadro'],...records.map(r=>[pub.edicao,pub.pacote,cut,...r])]:
+        [[...header,'Quadro'],...records.map(r=>[pub.edicao,pub.pacote,cut,...r.slice(0,6),r.at(-1)])]);
     }
     return flag;
   }
@@ -293,8 +299,18 @@
   function finish(root,{data}) {
     const pub=data.anual_publicacao,cut=data.meta.corte;
     const state=session?.data===data?session:null;
-    if(!state||!valid(pub?.pacote)||!valid(pub.edicao)) return;
+    if(!state||!valid(pub?.pacote)||!valid(pub.edicao)) {
+      session=undefined;
+      files.clear();
+      return;
+    }
     const {controls,rows}=state;
+    const lines=window.AberturaAnual.conclusoes(data).filter(c=>root.getElementById(c.alvo));
+    if (!revisao) {
+      historical(state);
+      trust(root,lines,[],pub,cut);
+      return;
+    }
     for(const c of controls) {
       const region=root.getElementById(c.target)?.querySelector('.cq-panel');
       if(!region) continue;
@@ -303,7 +319,6 @@
       if(region.matches('details')&&(location.hash==='#'+region.id||document.getElementById(region.id)?.open)) region.open=true;
     }
     controls.push(historical(state),{id:'Q09',title:'Fechamento',target:'edicoes',...closing(data,rows)});
-    const lines=window.AberturaAnual.conclusoes(data).filter(c=>root.getElementById(c.alvo));
     controls.push(trust(root,lines,controls,pub,cut));
     const check=controls.find(item=>item.id==='Q09');
     const anchor=root.querySelector('#edicoes .page-content');
@@ -332,7 +347,7 @@
     root.querySelector('#metodologia .ae-lead')?.insertAdjacentHTML('afterend',`<nav aria-label="Conferência da edição" class="cq-extra cq-links">${refs}<a href="#plano-anual">Ver os dez controles →</a></nav>`);
     const panel=root.querySelector('#plano-anual .page-content');
     if(!panel) return;
-    const fixed='?ano=2026&edicao='+encodeURIComponent(pub.edicao)+'&amp;pacote='+encodeURIComponent(pub.pacote);
+    const fixed='?ano=2026&amp;revisao=1&amp;edicao='+encodeURIComponent(pub.edicao)+'&amp;pacote='+encodeURIComponent(pub.pacote);
     panel.insertAdjacentHTML('afterbegin',`<div class="cq-extra cq-panel cq-board">
       ${tag('Equipe',esc(subtitle))}<h3>Controle de qualidade da edição</h3>
       <p>${esc(summary)} ${esc(last)}</p>
@@ -341,7 +356,18 @@
       <div class="cq-links">${button('q01-q10','Dez controles em CSV')}<a href="${fixed}#plano-anual">Fixar esta referência →</a></div></div>`);
     files.set('q01-q10',()=>[['Edição','Pacote','Corte','Controle','Tema','Situação','Evidência','Quadro','Últimas chegadas','Aprovação'],
       ...items.map(v=>[pub.edicao,pub.pacote,cut,v.id,v.title,levels[v.status],v.summary,'#'+v.target,last,warning])]);
+    // A Central usa esta mesma apuração, inclusive em uma referência fixada.
+    // O dado só fica disponível após a montagem do quadro no leitor.
+    queueMicrotask(()=>{
+      if (state!==session || !document.querySelector('#plano-anual .cq-board')) return;
+      state.snapshot={
+        edicao:pub.edicao,pacote:pub.pacote,corte:cut,controles:items,
+        temas:data.meta.edicao_trabalho?.temas||[],publicacao:pub
+      };
+      window.dispatchEvent(new CustomEvent('qualidade-anual-pronta'));
+    });
   }
   window.QualidadeAnual={prepare,finish};
+  if (revisao) window.QualidadeAnual.snapshot=()=>session?.snapshot?structuredClone(session.snapshot):null;
 })();
 

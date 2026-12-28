@@ -150,7 +150,7 @@ async function loadRuns(){
 async function loadEditions(){
  const c=await api('editionCatalog'),box=$('edition-cards');box.replaceChildren();
  const items=[
-  ['BASE ANUAL · 2026','Compare os meses de 2025 e 2026 e confira a carga física.','/estudo/anual/carga.cfm','Conferir carga anual','Eventos ativos · controle mensal até 16/12'],
+  ['BASE ANUAL · 2026','Compare os meses de 2025 e 2026 e confira a carga física.','/estudo/anual/carga.cfm','Conferir carga anual','Eventos ativos · confira o período da carga'],
   ['LEITOR · RASCUNHO INTERNO','Revisar as fontes de cada capítulo antes de fechar o ano.','/estudo/anual/?ano=2026','Revisar rascunho','Congelamento #'+(c.anual_run||'—')+' · confira o corte da base'],
   ['LANÇAMENTO · JANEIRO','Prévia pública, venda anual, imprensa e acompanhamento separado da ABRACEO.','/estudos/lancamento/','Abrir central','Janeiro a setembro permanece no arquivo']
  ];

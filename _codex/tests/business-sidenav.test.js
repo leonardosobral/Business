@@ -89,8 +89,22 @@ test("admin preserves Plataforma destinations and the nested Comparador order", 
         "/administracao/comparador/", "/administracao/comparador/ofertas/",
         "/administracao/comparador/cadastros/", "/administracao/comparador/awin/",
         "/administracao/consumo-openai/", "/bi/",
-        "/crm-interno/", "/administracao/cron-jobs/", "/portal/erros/",
+        "/crm-interno/", "/administracao/cron-jobs/", "/administracao/fila-strava/", "/portal/erros/",
         "/estudo/", "/administracao/api-monitor/", "/notificacoes/", "/administracao/pesquisas/",
         "/portal/runner-apps/", "/portal/seo/", "/administracao/status/", "/temas/", "/administracao/vicky/"
     ]);
+});
+
+test("central de estudos preserva o notebook e separa os 12 destinos da biblioteca do leitor", () => {
+    const template = fs.readFileSync(path.resolve(__dirname, "../../includes/estrutura/sidenav.cfm"), "utf8");
+    const central = [...template.matchAll(/href="(\/estudo\/central\/[^"]*)"/g)].map(match => match[1]);
+    const catalog = fs.readFileSync(path.resolve(__dirname, "../../estudo/central/catalogo.cfm"), "utf8");
+    const {menu,frames,plan} = JSON.parse(catalog.match(/<script[^>]*>([\s\S]+)<\/script>/)[1]);
+    const keys = Object.keys(menu);
+    assert.equal(keys.length, 12);
+    assert.deepEqual(central, keys.map(id => "/estudo/central/" + (id === "inicio" ? "" : "?aba="+id)));
+    assert.equal(frames.length,119);
+    assert.equal(frames.filter(x=>x.kind==="Equipe").length,2);
+    assert.equal(plan.length,34);
+    assert.ok(template.includes('/estudos/?interesse=anual#biblioteca'));
 });

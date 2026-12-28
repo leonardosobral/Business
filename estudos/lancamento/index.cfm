@@ -19,7 +19,7 @@
 <body>
 <header><div class="wrap top">
 <a href="/estudos/" class="brand">ROAD RUNNERS <small>BUSINESS</small></a>
-<a href="/estudos/#gestao">← Gestão de convites</a>
+<a href="/estudo/central/?aba=lancamentos">← Central de estudos</a><a href="/estudos/?interesse=anual#gestao">Gestão de convites</a>
 </div></header>
 <main class="wrap">
 <div class="launch-intro">
@@ -32,6 +32,7 @@
 <nav class="jump" aria-label="Nesta central">
   <a href="#cronograma">Cronograma</a>
   <a href="/estudo/?caderno=6&amp;secao=70">Manutenção da base ↗</a>
+  <a href="/estudo/central/?aba=qualidade">Controle de qualidade ↗</a>
   <a href="#materiais">Estudo e divulgação</a>
   <a href="#abraceo">ABRACEO</a>
 </nav>

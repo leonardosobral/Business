@@ -49,8 +49,34 @@ function example() {
   }
   return data;
 }
+// Usar os campos brutos da resposta, sem passar pelo adaptador de séries,
+// pelo mapa do render ou pelos totais que aparecem nos próprios CSVs.
+const sum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0);
+const seriesTotal=(data,id)=>data.comparacoes.filter(r=>r.serie===id).reduce((n,r)=>n+r.atual.contagem,0);
+function checkStreet(d,street,q2) {
+  const scope=d.panorama_crescimento.escopo.filter(([kind])=>kind==='rua');
+  const ids=new Set(scope.flatMap(r=>r[3]));
+  const veto=new Set(scope.filter(r=>!r[1]).flatMap(r=>r[3]));
+  const source=new Map(d.territorio.eventos.filter(([id,date])=>
+    ids.has(id)&&date.startsWith(d.meta.ano+'-')).map(([id,,,,,n])=>[id,n]));
+  const lines=street.slice(1);
+  assert.equal(lines.length,source.size);
+  assert.equal(sum(lines,9),seriesTotal(d,'distancias_detalhe'));
+  assert.equal(sum(lines,10),d.meta.porte.participacoes);
+  assert.equal(lines.filter(r=>r[8]==='Sim').length,d.meta.porte.calendario);
+  assert.equal(lines.filter(r=>r[10]>0).length,d.meta.porte.provas);
+  assert.equal(q2.status,[...veto].some(id=>source.get(id)>0)?'ressalva':'conferido');
+  for(const row of lines) {
+    const id=row[3],n=source.get(id);
+    assert.ok(source.delete(id),'ID de rua desconhecido ou repetido '+id);
+    assert.equal(row[9],n);
+    assert.equal(row[10],veto.has(id)?0:n);
+    assert.equal(row[11],veto.has(id)?n:0);
+  }
+}
 test('Q02 · inclui rua, preserva cadastros zerados e discrimina o veto de ranking',()=>{
-  const t=render(example()),rows=t.downloads['q02-rua-porte'];
+  const d=example(),t=render(d),rows=t.downloads['q02-rua-porte'];
+  checkStreet(d,rows,t.results[0]);
   assert.equal(t.results[0].status,'ressalva');
   assert.equal(rows.length,4);
   assert.equal(rows[2][11],3);
@@ -83,28 +109,72 @@ for (const path of (process.env.ANUAL_PROVAS_JSON||'').split(',').filter(Boolean
   test('Q02–Q04 · conferência da edição '+path.split('/').pop(),()=>{
     const d=load(),t=render(d),[q2,q3,q4]=t.results;
     const street=t.downloads['q02-rua-porte'],audit=t.downloads['q03-maratonas'],times=t.downloads['q04-tempos-faixas'];
+    const {ano,maratonas_cadastro:cadastro,maratonas:especial}=d.meta;
+    const source=cadastro.auditoria.filter(r=>r.ano===ano);
+    const expected=new Map(source.map(r=>[r.id_evento,r.elegiveis]));
+    const enrolled=cadastro.linhas.find(r=>r.ano===ano).participacoes_elegiveis;
+    const f=especial.floripa,officialId=f.id_evento??34529;
+    const adjustment=f.concluintes-f.concluintes_operacionais;
+    const rows=audit.slice(1),top=rows.filter(r=>r[15]>0&&r[15]<=10);
+    assert.equal(rows.length,source.length);
+    assert.equal(sum(rows,11),enrolled);
+    assert.equal(expected.get(officialId),f.concluintes_operacionais);
+    for(const row of rows) {
+      const id=row[4],n=expected.get(id);
+      assert.ok(expected.delete(id),'ID de maratona desconhecido ou repetido '+id);
+      assert.equal(row[11],n);
+      assert.equal(row[13],id===officialId?adjustment:0);
+      assert.equal(row[14],n+row[13]);
+    }
+    assert.equal(sum(rows,14),especial.concluintes);
+    assert.equal(sum(top,14),especial.top10_concluintes);
+    assert.equal(sum(top,14),seriesTotal(d,'maratonas_concluintes'));
+    assert.ok(q3.summary.includes(fmt(enrolled)+' chegadas elegíveis e '+fmt(especial.concluintes)+' após Floripa'),q3.summary);
+
+    const ritmo=seriesTotal(d,'performance_42k_geral'),cna=seriesTotal(d,'cna_42k');
+    const line42=times.find(r=>r[2]===42);
+    assert.equal(line42[10],ritmo);
+    assert.equal(line42[18],cna);
+    assert.ok(q4.summary.includes(fmt(ritmo)+' chegadas em Ritmo e '+fmt(cna)+' em CNA'),q4.summary);
     if (d.panorama_crescimento.escopo&&d.territorio.comparador) {
-      assert.equal(q2.status,'ressalva');
-      assert.equal(street.length-1,12046);
-      const out=street.slice(1).filter(r=>r[11]);
-      assert.equal(out.length,1);
-      assert.equal(out[0][3],40615);
-      assert.equal(out[0][11],1338);
-      assert.equal(audit.slice(1).reduce((n,r)=>n+r[10],0),79561);
-      assert.equal(audit.slice(1).filter(r=>r[12]).length,30);
-      assert.equal(times.find(r=>r[2]===42)[17],80713);
+      checkStreet(d,street,q2);
+      const ranked=new Set(d.panorama_crescimento.escopo.filter(r=>r[1]).flatMap(r=>r[3]));
+      const national=new Map(d.territorio.comparador.filter(([id])=>ranked.has(id))
+        .map(([id,,km])=>[id,sum(km.filter(([dist])=>dist>=42&&dist<=42.2),1)]));
+      assert.equal(line42[17],[...national.values()].reduce((a,b)=>a+b,0));
+      for(const row of rows) {
+        assert.equal(row[10],national.get(row[4])||0);
+        assert.equal(row[12],row[11]-row[10]);
+      }
     } else {
       assert.equal(q2.status,'revisao');
       assert.equal(street,undefined);
-      assert.equal(audit[1][10],null);
+      assert.ok(rows.every(r=>r[10]===null&&r[12]===''));
+      assert.equal(line42[17],null);
     }
-    assert.match(q3.summary,/79\.106.*79\.090/);
-    assert.equal(audit.length-1,126);
-    assert.equal(audit.slice(1).filter(r=>r[13]).length,1);
-    assert.equal(audit.find(r=>r[4]===34529)[13],-16);
-    assert.equal(audit.slice(1).reduce((n,r)=>n+r[14],0),79090);
-    assert.equal(audit.slice(1).filter(r=>r[15]>0&&r[15]<=10).reduce((n,r)=>n+r[14],0),50743);
-    assert.match(q4.summary,/79\.614.*80\.359/);
+
+    // As conferências de 19/12 referem-se ao corte de 16/12. Novas
+    // consolidações têm seu próprio cadastro e sua própria revisão de Floripa.
+    if ([733,798,800].includes(d.anual_publicacao.edicao)) {
+      if (street) {
+        assert.equal(q2.status,'ressalva');
+        assert.equal(street.length-1,12046);
+        const out=street.slice(1).filter(r=>r[11]);
+        assert.equal(out.length,1);
+        assert.equal(out[0][3],40615);
+        assert.equal(out[0][11],1338);
+        assert.equal(sum(rows,10),79561);
+        assert.equal(rows.filter(r=>r[12]).length,30);
+        assert.equal(line42[17],80713);
+      }
+      assert.match(q3.summary,/79\.106.*79\.090/);
+      assert.equal(rows.length,126);
+      assert.equal(rows.filter(r=>r[13]).length,1);
+      assert.equal(rows.find(r=>r[4]===34529)[13],-16);
+      assert.equal(sum(rows,14),79090);
+      assert.equal(sum(top,14),50743);
+      assert.match(q4.summary,/79\.614.*80\.359/);
+    }
     assert.equal(times.length-1,83);
     assert.equal(times.find(r=>r[2]===42&&r[4]==='Branca')[5],'A partir de 4h00');
     assert.equal(times.find(r=>r[2]===5&&r[4]==='Preta')[5],'0h15 a menos de 0h17');
@@ -116,7 +186,9 @@ for (const path of (process.env.ANUAL_PROVAS_JSON||'').split(',').filter(Boolean
     assert.equal(fail.downloads['q03-maratonas'][1][14],'');
     assert.match(fail.results[2].summary,/cna_42k/);
     const changed=load();
-    changed.meta.maratonas_revisao.casos[0].elegiveis++;
+    const cases=changed.meta.maratonas_revisao.casos;
+    if(cases.length) cases[0].elegiveis++;
+    else cases.push({id_evento:-1,elegiveis:1});
     changed.meta.maratonas.top10_concluintes++;
     assert.match(render(changed).results[1].summary,/triagem.*classificação/);
   });

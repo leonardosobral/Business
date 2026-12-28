@@ -3,6 +3,7 @@
   // Adaptação exclusiva do rascunho. O leitor comum continua responsável pelas
   // séries, validações, gráficos, filtros, tabelas de origem e arquivos CSV.
   const reader = window.EstudoParcial;
+  const revisao = window.LeituraAnual?.revisao===true;
   const {escape: esc, format: fmt} = window.EstudoData;
   const main = document.getElementById('content');
   const bar = document.querySelector('.reader-bar');
@@ -17,7 +18,7 @@
     ['Geografia', ['geografia','mercados']],
     ['Calendário', ['calendario', 'impacto', 'porte', 'inscricoes-geral', 'inscricoes']],
     ['Maratonas', ['maratonas', 'maratonas-sedes', 'maratonas-perfil', 'maratonas-meias', 'maratonas-maiores']],
-    ['Fontes e revisão', ['fontes', 'mapeamento', 'coleta', 'maratonas-revisao', 'plano-anual']]
+    [revisao?'Fontes e revisão':'Fontes e critérios', ['fontes', 'mapeamento', 'coleta', 'maratonas-revisao', 'plano-anual']]
   ];
   const names = {
     panorama:'Chegadas em 2025 e 2026', 'panorama-2':'Mulheres por distância', idades:'Faixas etárias',
@@ -55,7 +56,11 @@
     const live=data.anual_publicacao;
     if (notice && live) {
       notice.hidden=live.edicao===live.recente && live.estado!=='fixada';
-      notice.textContent=notice.hidden?'':live.estado==='fixada'?
+      if (!revisao) {
+        notice.textContent=notice.hidden?'':live.estado==='fixada'?
+          'Esta referência mantém os dados da edição '+live.edicao+'. Consulte as outras edições no Guia.':
+          'Você está lendo a edição '+live.edicao+'. A próxima atualização está em preparação.';
+      } else notice.textContent=notice.hidden?'':live.estado==='fixada'?
         'Edição fixada · '+live.edicao+' · pacote '+live.pacote+'. Consulte o histórico no Guia para acompanhar novas edições.':(live.estado==='revisar'?
         'A próxima edição aguarda conferência. ':'A próxima edição está em preparação. ')+
         'Você está lendo a edição '+live.edicao+', a última com todos os quadros conferidos.';
@@ -330,10 +335,18 @@
   }
 
   function compose(helpers) {
+    const firstRender=!chapters.length;
     const template = document.createElement('template');
     window.GuiaAnual?.prepare(helpers);
     template.innerHTML = reader.render(helpers);
     const root = template.content;
+    // A base é a mesma para os dois modos. Separar os quadros da equipe
+    // antes de montar capítulos, busca, filtros, roteiros e exportações.
+    if (!revisao) {
+      root.getElementById('plano-anual')?.remove();
+      root.getElementById('maratonas-revisao')?.remove();
+      root.querySelectorAll('.annual-work-warning').forEach(element=>element.remove());
+    }
     if (helpers.data.meta.anual_r2) {
       comparison(root, helpers);
       profile(root, helpers);
@@ -362,6 +375,9 @@
     window.QualidadeAnual?.finish(root,helpers);
     window.InscricoesEditorial?.render(root,helpers);
     window.EditorialAnual?.render(root,helpers);
+    if (!revisao) {
+      root.querySelectorAll('.ae-equipe, a[href^="/estudos/lancamento/"], a[href="#plano-anual"], a[href="#maratonas-revisao"]').forEach(element=>element.remove());
+    }
     const pages = Array.from(root.children);
     const pending = new Set(pages);
     chapters = groups.map(([label,keys])=>{
@@ -414,6 +430,9 @@
       window.InscricoesEditorial?.mount(helpers);
       window.EditorialAnual?.mount(index);
       window.ExportacoesAnual?.mount(helpers);
+      // O leitor comum posiciona os capítulos. Um controle pode estar dentro
+      // de uma seção fechada e chegar por uma referência antiga da equipe.
+      if (firstRender && revisao && target()?.matches('.cq-panel[id]')) navigate(target());
       schedule();
     });
     index.querySelector('nav').innerHTML = chapters.map((c,i) =>
@@ -550,7 +569,7 @@
   document.addEventListener('click',event=>{
     const trigger = event.target.closest('[data-index]');
     if (trigger) openIndex();
-    if (!event.target.closest('.team summary')) team.open=false;
+    if (team && !event.target.closest('.team summary')) team.open=false;
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     if (index.open) index.close();
@@ -559,7 +578,7 @@
       navigate(target());
     }
   });
-  document.addEventListener('keydown',event=>{ if (event.key==='Escape') team.open=false; });
+  document.addEventListener('keydown',event=>{ if (team && event.key==='Escape') team.open=false; });
   index.querySelector('button').onclick = ()=>index.close();
   // Manter o ponto de leitura mesmo quando entram ou saem capítulos acima dele.
   function setContinuous(checked, turn) {

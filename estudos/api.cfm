@@ -8,6 +8,17 @@ try {
     param name='FORM.action' default='dashboard';
     switch(FORM.action) {
         case 'dashboard': result=studyService.dashboard(studyActor); break;
+        case 'annualInquiry':
+            param name='FORM.message' default='';
+            param name='FORM.requestId' default='0';
+            param name='FORM.expectedVersion' default='0';
+            result=studyService.annualInquiry(studyActor,FORM.message,FORM.requestId,FORM.expectedVersion); break;
+        case 'reviewAnnualInquiry':
+            param name='FORM.status' default='';
+            param name='FORM.note' default='';
+            param name='FORM.requestId' default='';
+            param name='FORM.expectedVersion' default='';
+            result=studyService.reviewAnnualInquiry(studyActor,FORM.requestId,FORM.expectedVersion,FORM.status,FORM.note); break;
         // Stale forms must not distribute the archived edition. Company vouchers
         // for the annual preview require the verified first-access workflow.
         case 'redeem':

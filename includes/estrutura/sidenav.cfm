@@ -141,6 +141,13 @@
                 </li>
             </cfif>
 
+            <cfif VARIABLES.businessInternalPrivilegesAllowed AND NOT structKeyExists(SESSION,"businessSupportSession")>
+                <li class="sidenav-item">
+                    <a class="sidenav-link" href="/estudos/?interesse=anual#biblioteca">
+                        <i class="fa-solid fa-book-open fa-fw me-3"></i><span>Meus estudos</span>
+                    </a>
+                </li>
+            </cfif>
             <li class="sidenav-item pt-3">
                 <span class="sidenav-subheading text-muted text-uppercase fw-bold">Ajuda</span>
             </li>
@@ -529,6 +536,74 @@
                 </a>
             </li>
 
+            <cfif VARIABLES.businessCanShowAdminNavigation AND VARIABLES.businessInternalPrivilegesAllowed
+                AND NOT len(trim(VARIABLES.businessActiveAccountId ?: "")) AND NOT structKeyExists(SESSION,"businessSupportSession")>
+                <li class="sidenav-item pt-3">
+                    <span class="sidenav-subheading text-muted text-uppercase fw-bold">Estudos</span>
+                </li>
+                <cfset studyActiveTab=VARIABLES.template EQ "/estudo/central/" ? (VARIABLES.studyActiveTab ?: "inicio") : (VARIABLES.template EQ "/estudo/" ? "dados" : "")/>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "inicio">link-warning</cfif>" href="/estudo/central/" data-menu-aliases="estudos estudos central pesquisa">
+                        <i class="fa-solid fa-gauge-high fa-fw me-3" aria-hidden="true"></i><span>Visão geral</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "edicoes">link-warning</cfif>" href="/estudo/central/?aba=edicoes" data-menu-aliases="estudos produtos acervo versões">
+                        <i class="fa-solid fa-book-open fa-fw me-3" aria-hidden="true"></i><span>Estudos e edições</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "dados">link-warning</cfif>" href="/estudo/central/?aba=dados" data-menu-aliases="estudos carga fontes congelados sql">
+                        <i class="fa-solid fa-database fa-fw me-3" aria-hidden="true"></i><span>Dados e notebook</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "qualidade">link-warning</cfif>" href="/estudo/central/?aba=qualidade" data-menu-aliases="estudos manutenção auditoria Q01 Q10 pendências">
+                        <i class="fa-solid fa-list-check fa-fw me-3" aria-hidden="true"></i><span>Controle de qualidade</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "editorial">link-warning</cfif>" href="/estudo/central/?aba=editorial" data-menu-aliases="estudos mapa plano seções parecer">
+                        <i class="fa-solid fa-pen-nib fa-fw me-3" aria-hidden="true"></i><span>Produção editorial</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "publicacoes">link-warning</cfif>" href="/estudo/central/?aba=publicacoes" data-menu-aliases="estudos pdf versões resumo anexos">
+                        <i class="fa-solid fa-file-lines fa-fw me-3" aria-hidden="true"></i><span>Publicações</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "lancamentos">link-warning</cfif>" href="/estudo/central/?aba=lancamentos" data-menu-aliases="estudos cronograma checklist abraceo">
+                        <i class="fa-solid fa-calendar-check fa-fw me-3" aria-hidden="true"></i><span>Lançamentos</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "comercial">link-warning</cfif>" href="/estudo/central/?aba=comercial" data-menu-aliases="estudos pedidos licenças">
+                        <i class="fa-solid fa-store fa-fw me-3" aria-hidden="true"></i><span>Comercial e vendas</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "clientes">link-warning</cfif>" href="/estudo/central/?aba=clientes" data-menu-aliases="estudos biblioteca convites">
+                        <i class="fa-solid fa-users fa-fw me-3" aria-hidden="true"></i><span>Clientes e acessos</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "imprensa">link-warning</cfif>" href="/estudo/central/?aba=imprensa" data-menu-aliases="estudos release jornalistas">
+                        <i class="fa-solid fa-newspaper fa-fw me-3" aria-hidden="true"></i><span>Imprensa e parceiros</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "indicadores">link-warning</cfif>" href="/estudo/central/?aba=indicadores" data-menu-aliases="estudos métricas interesse">
+                        <i class="fa-solid fa-chart-column fa-fw me-3" aria-hidden="true"></i><span>Indicadores</span>
+                    </a>
+                </li>
+                <li class="sidenav-item">
+                    <a class="sidenav-link <cfif studyActiveTab EQ "documentacao">link-warning</cfif>" href="/estudo/central/?aba=documentacao" data-menu-aliases="estudos metodologia decisões">
+                        <i class="fa-solid fa-folder-open fa-fw me-3" aria-hidden="true"></i><span>Documentação</span>
+                    </a>
+                </li>
+            </cfif>
+
             <!--- PLATAFORMA --->
             <li class="sidenav-item pt-3">
                 <span class="sidenav-subheading text-muted text-uppercase fw-bold">Plataforma</span>
@@ -594,7 +669,7 @@
             <cfif isDefined("VARIABLES.businessEffectiveIsAdmin") AND VARIABLES.businessEffectiveIsAdmin>
                 <li class="sidenav-item">
                     <a class="sidenav-link <cfif VARIABLES.template EQ "/estudo/">link-warning</cfif>" href="/estudo/" data-menu-aliases="notebook queries pesquisa dados congelados">
-                        <i class="fa-solid fa-book-open fa-fw me-3"></i><span>Estudo</span>
+                        <i class="fa-solid fa-book-open fa-fw me-3"></i><span>Notebook de estudos</span>
                     </a>
                 </li>
             </cfif>
@@ -691,6 +766,14 @@
                     <i class="fa-solid fa-house fa-fw me-3"></i><span>Início</span>
                 </a>
             </li>
+
+            <cfif VARIABLES.businessInternalPrivilegesAllowed AND NOT structKeyExists(SESSION,"businessSupportSession")>
+                <li class="sidenav-item">
+                    <a class="sidenav-link" href="/estudos/?interesse=anual#biblioteca">
+                        <i class="fa-solid fa-book-open fa-fw me-3"></i><span>Meus estudos</span>
+                    </a>
+                </li>
+            </cfif>
 
             <!--- EVENTOS --->
             <li class="sidenav-item pt-3">

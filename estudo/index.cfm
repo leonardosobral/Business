@@ -25,5 +25,5 @@
 <script src="/estudo/assets/notebook-data.js?v=20260928-2"></script>
 <link rel="stylesheet" href="/estudo/assets/maintenance.css?v=20261216-3"/>
 <script src="/estudo/assets/maintenance.js?v=20261217-1"></script>
-<script src="/estudo/assets/notebook.js?v=ativos-20261216-2"></script>
+<script src="/estudo/assets/notebook.js?v=central-20261227"></script>
 </body></html>

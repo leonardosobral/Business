@@ -168,7 +168,8 @@
         `<p>De 01/01 a ${edition.end} nos dois anos. As chegadas de todas as distâncias somam ${count(a.all)} em 2025 e ${count(b.all)} em 2026. O capítulo de distâncias agrupa pelo quilômetro inteiro e usa outros filtros.</p>
         <p>Usamos o pareamento do estudo anual por município, UF, tipo e vínculo cadastral ou nome. Exigimos resultados de 42 a 42,2 km nas duas edições. O traçado pode mudar. Os nomes da tabela são os de 2026.</p>
         <p>As provas precisam ter resultados elegíveis para o ranking, com tempo positivo e sem modalidades especiais. O cadastro de 2026 registra ${count(b.raw)} chegadas. ${note}</p>
-        <p>Fontes do Business · Edição ${edition.id} · Cadastro ${edition.registry} · Pareamento ${edition.link}${f?' · Floripa '+f.execucao:''}${edition.race===676?' · Revisão de revezamentos 778':''}.</p>`+
+        <p>${window.LeituraAnual?.revisao?`Fontes do Business · Edição ${edition.id} · Cadastro ${edition.registry} · Pareamento ${edition.link}${f?' · Floripa '+f.execucao:''}${edition.race===676?' · Revisão de revezamentos 778':''}`:
+          `Fontes · Cadastro e resultados do Road Runners, edição ${edition.id}${f?', com os resultados oficiais de Floripa':''}`}.</p>`+
         table('Chegadas nas mesmas provas',['Prova em 2026','2025','2026','Variação'],
           rows.map(([r,s])=>[s.name+' · '+s.uf,r.n,s.n,change(r.n,s.n)])),files)}
       <a class="mp-special" href="${edition.special}">Consultar tempos e desempenho no estudo de maratonas →</a>`
@@ -253,7 +254,8 @@
       </div>
       ${details('maratonas-perfil','Ver idade por sexo, cobertura e CSV',
         `<p>Usamos a idade em 31/12/2026 quando havia data de nascimento válida (${count(p.por_nascimento)} chegadas). Nos demais casos, usamos a categoria da prova quando o intervalo inteiro cabia em uma única faixa (${count(p.por_categoria)}). ${edition.official?`As ${count(p.floripa.total)} chegadas oficiais de Floripa têm informação de sexo, mas ficaram sem faixa etária comparável.`:''}</p>
-        <p>Fontes · ${edition.official?`Execuções ${edition.race} e ${edition.official.execucao}`:'Execução '+edition.race} do Business, com a regra de idade${valid(edition.ageCell)?' da célula '+edition.ageCell:''}. Os percentuais de participação feminina usam todas as chegadas de cada grupo.</p>`+
+        <p>Fontes · ${window.LeituraAnual?.revisao?`${edition.official?`Execuções ${edition.race} e ${edition.official.execucao}`:'Execução '+edition.race} do Business, com a regra de idade${valid(edition.ageCell)?' da célula '+edition.ageCell:''}`:
+          `Resultados do Road Runners, edição ${edition.id}${edition.official?', com os resultados oficiais de Floripa':''}`}. Os percentuais de participação feminina usam todas as chegadas de cada grupo.</p>`+
         table('Chegadas por faixa etária e sexo',['Idade','Mulheres','Homens','Sexo sem informação','Total'],
           [...p.faixas.map(r=>[r.rotulo,r.F,r.M,r.ignorado,r.total]),['Total',p.F,p.M,p.ignorado,p.total]]),
         p.faixas.flatMap(r=>genders.map(([label,key])=>record('idade_'+key,r.rotulo+' · '+label,r[key]))))}`

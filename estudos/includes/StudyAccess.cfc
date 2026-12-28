@@ -66,6 +66,116 @@ component output=false {
         var benefits=rows(db("SELECT b.id,b.produto_id,p.codigo AS produto_codigo,b.percentual,b.status FROM estudo.beneficios b JOIN estudo.produtos p ON p.id=b.produto_id WHERE b.acesso_id=:a",{a=idp(grant.id)}));
         return {"access":grant,"benefit":arrayLen(benefits)?benefits[1]:{}};
     }
+    // One inquiry per person and product. Only an explicit review response is
+    // visible to the requester. Administrative notes and other audit actions stay private.
+    private string function inquiryJoin() {
+        return " LEFT JOIN LATERAL (
+            SELECT h.id,h.ator_id,h.criado_em,h.detalhes
+              FROM estudo.auditoria_comercial h
+             WHERE p.codigo='anual-2026' AND h.entidade='request' AND h.entidade_id=s.id
+               AND h.acao IN ('ANNUAL_INQUIRY','ANNUAL_INQUIRY_REVIEW')
+             ORDER BY h.id DESC LIMIT 1
+        ) last_event ON true
+        LEFT JOIN LATERAL (
+            SELECT h.detalhes FROM estudo.auditoria_comercial h
+             WHERE p.codigo='anual-2026' AND h.entidade='request' AND h.entidade_id=s.id
+               AND h.acao='ANNUAL_INQUIRY' ORDER BY h.id DESC LIMIT 1
+        ) submitted ON true ";
+    }
+    private string function inquiryFields() {
+        return "s.id,s.kind,s.empresa,s.perfil,s.mensagem,s.status,p.codigo AS produto_codigo,
+            CAST(s.criado_em AS text) AS criado_em,coalesce(last_event.id,0) AS revision_id,
+            coalesce(last_event.detalhes->>'stage',s.status) AS stage,
+            coalesce(last_event.detalhes->>'reply','') AS reply,
+            submitted.detalhes->>'profile' AS profile,submitted.detalhes->>'readers' AS readers,
+            to_char(coalesce(last_event.criado_em,s.criado_em) AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS updated";
+    }
+    // Read revision after taking the request lock, so two reviewers cannot silently overwrite each other.
+    private void function checkInquiryVersion(required any requestId,required any expectedVersion) {
+        var version=one(db("SELECT coalesce(max(id),0) AS revision_id FROM estudo.auditoria_comercial
+            WHERE entidade='request' AND entidade_id=:id AND acao IN ('ANNUAL_INQUIRY','ANNUAL_INQUIRY_REVIEW')",
+            {id=idp(requestId)}));
+        if(compare(toString(expectedVersion),version.revision_id)!=0)
+            throw(type="StudyAccess.Conflict",message="A solicitação mudou. Atualize a página para conferir a última resposta.");
+    }
+    public struct function annualInquiry(required any actorId,required string message,required any requestId,required any expectedVersion) {
+        actor(actorId);
+        limitText(message,15000,true);
+        var data={};
+        try {data=deserializeJSON(message);} catch(any invalid) {
+            throw(type="StudyAccess.Validation",message="Confira os dados da solicitação.");
+        }
+        if(!isStruct(data) || structCount(data)!=4)
+            throw(type="StudyAccess.Validation",message="Confira os dados da solicitação.");
+        for(var field in ['profile','readers','company','purpose']) {
+            if(!structKeyExists(data,field) || !isSimpleValue(data[field]))
+                throw(type="StudyAccess.Validation",message="Preencha os campos da solicitação.");
+        }
+        var profiles={EMPRESA:'Empresa',INSTITUICAO:'Instituição',INDIVIDUAL:'Individual',IMPRENSA:'Imprensa'};
+        if(!listFind("EMPRESA,INSTITUICAO,INDIVIDUAL,IMPRENSA",data.profile))
+            throw(type="StudyAccess.Validation",message="Selecione a finalidade.");
+        if(!reFind("^[1-9][0-9]{0,5}$",data.readers) || (data.profile=="INDIVIDUAL" && data.readers!=1))
+            throw(type="StudyAccess.Validation",message="Informe uma quantidade inteira de pessoas.");
+        var company=data.profile=="INDIVIDUAL"?"":trim(data.company);
+        var purpose=trim(data.purpose);
+        limitText(company,160,data.profile!="INDIVIDUAL");
+        limitText(purpose,1200,true);
+        var kind=data.profile=="IMPRENSA"?"EDITORIAL":"PROFISSIONAL";
+        var description=profiles[data.profile] & " · " & data.readers & (data.readers==1?" pessoa":" pessoas");
+        var args={u=idp(actorId),kind=p(kind),company=p(company),profile=p(description),purpose=p(purpose)};
+        var inquiryId="";
+        transaction {
+            actor(actorId);
+            var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='anual-2026' AND tipo='ANUAL'
+                AND status IN ('ACTIVE','DRAFT') FOR SHARE"));
+            args.product=idp(product.id);
+            if(compare(toString(requestId),"0")==0) {
+                var created=db("INSERT INTO estudo.solicitacoes(usuario_id,produto_id,kind,empresa,perfil,mensagem)
+                    VALUES(:u,:product,:kind,:company,:profile,:purpose)
+                    ON CONFLICT(usuario_id,produto_id) DO NOTHING RETURNING id",args);
+                if(!created.recordCount)
+                    throw(type="StudyAccess.Conflict",message="Já existe uma solicitação para esta conta. Atualize a página para acompanhá-la.");
+                inquiryId=toString(created.id[1]);
+            } else {
+                args.id=idp(requestId);
+                var current=one(db("SELECT id,status FROM estudo.solicitacoes
+                    WHERE id=:id AND usuario_id=:u AND produto_id=:product FOR UPDATE",
+                    {id=args.id,u=args.u,product=args.product}));
+                if(current.status=="INVITED")
+                    throw(type="StudyAccess.Conflict",message="Esta solicitação já recebeu um convite.");
+                checkInquiryVersion(current.id,expectedVersion);
+                db("UPDATE estudo.solicitacoes SET kind=:kind,empresa=:company,perfil=:profile,mensagem=:purpose,
+                    status='PENDING',decidido_por=NULL,decidido_em=NULL
+                    WHERE id=:id AND usuario_id=:u AND produto_id=:product",args);
+                inquiryId=current.id;
+            }
+            audit(actorId,"ANNUAL_INQUIRY","request",inquiryId,{"profile":data.profile,"readers":toString(data.readers),"stage":"PENDING"});
+        }
+        return {"id":inquiryId};
+    }
+    public struct function reviewAnnualInquiry(required any actorId,required any requestId,required any expectedVersion,required string stage,required string reply) {
+        actor(actorId,true);
+        if(!listFind("IN_REVIEW,ANSWERED,DECLINED",stage))
+            throw(type="StudyAccess.Validation",message="Selecione o andamento da solicitação.");
+        var response=trim(reply);
+        limitText(response,1000,stage!="IN_REVIEW");
+        transaction {
+            actor(actorId,true);
+            var current=one(db("SELECT s.id,s.status FROM estudo.solicitacoes s JOIN estudo.produtos p ON p.id=s.produto_id
+                WHERE s.id=:id AND p.codigo='anual-2026' FOR UPDATE OF s",{id=idp(requestId)}));
+            if(current.status!="PENDING")
+                throw(type="StudyAccess.Conflict",message="Esta solicitação já foi encerrada.");
+            checkInquiryVersion(current.id,expectedVersion);
+            if(stage=="DECLINED") {
+                db("UPDATE estudo.solicitacoes SET status='DECLINED',decidido_por=:u,decidido_em=clock_timestamp() WHERE id=:id",
+                    {u=idp(actorId),id=idp(requestId)});
+            }
+            audit(actorId,"ANNUAL_INQUIRY_REVIEW","request",requestId,{"stage":stage,"reply":response});
+        }
+        return {"id":toString(requestId)};
+    }
+
+
     public struct function dashboard(required any actorId) {
         var user=actor(actorId);
         var params={u=idp(actorId),admin=p(user.is_admin,"cf_sql_bit")};
@@ -78,7 +188,8 @@ component output=false {
         }
         return {"user":user,"products":products,
             "accesses":rows(db("SELECT a.id,a.produto_id,p.codigo AS produto_codigo,p.titulo,a.status,CAST(a.concedido_em AS text) AS concedido_em FROM estudo.acessos a JOIN estudo.produtos p ON p.id=a.produto_id WHERE a.usuario_id=:u ORDER BY a.id DESC",{u=idp(actorId)})),
-            "requests":rows(db("SELECT id,kind,empresa,perfil,mensagem,status,CAST(criado_em AS text) AS criado_em FROM estudo.solicitacoes WHERE usuario_id=:u ORDER BY id DESC",{u=idp(actorId)})),
+            "requests":rows(db("SELECT " & inquiryFields() & " FROM estudo.solicitacoes s JOIN estudo.produtos p ON p.id=s.produto_id "
+                & inquiryJoin() & " WHERE s.usuario_id=:u ORDER BY s.id DESC",{u=idp(actorId)})),
             "interests":rows(db("SELECT id,kind,status,CAST(atualizado_em AS text) AS atualizado_em FROM estudo.interesses WHERE usuario_id=:u ORDER BY id",{u=idp(actorId)})),
             "benefits":rows(db("SELECT b.id,b.produto_id,p.codigo AS produto_codigo,b.percentual,b.status FROM estudo.beneficios b JOIN estudo.produtos p ON p.id=b.produto_id WHERE b.usuario_id=:u ORDER BY b.id DESC",{u=idp(actorId)}))};
     }
@@ -428,6 +539,7 @@ component output=false {
         var steps=launchStepDefinitions();
         var releaseKey=launchReleaseKey();
         var latest=db("SELECT DISTINCT ON (a.detalhes->>'step') a.id,a.detalhes->>'step' AS step,
+            coalesce(a.detalhes->>'reviewed_scope','') AS reviewed_scope,
             coalesce((a.detalhes->>'completed')::boolean,false) AS completed,coalesce(u.name,'Administrador') AS author,
             to_char(a.criado_em AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS changed_at
             FROM estudo.auditoria_comercial a JOIN public.tb_usuarios u ON u.id=a.ator_id
@@ -436,7 +548,21 @@ component output=false {
               AND a.detalhes->>'release'=:releaseKey
             ORDER BY a.detalhes->>'step',a.id DESC",{releaseKey=p(releaseKey)});
         var known={};
-        for(var i=1;i<=latest.recordCount;i++) known[latest.step[i]]={"version":toString(latest.id[i]),"completed":latest.completed[i]?true:false,"author":latest.author[i],"changed_at":latest.changed_at[i]};
+        var scoped=false;
+        var currentScope="";
+        for(var i=1;i<=latest.recordCount;i++) {
+            var valid=latest.completed[i]?true:false;
+            if(valid && listFind("aprovacao-anual,antecipacao-anual,abertura-anual",latest.step[i])) {
+                // A validação permanece no histórico. Um pacote diferente
+                // precisa ser validado de novo e conserva o responsável.
+                if(!scoped) {
+                    currentScope=new estudo.includes.StudyControl().currentScope();
+                    scoped=true;
+                }
+                valid=len(currentScope)>0 && compare(latest.reviewed_scope[i],currentScope)==0;
+            }
+            known[latest.step[i]]={"version":toString(latest.id[i]),"completed":valid,"author":latest.author[i],"changed_at":latest.changed_at[i]};
+        }
         var details=db("SELECT DISTINCT ON (a.detalhes->>'step') a.id,a.detalhes->>'step' AS step,
             coalesce(a.detalhes->>'responsible','') AS responsible,coalesce(a.detalhes->>'notes','') AS notes,
             coalesce(u.name,'Administrador') AS author,
@@ -484,11 +610,14 @@ component output=false {
             if(compare(prior.version,expectedVersion)!=0) throw(type="StudyAccess.Conflict",message="Outro administrador atualizou esta etapa. Confira o estado atual antes de validar novamente.");
             if(prior.completed!=completed) {
                 // The draft, earlier checks, partner track and reopening a step stay independent.
-                if(completed && listFind("aprovacao-anual,antecipacao-anual,abertura-anual",stepKey))
+                var reviewedScope="";
+                if(completed && listFind("aprovacao-anual,antecipacao-anual,abertura-anual",stepKey)) {
                     new estudo.includes.StudyMaintenance().requireClear();
+                    reviewedScope=new estudo.includes.StudyControl().requireReviewed();
+                }
                 var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='anual-2026'"));
                 audit(actorId,"LAUNCH_STEP_VALIDATION","launch_checklist",product.id,
-                    {"release":current.release,"step":stepKey,"completed":completed,"previous_version":prior.version});
+                    {"release":current.release,"step":stepKey,"completed":completed,"previous_version":prior.version,"reviewed_scope":reviewedScope});
             }
             var result=launchChecklistState();
         }
@@ -523,7 +652,11 @@ component output=false {
         actor(actorId,true);
         return {"campaigns":rows(db("SELECT c.id,c.codigo,c.titulo,c.status,c.version,c.beneficio_percentual,p.codigo AS produto_codigo FROM estudo.campanhas c JOIN estudo.produtos p ON p.id=c.produto_id ORDER BY c.id")),
             "vouchers":rows(db("SELECT v.id,v.campanha_id,c.titulo AS campanha,v.email_destinatario,v.status,v.solicitacao_id,v.resgatado_por,CAST(v.expira_em AS text) AS expira_em,(v.expira_em<=clock_timestamp()) AS expired,CAST(v.criado_em AS text) AS criado_em FROM estudo.vouchers v JOIN estudo.campanhas c ON c.id=v.campanha_id ORDER BY v.id DESC LIMIT 200")),
-            "requests":rows(db("SELECT s.id,s.usuario_id,u.name AS name,u.email,s.kind,s.empresa,s.perfil,s.mensagem,s.status,CAST(s.criado_em AS text) AS criado_em FROM estudo.solicitacoes s JOIN public.tb_usuarios u ON u.id=s.usuario_id ORDER BY CASE WHEN s.status='PENDING' THEN 0 ELSE 1 END,s.id DESC LIMIT 200")),
+            "requests":rows(db("SELECT " & inquiryFields() & ",s.usuario_id,u.name AS name,u.email,
+                CASE WHEN last_event.detalhes->>'stage'<>'PENDING' THEN reviewer.name ELSE '' END AS reviewer
+                FROM estudo.solicitacoes s JOIN public.tb_usuarios u ON u.id=s.usuario_id JOIN estudo.produtos p ON p.id=s.produto_id "
+                & inquiryJoin() & " LEFT JOIN public.tb_usuarios reviewer ON reviewer.id=last_event.ator_id
+                ORDER BY CASE WHEN s.status='PENDING' THEN 0 ELSE 1 END,s.id DESC LIMIT 200")),
             "accesses":rows(db("SELECT a.id,a.usuario_id,u.name AS name,u.email,a.produto_id,p.titulo,a.status,a.voucher_id,CAST(a.concedido_em AS text) AS concedido_em FROM estudo.acessos a JOIN public.tb_usuarios u ON u.id=a.usuario_id JOIN estudo.produtos p ON p.id=a.produto_id ORDER BY a.id DESC LIMIT 200")),
             "metrics":one(db("SELECT (SELECT count(*) FROM estudo.solicitacoes WHERE status='PENDING') AS pending_requests,(SELECT count(*) FROM estudo.vouchers WHERE status='READY' AND expira_em>clock_timestamp()) AS ready_vouchers,(SELECT count(DISTINCT usuario_id) FROM estudo.acessos WHERE status='ACTIVE') AS active_readers,(SELECT count(DISTINCT usuario_id) FROM estudo.interesses WHERE kind='ANUAL' AND status='ACTIVE') AS annual_interests"))};
     }
@@ -607,7 +740,8 @@ component output=false {
         actor(actorId,true);idp(requestId);limitText(note,1000,true);var result={};
         transaction {
             actor(actorId,true);
-            result=one(db("SELECT id,status FROM estudo.solicitacoes WHERE id=:id FOR UPDATE",{id=idp(requestId)}));
+            result=one(db("SELECT s.id,s.status FROM estudo.solicitacoes s JOIN estudo.produtos p ON p.id=s.produto_id
+                WHERE s.id=:id AND p.codigo<>'anual-2026' FOR UPDATE OF s",{id=idp(requestId)}));
             if(result.status=="INVITED") throw(type="StudyAccess.Conflict",message="O pedido já recebeu um convite. Revogue o voucher para cancelar esse acesso.");
             if(result.status=="PENDING") {
                 result=one(db("UPDATE estudo.solicitacoes SET status='DECLINED',decidido_por=:a,decidido_em=clock_timestamp(),nota=:n WHERE id=:id RETURNING id,status",{a=idp(actorId),n=p(trim(note)),id=idp(requestId)}));

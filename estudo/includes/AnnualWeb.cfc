@@ -122,6 +122,24 @@ component output=false {
         return items;
     }
 
+    // O índice da central reutiliza o catálogo do leitor, sem montar o JSON completo.
+    public struct function controlIndex() {
+        var list = catalog();
+        var runs = editions();
+        var pending = runs.recordCount ? runs.id[1] : 0;
+        var current = 0;
+        for (var item in list) {
+            if (!current && fileExists(readyFile(item.edicao))) current=item.edicao;
+            // O pacote de cada anotação deve continuar acessível após um
+            // novo empacotamento da mesma execução congelada.
+            item["pacotes"]=[];
+            for (var v=item.pacote; v>=3; v--) {
+                if (fileExists(variables.root & item.edicao & "-v" & v & ".json")) arrayAppend(item.pacotes,v);
+            }
+        }
+        return {"edicoes":list,"recente":pending,"edicao":current};
+    }
+
     public string function read(string edition="",boolean includeCatalog=false,string packageVersion="") {
         var fixed=len(edition)>0;
         check(!fixed || reFind("^[1-9][0-9]{0,14}$",edition),"Edição inválida.");

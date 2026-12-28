@@ -13,8 +13,170 @@
   const truth=value=>value===true || value===1 || value==='1' || value==='true';
   const canRead=product=>product?.status==='ACTIVE' && truth(product.can_read ?? product.allowed);
 
+  const annualCode='anual-2026';
+  const reviewLabels={PENDING:'Recebida',IN_REVIEW:'Em análise',ANSWERED:'Respondida',DECLINED:'Encerrada sem liberação',INVITED:'Convite emitido'};
+  const inquiry=$('#inquiry');
+  const fields=inquiry.elements;
+  let selectedInquiry=null;
+
+  // The allowlisted login redirects deliberately drop fragments.
+  try {
+    const saved=JSON.parse(sessionStorage.getItem('rr-study-return'));
+    sessionStorage.removeItem('rr-study-return');
+    if(!location.hash && Array.isArray(saved) && Date.now()-saved[1]>=0 && Date.now()-saved[1]<300000 &&
+       (saved[0]==='#imprensa' || tabs.some(t=>t.hash===saved[0])))history.replaceState(null,'',saved[0]);
+  } catch(ignore){}
+
+  function readerCountFields(){
+    const personal=fields.profile.value==='INDIVIDUAL';
+    const press=fields.profile.value==='IMPRENSA';
+    $('#company-label span').textContent=press?'Veículo ou canal':'Empresa ou instituição';
+    $('#company-label').hidden=fields.company.disabled=personal;
+    $('#readers-label').hidden=fields.readers.disabled=personal;
+  }
+  fields.profile.addEventListener('change',readerCountFields);
+
+  function showInquiryForm(entry) {
+    const profile=location.hash==='#imprensa'?'IMPRENSA':entry?.profile;
+    fields.profile.value=['EMPRESA','INSTITUICAO','INDIVIDUAL','IMPRENSA'].includes(profile)?profile:'EMPRESA';
+    fields.company.value=entry?.empresa||'';
+    fields.readers.value=entry?.readers||1;
+    fields.purpose.value=entry?.mensagem||'';
+    readerCountFields();
+    $('#inquiry-cancel').hidden=!entry;
+    inquiry.querySelector('button').textContent=entry?'Reenviar solicitação':'Enviar solicitação';
+    inquiry.querySelector('.inline-notice').textContent='';
+    inquiry.hidden=false;
+  }
+  function renderInquiry(entry) {
+    selectedInquiry=entry||null;
+    const current=$('#inquiry-current');
+    current.replaceChildren();
+    current.hidden=!entry;
+    inquiry.hidden=!!entry;
+    if(!entry){showInquiryForm(null);return}
+    const title='Solicitação '+entry.id+' · '+(reviewLabels[entry.stage]||reviewLabels[entry.status]||entry.status);
+    const detail=[entry.perfil,entry.empresa,entry.updated].filter(Boolean).join(' · ');
+    current.append(el('b',title),el('p',detail,'muted'),el('p',entry.mensagem,'copy'));
+    if(entry.reply)current.append(el('strong','Resposta da equipe'),el('p',entry.reply,'copy'));
+    if(entry.status!=='INVITED'){
+      current.append(el('p','Há uma solicitação por conta para esta edição. Para mudar de modalidade ou acrescentar outra necessidade, edite o texto e reenvie. A equipe vai reavaliar o pedido.','muted'));
+      const edit=el('button',entry.status==='DECLINED'?'Reabrir solicitação':'Editar solicitação','secondary');
+      edit.type='button';
+      edit.addEventListener('click',()=>{showInquiryForm(entry);fields.profile.focus()});
+      current.append(edit);
+    }
+  }
+  $('#inquiry-cancel').addEventListener('click',()=>{inquiry.hidden=true;$('#inquiry-current button')?.focus()});
+  inquiry.addEventListener('submit',async event=>{
+    event.preventDefault();
+    const msg=inquiry.querySelector('.inline-notice'),button=inquiry.querySelector('button');
+    if(button.disabled)return;
+    const personal=fields.profile.value==='INDIVIDUAL';
+    const payload={profile:fields.profile.value,company:personal?'':fields.company.value.trim(),
+      readers:personal?'1':fields.readers.value,purpose:fields.purpose.value.trim()};
+    if(!payload.purpose||(!personal&&!payload.company)){msg.textContent='Preencha os campos obrigatórios.';return}
+    button.disabled=$('#inquiry-cancel').disabled=true;
+    msg.textContent='Registrando solicitação…';
+    let saved=false;
+    try{
+      const result=await api('annualInquiry',{message:JSON.stringify(payload),requestId:selectedInquiry?.id||'0',expectedVersion:selectedInquiry?.revision_id||'0'});
+      saved=true;
+      await refresh();
+      notice('Solicitação '+result.id+' registrada. Acompanhe a resposta em Licenças e imprensa.');
+      $('#status').scrollIntoView({block:'nearest'});
+    }catch(err){
+      const text=saved?'Solicitação registrada. Recarregue a página para conferir.':err.message;
+      msg.textContent=text;
+      notice(text,true);
+    }finally{
+      button.disabled=$('#inquiry-cancel').disabled=false;
+    }
+  });
+
+  function renderLibrary(current,archive,preview,granted,benefit) {
+    const hasArchive=canRead(archive),hasPreview=canRead(preview);
+    $('#archive-panel').hidden=!hasArchive;
+    $('#my-preview').hidden=!granted&&!hasPreview;
+    $('#my-preview-status').textContent=$('#preview-status').textContent;
+    setReader('#my-preview-link',hasPreview,'/estudos/previa-anual/');
+    $('#my-access').textContent=hasArchive||hasPreview
+      ?'As leituras liberadas são pessoais. Abra a aba Licenças e imprensa para ver benefícios e solicitações.'
+      :'Ainda não há leituras privadas disponíveis. Se você recebeu um convite, confira se entrou com o e-mail indicado.';
+    const rights=$('#my-entitlements');
+    rights.replaceChildren();
+    for(const grant of current.accesses||[]) {
+      const state=grant.status==='ACTIVE'
+        ?(canRead(current.products.find(p=>p.codigo===grant.produto_codigo))?'Leitura disponível':'Aguardando publicação')
+        :(labels[grant.status]||grant.status);
+      rights.append(row(grant.titulo,state));
+    }
+    if(benefit)rights.append(row('Desconto de 50% na edição anual de 2026','Benefício registrado. O acesso à íntegra depende da compra.'));
+    if(!rights.childElementCount)rights.append(el('p','Nenhum convite resgatado ou benefício registrado nesta conta.','muted'));
+    const active=(current.requests||[]).find(q=>q.produto_codigo===annualCode);
+    $('#inquiry-link').textContent=active?'Acompanhar solicitação →':'Solicitar proposta →';
+    renderInquiry(active);
+    showInterest();
+  }
+  function showInterest() {
+    const enabled=$('#interest input').checked;
+    $('#my-interest').textContent=enabled?'Você já escolheu receber o aviso de lançamento por e-mail. A venda ainda não começou.':'Acompanhe o lançamento ou solicite uma proposta para você ou sua equipe.';
+    $('#notice-link').textContent=enabled?'Rever preferência':'Aviso de lançamento';
+  }
+  function adminInquiry(q) {
+    const detail=[q.perfil,q.empresa,q.updated,reviewLabels[q.stage]||reviewLabels[q.status],q.reviewer?'Responsável · '+q.reviewer:''].filter(Boolean).join(' · ');
+    const block=row('Solicitação '+q.id+' · '+(q.name||q.email),detail);
+    block.append(el('p',q.email),el('p',q.mensagem,'copy'));
+    if(q.reply)block.append(el('strong','Resposta publicada'),el('p',q.reply,'copy'));
+    if(q.status!=='PENDING')return block;
+    const editor=el('details'),form=el('form');
+    editor.append(el('summary','Atualizar atendimento'));
+    const progress=el('label','Andamento'),select=el('select');
+    for(const key of ['IN_REVIEW','ANSWERED','DECLINED']){
+      const option=el('option',reviewLabels[key]);
+      option.value=key;
+      select.append(option);
+    }
+    progress.append(select);
+    const label=el('label','Resposta visível ao solicitante'),reply=el('textarea');
+    reply.maxLength=1000;reply.rows=3;reply.value=q.reply||'';
+    label.append(reply);
+    const button=el('button','Registrar na biblioteca'),msg=el('p','','inline-notice');
+    msg.setAttribute('role','status');
+    form.append(progress,label,el('p','Use somente informações destinadas ao leitor. Você ficará como responsável por esta atualização.','muted'),button,msg);
+    form.addEventListener('submit',async event=>{
+      event.preventDefault();
+      if(button.disabled)return;
+      if(select.value!=='IN_REVIEW'&&!reply.value.trim()){msg.textContent='Escreva a resposta antes de registrar.';return}
+      button.disabled=true;
+      let saved=false;
+      try{
+        await api('reviewAnnualInquiry',{requestId:q.id,expectedVersion:q.revision_id,status:select.value,note:reply.value.trim()});
+        saved=true;
+        const latest=await api('adminOverview');
+        const updated=(latest.requests||[]).find(r=>r.id===q.id);
+        if(!updated)throw Error();
+        const replacement=adminInquiry(updated);
+        const updatedMsg=el('p','Atendimento atualizado. A resposta está disponível na biblioteca.','inline-notice');
+        updatedMsg.tabIndex=-1;
+        replacement.append(updatedMsg);
+        block.replaceWith(replacement);
+        updatedMsg.focus();
+        renderMetrics(latest.metrics);
+      }catch(err){
+        msg.textContent=saved?'Atendimento atualizado. Recarregue para conferir.':err.message;
+        button.disabled=saved;
+      }
+    });
+    editor.append(form);
+    block.append(editor);
+    return block;
+  }
+
   function selectTab() {
-    const active=tabs.find(link=>!link.hidden && link.hash===location.hash) || (document.body.dataset.tab==='especiais' ? $('#special-link') : $('#annual-link'));
+    const hash=location.hash==='#imprensa'?'#licencas':location.hash;
+    if (location.hash==='#imprensa' && !selectedInquiry){fields.profile.value='IMPRENSA';readerCountFields()}
+    const active=tabs.find(link=>!link.hidden && link.hash===hash) || (document.body.dataset.tab==='especiais' ? $('#special-link') : $('#annual-link'));
     for(const link of tabs) {
       const selected=link===active;
       $(link.hash).hidden=!selected;
@@ -22,6 +184,8 @@
       link.tabIndex=selected?0:-1;
     }
     $('#partner').hidden=active.id!=='annual-link';
+    const nav=$('.tabs');
+    if(active.offsetLeft<nav.scrollLeft || active.offsetLeft+active.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=active.offsetLeft-16;
   }
 
   $('.tabs').setAttribute('role','tablist');
@@ -62,7 +226,7 @@
 
     const products=current.products||[];
     const archive=products.find(p=>p.codigo===archivedCode);
-    $('#archive-link').hidden=!canRead(archive);
+
     setReader('#read-link',canRead(archive),'/estudos/leitor/?ano=2026');
 
     const preview=products.find(p=>p.codigo===annualPreviewCode);
@@ -88,21 +252,29 @@
       $('#benefits').append(note);
     }
 
+    renderLibrary(current,archive,preview,granted,benefit);
     $('#admin-link').hidden=!admin;
     selectTab();
-    if(admin)await renderAdmin(products);
+    if(admin)try{await renderAdmin(products)}catch(err){$('#admin-inquiries').textContent=err.message}
   }
 
-  async function renderAdmin(products) {
-    const data=await api('adminOverview');
-    const campaigns=data.campaigns||[],requests=data.requests||[],vouchers=data.vouchers||[],accesses=data.accesses||[];
-    const metrics=[['Interesse no anual',data.metrics.annual_interests],['Leitores com acesso',data.metrics.active_readers],
-      ['Pedidos em análise',data.metrics.pending_requests],['Vouchers dentro do prazo',data.metrics.ready_vouchers]];
+  function renderMetrics(summary) {
+    const metrics=[['Interesse no anual',summary.annual_interests],['Leitores com acesso',summary.active_readers],
+      ['Pedidos em análise',summary.pending_requests],['Vouchers dentro do prazo',summary.ready_vouchers]];
     $('#metrics').replaceChildren(...metrics.map(([title,value])=>{
       const block=el('div',undefined,'metric');
       block.append(el('b',value),el('span',title));
       return block;
     }));
+  }
+
+  async function renderAdmin(products) {
+    const data=await api('adminOverview');
+    const campaigns=data.campaigns||[],requests=data.requests||[],vouchers=data.vouchers||[],accesses=data.accesses||[];
+    renderMetrics(data.metrics);
+    const annualRequests=requests.filter(q=>q.produto_codigo===annualCode);
+    $('#admin-inquiries').replaceChildren(...annualRequests.map(adminInquiry));
+    if(!annualRequests.length)$('#admin-inquiries').append(el('p','Nenhuma solicitação do anual na lista mais recente.','muted'));
 
     $('#campaigns').replaceChildren();
     $('#archived-campaigns').replaceChildren();
@@ -128,13 +300,14 @@
     }
     if(!$('#campaigns').childElementCount)$('#campaigns').append(el('p','Nenhuma campanha anual cadastrada.','muted'));
 
-    $('#admin-requests').replaceChildren(...requests.map(q=>{
+    const archivedRequests=requests.filter(q=>q.produto_codigo!==annualCode);
+    $('#admin-requests').replaceChildren(...archivedRequests.map(q=>{
       const r=row('#'+q.id+' · '+(q.name||q.nome||q.email||''),(labels[q.status]||q.status)+' · '+(labels[q.kind]||q.kind)+' · '+q.empresa+' · '+q.perfil);
       r.append(el('p',q.email||''),el('p',q.mensagem||''));
       if(q.status==='PENDING')r.append(actionButton('Encerrar sem convite','adminDeclineRequest',{requestId:q.id,note:'Pedido encerrado pela revisão administrativa.'}));
       return r;
     }));
-    if(!requests.length)$('#admin-requests').append(el('p','Nenhum pedido recebido.','muted'));
+    if(!archivedRequests.length)$('#admin-requests').append(el('p','Nenhum pedido recebido.','muted'));
     $('#admin-vouchers').replaceChildren(...vouchers.map(v=>{
       const state=v.status==='READY' && truth(v.expired)?'Vencido':labels[v.status]||v.status;
       const r=row('Voucher #'+v.id+' · '+v.email_destinatario,state+' · '+(v.campanha||v.campanha_titulo||'Campanha #'+v.campanha_id)+' · Prazo '+(v.expira_em||''));
@@ -159,6 +332,7 @@
       button.disabled=input.disabled=true;
       try {
         await api('interest',{kind,enabled:String(input.checked)});
+        if(kind==='ANUAL')showInterest();
         notice(input.checked?confirmation:'Preferência atualizada. Você não receberá estes avisos.');
       } catch(err) {
         notice(err.message,true);
@@ -169,5 +343,14 @@
   }
   bindInterest('#interest','ANUAL','Interesse registrado. Você receberá o aviso do estudo anual.');
   bindInterest('#editorial-interest','EDITORIAL','Preferência registrada. Você receberá os avisos dos especiais.');
+  document.querySelectorAll('.study-library main a[href^="#"]:not(.tabs a)').forEach(link=>{
+    link.addEventListener('click',event=>{
+      const tab=tabs.find(t=>t.hash===link.hash&&!t.hidden);
+      if(!tab)return;
+      event.preventDefault();
+      tab.click();
+      tab.focus();
+    });
+  });
   refresh().catch(err=>notice(err.message,true));
 })();

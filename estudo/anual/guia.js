@@ -26,21 +26,24 @@
     ?(value===prior?'sem alteração':(value>prior?'+':'−')+fmt(Math.abs(value-prior))):'sem base comum';
   const fields=[['participacoes','Chegadas'],['cadastradas','Cadastradas'],['com_coleta','Com coleta'],['com_concluintes','Com chegadas'],['pares','Pares']];
   const sources=[['mapa','Pareamento'],['idade','Idades'],['maratonas','Maratonas'],['entrada','Entrada'],['geral','Geral']];
-  function difference(row,prior) {
+  function difference(row,prior,revisao=true) {
     if (!prior) return 'Primeira edição disponível no acervo.';
     const a={...row.base,pares:row.pares}, b={...prior.base,pares:prior.pares};
     const changes=fields.filter(([key])=>a[key]!==b[key]).map(([key,label])=>label+' '+delta(a[key],b[key]));
     const inputs=sources.filter(([k])=>row[k]!==prior[k]).map(([k,label])=>label+' '+(prior[k]??'—')+' → '+(row[k]??'—'));
     if (row.corte!==prior.corte) changes.unshift('corte de '+date(prior.corte)+' para '+date(row.corte));
-    if (row.correcao!==prior.correcao) changes.push('revisão R09 alterada');
-    else if (row.nota!==prior.nota) changes.push('nota editorial alterada');
-    return 'Desde a edição '+prior.edicao+' · '+[changes.join(' · ')||'Mesmos volumes e cobertura', ...inputs].join(' · ')+'.';
+    if (revisao) {
+      if (row.correcao!==prior.correcao) changes.push('revisão R09 alterada');
+      else if (row.nota!==prior.nota) changes.push('nota editorial alterada');
+    }
+    return 'Desde a edição '+prior.edicao+' · '+[changes.join(' · ')||'Mesmos volumes e cobertura', ...(revisao?inputs:[])].join(' · ')+'.';
   }
-  function address(base,ed,hash,{local,rota,confronto,selecao}={}) {
+  function address(base,ed,hash,{local,rota,confronto,selecao,revisao}={}) {
     const result=new URL(base);
     result.username=result.password=result.search=result.hash='';
     const p=result.searchParams;
     p.set('ano','2026');
+    if (revisao===true) p.set('revisao','1');
     if(ed) {
       p.set('edicao',ed.edicao);
       if(ed.pacote) p.set('pacote',ed.pacote);
@@ -76,6 +79,7 @@
   const $=id=>document.getElementById(id);
   const main=$('content'), dialog=$('guia-painel'), tools=$('guia-ferramentas');
   const args=new URL(location.href).searchParams;
+  const revisao=window.LeituraAnual?.revisao===true;
   const local=available(args.get('local'),[...states,...regions]);
   const uf=states.includes(local);
   const saved=decode(args.get('selecao'));
@@ -85,23 +89,23 @@
   const sections=()=>[...main.querySelectorAll(':scope > section')];
   const section=id=>$(id)?.closest('#content > section');
   const label=page=>page.dataset.label||page.querySelector('h2').textContent.replace(/\.$/,'');
-  const stamp=()=>`Edição ${live.edicao} · pacote ${live.pacote} · corte em ${date(cut)}`;
+  const stamp=()=>`Edição ${live.edicao} · ${revisao?'pacote '+live.pacote+' · ':''}corte em ${date(cut)}`;
   const link=(target,text)=>`<a href="#${esc(target)}">${esc(text)}</a>`;
   function editions() {
-    return `<div class="gd16"><div class="gd16-intro"><p>${pinned()?'Referência fixada':'Leitura automática'} · ${stamp()}. Cada link abaixo fixa os dados e o pacote de quadros daquela publicação. Pacotes antigos podem ter menos análises. A apresentação do leitor continua evoluindo.</p>
-      <a class="gd16-btn" href="?ano=2026#resumo">Abrir a mais recente ↗</a></div>
-      <p>Compare o período e a cobertura antes de interpretar diferenças. Os números das fontes identificam as apurações usadas em cada edição. Uma revisão pode alterar um resultado mesmo com o mesmo corte.</p>
+    return `<div class="gd16"><div class="gd16-intro"><p>${pinned()?'Referência fixada':'Leitura automática'} · ${stamp()}. ${revisao?'Cada link abaixo fixa os dados e o pacote de quadros daquela publicação. Pacotes antigos podem ter menos análises. A apresentação do leitor continua evoluindo.':'Use o link fixo para citar os números de uma edição. Versões anteriores podem ter menos análises.'}</p>
+      <a class="gd16-btn" href="${esc(address(location.href,null,'resumo',{revisao}))}">Abrir a mais recente ↗</a></div>
+      <p>Compare o período e a cobertura antes de interpretar diferenças. ${revisao?'Os números das fontes identificam as apurações usadas em cada edição. ':''}Uma revisão pode alterar um resultado mesmo com o mesmo corte.</p>
       <div class="gd16-history">${live.edicoes.map((item,i,rows)=>{
         const here=item.edicao===live.edicao&&item.pacote===live.pacote;
         const values={...item.base,pares:item.pares};
         return `<article ${here?'aria-current="true"':''}>
           <div class="gd16-ed"><h3>Edição ${item.edicao} ${here?'<small>Em leitura</small>':''}</h3>
-          <span>Consolidada em ${date(item.data)} · pacote ${item.pacote}${item.pacote>=8?' com comparador':''} · 01/01 a ${date(item.corte)} · última prova com chegadas em ${date(item.base.ultima_prova)}</span></div>
+          <span>Consolidada em ${date(item.data)}${revisao?' · pacote '+item.pacote:''}${item.pacote>=8?' · com comparador':''} · 01/01 a ${date(item.corte)} · última prova com chegadas em ${date(item.base.ultima_prova)}</span></div>
           <dl>${fields.map(([key,name])=>`<div><dt>${name}</dt><dd>${fmt(values[key])}</dd></div>`).join('')}</dl>
-          <p class="gd16-delta">${esc(difference(item,rows[i+1]))}</p>
-          <p>${esc(item.nota||'Sem nota adicional nesta edição.')}</p>
-          <p>Fontes · ${sources.map(([k,l])=>esc(l+' '+(item[k]??'—'))).join(' · ')}</p>
-          <a class="gd16-btn" href="${esc(address(location.href,item,'resumo'))}">Abrir edição ${item.edicao} fixada ↗</a>
+          <p class="gd16-delta">${esc(difference(item,rows[i+1],revisao))}</p>
+          ${revisao?`<p>${esc(item.nota||'Sem nota adicional nesta edição.')}</p>
+          <p>Fontes · ${sources.map(([k,l])=>esc(l+' '+(item[k]??'—'))).join(' · ')}</p>`:''}
+          <a class="gd16-btn" href="${esc(address(location.href,item,'resumo',{revisao}))}">Abrir edição ${item.edicao} fixada ↗</a>
           <button type="button" data-gd-cite="${i}">Copiar referência</button>
         </article>`;
       }).join('')}</div><p role="status" class="gd16-result"></p></div>`;
@@ -252,7 +256,7 @@
     history.replaceState(history.state,'',url);
     refresh();
   }
-  const citation=(item,target,url)=>`Road Runners. O Brasil que Corre · Provas 2026. ${target}. Edição ${item.edicao}, pacote ${item.pacote}, dados até ${date(item.corte)}. ${url}`;
+  const citation=(item,target,url)=>`Road Runners. O Brasil que Corre · Provas 2026. ${target}. Edição ${item.edicao}, versão ${item.pacote}, dados até ${date(item.corte)}. ${url}`;
   async function copy(text,area) {
     try {
       await navigator.clipboard.writeText(text);
@@ -279,9 +283,9 @@
         <optgroup label="Regiões">${dropdown(regions)}</optgroup><optgroup label="UFs">${dropdown(states)}</optgroup></select></label>
         <button type="button" id="guia-aplicar" class="gd16-btn">Aplicar</button></div>
       <p>${esc(placeLabel(page))} Aplicar reabre esta seção com o novo território nos filtros compatíveis e reinicia os demais seletores. O confronto mantém suas duas escolhas.</p>
-      <a id="guia-limpar" href="${esc(address(location.href,pinned(),id))}">Restaurar seleção inicial e sair do roteiro</a>
+      <a id="guia-limpar" href="${esc(address(location.href,pinned(),id,{revisao}))}">Restaurar seleção inicial e sair do roteiro</a>
       <h3>Compartilhar este quadro</h3>
-      <p>O link fixo preserva a edição e o pacote. O automático acompanha as próximas consolidações. Ambos exigem acesso ao estudo.</p>
+      <p>O link fixo preserva os dados e os quadros da edição. O automático acompanha as próximas atualizações. Ambos exigem acesso ao estudo.</p>
       <p>${items.length&&!token?'Seleção extensa demais para o link. Os seletores locais ficarão de fora.':'Seguem os seletores do quadro, o recorte comum, o roteiro e o confronto.'} Buscas, simulações digitadas, abas e páginas de tabelas ficam de fora.</p>
       <div class="gd16-actions"><button type="button" data-gd-copy="fixed" class="gd16-btn">Copiar link fixo</button>
         <button type="button" data-gd-copy="latest">Copiar link automático</button>
@@ -297,7 +301,7 @@
       }
     };
     $('guia-aplicar').onclick=()=>{
-      const url=address(location.href,pinned(),id,{...options,local:$('guia-local').value,selecao:''});
+      const url=address(location.href,pinned(),id,{...options,revisao,local:$('guia-local').value,selecao:''});
       if(location.href===url) location.reload();
       else location.assign(url);
     };

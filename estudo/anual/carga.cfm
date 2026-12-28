@@ -1,7 +1,7 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfinclude template="_guard.cfm"/>
 <cfscript>
-// Congelamentos da edição interna de 23/12. O recibo compara os valores anteriores
+// Congelamentos da edição interna de 27/12. O recibo compara os valores anteriores
 // às deduções do caderno. A página não lê resultados individuais nem executa as células.
 function cargaNumero(required numeric valor) {
     return replace(numberFormat(arguments.valor,","),",",".","all");
@@ -34,16 +34,16 @@ try {
               AND c.version=r.cell_version AND r.sql_text=trim(c.content)
               AND r.frozen AND r.status='ok' AND NOT r.truncated
               AND jsonb_array_length(r.result->'rows')=r.row_count
-              AND ((r.id=804 AND r.cell_id=604 AND c.notebook_id =69 AND r.cell_version=1 AND r.row_count=24 AND md5(CAST(r.result AS text))='03d699f5799032886da7d149c1566717')
-                OR (r.id=806 AND r.cell_id=589 AND c.notebook_id =69 AND r.cell_version=3 AND r.row_count=24 AND md5(CAST(r.result AS text))='af3e34554b02a709be2875126efd863d')
-                OR (r.id=812 AND r.cell_id=607 AND c.notebook_id IN (69,70) AND r.cell_version=1 AND r.row_count=24 AND md5(CAST(r.result AS text))='9d674eaefa972f35819ed7bd2e53adc7'))
+              AND ((r.id=852 AND r.cell_id=615 AND c.notebook_id =69 AND r.cell_version=1 AND r.row_count=24 AND md5(CAST(r.result AS text))='feb11c7df5c3cf65ae9adfe8dde61f1c')
+                OR (r.id=854 AND r.cell_id=589 AND c.notebook_id =69 AND r.cell_version=4 AND r.row_count=24 AND md5(CAST(r.result AS text))='2faa3cc6a401b6ea8e348a347f5cab11')
+                OR (r.id=859 AND r.cell_id=618 AND c.notebook_id IN (69,70) AND r.cell_version=1 AND r.row_count=24 AND md5(CAST(r.result AS text))='a19193a5e27fa626b6a812e8b1f2476b'))
         )
         SELECT CAST(m.linhas AS text) AS meses_json, CAST(b.linhas AS text) AS bruto_json,
             CAST(d.linhas AS text) AS ajustes_json,
             to_char(m.frozen_at AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS congelado,
-            to_regclass('estudo.fat_perfil_br_2026_20261223_audit') IS NOT NULL AS tem_recibo
-        FROM fontes m JOIN fontes b ON b.id=804 JOIN fontes d ON d.id=812
-        WHERE m.id=806",{},cargaOpcoes);
+            to_regclass('estudo.fat_perfil_br_2026_20261227_audit') IS NOT NULL AS tem_recibo
+        FROM fontes m JOIN fontes b ON b.id=852 JOIN fontes d ON d.id=859
+        WHERE m.id=854",{},cargaOpcoes);
     if(cargaControle.recordCount!=1) throw(type="Study.Missing",message="Conferir congelamentos e controles.");
     cargaLinhas=deserializeJSON(cargaControle.meses_json[1]);
     cargaAntes=deserializeJSON(cargaControle.bruto_json[1]);
@@ -54,7 +54,7 @@ try {
         cargaResumoAntes=duplicate(cargaResumo);
         for(cargaMes=1;cargaMes<=12;cargaMes++) {
             cargaItem=cargaLinhas[(cargaAno-2025)*12+cargaMes];
-            if(cargaItem.ano!=cargaAno || cargaItem.mes!=cargaMes || compare(cargaItem.corte,cargaAno&"-12-22")!=0
+            if(cargaItem.ano!=cargaAno || cargaItem.mes!=cargaMes || compare(cargaItem.corte,cargaAno&"-12-26")!=0
                 || cargaItem.coletadas>cargaItem.cadastradas || cargaItem.com_conclusoes>cargaItem.coletadas
                 || cargaItem.femininas>cargaItem.participacoes || cargaItem.participacoes<=0)
                 throw(type="Study.Invalid",message="Conferir competência.");
@@ -67,7 +67,7 @@ try {
                 || !cargaAjuste.confere || cargaAjuste.divergencias!=0
                 || compare(cargaOrigem.ultima_prova,cargaAjuste.fis_ultima_prova)!=0
                 || compare(cargaItem.ultima_prova,cargaAjuste.ultima_prova)!=0)
-                throw(type="Study.Invalid",message="Conferir a competência e as provas do controle de 23/12.");
+                throw(type="Study.Invalid",message="Conferir a competência e as provas do controle de 27/12.");
             for(cargaCampo in cargaResumo) {
                 if(cargaOrigem[cargaCampo]!=cargaAjuste["fis_" & cargaCampo]
                     || cargaItem[cargaCampo]!=cargaAjuste[cargaCampo]
@@ -82,12 +82,12 @@ try {
         cargaResumoAntes.ultima_prova=cargaOrigem.ultima_prova;
         cargaTotaisAntes[cargaAno]=cargaResumoAntes;
     }
-    if(cargaTotaisAntes[2025].participacoes!=5286399 || cargaTotaisAntes[2026].participacoes!=7106816
-        || cargaTotais[2025].participacoes!=5216509 || cargaTotais[2026].participacoes!=7057468
-        || cargaTotais[2025].femininas!=2761518 || cargaTotais[2026].femininas!=3840925
-        || cargaTotais[2025].cadastradas!=9226 || cargaTotais[2026].cadastradas!=12728
-        || cargaTotais[2025].coletadas!=5076 || cargaTotais[2026].coletadas!=8349
-        || cargaTotais[2025].com_conclusoes!=5074 || cargaTotais[2026].com_conclusoes!=8299)
+    if(cargaTotaisAntes[2025].participacoes!=5287174 || cargaTotaisAntes[2026].participacoes!=7106816
+        || cargaTotais[2025].participacoes!=5217284 || cargaTotais[2026].participacoes!=7057468
+        || cargaTotais[2025].femininas!=2761890 || cargaTotais[2026].femininas!=3840925
+        || cargaTotais[2025].cadastradas!=9231 || cargaTotais[2026].cadastradas!=12744
+        || cargaTotais[2025].coletadas!=5078 || cargaTotais[2026].coletadas!=8349
+        || cargaTotais[2025].com_conclusoes!=5076 || cargaTotais[2026].com_conclusoes!=8299)
         throw(type="Study.Invalid",message="Totais da revisão divergentes.");
     cargaControleOK=true;
 } catch(any cargaErroControle) {
@@ -99,19 +99,19 @@ if(cargaControleOK && cargaControle.tem_recibo[1]) {
             SELECT status,to_char(loaded_at AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS hora,
                    to_char(cutoff,'YYYY-MM-DD') AS corte, CAST(periodos AS text) AS periodos_json,
                    CAST(monthly_rows AS text) AS meses_json, CAST(quality->>'fact' AS bigint) AS total_fato
-            FROM estudo.fat_perfil_br_2026_20261223_audit WHERE singleton
-              AND snapshot_id='363004074:363004074:'
-              AND quality->'manutencao'->>'controle_mensal'='804'
-              AND quality->'duplicidades'->>'execucao'='802'
-              AND quality->'duplicidades'->>'md5_resultado'='fc1467420295c0e91a246e3f0f3f4705'",{},cargaOpcoes);
+            FROM estudo.fat_perfil_br_2026_20261227_audit WHERE singleton
+              AND snapshot_id='364999991:364999991:'
+              AND quality->'manutencao'->>'controle_mensal'='852'
+              AND quality->'duplicidades'->>'execucao'='851'
+              AND quality->'duplicidades'->>'md5_resultado'='de065af83492eac8d3506e1f6f90a9ae'",{},cargaOpcoes);
         if(cargaRecibo.recordCount!=1) throw(type="Study.Missing",message="Recibo ausente.");
         cargaReciboData=cargaRecibo.hora[1];
         cargaStatus=cargaRecibo.status[1];
-        if(compare(cargaRecibo.corte[1],"2026-12-22")!=0) arrayAppend(cargaDivergencias,"Corte da carga diferente de 22/12/2026.");
+        if(compare(cargaRecibo.corte[1],"2026-12-26")!=0) arrayAppend(cargaDivergencias,"Corte da carga diferente de 26/12/2026.");
         if(cargaStatus!="ready_for_review") arrayAppend(cargaDivergencias,"Conferir o estado da carga.");
         // O recibo anual de 2025 fica fora do comparativo parcial.
         for(cargaPeriodo in deserializeJSON(cargaRecibo.periodos_json[1])) {
-            if(listFind("2025,2026",cargaPeriodo.ano) && compare(cargaPeriodo.fim,cargaPeriodo.ano&"-12-22")==0) {
+            if(listFind("2025,2026",cargaPeriodo.ano) && compare(cargaPeriodo.fim,cargaPeriodo.ano&"-12-26")==0) {
                 if(structKeyExists(cargaFisica,cargaPeriodo.ano)) throw(type="Study.Invalid",message="Período repetido.");
                 cargaFisica[cargaPeriodo.ano]=cargaPeriodo;
             }
@@ -145,20 +145,20 @@ if(cargaControleOK) {
             SELECT CAST(r.result->'rows'->0 AS text) AS indicador,r.row_count
             FROM estudo.notebook_runs r JOIN estudo.notebook_cells c ON c.id=r.cell_id
             JOIN estudo.notebooks n ON n.notebook_id=c.notebook_id
-            JOIN estudo.notebook_runs x ON x.id=835 AND x.cell_id=418
+            JOIN estudo.notebook_runs x ON x.id=889 AND x.cell_id=418
             WHERE n.caderno_id=6 AND NOT n.archived AND NOT c.archived
               AND c.version=r.cell_version AND r.sql_text=trim(c.content)
               AND r.frozen AND r.status='ok' AND NOT r.truncated AND jsonb_array_length(r.result->'rows')=r.row_count
               AND x.status='ok' AND x.frozen AND NOT x.truncated AND x.row_count=1
-              AND x.cell_version=19
-              AND md5(CAST(x.result AS text))='b577f01cd4e9f812a4f19f6f34a58f81'
-              AND x.result->'rows'->0->'payload'->'meta'->>'corte'='2026-12-22'
-              AND x.result->'rows'->0->'payload'->'meta'->'bi_fonte_versionada'->>'snapshot_id'='363004074:363004074:'
-              AND x.result->'rows'->0->'payload'->'meta'->'anual_r2'->>'pares_execucao'='809'
-              AND ((r.id=807 AND r.cell_id=574 AND c.notebook_id =69 AND r.cell_version=3 AND r.row_count=1 AND md5(CAST(r.result AS text))='143f9c42f29ecebe27e1073129a1e836')
-                OR (r.id=809 AND r.cell_id=590 AND c.notebook_id =69 AND r.cell_version=4 AND r.row_count=1 AND md5(CAST(r.result AS text))='5b9679f117e1ef458d7805e99b4e2f23')
-                OR (r.id=808 AND r.cell_id=575 AND c.notebook_id =69 AND r.cell_version=3 AND r.row_count>0 AND md5(CAST(r.result AS text))='efe814ba90f306d6907d762c56c84f3f'))
-            ORDER BY CASE r.id WHEN 807 THEN 1 WHEN 809 THEN 2 WHEN 808 THEN 3 END",{},cargaOpcoes);
+              AND x.cell_version=20
+              AND md5(CAST(x.result AS text))='a3adfc724073ac3dfd665adae6b64194'
+              AND x.result->'rows'->0->'payload'->'meta'->>'corte'='2026-12-26'
+              AND x.result->'rows'->0->'payload'->'meta'->'bi_fonte_versionada'->>'snapshot_id'='364999991:364999991:'
+              AND x.result->'rows'->0->'payload'->'meta'->'anual_r2'->>'pares_execucao'='858'
+              AND ((r.id=855 AND r.cell_id=574 AND c.notebook_id =69 AND r.cell_version=4 AND r.row_count=1 AND md5(CAST(r.result AS text))='143f9c42f29ecebe27e1073129a1e836')
+                OR (r.id=858 AND r.cell_id=590 AND c.notebook_id =69 AND r.cell_version=5 AND r.row_count=1 AND md5(CAST(r.result AS text))='7bddf9a697dd7b892c52d618caa351d4')
+                OR (r.id=857 AND r.cell_id=575 AND c.notebook_id =69 AND r.cell_version=4 AND r.row_count=19 AND md5(CAST(r.result AS text))='efe814ba90f306d6907d762c56c84f3f'))
+            ORDER BY CASE r.id WHEN 855 THEN 1 WHEN 858 THEN 2 WHEN 857 THEN 3 END",{},cargaOpcoes);
         if(cargaAnalise.recordCount!=3) throw(type="Study.Missing",message="Conferir análises congeladas.");
         cargaQualidade=deserializeJSON(cargaAnalise.indicador[1]);
         cargaRecorte=deserializeJSON(cargaAnalise.indicador[2]).payload;
@@ -167,8 +167,8 @@ if(cargaControleOK) {
         cargaRotulos=["Todas as provas pareadas","Por vínculo cadastrado","Por nome normalizado","Com as mesmas distâncias"];
         cargaAnaliseOK=cargaQualidade.divergencias==0 && cargaQualidade.provas==cargaTotais[2026].com_conclusoes
             && cargaQualidade.participacoes==cargaTotais[2026].participacoes && cargaRecorte.totais[2026]==cargaTotais[2026].participacoes
-            && cargaRecorte.totais[2025]==cargaTotais[2025].participacoes && cargaRecorte.corte=="2026-12-22"
-            && cargaRecorte.referencia=="2025-12-22" && cargaMesmas.pares==cargaGrupos[2].pares+cargaGrupos[3].pares
+            && cargaRecorte.totais[2025]==cargaTotais[2025].participacoes && cargaRecorte.corte=="2026-12-26"
+            && cargaRecorte.referencia=="2025-12-26" && cargaMesmas.pares==cargaGrupos[2].pares+cargaGrupos[3].pares
             && cargaMesmas.pares==cargaMesmas.cresceram+cargaMesmas.cairam+cargaMesmas.iguais
             && cargaMesmas.concluintes_2025==cargaGrupos[2].concluintes_2025+cargaGrupos[3].concluintes_2025
             && cargaMesmas.concluintes_2026==cargaGrupos[2].concluintes_2026+cargaGrupos[3].concluintes_2026;
@@ -226,17 +226,17 @@ tbody tr:hover>*{background:#fffaed}
 <div class="launch-intro">
   <div><p class="eyebrow">BRASIL QUE CORRE PROVAS · USO INTERNO</p>
     <h1>Conferência da carga anual</h1>
-    <p><strong>De 1º de janeiro a 22 de dezembro</strong> em 2025 e 2026. Os dois períodos são parciais. O fechamento exige uma nova coleta até 31/12.</p>
+    <p><strong>De 1º de janeiro a 26 de dezembro</strong> em 2025 e 2026. Os dois períodos são parciais. O fechamento exige uma nova coleta até 31/12.</p>
   </div>
   <div><a class="button" href="/estudo/?caderno=6&amp;secao=69">Abrir notebook →</a> <a class="button" href="/estudo/bases/">Bases e espaço</a></div>
 </div>
 <cfif NOT cargaControleOK>
-<section class="receipt unavailable"><h2>Controle mensal indisponível</h2><p>Confira o controle físico 804, o consolidado 806 e a conciliação 812 no notebook.</p></section>
+<section class="receipt unavailable"><h2>Controle mensal indisponível</h2><p>Confira o controle físico 852, o consolidado 854 e a conciliação 859 no notebook.</p></section>
 <cfelse>
 <cfoutput>
 <section aria-labelledby="source">
-<h2 id="source">Eventos ativos · consolidado de 23/12</h2>
-<p class="note">Seção 69 · Célula 589, execução 806 · Leitor anual 835 · #encodeForHTML(cargaControle.congelado[1])# em Brasília</p>
+<h2 id="source">Eventos ativos · consolidado de 27/12</h2>
+<p class="note">Seção 69 · Célula 589, execução 854 · Leitor anual 889 · #encodeForHTML(cargaControle.congelado[1])# em Brasília</p>
 <div class="cards summary">
   <div class="card"><span>PARTICIPAÇÕES EM 2026</span><strong>#cargaNumero(cargaTotais[2026].participacoes)#</strong><p>Em 2025, #cargaNumero(cargaTotais[2025].participacoes)# no mesmo período.</p></div>
   <div class="card"><span>PROVAS COM COLETA EM 2026</span><strong>#cargaNumero(cargaTotais[2026].coletadas)#</strong><p>#cargaPercentual(cargaTotais[2026].coletadas,cargaTotais[2026].cadastradas)# das #cargaNumero(cargaTotais[2026].cadastradas)# provas cadastradas.</p></div>
@@ -244,7 +244,7 @@ tbody tr:hover>*{background:#fffaed}
 </div>
 <p class="note">Entram apenas eventos ativos no Brasil. Cada edição com duplicidade confirmada conta uma vez. Uma mesma pessoa pode concluir várias provas. As diferenças de volume entre os anos também refletem a cobertura da coleta.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Totais do controle por ano">
-<table aria-label="Controle de 1º de janeiro a 22 de dezembro">
+<table aria-label="Controle de 1º de janeiro a 26 de dezembro">
 <thead><tr><th scope="col">Ano</th><th scope="col">Cadastradas</th><th scope="col">Com coleta</th><th scope="col">Com conclusões</th><th scope="col">Participações</th><th scope="col">Femininas</th><th scope="col">Última prova</th></tr></thead>
 <tbody>
 <cfloop array="#cargaAnos#" index="cargaAno">
@@ -258,35 +258,35 @@ tbody tr:hover>*{background:#fffaed}
 <h2 id="adjustment-title">Revisão de 2026 · #cargaNumero(cargaTotaisAntes[2026].cadastradas-cargaTotais[2026].cadastradas)# cadastros e #cargaNumero(cargaTotaisAntes[2026].participacoes-cargaTotais[2026].participacoes)# conclusões descontados</h2>
 <p>O recorte passou de <strong>#cargaNumero(cargaTotaisAntes[2026].participacoes)#</strong> para <strong>#cargaNumero(cargaTotais[2026].participacoes)# conclusões</strong>. O estudo preserva as classificações oficiais e os vínculos dos usuários.</p>
 <p><strong>R09 · 1.007 conclusões em 38 provas.</strong> A conferência dos identificadores da execução 783 confirmou os registros de desclassificação, ausência ou abandono. Essa dedução já faz parte do saldo acima. Os três casos divergentes e os 28 alertas pelo nome permanecem no estudo.</p>
-<p class="note">A carga física já considera apenas eventos ativos e retira as cópias confirmadas na execução 802. O controle 812 confere os demais ajustes por mês, inclusive nas fichas que receberam resultados desde a última carga.</p>
+<p class="note">A carga física já considera apenas eventos ativos e retira as cópias confirmadas na execução 851. O controle 859 confere os demais ajustes por mês, inclusive nas fichas com duplicidades confirmadas.</p>
 <h2>Referência de 2025 · mesmo período</h2>
 <p>A revisão das duplicidades e das classificações reduziu o calendário em #cargaNumero(cargaTotaisAntes[2025].cadastradas-cargaTotais[2025].cadastradas)# cadastros. O total passou de <strong>#cargaNumero(cargaTotaisAntes[2025].participacoes)#</strong> para <strong>#cargaNumero(cargaTotais[2025].participacoes)#</strong>. A edição pública de 2025 permanece igual.</p>
 <details class="details"><summary>Revisão anterior e decisões mantidas</summary>
-<p>A <a href="/estudo/anual/?ano=2026&amp;edicao=800&amp;pacote=11##resumo">edição 800</a> tinha corte em 16/12. A comparação com aquela edição inclui mais seis dias de provas, coletas posteriores e revisões de cadastro.</p>
-<p>As execuções 689, 703, 715 e 727 documentam os 139 pares de 2025, as recoletas e a separação das etapas de Forças da Natureza. A nova carga já incorpora parte das correções de origem. O estudo conta as chegadas de Tubarão uma única vez e mantém a etapa presencial Água em agosto.</p>
+<p>A <a href="/estudo/anual/?ano=2026&amp;edicao=835&amp;pacote=11##resumo">edição 835</a> tinha corte em 22/12. O novo corte inclui mais quatro dias nos dois anos. O total de conclusões de 2026 ficou igual ao da edição anterior. O calendário de 2026 tem 16 provas a mais. Coletas posteriores e revisões de cadastro também podem alterar os meses anteriores.</p>
+<p>As execuções 689, 703, 715 e 727 documentam os 139 pares de 2025, as recoletas e a separação das etapas de Forças da Natureza. A carga considera as correções já aplicadas na origem. O estudo conta as chegadas de Tubarão uma única vez e mantém a etapa presencial Água em agosto.</p>
 <p>Para 2026, as execuções 502, 589, 608, 621, 642, 665 e 783 identificam as fichas e os resultados revistos. A seleção individual dos 42 km separa os revezamentos sem retirar as equipes do panorama geral.</p>
 </details>
 <a href="/estudo/?caderno=6&amp;secao=70">Ver histórico e fontes no notebook →</a>
 </section>
 <section class="receipt #cargaEstado#" aria-labelledby="receipt-title">
 <cfif cargaEstado EQ "pending">
-<h2 id="receipt-title">Carga física de 23/12 · aguardando recibo</h2>
-<p>O banco ainda não disponibilizou o recibo da carga de 23/12. Os números desta página vêm dos controles congelados no notebook. A conferência da tabela física está pendente.</p>
+<h2 id="receipt-title">Carga física de 27/12 · aguardando recibo</h2>
+<p>O banco ainda não disponibilizou o recibo da carga de 27/12. Os números desta página vêm dos controles congelados no notebook. A conferência da tabela física está pendente.</p>
 <cfelseif cargaEstado EQ "unavailable">
-<h2 id="receipt-title">Carga física de 23/12 · recibo indisponível</h2>
+<h2 id="receipt-title">Carga física de 27/12 · recibo indisponível</h2>
 <p>A tabela de auditoria existe, mas o recibo não pôde ser validado. Confira as permissões, os períodos e a versão das decisões. O consolidado do notebook continua disponível.</p>
 <cfelse>
-<h2 id="receipt-title">Carga física de 23/12 · <cfif cargaEstado EQ "matched">totais conferidos<cfelse>revisão necessária</cfif></h2>
+<h2 id="receipt-title">Carga física de 27/12 · <cfif cargaEstado EQ "matched">totais conferidos<cfelse>revisão necessária</cfif></h2>
 <p class="note">Carga de #encodeForHTML(cargaReciboData)# em Brasília · Estado no banco <code>#encodeForHTML(cargaStatus)#</code></p>
 <cfif cargaEstado EQ "matched">
-<p>O recibo confere com a célula 604, execução 804, nos totais de ambos os anos até 22/12 e nas 12 contagens mensais de 2026.</p>
+<p>O recibo confere com a célula 615, execução 852, nos totais de ambos os anos até 26/12 e nas 12 contagens mensais de 2026.</p>
 <cfelse>
 <p>Houve diferenças entre a carga e o controle ou o recibo ainda precisa de revisão. Confira se houve novas coletas entre as execuções.</p>
 <ul><cfloop array="#cargaDivergencias#" index="cargaAviso"><li>#encodeForHTML(cargaAviso)#</li></cfloop></ul>
 </cfif>
 <p class="note">Valores físicos antes das deduções posteriores à carga.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Recibo da carga física">
-<table aria-label="Totais do recibo da carga física até 22 de dezembro">
+<table aria-label="Totais do recibo da carga física até 26 de dezembro">
 <thead><tr><th scope="col">Ano</th><th scope="col">Cadastradas</th><th scope="col">Com coleta</th><th scope="col">Com conclusões</th><th scope="col">Participações</th><th scope="col">Última prova</th></tr></thead>
 <tbody>
 <cfloop array="#cargaAnos#" index="cargaAno">
@@ -301,7 +301,7 @@ tbody tr:hover>*{background:#fffaed}
 <cfif cargaAnaliseOK>
 <section aria-labelledby="comparison-title" id="pares">
 <h2 id="comparison-title">O calendário e as mesmas provas</h2>
-<p class="note">Comparação provisória entre 1º de janeiro e 22 de dezembro de cada ano. Execução 809.</p>
+<p class="note">Comparação provisória entre 1º de janeiro e 26 de dezembro de cada ano. Execução 858.</p>
 <div class="cards summary">
   <div class="card"><span>CALENDÁRIO CADASTRADO</span><strong>#variacaoCarga(cargaTotais[2025].cadastradas,cargaTotais[2026].cadastradas)#</strong><p>De #cargaNumero(cargaTotais[2025].cadastradas)# para #cargaNumero(cargaTotais[2026].cadastradas)# provas. A cobertura do cadastro pode mudar.</p></div>
   <div class="card"><span>PROVAS COM COLETA</span><strong>#variacaoCarga(cargaTotais[2025].coletadas,cargaTotais[2026].coletadas)#</strong><p>De #cargaNumero(cargaTotais[2025].coletadas)# para #cargaNumero(cargaTotais[2026].coletadas)# provas com pelo menos um resultado registrado.</p></div>
@@ -321,20 +321,20 @@ tbody tr:hover>*{background:#fffaed}
 </section>
 <section class="receipt" id="pendencias" aria-labelledby="quality-title">
 <h2 id="quality-title">O que revisar antes do fechamento</h2>
-<p class="note">Acompanhe a revisão dos cadastros no <a href="/estudo/?caderno=6&amp;secao=70">painel de manutenção</a>. A lista considera a carga de 23/12 com corte em 22/12. A falta de vínculo no BI não significa necessariamente que o cadastro esteja sem cidade.</p>
-<p>Os totais de conclusões e de participações femininas conferem por prova nas consultas de 2026. As execuções 807 e 808 identificaram pendências em #cargaNumero(cargaAnalise.row_count[3])# provas distintas.</p>
+<p class="note">Acompanhe a revisão dos cadastros no <a href="/estudo/?caderno=6&amp;secao=70">painel de manutenção</a>. A lista considera a carga de 27/12 com corte em 26/12. A falta de vínculo no BI não significa necessariamente que o cadastro esteja sem cidade.</p>
+<p>Os totais de conclusões e de participações femininas conferem por prova nas consultas de 2026. As execuções 855 e 857 identificaram pendências em #cargaNumero(cargaAnalise.row_count[3])# provas distintas.</p>
 <ul>
-<li><strong>Geografia</strong> · #cargaNumero(cargaQualidade.sem_localidade)# participações em #cargaNumero(cargaQualidade.provas_sem_localidade)# provas estavam sem vínculo de localidade na carga física de 23/12. A próxima carga deve incorporar as correções posteriores. Dessas participações, #cargaNumero(cargaQualidade.com_cidade_uf)# têm cidade e UF preenchidas no cadastro.</li>
+<li><strong>Geografia</strong> · #cargaNumero(cargaQualidade.sem_localidade)# participações em #cargaNumero(cargaQualidade.provas_sem_localidade)# provas estavam sem vínculo de localidade na carga física de 27/12. Dessas participações, #cargaNumero(cargaQualidade.com_cidade_uf)# têm cidade e UF preenchidas no cadastro.</li>
 <li><strong>Ritmo</strong> · #cargaNumero(cargaQualidade.tempo_zero)# participações de #cargaNumero(cargaQualidade.provas_tempo_zero)# provas têm tempo zerado. Preservar no panorama e conferir antes dos cálculos de desempenho.</li>
 </ul>
 <a href="/estudo/?caderno=6&amp;secao=69">Consultar e exportar a lista de provas no notebook · célula 575 →</a>
 </section>
 <cfelse>
-<p class="note">Análises complementares indisponíveis. Conferir as execuções 807, 809 e 808 na seção 69.</p>
+<p class="note">Análises complementares indisponíveis. Conferir as execuções 855, 858 e 857 na seção 69.</p>
 </cfif>
 <section aria-labelledby="months-title">
 <h2 id="months-title">Controle por mês</h2>
-<p class="note">Dezembro inclui provas até o dia 22 nos dois anos. Deslize a tabela para conferir todas as colunas.</p>
+<p class="note">Dezembro inclui provas até o dia 26 nos dois anos. Deslize a tabela para conferir todas as colunas.</p>
 <cfloop array="#cargaAnos#" index="cargaAno">
 <div class="table-wrap" tabindex="0" role="region" aria-label="Meses de #cargaAno#">
 <table aria-label="Controle mensal de #cargaAno#">
@@ -342,7 +342,7 @@ tbody tr:hover>*{background:#fffaed}
 <tbody>
 <cfloop from="1" to="12" index="cargaMes">
 <cfset cargaItem=cargaLinhas[(cargaAno-2025)*12+cargaMes]/>
-<tr><th scope="row">#cargaMeses[cargaMes]#<cfif cargaMes EQ 12> · até 22</cfif></th><td>#cargaNumero(cargaItem.cadastradas)#</td><td>#cargaNumero(cargaItem.coletadas)#</td><td>#cargaNumero(cargaItem.com_conclusoes)#</td><td>#cargaNumero(cargaItem.participacoes)#</td><td>#cargaNumero(cargaItem.femininas)#</td><td>#encodeForHTML(cargaData(cargaItem.ultima_prova))#</td></tr>
+<tr><th scope="row">#cargaMeses[cargaMes]#<cfif cargaMes EQ 12> · até 26</cfif></th><td>#cargaNumero(cargaItem.cadastradas)#</td><td>#cargaNumero(cargaItem.coletadas)#</td><td>#cargaNumero(cargaItem.com_conclusoes)#</td><td>#cargaNumero(cargaItem.participacoes)#</td><td>#cargaNumero(cargaItem.femininas)#</td><td>#encodeForHTML(cargaData(cargaItem.ultima_prova))#</td></tr>
 </cfloop>
 </tbody></table>
 </div>
@@ -350,7 +350,7 @@ tbody tr:hover>*{background:#fffaed}
 <details class="details"><summary>Critérios da conferência</summary>
 <p>O calendário exige evento ativo no Brasil pela data final da prova. Atividade no portal e realização da prova são informações distintas. As cópias confirmadas em 2026 saem depois do filtro de atividade. Uma prova com coleta tem ao menos uma linha de resultado.</p>
 <p>Uma participação elegível exige conclusão confirmada, homologação do resultado e status final zero. A contagem geral inclui registros sem tempo positivo. A coluna de participações femininas usa o sexo F.</p>
-<p>O consolidado mensal 806 foi conferido na célula 607, execução 812. A conferência do recibo usa os valores da execução 804 até 22/12 de cada ano, antes das deduções posteriores à carga. A referência completa de 2025 fica fora desta comparação.</p>
+<p>O consolidado mensal 854 foi conferido na célula 618, execução 859. A conferência do recibo usa os valores da execução 852 até 26/12 de cada ano, antes das deduções posteriores à carga. A referência completa de 2025 fica fora desta comparação.</p>
 </details>
 </section>
 </cfoutput>
