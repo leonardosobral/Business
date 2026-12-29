@@ -29,9 +29,9 @@ try {
     cflog(file="gorunners_zones",type="warning",text="Falha na consulta da gestão de zonas (#err.type#).");
 }
 </cfscript>
-<!doctype html><html lang="pt-BR">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <style>
 @media(max-width:767px){

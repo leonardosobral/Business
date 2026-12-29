@@ -33,9 +33,9 @@
 </cfif>
 
 <link rel="stylesheet" href="/assets/css/runpro-stripes.css?v=20261206-1"/>
-<link rel="stylesheet" href="/eventos/assets/runpro-events.css?v=20261207-1"/>
-<link rel="stylesheet" href="/eventos/assets/runpro-events-list.css?v=20261206-1"/>
-<link rel="stylesheet" href="/eventos/assets/runpro-events-panels.css?v=20261206-1"/>
+<link rel="stylesheet" href="/eventos/assets/runpro-events.css?v=20261229-1"/>
+<link rel="stylesheet" href="/eventos/assets/runpro-events-list.css?v=20261229-1"/>
+<link rel="stylesheet" href="/eventos/assets/runpro-events-panels.css?v=20261229-1"/>
 
 <section class="rp-events" aria-labelledby="rp-events-title"<cfif VARIABLES.rpEventsFeedback OR len(trim(VARIABLES.eventoSolicitacaoReferencia))> data-request-default</cfif>>
     <header class="rp-events-hero runpro-stripes">

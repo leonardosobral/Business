@@ -1,5 +1,5 @@
 <cfif compareNoCase(getBaseTemplatePath(),getCurrentTemplatePath()) EQ 0><cfheader statuscode="403"><cfabort></cfif>
-<link rel="stylesheet" href="/administracao/usuarios/assets/acquisition.css?v=20261023-1">
+<link rel="stylesheet" href="/administracao/usuarios/assets/acquisition.css?v=20261229-1">
 <section class="user-acquisition p-3 p-lg-4 mb-4" data-user-acquisition data-days="<cfoutput>#VARIABLES.userAcquisitionDays#</cfoutput>" aria-labelledby="user-acquisition-title">
   <div class="user-acquisition-header">
     <div><h4 class="h5 mb-1" id="user-acquisition-title">Aquisição de novos usuários</h4><p class="small text-muted mb-0">Novos cadastros por dia · visão geral, independente dos filtros da lista</p></div>

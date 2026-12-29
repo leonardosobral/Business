@@ -1,9 +1,5 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 
-<!--- TEMA --->
-
-<cfset VARIABLES.theme = "dark"/>
-
 <!--- TEMPLATE --->
 
 <cfset VARIABLES.template = "/eventos/"/>
@@ -48,13 +44,13 @@
 </cftry>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <!--- HEAD --->
 
 <cfinclude template="../includes/estrutura/head.cfm"/>
 
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 
     <link rel="stylesheet" href="/eventos/assets/events-workspace.css?v=20261207-1"/>
 

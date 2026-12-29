@@ -42,7 +42,7 @@
   }
 
   .permissions-form-card {
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
   }
 
@@ -56,9 +56,9 @@
     gap: 0.5rem;
     min-height: 38px;
     padding: 0.75rem;
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 0.5rem;
-    background: rgba(255,255,255,0.02);
+    background: var(--business-light-tint, rgba(255,255,255,0.02));
   }
 
   .permissions-company-chip {

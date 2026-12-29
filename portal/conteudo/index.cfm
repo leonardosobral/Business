@@ -1,6 +1,5 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/portal/conteudo/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
@@ -19,10 +18,10 @@
     <cflocation url="#'/portal/seo/' & (arrayLen(VARIABLES.seoLegacyFilters) ? '?' & arrayToList(VARIABLES.seoLegacyFilters,'&') : '')#" addtoken="false" statuscode="302"/>
 </cfif>
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
 
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
 
     <main class="" style="margin-top: -55px;">

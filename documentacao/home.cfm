@@ -8,7 +8,7 @@
 
   <style>
     .doc-page .doc-kicker {
-      color: var(--mdb-warning);
+      color: var(--business-light-link, var(--mdb-warning));
       font-size: .78rem;
       font-weight: 700;
       letter-spacing: .04em;
@@ -16,10 +16,10 @@
     }
 
     .doc-page .doc-section {
-      border: 1px solid rgba(255, 255, 255, .12);
+      border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
       border-radius: 8px;
       padding: 1.25rem;
-      background: rgba(255, 255, 255, .03);
+      background: var(--business-light-tint, rgba(255, 255, 255, .03));
     }
 
     .doc-page .doc-grid {
@@ -32,11 +32,11 @@
       display: inline-flex;
       align-items: center;
       gap: .4rem;
-      border: 1px solid rgba(255, 255, 255, .16);
+      border: 1px solid var(--business-light-strong, rgba(255, 255, 255, .16));
       border-radius: 999px;
       padding: .35rem .7rem;
       color: var(--mdb-body-color);
-      background: rgba(255, 255, 255, .04);
+      background: var(--business-light-tint, rgba(255, 255, 255, .04));
       font-size: .85rem;
       margin: .15rem .2rem .15rem 0;
     }

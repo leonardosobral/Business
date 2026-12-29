@@ -126,10 +126,10 @@
   }
 
   .accounts-page .accounts-kpi {
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 8px;
     padding: .9rem 1rem;
-    background: rgba(255,255,255,.03);
+    background: var(--business-light-tint, rgba(255,255,255,.03));
   }
 
   .accounts-page .accounts-kpi-label {
@@ -146,9 +146,9 @@
   }
 
   .accounts-page .accounts-panel {
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 8px;
-    background: rgba(255,255,255,.025);
+    background: var(--business-light-tint, rgba(255,255,255,.025));
   }
 
   .accounts-detail-modal .modal-dialog {
@@ -156,8 +156,8 @@
   }
 
   .accounts-detail-modal .modal-content {
-    border: 1px solid rgba(255,255,255,.14);
-    background: #444;
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.14));
+    background: var(--business-light-subtle, #444);
     color: var(--mdb-body-color);
   }
 
@@ -232,7 +232,7 @@
     border-radius: 999px;
     padding: .2rem .55rem;
     font-size: .76rem;
-    border: 1px solid rgba(255,255,255,.16);
+    border: 1px solid var(--business-light-strong, rgba(255,255,255,.16));
   }
 
   .accounts-page .accounts-user-row {
@@ -241,7 +241,7 @@
     gap: .75rem;
     align-items: center;
     padding: .9rem 0;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .accounts-page .accounts-user-row:last-child {
@@ -259,7 +259,7 @@
     gap: .75rem;
     align-items: start;
     padding: .7rem 0;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .accounts-page .accounts-event-row:last-child {
@@ -267,9 +267,9 @@
   }
 
   .accounts-page .accounts-registration-row {
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.12));
     border-radius: 8px;
-    background: rgba(255,255,255,.025);
+    background: var(--business-light-tint, rgba(255,255,255,.025));
     margin-bottom: 1rem;
     overflow: hidden;
   }
@@ -280,7 +280,7 @@
 
   .accounts-page .accounts-registration-header {
     align-items: flex-start;
-    border-bottom: 1px solid rgba(255,255,255,.09);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.09));
     display: flex;
     gap: 1rem;
     justify-content: space-between;
@@ -304,8 +304,8 @@
   }
 
   .accounts-page .accounts-registration-actions {
-    background: rgba(0,0,0,.08);
-    border-left: 1px solid rgba(255,255,255,.09);
+    background: var(--business-light-tint-strong, rgba(0,0,0,.08));
+    border-left: 1px solid var(--business-light-line, rgba(255,255,255,.09));
     padding: 1.25rem;
   }
 
@@ -397,7 +397,7 @@
   }
 
   .accounts-page .accounts-scroll-list::-webkit-scrollbar-thumb {
-    background: rgba(255,255,255,.18);
+    background: var(--business-light-tint-strong, rgba(255,255,255,.18));
     border-radius: 999px;
   }
 
@@ -457,7 +457,7 @@
     gap: .25rem .6rem;
     align-items: center;
     padding: .65rem .5rem;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .accounts-page .accounts-list-panel .accounts-table tr:last-child {
@@ -585,9 +585,9 @@
     gap: .75rem;
     align-items: end;
     padding: .75rem;
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 8px;
-    background: rgba(255,255,255,.025);
+    background: var(--business-light-tint, rgba(255,255,255,.025));
   }
 
   .accounts-page .accounts-event-search-row {
@@ -596,14 +596,14 @@
     gap: .75rem;
     align-items: start;
     padding: .65rem .75rem;
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 8px;
-    background: rgba(255,255,255,.025);
+    background: var(--business-light-tint, rgba(255,255,255,.025));
   }
 
   .accounts-page .accounts-event-search-row:has(input:enabled):hover {
     border-color: rgba(244,177,32,.35);
-    background: rgba(255,255,255,.045);
+    background: var(--business-light-tint, rgba(255,255,255,.045));
   }
 
   .accounts-page .accounts-event-search-row input[type="checkbox"] {
@@ -626,7 +626,7 @@
     gap: 1rem;
     justify-content: space-between;
     align-items: flex-start;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
     padding-bottom: 1rem;
     margin-bottom: 1.25rem;
   }
@@ -642,8 +642,8 @@
   }
 
   .accounts-page .accounts-management-tabs .nav-link.active {
-    background: rgba(255,255,255,.08);
-    border-color: rgba(255,255,255,.18);
+    background: var(--business-light-tint-strong, rgba(255,255,255,.08));
+    border-color: var(--business-light-strong, rgba(255,255,255,.18));
     color: var(--mdb-body-color);
   }
 
@@ -660,7 +660,7 @@
     align-items: flex-start;
     gap: 1rem;
     padding-bottom: .7rem;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .accounts-page .accounts-client-chipbar,
@@ -675,9 +675,9 @@
     align-items: center;
     min-height: 1.7rem;
     padding: .2rem .55rem;
-    border: 1px solid rgba(255,255,255,.14);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.14));
     border-radius: 999px;
-    background: rgba(255,255,255,.05);
+    background: var(--business-light-tint, rgba(255,255,255,.05));
     color: var(--mdb-secondary-color);
     font-size: .78rem;
     font-weight: 700;
@@ -691,9 +691,9 @@
     flex: 1 1 260px;
     min-height: 66px;
     padding: .6rem .7rem;
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 8px;
-    background: rgba(255,255,255,.025);
+    background: var(--business-light-tint, rgba(255,255,255,.025));
   }
 
   .accounts-page .accounts-client-task.is-current {
@@ -716,7 +716,7 @@
     width: 1.8rem;
     height: 1.8rem;
     border-radius: 999px;
-    background: rgba(255,255,255,.1);
+    background: var(--business-light-tint-strong, rgba(255,255,255,.1));
     font-weight: 800;
   }
 
@@ -731,9 +731,9 @@
   }
 
   .accounts-page .accounts-collapsible {
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 8px;
-    background: rgba(255,255,255,.025);
+    background: var(--business-light-tint, rgba(255,255,255,.025));
   }
 
   .accounts-page .accounts-collapsible summary {
@@ -756,7 +756,7 @@
   }
 
   .accounts-page .accounts-collapsible[open] summary {
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .accounts-page .accounts-collapsible[open] summary i {
@@ -807,7 +807,7 @@
 
     .accounts-page .accounts-registration-actions {
       border-left: 0;
-      border-top: 1px solid rgba(255,255,255,.09);
+      border-top: 1px solid var(--business-light-line, rgba(255,255,255,.09));
     }
 
     .accounts-page .accounts-request-grid {

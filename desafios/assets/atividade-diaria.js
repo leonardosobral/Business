@@ -18,21 +18,16 @@ if (charts?.length) {
     const values = (metric) => dates.map((date) => daysByDate.get(date)?.[metric] ?? 0);
     const labels = dates.map((date) => date.slice(5).split("-").reverse().join("/"));
     const fullDates = dates.map((date) => date.split("-").reverse().join("/"));
-    const colors = getComputedStyle(panel);
-    const accent = colors.getPropertyValue("--business-accent").trim() || "#f4b120";
-    const muted = colors.getPropertyValue("--business-muted").trim() || "#bdbdbd";
     const datasets = {
-        registrations: { label: "Inscrições", data: values("registrations"), backgroundColor: "#d9d9d9", borderRadius: 3 },
-        activities: { label: "Atividades registradas", data: values("activities"), backgroundColor: accent, borderRadius: 3 }
+        registrations: { label: "Inscrições", data: values("registrations"), borderRadius: 3 },
+        activities: { label: "Atividades registradas", data: values("activities"), borderRadius: 3 }
     };
 
     try {
         const { Chart } = await import("/assets/js/chart.es.min.js");
         for (const canvas of charts) {
-            new Chart(canvas, {
-                type: "bar",
-                data: { labels, datasets: [datasets[canvas.dataset.challengeDailyChart]] }
-            }, {
+            const metric = canvas.dataset.challengeDailyChart;
+            const options = {
                 responsive: true,
                 maintainAspectRatio: false,
                 interaction: { mode: "index", intersect: false },
@@ -41,10 +36,13 @@ if (charts?.length) {
                     tooltip: { callbacks: { title: (points) => fullDates[points[0].dataIndex] } }
                 },
                 scales: {
-                    x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0, maxTicksLimit: 12 } },
-                    y: { beginAtZero: true, grid: { color: "rgba(255,255,255,.1)" }, ticks: { color: muted, precision: 0 } }
+                    x: { grid: { display: false }, ticks: { maxRotation: 0, maxTicksLimit: 12 } },
+                    y: { beginAtZero: true, ticks: { precision: 0 } }
                 }
-            });
+            };
+            window.BusinessVisuals.chart(Chart, canvas, {
+                type: "bar", data: { labels, datasets: [datasets[metric]] }, options
+            }, [metric === "registrations" ? "muted" : "link"]);
             canvas.dataset.ready = "true";
         }
     } catch (error) {

@@ -1,5 +1,5 @@
 <cfif getBaseTemplatePath() EQ getCurrentTemplatePath()><cfheader statuscode="404"/><cfabort/></cfif>
-<link rel="stylesheet" href="/administracao/usuarios/assets/strava-inativos.css?v=20261228-3"/>
+<link rel="stylesheet" href="/administracao/usuarios/assets/strava-inativos.css?v=20261229-1"/>
 <section class="business-panel si-panel" aria-labelledby="si-title">
   <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
     <h3 class="h5 mb-0" id="si-title">Contas vinculadas ao Strava</h3>

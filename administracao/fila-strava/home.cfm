@@ -1,5 +1,5 @@
 <cfif getBaseTemplatePath() EQ getCurrentTemplatePath()><cfheader statuscode="404"/><cfabort/></cfif>
-<link rel="stylesheet" href="/administracao/fila-strava/fila.css?v=20261224-1">
+<link rel="stylesheet" href="/administracao/fila-strava/fila.css?v=20261229-1">
 <section id="sq" class="business-page" aria-labelledby="sq-title">
     <header class="sq-heading">
         <div>

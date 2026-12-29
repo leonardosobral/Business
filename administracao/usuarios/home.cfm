@@ -14,8 +14,8 @@ function userManagerDateInput(any value = "") {
 <style>
   .user-manager-shell {
     --um-accent: #fab120;
-    --um-surface: rgba(255, 255, 255, .035);
-    --um-border: rgba(255, 255, 255, .09);
+    --um-surface: var(--business-light-tint, rgba(255, 255, 255, .035));
+    --um-border: var(--business-light-line, rgba(255, 255, 255, .09));
   }
 
   .user-manager-hero,
@@ -73,7 +73,7 @@ function userManagerDateInput(any value = "") {
     align-items: center;
     justify-content: center;
     border-radius: 11px;
-    color: var(--um-accent);
+    color: var(--business-light-link, var(--um-accent));
     background: rgba(244,177,32, .12);
   }
 
@@ -128,7 +128,7 @@ function userManagerDateInput(any value = "") {
     padding: 1.1rem;
     border: 1px solid var(--um-border);
     border-radius: .85rem;
-    background: rgba(0, 0, 0, .08);
+    background: var(--business-light-tint-strong, rgba(0, 0, 0, .08));
   }
 
   .user-manager-form-section-title {
@@ -157,7 +157,7 @@ function userManagerDateInput(any value = "") {
   }
 
   .user-manager-merge-arrow {
-    color: var(--um-accent);
+    color: var(--business-light-link, var(--um-accent));
   }
 
   .user-manager-merge-arrow .fa-arrow-down {
@@ -652,8 +652,8 @@ function userManagerDateInput(any value = "") {
 
         <cfif VARIABLES.userManagerShowingDetail AND VARIABLES.userManagerTab EQ "paginas">
           <cfif VARIABLES.userManagerCanManageContributor>
-            <link rel="stylesheet" href="/assets/css/contributor-actions.css?v=1"/>
-            <link rel="stylesheet" href="/assets/css/verified-grant.css?v=1"/>
+            <link rel="stylesheet" href="/assets/css/contributor-actions.css?v=20261229-1"/>
+            <link rel="stylesheet" href="/assets/css/verified-grant.css?v=20261229-1"/>
           </cfif>
           <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-3">
             <div><h5 class="mb-1">Páginas vinculadas</h5><p class="small text-muted mb-0">Edite perfis, privacidade, redes e estado administrativo separadamente.</p></div>

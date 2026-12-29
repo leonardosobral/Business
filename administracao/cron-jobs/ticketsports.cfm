@@ -65,26 +65,29 @@ try {
 }
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Webhook da Ticket Sports | Floripa 2027</title>
-  <link rel="stylesheet" href="/assets/css/business-ui.css">
+  <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
   <style>
-    *{box-sizing:border-box}body{background:var(--business-background);color:white;font:1rem/1.5 system-ui;margin:0}
+    *{box-sizing:border-box}body{background:var(--business-background);color:var(--business-light-text, white);font:1rem/1.5 system-ui;margin:0}
     main{width:min(46rem,100% - 2rem);margin:2rem auto}header,form,.field{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
     header{justify-content:space-between}h1,h2{line-height:1.2}h1{margin:.3rem 0 1.2rem}h2{font-size:1.15rem;margin:0}
     section{padding:1.25rem;margin:1rem 0;border:1px solid var(--business-ui-border);border-radius:.6rem;background:var(--business-panel)}
-    p{color:var(--business-muted);margin:.6rem 0 1rem}a,strong{color:var(--business-accent)}
+    p{color:var(--business-muted);margin:.6rem 0 1rem}a,strong{color:var(--business-light-link, var(--business-accent))}
     input,button{border-radius:.35rem;padding:.75rem;font:inherit}
-    input{width:100%;flex:1 1 16rem;min-width:0;color:white;border:1px solid #777;background:var(--business-field)}
+    input{width:100%;flex:1 1 16rem;min-width:0;color:var(--business-light-text, white);border:1px solid var(--business-light-control, #777);background:var(--business-field)}
     button{border:none;background:var(--business-accent);color:#151515;font-weight:700;cursor:pointer}
     label{flex-basis:100%}small{display:block;margin-top:1rem}
   </style>
   <script src="ticketsports-copy.js" defer></script>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
-<body><main>
+<body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
+<main>
   <header><img src="/lib/images/runpro.svg" alt="RunPro" width="116"><a href="/administracao/cron-jobs/">Cron jobs</a></header>
   <small>MARATONA INTERNACIONAL DE FLORIPA 2027 · 88278</small>
   <h1>Webhook da Ticket Sports</h1>

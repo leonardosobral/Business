@@ -38,10 +38,10 @@
 </cffunction>
 <style>
   .agrega-review-page .ar-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-  .agrega-review-page .ar-edition {border:1px solid rgba(255,255,255,.13);border-radius:.5rem;padding:.85rem 1rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
-  .agrega-review-page .ar-menu {display:flex;flex-wrap:wrap;gap:1.6rem;border-bottom:1px solid rgba(255,255,255,.16)}
+  .agrega-review-page .ar-edition {border:1px solid var(--business-light-line, rgba(255,255,255,.13));border-radius:.5rem;padding:.85rem 1rem;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .agrega-review-page .ar-menu {display:flex;flex-wrap:wrap;gap:1.6rem;border-bottom:1px solid var(--business-light-strong, rgba(255,255,255,.16))}
   .agrega-review-page .ar-menu a {padding:.7rem 0;border-bottom:3px solid transparent;color:inherit}
-  .agrega-review-page .ar-menu a[aria-current],.agrega-review-page .ar-menu a:hover {color:var(--rh-yellow,#f4b120);border-color:currentColor}
+  .agrega-review-page .ar-menu a[aria-current],.agrega-review-page .ar-menu a:hover {color:var(--business-light-link, var(--rh-yellow,#f4b120));border-color:currentColor}
   .agrega-review-page .ar-notice {border-left:3px solid var(--rh-yellow,#f4b120);padding:.25rem .8rem;margin:.8rem 0}
   .agrega-review-page .ar-search {flex:2 0 18rem}
   .agrega-review-page .ar-meta {flex:1 0 9rem}

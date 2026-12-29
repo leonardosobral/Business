@@ -1,16 +1,15 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
 
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/portal/conteudo-canais/"/>
 
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
 
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
 
     <main class="" style="margin-top: -55px;">

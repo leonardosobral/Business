@@ -2,7 +2,7 @@
 <cfif NOT structKeyExists(URL,'ano') OR URL.ano NEQ '2026'><cflocation url="/estudo/anual/?ano=2026" addtoken="false"/></cfif>
 <cfset emRevisaoAnual = structKeyExists(URL, 'revisao')/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -89,9 +89,11 @@
   <script defer src="/estudo/anual/qualidade.js?v=20261227-leitura1"></script>
   <script defer src="/estudo/anual/anual.js?v=20261227-leitura1"></script>
   <script defer src="/estudos/leitor/estudo.js?v=20261219-et16"></script>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body data-endpoint="/estudo/anual/dados.cfm" data-annual-draft="true" data-guia-anual="true" id="capa">
 <a class="skip-link" href="#estudo">Pular para os capítulos</a>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="mast">
   <div class="folio">
     <a href="https://roadrunners.run/brasilquecorreprovas/" aria-label="Road Runners, página do estudo"><img src="/estudos/leitor/assets/road-runners.png" width="174" height="33" alt="Road Runners"></a>

@@ -1,6 +1,6 @@
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
-<link rel="stylesheet" href="/assets/css/audience-dashboard.css?v=rr-neutral-20261026"/>
-<script defer src="/assets/js/audience-dashboard.js?v=20261213-pages1"></script>
+<link rel="stylesheet" href="/assets/css/audience-dashboard.css?v=20261229-1"/>
+<script defer src="/assets/js/audience-dashboard.js?v=20261229-1"></script>
 <cfset audPaged = structKeyExists(VARIABLES,"audiencePaged") AND VARIABLES.audiencePaged/>
 <cfset audSection = audPaged ? VARIABLES.audienceSection : "all"/>
 <div class="audience-page">

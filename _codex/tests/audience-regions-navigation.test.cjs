@@ -12,6 +12,7 @@ function fixture(hash = '#regioes') {
     constructor(id = '', parent = null, attrs = {}) { this.id=id; this.parent=parent; this.attrs=attrs; this.events={}; this.hidden=false; if(id) ids.set(id,this); }
     setAttribute(key,value) { this.attrs[key]=value; }
     getAttribute(key) { return this.attrs[key] ?? null; }
+    querySelector() { return null; } // These filter forms have no period field.
     addEventListener(key,fn) { (this.events[key] ||= []).push(fn); }
     dispatch(key,extra={}) { for(const fn of this.events[key] || []) fn({button:0,preventDefault(){},...extra}); }
     contains(child) { for(let item=child;item;item=item.parent) if(item===this) return true; return false; }

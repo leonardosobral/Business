@@ -6,7 +6,7 @@
     width: min(100%, 1460px);
     margin-inline: auto;
     padding: clamp(12px, 2.4vw, 38px);
-    color: #fafafa;
+    color: var(--business-light-text, #fafafa);
     font-size: 1rem;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -28,8 +28,8 @@
 .study-space h1 { font-size: clamp(1.85rem, 3vw, 2.6rem); letter-spacing: -.035em; }
 .study-space h2 { font-size: 1.45rem; margin: 32px 0 12px; }
 .study-space h3 { font-size: 1.06rem; margin: 24px 0 10px; }
-.study-space p { color: #dadada; margin: 0 0 12px; }
-.study-space code { font-size: .88rem; color: #efefef; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.study-space p { color: var(--business-light-text, #dadada); margin: 0 0 12px; }
+.study-space code { font-size: .88rem; color: var(--business-light-text, #efefef); white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
 .space-totals, .space-version { background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; }
 .space-totals { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 16px; }
 .space-totals > div { padding: clamp(15px, 2vw, 26px); }
@@ -59,7 +59,7 @@
     transform: rotate(45deg);
 }
 .space-version[open] summary::after { transform: rotate(225deg); }
-.space-version summary:hover, .space-version[open] summary { background: #ffffff09; }
+.space-version summary:hover, .space-version[open] summary { background: var(--business-light-tint, #ffffff09); }
 .space-version summary b { font-size: 1.1rem; }
 .space-state {
     font-size: .85rem;
@@ -68,7 +68,7 @@
     width: 164px;
     text-align: center;
     border-radius: 7px;
-    background: #ffffff0e;
+    background: var(--business-light-tint, #ffffff0e);
     border: 1px solid var(--edge);
 }
 .space-review { color: var(--gold); border-color: currentColor; }

@@ -4,9 +4,9 @@
 <cfinclude template="../includes/backend/require_admin_dev.cfm">
 <cfinclude template="../includes/backend/require_real_platform_context.cfm">
 <cflock scope="session" type="exclusive" timeout="3"><cfif NOT structKeyExists(SESSION,'crmInternalCsrf')><cfset SESSION.crmInternalCsrf=lCase(hash(createUUID() & createUUID(),'SHA-256'))></cfif></cflock>
-<!doctype html><html lang="pt-BR"><cfinclude template="../includes/estrutura/head.cfm">
-<link rel="stylesheet" href="/crm-interno/crm.css?v=20">
-<body data-mdb-theme="dark" class="bg-dark-subtle crm-workspace"><cfinclude template="../includes/estrutura/header.cfm">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/><cfinclude template="../includes/estrutura/head.cfm">
+<link rel="stylesheet" href="/crm-interno/crm.css?v=20261229-1">
+<body class="business-body crm-workspace"><cfinclude template="../includes/estrutura/header.cfm">
 <main id="crmApp" class="crm-app runpro-main-content" data-csrf="<cfoutput>#encodeForHTMLAttribute(SESSION.crmInternalCsrf)#</cfoutput>">
  <div class="crm-heading"><div><div class="crm-eyebrow">RELACIONAMENTO · ADMINISTRAÇÃO</div><h1>CRM interno</h1><p>Encontre públicos, prepare a mensagem e revise antes de ativar.</p></div><span id="crmAvailability" class="crm-tag">Conectando…</span></div>
  <div id="crmMessage" role="status" aria-live="polite" hidden></div>

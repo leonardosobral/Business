@@ -1,5 +1,4 @@
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/estudo/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
@@ -24,9 +23,9 @@ try {
 </cfscript>
 <cfif NOT storageReady><cfheader statuscode="503"/></cfif>
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main style="margin-top:-55px">
 <div class="runpro-main-content">
@@ -131,6 +130,6 @@ try {
 </div>
 </main>
 <cfinclude template="../../includes/estrutura/footer.cfm"/>
-<link rel="stylesheet" href="/estudo/bases/bases.css?v=20261217-1"/>
+<link rel="stylesheet" href="/estudo/bases/bases.css?v=20261229-1"/>
 </body>
 </html>

@@ -1002,8 +1002,8 @@ if (!VARIABLES.businessAdminHomeContentLoaded) {
     arrayAppend(VARIABLES.businessHomeSignals,{kind="Conteúdo",label="Qualidade dos eventos",description="Resumo de conteúdo indisponível",value=0,loaded=false,href="/portal/conteudo/",icon="fa-flag-checkered",priority=40});
 }
 </cfscript>
-<link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
-<link rel="stylesheet" href="/assets/css/admin-dashboard.css?v=rr-neutral-20261026"/>
+<link rel="stylesheet" href="/assets/css/admin-suite.css?v=20261229-1"/>
+<link rel="stylesheet" href="/assets/css/admin-dashboard.css?v=20261229-1"/>
 <link rel="stylesheet" href="/assets/css/runpro-home-admin.css?v=20261206-3"/>
 <div class="col-12 business-global-dashboard admin-suite-page" data-business-home>
     <header class="admin-suite-header">

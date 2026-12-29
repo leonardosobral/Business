@@ -1,0 +1,224 @@
+@import url("business-ui.css?v=20261229-1");
+@import url("business-shell-light.css?v=20261229-2");
+@import url("business-documents.css?v=20261229-2");
+
+/* Keep the original image element, accessible name and sizing in every header. */
+html[data-mdb-theme="light"] img[src="/lib/images/runpro.svg"] {
+    content: url("/lib/images/runpro-light.svg");
+}
+@media print {
+    img[src="/lib/images/runpro.svg"] { content: url("/lib/images/runpro-light.svg"); }
+}
+
+/* One root covers the shell, MDB portals attached to body and the top layer. */
+html[data-mdb-theme=dark] { color-scheme: dark; }
+html[data-mdb-theme=light] {
+    color-scheme: light;
+    /* Modules with distinct dark palettes keep their original fallback at the call site.
+       Never define these aliases on :root or dark will lose the original values. */
+    --business-light-text: var(--business-text);
+    --business-light-muted: var(--business-muted);
+    --business-light-panel: var(--business-panel);
+    --business-light-field: var(--business-field);
+    --business-light-subtle: var(--business-ui-surface-strong);
+    --business-light-tint: rgb(0 0 0 / 3%);
+    --business-light-tint-strong: rgb(0 0 0 / 7%);
+    --business-light-line: var(--business-ui-border);
+    --business-light-strong: var(--business-ui-border-strong);
+    --business-light-control: var(--business-control-border);
+    --business-light-link: var(--business-link);
+    --business-light-selected: var(--business-selected);
+    --business-light-focus: var(--business-focus);
+    --business-light-danger: var(--business-danger);
+    --business-light-success: var(--business-success);
+    --business-light-info: var(--business-info);
+    --business-light-purple: #632a87;
+    --mdb-body-bg: var(--business-background);
+    --mdb-body-bg-rgb: 245,245,245;
+    --mdb-body-color: var(--business-text);
+    --mdb-body-color-rgb: 21,21,21;
+    --mdb-secondary-color: var(--business-muted);
+    --mdb-secondary-color-rgb: 82,82,82;
+    --mdb-emphasis-color: var(--business-text);
+    --mdb-emphasis-color-rgb: 21,21,21;
+    --mdb-border-color: var(--business-ui-border);
+    --mdb-primary-text-emphasis: var(--business-link);
+    --mdb-primary-bg-subtle: var(--business-selected);
+    --mdb-link-color: var(--business-link);
+    --mdb-link-color-rgb: 128,80,0;
+    --mdb-link-hover-color: #613c00;
+    --mdb-link-hover-color-rgb: 97,60,0;
+    --mdb-focus-ring-color: rgb(128 80 0 / 30%);
+}
+body.business-body { background-color: var(--business-background); color: var(--business-text); }
+
+/* Keep selectors independent of module button styles, including on isolated pages. */
+[data-business-theme-slot]:empty, .business-theme-drawer { display:none; }
+.business-theme-standalone {
+    display:flex; justify-content:flex-end; align-items:center; gap:.5rem;
+    padding:8px clamp(12px, 2vw, 28px); background:var(--business-nav);
+    grid-column:1/-1; box-sizing:border-box;
+}
+html .business-theme-switch {
+    box-sizing:border-box; display:inline-flex; align-items:center; gap:2px;
+    padding:3px; flex:none; vertical-align:middle; width:max-content; max-width:100%;
+    border-radius:8px; border:1px solid var(--business-control-border);
+    background:var(--business-field); color:var(--business-text); line-height:1;
+}
+html .business-theme-switch button[data-business-mode] {
+    appearance:none; display:inline-flex; gap:6px; align-items:center; justify-content:center;
+    box-sizing:border-box; margin:0; padding:6px 10px; min-height:32px; min-width:36px; width:auto;
+    border-radius:5px; outline-offset:1px; border:1px solid transparent;
+    background:transparent; color:var(--business-muted); box-shadow:none;
+    font:700 13px/1.2 RunProBody, Roboto, Arial, sans-serif;
+    text-transform:none; letter-spacing:normal; text-decoration:none; cursor:pointer;
+}
+html .business-theme-switch [data-business-mode] :is(svg,span) {
+    margin:0; color:inherit; pointer-events:none; font:inherit; text-transform:none; letter-spacing:normal;
+}
+html .business-theme-switch [data-business-mode] svg {
+    display:block; width:18px; height:18px; flex:none; fill:none; stroke:currentColor;
+}
+html .business-theme-switch button[data-business-mode]:hover {
+    color:var(--business-text); background:var(--business-ui-surface-strong);
+}
+html .business-theme-switch button[data-business-mode][aria-checked=true] {
+    background:var(--business-accent); color:var(--business-on-accent);
+    border-color:var(--business-link); font-weight:800;
+}
+html .business-theme-switch button[data-business-mode]:focus-visible {
+    outline:2px solid var(--business-focus) !important;
+    box-shadow:0 0 0 2px var(--business-field); outline-offset:2px !important;
+}
+html .business-theme-notice {
+    position:fixed; inset:auto 1rem 1rem auto; z-index:2000002; width:min(22rem,calc(100% - 2rem));
+    background:var(--business-panel); color:var(--business-text); border:1px solid var(--business-control-border);
+    border-radius:8px; padding:12px; font:600 14px/1.45 RunProBody,Arial,sans-serif;
+}
+#main-navbar .business-theme-profile { padding:4px 12px 12px; }
+#main-navbar .business-theme-profile .dropdown-header { padding-inline:0; }
+#main-navbar .dropdown-menu:has(.business-theme-profile) { min-width:min(232px,95vw); }
+#main-navbar .business-navbar-account-context { flex:1 1 auto; }
+#main-navbar .business-theme-top { display:flex; align-items:center; }
+html .business-theme-dialog { flex:none; margin:6px 8px; grid-column:1/-1; justify-self:end; }
+html :is(.modal-header,header):has(> .business-theme-dialog) { flex-wrap:wrap; }
+html :is(.modal-header,header) > .business-theme-dialog { margin-inline-start:auto; }
+html .business-theme-dialog button[data-business-mode] span { display:none; }
+@media (max-width:1199.98px) {
+    html :is(.business-theme-top,.site-header,.runpro-client-account) .business-theme-switch button span { display:none; }
+}
+@media (max-width:767.98px) {
+    #main-navbar .business-theme-top { display:none; }
+    #main-sidenav .business-theme-drawer { display:flex; justify-content:center; padding:6px 0; }
+    html .business-theme-switch button[data-business-mode] { padding-inline:7px; }
+}
+@media (pointer:coarse) {
+    html .business-theme-switch button[data-business-mode] { min-height:44px; min-width:44px; }
+}
+@media (forced-colors:active) {
+    html .business-theme-switch button[data-business-mode][aria-checked=true] { outline:2px solid Highlight; }
+}
+@media print {
+    html [data-business-theme-slot], .business-theme-standalone,
+    .business-theme-profile,.business-theme-notice,.business-theme-drawer {display:none!important}
+}
+
+/* Leave vendor files and third-party frames untouched. */
+@media screen {
+    html[data-mdb-theme=light] :is(.card,.modal-content,.popover,.dropdown-menu,.offcanvas,.toast) {
+        --mdb-card-bg:var(--business-panel);
+        --mdb-modal-bg:var(--business-panel);
+        --mdb-dropdown-bg:var(--business-panel);
+        --mdb-dropdown-link-color:var(--business-text);
+        --mdb-dropdown-link-hover-bg:var(--business-ui-surface-strong);
+        --mdb-dropdown-link-active-color:var(--business-link);
+        --mdb-dropdown-link-active-bg:var(--business-selected);
+        --mdb-popover-bg:var(--business-panel);
+        --mdb-offcanvas-bg:var(--business-panel);
+        --mdb-toast-bg:var(--business-panel);
+        --mdb-card-color:var(--business-text);
+        --mdb-modal-color:var(--business-text);
+        --mdb-card-border-color:var(--business-ui-border);
+    }
+    html[data-mdb-theme=light] :is(.modal-content,.modal-header,.modal-body,.modal-footer,dialog,.offcanvas,.popover,.toast,.toast-header) {
+        color:var(--business-text); background-color:var(--business-panel); border-color:var(--business-ui-border);
+    }
+    html[data-mdb-theme=light] dialog::backdrop {background:rgb(0 0 0 / 42%)}
+    html[data-mdb-theme=light] .modal-backdrop {--mdb-backdrop-opacity:.42}
+    html[data-mdb-theme=light] :is(.dropdown-menu-dark,.bg-black,.bg-dark,.bg-dark-subtle):not(.badge,.btn,[data-theme-preserve]) {
+        background-color:var(--business-panel)!important; color:var(--business-text)!important;
+    }
+    html[data-mdb-theme=light] .btn-close-white { filter:none; }
+    html[data-mdb-theme=light] :is(.form-select,.form-control,.input-group-text,.select-input,.select-dropdown,.datepicker-dropdown-container,.timepicker-wrapper) {
+        background-color:var(--business-field);color:var(--business-text);
+        border-color:var(--business-control-border);
+    }
+    html[data-mdb-theme=light] :is(.form-control,.form-select)[disabled] {
+        background-color:var(--business-ui-surface-strong); color:var(--business-muted);
+    }
+    html[data-mdb-theme=light] :is(input,textarea)::placeholder { color:var(--business-muted); opacity:1; }
+    html[data-mdb-theme=light] :is(.form-check-input,.form-control,.form-select):focus {
+        border-color:var(--business-focus); box-shadow:0 0 0 3px rgb(128 80 0 / 18%);
+    }
+    html[data-mdb-theme=light] .form-check-input:not(:checked) { border-color:var(--business-control-border); }
+    html[data-mdb-theme=light] .form-check-input:checked { background-color:var(--business-link); border-color:var(--business-link); }
+    html[data-mdb-theme=light] :is(.table,.table-dark) {
+        --mdb-table-bg:var(--business-panel);--mdb-table-color:var(--business-text);
+        --mdb-table-border-color:var(--business-ui-border);--mdb-table-hover-bg:var(--business-ui-surface-strong);
+        --mdb-table-hover-color:var(--business-text);--mdb-table-striped-color:var(--business-text);
+        --mdb-table-striped-bg:var(--business-ui-surface);--mdb-table-active-bg:var(--business-selected);
+        --mdb-table-active-color:var(--business-text);
+    }
+    html[data-mdb-theme=light] .table-dark { color:var(--business-text);background-color:var(--business-ui-surface-strong); }
+    html[data-mdb-theme=light] :is(.nav-tabs,.pagination) {
+        --mdb-nav-tabs-link-active-color:var(--business-link);
+        --mdb-nav-tabs-link-active-border-color:var(--business-link);
+        --mdb-pagination-active-color:var(--business-on-accent);
+    }
+    html[data-mdb-theme=light] :is(.text-light,.text-white,.text-white-50):not(.badge,.btn,[class*="bg-"],[data-theme-preserve],[data-theme-preserve] *, .hero *, .badge *, .btn *) {
+        color:var(--business-text)!important;
+    }
+    html[data-mdb-theme=light] :is(.text-muted,.text-body-secondary,.text-white-50):not(.hero *,[data-theme-preserve] *) { color:var(--business-muted)!important; }
+    html[data-mdb-theme=light] :is(.text-warning,.text-primary,.link-warning,.link-primary):not(.badge,.btn,.hero *,[data-theme-preserve] *) {
+        color:var(--business-link)!important;
+    }
+    html[data-mdb-theme=light] :is(.text-success,.link-success):not(.badge,.btn) { color:var(--business-success)!important; }
+    html[data-mdb-theme=light] :is(.text-danger,.link-danger):not(.badge,.btn) { color:var(--business-danger)!important; }
+    html[data-mdb-theme=light] :is(.text-info,.link-info):not(.badge,.btn) { color:var(--business-info)!important; }
+    html[data-mdb-theme=light] :is(.btn-outline-light,.btn-outline-secondary,.btn-outline-warning,.btn-outline-primary) {
+        --mdb-btn-color:var(--business-link);--mdb-btn-border-color:var(--business-link);
+        --mdb-btn-hover-color:var(--business-on-accent);--mdb-btn-hover-bg:var(--business-selected);
+        --mdb-btn-hover-border-color:var(--business-focus);--mdb-btn-active-color:var(--business-on-accent);
+        --mdb-btn-active-bg:var(--business-accent);--mdb-btn-active-border-color:var(--business-focus);
+        --mdb-btn-disabled-color:var(--business-muted);
+    }
+    html[data-mdb-theme=light] :is(.btn-outline-light,.btn-outline-secondary) {
+        --mdb-btn-color:var(--business-text);--mdb-btn-border-color:var(--business-control-border);
+    }
+    html[data-mdb-theme=light] .btn-link {--mdb-btn-color:var(--business-link);--mdb-btn-hover-color:#613c00;}
+    html[data-mdb-theme=light] .btn-outline-danger { --mdb-btn-color:var(--business-danger);--mdb-btn-border-color:var(--business-danger); }
+    html[data-mdb-theme=light] :is(.btn-primary,.btn-warning,.bg-warning,.bg-primary) {
+        --mdb-btn-bg:var(--business-accent);--mdb-btn-hover-bg:#e5a319;
+        --mdb-btn-color:var(--business-on-accent);--mdb-btn-hover-color:var(--business-on-accent);
+        --mdb-btn-active-color:var(--business-on-accent);--mdb-btn-focus-color:var(--business-on-accent);
+        --mdb-btn-border-color:var(--business-link);--mdb-btn-hover-border-color:var(--business-link);
+    }
+    html[data-mdb-theme=light] :is(.btn-primary,.btn-warning,.badge.bg-warning,.badge.bg-primary) { color:var(--business-on-accent)!important; }
+    html[data-mdb-theme=light] :is(.btn-primary,.btn-warning) {box-shadow:inset 0 0 0 1px var(--business-link);}
+    html[data-mdb-theme=light] :is(.btn-danger,.badge.bg-danger,.btn-success,.badge.bg-success) {color:white!important}
+    html[data-mdb-theme=light] :is(.btn-danger,.badge.bg-danger) {--mdb-btn-bg:var(--business-danger); --mdb-danger-rgb:161,28,42;}
+    html[data-mdb-theme=light] :is(.btn-success,.badge.bg-success) {--mdb-btn-bg:var(--business-success); --mdb-success-rgb:17,100,59;}
+    html[data-mdb-theme=light] .business-body :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible {
+        outline:3px solid var(--business-focus)!important; outline-offset:2px;
+    }
+    /* Only editor chrome belongs to Business. Keep the email document independent. */
+    html[data-mdb-theme] .tox :is(.tox-editor-header,.tox-toolbar,.tox-toolbar__primary,.tox-toolbar__overflow,
+        .tox-menubar,.tox-tbtn,.tox-mbtn,.tox-statusbar,.tox-dialog,.tox-dialog__header,.tox-dialog__footer,.tox-menu,.tox-collection__item) {
+        background-color:var(--business-panel);color:var(--business-text);border-color:var(--business-ui-border);
+    }
+    html[data-mdb-theme] .tox :is(.tox-tbtn,.tox-mbtn,.tox-collection__item):is(:hover,:focus-visible) {
+        background:var(--business-ui-surface-strong); color:var(--business-link);
+    }
+    html[data-mdb-theme] .tox :is(.tox-tbtn,.tox-mbtn,.tox-collection__item) svg {fill:currentColor}
+    html[data-mdb-theme] .tox :is(.tox-label,.tox-dialog__title,.tox-statusbar a,.tox-statusbar__wordcount) {color:var(--business-muted)}
+}

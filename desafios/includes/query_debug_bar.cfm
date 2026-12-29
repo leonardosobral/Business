@@ -28,10 +28,10 @@
             right: 16px;
             bottom: 12px;
             z-index: 3000;
-            border: 1px solid rgba(255,255,255,.18);
+            border: 1px solid var(--business-light-strong, rgba(255,255,255,.18));
             border-radius: 8px;
-            background: rgba(12, 15, 22, .96);
-            color: #f4f6f8;
+            background: var(--business-light-panel, rgba(12, 15, 22, .96));
+            color: var(--business-light-text, #f4f6f8);
             box-shadow: 0 8px 30px rgba(0,0,0,.35);
             font-size: 12px;
         }
@@ -64,19 +64,19 @@
         }
 
         .desafios-query-debug .debug-cell {
-            border-top: 1px solid rgba(255,255,255,.08);
+            border-top: 1px solid var(--business-light-line, rgba(255,255,255,.08));
             padding: 6px 0;
             overflow-wrap: anywhere;
         }
 
         .desafios-query-debug .debug-head {
-            color: rgba(244,246,248,.66);
+            color: var(--business-light-muted, rgba(244,246,248,.66));
             font-weight: 700;
             text-transform: uppercase;
         }
 
         .desafios-query-debug .debug-ms {
-            color: #ffc107;
+            color: var(--business-light-link, #ffc107);
             font-weight: 700;
             text-align: right;
         }

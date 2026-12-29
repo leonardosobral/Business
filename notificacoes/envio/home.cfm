@@ -20,14 +20,14 @@
   .notification-send-card,
   .notification-send-template-card,
   .notification-send-preview-card {
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
-    background: rgba(255,255,255,0.025);
+    background: var(--business-light-tint, rgba(255,255,255,0.025));
   }
 
   .notification-send-field-card {
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--business-light-tint, rgba(255,255,255,0.025));
+    border: 1px solid var(--business-light-control, rgba(255,255,255,0.06));
     border-radius: 1rem;
     padding: 1rem;
     height: 100%;
@@ -38,7 +38,7 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
+    color: var(--business-light-muted, rgba(255,255,255,0.7));
   }
 
   .notification-send-template-preview {
@@ -54,7 +54,7 @@
     border-radius: 1rem;
     border: 1px dashed rgba(245, 196, 81, 0.25);
     background: rgba(245, 196, 81, 0.08);
-    color: #f5c451;
+    color: var(--business-light-link, #f5c451);
   }
 
   .notification-send-template-badge i {
@@ -64,8 +64,8 @@
   .notification-send-template-content {
     padding: 1rem 1.1rem;
     border-radius: 1rem;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--business-light-tint, rgba(255,255,255,0.04));
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     line-height: 1.45;
   }
 
@@ -90,8 +90,8 @@
     gap: 0.4rem;
     padding: 0.45rem 0.7rem;
     border-radius: 999px;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--business-light-tint, rgba(255,255,255,0.06));
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     font-size: 0.82rem;
   }
 
@@ -100,9 +100,9 @@
     flex-wrap: wrap;
     gap: 0.5rem;
     padding: 0.4rem;
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
-    background: rgba(255,255,255,0.025);
+    background: var(--business-light-tint, rgba(255,255,255,0.025));
   }
 
   .notification-send-workspace-nav .btn {
@@ -121,9 +121,9 @@
     left: 0;
     max-height: 280px;
     overflow-y: auto;
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.12));
     border-radius: 0.75rem;
-    background: #242424;
+    background: var(--business-light-panel, #242424);
     box-shadow: 0 1rem 2rem rgba(0,0,0,0.35);
   }
 
@@ -131,7 +131,7 @@
     width: 100%;
     padding: 0.7rem 0.85rem;
     border: 0;
-    border-bottom: 1px solid rgba(255,255,255,0.07);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,0.07));
     color: inherit;
     text-align: left;
     background: transparent;

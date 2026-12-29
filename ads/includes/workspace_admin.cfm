@@ -98,7 +98,7 @@
         <style>
           .ads-operation-grid { display: grid; grid-template-columns: minmax(0,2.1fr) minmax(65px,.6fr) minmax(0,1fr) minmax(0,1fr) 124px 118px; gap: 16px; align-items: center; }
           .ads-operation-head { padding: 12px 20px; color: var(--mdb-secondary-color); font-size: .75rem; font-weight: 700; }
-          .ads-operation-row { border-top: 1px solid rgba(255,255,255,.12); }
+          .ads-operation-row { border-top: 1px solid var(--business-light-line, rgba(255,255,255,.12)); }
           .ads-operation-row > summary { list-style: none; cursor: pointer; padding: 14px 20px; font-size: .85rem; }
           .ads-operation-row > summary::-webkit-details-marker { display: none; }
           .ads-operation-row > summary:hover { background: rgba(98,199,216,.04); }
@@ -107,12 +107,12 @@
           .ads-operation-name { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35; overflow-wrap: anywhere; }
           .ads-operation-secondary { display: block; color: var(--mdb-secondary-color); font-size: .78rem; margin-top: 3px; }
           .ads-operation-label { display: none; }
-          .ads-operation-toggle { border: 1px solid #62c7d8; border-radius: 4px; color: #78d3e1; font-size: .75rem; padding: 7px 8px; text-align: center; white-space: nowrap; }
+          .ads-operation-toggle { border: 1px solid #62c7d8; border-radius: 4px; color: var(--business-light-info, #78d3e1); font-size: .75rem; padding: 7px 8px; text-align: center; white-space: nowrap; }
           .ads-operation-toggle i { margin-left: 5px; }
           .ads-operation-hide, .ads-operation-row[open] .ads-operation-show { display: none; }
           .ads-operation-row[open] .ads-operation-hide { display: inline; }
           .ads-operation-row[open] .ads-operation-toggle i { transform: rotate(180deg); }
-          .ads-operation-detail { border-top: 1px solid rgba(255,255,255,.08); background: rgba(0,0,0,.12); padding: 20px; }
+          .ads-operation-detail { border-top: 1px solid var(--business-light-line, rgba(255,255,255,.08)); background: var(--business-light-tint-strong, rgba(0,0,0,.12)); padding: 20px; }
           .ads-operation-detail h3 { font-size: .95rem; margin: 0 0 16px; overflow-wrap: anywhere; }
           .ads-operation-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px 24px; margin: 0; }
           .ads-operation-facts dt { color: var(--mdb-secondary-color); font-size: .72rem; text-transform: uppercase; margin-bottom: 4px; }

@@ -15,9 +15,9 @@
   .helpdesk-ticket-card,
   .helpdesk-thread-card,
   .helpdesk-setor-card {
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
-    background: rgba(255,255,255,0.02);
+    background: var(--business-light-tint, rgba(255,255,255,0.02));
   }
 
   .helpdesk-stat-value {
@@ -35,8 +35,8 @@
 
   .helpdesk-ticket-card:hover {
     transform: translateY(-1px);
-    border-color: rgba(255,255,255,0.16);
-    background: rgba(255,255,255,0.04);
+    border-color: var(--business-light-strong, rgba(255,255,255,0.16));
+    background: var(--business-light-tint, rgba(255,255,255,0.04));
   }
 
   .helpdesk-ticket-card.is-active {
@@ -46,14 +46,14 @@
 
   .helpdesk-ticket-meta {
     font-size: 0.82rem;
-    color: rgba(255,255,255,0.66);
+    color: var(--business-light-muted, rgba(255,255,255,0.66));
   }
 
   .helpdesk-message {
     border-radius: 1rem;
     padding: 1rem;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
+    background: var(--business-light-tint, rgba(255,255,255,0.03));
   }
 
   .helpdesk-message.is-admin {
@@ -81,11 +81,11 @@
   }
 
   .helpdesk-empty-card {
-    border: 1px dashed rgba(255,255,255,0.14);
+    border: 1px dashed var(--business-light-line, rgba(255,255,255,0.14));
     border-radius: 1rem;
     padding: 1.35rem;
     text-align: center;
-    color: rgba(255,255,255,0.62);
+    color: var(--business-light-muted, rgba(255,255,255,0.62));
   }
 
   .helpdesk-section-title {

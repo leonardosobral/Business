@@ -1,8 +1,8 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfif NOT structKeyExists(VARIABLES,"verifiedContributors") OR NOT VARIABLES.requireAdminAllowed><cfheader statuscode="403"/><cfabort/></cfif>
-<link rel="stylesheet" href="/assets/css/business-ui.css"/>
-<link rel="stylesheet" href="/portal/verificados/verified.css?v=revogacao-1"/>
-<cfif NOT verifiedContributors><link rel="stylesheet" href="/assets/css/verified-grant.css?v=1"/></cfif>
+<link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1"/>
+<link rel="stylesheet" href="/portal/verificados/verified.css?v=20261229-1"/>
+<cfif NOT verifiedContributors><link rel="stylesheet" href="/assets/css/verified-grant.css?v=20261229-1"/></cfif>
 <section class="business-page verified-page" aria-labelledby="verified-title">
     <nav class="verified-tabs badge-sections" aria-label="Gerenciar selos">
         <a href="/portal/verificados/" <cfif NOT verifiedContributors>aria-current="page"</cfif>>Atletas Verificados</a>

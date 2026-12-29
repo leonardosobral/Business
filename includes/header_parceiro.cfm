@@ -22,7 +22,7 @@
                                 fill: #f4b120;
                             }
                             .cls-2 {
-                                fill: #<cfoutput>#VARIABLES.header_logo#</cfoutput>;
+                                fill: var(--business-text, #<cfoutput>#VARIABLES.header_logo#</cfoutput>);
                             }
                         </style>
                     </defs>

@@ -1,5 +1,5 @@
 <cfinclude template="../includes/channels_backend.cfm"/>
-<link rel="stylesheet" href="/portal/canais/assets/manager.css?v=20261118-2"/>
+<link rel="stylesheet" href="/portal/canais/assets/manager.css?v=20261229-1"/>
 <section class="business-page yt-manager" aria-labelledby="yt-title">
 <cfoutput>
  <header class="yt-header"><div><span class="yt-kicker">Portal · Fontes de vídeo</span><h1 id="yt-title">Canais do YouTube</h1><p>Escolha de onde vêm os vídeos e quem eles representam no Road Runners.</p></div><div class="yt-actions"><a class="btn btn-outline-secondary" href="/portal/videos/">Vídeos importados</a><a class="btn btn-warning" href="./?canal_novo=1##channel-editor"><i class="fa-solid fa-plus me-2" aria-hidden="true"></i>Novo canal</a></div></header>

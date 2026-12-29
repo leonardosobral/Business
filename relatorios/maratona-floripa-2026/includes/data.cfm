@@ -8,9 +8,16 @@
 <cffunction name="mifAbortDatasetUnavailable" access="public" returntype="void" output="true">
     <cfheader statuscode="503"/>
     <cfcontent type="text/html; charset=utf-8" reset="true"/>
-    <cfoutput><!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dados indisponíveis</title></head>
-<body><main><h1>Dados autenticados temporariamente indisponíveis</h1><p>A integridade do artefato privado não pôde ser confirmada.</p><p>Nenhuma conclusão foi exibida.</p></main></body></html></cfoutput>
+    <!doctype html>
+    <cfinclude template="/includes/estrutura/business_html.cfm"/>
+    <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dados indisponíveis</title>
+        <cfinclude template="/includes/estrutura/theme_head.cfm"/>
+    </head>
+    <body>
+        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
+        <main><h1>Dados autenticados temporariamente indisponíveis</h1><p>A integridade do artefato privado não pôde ser confirmada.</p><p>Nenhuma conclusão foi exibida.</p></main>
+    </body>
+    </html>
     <cfabort/>
 </cffunction>
 

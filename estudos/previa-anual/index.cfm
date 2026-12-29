@@ -25,7 +25,7 @@ try {
 </cfscript>
 <cfif NOT arrayLen(annualHighlights)><cflocation url="/estudos/primeiro-acesso/" addtoken="false"/></cfif>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brasil que Corre Provas 2026 · Destaques do ano</title>
@@ -38,8 +38,10 @@ try {
 .highlights strong{display:block;font:900 clamp(2.5rem,4.4vw,4rem)/1.2 LibreFranklin,sans-serif;letter-spacing:-.04em}
 .highlights h2{font-size:1.35rem;margin:1rem 0}
 </style>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="study-library">
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="top"><a href="/estudos/" class="brand">ROAD RUNNERS <span>BUSINESS</span></a><a href="/estudos/#anual">Minha biblioteca →</a></header>
 <main>
 <section class="intro"><span class="eyebrow">LEITURA ANTECIPADA · ABRACEO</span><h1>Brasil que Corre Provas 2026</h1>

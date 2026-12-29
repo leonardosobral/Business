@@ -26,7 +26,7 @@
 
   .theme-preview-card {
     min-height: 120px;
-    border: 1px solid rgba(255,255,255,.14);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.14));
   }
 
   .theme-color-chip {

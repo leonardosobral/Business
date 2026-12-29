@@ -2,7 +2,6 @@
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
 <cfheader name="Referrer-Policy" value="no-referrer"/>
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/administracao/gorunners/"/>
 <cfset VARIABLES.goRunnersAdminTab = "lancamento"/>
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
@@ -31,9 +30,9 @@ if (grLaunch.status EQ "forbidden") {
 }
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
         <div class="business-page runpro-main-content">
@@ -51,7 +50,7 @@ if (grLaunch.status EQ "forbidden") {
                 <cfelse>
                     <section class="business-panel mb-3" aria-labelledby="gr-launch-progress">
                         <h2 class="h5" id="gr-launch-progress">Progresso do lançamento</h2>
-                        <progress class="w-100 mb-3" style="accent-color: var(--mdb-warning);" aria-labelledby="gr-launch-progress"
+                        <progress class="w-100 mb-3" style="accent-color: var(--business-light-link, var(--mdb-warning));" aria-labelledby="gr-launch-progress"
                             value="#numberFormat(grLaunch.counts.checked, '0')#" max="#numberFormat(grLaunch.counts.total, '0')#"></progress>
                         <dl class="row g-2 mb-0">
                             <div class="col"><dt>Itens concluídos</dt><dd class="mb-0">#lsNumberFormat(grLaunch.counts.checked, ",0", "pt_BR")# de #lsNumberFormat(grLaunch.counts.total, ",0", "pt_BR")#</dd></div>

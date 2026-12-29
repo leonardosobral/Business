@@ -2,7 +2,6 @@
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
 <cfheader name="Referrer-Policy" value="no-referrer"/>
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/administracao/gorunners/"/>
 <cfset VARIABLES.goRunnersAdminTab = "convites"/>
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
@@ -22,9 +21,9 @@ inviteOperationsRetry = inviteOperationsPath & (inviteOperationsShowWaitlist ? "
 inviteOperationsData = new administracao.gorunners.InviteOperations(new ads.gorunners.CommerceClient()).load();
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
         <div class="business-page runpro-main-content">

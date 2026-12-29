@@ -13,22 +13,22 @@
 .rp-insc {
     --insc-pad: clamp(14px, 2vw, 24px);
     container-type: inline-size;
-    color-scheme: dark;
+    color-scheme: inherit;
     margin-bottom: 2rem;
     font-family: RunProBody, Arial, sans-serif;
     font-variant-numeric: tabular-nums;
-    color: white;
+    color: var(--business-light-text, white);
     overflow-wrap: anywhere;
 }
 .rp-insc [hidden] { display: none !important; }
 .rp-insc :is(a,button,input,select,[id]) {
     scroll-margin-top: calc(var(--business-navbar-height, 64px) + 16px);
 }
-.rp-insc :focus-visible { outline: 3px solid var(--business-accent); outline-offset: 3px; }
+.rp-insc :focus-visible { outline: 3px solid var(--business-light-focus, var(--business-accent)); outline-offset: 3px; }
 .rp-insc-header, .rp-insc-empty, .rp-insc-filter, .rp-insc-totals, .rp-insc-scroll {
     border: 1px solid var(--business-ui-border-strong);
     border-radius: 8px;
-    background: #191919;
+    background: var(--business-light-panel, #191919);
 }
 .rp-insc-header, .rp-insc-toolbar {
     display: flex;
@@ -38,7 +38,7 @@
 }
 .rp-insc-header {
     padding: var(--insc-pad);
-    background: linear-gradient(110deg, #101010 50%, #211d14);
+    background: linear-gradient(110deg, var(--business-light-panel, #101010) 50%, var(--business-light-panel, #211d14));
 }
 .rp-insc-header p {
     margin: 0 0 .45rem;
@@ -46,7 +46,7 @@
     font-size: .76rem;
     letter-spacing: .08em;
     text-transform: uppercase;
-    color: var(--business-accent);
+    color: var(--business-light-link, var(--business-accent));
 }
 .rp-insc-header h1 {
     margin: 0;
@@ -61,14 +61,14 @@
     font-weight: 750;
     min-height: 44px;
     border-radius: 6px;
-    color: white;
+    color: var(--business-light-text, white);
     background: var(--business-field);
     border: 1px solid var(--business-ui-border-strong);
     padding: .6rem 1rem;
     font-size: .94rem;
     text-decoration: none;
 }
-.rp-insc-header a:hover { color: var(--business-accent); border-color: currentColor; }
+.rp-insc-header a:hover { color: var(--business-light-link, var(--business-accent)); border-color: currentColor; }
 .rp-insc .rp-insc-action { color: #111; background: var(--business-accent); border-color: var(--business-accent); }
 .rp-insc .rp-insc-action:hover { background: #ffc84c; }
 .rp-insc :is(h2,h3) { margin: 0; font-size: clamp(1.1rem, 1.5vw, 1.3rem); font-weight: 750; }
@@ -83,9 +83,9 @@
 .rp-insc :is(.rp-insc-filter select,.rp-insc-toolbar input) {
     min-width: 0;
     min-height: 44px;
-    border: 1px solid #777;
+    border: 1px solid var(--business-light-control, #777);
     border-radius: 6px;
-    color: white;
+    color: var(--business-light-text, white);
     background: var(--business-field);
     padding: .4rem .7rem;
     font-size: 1rem;
@@ -120,8 +120,8 @@
     gap: .5rem;
     border-bottom: 3px solid transparent;
 }
-.rp-insc-tabs a:hover { color: white; background: var(--business-ui-surface-strong); }
-.rp-insc-tabs a[aria-selected=true] { color: var(--business-accent); border-bottom-color: currentColor; }
+.rp-insc-tabs a:hover { color: var(--business-light-text, white); background: var(--business-ui-surface-strong); }
+.rp-insc-tabs a[aria-selected=true] { color: var(--business-light-link, var(--business-accent)); border-bottom-color: currentColor; }
 .rp-insc-tabs span, .rp-insc-table small {
     padding: .15rem .48rem;
     border-radius: 1rem;
@@ -141,9 +141,9 @@
 .rp-insc-table tbody tr:hover { background: var(--business-ui-surface); }
 .rp-insc-table th[scope=row] { max-width: 20rem; }
 .rp-insc-table th span { display: block; }
-.rp-insc-table small { display: inline-block; margin-top: .25rem; color: var(--business-accent); }
-.rp-insc-table .rp-insc-cashback { color: #99e4ae; }
-.rp-insc-edit a { color: var(--business-accent); text-decoration: underline; }
+.rp-insc-table small { display: inline-block; margin-top: .25rem; color: var(--business-light-link, var(--business-accent)); }
+.rp-insc-table .rp-insc-cashback { color: var(--business-light-success, #99e4ae); }
+.rp-insc-edit a { color: var(--business-light-link, var(--business-accent)); text-decoration: underline; }
 .rp-insc-edit .row > .col { flex: 1 1 220px; }
 @container (max-width: 960px) {
     .rp-insc-filter { display: grid; gap: .35rem; }
@@ -157,7 +157,7 @@
         gap: .55rem 1rem;
         padding: var(--insc-pad);
         margin-bottom: .65rem;
-        background: #191919;
+        background: var(--business-light-panel, #191919);
         border: 1px solid var(--business-ui-border-strong);
         border-radius: 8px;
     }

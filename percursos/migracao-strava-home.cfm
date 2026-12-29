@@ -1,7 +1,7 @@
 <style>
-  .strava-migration-stat { border: 1px solid rgba(255,255,255,.12); border-radius: .75rem; background: rgba(255,255,255,.025); padding: .85rem 1rem; min-height: 84px; }
+  .strava-migration-stat { border: 1px solid var(--business-light-line, rgba(255,255,255,.12)); border-radius: .75rem; background: var(--business-light-tint, rgba(255,255,255,.025)); padding: .85rem 1rem; min-height: 84px; }
   .strava-migration-stat strong { display: block; font-size: 1.4rem; line-height: 1.1; }
-  .strava-migration-stat span { color: rgba(255,255,255,.6); font-size: .78rem; }
+  .strava-migration-stat span { color: var(--business-light-muted, rgba(255,255,255,.6)); font-size: .78rem; }
   .strava-migration-message { max-width: 340px; white-space: normal; }
   .strava-migration-event { min-width: 260px; }
   .strava-migration-id { white-space: nowrap; }
@@ -11,7 +11,7 @@
 
 <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">
   <div>
-    <h2 class="mb-1"><i class="fa-brands fa-strava me-2" style="color:#fc4c02"></i>Migração de mapas Strava</h2>
+    <h2 class="mb-1"><i class="fa-brands fa-strava me-2" style="color:var(--business-light-link, #fc4c02)"></i>Migração de mapas Strava</h2>
     <p class="text-muted mb-0">Importação controlada dos GPX antigos com vínculo exato ao evento e à modalidade.</p>
   </div>
   <a class="btn btn-outline-secondary" href="./"><i class="fa-solid fa-arrow-left me-2"></i>Repositório de percursos</a>

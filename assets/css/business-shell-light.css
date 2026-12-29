@@ -1,0 +1,501 @@
+/* Screen-only RunPro surfaces. The document selects the theme before CSS loads.
+   The shell, picker and standalone screens can all load their own CSS later. */
+@media screen {
+    html[data-mdb-theme="light"] {
+        --rp-light-shadow: 0 10px 30px rgb(0 0 0 / 10%);
+    }
+
+    /* Teams has its own white wordmark. */
+    html[data-mdb-theme="light"] .teams-header .teams-logo {
+        background-color: #101010;
+        box-shadow: 0 0 0 5px #101010;
+        border-radius: 2px;
+    }
+
+    /* Main and delegated navigation, profile, chat and notification menus. */
+    html[data-mdb-theme="light"] .business-shell-header {
+        --nav-accent: var(--business-link);
+        --nav-hover: var(--business-ui-surface-strong);
+        --nav-muted: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] #main-navbar,
+    html[data-mdb-theme="light"] .business-shell-header > .business-delegated-navigation,
+    html[data-mdb-theme="light"] #main-sidenav,
+    html[data-mdb-theme="light"] #main-sidenav .business-sidenav-brand {
+        background: var(--business-nav);
+        color: var(--business-text);
+        color-scheme: light;
+    }
+    html[data-mdb-theme="light"] #main-navbar :is(.runpro-toggle, .nav-link, .business-navbar-account-name, .dropdown-item),
+    html[data-mdb-theme="light"] .runpro-client-name strong {
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] #main-navbar :is(.business-navbar-account-switch, .business-topbar-notification-actions button),
+    html[data-mdb-theme="light"] .business-shell-header .business-delegated-navigation a {
+        border-color: var(--business-control-border);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] #main-navbar :is(.runpro-toggle, .nav-link, .dropdown-item):is(:hover, :focus-visible, .show),
+    html[data-mdb-theme="light"] .business-shell-header .business-delegated-navigation a:hover {
+        background: var(--nav-hover);
+        color: var(--nav-accent);
+    }
+    html[data-mdb-theme="light"] #main-navbar .dropdown-menu {
+        background: var(--business-panel);
+        color: var(--business-text);
+        color-scheme: light;
+        box-shadow: var(--rp-light-shadow);
+    }
+    html[data-mdb-theme="light"] #main-navbar .business-meet-topbar-status,
+    html[data-mdb-theme="light"] #main-navbar .business-meet-topbar-avatar {
+        border-color: var(--business-nav);
+        box-shadow: 0 0 0 1px var(--business-ui-border-strong);
+    }
+    html[data-mdb-theme="light"] .business-meet-arrival-toast {
+        background: var(--business-panel);
+        color: var(--business-text);
+        border-color: var(--business-success);
+        box-shadow: var(--rp-light-shadow);
+    }
+    html[data-mdb-theme="light"] .business-meet-arrival-avatar { border-color: var(--business-ui-border); }
+    html[data-mdb-theme="light"] :is(.business-meet-arrival-copy span, .business-meet-arrival-close) {
+        color: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] .business-meet-arrival-close:is(:hover,:focus-visible) {
+        background: var(--business-ui-surface-strong);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .business-meet-arrival-close:focus-visible { outline: 2px solid var(--business-focus); }
+    html[data-mdb-theme="light"] .business-support-banner { box-shadow: var(--rp-light-shadow); }
+
+    /* Keep the accent for markers and the counter, use dark gold for text. */
+    html[data-mdb-theme="light"] #main-sidenav {
+        --menu-hover: var(--business-ui-surface-strong);
+        --menu-accent: var(--business-link);
+    }
+    html[data-mdb-theme="light"] #main-sidenav :is(.business-sidenav-close, .sidenav-link,
+        .business-sidenav-section-toggle, .sidenav-subheading, .business-sidenav-search input),
+    html[data-mdb-theme="light"] #main-sidenav :is(a,summary).sidenav-link:is(:hover,:focus) {
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] #main-sidenav .sidenav-link:is(.link-warning,[aria-current=page]) {
+        background: var(--business-selected);
+        box-shadow: inset 3px 0 var(--business-accent);
+    }
+    html[data-mdb-theme="light"] #main-sidenav .business-sidenav-section-toggle:is(:hover,[aria-expanded=true]) {
+        color: var(--menu-accent);
+    }
+    html[data-mdb-theme="light"] #main-sidenav #business-sidenav-pending-fronts {
+        background: var(--business-accent) !important;
+    }
+    html[data-mdb-theme="light"] #main-sidenav .business-sidenav-search:not(:focus-within) {
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] #main-sidenav .business-sidenav-search kbd {
+        background: var(--business-ui-surface-strong);
+        color: var(--business-text);
+    }
+
+    /* Operational headers share the stripe pseudo-element with the dark theme. */
+    html[data-mdb-theme="light"] .rp-interior-style ~ main { --rp-ink: var(--business-panel); }
+    html[data-mdb-theme="light"] .rp-interior-style ~ main .rp-interior-heading,
+    html[data-mdb-theme="light"] .accounts-page :is(.accounts-client-hero, .business-page-header, .accounts-detail-modal .accounts-management-header),
+    html[data-mdb-theme="light"] .runpro-picker .picker-intro,
+    html[data-mdb-theme="light"] .business-global-dashboard .admin-suite-header,
+    html[data-mdb-theme="light"] .business-account-dashboard .account-hero,
+    html[data-mdb-theme="light"] .pending-workspace-header,
+    html[data-mdb-theme="light"] .rp-access-intro {
+        background: var(--business-panel);
+        border-color: var(--business-ui-border-strong);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .rp-interior-style ~ main .rp-interior-title { color: var(--business-text); }
+    html[data-mdb-theme="light"] main.rp-interior .rp-interior-heading :is(.text-muted,.text-body-secondary) {
+        color: var(--business-muted) !important;
+    }
+    html[data-mdb-theme="light"] main.rp-interior .rp-interior-heading :is(.business-label,.ads-v1-eyebrow,.ou-eyebrow,.admin-suite-eyebrow),
+    html[data-mdb-theme="light"] main.rp-interior :is(.btn-outline-primary,.btn-outline-warning) {
+        color: var(--business-link);
+    }
+    html[data-mdb-theme="light"] main.rp-interior :is(.nav-tabs .nav-link.active, .ads-workspace-nav a.active),
+    html[data-mdb-theme="light"] main.rp-interior :is(.btn-outline-primary,.btn-outline-warning):hover {
+        color: var(--business-link);
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme="light"] main.rp-interior .btn-outline-secondary {
+        color: var(--business-text);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] main.rp-interior :is(.form-control,.form-select):not(.form-outline *,[readonly],:disabled,.is-invalid,.is-valid,[type=color]) {
+        background-color: var(--business-field);
+        color: var(--business-text);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] .rp-interior-style ~ main :focus-visible,
+    html[data-mdb-theme="light"] .rp-skip:focus-visible,
+    html[data-mdb-theme="light"] .accounts-page :focus-visible:not(.modal) {
+        outline-color: var(--business-focus) !important;
+    }
+
+    /* Account selector in its own page and in the shared modal. */
+    html[data-mdb-theme="light"] :is(.runpro-picker, .runpro-picker-page) {
+        --pick-accent: var(--business-link);
+        color-scheme: light;
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .runpro-picker-page { background: var(--business-background); }
+    html[data-mdb-theme="light"] .picker-top { background: var(--business-nav); }
+    html[data-mdb-theme="light"] .picker-top a,
+    html[data-mdb-theme="light"] .runpro-picker :is(form button, [data-picker-mode], .btn-close, [data-picker-clear], .picker-intro h1,
+        .picker-intro h2, .picker-search input, .modal-footer button) { color: var(--business-text); }
+    html[data-mdb-theme="light"] .runpro-picker :is(.picker-intro p, small, .business-account-option-meta) {
+        color: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] .runpro-picker :is(.modal-content, form button, [data-picker-mode], .picker-search) {
+        background: var(--business-panel);
+        border-color: var(--business-ui-border-strong);
+    }
+    html[data-mdb-theme="light"] .runpro-picker :is(.picker-search, [data-picker-mode]) {
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] .runpro-picker [data-picker-mode][aria-pressed=true] {
+        color: var(--business-text);
+        background: var(--business-accent);
+        border-color: var(--business-link);
+    }
+    html[data-mdb-theme="light"] .runpro-picker :is(.picker-mark, .picker-message) { background: var(--business-selected); }
+    html[data-mdb-theme="light"] .runpro-picker form button:disabled {
+        background: var(--business-ui-surface-strong);
+        color: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] .runpro-picker form button:is(.is-active:not(:disabled), :not(:disabled):hover) {
+        border-color: var(--business-link);
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme="light"] .picker-top a:hover,
+    html[data-mdb-theme="light"] .runpro-picker .modal-footer button:hover { color: var(--business-link); }
+
+    /* The two dashboard stylesheets already support light mode in part.
+       Use the same tokens for their headers, tabs and fixed-color details. */
+    html[data-mdb-theme="light"] .admin-suite-page {
+        --admin-suite-border: var(--business-ui-border);
+        --admin-suite-border-strong: var(--business-ui-border-strong);
+        --admin-suite-surface-soft: var(--business-ui-surface);
+        --admin-suite-surface-strong: var(--business-ui-surface-strong);
+        --admin-suite-muted: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] .admin-suite-page :is(.admin-suite-nav, .agenda-dialog, .drive-dialog) {
+        background: var(--business-ui-surface);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .admin-suite-page :is(.admin-suite-heading-icon, .admin-suite-kicker, .admin-suite-nav-icon,
+        .admin-suite-status > i, .admin-suite-nav-link:hover, .admin-suite-nav-link:focus-visible, .admin-suite-nav-link.is-active) {
+        color: var(--business-link);
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard {
+        --gd-bg: var(--business-panel);
+        --gd-fg: var(--business-text);
+        --gd-muted: var(--business-muted);
+        --gd-line: var(--business-ui-border-strong);
+        --gd-link: var(--business-link);
+        --gd-hover: var(--business-ui-surface-strong);
+        --gd-success: var(--business-success);
+        --gd-danger: var(--business-danger);
+        background: var(--business-background);
+        padding-inline: 0;
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard :is(
+        .admin-suite-title, .runpro-admin-jumps a, .admin-suite-nav-link, .gd-headline > span,
+        .gd-payment-item h3, .gd-stat-row, .gd-request time, .gd-shortcuts a:hover) { color: var(--gd-fg); }
+    html[data-mdb-theme="light"] .business-global-dashboard :is(
+        .admin-suite-title span, .admin-suite-nav-link:hover, .runpro-admin-jumps a span, .runpro-admin-jumps a:hover,
+        .gd-icon, .gd-icon-link, .gd-overview-note a, .gd-callout, .gd-stat-row:hover > span, .gd-reconcile a,
+        .gd-table a:hover, .gd-area-ad-detail a i, .gd-decision-unavailable .gd-queue-icon) { color: var(--gd-link); }
+    html[data-mdb-theme="light"] .business-global-dashboard :is(
+        .admin-suite-nav-link.is-active, .admin-suite-nav-link:focus-visible, .gd-callout) {
+        color: var(--gd-link);
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard :is(
+        .business-meet-room-person, .gd-payment-item, .business-admin-status-metric, .gd-table th) {
+        background: var(--business-ui-surface);
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard :is(.gd-track, .gd-segments) {
+        background: var(--business-ui-border);
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard .gd-ring {
+        background: conic-gradient(var(--gd-success) var(--progress,0%), var(--business-ui-border) 0);
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard #businessMeetJoin:not(:disabled) {
+        color: var(--business-on-accent) !important;
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard #businessMeetJoin:disabled {
+        color: var(--business-muted) !important;
+    }
+    html[data-mdb-theme="light"] .business-global-dashboard :is(a,button,summary,[tabindex]):focus-visible {
+        outline-color: var(--business-focus);
+    }
+    html[data-mdb-theme="light"] .business-account-dashboard {
+        --panel: var(--business-panel);
+        --line: var(--business-ui-border-strong);
+        --success: var(--business-success);
+        --control: var(--business-control-border);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .business-account-dashboard,
+    html[data-mdb-theme="light"] .business-account-dashboard .account-hero {
+        --link: var(--business-link);
+        --muted: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] .business-account-dashboard :is(.account-kicker, .account-shortcuts span) {
+        color: var(--link);
+    }
+    html[data-mdb-theme="light"] .business-account-dashboard .account-shortcuts a { background: var(--business-ui-surface); }
+    html[data-mdb-theme="light"] main section[aria-labelledby=manager-home-title] {
+        color: var(--business-text);
+        background: var(--business-panel);
+        border-color: var(--business-ui-border);
+    }
+    html[data-mdb-theme="light"] main #manager-home-title ~ a { color: var(--business-link); border-color: currentColor; }
+
+    /* Pending workspace and account approval. */
+    html[data-mdb-theme="light"] .pending-workspace {
+        --accent: var(--business-link);
+        color: var(--business-text);
+        background: var(--business-panel);
+    }
+    html[data-mdb-theme="light"] .pending-workspace :is(h1,h2,strong,.pending-review-reason,.pending-action) {
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .pending-workspace .pending-action.is-primary {
+        border-color: var(--business-accent);
+        background: var(--business-accent);
+    }
+    html[data-mdb-theme="light"] .pending-workspace .pending-action.is-primary:hover { background: #ffd069; }
+    html[data-mdb-theme="light"] .pending-workspace :is(.pending-icon, .pending-receipt, .pending-state) {
+        background: var(--business-ui-surface);
+        color: var(--business-muted);
+    }
+    html[data-mdb-theme="light"] .pending-workspace .pending-state.is-next {
+        background: var(--business-selected);
+        color: var(--business-link);
+    }
+    html[data-mdb-theme="light"] .pending-workspace :is(.pending-state.is-approved, .pending-received) {
+        color: var(--business-success);
+    }
+    html[data-mdb-theme="light"] .pending-workspace .pending-state.is-approved { background: var(--business-success-bg); }
+
+    /* Accounts, permission directory, integrations and review dialogs. */
+    html[data-mdb-theme="light"] .accounts-page {
+        --team-accent: var(--business-link);
+        color-scheme: light;
+    }
+    html[data-mdb-theme="light"] .accounts-page :is(
+        .business-page-card, h1, .business-page-title, .accounts-management-header h4, .accounts-kpi-value,
+        .team-title, .accounts-review-title, .accounts-review-heading strong, .accounts-review .accounts-action-title,
+        .team-integrations code, .form-select, .form-control, .btn-outline-secondary) { color: var(--business-text); }
+    html[data-mdb-theme="light"] .accounts-page :is(
+        .accounts-client-chip, .accounts-kpi-label, .team-operations summary, .team-filter, .team-readonly,
+        .accounts-management-tabs .nav-link, .form-label) { color: var(--business-muted); }
+    html[data-mdb-theme="light"] .accounts-page :is(
+        .accounts-kpi, .accounts-panel, .accounts-detail-modal .modal-content, .accounts-review .accounts-registration-row,
+        .team-actions .accounts-collapsible, [data-account-tab-panel=usuarios] .accounts-user-row,
+        .accounts-client-task:not(.is-current,.is-complete)) {
+        background: var(--business-panel);
+        border-color: var(--team-line);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .accounts-page .accounts-client-task.is-complete { background: var(--business-panel); }
+    html[data-mdb-theme="light"] .accounts-page .accounts-client-task.is-current { background: var(--business-selected); }
+    html[data-mdb-theme="light"] .accounts-page .accounts-management-tabs .nav-link.active {
+        background: var(--business-selected);
+        color: var(--team-accent);
+    }
+    html[data-mdb-theme="light"] .accounts-page :is(.form-select,.form-control):not(:focus,.is-valid,.is-invalid) {
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] .accounts-page .btn-warning { background: var(--business-accent); }
+    html[data-mdb-theme="light"] .accounts-page :is(.btn,.nav-link,summary):hover { filter: none; }
+    html[data-mdb-theme="light"] .accounts-page .accounts-review .accounts-registration-header { background: var(--business-ui-surface); }
+    html[data-mdb-theme="light"] .accounts-page .accounts-review .accounts-registration-header:hover {
+        background: var(--business-ui-surface-strong);
+    }
+    html[data-mdb-theme="light"] .accounts-page .accounts-review .accounts-registration-summary strong {
+        color: var(--business-text) !important;
+    }
+    html[data-mdb-theme="light"] .accounts-page .accounts-status {
+        background: var(--business-ui-surface-strong);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .accounts-page [data-user-status="ATIVO"] { color: var(--business-success); }
+    html[data-mdb-theme="light"] .accounts-page [data-user-status="CONVIDADO"] { color: var(--team-accent); }
+    html[data-mdb-theme="light"] .accounts-page :is([data-user-status="BLOQUEADO"], .accounts-review .accounts-test-reset > summary,
+        .btn-outline-danger:not(:hover,:active,:focus)) { color: var(--business-danger); }
+
+    /* Public home, login, registration, status and delegated landing page.
+       The illustration keeps its own map background and yellow route. */
+    html[data-mdb-theme="light"] body:has(> .site-header .brand) {
+        --yellow: var(--business-link);
+        --soft: var(--business-muted);
+        --line: var(--business-ui-border);
+        background: var(--business-background);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] .site-header:has(.brand) { background: var(--business-nav); }
+    html[data-mdb-theme="light"] .site-header .menu-toggle span {
+        background: currentColor;
+        box-shadow: 0 -6px currentColor, 0 6px currentColor;
+    }
+    html[data-mdb-theme="light"] .hero:is(#inicio,.cadastro-main,.delegated-context),
+    html[data-mdb-theme="light"] .business-delegated-shortcuts a,
+    html[data-mdb-theme="light"] #conteudo .section.shaded {
+        background: var(--business-panel);
+    }
+    html[data-mdb-theme="light"] .hero.cadastro-main { background: var(--business-background); }
+    html[data-mdb-theme="light"] .hero:is(#inicio,.cadastro-main,.delegated-context)::before {
+        background: radial-gradient(ellipse at 80% 55%, rgb(244 177 32 / 9%), transparent 58%);
+    }
+    html[data-mdb-theme="light"] body:has(> .site-header .brand) :is(
+        .button-primary:not(:disabled), .login-button:hover, .cadastro-step.is-current span, .distances button[aria-pressed=true]) {
+        background: var(--business-accent);
+        color: var(--business-on-accent);
+    }
+    html[data-mdb-theme="light"] body:has(> .site-header .brand) .button-primary:not(:disabled):hover {
+        background: #ffd069;
+    }
+    html[data-mdb-theme="light"] .route-preview .distances { background: var(--business-ui-surface-strong); }
+    html[data-mdb-theme="light"] body:has(> .site-header .brand) .kicker::before { background: var(--business-accent); }
+    html[data-mdb-theme="light"] .route-preview .route-line { stroke: var(--business-accent); }
+    html[data-mdb-theme="light"] .route-preview .route-stats strong,
+    html[data-mdb-theme="light"] #conteudo .profiles button:hover { color: var(--business-text); }
+    html[data-mdb-theme="light"] #conteudo .profiles button[aria-selected=true] {
+        color: var(--business-link);
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme="light"] .route-preview,
+    html[data-mdb-theme="light"] .login-modal .login-dialog,
+    html[data-mdb-theme="light"] .runpro-registration-body .cadastro-panel {
+        background: var(--business-panel);
+        border-color: var(--business-ui-border-strong);
+        color: var(--business-text);
+        box-shadow: var(--rp-light-shadow);
+    }
+    html[data-mdb-theme="light"] .login-modal .login-backdrop { background: var(--business-overlay); }
+    html[data-mdb-theme="light"] .login-dialog .modal-close { color: var(--business-text); }
+    html[data-mdb-theme="light"] .login-dialog .text-danger,
+    html[data-mdb-theme="light"] .runpro-registration-body :is(
+        .alert-danger, .invalid-feedback, .has-auth-error .auth-status) { color: var(--business-danger); }
+    html[data-mdb-theme="light"] .runpro-registration-body :is(.alert-success, .cadastro-google-identity small) {
+        color: var(--business-success);
+    }
+    html[data-mdb-theme="light"] .runpro-registration-body .alert-warning { color: var(--business-link); }
+    html[data-mdb-theme="light"] .runpro-registration-body .field :is(input,select,textarea) {
+        color-scheme: light;
+        color: var(--business-text);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] .runpro-registration-body .field [aria-invalid=true] { border-color: var(--business-danger); }
+    html[data-mdb-theme="light"] .runpro-registration-body .cadastro-submit-button:disabled {
+        color: var(--business-muted);
+        background: var(--business-ui-surface-strong);
+    }
+    html[data-mdb-theme="light"] .business-delegated-shortcuts a:hover { background: var(--business-selected); }
+    html[data-mdb-theme="light"] .business-workspace :is(.business-workspace-card, .business-workspace-capabilities) {
+        background: var(--business-panel);
+        border-color: var(--business-ui-border);
+    }
+    html[data-mdb-theme="light"] .business-workspace .business-workspace-warning { color: var(--business-link); }
+    html[data-mdb-theme="light"] .business-workspace :focus-visible { outline-color: var(--business-focus); }
+
+    /* Confirmation links, invitations, Teams and access gates without MDB. */
+    html[data-mdb-theme="light"] :is(.rp-access, [data-teams-theme="business"], .saude-access-page, .saude-unavailable) {
+        color-scheme: light;
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] :is(.rp-access, [data-teams-theme="business"], .saude-access-page, .saude-unavailable) :focus-visible {
+        outline-color: var(--business-focus);
+    }
+    html[data-mdb-theme="light"] .rp-access-body a { color: var(--business-link); }
+    html[data-mdb-theme="light"] .rp-access-body button[value="reject"] { color: var(--business-text); }
+    html[data-mdb-theme="light"] body[data-teams-theme="business"] {
+        --ink: var(--business-text);
+        --link: var(--business-link);
+        --line: var(--business-ui-border);
+        --focus: var(--business-focus);
+    }
+    html[data-mdb-theme="light"] [data-teams-theme="business"] .teams-header { background: var(--business-nav); }
+    html[data-mdb-theme="light"] [data-teams-theme="business"] .teams-header nav a { color: var(--business-link); }
+    html[data-mdb-theme="light"] [data-teams-theme="business"] :is(input,select,textarea) {
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] :is(.saude-access-card, .saude-unavailable__card) {
+        --saude-line: var(--business-ui-border-strong);
+        --saude-muted: var(--business-muted);
+        --saude-danger: var(--business-danger);
+        background: var(--business-panel);
+        border-color: var(--business-ui-border-strong);
+        box-shadow: var(--rp-light-shadow);
+    }
+    html[data-mdb-theme="light"] .saude-access-card :is(h1,h2),
+    html[data-mdb-theme="light"] .saude-unavailable__actions a.is-secondary { color: var(--business-text); }
+    html[data-mdb-theme="light"] .saude-access-card p { color: var(--business-muted); }
+    html[data-mdb-theme="light"] :is(.saude-access-card, .saude-unavailable__card) .saude-eyebrow,
+    html[data-mdb-theme="light"] .saude-access-actions a,
+    html[data-mdb-theme="light"] .saude-access-state.is-pending > i { color: var(--business-link); }
+    html[data-mdb-theme="light"] .saude-access-alert { color: var(--business-danger); }
+    html[data-mdb-theme="light"] .saude-access-form :is(select, textarea, .saude-access-account) {
+        background: var(--business-field);
+        border-color: var(--business-control-border);
+        color: var(--business-text);
+    }
+}
+
+/* Let the extra control fit without shrinking text or navigation targets.
+   The registration and login headers use a different layout from the drawer. */
+@media screen {
+    .runpro-picker-page .picker-top > div:has([data-business-theme-slot]),
+    .site-header .header-inner:has([data-business-theme-slot]),
+    [data-teams-theme="business"] .teams-header nav {
+        flex-wrap: wrap;
+    }
+    .login-dialog .business-theme-dialog { display: flex; margin: 0 auto 18px; }
+    .runpro-picker .modal-header:has(.business-theme-dialog) { gap: 8px; }
+    .runpro-picker .modal-header .business-theme-dialog { margin-inline: auto 0; }
+    .runpro-picker .modal-header .business-theme-dialog + .btn-close { margin-inline-start: 0; }
+}
+@media screen and (max-width: 900px) {
+    .site-header nav[data-main-nav] .business-theme-switch {
+        margin-inline-start: 5%;
+        margin-block: 6px;
+    }
+}
+@media screen and (max-width: 640px) {
+    .runpro-picker .modal-header:has(.business-theme-dialog) > div { flex: 1 1 100%; }
+    .runpro-picker-page .picker-top > div { gap: 4px 10px; padding-block: 8px; }
+    .runpro-picker-page .picker-top .business-theme-switch button span { display: none; }
+    .runpro-picker-page .picker-top a:first-of-type:not(:last-child) {
+        order: 1;
+        flex-basis: 100%;
+        justify-content: flex-start;
+    }
+    .business-delegated-home .header-inner,
+    .runpro-registration-body .header-inner,
+    .runpro-registration-body .header-inner .cadastro-nav {
+        gap: 6px;
+    }
+    .business-delegated-home .header-inner,
+    .runpro-registration-body .header-inner { padding-block: 8px; }
+    .business-delegated-home .header-inner .login-button,
+    .runpro-registration-body .header-inner .login-button {
+        padding-inline: 9px;
+        gap: 5px;
+    }
+}
+@media screen and (max-width: 430px) {
+    .business-delegated-home .header-inner .brand { flex-basis: 100%; }
+}
+@media screen and (max-width: 375px) {
+    .business-delegated-home .header-inner .brand img,
+    .runpro-registration-body .header-inner .brand img { width: 92px; }
+    .business-delegated-home .header-inner .login-button span { display: none; }
+}

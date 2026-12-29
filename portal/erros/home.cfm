@@ -14,7 +14,7 @@
   <cfset VARIABLES.errorLogBaseQuery = VARIABLES.errorLogBaseQuery & "&termo=#urlEncodedFormat(VARIABLES.errorLogTerm)#"/>
 </cfif>
 
-<link rel="stylesheet" href="/portal/erros/assets/triage.css?v=20260926-tabs"/>
+<link rel="stylesheet" href="/portal/erros/assets/triage.css?v=20261229-1"/>
 <div class="error-tabs-page" data-error-tabs data-tab-default="<cfoutput>#etMainTab#</cfoutput>" data-tab-hash="true">
   <nav class="error-tabs mb-4" role="tablist" aria-label="Área de erros">
     <button type="button" id="tab-acompanhamento" role="tab" aria-controls="errors-acompanhamento" data-error-tab="acompanhamento">Acompanhamento</button>
@@ -33,9 +33,9 @@
   .error-log-page .error-filter,
   .error-log-page .error-metric,
   .error-log-page .error-panel {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
   }
 
   .error-log-page .error-filter,
@@ -72,9 +72,9 @@
   }
 
   .error-log-page .error-pre {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(0, 0, 0, .2);
+    background: var(--business-light-tint-strong, rgba(0, 0, 0, .2));
     color: var(--mdb-body-color);
     font-size: .78rem;
     max-height: 460px;

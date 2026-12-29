@@ -24,8 +24,8 @@ chatPeriodLabel = VARIABLES.chatAllTime ? "Todo o período" : "Últimos " & VARI
 </cfscript>
 
 <style>
-  .chat-analytics { --ca-border: rgba(255,255,255,.11); --ca-muted: rgba(255,255,255,.62); }
-  .chat-analytics .ca-hero { background: linear-gradient(135deg, rgba(255,193,7,.14), rgba(255,255,255,.025)); border: 1px solid var(--ca-border); border-radius: 12px; }
+  .chat-analytics { --ca-border: var(--business-light-line, rgba(255,255,255,.11)); --ca-muted: var(--business-light-muted, rgba(255,255,255,.62)); }
+  .chat-analytics .ca-hero { background: linear-gradient(135deg, rgba(255,193,7,.14), var(--business-light-tint, rgba(255,255,255,.025))); border: 1px solid var(--ca-border); border-radius: 12px; }
   .chat-analytics .ca-metrics { border: 1px solid var(--ca-border); border-radius: 10px; display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); overflow: hidden; }
   .chat-analytics .ca-metric { min-height: 112px; padding: 1rem; }
   .chat-analytics .ca-metric + .ca-metric { border-left: 1px solid var(--ca-border); }
@@ -35,7 +35,7 @@ chatPeriodLabel = VARIABLES.chatAllTime ? "Todo o período" : "Últimos " & VARI
   .chat-analytics .ca-subtle { color: var(--ca-muted); }
   .chat-analytics .ca-bars { display: grid; gap: .75rem; }
   .chat-analytics .ca-bar-row { align-items: center; display: grid; gap: .7rem; grid-template-columns: minmax(82px,120px) minmax(0,1fr) 54px; }
-  .chat-analytics .ca-track { background: rgba(255,255,255,.06); border-radius: 999px; height: 10px; overflow: hidden; }
+  .chat-analytics .ca-track { background: var(--business-light-tint, rgba(255,255,255,.06)); border-radius: 999px; height: 10px; overflow: hidden; }
   .chat-analytics .ca-fill { background: #ffc107; border-radius: inherit; height: 100%; min-width: 2px; }
   .chat-analytics .ca-fill-secondary { background: #54b4d3; }
   .chat-analytics .ca-timeline { align-items: end; display: flex; gap: 3px; height: 150px; overflow: hidden; padding-top: 1rem; }

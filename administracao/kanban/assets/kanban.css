@@ -1,9 +1,9 @@
 .trello-kanban-page {
   --kanban-accent: var(--business-accent, #f4b120);
-  --kanban-border: rgba(255, 255, 255, .11);
-  --kanban-surface: rgba(255, 255, 255, .035);
-  --kanban-surface-strong: rgba(255, 255, 255, .07);
-  --kanban-muted: rgba(255, 255, 255, .64);
+  --kanban-border: var(--business-light-line, rgba(255, 255, 255, .11));
+  --kanban-surface: var(--business-light-tint, rgba(255, 255, 255, .035));
+  --kanban-surface-strong: var(--business-light-tint, rgba(255, 255, 255, .07));
+  --kanban-muted: var(--business-light-muted, rgba(255, 255, 255, .64));
   min-height: calc(100vh - 120px);
 }
 
@@ -15,7 +15,7 @@
 }
 
 .trello-kanban-kicker {
-  color: var(--kanban-accent);
+  color: var(--business-light-link, var(--kanban-accent));
   font-size: .7rem;
   font-weight: 800;
   letter-spacing: .08em;
@@ -47,7 +47,7 @@
 }
 
 .trello-kanban-list {
-  background: rgba(0, 0, 0, .2);
+  background: var(--business-light-tint-strong, rgba(0, 0, 0, .2));
   border: 1px solid var(--kanban-border);
   border-radius: .7rem;
   display: flex;
@@ -86,7 +86,7 @@
 }
 
 .trello-kanban-list-action:hover {
-  color: var(--kanban-accent);
+  color: var(--business-light-link, var(--kanban-accent));
 }
 
 .trello-kanban-list-cards {
@@ -107,7 +107,7 @@
 }
 
 .trello-kanban-list-empty {
-  border: 1px dashed rgba(255, 255, 255, .14);
+  border: 1px dashed var(--business-light-line, rgba(255, 255, 255, .14));
   border-radius: .5rem;
   color: var(--kanban-muted);
   font-size: .76rem;
@@ -116,8 +116,8 @@
 }
 
 .trello-kanban-card {
-  background: rgba(255, 255, 255, .075);
-  border: 1px solid rgba(255, 255, 255, .08);
+  background: var(--business-light-tint, rgba(255, 255, 255, .075));
+  border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
   border-radius: .55rem;
   cursor: grab;
   outline: none;
@@ -155,7 +155,7 @@
 .trello-kanban-card.cover-sky { border-top-color: #6cc3e0; }
 .trello-kanban-card.cover-lime { border-top-color: #94c748; }
 .trello-kanban-card.cover-pink { border-top-color: #e774bb; }
-.trello-kanban-card.cover-black { border-top-color: #828282; }
+.trello-kanban-card.cover-black { border-top-color: var(--business-light-strong, #828282); }
 
 .trello-kanban-card-title {
   font-size: .9rem;
@@ -188,13 +188,13 @@
 .trello-kanban-card-label.is-green { background: #61bd4f; }
 .trello-kanban-card-label.is-yellow { background: #f2d600; }
 .trello-kanban-card-label.is-orange { background: #ff9f1a; }
-.trello-kanban-card-label.is-red { background: #eb5a46; color: #fff; }
+.trello-kanban-card-label.is-red { background: #eb5a46; color: var(--business-light-text, #fff); }
 .trello-kanban-card-label.is-purple { background: #c377e0; }
-.trello-kanban-card-label.is-blue { background: #0079bf; color: #fff; }
+.trello-kanban-card-label.is-blue { background: #0079bf; color: var(--business-light-text, #fff); }
 .trello-kanban-card-label.is-sky { background: #00c2e0; }
 .trello-kanban-card-label.is-lime { background: #51e898; }
 .trello-kanban-card-label.is-pink { background: #ff78cb; }
-.trello-kanban-card-label.is-black { background: #444444; color: #fff; }
+.trello-kanban-card-label.is-black { background: var(--business-light-subtle, #444444); color: var(--business-light-text, #fff); }
 
 .trello-kanban-card-meta {
   align-items: center;
@@ -207,11 +207,11 @@
 }
 
 .trello-kanban-due.is-overdue {
-  color: #ff8b96;
+  color: var(--business-light-danger, #ff8b96);
 }
 
 .trello-kanban-due.is-complete {
-  color: #75d6a4;
+  color: var(--business-light-success, #75d6a4);
 }
 
 .trello-kanban-card-avatars {
@@ -244,7 +244,7 @@
   text-align: left;
 }
 
-.trello-kanban-add-card:hover { background: var(--kanban-surface-strong); color: #fff; }
+.trello-kanban-add-card:hover { background: var(--kanban-surface-strong); color: var(--business-light-text, #fff); }
 
 .trello-kanban-empty {
   align-items: center;
@@ -259,7 +259,7 @@
 }
 
 .trello-kanban-empty > i {
-  color: var(--kanban-accent);
+  color: var(--business-light-link, var(--kanban-accent));
   font-size: 2rem;
   margin-bottom: 1rem;
 }
@@ -267,7 +267,7 @@
 .trello-kanban-dialog {
   background: transparent;
   border: 0;
-  color: #f4f4f4;
+  color: var(--business-light-text, #f4f4f4);
   max-height: 92vh;
   max-width: min(760px, calc(100vw - 2rem));
   padding: 0;
@@ -284,8 +284,8 @@
 }
 
 .trello-kanban-dialog-shell {
-  background: #2c2c2c;
-  border: 1px solid rgba(255, 255, 255, .16);
+  background: var(--business-light-panel, #2c2c2c);
+  border: 1px solid var(--business-light-strong, rgba(255, 255, 255, .16));
   border-radius: .85rem;
   box-shadow: 0 24px 70px rgba(0, 0, 0, .42);
   display: block;
@@ -330,7 +330,7 @@
 .trello-kanban-tabs button:hover,
 .trello-kanban-tabs button.is-active {
   border-bottom-color: var(--kanban-accent);
-  color: #fff;
+  color: var(--business-light-text, #fff);
 }
 
 .trello-kanban-tabs button:disabled {
@@ -341,9 +341,9 @@
 .trello-kanban-dialog .form-control,
 .trello-kanban-dialog .form-select,
 .trello-kanban-dialog textarea {
-  background-color: rgba(0, 0, 0, .16);
-  border-color: rgba(255, 255, 255, .16);
-  color: #fff;
+  background-color: var(--business-light-tint-strong, rgba(0, 0, 0, .16));
+  border-color: var(--business-light-control, rgba(255, 255, 255, .16));
+  color: var(--business-light-text, #fff);
 }
 
 .trello-kanban-member-grid,
@@ -365,7 +365,7 @@
   padding: .45rem .55rem;
 }
 
-.trello-kanban-member-choice input { accent-color: var(--kanban-accent); }
+.trello-kanban-member-choice input { accent-color: var(--business-light-link, var(--kanban-accent)); }
 .trello-kanban-member-choice .trello-kanban-avatar { flex: 0 0 auto; margin: 0; }
 
 .trello-kanban-label-choice {
@@ -386,13 +386,13 @@
 .trello-kanban-label-choice.is-green { background: #61bd4f; }
 .trello-kanban-label-choice.is-yellow { background: #f2d600; }
 .trello-kanban-label-choice.is-orange { background: #ff9f1a; }
-.trello-kanban-label-choice.is-red { background: #eb5a46; color: #fff; }
+.trello-kanban-label-choice.is-red { background: #eb5a46; color: var(--business-light-text, #fff); }
 .trello-kanban-label-choice.is-purple { background: #c377e0; }
-.trello-kanban-label-choice.is-blue { background: #0079bf; color: #fff; }
+.trello-kanban-label-choice.is-blue { background: #0079bf; color: var(--business-light-text, #fff); }
 .trello-kanban-label-choice.is-sky { background: #00c2e0; }
 .trello-kanban-label-choice.is-lime { background: #51e898; }
 .trello-kanban-label-choice.is-pink { background: #ff78cb; }
-.trello-kanban-label-choice.is-black { background: #444444; color: #fff; }
+.trello-kanban-label-choice.is-black { background: var(--business-light-subtle, #444444); color: var(--business-light-text, #fff); }
 
 .trello-kanban-inline-form {
   display: grid;
@@ -443,7 +443,7 @@
 }
 
 .trello-kanban-progress {
-  background: rgba(255, 255, 255, .08);
+  background: var(--business-light-tint-strong, rgba(255, 255, 255, .08));
   height: .35rem;
   margin: .6rem 0;
 }
@@ -484,7 +484,7 @@
 .trello-kanban-attachment > img,
 .trello-kanban-attachment-icon {
   align-items: center;
-  background: rgba(0, 0, 0, .22);
+  background: var(--business-light-tint-strong, rgba(0, 0, 0, .22));
   border-radius: .4rem;
   display: flex;
   height: 48px;
@@ -562,11 +562,11 @@
 
 .trello-kanban-toast {
   background: #17653d;
-  border: 1px solid rgba(255, 255, 255, .18);
+  border: 1px solid var(--business-light-strong, rgba(255, 255, 255, .18));
   border-radius: .5rem;
   bottom: 1rem;
   box-shadow: 0 12px 36px rgba(0, 0, 0, .35);
-  color: #fff;
+  color: var(--business-light-text, #fff);
   max-width: min(390px, calc(100vw - 2rem));
   opacity: 0;
   padding: .75rem 1rem;

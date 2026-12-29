@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/administracao/gorunners/"/>
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
     <cfheader name="Allow" value="GET, HEAD"/><cfheader statuscode="405"/><cfabort/>
@@ -43,9 +42,9 @@
     </cftry>
 </cfif>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
         <div class="runpro-main-content">
@@ -54,7 +53,7 @@
     </main>
     <cfinclude template="../../includes/estrutura/footer.cfm"/>
     <cfif listFind("perfil,historico", audienceTab) AND report.status EQ "ready">
-        <script type="module" src="/assets/js/gorunners-charts.js?v=1"></script>
+        <script type="module" src="/assets/js/gorunners-charts.js?v=20261229-1"></script>
     </cfif>
 </body>
 </html>

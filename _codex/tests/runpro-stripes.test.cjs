@@ -31,7 +31,9 @@ function measure(painted, base) {
         let active=false;
         for(let x=0;x<width;x++){
             const i=4*(y*width+x);
-            const gold=painted.data[i]-base.data[i]>8 && painted.data[i+1]-base.data[i+1]>4;
+            // Yellow raises red and green over charcoal, but lowers blue over white.
+            // Measure the red/blue separation relative to the same unpainted pixel.
+            const gold=(painted.data[i]-painted.data[i+2])-(base.data[i]-base.data[i+2])>8;
             if(gold!==active) edges.push(x);
             active=gold;
         }
@@ -76,16 +78,17 @@ test('RunPro diagonal geometry',{skip:!process.env.STRIPES_TEST},async t=>{
     });
 
     for(const [name,sheets,container,classes,pseudo='before'] of surfaces){
-        const urls=(pseudo==='before' ? 'mdb.min business-ui '+sheets : sheets).split(' ');
-        fixture='<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">'+
+        const urls=(pseudo==='before' ? 'mdb.min business-theme '+sheets : sheets+' business-theme').split(' ');
+        fixture='<!doctype html><html data-mdb-theme="dark"><meta name="viewport" content="width=device-width,initial-scale=1">'+
             urls.map(s=>'<link rel="stylesheet" href="/assets/css/'+s+'.css">').join('')+
             '<style>body{margin:0} [data-box]>h1{visibility:hidden}</style>'+
-            '<body data-mdb-theme="dark"><div class="'+container+'">'+(name==='detail'?'<div class="accounts-detail-modal">':'')+
+            '<body><div class="'+container+'">'+(name==='detail'?'<div class="accounts-detail-modal">':'')+
             '<header data-box class="'+classes+'"'+(name==='home'?' id="inicio"':'')+'><h1>RunPro</h1></header></div>';
         await page.goto('http://localhost/');
         const box=page.locator('[data-box]');
-        for(const [screen,width,lines] of [[320,250,1],[390,350,28],[1440,1100,2],[1440,780,28]]){
-            await t.test(name+' '+screen+'px, '+lines+' lines',async()=>{
+        for(const theme of ['dark','light']) for(const [screen,width,lines] of [[320,250,1],[390,350,28],[1440,1100,2],[1440,780,28]]){
+            await t.test(name+' '+theme+' '+screen+'px, '+lines+' lines',async()=>{
+                await page.evaluate(theme=>document.documentElement.dataset.mdbTheme=theme, theme);
                 await page.setViewportSize({width:screen,height:844});
                 await box.evaluate((el,{width,lines})=>{
                     el.style.width=width+'px';

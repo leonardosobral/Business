@@ -10,16 +10,16 @@
 
 <style>
   .search-log-page .search-filter {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
     padding: 1rem;
   }
 
   .search-log-page .search-metric {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
     height: 100%;
     padding: 1rem;
   }
@@ -33,9 +33,9 @@
   }
 
   .search-log-page .search-panel {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
     padding: 1rem;
   }
 
@@ -55,9 +55,9 @@
   }
 
   .search-log-page .search-json {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(0, 0, 0, .18);
+    background: var(--business-light-tint-strong, rgba(0, 0, 0, .18));
     color: var(--mdb-body-color);
     font-size: .78rem;
     max-height: 320px;

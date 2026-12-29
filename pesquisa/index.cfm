@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfparam name="URL.slug" default="assinatura-atletas-2026"/>
 <head>
@@ -10,9 +10,11 @@
     <link rel="stylesheet" href="https://use.fontawesome.com/releases/v7.1.0/css/all.css"/>
     <link rel="stylesheet" href="/assets/css/mdb.min.css"/>
     <link rel="stylesheet" href="/assets/plugins/css/all.min.css"/>
-    <link rel="stylesheet" href="/administracao/pesquisas/assets/pesquisas.css?v=20260824-8"/>
+    <link rel="stylesheet" href="/administracao/pesquisas/assets/pesquisas.css?v=20261229-1"/>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="research-public-body">
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
     <main class="research-public-page" id="researchPublicApp" data-research-slug="<cfoutput>#encodeForHTMLAttribute(URL.slug)#</cfoutput>" data-research-api="/pesquisa/api.cfm">
         <div class="research-public-shell">
             <div class="research-survey-frame">

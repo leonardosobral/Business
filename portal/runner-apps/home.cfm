@@ -16,7 +16,7 @@
     width: 52px;
     height: 52px;
     border-radius: 0.75rem;
-    background: #050505;
+    background: var(--business-light-panel, #050505);
     object-fit: cover;
   }
 

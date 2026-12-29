@@ -1,24 +1,24 @@
 <style>
   .foco-review-page .foco-review-candidate {
-    border-top: 1px solid rgba(255,255,255,.08);
+    border-top: 1px solid var(--business-light-line, rgba(255,255,255,.08));
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     gap: 1rem;
     padding: .9rem 0;
   }
   .foco-review-page .foco-review-flags { display: flex; flex-wrap: wrap; gap: .35rem; }
-  .foco-review-page .foco-review-flag { border: 1px solid rgba(255,255,255,.14); border-radius: 999px; font-size: .72rem; padding: .15rem .45rem; }
-  .foco-review-page .foco-review-flag.is-match { border-color: rgba(25,135,84,.7); color: #75d6a5; }
-  .foco-review-page .foco-review-score-high { background: rgba(25,135,84,.18); color: #75d6a5; border: 1px solid rgba(25,135,84,.45); }
-  .foco-review-page .foco-review-score-mid { background: rgba(255,193,7,.16); color: #ffd76d; border: 1px solid rgba(255,193,7,.42); }
-  .foco-review-page .foco-review-score-low { background: rgba(220,53,69,.16); color: #ff9aa8; border: 1px solid rgba(220,53,69,.42); }
+  .foco-review-page .foco-review-flag { border: 1px solid var(--business-light-line, rgba(255,255,255,.14)); border-radius: 999px; font-size: .72rem; padding: .15rem .45rem; }
+  .foco-review-page .foco-review-flag.is-match { border-color: rgba(25,135,84,.7); color: var(--business-light-success, #75d6a5); }
+  .foco-review-page .foco-review-score-high { background: rgba(25,135,84,.18); color: var(--business-light-success, #75d6a5); border: 1px solid rgba(25,135,84,.45); }
+  .foco-review-page .foco-review-score-mid { background: rgba(255,193,7,.16); color: var(--business-light-link, #ffd76d); border: 1px solid rgba(255,193,7,.42); }
+  .foco-review-page .foco-review-score-low { background: rgba(220,53,69,.16); color: var(--business-light-danger, #ff9aa8); border: 1px solid rgba(220,53,69,.42); }
   .foco-review-page .foco-review-external-link {
     color: inherit;
     opacity: .72;
     text-decoration: none;
   }
   .foco-review-page:focus { outline: none; }
-  .foco-review-page .foco-review-external-link:hover { opacity: 1; color: #ffc107; }
+  .foco-review-page .foco-review-external-link:hover { opacity: 1; color: var(--business-light-link, #ffc107); }
   @media (max-width: 767px) {
     .foco-review-page .foco-review-candidate { grid-template-columns: 1fr; }
   }

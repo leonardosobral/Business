@@ -4,14 +4,14 @@
   .cbg-dashboard-hero {
     background:
       radial-gradient(circle at 100% 0, rgba(250, 177, 32, .2), transparent 38%),
-      linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
-    border: 1px solid rgba(255, 255, 255, .1);
+      linear-gradient(135deg, var(--business-light-tint-strong, rgba(255, 255, 255, .08)), var(--business-light-tint, rgba(255, 255, 255, .02)));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .1));
     border-radius: 1rem;
   }
 
   .cbg-dashboard-metric {
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
+    background: var(--business-light-tint, rgba(255, 255, 255, .04));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
     border-radius: .8rem;
     min-height: 100%;
   }
@@ -25,7 +25,7 @@
   .cbg-dashboard-filter,
   .cbg-dashboard-ranking,
   .cbg-validation-panel {
-    border: 1px solid rgba(255, 255, 255, .08);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
     border-radius: 1rem;
     overflow: hidden;
   }
@@ -37,8 +37,8 @@
   }
 
   .cbg-dashboard-stage {
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
+    background: var(--business-light-tint, rgba(255, 255, 255, .04));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
     border-radius: .65rem;
     min-width: 0;
     padding: .6rem .7rem;
@@ -79,15 +79,15 @@
   }
 
   .cbg-validation-card {
-    background: rgba(255, 255, 255, .035);
-    border: 1px solid rgba(255, 255, 255, .08);
-    border-left: 4px solid rgba(255, 255, 255, .15);
+    background: var(--business-light-tint, rgba(255, 255, 255, .035));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
+    border-left: 4px solid var(--business-light-line, rgba(255, 255, 255, .15));
     border-radius: .9rem;
     transition: border-color .2s ease, transform .2s ease, background .2s ease;
   }
 
   .cbg-validation-card:hover {
-    background: rgba(255, 255, 255, .055);
+    background: var(--business-light-tint, rgba(255, 255, 255, .055));
     transform: translateY(-1px);
   }
 
@@ -102,15 +102,15 @@
     padding: .75rem;
     margin-bottom: 1rem;
     border-radius: .8rem;
-    background: rgba(255, 255, 255, .03);
-    border: 1px solid rgba(255, 255, 255, .07);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .07));
   }
 
   .cbg-validation-filter {
     display: inline-flex;
     align-items: center;
     gap: .45rem;
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 999px;
     padding: .45rem .75rem;
     color: inherit;
@@ -137,9 +137,9 @@
     letter-spacing: .04em;
   }
 
-  .cbg-validation-status--pendente { color: #ffe69c; background: rgba(255, 193, 7, .13); }
-  .cbg-validation-status--aprovado { color: #75e6c0; background: rgba(32, 201, 151, .13); }
-  .cbg-validation-status--desaprovado { color: #ff9ca6; background: rgba(220, 53, 69, .14); }
+  .cbg-validation-status--pendente { color: var(--business-light-link, #ffe69c); background: rgba(255, 193, 7, .13); }
+  .cbg-validation-status--aprovado { color: var(--business-light-success, #75e6c0); background: rgba(32, 201, 151, .13); }
+  .cbg-validation-status--desaprovado { color: var(--business-light-danger, #ff9ca6); background: rgba(220, 53, 69, .14); }
 
   .cbg-validation-summary {
     display: grid;
@@ -152,7 +152,7 @@
     min-width: 0;
     padding: .65rem .75rem;
     border-radius: .65rem;
-    background: rgba(0, 0, 0, .14);
+    background: var(--business-light-tint-strong, rgba(0, 0, 0, .14));
   }
 
   .cbg-validation-summary-label {
@@ -170,13 +170,13 @@
     grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
     gap: 1rem;
     padding-top: .85rem;
-    border-top: 1px solid rgba(255, 255, 255, .07);
+    border-top: 1px solid var(--business-light-line, rgba(255, 255, 255, .07));
   }
 
   .cbg-validation-actions {
     margin-top: 1rem;
     padding-top: .85rem;
-    border-top: 1px solid rgba(255, 255, 255, .07);
+    border-top: 1px solid var(--business-light-line, rgba(255, 255, 255, .07));
   }
 
   @media (max-width: 767.98px) {

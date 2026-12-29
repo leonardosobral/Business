@@ -52,12 +52,12 @@ for (reportFolder in VARIABLES.reportFolders) {
 }
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Relatórios · Road Runners Business</title>
-    <link rel="stylesheet" href="/assets/css/business-ui.css">
+    <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
     <script>
         // Links compartilhados antes da mudança de endereço do relatório de 2026.
         if (location.hash === '#pendencias' || location.hash === '#todas') {
@@ -66,6 +66,7 @@ for (reportFolder in VARIABLES.reportFolders) {
     </script>
 <link rel="stylesheet" href="/administracao/relatorios/relatorios.css">
 <link rel="stylesheet" href="/administracao/relatorios/menu.css?v=3">
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
 <cfinclude template="menu.cfm"/>

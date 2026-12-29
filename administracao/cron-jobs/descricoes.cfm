@@ -1,14 +1,13 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/cron-jobs/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="includes/description_status.cfm"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main style="margin-top:-55px;">
   <div class="runpro-main-content py-4">

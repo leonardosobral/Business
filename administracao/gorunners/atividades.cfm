@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/gorunners/"/>
 <cfset VARIABLES.goRunnersAdminTab="atividades"/>
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
@@ -16,9 +15,9 @@
 <cfset activitiesData = new administracao.gorunners.ActivityOperations(new ads.gorunners.CommerceClient()).load(url)/>
 <cfset activitiesPath = "/administracao/gorunners/atividades.cfm"/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
         <div class="business-page runpro-main-content">

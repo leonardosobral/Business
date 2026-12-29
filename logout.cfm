@@ -56,13 +56,15 @@
 <cfheader name="Pragma" value="no-cache"/>
 
 <!doctype html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Saindo...</title>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
-<body style="margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; font-family:Arial,sans-serif; background:rgb(18,18,18); color:white;">
+<body style="margin:0; min-height:100vh; display:flex; flex-direction:column; gap:16px; align-items:center; justify-content:center; font-family:Arial,sans-serif; background:var(--business-light-panel, rgb(18,18,18)); color:var(--business-light-text, white);">
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
     <div style="text-align:center;">
         <strong>Saindo...</strong>
         <div style="font-size:13px; opacity:.75; margin-top:8px;">Limpando sua sessão local.</div>
@@ -110,7 +112,7 @@
 
     <noscript>
         <meta http-equiv="refresh" content="1;url=/?logout=1"/>
-        <p><a href="/?logout=1" style="color:white;">Continuar</a></p>
+        <p><a href="/?logout=1" style="color:var(--business-light-text, white);">Continuar</a></p>
     </noscript>
 </body>
 </html>

@@ -67,7 +67,7 @@
     min-height: 320px;
     border: 0;
     border-radius: 0.5rem;
-    background: #000;
+    background: var(--business-light-panel, #000);
   }
 
   .media-toolbar {

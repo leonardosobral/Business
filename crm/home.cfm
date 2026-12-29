@@ -47,9 +47,9 @@
   }
 
   .crm-action-drawer {
-    border: 1px solid rgba(255, 255, 255, .14);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .14));
     border-radius: .375rem;
-    background: rgba(255, 255, 255, .025);
+    background: var(--business-light-tint, rgba(255, 255, 255, .025));
   }
 
   .crm-action-drawer > summary {
@@ -80,7 +80,7 @@
   }
 
   .crm-action-drawer[open] > summary {
-    border-bottom: 1px solid rgba(255, 255, 255, .12);
+    border-bottom: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
   }
 
   .crm-action-drawer[open] > summary::after {
@@ -92,7 +92,7 @@
   }
 
   .crm-import-preview {
-    border-top: 1px solid rgba(255, 255, 255, .12);
+    border-top: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     padding-top: 1rem;
   }
 
@@ -106,7 +106,7 @@
     background: rgba(255, 179, 0, .12);
     border: 1px solid rgba(255, 179, 0, .25);
     border-radius: .25rem;
-    color: #ffd27a;
+    color: var(--business-light-link, #ffd27a);
     display: inline-flex;
     font-size: .75rem;
     line-height: 1.2;
@@ -114,7 +114,7 @@
   }
 
   .crm-import-focus {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-focus, rgba(255, 255, 255, .12));
     border-radius: .375rem;
     padding: 1rem;
   }

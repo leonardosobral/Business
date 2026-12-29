@@ -65,9 +65,9 @@
     <cfset VARIABLES.inscricoesLabels["88278"] = "88278 · Maratona Internacional de Floripa 2027"/>
 </cfif>
 <link rel="stylesheet" href="/assets/css/runpro-stripes.css?v=20261206-1"/>
-<link rel="stylesheet" href="/inscricoes/runpro-inscricoes.css?v=20261206-1"/>
+<link rel="stylesheet" href="/inscricoes/runpro-inscricoes.css?v=20261229-1"/>
 <cfif VARIABLES.inscricoesShowWebhook>
-    <link rel="stylesheet" href="/inscricoes/webhook.css?v=20261219-1"/>
+    <link rel="stylesheet" href="/inscricoes/webhook.css?v=20261229-1"/>
 </cfif>
 <script src="/inscricoes/runpro-inscricoes.js?v=20261206-1" defer></script>
 

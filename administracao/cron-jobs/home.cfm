@@ -364,7 +364,7 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
   }
 
   .cron-page .cron-run-metric {
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.12));
     border-radius: 999px;
     padding: .15rem .45rem;
     white-space: nowrap;
@@ -388,7 +388,7 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
     padding: .6rem;
     overflow: auto;
     border-radius: .4rem;
-    background: rgba(0,0,0,.25);
+    background: var(--business-light-tint-strong, rgba(0,0,0,.25));
     color: inherit;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -399,7 +399,7 @@ function cronJobsBuildFriendlySummary(required string rawResponse, string rawErr
   .cron-page .cron-notification-admins {
     max-height: 360px;
     overflow: auto;
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.12));
     border-radius: .5rem;
   }
 

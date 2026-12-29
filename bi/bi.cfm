@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
 
@@ -96,9 +96,11 @@
         }
     </style>
 
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 
 <body <cfif qTema.recordcount>style="background-color:<cfoutput>#qTema.cor_fundo#</cfoutput>"</cfif>>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
     <cfif NOT isDefined("REQUEST.businessIdentity.id")>
 

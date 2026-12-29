@@ -6,12 +6,13 @@
 <cfinclude template="../../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../../includes/backend/require_admin.cfm"/>
 <cfinclude template="../../../includes/backend/require_real_platform_context.cfm"/>
-<!doctype html><html lang="pt-BR"><head>
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ranking CR 2027 · Conferência do Road Runners</title>
 <meta name="description" content="Conferência das 60 maratonas previstas pela Contra-Relógio, com datas, fichas localizadas e percursos de 42 km.">
-<link rel="stylesheet" href="/assets/css/business-ui.css">
+<link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
 <link rel="stylesheet" href="/administracao/relatorios/relatorios.css">
 <link rel="stylesheet" href="/administracao/relatorios/menu.css?v=3">
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
 <cfinclude template="../menu.cfm"/>

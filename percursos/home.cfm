@@ -1,34 +1,34 @@
 <cfinclude template="includes/backend.cfm"/>
 
 <style>
-  .route-preview-shell { position: relative; background: #202124; border-radius: .75rem; overflow: hidden; }
+  .route-preview-shell { position: relative; background: var(--business-light-panel, #202124); border-radius: .75rem; overflow: hidden; }
   .route-preview-shell:fullscreen { width: 100vw; height: 100vh; border-radius: 0; }
   .route-preview-shell:fullscreen .route-map { height: calc(100vh - 54px); }
-  .route-map { height: 500px; background: #202124; }
-  .route-map-toolbar { display: flex; flex-wrap: wrap; gap: .45rem; padding: .65rem; background: rgba(18,18,18,.94); }
+  .route-map { height: 500px; background: var(--business-light-panel, #202124); }
+  .route-map-toolbar { display: flex; flex-wrap: wrap; gap: .45rem; padding: .65rem; background: var(--business-light-panel, rgba(18,18,18,.94)); }
   .route-map-toolbar .btn, .route-map-toolbar .form-select { font-size: .78rem; }
   .route-map-toolbar .form-select { width: auto; min-width: 130px; }
-  .route-map-marker { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid white; border-radius: 50%; color: white; font-size: 11px; font-weight: 800; box-shadow: 0 2px 7px rgba(0,0,0,.55); }
+  .route-map-marker { display: grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--business-light-strong, white); border-radius: 50%; color: var(--business-light-text, white); font-size: 11px; font-weight: 800; box-shadow: 0 2px 7px rgba(0,0,0,.55); }
   .route-map-marker-start { background: #198754; }
   .route-map-marker-finish { background: #dc3545; }
-  .route-km-marker { display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid #fff; border-radius: 50%; background: #212529; color: #f4b120; font-size: 10px; font-weight: 800; box-shadow: 0 1px 5px rgba(0,0,0,.55); }
+  .route-km-marker { display: grid; place-items: center; width: 25px; height: 25px; border: 2px solid var(--business-light-strong, #fff); border-radius: 50%; background: var(--business-light-panel, #212529); color: var(--business-light-link, #f4b120); font-size: 10px; font-weight: 800; box-shadow: 0 1px 5px rgba(0,0,0,.55); }
   .route-direction-arrow { color: #161616; text-shadow: 0 0 2px white, 0 0 3px white; font-size: 22px; line-height: 22px; transform-origin: center; }
-  .route-elevation-panel { border: 1px solid rgba(255,255,255,.15); border-radius: .75rem; padding: .75rem; background: rgba(255,255,255,.025); }
+  .route-elevation-panel { border: 1px solid var(--business-light-line, rgba(255,255,255,.15)); border-radius: .75rem; padding: .75rem; background: var(--business-light-tint, rgba(255,255,255,.025)); }
   .route-elevation-canvas { width: 100%; height: 190px; display: block; cursor: crosshair; }
-  .route-elevation-empty { height: 100px; display: grid; place-items: center; color: #999; }
+  .route-elevation-empty { height: 100px; display: grid; place-items: center; color: var(--business-light-muted, #999); }
   @media (max-width: 767px) { .route-map { height: 390px; } .route-map-toolbar .btn { flex: 1 1 auto; } .route-map-toolbar .form-select { width: 100%; } }
   .route-stat { min-width: 125px; }
   .route-hash { max-width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .route-owner-current, .route-owner-result { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.12); border-radius: .7rem; }
+  .route-owner-current, .route-owner-result { background: var(--business-light-tint, rgba(255,255,255,.025)); border: 1px solid var(--business-light-line, rgba(255,255,255,.12)); border-radius: .7rem; }
   .route-owner-result { align-items: center; display: flex; gap: .75rem; justify-content: space-between; padding: .75rem; }
   .route-owner-result + .route-owner-result { margin-top: .55rem; }
   .route-owner-identity { min-width: 0; }
   .route-owner-email { overflow-wrap: anywhere; }
-  .route-event-group { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.14); border-radius: .8rem; overflow: hidden; }
+  .route-event-group { background: var(--business-light-tint, rgba(255,255,255,.025)); border: 1px solid var(--business-light-line, rgba(255,255,255,.14)); border-radius: .8rem; overflow: hidden; }
   .route-event-group + .route-event-group { margin-top: .8rem; }
-  .route-event-group-header { background: rgba(255,255,255,.035); border-bottom: 1px solid rgba(255,255,255,.12); padding: .9rem 1rem; }
+  .route-event-group-header { background: var(--business-light-tint, rgba(255,255,255,.035)); border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.12)); padding: .9rem 1rem; }
   .route-event-group-routes { padding: .75rem; }
-  .route-event-item { align-items: center; background: rgba(0,0,0,.12); border: 1px solid rgba(255,255,255,.1); border-radius: .65rem; display: flex; gap: 1rem; justify-content: space-between; padding: .75rem .85rem; }
+  .route-event-item { align-items: center; background: var(--business-light-tint-strong, rgba(0,0,0,.12)); border: 1px solid var(--business-light-line, rgba(255,255,255,.1)); border-radius: .65rem; display: flex; gap: 1rem; justify-content: space-between; padding: .75rem .85rem; }
   .route-event-item + .route-event-item { margin-top: .55rem; }
   .route-event-identity { min-width: 0; }
   .route-event-meta { display: flex; flex-wrap: wrap; gap: .35rem .75rem; }
@@ -233,7 +233,7 @@
               geometryUrl: './geometry.cfm?id=<cfoutput>#qPercursoArquivos.id_percurso_arquivo#</cfoutput>'
             };
           </script>
-          <script src="./assets/route-mapbox.js?v=20260727"></script>
+          <script src="./assets/route-mapbox.js?v=20261229-1"></script>
         </cfif>
 
         <form method="post" action="./?id=<cfoutput>#qPercurso.id_percurso#</cfoutput>">

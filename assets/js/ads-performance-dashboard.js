@@ -52,8 +52,6 @@
                         label: "Impressões",
                         data: safeRows.map(function (row) { return number(row.impressions); }),
                         yAxisID: "traffic",
-                        backgroundColor: "rgba(98, 199, 216, .48)",
-                        borderColor: "#62c7d8",
                         borderWidth: 1,
                         borderRadius: 3
                     },
@@ -62,8 +60,6 @@
                         data: safeRows.map(function (row) { return number(row.clicks); }),
                         yAxisID: "traffic",
                         type: "line",
-                        borderColor: "#f4b120",
-                        backgroundColor: "#f4b120",
                         borderWidth: 3,
                         pointRadius: 3,
                         pointHoverRadius: 5,
@@ -74,8 +70,6 @@
                         data: safeRows.map(function (row) { return number(row.cost); }),
                         yAxisID: "money",
                         type: "line",
-                        borderColor: "#36b779",
-                        backgroundColor: "#36b779",
                         borderDash: [5, 4],
                         borderWidth: 2,
                         pointRadius: 2,
@@ -89,7 +83,7 @@
                 interaction: { mode: "index", intersect: false },
                 plugins: {
                     legend: {
-                        labels: { color: "#d9d9d9", usePointStyle: true }
+                        labels: { usePointStyle: true }
                     },
                     tooltip: {
                         callbacks: {
@@ -106,20 +100,18 @@
                     y: { display: false },
                     x: {
                         grid: { display: false },
-                        ticks: { color: "#a9a9a9", maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }
+                        ticks: { maxRotation: 0, autoSkip: true, maxTicksLimit: 10 }
                     },
                     traffic: {
                         beginAtZero: true,
                         position: "left",
-                        grid: { color: "rgba(255,255,255,.07)" },
-                        ticks: { color: "#a9a9a9", precision: 0 }
+                        ticks: { precision: 0 }
                     },
                     money: {
                         beginAtZero: true,
                         position: "right",
                         grid: { drawOnChartArea: false },
                         ticks: {
-                            color: "#73c99b",
                             callback: function (value) {
                                 return number(value).toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
                             }
@@ -138,6 +130,9 @@
     }
 
     return {
+        drawChart: function (Chart, canvas, config) {
+            return window.BusinessVisuals.chart(Chart, canvas, config, ['traffic', 'link', 'money']);
+        },
         summarize: summarize,
         percentageChange: percentageChange,
         buildChartConfig: buildChartConfig,

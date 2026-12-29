@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
 
@@ -59,9 +59,11 @@
         }
     </style>
 
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 
 <body class="bg-body-secondary">
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
     <cfif NOT isDefined("REQUEST.businessIdentity.id")>
 
@@ -531,7 +533,7 @@
             bottom: 20px;
             right: 20px;
             background-color: #25d366;
-            color: #FFF;
+            color: var(--business-light-text, #FFF);
             border-radius: 50px;
             text-align: center;
             font-size: 36px;

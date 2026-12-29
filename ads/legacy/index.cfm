@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/ads/legacy/"/>
 
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
@@ -11,14 +10,16 @@
     <cfcontent reset="true"/>
     <cfheader statuscode="403"/>
     <!DOCTYPE html>
-    <html lang="pt-br">
+    <cfinclude template="/includes/estrutura/business_html.cfm"/>
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <title>Acesso restrito</title>
         <link rel="stylesheet" href="/assets/css/mdb.min.css"/>
+        <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
-    <body data-mdb-theme="dark" class="bg-dark-subtle">
+    <body class="business-body">
+        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
         <main class="runpro-main-content px-3 py-5">
             <div class="card shadow-0 mx-auto" style="max-width: 42rem;">
                 <div class="card-body">
@@ -36,7 +37,7 @@
 <cfinclude template="includes/backend.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
 
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
 
     <main style="margin-top: -55px;">

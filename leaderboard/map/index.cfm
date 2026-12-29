@@ -1,5 +1,18 @@
+<!--- Use the same browser configuration as Percursos. Never send a server token to Mapbox GL. --->
+<cfset VARIABLES.mapPublicToken = "">
+<cftry>
+  <cfset VARIABLES.mapPublicToken = trim(createObject("java", "java.lang.System").getenv("BUSINESS_MAPBOX_PUBLIC_TOKEN") & "")>
+  <cfcatch type="any"></cfcatch>
+</cftry>
+<cfif NOT len(VARIABLES.mapPublicToken) AND fileExists(expandPath("/config/percursos.local.cfm"))>
+  <cfinclude template="../../config/percursos.local.cfm">
+  <cfif isDefined("VARIABLES.percursoLocalConfig.mapboxPublicAccessToken")>
+    <cfset VARIABLES.mapPublicToken = trim(VARIABLES.percursoLocalConfig.mapboxPublicAccessToken & "")>
+  </cfif>
+</cfif>
+<cfset VARIABLES.mapAvailable = reFind("^pk\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$", VARIABLES.mapPublicToken) EQ 1>
 <!DOCTYPE html>
-<html>
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8" />
   <title>Mapbox Tracker</title>
@@ -24,10 +37,15 @@
     }
     .stat { font-weight: bold; }
   </style>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
 
 <div id="controls">
+  <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
+  <cfif NOT VARIABLES.mapAvailable>
+    <span role="status">Mapa indisponível. Configure o token público do Mapbox no Business.</span>
+  <cfelse>
   <button id="startBtn">▶ Start</button>
   <button id="pauseBtn">⏸ Pause</button>
   <label>Speed: <span id="speedLabel" class="stat">22</span> km/h</label>
@@ -36,12 +54,14 @@
   <span>Time: <span id="timeEl" class="stat">00:00</span></span>
   <span>Speed: <span id="liveSpeed" class="stat">0.00</span> km/h</span>
   <span>ETA: <span id="eta" class="stat">--:--</span></span>
+  </cfif>
 </div>
 
+<cfif VARIABLES.mapAvailable>
 <div id="map"></div>
 
 <script>
-mapboxgl.accessToken = 'pk.eyJ1IjoicnVubmVyaHViIiwiYSI6ImNtY3Btb2RyaDA4MXcybXB4ZHcwcG1wc3QifQ.Xwn8mu9-T9CsURHnFwDhPg';
+mapboxgl.accessToken = <cfoutput>#serializeJSON(VARIABLES.mapPublicToken)#</cfoutput>;
 
 let map = new mapboxgl.Map({
   container: 'map',
@@ -189,6 +209,7 @@ fetch('MIF42k.gpx') // Replace with your path
     });
   });
 </script>
+</cfif>
 
 </body>
 </html>

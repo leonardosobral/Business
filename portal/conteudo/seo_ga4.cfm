@@ -3,7 +3,7 @@
 <cfif compareNoCase(getBaseTemplatePath(),getCurrentTemplatePath()) EQ 0><cfheader statuscode="403"/><cfabort/></cfif>
 <cfif CGI.request_method NEQ "GET"><cfheader statuscode="405"/><cfheader name="Allow" value="GET"/><cfabort/></cfif>
 <cfif NOT structKeyExists(session,"seoGa4Csrf")><cfset session.seoGa4Csrf=lCase(hash(generateSecretKey("AES",256),"SHA-256"))/></cfif>
-<link rel="stylesheet" href="/portal/seo/assets/ga4.css?v=20261005a"/>
+<link rel="stylesheet" href="/portal/seo/assets/ga4.css?v=20261229-1"/>
 <section class="ga4" aria-labelledby="ga4-title">
 <h2 class="h5" id="ga4-title">Audiência Google · Road Runners</h2>
 <cfif VARIABLES.seoQueueSiteFilter EQ "openresults">

@@ -76,7 +76,7 @@
                 </table>
             </div>
         </details>
-        <script type="module" src="/desafios/assets/atividade-diaria.js?v=2026112701"></script>
+        <script type="module" src="/desafios/assets/atividade-diaria.js?v=20261229-1"></script>
     <cfelse>
         <p class="card mb-2 px-3 py-2">Ainda não há inscrições ou atividades registradas.</p>
     </cfif>

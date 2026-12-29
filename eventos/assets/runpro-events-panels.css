@@ -1,9 +1,9 @@
 /* The event editor shares the request markup, but keeps its own layout. */
 .rp-events :is(.events-onboarding-card, .rp-events-guide, .event-request-panel) {
-    background: #191919;
+    background: var(--business-light-panel, #191919);
     border: 1px solid var(--business-ui-border-strong);
     border-radius: 8px;
-    color: #fafafa;
+    color: var(--business-light-text, #fafafa);
     min-width: 0;
     overflow-wrap: anywhere;
 }
@@ -22,9 +22,9 @@
 }
 .rp-events :is(.events-onboarding-card, .event-request-panel) :is(input:not([type=hidden]), select) {
     background-color: var(--business-field);
-    border: 1px solid #747474;
+    border: 1px solid var(--business-light-control, #747474);
     border-radius: 6px;
-    color: #fafafa;
+    color: var(--business-light-text, #fafafa);
     font: 500 1rem/1.5 RunProBody, Arial, sans-serif;
     min-width: 0;
     min-height: 44px;
@@ -55,16 +55,16 @@
     color: var(--business-muted);
     opacity: 1;
 }
-.rp-events :is(.event-request-panel, .rp-events-guide) .btn-outline-warning { color: var(--business-accent); }
-.rp-events .rp-events-guide .btn-outline-light { border-color: #747474; color: inherit; }
-.rp-events .event-request-panel .btn-outline-danger { color: #ffacac; }
+.rp-events :is(.event-request-panel, .rp-events-guide) .btn-outline-warning { color: var(--business-light-link, var(--business-accent)); }
+.rp-events .rp-events-guide .btn-outline-light { border-color: var(--business-light-control, #747474); color: inherit; }
+.rp-events .event-request-panel .btn-outline-danger { color: var(--business-light-danger, #ffacac); }
 .rp-events :is(.event-request-panel, .rp-events-guide) .btn:not(.btn-warning):hover { background: var(--business-ui-surface-strong); }
 
 .rp-events .events-onboarding-card { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
 .rp-events .events-onboarding-card > div { padding: var(--rp-events-pad); }
 .rp-events .events-onboarding-kicker {
     display: block;
-    color: var(--business-accent);
+    color: var(--business-light-link, var(--business-accent));
     margin-bottom: 6px;
     font-size: .75rem;
     font-weight: 800;
@@ -82,7 +82,7 @@
 .rp-events .events-onboarding-guide ol { margin: 12px 0 0; padding-left: 1.4rem; }
 .rp-events .events-onboarding-guide li { margin-top: 6px; padding-left: 4px; }
 .rp-events .events-onboarding-guide li::marker,
-.rp-events .events-onboarding-guide a { color: var(--business-accent); font-weight: 800; }
+.rp-events .events-onboarding-guide a { color: var(--business-light-link, var(--business-accent)); font-weight: 800; }
 .rp-events .events-onboarding-guide a { display: inline-block; padding-block: 12px; }
 .rp-events .events-onboarding-guide a:hover { text-decoration: underline; }
 
@@ -92,7 +92,7 @@
     padding: 12px var(--rp-events-pad);
     font-weight: 750;
 }
-.rp-events .rp-events-guide summary::marker { color: var(--business-accent); }
+.rp-events .rp-events-guide summary::marker { color: var(--business-light-link, var(--business-accent)); }
 .rp-events .rp-events-guide summary small { display: inline-block; margin-inline-start: 10px; font-weight: 600; }
 .rp-events .rp-events-guide-body { padding: 0 var(--rp-events-pad) var(--rp-events-pad); }
 .rp-events .rp-events-guide dl { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
@@ -114,7 +114,7 @@
     border: 1px dashed var(--business-ui-border-strong);
 }
 .rp-events .event-request-panel .badge { font-size: .76rem; white-space: normal; }
-.rp-events .event-request-panel .badge-secondary { color: #eee; background: #393939; }
+.rp-events .event-request-panel .badge-secondary { color: var(--business-light-text, #eee); background: var(--business-light-subtle, #393939); }
 .rp-events .event-request-panel .badge-warning { color: #111; background: var(--business-accent); }
 .rp-events .event-request-panel table { font-size: .92rem; color: inherit; }
 .rp-events .event-request-panel :is(td,th) {
@@ -129,8 +129,8 @@
 .rp-events .event-request-panel td:not(:first-child) { min-width: 7rem; }
 .rp-events .event-request-panel tbody tr:hover { background: var(--business-ui-surface); }
 .rp-events .event-request-scroll th { position: sticky; top: 0; z-index: 1; }
-.rp-events .event-request-history summary { color: #eee; }
-.rp-events .event-request-history summary::marker { color: var(--business-accent); }
+.rp-events .event-request-history summary { color: var(--business-light-text, #eee); }
+.rp-events .event-request-history summary::marker { color: var(--business-light-link, var(--business-accent)); }
 .rp-events .rp-request-reviews {
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));

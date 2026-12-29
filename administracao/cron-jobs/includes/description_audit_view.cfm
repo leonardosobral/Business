@@ -2,7 +2,7 @@
 <style>
 .description-audit-text{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:.9rem;line-height:1.65;margin:0;max-height:65vh;overflow:auto;padding:1rem}
 .description-audit-values{overflow-wrap:anywhere;max-width:40rem}.description-audit-values code{white-space:pre-wrap;color:inherit}
-.description-audit-table td{vertical-align:top}.description-audit-nav a[aria-current=page]{background:var(--mdb-primary);color:white}
+.description-audit-table td{vertical-align:top}.description-audit-nav a[aria-current=page]{background:var(--mdb-primary);color:var(--business-light-text, white)}
 </style>
 <cfoutput>
 <div class="d-flex flex-wrap align-items-start justify-content-between gap-3 mb-4">

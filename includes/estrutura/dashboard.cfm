@@ -103,7 +103,7 @@
                             <div class="bg-image rounded-4">
                                 <img src="https://mdbootstrap.com/img/Photos/dashboard/home/kitchen.jpg" class="w-100"
                                      alt="Louvre Museum" />
-                                <div class="mask" style="background-color: rgba(0, 0, 0, 0.1)">
+                                <div class="mask" style="background-color: var(--business-light-tint-strong, rgba(0, 0, 0, 0.1))">
                                     <div class="d-flex justify-content-between align-items-start h-100 p-4">
                                         <small class="text-white">
                                             23.05.2022 18:45
@@ -122,7 +122,7 @@
                             <div class="bg-image rounded-4">
                                 <img src="https://mdbootstrap.com/img/Photos/dashboard/home/bedroom.jpg" class="w-100"
                                      alt="Louvre Museum" />
-                                <div class="mask" style="background-color: rgba(0, 0, 0, 0.1)">
+                                <div class="mask" style="background-color: var(--business-light-tint-strong, rgba(0, 0, 0, 0.1))">
                                     <div class="d-flex justify-content-between align-items-start h-100 p-4">
                                         <small class="text-white">
                                             23.05.2022 18:45
@@ -140,7 +140,7 @@
                             <div class="bg-image rounded-4">
                                 <img src="https://mdbootstrap.com/img/Photos/dashboard/home/living-room.jpg" class="w-100"
                                      alt="Louvre Museum" />
-                                <div class="mask" style="background-color: rgba(0, 0, 0, 0.1)">
+                                <div class="mask" style="background-color: var(--business-light-tint-strong, rgba(0, 0, 0, 0.1))">
                                     <div class="d-flex justify-content-between align-items-start h-100 p-4">
                                         <small class="text-white">
                                             23.05.2022 18:45

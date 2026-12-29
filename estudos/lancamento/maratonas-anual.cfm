@@ -11,7 +11,7 @@
   <cflocation url="/estudos/lancamento/maratonas-anual.cfm?ano=2026#currentMarathon ? '&edicao=atual' : ''#" addtoken="false"/>
 </cfif>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -29,9 +29,11 @@
   <script defer src="/estudo/anual/maratonas.js?v=20261217-2"></script>
   <script defer src="/estudos/lancamento/maratonas-anual.js?v=20261218-auto"></script>
   <script defer src="/estudos/leitor/estudo.js?v=anual-20261216-r2"></script>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body data-endpoint="<cfif currentMarathon>/estudo/anual/dados.cfm<cfelse>/estudos/lancamento/maratonas-dados.cfm</cfif>" data-annual-draft="true" id="capa">
 <a class="skip-link" href="#maratonas">Ir para os resultados</a>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="folio marathon-cover">
   <div class="marathon-links">
     <a href="/estudos/lancamento/maratonas.cfm?ano=2026">← Maratonas do Brasil · Outras edições</a>

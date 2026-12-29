@@ -5,7 +5,6 @@
     <cflocation url="/?login=1" addtoken="false"/>
 </cfif>
 
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.pendingRegistrationName = isDefined("REQUEST.businessIdentity.name") ? REQUEST.businessIdentity.name : "Seu cadastro"/>
 <cfset VARIABLES.pendingRegistrationEmail = isDefined("REQUEST.businessIdentity.email") ? REQUEST.businessIdentity.email : ""/>
 <cfset VARIABLES.pendingRegistrationStatus = "PENDENTE"/>
@@ -90,7 +89,7 @@
     AND compare(VARIABLES.businessPendingRegistrationId & "", VARIABLES.qBusinessPendingRegistration.id_solicitacao & "") EQ 0/>
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -100,10 +99,11 @@
     <link rel="icon" href="/favicon.ico"/>
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
-    <link rel="stylesheet" href="/assets/css/business-ui.css"/>
+    <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1"/>
     <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261207-1"/>
     <link rel="stylesheet" href="/assets/css/runpro-registration.css?v=20261207-1"/>
     <link rel="stylesheet" href="/assets/css/runpro-status.css?v=20261207-1"/>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="runpro-registration-body">
     <a href="#solicitacao" class="skip-link">Ir para a solicitação</a>
@@ -112,6 +112,7 @@
             <a href="/" class="brand" aria-label="RunPro, voltar ao início">
                 <img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/>
             </a>
+            <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             <a href="/logout.cfm" class="login-button">Sair <span aria-hidden="true">↗</span></a>
         </div>
     </header>

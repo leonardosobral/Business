@@ -78,6 +78,7 @@
     </div>
 
     <ul class="sidenav-menu px-2 pb-5">
+        <li class="business-theme-drawer"><cfinclude template="theme_switch.cfm"/></li>
 
         <cfif VARIABLES.businessIsPendingWorkspace>
             <li class="sidenav-item pt-3">

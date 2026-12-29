@@ -116,12 +116,12 @@ async function fragment(page, file, selector, entry){
     if(file.includes('pesquisas'))links.push('/administracao/pesquisas/assets/pesquisas.css');
     return {content,styles,links};
 }
-const standard=['mdb.min','style','cores_admin','business-ui','business-shell','runpro-navbar','runpro-sidenav','runpro-main-width','runpro-module-width'];
+const standard=['mdb.min','style','cores_admin','business-theme','business-shell','runpro-navbar','runpro-sidenav','runpro-main-width','runpro-module-width'];
 function doc(fixture,enhance=true){
     const css=standard.map(f=>'/assets/css/'+f+'.css');
     const link=f=>'<link rel="stylesheet" href="'+f+'">';
-    return '<!doctype html><html lang="pt-br"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-        +css.map(link).join('')+'</head><body data-mdb-theme="dark" class="bg-dark-subtle">'
+    return '<!doctype html><html lang="pt-br" data-mdb-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        +css.map(link).join('')+'<script src="/assets/js/business-theme.js"></script></head><body class="business-body">'
         + (enhance ? link('/assets/css/runpro-stripes.css')+'<link class="rp-interior-style" rel="stylesheet" href="/assets/css/runpro-interior.css"><script defer src="/assets/js/runpro-interior.js"></script>' : '')
         +(fixture.links||[]).filter(f=>fs.existsSync('.'+f)).map(link).join('')+(fixture.styles||'')
         +'<header class="business-shell-header"><nav id="main-sidenav" aria-label="Menu principal"></nav><a href="/menu">Menu</a></header>'+fixture.content+'</body></html>';
@@ -132,7 +132,7 @@ async function serve(route){
     const req=route.request(),u=new URL(req.url());
     if(u.hostname!=='fixture.test'||req.method()!=='GET')return route.abort();
     if(documents.has(u.pathname))return route.fulfill({contentType:'text/html;charset=UTF-8',body:documents.get(u.pathname)});
-    if(!/\.(woff2?|css)$/.test(u.pathname) && !['/assets/js/runpro-interior.js','/assets/js/mdb.umd.min.js'].includes(u.pathname))return route.abort();
+    if(!/\.(woff2?|css)$/.test(u.pathname) && !['/assets/js/runpro-interior.js','/assets/js/business-theme.js','/assets/js/mdb.umd.min.js'].includes(u.pathname))return route.abort();
     if(!fs.existsSync('.'+u.pathname))return route.abort();
     if(!cache.has(u.pathname))cache.set(u.pathname,fs.readFileSync('.'+u.pathname));
     return route.fulfill({contentType:u.pathname.endsWith('css')?'text/css':u.pathname.endsWith('js')?'application/javascript':'font/woff2',body:cache.get(u.pathname)});
@@ -308,11 +308,12 @@ async function keyboard(context,js){
     const browser=await chromium.launch({channel:'chrome'});
     try{
         let failed=false;
-        for(const javaScriptEnabled of [true,false]){
+        for(const [javaScriptEnabled,theme] of [[true,'dark'],[true,'light'],[false,'dark']]){
             const context=await browser.newContext({javaScriptEnabled});
+            if(theme==='light')await context.addCookies([{name:'rr_business_theme',value:theme,url:'https://fixture.test/',secure:true}]);
             await context.route('**/*',serve);
             const problems=await families(context,widths,javaScriptEnabled);
-            console.log(cases.length*widths.length+' comparisons, JavaScript='+javaScriptEnabled+', errors='+problems.length);
+            console.log(cases.length*widths.length+' comparisons, theme='+theme+', JavaScript='+javaScriptEnabled+', errors='+problems.length);
             for(const problem of problems) console.error(problem);
             failed ||= !!problems.length;
             await keyboard(context,javaScriptEnabled);

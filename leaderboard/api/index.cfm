@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <head>
     <meta charset="UTF-8">
     <title>Road Runners - API Leader Board</title>
     <meta name="viewport" content="width=1024">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
 <div class="container">
 

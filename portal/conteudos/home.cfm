@@ -54,7 +54,7 @@
 
   .content-preview-trigger:hover .content-preview-title,
   .content-preview-trigger:focus .content-preview-title {
-    color: var(--mdb-warning);
+    color: var(--business-light-link, var(--mdb-warning));
     text-decoration: underline;
   }
 

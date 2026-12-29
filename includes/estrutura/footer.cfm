@@ -64,4 +64,4 @@
 <script type="text/javascript" src="/assets/plugins/js/all.min.js"></script>
 
 <!--- Custom scripts --->
-<script type="text/javascript" src="/assets/js/script.js?2026062703"></script>
+<script type="text/javascript" src="/assets/js/script.js?v=20261229-1"></script>

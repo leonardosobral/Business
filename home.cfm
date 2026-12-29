@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfinclude template="includes/backend/backend_login.cfm"/>
@@ -31,9 +31,10 @@
 
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
-    <link rel="stylesheet" href="/assets/css/business-ui.css"/>
+    <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1"/>
     <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261207-1"/>
     <script src="/assets/js/runpro-public.js?v=20261206" defer></script>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
@@ -46,6 +47,7 @@
                 <a href="#como-comecar">Como começar</a>
                 <a href="#ecossistema">Ecossistema</a>
                 <a href="#faq">Dúvidas</a>
+                <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             </nav>
             <button type="button" class="login-button" data-login-open>Entrar <span aria-hidden="true">↗</span></button>
         </div>

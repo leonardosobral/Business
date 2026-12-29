@@ -6,17 +6,17 @@
 <style>
   .agenda-shell {
     --agenda-accent: #fab120;
-    --agenda-border: rgba(255, 255, 255, .1);
+    --agenda-border: var(--business-light-line, rgba(255, 255, 255, .1));
   }
 
   .agenda-panel {
-    background: linear-gradient(145deg, rgba(255, 255, 255, .045), rgba(255, 255, 255, .012));
+    background: linear-gradient(145deg, var(--business-light-tint, rgba(255, 255, 255, .045)), var(--business-light-tint, rgba(255, 255, 255, .012)));
     border: 1px solid var(--agenda-border);
     border-radius: 1rem;
   }
 
   .agenda-kicker {
-    color: var(--agenda-accent);
+    color: var(--business-light-link, var(--agenda-accent));
     font-size: .72rem;
     font-weight: 800;
     letter-spacing: .08em;
@@ -34,10 +34,10 @@
     text-transform: uppercase;
   }
 
-  .agenda-status.is-active { color: #60d394; }
-  .agenda-status.is-draft { color: #c9c9c9; }
-  .agenda-status.is-paused { color: #fab120; }
-  .agenda-status.is-archived { color: #ff7b7b; }
+  .agenda-status.is-active { color: var(--business-light-success, #60d394); }
+  .agenda-status.is-draft { color: var(--business-light-muted, #c9c9c9); }
+  .agenda-status.is-paused { color: var(--business-light-link, #fab120); }
+  .agenda-status.is-archived { color: var(--business-light-danger, #ff7b7b); }
 
   .agenda-rule {
     align-items: center;
@@ -52,11 +52,11 @@
   .agenda-rule form { line-height: 1; }
 
   .agenda-preview {
-    --agenda-preview-card: #1f1f1f;
+    --agenda-preview-card: var(--business-light-panel, #1f1f1f);
     --agenda-preview-card-2: #292929;
-    --agenda-preview-text: #f8f8f8;
-    --agenda-preview-muted: #b6b6b6;
-    --agenda-preview-border: rgba(255, 255, 255, .1);
+    --agenda-preview-text: var(--business-light-text, #f8f8f8);
+    --agenda-preview-muted: var(--business-light-muted, #b6b6b6);
+    --agenda-preview-border: var(--business-light-line, rgba(255, 255, 255, .1));
     --agenda-preview-chip: rgba(255, 255, 255, .07);
     --agenda-preview-date: #fab120;
     --agenda-preview-date-text: #171717;
@@ -74,7 +74,7 @@
     --agenda-preview-card-2: rgba(248,248,248, .96);
     --agenda-preview-text: #1a1a1a;
     --agenda-preview-muted: #676767;
-    --agenda-preview-border: rgba(24,24,24, .14);
+    --agenda-preview-border: var(--business-light-line, rgba(24,24,24, .14));
     --agenda-preview-chip: rgba(24,24,24, .07);
   }
 
@@ -133,10 +133,10 @@
   }
 
   .agenda-code {
-    background: #131313;
+    background: var(--business-light-panel, #131313);
     border: 1px solid var(--agenda-border);
     border-radius: .75rem;
-    color: #e0e0e0;
+    color: var(--business-light-text, #e0e0e0);
     font-family: "IBM Plex Mono", "Courier New", monospace;
     font-size: .75rem;
     min-height: 96px;
@@ -150,7 +150,7 @@
   .agenda-editor-head {
     background:
       radial-gradient(circle at 92% 12%, rgba(244,177,32, .2), transparent 34%),
-      linear-gradient(145deg, rgba(255, 255, 255, .06), rgba(255, 255, 255, .015));
+      linear-gradient(145deg, var(--business-light-tint, rgba(255, 255, 255, .06)), var(--business-light-tint, rgba(255, 255, 255, .015)));
     overflow: hidden;
   }
 
@@ -166,7 +166,7 @@
 
   .agenda-step {
     align-items: center;
-    background: rgba(255, 255, 255, .035);
+    background: var(--business-light-tint, rgba(255, 255, 255, .035));
     border: 1px solid var(--agenda-border);
     border-radius: .8rem;
     color: inherit;
@@ -194,7 +194,7 @@
 
   .agenda-step-number {
     align-items: center;
-    background: rgba(255, 255, 255, .08);
+    background: var(--business-light-tint-strong, rgba(255, 255, 255, .08));
     border-radius: 50%;
     display: inline-flex;
     flex: 0 0 30px;
@@ -211,7 +211,7 @@
 
   .agenda-step strong,
   .agenda-step small { display: block; }
-  .agenda-step small { color: rgba(255, 255, 255, .55); font-size: .7rem; }
+  .agenda-step small { color: var(--business-light-muted, rgba(255, 255, 255, .55)); font-size: .7rem; }
 
   .agenda-form-section + .agenda-form-section {
     border-top: 1px solid var(--agenda-border);
@@ -223,7 +223,7 @@
     align-items: center;
     background: rgba(244,177,32, .12);
     border-radius: .7rem;
-    color: var(--agenda-accent);
+    color: var(--business-light-link, var(--agenda-accent));
     display: inline-flex;
     flex: 0 0 38px;
     height: 38px;
@@ -249,7 +249,7 @@
   }
 
   .agenda-choice-content {
-    background: rgba(255, 255, 255, .025);
+    background: var(--business-light-tint, rgba(255, 255, 255, .025));
     border: 1px solid var(--agenda-border);
     border-radius: .8rem;
     display: block;
@@ -265,13 +265,13 @@
   }
 
   .agenda-choice input:focus-visible + .agenda-choice-content {
-    outline: 2px solid var(--agenda-accent);
+    outline: 2px solid var(--business-light-focus, var(--agenda-accent));
     outline-offset: 2px;
   }
 
   .agenda-owner-search,
   .agenda-subpanel {
-    background: rgba(255, 255, 255, .025);
+    background: var(--business-light-tint, rgba(255, 255, 255, .025));
     border: 1px solid var(--agenda-border);
     border-radius: .8rem;
     padding: 1rem;
@@ -295,13 +295,13 @@
   }
 
   .agenda-disclosure > summary::-webkit-details-marker { display: none; }
-  .agenda-disclosure > summary::after { content: "+"; color: var(--agenda-accent); font-size: 1.2rem; }
+  .agenda-disclosure > summary::after { content: "+"; color: var(--business-light-link, var(--agenda-accent)); font-size: 1.2rem; }
   .agenda-disclosure[open] > summary::after { content: "-"; }
   .agenda-disclosure-body { border-top: 1px solid var(--agenda-border); padding: 1rem; }
 
   .agenda-savebar {
     align-items: center;
-    background: rgba(19,19,19, .92);
+    background: var(--business-light-panel, rgba(19,19,19, .92));
     border: 1px solid var(--agenda-border);
     border-radius: .9rem;
     bottom: 1rem;
@@ -315,9 +315,9 @@
   }
 
   .agenda-empty {
-    border: 1px dashed rgba(255, 255, 255, .16);
+    border: 1px dashed var(--business-light-strong, rgba(255, 255, 255, .16));
     border-radius: .8rem;
-    color: rgba(255, 255, 255, .58);
+    color: var(--business-light-muted, rgba(255, 255, 255, .58));
     padding: 1.25rem;
     text-align: center;
   }

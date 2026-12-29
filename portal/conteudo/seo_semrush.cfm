@@ -28,12 +28,12 @@ for(VARIABLES.srKeyword in VARIABLES.seoSemrush.keywords){
 .seo-semrush .sr-metric dd { margin:.3rem 0 0; font-size:1.8rem; font-weight:650; }
 .seo-semrush .sr-nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:1.2rem 0; }
 .seo-semrush .sr-nav a { border:1px solid var(--seo-border); padding:.5rem .8rem; border-radius:5px; color:inherit; }
-.seo-semrush .sr-nav a[aria-current="page"] { color:#ffda86; background:rgba(255,193,7,.1); }
+.seo-semrush .sr-nav a[aria-current="page"] { color:var(--business-light-link, #ffda86); background:rgba(255,193,7,.1); }
 .seo-semrush .sr-table-wrap { overflow-x:auto; max-width:100%; }
 .seo-semrush table { width:100%; border-collapse:collapse; font-size:.85rem; }
 .seo-semrush th,.seo-semrush td { text-align:left; padding:.8rem .6rem; border-bottom:1px solid var(--seo-border); vertical-align:top; }
 .seo-semrush th { color:var(--mdb-secondary-color); font-weight:500; }
-.seo-semrush td a { color:#b9d8ff; overflow-wrap:anywhere; }
+.seo-semrush td a { color:var(--business-light-info, #b9d8ff); overflow-wrap:anywhere; }
 .seo-semrush .sr-measure { white-space:nowrap; }
 .seo-semrush .sr-keyword { min-width:155px; }
 .seo-semrush .sr-url { max-width:330px; min-width:180px; }

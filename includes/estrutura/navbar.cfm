@@ -2,6 +2,7 @@
     <nav aria-label="Conta ativa" class="business-delegated-navigation runpro-client-account">
         <img src="/lib/images/runpro.svg" alt="RunPro" width="126" height="36">
         <span class="runpro-client-name">Acesso pela gestora<cfoutput><strong>#encodeForHTML(VARIABLES.businessActiveAccountName)#</strong></cfoutput></span>
+        <cfinclude template="theme_switch.cfm"/>
         <a href="/selecionar-conta/">Trocar conta</a> <a href="/logout.cfm">Sair</a>
     </nav>
     <cfexit method="exittemplate"/>
@@ -222,6 +223,7 @@
 
         <!-- Right links -->
         <ul class="navbar-nav ms-auto d-flex flex-row">
+            <li class="nav-item business-theme-top"><cfinclude template="theme_switch.cfm"/></li>
             <cfif isDefined("VARIABLES.businessCanShowAdminNavigation") AND VARIABLES.businessCanShowAdminNavigation>
                 <li class="nav-item business-meet-topbar-item" id="businessMeetTopbar"
                     data-status-url="/administracao/meet/status.cfm" data-poll-ms="20000">
@@ -416,6 +418,10 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownMenuLink">
                     <li><span class="dropdown-header"><cfoutput>#encodeForHTML(VARIABLES.businessNavbarAccountName)#</cfoutput></span></li>
+                    <li class="business-theme-profile">
+                        <span class="dropdown-header">Aparência</span>
+                        <cfinclude template="theme_switch.cfm"/>
+                    </li>
                     <li><a class="dropdown-item" href="/">Meus Painéis</a></li>
                     <li><a class="dropdown-item" href="https://roadrunners.run/atleta/" target="_blank">Meu Perfil</a></li>
                     <!---<li><a class="dropdown-item" href="/powerups/">Power Ups</a></li>--->

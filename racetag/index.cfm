@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting requesttimeout="600"/>
 
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/racetag/"/>
 
 <cfinclude template="../includes/backend/backend_login.cfm"/>
@@ -13,7 +12,7 @@
 <cfinclude template="includes/backend.cfm"/>
 <cfinclude template="../includes/estrutura/head.cfm"/>
 
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../includes/estrutura/header.cfm"/>
 
     <main style="margin-top: -55px;">

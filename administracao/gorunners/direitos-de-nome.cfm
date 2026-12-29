@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/gorunners/"/>
 <cfset VARIABLES.goRunnersAdminTab="direitos-de-nome"/>
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
@@ -30,9 +29,9 @@ try {
 grNamingPage=grNamingPath & (isHonorees ? "?aba=homenagens" : "?q=" & encodeForURL(namingRows.search ?: "") & "&situacao=" & encodeForURL(namingRows.statusFilter ?: "")) & "&pagina=";
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top:-55px;">
         <div class="runpro-main-content business-page">

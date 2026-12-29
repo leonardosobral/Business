@@ -15,16 +15,18 @@ loginReturn=avisosEspeciais ? '/estudos/?interesse=editorial' : '/estudos/?inter
 <!--- The Google sign-in frame needs the site origin. Never include the path, query or study URLs. --->
 <cfif NOT studyActor><cfheader name="Referrer-Policy" value="strict-origin"/></cfif>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <title>Minha biblioteca · Estudos Road Runners</title>
-  <link rel="stylesheet" href="/assets/css/business-ui.css">
+  <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
   <link rel="stylesheet" href="biblioteca.css?v=biblioteca-20261227">
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="study-library"<cfif avisosEspeciais> data-tab="especiais"</cfif>>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="top">
   <a href="/estudos/" class="brand"><img src="/estudos/leitor/assets/road-runners.png" width="154" alt="Road Runners"></a>
   <a href="/estudos/">← Catálogo de estudos</a>

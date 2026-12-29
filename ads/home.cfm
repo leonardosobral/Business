@@ -212,14 +212,14 @@ VARIABLES.adsV1IsCampaignDetailFocus = VARIABLES.adsV1WorkspaceView EQ "campaign
 </cfif>
 
 <style>
-  .ads-v1-eyebrow { color: #62c7d8; font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  .ads-v1-eyebrow { color: var(--business-light-info, #62c7d8); font-size: .75rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
   .ads-v1-summary-value { font-size: 1.45rem; font-weight: 750; line-height: 1.15; }
-  .ads-workspace-nav { border-bottom: 1px solid rgba(255,255,255,.1); display: flex; gap: 1.5rem; margin-bottom: 1.5rem; overflow-x: auto; }
+  .ads-workspace-nav { border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.1)); display: flex; gap: 1.5rem; margin-bottom: 1.5rem; overflow-x: auto; }
   .ads-workspace-nav a { border-bottom: 3px solid transparent; color: var(--mdb-secondary-color); flex: 0 0 auto; font-weight: 700; padding: .85rem .15rem; text-decoration: none; }
-  .ads-workspace-nav a.active { border-color: #62c7d8; color: #78d3e1; }
-  .ads-health-strip { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: .55rem; }
+  .ads-workspace-nav a.active { border-color: #62c7d8; color: var(--business-light-info, #78d3e1); }
+  .ads-health-strip { background: var(--business-light-tint, rgba(255,255,255,.04)); border: 1px solid var(--business-light-line, rgba(255,255,255,.08)); border-radius: .55rem; }
   .ads-health-item { min-height: 118px; padding: 1.25rem; }
-  .ads-health-item + .ads-health-item { border-left: 1px solid rgba(255,255,255,.09); }
+  .ads-health-item + .ads-health-item { border-left: 1px solid var(--business-light-line, rgba(255,255,255,.09)); }
   .ads-campaign-table { font-size: .84rem; min-width: 720px; }
   .ads-campaign-table--overview { min-width: 760px; table-layout: fixed; }
   .ads-campaign-table--overview th:nth-child(1) { width: 31%; }
@@ -234,45 +234,45 @@ VARIABLES.adsV1IsCampaignDetailFocus = VARIABLES.adsV1WorkspaceView EQ "campaign
   .ads-campaign-table--management th:nth-child(5) { width: 12%; }
   .ads-campaign-table--management th, .ads-campaign-table--management td { padding: .9rem .75rem; }
   .ads-campaign-table th, .ads-campaign-table td { vertical-align: middle; }
-  .ads-campaign-mark { align-items: center; background: rgba(98,199,216,.12); border: 1px solid rgba(98,199,216,.2); border-radius: .45rem; color: #62c7d8; display: flex; flex: 0 0 42px; height: 42px; justify-content: center; }
+  .ads-campaign-mark { align-items: center; background: rgba(98,199,216,.12); border: 1px solid rgba(98,199,216,.2); border-radius: .45rem; color: var(--business-light-info, #62c7d8); display: flex; flex: 0 0 42px; height: 42px; justify-content: center; }
   .ads-campaign-title, .ads-campaign-event { display: -webkit-box; line-height: 1.3; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .ads-campaign-performance-link { color: #78d3e1; display: inline-block; font-size: .76rem; font-weight: 750; margin-top: .45rem; text-decoration: none; }
-  .ads-campaign-performance-link:hover { color: #9be2ed; text-decoration: underline; }
+  .ads-campaign-performance-link { color: var(--business-light-info, #78d3e1); display: inline-block; font-size: .76rem; font-weight: 750; margin-top: .45rem; text-decoration: none; }
+  .ads-campaign-performance-link:hover { color: var(--business-light-info, #9be2ed); text-decoration: underline; }
   .ads-campaign-result-grid { display: grid; gap: .7rem 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 210px; }
   .ads-campaign-result-grid small { color: var(--mdb-secondary-color); display: block; font-size: .68rem; margin-bottom: .12rem; text-transform: uppercase; }
   .ads-campaign-result-grid strong { display: block; font-size: .9rem; white-space: nowrap; }
   .ads-campaign-result-grid--management { min-width: 0; }
   .ads-campaign-actions { align-items: flex-end; display: flex; flex-direction: column; gap: .4rem; white-space: nowrap; }
-  .ads-budget-progress { background: rgba(255,255,255,.1); border-radius: 999px; height: 6px; overflow: hidden; width: 130px; }
+  .ads-budget-progress { background: var(--business-light-tint-strong, rgba(255,255,255,.1)); border-radius: 999px; height: 6px; overflow: hidden; width: 130px; }
   .ads-budget-progress span { background: #62c7d8; display: block; height: 100%; }
-  .ads-activity-row { align-items: center; border-top: 1px solid rgba(255,255,255,.08); display: flex; gap: .85rem; justify-content: space-between; padding: .85rem 0; }
+  .ads-activity-row { align-items: center; border-top: 1px solid var(--business-light-line, rgba(255,255,255,.08)); display: flex; gap: .85rem; justify-content: space-between; padding: .85rem 0; }
   .ads-activity-row:first-child { border-top: 0; }
   .ads-status-tabs { display: flex; flex-wrap: wrap; gap: .5rem; }
-  .ads-status-tabs a { border: 1px solid rgba(255,255,255,.14); border-radius: .35rem; color: var(--mdb-secondary-color); font-weight: 650; padding: .55rem .85rem; text-decoration: none; }
-  .ads-status-tabs a.active { border-color: #62c7d8; color: #78d3e1; }
+  .ads-status-tabs a { border: 1px solid var(--business-light-line, rgba(255,255,255,.14)); border-radius: .35rem; color: var(--mdb-secondary-color); font-weight: 650; padding: .55rem .85rem; text-decoration: none; }
+  .ads-status-tabs a.active { border-color: #62c7d8; color: var(--business-light-info, #78d3e1); }
   .ads-row-actions { display: inline-block; position: relative; }
   .ads-row-actions summary { list-style: none; }
   .ads-row-actions summary::-webkit-details-marker { display: none; }
-  .ads-row-actions-panel { background: #303030; border: 1px solid rgba(255,255,255,.12); border-radius: .4rem; display: flex; flex-direction: column; gap: .45rem; margin-top: .35rem; min-width: 230px; width: 260px; max-width: calc(100vw - 3rem); padding: .75rem; white-space: normal; }
+  .ads-row-actions-panel { background: var(--business-light-subtle, #303030); border: 1px solid var(--business-light-line, rgba(255,255,255,.12)); border-radius: .4rem; display: flex; flex-direction: column; gap: .45rem; margin-top: .35rem; min-width: 230px; width: 260px; max-width: calc(100vw - 3rem); padding: .75rem; white-space: normal; }
   .ads-performance-card { border: 1px solid rgba(98,199,216,.22); }
   .ads-performance-controls { align-items: flex-end; display: flex; flex-wrap: wrap; gap: .75rem; justify-content: flex-end; }
   .ads-performance-campaign-filter { min-width: min(320px, 100%); }
   .ads-performance-campaign-filter label { color: var(--mdb-secondary-color); display: block; font-size: .72rem; font-weight: 750; margin-bottom: .3rem; text-transform: uppercase; }
-  .ads-performance-selection { color: #78d3e1; font-size: .8rem; }
+  .ads-performance-selection { color: var(--business-light-info, #78d3e1); font-size: .8rem; }
   .ads-performance-kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .ads-performance-kpi { border-left: 1px solid rgba(255,255,255,.09); min-width: 0; padding: .25rem 1.15rem; }
+  .ads-performance-kpi { border-left: 1px solid var(--business-light-line, rgba(255,255,255,.09)); min-width: 0; padding: .25rem 1.15rem; }
   .ads-performance-kpi:first-child { border-left: 0; padding-left: 0; }
   .ads-performance-kpi > span, .ads-performance-kpi > small { color: var(--mdb-secondary-color); display: block; }
   .ads-performance-kpi > span { font-size: .75rem; font-weight: 750; margin-bottom: .35rem; text-transform: uppercase; }
   .ads-performance-kpi > strong { display: block; font-size: 1.45rem; line-height: 1.2; margin-bottom: .3rem; }
   .ads-performance-kpi > small { line-height: 1.35; }
-  .ads-performance-trends { align-items: center; background: rgba(255,255,255,.035); border-radius: .45rem; display: flex; flex-wrap: wrap; font-size: .82rem; gap: .65rem 1.25rem; padding: .75rem 1rem; }
+  .ads-performance-trends { align-items: center; background: var(--business-light-tint, rgba(255,255,255,.035)); border-radius: .45rem; display: flex; flex-wrap: wrap; font-size: .82rem; gap: .65rem 1.25rem; padding: .75rem 1rem; }
   .ads-performance-trends > span { color: var(--mdb-secondary-color); }
   .ads-performance-chart-wrap { height: 330px; position: relative; }
-  .ads-performance-empty { background: rgba(255,255,255,.025); border: 1px dashed rgba(255,255,255,.15); border-radius: .5rem; padding: 3rem 1.5rem; }
-  .ads-performance-empty i { color: #62c7d8; font-size: 2rem; }
+  .ads-performance-empty { background: var(--business-light-tint, rgba(255,255,255,.025)); border: 1px dashed var(--business-light-line, rgba(255,255,255,.15)); border-radius: .5rem; padding: 3rem 1.5rem; }
+  .ads-performance-empty i { color: var(--business-light-info, #62c7d8); font-size: 2rem; }
   @media (max-width: 1199.98px) { .ads-performance-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 1.25rem; } .ads-performance-kpi:nth-child(4) { border-left: 0; padding-left: 0; } }
-  @media (max-width: 991.98px) { .ads-health-item + .ads-health-item { border-left: 0; border-top: 1px solid rgba(255,255,255,.09); } }
+  @media (max-width: 991.98px) { .ads-health-item + .ads-health-item { border-left: 0; border-top: 1px solid var(--business-light-line, rgba(255,255,255,.09)); } }
   @media (max-width: 575.98px) { .ads-performance-kpis { grid-template-columns: 1fr 1fr; } .ads-performance-kpi { border-left: 0; padding: .25rem .75rem .25rem 0; } .ads-performance-chart-wrap { height: 270px; } }
 </style>
 
@@ -355,7 +355,7 @@ VARIABLES.adsV1IsCampaignDetailFocus = VARIABLES.adsV1WorkspaceView EQ "campaign
   <cfif VARIABLES.adsV1WorkspaceView EQ "history"><cfinclude template="includes/workspace_history.cfm"/></cfif>
 </cfif>
 
-<script src="/assets/js/ads-performance-dashboard.js?2026090203"></script>
+<script src="/assets/js/ads-performance-dashboard.js?v=20261229-1"></script>
 <script type="module">
   const performanceCharts = document.querySelectorAll("[data-ads-performance-chart]");
   if (performanceCharts.length && window.AdsPerformanceDashboard) {
@@ -365,8 +365,7 @@ VARIABLES.adsV1IsCampaignDetailFocus = VARIABLES.adsV1WorkspaceView EQ "campaign
         if (!source) return;
         const rows = JSON.parse(source.textContent || "[]");
         const config = window.AdsPerformanceDashboard.buildChartConfig(rows);
-        const [data, options] = window.AdsPerformanceDashboard.toMdbChartArguments(config);
-        new Chart(canvas, data, options);
+        window.AdsPerformanceDashboard.drawChart(Chart, canvas, config);
       });
     }).catch((error) => {
       console.error("Não foi possível carregar o gráfico de performance.", error);

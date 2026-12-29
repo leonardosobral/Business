@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/gorunners/"/>
 <cfset VARIABLES.goRunnersAdminTab="run-points"/>
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
@@ -29,9 +28,9 @@ if (rpSettingsSelected) {
 }
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
     <cfinclude template="../../includes/estrutura/header.cfm"/>
     <main style="margin-top: -55px;">
         <div class="business-page runpro-main-content">
@@ -152,6 +151,6 @@ if (rpSettingsSelected) {
         </div>
     </main>
     <cfinclude template="../../includes/estrutura/footer.cfm"/>
-    <cfif NOT rpSettingsSelected><script type="module" src="/assets/js/gorunners-charts.js?v=1"></script></cfif>
+    <cfif NOT rpSettingsSelected><script type="module" src="/assets/js/gorunners-charts.js?v=20261229-1"></script></cfif>
 </body>
 </html>

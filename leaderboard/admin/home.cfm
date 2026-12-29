@@ -1,14 +1,14 @@
 <style>
   .leaderboard-admin-card,
   .leaderboard-admin-result-card {
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
-    background: rgba(255,255,255,0.025);
+    background: var(--business-light-tint, rgba(255,255,255,0.025));
   }
 
   .leaderboard-admin-help {
     font-size: 0.92rem;
-    color: rgba(255,255,255,0.72);
+    color: var(--business-light-muted, rgba(255,255,255,0.72));
   }
 
   .leaderboard-admin-result-grid {
@@ -19,13 +19,13 @@
   .leaderboard-admin-result-item {
     padding: 0.9rem 1rem;
     border-radius: 0.9rem;
-    border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
+    background: var(--business-light-tint, rgba(255,255,255,0.03));
   }
 
   .leaderboard-admin-result-item small {
     display: block;
-    color: rgba(255,255,255,0.6);
+    color: var(--business-light-muted, rgba(255,255,255,0.6));
     text-transform: uppercase;
     letter-spacing: 0.04em;
     margin-bottom: 0.2rem;

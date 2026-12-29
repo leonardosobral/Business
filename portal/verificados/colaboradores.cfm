@@ -1,6 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfif NOT structKeyExists(VARIABLES,"contributorData") OR NOT VARIABLES.requireAdminAllowed><cfheader statuscode="403"/><cfabort/></cfif>
-<link rel="stylesheet" href="/assets/css/contributor-actions.css?v=1"/>
+<link rel="stylesheet" href="/assets/css/contributor-actions.css?v=20261229-1"/>
 <cfset contributorSearchSuffix=len(contributorSearch) ? "&user_busca=" & urlEncodedFormat(contributorSearch) : ""/>
 <cfoutput>
 <header class="verified-heading">

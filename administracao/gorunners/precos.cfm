@@ -2,7 +2,6 @@
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
 <cfheader name="Referrer-Policy" value="no-referrer"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/gorunners/"/>
 <cfset VARIABLES.goRunnersAdminTab="precos"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
@@ -188,9 +187,9 @@ if (!structIsEmpty(pricing) && isStruct(pricing.zone.duration_discount ?: "")) {
     }
 }
 </cfscript>
-<!doctype html><html lang="pt-BR">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main><div class="runpro-main-content pb-5">
     <header class="d-flex flex-wrap align-items-start justify-content-between gap-2 mb-3">
@@ -390,7 +389,7 @@ if (!structIsEmpty(pricing) && isStruct(pricing.zone.duration_discount ?: "")) {
                 </div>
             </details>
         </section></cfoutput>
-        <script type="module" src="/assets/js/gorunners-charts.js?v=1"></script>
+        <script type="module" src="/assets/js/gorunners-charts.js?v=20261229-1"></script>
     </cfif>
 </div></main>
 <cfif editor.available AND !structIsEmpty(pricing) AND pricing.canWrite AND structIsEmpty(draft)>

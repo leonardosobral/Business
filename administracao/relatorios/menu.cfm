@@ -9,5 +9,6 @@
             <img src="/lib/images/runpro.svg" alt="RunPro" width="126" height="36">
         </a>
         <a href="/administracao/relatorios/"<cfif VARIABLES.template EQ "/administracao/relatorios/"> aria-current="page"<cfelse> aria-current="location"</cfif>>Relatórios</a>
+        <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
     </nav>
 </header>

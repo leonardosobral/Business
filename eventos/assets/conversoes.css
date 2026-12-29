@@ -1,7 +1,7 @@
 .event-conversions .business-panel {
     background: var(--business-panel, #262626);
     border-color: var(--business-ui-border-strong, #ffffff2e) !important;
-    color: #f5f5f5;
+    color: var(--business-light-text, #f5f5f5);
 }
 
 .event-conversions .text-muted {
@@ -10,14 +10,14 @@
 
 .event-conversions .badge {
     background: var(--business-ui-surface-strong, #ffffff0f);
-    color: #f5f5f5 !important;
+    color: var(--business-light-text, #f5f5f5) !important;
     font-size: .8rem;
     white-space: normal;
 }
 
 .event-conversions .form-control {
     background: var(--business-field, #1f1f1f);
-    color: #f5f5f5;
+    color: var(--business-light-text, #f5f5f5);
 }
 
 .event-conversions .btn {
@@ -27,12 +27,12 @@
 
 .event-conversions .btn-outline-secondary {
     border-color: var(--business-ui-border-strong, #ffffff2e);
-    color: #eee;
+    color: var(--business-light-text, #eee);
 }
 
 .event-conversions .btn-outline-secondary:hover {
     background: var(--business-ui-surface-strong, #ffffff0f);
-    color: #fff;
+    color: var(--business-light-text, #fff);
 }
 
 .event-conversions .btn-warning {
@@ -44,7 +44,7 @@
 .event-conversions summary { cursor: pointer; }
 
 .event-conversions :focus-visible {
-    outline: 2px solid var(--business-accent, #f4b120);
+    outline: 2px solid var(--business-light-focus, var(--business-accent, #f4b120));
     outline-offset: 2px;
 }
 
@@ -76,5 +76,5 @@
 }
 
 .event-conversion-metrics > div:first-child dd {
-    color: var(--business-accent, #f4b120);
+    color: var(--business-light-link, var(--business-accent, #f4b120));
 }

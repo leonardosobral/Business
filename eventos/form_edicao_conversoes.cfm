@@ -1,5 +1,5 @@
 <cfif (URL.sessao ?: "") EQ "conversoes" AND structKeyExists(VARIABLES,"conversionUrl")>
-<link rel="stylesheet" href="/eventos/assets/conversoes.css?v=20261204-1">
+<link rel="stylesheet" href="/eventos/assets/conversoes.css?v=20261229-1">
 <div class="tab-pane fade show active event-conversions" id="evento-conversoes" role="tabpanel" aria-labelledby="evento-conversoes-tab" tabindex="0">
 <cfoutput>
     <cfif len(conversionError)><p class="alert alert-warning" role="alert">#encodeForHTML(conversionError)#</p></cfif>

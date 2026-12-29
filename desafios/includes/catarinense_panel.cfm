@@ -40,14 +40,14 @@
   .catarinense-hero {
     background:
       radial-gradient(circle at 100% 0, rgba(250, 177, 32, .18), transparent 38%),
-      linear-gradient(135deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .02));
-    border: 1px solid rgba(255, 255, 255, .1);
+      linear-gradient(135deg, var(--business-light-tint-strong, rgba(255, 255, 255, .08)), var(--business-light-tint, rgba(255, 255, 255, .02)));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .1));
     border-radius: 1rem;
   }
 
   .catarinense-metric {
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
+    background: var(--business-light-tint, rgba(255, 255, 255, .04));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
     border-radius: .8rem;
     min-height: 100%;
   }
@@ -60,7 +60,7 @@
 
   .catarinense-filter-card,
   .catarinense-ranking-card {
-    border: 1px solid rgba(255, 255, 255, .08);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
     border-radius: 1rem;
     overflow: hidden;
   }
@@ -72,8 +72,8 @@
   }
 
   .catarinense-stage-item {
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .08);
+    background: var(--business-light-tint, rgba(255, 255, 255, .04));
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .08));
     border-radius: .65rem;
     color: inherit;
     min-width: 0;
@@ -112,7 +112,7 @@
     width: 36px;
   }
   .catarinense-tabs { display:flex; gap:.5rem; overflow-x:auto; padding:.25rem 0 .75rem; }
-  .catarinense-tabs a { color:inherit; white-space:nowrap; border-radius:.6rem; padding:.65rem 1rem; border:1px solid rgba(255,255,255,.12); }
+  .catarinense-tabs a { color:inherit; white-space:nowrap; border-radius:.6rem; padding:.65rem 1rem; border:1px solid var(--business-light-line, rgba(255,255,255,.12)); }
   .catarinense-tabs a[aria-current="page"] { color:#222; background:#fab120; border-color:#fab120; font-weight:700; }
   .catarinense-dashboard a:focus-visible,.catarinense-dashboard summary:focus-visible { outline:3px solid #fab120; outline-offset:3px; }
   .catarinense-table-scroll { max-height:65vh; overflow:auto; }
@@ -120,17 +120,17 @@
   .catarinense-ranking-table .catarinense-athlete { position:sticky; left:0; z-index:1; background:var(--mdb-body-bg,#262626); max-width:320px; }
   .catarinense-ranking-table thead .catarinense-athlete { z-index:4; }
   .catarinense-tie-details { font-size:.78rem; margin-top:.35rem; }
-  .catarinense-tie-details summary { cursor:pointer; color:#fab120; }
+  .catarinense-tie-details summary { cursor:pointer; color:var(--business-light-link, #fab120); }
   .catarinense-tie-details dl { margin:.5rem 0 0; }
   .catarinense-tie-details dd { margin-bottom:.4rem; }
   .catarinense-pagination { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75rem; padding:1rem; }
   .catarinense-rule-list li { padding:.4rem 0; }
-  .catarinense-gender-card { border:1px solid rgba(255,255,255,.12); border-radius:.85rem; background:rgba(255,255,255,.03); padding:1rem; margin-bottom:1rem; }
+  .catarinense-gender-card { border:1px solid var(--business-light-line, rgba(255,255,255,.12)); border-radius:.85rem; background:var(--business-light-tint, rgba(255,255,255,.03)); padding:1rem; margin-bottom:1rem; }
   .catarinense-gender-switch { display:flex; flex-wrap:wrap; gap:.65rem; }
-  .catarinense-gender-link { display:flex; align-items:center; justify-content:center; gap:.65rem; flex:1 1 120px; padding:.85rem 1rem; border:1px solid rgba(255,255,255,.18); border-radius:.7rem; color:inherit; font-weight:700; }
+  .catarinense-gender-link { display:flex; align-items:center; justify-content:center; gap:.65rem; flex:1 1 120px; padding:.85rem 1rem; border:1px solid var(--business-light-strong, rgba(255,255,255,.18)); border-radius:.7rem; color:inherit; font-weight:700; }
   .catarinense-gender-link:hover { border-color:#fab120; color:inherit; }
   .catarinense-gender-link[aria-current="page"] { background:#fab120; border-color:#fab120; color:#222; box-shadow:0 0 0 2px rgba(250,177,32,.15); }
-  .catarinense-gender-count { padding:.15rem .5rem; border-radius:1rem; background:rgba(127,127,127,.16); font-size:.8rem; }
+  .catarinense-gender-count { padding:.15rem .5rem; border-radius:1rem; background:var(--business-light-tint-strong, rgba(127,127,127,.16)); font-size:.8rem; }
   .catarinense-gender-uninformed { flex-basis:100%; padding:.5rem 1rem; font-size:.85rem; font-weight:500; }
 
   @media (max-width: 991.98px) {

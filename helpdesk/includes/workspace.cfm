@@ -1,6 +1,6 @@
 <cfif NOT structKeyExists(VARIABLES,"helpdeskCanManage") OR NOT VARIABLES.helpdeskCanManage><cfheader statuscode="403"/><cfabort/></cfif>
 <link rel="stylesheet" href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css"/>
-<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261226-736ee891"/>
+<link rel="stylesheet" href="/helpdesk/assets/workspace.css?v=20261229-1"/>
 <section class="hd-workspace" aria-label="Central de atendimento">
 <cfoutput>
   <cfset hdSectorsView=val(URL.gestao ?: 0) OR val(URL.setor_novo ?: 0) OR val(URL.setor_id ?: 0)/>

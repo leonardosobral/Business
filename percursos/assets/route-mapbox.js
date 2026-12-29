@@ -115,6 +115,8 @@
         coordinates: isMultiLine ? segments : segments[0]
       }
     };
+    // Keep the active street/satellite layer, camera and geometry when changing theme.
+    let routeColor = window.BusinessVisuals.palette().accent;
     const addRouteLayer = () => {
       if (!map.getSource('business-route')) {
         map.addSource('business-route', { type: 'geojson', data: routeFeature });
@@ -132,7 +134,7 @@
           id: 'business-route-line',
           type: 'line',
           source: 'business-route',
-          paint: { 'line-color': '#f4b120', 'line-width': 5, 'line-opacity': 0.98 }
+          paint: { 'line-color': routeColor, 'line-width': 5, 'line-opacity': 0.98 }
         });
       }
     };
@@ -141,6 +143,13 @@
       map.fitBounds(bounds, { padding: 40, duration: 0 });
     });
     map.on('style.load', addRouteLayer);
+    window.BusinessVisuals.onThemeChange(mapElement, ({accent}) => {
+      if (accent === routeColor) return;
+      routeColor = accent;
+      if (map.getLayer('business-route-line')) {
+        map.setPaintProperty('business-route-line', 'line-color', routeColor);
+      }
+    });
 
     const makeElement = (className, label, title) => {
       const element = document.createElement('div');
@@ -250,7 +259,10 @@
       .setLngLat(coordinates[0].slice(0, 2)).addTo(map);
     profileElement.style.display = 'none';
 
+    let colors = window.BusinessVisuals.palette();
+    let activeX;
     const draw = (hoverX) => {
+      activeX = hoverX;
       const ratio = window.devicePixelRatio || 1;
       const rectangle = canvas.getBoundingClientRect();
       const width = Math.max(300, rectangle.width);
@@ -264,8 +276,8 @@
       const plotHeight = height - padding.top - padding.bottom;
       const range = Math.max(1, extent[1] - extent[0]);
       context.clearRect(0, 0, width, height);
-      context.strokeStyle = 'rgba(255,255,255,.12)';
-      context.fillStyle = '#aaa';
+      context.strokeStyle = colors.grid;
+      context.fillStyle = colors.muted;
       context.font = '11px sans-serif';
       for (let line = 0; line <= 3; line++) {
         const y = padding.top + plotHeight * line / 3;
@@ -295,14 +307,14 @@
       context.fillStyle = gradient;
       context.fill();
       trace();
-      context.strokeStyle = '#f4b120';
+      context.strokeStyle = colors.link;
       context.lineWidth = 2;
       context.stroke();
-      context.fillStyle = '#aaa';
+      context.fillStyle = colors.muted;
       context.fillText('0', padding.left, padding.top + plotHeight + 17);
       context.fillText((totalDistance / 1000).toFixed(1) + ' km', width - padding.right - 42, padding.top + plotHeight + 17);
       if (Number.isFinite(hoverX)) {
-        context.strokeStyle = '#fff';
+        context.strokeStyle = colors.text;
         context.beginPath();
         context.moveTo(hoverX, padding.top);
         context.lineTo(hoverX, padding.top + plotHeight);
@@ -335,6 +347,10 @@
       move(event.touches[0].clientX);
     }, { passive: false });
     window.addEventListener('resize', () => draw());
+    window.BusinessVisuals.onThemeChange(canvas, next => {
+      colors = next;
+      draw(activeX);
+    });
     draw();
   }
 
@@ -343,8 +359,8 @@
     element.style.width = '13px';
     element.style.height = '13px';
     element.style.borderRadius = '50%';
-    element.style.border = '2px solid white';
-    element.style.background = '#f4b120';
+    element.style.border = '2px solid var(--business-text, white)';
+    element.style.background = 'var(--business-accent, #f4b120)';
     element.style.boxShadow = '0 1px 5px rgba(0,0,0,.6)';
     return element;
   }

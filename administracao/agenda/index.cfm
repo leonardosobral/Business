@@ -1,5 +1,4 @@
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/agenda/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
@@ -7,11 +6,11 @@
 <cfif NOT structKeyExists(session,"agendaCsrf")><cfset session.agendaCsrf=agendaRandom()/></cfif>
 <cfheader name="Cache-Control" value="no-store"/>
 <!doctype html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<link rel="stylesheet" href="/administracao/agenda/assets/agenda.css?v=rr-neutral-20261026"/>
-<link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<link rel="stylesheet" href="/administracao/agenda/assets/agenda.css?v=20261229-1"/>
+<link rel="stylesheet" href="/assets/css/admin-suite.css?v=20261229-1"/>
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main class="runpro-main-content business-page agenda-page admin-suite-page admin-suite-main" id="googleAgenda" data-csrf="<cfoutput>#encodeForHtmlAttribute(session.agendaCsrf)#</cfoutput>">
     <header class="admin-suite-header">

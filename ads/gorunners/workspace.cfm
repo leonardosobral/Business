@@ -79,7 +79,7 @@
                 <cfset zoneOrderValues[zoneSocialField]=zoneRestoreOrder AND isSimpleValue(form[zoneSocialField] ?: "") ? trim(form[zoneSocialField] ?: "") : "">
                 <cfif len(zoneOrderValues[zoneSocialField])><cfset zoneOptionalLinksOpen=true></cfif>
             </cfloop>
-            <link rel="stylesheet" href="/ads/gorunners/zone-purchase.css?v=1">
+            <link rel="stylesheet" href="/ads/gorunners/zone-purchase.css?v=20261229-1">
             <script defer src="/ads/gorunners/zone-purchase.js?v=1"></script>
             <h2 class="h5">Dados da compra</h2>
             <cfif livePayment>

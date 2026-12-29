@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.zoneAdminWorkspace=REQUEST.goRunnersAdminZoneWorkspace ?: false/>
 <cfset VARIABLES.template=zoneAdminWorkspace ? "/administracao/gorunners/" : "/ads/gorunners/"/>
 <cfif zoneAdminWorkspace><cfset VARIABLES.goRunnersAdminTab="nova-zona"/></cfif>
@@ -245,9 +244,9 @@ if (zoneAdminWorkspace && !pilot) {
     for (candidate in zoneAccountChoices) if (api.allows(candidate.id_conta)) arrayAppend(zoneEligibleAccounts,candidate);
 }
 </cfscript>
-<!doctype html><html lang="pt-BR">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main>
   <div class="runpro-main-content pb-5">

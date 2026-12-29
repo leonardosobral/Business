@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-br" data-mdb-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,7 +15,9 @@
       document.querySelector('meta[name="description"]').content = 'Uma leitura do Brasil que corre provas: perfil, distâncias, desempenho e geografia. ' + (partial ? 'Edição parcial de 2026.' : 'Prévia web do estudo de 2025.');
     })();
   </script>
-  <link rel="stylesheet" href="estudo.css">
+  <script src="/assets/js/business-theme.js?v=20261229-1"></script>
+<link rel="stylesheet" href="/assets/css/business-theme.css?v=20261229-1">
+<link rel="stylesheet" href="estudo.css">
   <link rel="preload" href="assets/libre-franklin-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <script defer src="assets/chart.umd.min.js"></script>
@@ -27,6 +29,8 @@
 </head>
 <body data-endpoint="dados.cfm">
 <a class="skip-link" href="#estudo">Pular para os dados do estudo</a>
+<div class="business-theme-standalone" data-business-theme-slot></div>
+
 <header class="site-header">
   <div class="wrap header-row">
     <a href="https://roadrunners.run/brasilquecorreprovas/" aria-label="Road Runners — página do estudo"><img src="assets/road-runners.png" width="156" height="30" alt="Road Runners"></a>

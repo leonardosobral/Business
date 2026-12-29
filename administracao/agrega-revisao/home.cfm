@@ -1,6 +1,6 @@
 <style>
   .agrega-review-page .agrega-review-event {
-    border-top: 1px solid rgba(255,255,255,.08);
+    border-top: 1px solid var(--business-light-line, rgba(255,255,255,.08));
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     gap: .8rem;
@@ -10,7 +10,7 @@
   .agrega-review-page .agrega-review-score {
     background: rgba(255,193,7,.14);
     border: 1px solid rgba(255,193,7,.45);
-    color: #ffd76d;
+    color: var(--business-light-link, #ffd76d);
     border-radius: 999px;
     padding: .18rem .5rem;
     white-space: nowrap;
@@ -20,7 +20,7 @@
     opacity: .72;
     text-decoration: none;
   }
-  .agrega-review-page .agrega-review-external-link:hover { opacity: 1; color: #ffc107; }
+  .agrega-review-page .agrega-review-external-link:hover { opacity: 1; color: var(--business-light-link, #ffc107); }
   .agrega-review-page .agrega-review-manual-table td,
   .agrega-review-page .agrega-review-manual-table th { vertical-align: middle; }
   .agrega-review-page .agrega-review-manual-table .agrega-review-manual-event { min-width: 280px; }

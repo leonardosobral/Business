@@ -7,8 +7,8 @@
 <cfset VARIABLES.paidBannerFormUrl="/portal/banners/?section=form&novo=1&" & VARIABLES.paidBannerReturnQuery & "##paid-banner-form"/>
 <cfset VARIABLES.paidBannerListActionUrl="/portal/banners/?section=banners&" & VARIABLES.paidBannerReturnQuery/>
 <cfset VARIABLES.paidBannerFormActionUrl="/portal/banners/?section=form&" & VARIABLES.paidBannerReturnQuery & "##paid-banner-form"/>
-<link rel="stylesheet" href="/assets/css/portal-banner-dashboard.css?v=rr-neutral-20261026"/>
-<link rel="stylesheet" href="/assets/css/paid-banner-workspace.css?v=rr-neutral-20261026"/>
+<link rel="stylesheet" href="/assets/css/portal-banner-dashboard.css?v=20261229-1"/>
+<link rel="stylesheet" href="/assets/css/paid-banner-workspace.css?v=20261229-1"/>
 <section class="banner-dashboard">
 <cfoutput>
     <header class="banner-header"><div><div class="banner-eyebrow">Marketing · marcas e parceiros</div><h1 class="h3 mb-1">Banners</h1><p class="text-muted mb-0">Divulgue sua marca, pague por cliques e acompanhe os resultados.</p></div><cfif VARIABLES.paidBannerReady AND VARIABLES.paidBannerContext.canManage><a class="btn btn-info" href="#encodeForHTMLAttribute(VARIABLES.paidBannerFormUrl)#">Criar banner</a></cfif></header>
@@ -42,8 +42,8 @@
     </cfif>
 </cfoutput>
 </section>
-<script src="/assets/js/ads-performance-dashboard.js?2026090203"></script>
+<script src="/assets/js/ads-performance-dashboard.js?v=20261229-1"></script>
 <script type="module">
 const canvas=document.getElementById('paid-banner-chart');
-if(canvas){try{const {Chart}=await import('/assets/js/chart.es.min.js');const rows=JSON.parse(document.getElementById('paid-banner-chart-data').textContent);const config=window.AdsPerformanceDashboard.buildChartConfig(rows);const [data,options]=window.AdsPerformanceDashboard.toMdbChartArguments(config);new Chart(canvas,data,options);canvas.dataset.ready='true';}catch(e){canvas.hidden=true;document.getElementById('paid-banner-chart-error').hidden=false;}}
+if(canvas){try{const {Chart}=await import('/assets/js/chart.es.min.js');const rows=JSON.parse(document.getElementById('paid-banner-chart-data').textContent);const config=window.AdsPerformanceDashboard.buildChartConfig(rows);window.AdsPerformanceDashboard.drawChart(Chart,canvas,config);canvas.dataset.ready='true';}catch(e){canvas.hidden=true;document.getElementById('paid-banner-chart-error').hidden=false;}}
 </script>

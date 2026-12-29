@@ -1,0 +1,320 @@
+/* Reports and readers own their HTML. Scope by the page landmarks, including
+   when a standalone document loads its original stylesheet after this one.
+   Printed reports, book artwork and the exported data keep their own palette. */
+@media screen {
+    /* The study publications use their own white wordmarks. */
+    html[data-mdb-theme="light"] :is(.study-library > .top,
+        body[data-endpoint] > .site-header, body[data-endpoint] > .site-footer,
+        body[data-annual-draft] :is(.mast, .reader-brand),
+        body:has(> .mast .account) > :is(.mast, .foot)) img {
+        background: #101010;
+        box-shadow: 0 0 0 4px #101010;
+        border-radius: 2px;
+    }
+
+    /* Administrative reports and both editions of the ranking. */
+    html[data-mdb-theme] body:has(> .reports-bar) {
+        --ink: var(--business-on-accent);
+        --line: var(--business-ui-border);
+        --muted: var(--business-muted);
+        color: var(--business-text);
+        background: var(--business-background);
+    }
+    html[data-mdb-theme] .reports-bar {
+        background: var(--business-nav);
+        color: var(--business-text);
+        border-bottom: 1px solid var(--business-ui-border);
+    }
+    html[data-mdb-theme] .reports-bar-inner { row-gap: 4px; padding-block: 5px; }
+    html[data-mdb-theme] .reports-bar [data-business-theme-slot] { margin-left: auto; }
+    html[data-mdb-theme] .reports-bar a[aria-current] { color: var(--business-link); }
+    html[data-mdb-theme] .reports-bar a:hover { background: var(--business-ui-surface-strong); }
+    html[data-mdb-theme] .reports-bar + main :is(#reports, .metrics, section) {
+        background: var(--business-panel);
+    }
+    html[data-mdb-theme] .reports-bar + main :is(.metrics div:last-child, #reports a:hover,
+        #reports a:focus-visible, tbody tr:hover) { background: var(--business-selected); }
+    html[data-mdb-theme] .reports-bar + main :is(input, select) {
+        background: var(--business-field);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme] .reports-bar + main :is(#export, #clear) { color: var(--business-on-accent); }
+    html[data-mdb-theme] .reports-bar + main td { border-color: var(--line); }
+    html[data-mdb-theme] .reports-bar + main .tabs { background: var(--business-ui-surface-strong); }
+    html[data-mdb-theme] .reports-bar + main .tabs :is(a, button):hover { background: var(--business-panel); }
+    html[data-mdb-theme] .reports-bar + main .tabs :is(a[aria-current], button[aria-pressed="true"]) {
+        background: var(--business-accent);
+        color: var(--business-on-accent);
+    }
+    html[data-mdb-theme] .reports-bar + main .tabs :is(a, button) b { color: inherit; }
+
+    /* Floripa report, comparison tables, channel directory and simulator.
+       --ink is also used by the SVG axis labels. Scope the inverse value to
+       selected controls where the original rules use it over a yellow fill. */
+    html[data-mdb-theme] body:has(> .report-shell, > main.report-content) {
+        --ink: var(--business-text);
+        --paper: var(--business-background);
+        --paper-soft: var(--business-ui-surface-strong);
+        --surface: var(--business-panel);
+        --white: var(--business-panel);
+        --line: var(--business-ui-border);
+        --line-dark: var(--business-ui-border-strong);
+        --accent: var(--business-accent);
+        --accent-dark: var(--business-link);
+        --muted: var(--business-muted);
+        --warning: var(--business-selected);
+    }
+    html[data-mdb-theme] .report-shell :is(.report-topbar, .chapter-nav, .states-view-tabs) {
+        background: var(--business-nav);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] .report-shell :is(.report-topbar a, .button) { color: var(--business-text); }
+    html[data-mdb-theme] .report-shell :is(.button, input, select) { border-color: var(--business-control-border); }
+    html[data-mdb-theme] .report-shell .report-hero {
+        background: var(--business-field);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] .report-shell .report-hero p { color: var(--business-muted); }
+    html[data-mdb-theme] .report-shell :is(.report-hero .eyebrow, .section-heading > span, .button-pdf) {
+        color: var(--business-link);
+    }
+    html[data-mdb-theme] .report-shell :is(.button-primary, .button-current,
+        .button-pdf:is(:hover, :focus-visible), .channel-open, .portfolio-pair-rank, .directory-expansion[open] > summary) {
+        --ink: var(--business-on-accent);
+        color: var(--business-on-accent);
+        background: var(--business-accent);
+    }
+    html[data-mdb-theme] .report-shell :is(.chapter-nav a:hover, .chapter-nav a[aria-current]) {
+        background: var(--business-selected);
+        color: var(--business-link);
+    }
+    html[data-mdb-theme] .report-shell :is(.takeaway-card, .editorial-block, .phase-legend,
+        .portfolio-pair-card, .portfolio-choice, .states-pair-card, tbody tr:nth-child(even), th) {
+        background: var(--business-ui-surface);
+    }
+    html[data-mdb-theme] .report-shell :is(th, td) { border-color: var(--line); }
+    html[data-mdb-theme] .report-shell :is(.portfolio-choice:has(input:checked), .matrix-table tbody th) {
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme] .report-shell :is(.explorer-field select, .portfolio-search-field input,
+        .states-control select, .states-compare-controls select) {
+        background: var(--business-field);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] .report-shell select:disabled { background: var(--business-ui-surface-strong); }
+    html[data-mdb-theme="dark"] .report-shell .matrix-cell {
+        background: rgb(244 177 32 / calc(var(--matrix-intensity) * .55));
+    }
+
+    /* Personal library, first access and annual preview. */
+    html[data-mdb-theme] body:is(.study-library, :has(> main.first-access)) {
+        --bg: var(--business-background);
+        --ink: var(--business-text);
+        --line: var(--business-ui-border);
+        --muted: var(--business-muted);
+        --yellow: var(--business-accent);
+    }
+    html[data-mdb-theme] body:is(.study-library, :has(> main.first-access)) > .top {
+        color: var(--business-text);
+        background: var(--business-nav);
+    }
+    html[data-mdb-theme] body:is(.study-library, :has(> main.first-access)) :is(.brand span, .tag) {
+        color: var(--business-link);
+    }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) :is(.card, .discover a, .tabs a):where(:not(.highlights .card)) {
+        background: var(--business-panel);
+    }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) :is(.muted, .hint) { color: var(--business-muted); }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) :is(input, select, textarea) {
+        background-color: var(--business-field);
+        border-color: var(--business-control-border);
+        color: var(--business-text);
+        accent-color: var(--business-link);
+    }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) :is(button:not([data-business-mode]), .button,
+        .tabs a[aria-selected="true"], .tabs a[aria-current="page"]) {
+        color: var(--business-on-accent);
+        background: var(--business-accent);
+        border-color: var(--business-link);
+    }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) :is(.secondary, #inquiry-current .secondary, .metric,
+        .code-box, .status:not(.error)) {
+        color: var(--business-text);
+        background: var(--business-ui-surface-strong);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) .status.error {
+        color: var(--business-danger);
+        background: var(--business-danger-bg);
+    }
+    html[data-mdb-theme] :is(body.study-library, main.first-access) .benefit {
+        background: var(--business-success-bg);
+    }
+    html[data-mdb-theme] .study-library .mini-cover { background: #202020; color: white; }
+    html[data-mdb-theme] .study-library .highlights .card { color: #151515; }
+
+    /* Launch checklist and import reconciliation share lancamento.css. */
+    html[data-mdb-theme] body:has(> main > .launch-intro) {
+        --paper: var(--business-background);
+        --ink: var(--business-text);
+        --line: var(--business-ui-border);
+        --muted: var(--business-muted);
+        --ok: var(--business-success);
+        --error: var(--business-danger);
+    }
+    html[data-mdb-theme] body:has(> main > .launch-intro) > header {
+        background: var(--business-nav);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] body:has(> main > .launch-intro) :is(.brand small, .draft-badge) { color: var(--business-link); }
+    html[data-mdb-theme] main:has(> .launch-intro) :is(.launch-step, .card, .archive, .partner-offer, .receipt,
+        .table-wrap, tbody th, .step-toggle, .jump a) {
+        background: var(--business-panel);
+    }
+    html[data-mdb-theme] main:has(> .launch-intro) :is(.jump a:hover, .step-toggle:hover, .launch-step.launch,
+        .details-conflict, .card > span, tfoot :is(th, td), tbody tr:hover > *) {
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme] main:has(> .launch-intro) :is(th, td, .jump a, .step-toggle) { border-color: var(--line); }
+    html[data-mdb-theme] main:has(> .launch-intro) thead th { background: var(--business-background); }
+    html[data-mdb-theme] main:has(> .launch-intro) .step-details :is(input, textarea, .details-conflict button:first-child) {
+        background: var(--business-field);
+        border-color: var(--business-control-border);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] main:has(> .launch-intro) :is(.button, .jump a[aria-current], .step-toggle[aria-expanded="true"],
+        .step-details button) {
+        background: var(--business-accent);
+        color: var(--business-on-accent);
+        border-color: var(--business-link);
+    }
+
+    /* The catalogue includes its CSS after the theme. Keep each edition's
+       --color for illustrations and adjust only its use as foreground text. */
+    html[data-mdb-theme="light"]:has(> body > .mast .account) {
+        background: var(--business-background);
+        color: var(--business-text);
+        --dim: var(--business-muted);
+        --line: var(--business-ui-border);
+    }
+    html[data-mdb-theme="light"] body:has(> .mast .account) :is(.mast, .shop) { background: var(--business-panel); }
+    html[data-mdb-theme="light"] body:has(> .mast .account) :is(.mast nav, .formats article p) { color: var(--business-text); }
+    html[data-mdb-theme="light"] body:has(> .mast .account) .account { color: var(--business-link); }
+    html[data-mdb-theme="light"] body:has(> .mast .account) :is(.hero, .teaser) {
+        background: radial-gradient(ellipse 62% 117% at 94% 3%,color-mix(in srgb,var(--color) 15%,white),transparent);
+    }
+    html[data-mdb-theme="light"] body:has(> .mast .account) :is(h1 em, .k, .tile > span, .folio,
+        .duo a:last-child b, .tile h3 b, .formats article span, .after, .btn.outline) {
+        color: var(--business-link);
+        color: color-mix(in srgb, var(--color) 40%, black);
+    }
+    html[data-mdb-theme="light"] body:has(> .mast .account) .btn.outline { border-color: currentColor; }
+    html[data-mdb-theme="light"] body:has(> .mast .account) .btn:is(:hover, :focus-visible) {
+        color: var(--business-text);
+        border-color: var(--business-text);
+        outline-color: var(--business-focus);
+    }
+    html[data-mdb-theme="light"] body:has(> .mast .account) :is(.solo, .duo img) { box-shadow: 0 12px 32px #0002; }
+
+    /* Reader navigation and tools use the surrounding UI theme. The book
+       cover, charts, medal colors and print-ready chapter pages are artwork. */
+    html[data-mdb-theme] body:is([data-annual-draft], [data-endpoint="dados.cfm"]) {
+        background: var(--business-background);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] body[data-annual-draft] > :is(.cover, #content) {
+        color: var(--paper);
+        color-scheme: dark;
+    }
+    html[data-mdb-theme] body[data-annual-draft] > #content { background: var(--ink); }
+    html[data-mdb-theme] body[data-endpoint="dados.cfm"] .report-page:not(.section-dark, #edicao-anual) {
+        color: var(--ink);
+        color-scheme: light;
+    }
+    html[data-mdb-theme] body:is([data-annual-draft], [data-endpoint="dados.cfm"]) > :is(.mast, .reader-bar,
+        .chapter-nav, .source-bar, .site-header, .site-footer, .colophon) {
+        background: var(--business-nav);
+        color: var(--business-text);
+        border-color: var(--business-ui-border);
+    }
+    html[data-mdb-theme] body[data-endpoint="dados.cfm"] :is(.source-bar, .site-footer, .site-header) :is(.header-label,
+        .tiny-label, .source-context p, .site-footer p) { color: var(--business-muted); }
+    html[data-mdb-theme] body[data-endpoint="dados.cfm"] :is(.source-bar .text-button, .site-header .pdf-link span) {
+        color: var(--business-link);
+    }
+    html[data-mdb-theme] body[data-endpoint="dados.cfm"] .edition-picker select {
+        color: var(--business-text);
+        background: var(--business-field);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme] body[data-endpoint="dados.cfm"] > .chapter-nav a { color: var(--business-text); }
+    html[data-mdb-theme] body[data-endpoint="dados.cfm"] > .chapter-nav a:is(:hover, [aria-current]) {
+        color: var(--business-on-accent);
+        background: var(--business-accent);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(.mast, .colophon, .reader-bar, .marathon-cover,
+        #summary, #guia-painel, .chapter-turn) {
+        --paper: var(--business-text);
+        --muted: var(--business-muted);
+        --line: var(--business-ui-border);
+        --aqua: var(--business-info);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(.mast-series, .draft, .reader-bar .chapter-nav a,
+        .colophon p, #ed17-team, #guia-painel p) { color: var(--business-muted); }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(.team summary svg, .team a:hover, .reader-bar svg,
+        .reader-bar button, .reader-bar .chapter-nav span, .colophon .folio span, .marathon-cover em, .overline,
+        .marathon-links a:hover, #summary nav h3, #ed17-team a, .gd16-result, .chapter-turn .turn-next,
+        .reading-mode:hover):not(.cover *) { color: var(--business-link); }
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar .chapter-nav a:is(:hover, [aria-current]) {
+        color: var(--business-text);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(.team div, .chapter-turn, #summary, #guia-painel) {
+        background: var(--business-panel);
+        border-color: var(--business-ui-border-strong);
+        color-scheme: light;
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(#summary, #guia-painel)::backdrop { background: var(--business-overlay); }
+    html[data-mdb-theme="light"] body[data-annual-draft] #summary nav { column-rule-color: var(--line); }
+    html[data-mdb-theme="light"] body[data-annual-draft] #summary nav div > a { color: var(--business-text); }
+    html[data-mdb-theme="light"] body[data-annual-draft] #summary nav div > a[aria-current] {
+        color: var(--business-link);
+        background: var(--business-selected);
+        border-color: var(--business-link);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] #summary .ed17-index :is(input, button),
+    html[data-mdb-theme="light"] body[data-annual-draft] #guia-painel :is(select, textarea, .gd16-actions button) {
+        background: var(--business-field);
+        color: var(--business-text);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(#summary .ed17-index button[aria-pressed="true"],
+        #guia-painel button.gd16-btn, #guia-painel .gd16-actions button:hover) {
+        background: var(--business-accent);
+        border-color: var(--business-link);
+        color: var(--business-on-accent);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] #content :is(select, input[type="text"], input[type="search"]) {
+        background-color: var(--business-field);
+        border-color: var(--business-control-border);
+        color: var(--business-text);
+        color-scheme: light;
+    }
+
+    /* Legacy marathon reader. Highlight panels remain editorial inserts. */
+    html[data-mdb-theme] body:has(> .hero .edition-switch) {
+        background: var(--business-background);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] body:has(> .hero .edition-switch) > :is(header, .nav) {
+        background: var(--business-nav);
+        color: var(--business-text);
+    }
+    html[data-mdb-theme] body:has(> .hero .edition-switch) .nav a:is(:hover, :focus) { color: var(--business-link); }
+    html[data-mdb-theme] body:has(> .hero .edition-switch) .nav select {
+        background: var(--business-field);
+        color: var(--business-text);
+        border-color: var(--business-control-border);
+    }
+    html[data-mdb-theme] body:has(> .hero .edition-switch) :is(section, .button.secondary) { color: #242424; }
+}

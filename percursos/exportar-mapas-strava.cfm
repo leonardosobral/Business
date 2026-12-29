@@ -59,31 +59,31 @@ function stravaMapBoolean(required any value) {
 <cfheader name="Cache-Control" value="private, no-store"/>
 <cfheader name="X-Content-Type-Options" value="nosniff"/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>Mapas do Strava associados a eventos</title>
   <style>
     :root {
-      --bg: #101312;
-      --panel: #171b19;
-      --panel-soft: #1d221f;
-      --line: #303733;
-      --text: #f4f2ec;
-      --muted: #a8b0aa;
+      --bg: var(--business-light-panel, #101312);
+      --panel: var(--business-light-panel, #171b19);
+      --panel-soft: var(--business-light-panel, #1d221f);
+      --line: var(--business-light-line, #303733);
+      --text: var(--business-light-text, #f4f2ec);
+      --muted: var(--business-light-muted, #a8b0aa);
       --accent: #f4b120;
       --strava: #fc4c02;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: radial-gradient(circle at 80% 0, rgba(244,177,32,.13), transparent 32rem), var(--bg); color: var(--text); font-family: "Avenir Next", Avenir, "Trebuchet MS", sans-serif; }
     main { width: min(1180px, calc(100% - 32px)); margin: 0 auto; padding: 48px 0 64px; }
-    .eyebrow { color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow { color: var(--business-light-link, var(--accent)); font-size: .72rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
     h1 { margin: .45rem 0 .6rem; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2rem, 5vw, 3.8rem); font-weight: 500; letter-spacing: -.035em; line-height: .98; }
     .intro { max-width: 760px; margin: 0; color: var(--muted); line-height: 1.6; }
     .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 30px 0 18px; }
-    .stat { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: rgba(23,27,25,.88); }
-    .stat strong { display: block; color: var(--accent); font-size: 1.45rem; }
+    .stat { padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--business-light-panel, rgba(23,27,25,.88)); }
+    .stat strong { display: block; color: var(--business-light-link, var(--accent)); font-size: 1.45rem; }
     .stat span { color: var(--muted); font-size: .78rem; }
     .toolbar { display: flex; gap: 12px; align-items: center; margin: 0 0 14px; }
     .search { width: 100%; padding: 13px 15px; border: 1px solid var(--line); border-radius: 12px; outline: none; background: var(--panel); color: var(--text); font: inherit; }
@@ -99,15 +99,17 @@ function stravaMapBoolean(required any value) {
     .meta { margin-top: 4px; color: var(--muted); font-size: .76rem; }
     .distance { white-space: nowrap; }
     .route-id { color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; }
-    .strava-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid rgba(252,76,2,.55); border-radius: 9px; color: #ff8250; font-size: .8rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
-    .strava-link:hover { background: var(--strava); border-color: var(--strava); color: white; }
+    .strava-link { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid rgba(252,76,2,.55); border-radius: 9px; color: var(--business-light-link, #ff8250); font-size: .8rem; font-weight: 800; text-decoration: none; white-space: nowrap; }
+    .strava-link:hover { background: var(--strava); border-color: var(--strava); color: var(--business-light-text, white); }
     .empty { padding: 42px 18px; color: var(--muted); text-align: center; }
     footer { padding: 18px 4px 0; color: var(--muted); font-size: .72rem; text-align: center; }
     @media (max-width: 700px) { main { width: min(100% - 20px, 1180px); padding-top: 28px; } .stats { grid-template-columns: 1fr; } .toolbar { align-items: stretch; flex-direction: column; } .result-count { align-self: flex-end; } th, td { padding: 12px; } }
     @media print { body { background: white; color: black; } main { width: 100%; padding: 0; } .toolbar { display: none; } .table-shell, .stat { border-color: #bbb; background: white; } th { background: #eee; color: #333; } td { border-color: #ddd; } .strava-link { color: black; border-color: #777; } }
   </style>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main>
   <header>
     <div class="eyebrow">Road Runners Business</div>

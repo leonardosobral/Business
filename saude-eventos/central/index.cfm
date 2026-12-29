@@ -4,7 +4,7 @@
 <cfinclude template="/saude-eventos/central/includes/auth.cfm"/>
 
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfparam name="URL.id_evento" type="numeric" default="0"/>
 <cfparam name="URL.percurso" type="numeric" default="0"/>
@@ -89,11 +89,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"/>
-    <link rel="stylesheet" href="/saude-eventos/central/assets/saude-panel.css?v=rr-neutral-20261026"/>
+    <link rel="stylesheet" href="/saude-eventos/central/assets/saude-panel.css?v=20261229-1"/>
     <link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261207-1">
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <cfif NOT VARIABLES.saudeSchemaReady OR NOT qSaudeEvento.recordcount>
     <main class="saude-unavailable">
         <div class="saude-unavailable__card runpro-stripes">

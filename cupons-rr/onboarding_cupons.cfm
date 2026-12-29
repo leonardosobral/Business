@@ -1,12 +1,12 @@
 <style>
   .coupons-onboarding-card {
     border: 1px solid rgba(244, 177, 32, .24);
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
     border-radius: .5rem;
   }
 
   .coupons-onboarding-kicker {
-    color: var(--mdb-warning);
+    color: var(--business-light-link, var(--mdb-warning));
     font-size: .78rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -19,8 +19,8 @@
   }
 
   .coupons-onboarding-step {
-    background: rgba(255,255,255,.04);
-    border: 1px solid rgba(255,255,255,.09);
+    background: var(--business-light-tint, rgba(255,255,255,.04));
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.09));
     border-radius: .5rem;
     display: flex;
     flex-direction: column;

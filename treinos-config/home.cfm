@@ -30,7 +30,7 @@
   }
 
   .config-form-card {
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
   }
 
@@ -61,8 +61,8 @@
     }
 
     .config-table tr {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.08);
+      background: var(--business-light-tint, rgba(255,255,255,0.03));
+      border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
       border-radius: 1rem;
       overflow: hidden;
     }
@@ -71,7 +71,7 @@
       position: relative;
       padding: 0.9rem 1rem 0.9rem 47%;
       border: 0;
-      border-bottom: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,0.06));
       min-height: 52px;
       text-align: left;
     }
@@ -90,7 +90,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.03em;
-      color: rgba(255,255,255,0.66);
+      color: var(--business-light-muted, rgba(255,255,255,0.66));
       white-space: normal;
     }
 

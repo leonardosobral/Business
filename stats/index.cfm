@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-br" data-mdb-theme="dark">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <!--- Define the page request properties. --->
 <cfsetting requesttimeout="180" showdebugoutput="false" enablecfoutputonly="false" />
@@ -21,9 +21,11 @@
 
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
 
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 
 <body class="bg-body-secondary">
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
     <cfif NOT isDefined("REQUEST.businessIdentity.id")>
 

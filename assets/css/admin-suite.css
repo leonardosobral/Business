@@ -4,12 +4,12 @@
 
 .admin-suite-page {
     --admin-suite-accent: var(--business-accent, #f4b120);
-    --admin-suite-border: rgba(255, 255, 255, .11);
-    --admin-suite-border-strong: rgba(255, 255, 255, .18);
+    --admin-suite-border: var(--business-light-line, rgba(255, 255, 255, .11));
+    --admin-suite-border-strong: var(--business-light-strong, rgba(255, 255, 255, .18));
     --admin-suite-surface: var(--business-panel, #262626);
-    --admin-suite-surface-soft: rgba(255, 255, 255, .04);
-    --admin-suite-surface-strong: rgba(255, 255, 255, .075);
-    --admin-suite-muted: rgba(255, 255, 255, .66);
+    --admin-suite-surface-soft: var(--business-light-tint, rgba(255, 255, 255, .04));
+    --admin-suite-surface-strong: var(--business-light-tint, rgba(255, 255, 255, .075));
+    --admin-suite-muted: var(--business-light-muted, rgba(255, 255, 255, .66));
     min-height: calc(100vh - 120px);
     padding-bottom: 3rem;
     padding-top: 1.25rem;
@@ -52,7 +52,7 @@
     background: rgba(244,177,32, .1);
     border: 1px solid rgba(244,177,32, .3);
     border-radius: .7rem;
-    color: var(--admin-suite-accent);
+    color: var(--business-light-link, var(--admin-suite-accent));
     display: inline-flex;
     flex: 0 0 auto;
     font-size: 1.2rem;
@@ -66,7 +66,7 @@
 }
 
 .admin-suite-kicker {
-    color: var(--admin-suite-accent);
+    color: var(--business-light-link, var(--admin-suite-accent));
     font-size: .75rem;
     font-weight: 800;
     letter-spacing: .055em;
@@ -90,7 +90,7 @@
 }
 
 .admin-suite-nav {
-    background: rgba(0, 0, 0, .2);
+    background: var(--business-light-tint-strong, rgba(0, 0, 0, .2));
     border: 1px solid var(--admin-suite-border);
     border-radius: .65rem;
     display: grid;
@@ -116,23 +116,23 @@
 .admin-suite-nav-link:hover,
 .admin-suite-nav-link:focus-visible {
     background: var(--admin-suite-surface-strong);
-    color: #fff;
+    color: var(--business-light-text, #fff);
 }
 
 .admin-suite-nav-link:focus-visible {
-    outline: 2px solid var(--admin-suite-accent);
+    outline: 2px solid var(--business-light-focus, var(--admin-suite-accent));
     outline-offset: -2px;
 }
 
 .admin-suite-nav-link.is-active {
     background: rgba(244,177,32, .12);
     border-color: rgba(244,177,32, .38);
-    color: #fff;
+    color: var(--business-light-text, #fff);
 }
 
 .admin-suite-nav-icon {
     align-items: center;
-    color: var(--admin-suite-accent);
+    color: var(--business-light-link, var(--admin-suite-accent));
     display: inline-flex;
     font-size: .95rem;
     justify-content: center;
@@ -201,7 +201,7 @@
 }
 
 .admin-suite-status > i {
-    color: var(--admin-suite-accent);
+    color: var(--business-light-link, var(--admin-suite-accent));
     font-size: .75rem;
 }
 
@@ -220,7 +220,7 @@
 
 .admin-suite-page .agenda-dialog,
 .admin-suite-page .drive-dialog {
-    background: #2c2c2c;
+    background: var(--business-light-panel, #2c2c2c);
     border-color: var(--admin-suite-border-strong);
     border-radius: .85rem;
     box-shadow: 0 24px 70px rgba(0, 0, 0, .42);

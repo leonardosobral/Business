@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/ads/gorunners/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../includes/access.cfm"/>
@@ -11,9 +10,9 @@
 <cfif NOT listFindNoCase("GET,HEAD", CGI.request_method)>
     <cfheader name="Allow" value="GET, HEAD"/><cfheader statuscode="405"/><cfabort/>
 </cfif>
-<!doctype html><html lang="pt-BR">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main id="zone-demo">
   <div class="runpro-main-content pb-5">

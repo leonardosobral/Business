@@ -30,13 +30,13 @@
   }
 
   .notification-template-form-card {
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     border-radius: 1rem;
   }
 
   .notification-template-field-card {
-    background: rgba(255,255,255,0.025);
-    border: 1px solid rgba(255,255,255,0.06);
+    background: var(--business-light-tint, rgba(255,255,255,0.025));
+    border: 1px solid var(--business-light-control, rgba(255,255,255,0.06));
     border-radius: 1rem;
     padding: 1rem;
     height: 100%;
@@ -47,7 +47,7 @@
     font-weight: 700;
     letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: rgba(255,255,255,0.7);
+    color: var(--business-light-muted, rgba(255,255,255,0.7));
   }
 
   .notification-template-icon-picker {
@@ -65,22 +65,22 @@
     gap: 0.75rem;
     min-height: 56px;
     padding: 0.9rem 1rem;
-    border: 1px dashed rgba(255,255,255,0.12);
+    border: 1px dashed var(--business-light-line, rgba(255,255,255,0.12));
     border-radius: 0.9rem;
-    background: rgba(255,255,255,0.03);
+    background: var(--business-light-tint, rgba(255,255,255,0.03));
   }
 
   .notification-template-icon-preview i {
     font-size: 1.4rem;
     width: 1.8rem;
     text-align: center;
-    color: #f5c451;
+    color: var(--business-light-link, #f5c451);
   }
 
   .notification-template-icon-preview-code {
     font-family: var(--mdb-font-monospace);
     font-size: 0.82rem;
-    color: rgba(255,255,255,0.74);
+    color: var(--business-light-muted, rgba(255,255,255,0.74));
     overflow-wrap: anywhere;
   }
 
@@ -92,7 +92,7 @@
     height: 2.5rem;
     border-radius: 0.85rem;
     background: rgba(245, 196, 81, 0.12);
-    color: #f5c451;
+    color: var(--business-light-link, #f5c451);
     font-size: 1.1rem;
   }
 
@@ -101,8 +101,8 @@
     max-width: 340px;
     padding: 0.9rem 1rem;
     border-radius: 0.95rem;
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
+    background: var(--business-light-tint, rgba(255,255,255,0.04));
+    border: 1px solid var(--business-light-line, rgba(255,255,255,0.08));
     line-height: 1.45;
   }
 
@@ -111,7 +111,7 @@
   }
 
   .notification-template-content-empty {
-    color: rgba(255,255,255,0.5);
+    color: var(--business-light-muted, rgba(255,255,255,0.5));
     font-style: italic;
   }
 </style>

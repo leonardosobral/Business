@@ -1,5 +1,4 @@
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/ai-mails/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
@@ -7,11 +6,11 @@
 <cfif NOT structKeyExists(session,"aiMailCsrf")><cfset session.aiMailCsrf=agendaRandom()/></cfif>
 <cfheader name="Cache-Control" value="no-store"/>
 <cfheader name="Referrer-Policy" value="same-origin"/>
-<!doctype html><html lang="pt-br">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
-<link rel="stylesheet" href="/administracao/ai-mails/assets/ai-mails.css?v=rr-neutral-20261026"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<link rel="stylesheet" href="/assets/css/admin-suite.css?v=20261229-1"/>
+<link rel="stylesheet" href="/administracao/ai-mails/assets/ai-mails.css?v=20261229-1"/>
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main class="runpro-main-content business-page admin-suite-page admin-suite-main ai-mails" id="aiMails" data-csrf="<cfoutput>#encodeForHtmlAttribute(session.aiMailCsrf)#</cfoutput>">
     <header class="admin-suite-header">

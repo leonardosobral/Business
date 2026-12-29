@@ -4,14 +4,16 @@
     <cfcontent reset="true"/>
     <cfheader statuscode="403"/>
     <!doctype html>
-    <html lang="pt-br">
+    <cfinclude template="/includes/estrutura/business_html.cfm"/>
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1"/>
         <title>Acesso restrito</title>
         <link rel="stylesheet" href="/assets/css/mdb.min.css"/>
+        <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
-    <body data-mdb-theme="dark" class="bg-dark-subtle">
+    <body class="business-body">
+        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
         <main class="container py-5">
             <div class="card shadow-0">
                 <div class="card-body">

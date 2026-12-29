@@ -5,7 +5,7 @@
   border: 1px solid var(--mnt-border);
   border-radius: .6rem;
   background: var(--business-panel, #262626);
-  color: #fff;
+  color: var(--business-light-text, #fff);
   padding: clamp(.8rem, 2vw, 1.5rem);
   line-height: 1.5;
   font-size: .95rem;
@@ -13,13 +13,13 @@
   min-width: 0;
 }
 #study-maintenance:empty { display: none }
-#study-maintenance .mnt-kicker { font-size: .74rem; font-weight: 700; letter-spacing: .09em; color: var(--mnt-accent) }
+#study-maintenance .mnt-kicker { font-size: .74rem; font-weight: 700; letter-spacing: .09em; color: var(--business-light-link, var(--mnt-accent)) }
 #study-maintenance h3 { margin: .3rem 0; font-size: clamp(1.28rem, 2.1vw, 1.75rem); font-weight: 700 }
 #study-maintenance p { margin: .35rem 0 }
 #study-maintenance .mnt-muted { color: var(--business-muted, #bdbdbd); font-size: .86rem }
-#study-maintenance .mnt-error, #study-maintenance .mnt-level-0 { color: #ffa69a }
-#study-maintenance .mnt-good { color: #8bdfae }
-#study-maintenance .mnt-level-1 { color: var(--mnt-accent) }
+#study-maintenance .mnt-error, #study-maintenance .mnt-level-0 { color: var(--business-light-danger, #ffa69a) }
+#study-maintenance .mnt-good { color: var(--business-light-success, #8bdfae) }
+#study-maintenance .mnt-level-1 { color: var(--business-light-link, var(--mnt-accent)) }
 #study-maintenance .mnt-head, #study-maintenance .mnt-tools {
   display: flex;
   flex-wrap: wrap;
@@ -32,7 +32,7 @@
   border: 1px solid var(--mnt-border);
   border-radius: .35rem;
   background: var(--business-field, #1f1f1f);
-  color: #fff;
+  color: var(--business-light-text, #fff);
   padding: .45rem .8rem;
   font-size: .86rem;
   line-height: 1.4;
@@ -43,7 +43,7 @@
 #study-maintenance button { font-weight: 600; cursor: pointer }
 #study-maintenance button:disabled { opacity: .6; cursor: default }
 #study-maintenance button:enabled:hover, #study-maintenance button[aria-pressed="true"], #study-maintenance button[aria-expanded="true"] {
-  color: var(--mnt-accent);
+  color: var(--business-light-link, var(--mnt-accent));
   border-color: currentColor;
 }
 #study-maintenance button.mnt-primary {
@@ -54,7 +54,7 @@
   font-size: .94rem;
 }
 #study-maintenance button.mnt-primary:enabled:hover { background: #ffd060; color: #171717 }
-#study-maintenance :focus-visible { outline: 2px solid var(--mnt-accent); outline-offset: 3px }
+#study-maintenance :focus-visible { outline: 2px solid var(--business-light-focus, var(--mnt-accent)); outline-offset: 3px }
 #study-maintenance .mnt-alert { margin: .6rem 0; padding: .65rem; background: var(--business-ui-surface-strong, #333); border-left: 3px solid var(--mnt-accent) }
 #study-maintenance .mnt-alert span, #study-maintenance .mnt-tools > span { margin-right: auto }
 #study-maintenance .mnt-filters { margin: 1.2rem 0 .85rem }
@@ -79,10 +79,10 @@
 #study-maintenance .mnt-scroll { max-height: 28rem; overflow: auto; margin: .8rem 0; border: 1px solid var(--mnt-border) }
 #study-maintenance table { width: 100%; border-collapse: collapse; font-size: .86rem; color: inherit }
 #study-maintenance th, #study-maintenance td { padding: .6rem; text-align: left; border-bottom: 1px solid var(--mnt-border); vertical-align: top }
-#study-maintenance th { position: sticky; top: 0; white-space: nowrap; background: #353535; font-weight: 600 }
+#study-maintenance th { position: sticky; top: 0; white-space: nowrap; background: var(--business-light-subtle, #353535); font-weight: 600 }
 #study-maintenance th::first-letter { text-transform: uppercase }
 #study-maintenance td { max-width: 25rem; min-width: 6.5rem }
-#study-maintenance a { color: var(--mnt-accent); text-decoration: underline; white-space: nowrap }
+#study-maintenance a { color: var(--business-light-link, var(--mnt-accent)); text-decoration: underline; white-space: nowrap }
 @media (max-width: 1100px) {
   #study-maintenance .mnt-row { grid-template-columns: minmax(0, 1fr) repeat(3, minmax(5.4rem, 13%)); gap: .6rem }
   #study-maintenance .mnt-row > .mnt-tools { grid-column: 1 / -1; justify-content: start }
@@ -98,8 +98,8 @@
   #study-maintenance .mnt-detail { padding: .55rem }
   #study-maintenance .mnt-filters button { flex: auto; padding: .4rem .5rem }
 }
-.study-maintenance-code { border-top: 1px solid #555; padding: .35rem 0 }
-.study-maintenance-code summary { padding: .6rem; color: var(--rh-yellow, #f4b120); font-weight: 600; cursor: pointer }
+.study-maintenance-code { border-top: 1px solid var(--business-light-line, #555); padding: .35rem 0 }
+.study-maintenance-code summary { padding: .6rem; color: var(--business-light-link, var(--rh-yellow, #f4b120)); font-weight: 600; cursor: pointer }
 .study-maintenance-code .study-card { margin-top: .5rem }
 
 #study-maintenance .mnt-coverage {
@@ -122,7 +122,7 @@
 #study-maintenance .mnt-check {
   width: 1rem;
   height: 1rem;
-  border: 1.5px solid #a8a8a8;
+  border: 1.5px solid var(--business-light-strong, #a8a8a8);
   border-radius: .2rem;
 }
 #study-maintenance .mnt-checked { border-color: #8bdfae; background: #8bdfae }
@@ -132,15 +132,15 @@
   width: .34rem;
   height: .62rem;
   margin: .02rem auto 0;
-  border: solid #171717;
+  border: solid var(--business-light-line, #171717);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
 }
-#study-maintenance .mnt-check-name small { display: block; color: var(--mnt-accent); font-size: .75rem }
+#study-maintenance .mnt-check-name small { display: block; color: var(--business-light-link, var(--mnt-accent)); font-size: .75rem }
 #study-maintenance .mnt-ratio { font-size: .8rem; font-weight: 400; color: var(--business-muted,#bdbdbd); white-space: nowrap }
 #study-maintenance .mnt-coverage-row strong { font-size: .94rem; text-align: right; white-space: nowrap }
 #study-maintenance .mnt-filters { scroll-margin-top: 6rem }
-#study-maintenance .mnt-related { font-size: 1rem; color: var(--mnt-accent); margin: 0 0 .6rem }
+#study-maintenance .mnt-related { font-size: 1rem; color: var(--business-light-link, var(--mnt-accent)); margin: 0 0 .6rem }
 @media (max-width: 900px) {
   #study-maintenance .mnt-coverage { grid-template-columns: minmax(0,1fr) }
 }
@@ -157,4 +157,4 @@
 
 #registro-manutencao { scroll-margin-top: 6rem; overflow-x: auto }
 #registro-manutencao td, #registro-manutencao th { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--business-ui-border-strong, #525252) }
-#registro-manutencao a { color: var(--rh-yellow, #f4b120); text-decoration: underline }
+#registro-manutencao a { color: var(--business-light-link, var(--rh-yellow, #f4b120)); text-decoration: underline }

@@ -1311,7 +1311,7 @@
 </cfif>
 
 <!DOCTYPE html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
     <meta charset="utf-8" />
     <title>Importador YouTube</title>
@@ -1320,23 +1320,25 @@
         h1, h2, h3 { margin-bottom: 0.4rem; }
         p, li { line-height: 1.45; }
         table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { border: 1px solid #d7d7d7; padding: 10px; text-align: left; vertical-align: top; }
+        th, td { border: 1px solid var(--business-light-strong, #d7d7d7); padding: 10px; text-align: left; vertical-align: top; }
         th { background: #f4f4f4; }
         .meta { color: #555; margin-bottom: 1rem; }
         .ok { color: #116b39; font-weight: 700; }
-        .warn { color: #9a6700; font-weight: 700; }
-        .err { color: #b42318; font-weight: 700; }
+        .warn { color: var(--business-light-link, #9a6700); font-weight: 700; }
+        .err { color: var(--business-light-link, #b42318); font-weight: 700; }
         .section { margin-top: 1.5rem; }
         .token-link { margin-top: 0.5rem; }
         code { background: #f6f8fa; padding: 2px 6px; border-radius: 6px; }
         .actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.55rem 0.8rem; border-radius: 8px; background: #111827; color: #fff; text-decoration: none; font-weight: 700; }
-        .btn:hover { background: #1f2937; }
-        .btn.secondary { background: #f3f4f6; color: #111; border: 1px solid #d1d5db; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; padding: 0.55rem 0.8rem; border-radius: 8px; background: var(--business-light-panel, #111827); color: var(--business-light-text, #fff); text-decoration: none; font-weight: 700; }
+        .btn:hover { background: var(--business-light-subtle, #1f2937); }
+        .btn.secondary { background: #f3f4f6; color: #111; border: 1px solid var(--business-light-control, #d1d5db); }
         .btn.secondary:hover { background: #e5e7eb; }
     </style>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
     <h1>Importador YouTube</h1>
     <cfoutput>
         <p class="meta">

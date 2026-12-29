@@ -7,15 +7,16 @@
 <cfinclude template="../../../includes/backend/require_admin.cfm"/>
 <cfinclude template="../../../includes/backend/require_real_platform_context.cfm"/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ranking CR 2026 · Relatórios do Road Runners Business</title>
 <meta name="description" content="Vínculos das 54 maratonas da Contra-Relógio com os cadastros do Road Runners e as 9 pendências de revisão.">
-<link rel="stylesheet" href="/assets/css/business-ui.css">
+<link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
 <link rel="stylesheet" href="/administracao/relatorios/relatorios.css">
 <link rel="stylesheet" href="/administracao/relatorios/menu.css?v=3">
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
 <cfinclude template="../menu.cfm"/>

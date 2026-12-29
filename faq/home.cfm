@@ -8,7 +8,7 @@
 
   <style>
     .faq-page .faq-kicker {
-      color: var(--mdb-warning);
+      color: var(--business-light-link, var(--mdb-warning));
       font-size: .78rem;
       font-weight: 700;
       letter-spacing: .04em;
@@ -21,23 +21,23 @@
     }
 
     .faq-page .accordion-item {
-      border: 1px solid rgba(255, 255, 255, .12);
+      border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
       border-radius: 8px;
       overflow: hidden;
-      background: rgba(255, 255, 255, .03);
+      background: var(--business-light-tint, rgba(255, 255, 255, .03));
       margin-bottom: .75rem;
     }
 
     .faq-page .accordion-button {
-      background: rgba(255, 255, 255, .04);
+      background: var(--business-light-tint, rgba(255, 255, 255, .04));
       color: var(--mdb-body-color);
       font-weight: 600;
       box-shadow: none;
     }
 
     .faq-page .accordion-button:not(.collapsed) {
-      color: var(--mdb-warning);
-      background: rgba(255, 255, 255, .06);
+      color: var(--business-light-link, var(--mdb-warning));
+      background: var(--business-light-tint, rgba(255, 255, 255, .06));
     }
 
     .faq-page .accordion-button::after {
@@ -51,7 +51,7 @@
     .faq-page .faq-tag {
       display: inline-flex;
       align-items: center;
-      border: 1px solid rgba(255, 255, 255, .16);
+      border: 1px solid var(--business-light-strong, rgba(255, 255, 255, .16));
       border-radius: 999px;
       padding: .25rem .6rem;
       color: var(--mdb-secondary-color);

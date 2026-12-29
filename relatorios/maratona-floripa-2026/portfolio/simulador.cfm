@@ -13,7 +13,7 @@
 <cfheader name="Pragma" value="no-cache"/>
 <cfcontent type="text/html; charset=utf-8"/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -24,8 +24,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../assets/report.css?v=20260903-9"/>
   <link rel="stylesheet" href="../assets/portfolio.css?v=20260902-2"/>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
   <div class="report-shell">
     <header class="report-topbar no-print">
       <div class="report-topbar-start">

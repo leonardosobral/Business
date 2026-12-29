@@ -17,7 +17,7 @@ for(VARIABLES.sdEntry in VARIABLES.seoDomains.domains){
   }
 }
 </cfscript>
-<link rel="stylesheet" href="/portal/seo/assets/domains.css?v=20261025-1"/>
+<link rel="stylesheet" href="/portal/seo/assets/domains.css?v=20261229-1"/>
 <section class="seo-domains" aria-labelledby="sd-title" data-domains-dashboard>
 <cfoutput>
   <div class="seo-section-head">

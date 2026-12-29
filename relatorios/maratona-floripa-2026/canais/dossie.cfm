@@ -13,8 +13,15 @@
     <cfheader statuscode="404"/>
     <cfcontent type="text/html; charset=utf-8"/>
     <!doctype html>
-    <html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Canal não encontrado</title><link rel="stylesheet" href="../assets/report.css?v=20260903-9"/></head>
-    <body><main class="report-content"><section class="report-section"><h1>Canal não encontrado</h1><p>O dossiê solicitado não existe neste fechamento.</p><p><a href="./">Voltar à lista de canais</a></p></section></main></body></html>
+    <cfinclude template="/includes/estrutura/business_html.cfm"/>
+    <head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Canal não encontrado</title><link rel="stylesheet" href="../assets/report.css?v=20260903-9"/>
+        <cfinclude template="/includes/estrutura/theme_head.cfm"/>
+    </head>
+    <body>
+        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
+        <main class="report-content"><section class="report-section"><h1>Canal não encontrado</h1><p>O dossiê solicitado não existe neste fechamento.</p><p><a href="./">Voltar à lista de canais</a></p></section></main>
+    </body>
+    </html>
     <cfabort/>
 </cfif>
 
@@ -25,7 +32,7 @@
 <cfheader name="Cache-Control" value="private, no-store, max-age=0"/>
 <cfcontent type="text/html; charset=utf-8"/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -35,8 +42,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800&amp;family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
   <link rel="stylesheet" href="../assets/report.css?v=20260903-9"/>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
   <div class="report-shell">
     <header class="report-topbar no-print">
       <div class="report-topbar-start">

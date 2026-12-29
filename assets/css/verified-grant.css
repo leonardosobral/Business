@@ -17,13 +17,13 @@
     font-size: .82rem;
 }
 .rr-verified-grant-history span { display: inline; }
-.rr-verified-link, .rr-verified-grant-history summary { color: var(--business-accent); font-size: .86rem; }
-.rr-verified-link:hover { text-decoration: underline; color: white; }
+.rr-verified-link, .rr-verified-grant-history summary { color: var(--business-light-link, var(--business-accent)); font-size: .86rem; }
+.rr-verified-link:hover { text-decoration: underline; color: var(--business-light-text, white); }
 .rr-verified-grant-action, .rr-verified-grant-summary { min-width: 0; }
 .rr-verified-grant-history, .rr-verified-grant-action[open], .rr-verified-blocked { grid-column: 1 / -1; }
 .rr-verified-grant summary { cursor: pointer; }
 .rr-verified-grant summary:focus-visible, .rr-verified-confirm input:focus-visible {
-    outline: 2px solid var(--business-accent);
+    outline: 2px solid var(--business-light-focus, var(--business-accent));
     outline-offset: 3px;
 }
 .rr-verified-grant-action > summary { list-style: none; }
@@ -49,7 +49,7 @@
     border: 1px solid var(--business-ui-border-strong);
     background: transparent;
 }
-.rr-verified-grant-action[open] > summary:hover { background: var(--business-ui-surface-strong); color: white; }
+.rr-verified-grant-action[open] > summary:hover { background: var(--business-ui-surface-strong); color: var(--business-light-text, white); }
 .rr-verified-grant-action h3 { font-weight: 600; font-size: 1rem; margin-bottom: .5rem; }
 .rr-verified-grant-action p { color: var(--business-muted); font-size: .87rem; }
 .rr-verified-grant-action label { font-size: .9rem; }
@@ -59,13 +59,13 @@
     min-height: 5rem;
     width: 100%;
     resize: vertical;
-    color: white;
+    color: var(--business-light-text, white);
     border: 1px solid var(--business-ui-border-strong);
     background: var(--business-panel);
 }
 .rr-verified-grant .rr-verified-grant-action textarea.form-control:focus { border-color: var(--business-accent); }
 .rr-verified-grant .rr-verified-confirm { display: flex; gap: .6rem; align-items: flex-start; margin: 1rem 0; }
-.rr-verified-confirm input { margin-top: .2rem; accent-color: var(--business-accent); }
+.rr-verified-confirm input { margin-top: .2rem; accent-color: var(--business-light-link, var(--business-accent)); }
 .rr-verified-grant-history { font-size: .86rem; }
 .rr-verified-grant-history ol { margin: .75rem 0 0; padding: 0; list-style: none; }
 .rr-verified-grant-history li { padding: .15rem 0 .15rem .85rem; border-left: 2px solid var(--business-ui-border-strong); }

@@ -11,7 +11,7 @@
 }
 
 .zone-purchase-links > summary:focus-visible {
-    outline: 2px solid var(--business-accent);
+    outline: 2px solid var(--business-light-focus, var(--business-accent));
     outline-offset: 3px;
 }
 

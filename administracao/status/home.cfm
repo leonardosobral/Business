@@ -41,7 +41,7 @@ statusOverallLabel = VARIABLES.uptimeStatus.down GT 0 ? "Atenção necessária" 
 
 <style>
   .status-page .status-card {
-    border: 1px solid rgba(255,255,255,.1);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.1));
     border-radius: 14px;
     background: rgba(255,255,255,.025);
   }
@@ -52,9 +52,9 @@ statusOverallLabel = VARIABLES.uptimeStatus.down GT 0 ? "Atenção necessária" 
 
   .status-page .status-json {
     background: rgba(0,0,0,.28);
-    border: 1px solid rgba(255,255,255,.08);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.08));
     border-radius: 10px;
-    color: rgba(255,255,255,.78);
+    color: var(--business-light-muted, rgba(255,255,255,.78));
     max-height: 360px;
     overflow: auto;
     padding: 1rem;

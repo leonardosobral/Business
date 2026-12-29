@@ -64,13 +64,8 @@ window.addEventListener('keyup', (e) => {
 
 const chartMarketingSourcesOption = {
   options: {
-    legend: {
-      position: "right",
-      labels: {
-        boxWidth: 10,
-      },
-    },
     plugins: {
+      legend: { position: "right", labels: { boxWidth: 10 } },
       tooltip: {
         callbacks: {
           label: function (context) {
@@ -91,18 +86,12 @@ const dataChartMarketingSources = {
       {
         label: "Energy consumption",
         data: [81, 53, 35],
-        backgroundColor: [
-          "rgba(63, 81, 181, 0.5)",
-          "rgba(77, 182, 172, 0.5)",
-          "rgba(66, 133, 244, 0.5)",
-        ],
       },
     ],
   },
 };
 
-new mdb.Chart(
-  document.getElementById("chart-consumption-by-room"),
-  dataChartMarketingSources,
-  chartMarketingSourcesOption
-);
+const marketingChart = document.getElementById("chart-consumption-by-room");
+if (marketingChart) {
+  window.BusinessVisuals.chart(mdb.Chart, marketingChart, {...dataChartMarketingSources, ...chartMarketingSourcesOption});
+}

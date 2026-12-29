@@ -2,8 +2,10 @@
 <cfset campaignOpen=new estudos.includes.FirstAccess().init().isOpen()/>
 <!--- The Google sign-in frame needs the site origin. Never include the path, query or study URLs. --->
 <cfif NOT studyActor AND campaignOpen><cfheader name="Referrer-Policy" value="strict-origin"/></cfif>
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primeiro acesso ABRACEO · Road Runners Business</title><link rel="stylesheet" href="../biblioteca.css?v=anual-20261216"><link rel="stylesheet" href="primeiro-acesso.css?v=20261011-2"></head>
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Primeiro acesso ABRACEO · Road Runners Business</title><link rel="stylesheet" href="../biblioteca.css?v=anual-20261216"><link rel="stylesheet" href="primeiro-acesso.css?v=20261011-2"><cfinclude template="/includes/estrutura/theme_head.cfm"/>
+</head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="top"><a href="/estudos/" class="brand">ROAD RUNNERS <span>BUSINESS</span></a><a href="/estudos/">Minha biblioteca →</a></header>
 <main class="first-access"><section class="intro"><span class="eyebrow">PRIMEIRO ACESSO · ABRACEO</span><h1>O ano da corrida, <br>em primeira mão.</h1><p>Conheça os destaques de <strong>Brasil que Corre Provas 2026</strong> antes da divulgação pública. A prévia traz uma seleção de dados do ano e comparações com 2025.</p></section>
 <cfif campaignOpen><ol class="journey" aria-label="Etapas do primeiro acesso"><li>1 · Entrar</li><li>2 · Conferir empresa</li><li>3 · Confirmar e ler</li></ol></cfif>

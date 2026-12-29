@@ -1,11 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
-
-<!--- TEMA --->
-
-<cfset VARIABLES.theme = "dark"/>
 
 <!--- TEMPLATE --->
 
@@ -19,7 +15,7 @@
 
 <cfinclude template="../includes/estrutura/head.cfm"/>
 
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 
 
     <!--- HEADER --->

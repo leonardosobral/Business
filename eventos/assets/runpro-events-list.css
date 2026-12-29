@@ -3,13 +3,13 @@
     --list-muted: var(--business-muted, #bdbdbd);
     --list-edge: var(--business-ui-border-strong, #444);
     --list-space: clamp(12px, 1.4vw, 20px);
-    color: #fff;
+    color: var(--business-light-text, #fff);
     min-width: 0;
     overflow-wrap: anywhere;
     font-variant-numeric: tabular-nums;
 }
 .rp-events :is(.rp-event-filters, .rp-event-empty, .rp-event-list) a {
-    color: var(--list-accent);
+    color: var(--business-light-link, var(--list-accent));
     text-decoration: none;
     font-weight: 700;
 }
@@ -18,12 +18,12 @@
     text-underline-offset: 3px;
 }
 .rp-events :is(.rp-event-filters, .rp-event-empty, .rp-event-list) :focus-visible {
-    outline: 3px solid var(--list-accent);
+    outline: 3px solid var(--business-light-focus, var(--list-accent));
     outline-offset: 2px;
 }
 .rp-events :is(.rp-event-filters, .rp-event-empty, .rp-event-stats) {
     padding: var(--list-space);
-    background: #191919;
+    background: var(--business-light-panel, #191919);
     border: 1px solid var(--list-edge);
     border-radius: 8px;
     margin: 0 0 12px;
@@ -48,10 +48,10 @@
     height: 44px;
     padding: 0 10px;
     margin-top: 6px;
-    color: white;
-    color-scheme: dark;
+    color: var(--business-light-text, white);
+    color-scheme: inherit;
     background-color: var(--business-field);
-    border: 1px solid #757575;
+    border: 1px solid var(--business-light-control, #757575);
     border-radius: 6px;
     font: inherit;
     font-size: 1rem;
@@ -76,7 +76,7 @@
     background-color: var(--list-accent);
     color: #151515;
 }
-.rp-events .rp-event-filter-actions button:hover { background: #fff; border-color: #fff; }
+.rp-events .rp-event-filter-actions button:hover { background: #fff; border-color: var(--business-light-control, #fff); }
 .rp-events .rp-event-filter-actions a { color: var(--list-muted); }
 .rp-events .rp-event-empty { text-align: center; padding-block: 32px; }
 .rp-events .rp-event-empty p { color: var(--list-muted); margin: 8px 0; }
@@ -105,7 +105,7 @@
     scroll-padding-top: 60px;
     border: 1px solid var(--list-edge);
     border-radius: 8px;
-    background: #191919;
+    background: var(--business-light-panel, #191919);
 }
 .rp-events .rp-event-table {
     table-layout: fixed;
@@ -129,11 +129,11 @@
 .rp-events .rp-event-table th:last-child { width: 150px; }
 .rp-events .rp-event-table td { border-top: 1px solid var(--business-ui-border); vertical-align: middle; }
 .rp-events .rp-event-table tbody tr:is(:focus-within,:hover) { background-color: var(--business-field); }
-.rp-events a.rp-event-name { color: white; font-weight: 800; font-size: .98rem; display: inline-block; }
-.rp-events a.rp-event-name:hover { color: var(--list-accent); }
+.rp-events a.rp-event-name { color: var(--business-light-text, white); font-weight: 800; font-size: .98rem; display: inline-block; }
+.rp-events a.rp-event-name:hover { color: var(--business-light-link, var(--list-accent)); }
 .rp-events .rp-event-meta { display: flex; gap: 0 12px; flex-wrap: wrap; color: var(--list-muted); font-size: .77rem; }
 .rp-events .rp-event-meta span { margin-top: 4px; }
-.rp-events .rp-event-meta i { color: var(--list-accent); }
+.rp-events .rp-event-meta i { color: var(--business-light-link, var(--list-accent)); }
 .rp-events .rp-event-place > span { display: block; color: var(--list-muted); }
 .rp-events .rp-event-place a { display: inline-grid; place-items: center; min-width: 30px; min-height: 30px; }
 .rp-events .rp-event-links { display: flex; gap: 6px; flex-wrap: wrap; }
@@ -144,12 +144,12 @@
     gap: 6px;
     border: 1px solid var(--list-edge);
     border-radius: 6px;
-    color: white;
+    color: var(--business-light-text, white);
     width: 36px;
     min-height: 36px;
     font-size: .84rem;
 }
-.rp-events .rp-event-links a:hover { border-color: var(--list-accent); color: var(--list-accent); text-decoration: none; }
+.rp-events .rp-event-links a:hover { border-color: var(--list-accent); color: var(--business-light-link, var(--list-accent)); text-decoration: none; }
 .rp-events .rp-event-links span, .rp-events .rp-event-label { display: none; }
 .rp-events .rp-event-more { display: flex; margin-top: 8px; }
 
@@ -171,7 +171,7 @@
         grid-template-columns: minmax(0, 1fr) 92px;
         align-content: start;
         gap: 10px 12px;
-        background: #191919;
+        background: var(--business-light-panel, #191919);
         padding: var(--list-space);
         border: 1px solid var(--list-edge);
         border-radius: 8px;

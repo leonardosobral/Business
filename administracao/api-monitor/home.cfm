@@ -85,8 +85,8 @@ for (apiMonitorTimelineItem in VARIABLES.apiMonitorSnapshot.timeline) {
 
 <style>
   .api-monitor-page {
-    --api-monitor-border: rgba(255,255,255,.11);
-    --api-monitor-muted: rgba(255,255,255,.58);
+    --api-monitor-border: var(--business-light-line, rgba(255,255,255,.11));
+    --api-monitor-muted: var(--business-light-muted, rgba(255,255,255,.58));
   }
 
   .api-monitor-page .api-monitor-metrics {
@@ -139,7 +139,7 @@ for (apiMonitorTimelineItem in VARIABLES.apiMonitorSnapshot.timeline) {
   }
 
   .api-monitor-page .api-monitor-timeline-track {
-    background: rgba(255,255,255,.055);
+    background: var(--business-light-tint, rgba(255,255,255,.055));
     display: flex;
     height: 12px;
     overflow: hidden;
@@ -193,19 +193,19 @@ for (apiMonitorTimelineItem in VARIABLES.apiMonitorSnapshot.timeline) {
   }
 
   .api-monitor-page .api-monitor-kind-authenticated {
-    color: #42c78a;
+    color: var(--business-light-success, #42c78a);
   }
 
   .api-monitor-page .api-monitor-kind-public {
-    color: #58a9d6;
+    color: var(--business-light-info, #58a9d6);
   }
 
   .api-monitor-page .api-monitor-kind-rejected {
-    color: #f4b120;
+    color: var(--business-light-link, #f4b120);
   }
 
   .api-monitor-page .api-monitor-kind-probe {
-    color: #dc6464;
+    color: var(--business-light-danger, #dc6464);
   }
 
   .api-monitor-page .api-monitor-table {

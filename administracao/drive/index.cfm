@@ -1,5 +1,4 @@
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/administracao/drive/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../../includes/backend/require_admin.cfm"/>
@@ -10,11 +9,11 @@
 <cfset VARIABLES.drivePickerAppId=structKeyExists(APPLICATION,"googleDrive") AND structKeyExists(APPLICATION.googleDrive,"appId") ? APPLICATION.googleDrive.appId & "" : ""/>
 <cfheader name="Cache-Control" value="no-store"/>
 <!doctype html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<link rel="stylesheet" href="/administracao/drive/assets/drive.css?v=rr-neutral-20261026"/>
-<link rel="stylesheet" href="/assets/css/admin-suite.css?v=rr-neutral-20261026"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<link rel="stylesheet" href="/administracao/drive/assets/drive.css?v=20261229-1"/>
+<link rel="stylesheet" href="/assets/css/admin-suite.css?v=20261229-1"/>
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main class="runpro-main-content business-page drive-page admin-suite-page admin-suite-main" id="googleDrive"
       data-csrf="<cfoutput>#encodeForHtmlAttribute(session.driveCsrf)#</cfoutput>"

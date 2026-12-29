@@ -16,7 +16,7 @@
                 }
 
                 .cls-2 {
-                    fill: #<cfoutput>#VARIABLES.footer_logo#</cfoutput>;
+                    fill: var(--business-text, #<cfoutput>#VARIABLES.footer_logo#</cfoutput>);
                 }
                 </style>
                 </defs>

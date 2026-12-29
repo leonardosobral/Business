@@ -180,7 +180,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   }
 
   .result-import-page .result-import-summary a:focus-visible {
-    outline: 2px solid var(--mdb-warning);
+    outline: 2px solid var(--business-light-focus, var(--mdb-warning));
     outline-offset: 3px;
   }
 
@@ -1258,7 +1258,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   }
 </script>
 <cfif VARIABLES.resultImportCanSaveLink>
-  <link rel="stylesheet" href="/assets/css/result-import-review.css?v=20261217-3"/>
+  <link rel="stylesheet" href="/assets/css/result-import-review.css?v=20261229-1"/>
   <script src="/assets/js/result-import-review.js?v=20261217-3" defer></script>
   <script src="/assets/js/result-import-link.js?v=20261217-1" defer></script>
 </cfif>

@@ -20,7 +20,7 @@
         }
 
         .pending-workspace-return-eyebrow {
-            color: #f4b120;
+            color: var(--business-light-link, #f4b120);
             display: block;
             font-size: .72rem;
             font-weight: 800;
@@ -29,7 +29,7 @@
         }
 
         .pending-workspace-return-title {
-            color: rgba(255, 255, 255, .9);
+            color: var(--business-light-text, rgba(255, 255, 255, .9));
             display: block;
             font-weight: 700;
             margin-top: .1rem;

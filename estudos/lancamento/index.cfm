@@ -6,17 +6,19 @@
   <cfcatch type="any"><cfset launchMaintenance={complete=false,ready=false,blocked=0,final_cut=false}/></cfcatch>
 </cftry>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Central de lançamento · Brasil que Corre Provas 2026</title>
-<link rel="stylesheet" href="/assets/css/business-ui.css">
+<link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
 <link rel="stylesheet" href="lancamento.css?v=anual-20261216">
 <script src="checklist.js?v=anual-20261216" defer></script>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header><div class="wrap top">
 <a href="/estudos/" class="brand">ROAD RUNNERS <small>BUSINESS</small></a>
 <a href="/estudo/central/?aba=lancamentos">← Central de estudos</a><a href="/estudos/?interesse=anual#gestao">Gestão de convites</a>

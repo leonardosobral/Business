@@ -1,7 +1,7 @@
 .rp-editor { max-width: 1250px; }
 .rp-editor .rp-events-hero h1 { font-size: clamp(1.7rem, 2.4vw, 2.4rem); }
 .rp-editor .rp-editor-back, .rp-editor .rp-editor-new, .rp-editor-neighbors a {
-    color: white;
+    color: var(--business-light-text, white);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -28,7 +28,7 @@
 .rp-editor-neighbors [rel=prev] { justify-self: start; }
 .rp-editor-neighbors [rel=next] { justify-self: end; }
 .rp-editor .rp-editor-current > td { background: var(--business-panel); }
-.rp-editor a[aria-current=page], .rp-editor a:hover { color: var(--business-accent); }
+.rp-editor a[aria-current=page], .rp-editor a:hover { color: var(--business-light-link, var(--business-accent)); }
 .rp-editor-tool { border-bottom: 1px solid var(--business-ui-border-strong); }
 .rp-editor-tool > summary {
     cursor: pointer;
@@ -37,13 +37,13 @@
     font-size: .9rem;
     font-weight: 700;
 }
-.rp-editor-tool > summary::marker, .rp-editor .rp-editor-new { color: var(--business-accent); }
+.rp-editor-tool > summary::marker, .rp-editor .rp-editor-new { color: var(--business-light-link, var(--business-accent)); }
 .rp-editor-tool[open] { padding-bottom: 1rem; }
 .rp-editor .events-editor-column { margin-top: 1rem; }
 .rp-editor .events-editor-column .card {
     color: inherit;
     border: 1px solid var(--business-ui-border-strong);
-    background: #191919;
+    background: var(--business-light-panel, #191919);
     border-radius: 8px;
     box-shadow: none;
 }
@@ -64,7 +64,7 @@
     padding: .65rem .8rem;
     min-height: 44px;
     font: 700 .9rem/1.25 RunProBody, sans-serif;
-    color: #ddd;
+    color: var(--business-light-text, #ddd);
     border-radius: 6px;
     border: 1px solid transparent;
     text-align: center;
@@ -72,11 +72,11 @@
 .rp-editor-menu { display: none; }
 .rp-editor-menu, .rp-editor-tabs a[aria-current=page] {
     border-color: var(--business-accent);
-    color: var(--business-accent);
+    color: var(--business-light-link, var(--business-accent));
 }
 .rp-editor-tabs a:hover, .rp-editor-menu { background-color: var(--business-field); }
 .rp-editor-heading {
-    color: white;
+    color: var(--business-light-text, white);
     margin-bottom: 1rem;
     font-size: 1.23rem;
     font-weight: 750;
@@ -87,7 +87,7 @@
 }
 .rp-editor :is(fieldset,.input-group,.row > *, .form-outline) { min-width: 0; }
 .rp-editor #ex1-content :is(.form-label, .form-text) { font-size: .86rem; }
-.rp-editor #ex1-content .form-label { color: #eee; font-weight: 650; }
+.rp-editor #ex1-content .form-label { color: var(--business-light-text, #eee); font-weight: 650; }
 .rp-editor #ex1-content .form-outline { display: flex; flex-direction: column; }
 .rp-editor #ex1-content .form-outline > .form-label {
     position: static;
@@ -101,8 +101,8 @@
 .rp-editor #ex1-content .form-outline .form-notch { display: none; }
 .rp-editor #ex1-content :is(.form-control, .form-select) {
     background-color: var(--business-field);
-    color: #fafafa;
-    border: 1px solid #727272;
+    color: var(--business-light-text, #fafafa);
+    border: 1px solid var(--business-light-control, #727272);
     border-radius: 6px !important;
     min-height: 44px;
     font-size: 1rem;
@@ -130,11 +130,11 @@
 }
 .rp-editor #ex1-content .btn-primary { background: var(--business-accent); color: #111; }
 .rp-editor #ex1-content :is(.btn-outline-primary, .btn-outline-secondary) {
-    border: 1px solid #777;
-    color: white;
+    border: 1px solid var(--business-light-control, #777);
+    color: var(--business-light-text, white);
 }
 .rp-editor #ex1-content .btn:hover { filter: brightness(1.13); }
-.rp-editor #ex1-content a:not(.btn) { color: var(--business-accent); }
+.rp-editor #ex1-content a:not(.btn) { color: var(--business-light-link, var(--business-accent)); }
 .rp-editor #ex1-content pre { white-space: pre-wrap; }
 .rp-editor #ex1-content :is(img,iframe) { max-width: 100%; }
 @media (max-width: 800px) {
@@ -149,7 +149,7 @@
 }
 .rp-editor #ex1-content .form-outline .select-arrow { top: auto; bottom: 14px; }
 .rp-editor #ex1-content :is(.datepicker-toggle-button, .timepicker-toggle-button) { top: calc(100% - 22px); }
-.rp-editor #ex1-content input[type=checkbox] { accent-color: var(--business-accent); }
+.rp-editor #ex1-content input[type=checkbox] { accent-color: var(--business-light-link, var(--business-accent)); }
 .rp-editor #ex1-content .form-outline > input[type=checkbox] { width: 20px; height: 20px; }
 .rp-editor #ex1-content :is([data-mdb-datepicker-init],[data-mdb-timepicker-init]) .form-control { padding-right: 38px; }
 @media (min-width: 768px) and (max-width: 1199px) {

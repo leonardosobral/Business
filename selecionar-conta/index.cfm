@@ -22,14 +22,15 @@
     <cfset VARIABLES.pickerRoles = {OWNER="Titular", ADMIN="Administrador", OPERADOR="Operador", MEDICO="Médico", VISUALIZADOR="Auditor"}/>
     <cfcontent type="text/html; charset=utf-8"/><cfprocessingdirective pageencoding="utf-8"/>
     <!doctype html>
-    <html lang="pt-br">
+    <cfinclude template="/includes/estrutura/business_html.cfm"/>
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Escolher conta · RunPro</title>
-    <link rel="stylesheet" href="/assets/css/business-ui.css">
+    <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
     <link rel="stylesheet" href="/assets/css/runpro-account-picker.css?v=20261207-1">
     <script src="/assets/js/runpro-account-picker.js?v=20261206" defer></script>
+        <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
     <body class="runpro-picker-page">
     <header class="picker-top">
@@ -38,6 +39,7 @@
             <cfif NOT REQUEST.businessAccessInvalid AND NOT structIsEmpty(VARIABLES.pickerContext)>
                 <a href="/">Voltar ao painel</a>
             </cfif>
+            <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             <a href="/logout.cfm">Sair</a>
         </div>
     </header>
@@ -99,10 +101,9 @@
     <cfexit method="exittemplate"/>
 </cfif>
 <!DOCTYPE html>
-<html lang="pt-br">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfprocessingdirective pageencoding="utf-8"/>
 
-<cfset VARIABLES.theme = "dark"/>
 <cfset VARIABLES.template = "/selecionar-conta/"/>
 <cfinclude template="../includes/backend/backend_login.cfm"/>
 
@@ -128,7 +129,7 @@
 </cfif>
 
 <cfinclude template="../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
   <main class="min-vh-100"></main>
   <cfset VARIABLES.businessAccountModalRequired = true/>
   <cfinclude template="../includes/estrutura/account_context_modal.cfm"/>

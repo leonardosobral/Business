@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/assets/css/portal-banner-dashboard.css?v=rr-neutral-20261026"/>
+<link rel="stylesheet" href="/assets/css/portal-banner-dashboard.css?v=20261229-1"/>
 <section class="banner-dashboard">
 <cfoutput>
 <header class="banner-header"><div><div class="banner-eyebrow">Administração · rede de publicidade</div><h1 class="h3">Sites e spots</h1><p>Cadastre onde os banners podem aparecer e copie o código de instalação.</p></div><a href="/portal/banners/" class="btn btn-outline-info">Voltar aos banners</a></header>

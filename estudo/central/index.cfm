@@ -1,5 +1,4 @@
 <cfprocessingdirective pageencoding="utf-8"/>
-<cfset VARIABLES.theme="dark"/>
 <cfinclude template="acesso.cfm"/>
 <cfif CGI.request_method NEQ "GET"><cfheader statuscode="405"/><cfabort/></cfif>
 <cfparam name="URL.aba" default="inicio"/>
@@ -7,13 +6,13 @@
 <cfset VARIABLES.studyActiveTab=URL.aba/>
 <cfif NOT structKeyExists(SESSION,"studyCentralToken")><cfset SESSION.studyCentralToken=lCase(hash(generateSecretKey("AES") & createUUID(),"SHA-256"))/></cfif>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body class="bg-dark-subtle" data-mdb-theme="dark">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main style="margin-top:-55px"><div class="runpro-main-content">
 <link rel="stylesheet" href="/assets/css/runpro-stripes.css">
-<link rel="stylesheet" href="/estudo/central/central.css?v=20261227-2">
+<link rel="stylesheet" href="/estudo/central/central.css?v=20261229-1">
 <div id="study-hub" class="business-page" data-token="<cfoutput>#encodeForHTMLAttribute(SESSION.studyCentralToken)#</cfoutput>">
   <header class="sh-head runpro-stripes">
     <div><span class="sh-eyebrow">Administração · Road Runners</span><h1>Central de estudos</h1></div>

@@ -7,7 +7,7 @@
 <cfinclude template="../includes/banner_management_backend.cfm"/>
 <cfinclude template="../includes/banner_dashboard_backend.cfm"/>
 <cfset VARIABLES.bannerShowForm = qBannerManagementEdit.recordcount OR (isDefined('URL.banner_novo') AND URL.banner_novo) OR (isDefined('FORM.acao') AND FORM.acao EQ 'salvar_banner')/>
-<link rel="stylesheet" href="/assets/css/portal-banner-dashboard.css?v=rr-neutral-20261026"/>
+<link rel="stylesheet" href="/assets/css/portal-banner-dashboard.css?v=20261229-1"/>
 <section class="banner-dashboard">
     <header class="banner-header">
         <div><div class="banner-eyebrow">Marketing</div><h1 class="h3 mb-1">Banners</h1><p class="text-muted mb-0">Acompanhe a exibição dos banners e gerencie onde cada um aparece.</p></div>
@@ -89,7 +89,7 @@
         <details class="banner-technical mb-4"><summary>Sobre a entrega dos banners</summary><p class="mt-2">Banners HOUSE são espaços institucionais, sem cobrança. A exibição respeita status, período, páginas e estados configurados. O gráfico conta impressões visíveis e cliques aceitos pelo servidor, inclusive acessos internos e cliques históricos de automação. O funil detalha a classificação de cada campanha.</p><cfif qBannerManagementLegacyRollback.recordcount><cfoutput><p>O histórico legado preserva #val(qBannerManagementLegacyRollback.legacy_banners)# banners, #val(qBannerManagementLegacyRollback.legacy_views)# impressões e #val(qBannerManagementLegacyRollback.legacy_clicks)# cliques. Esses registros não compõem os indicadores atuais.</p></cfoutput></cfif></details>
     </cfif>
 </section>
-<script src="/assets/js/ads-performance-dashboard.js?2026090203"></script>
+<script src="/assets/js/ads-performance-dashboard.js?v=20261229-1"></script>
 <script src="/assets/js/portal-banner-dashboard.js?v=2026091601"></script>
 <script type="module">
     const canvas = document.getElementById('banner-performance-chart');
@@ -98,8 +98,7 @@
             const {Chart} = await import('/assets/js/chart.es.min.js');
             const rows = JSON.parse(document.getElementById('banner-performance-data').textContent);
             const config = window.BannerPerformanceDashboard.buildChartConfig(rows);
-            const [data, options] = window.AdsPerformanceDashboard.toMdbChartArguments(config);
-            new Chart(canvas, data, options);
+            window.AdsPerformanceDashboard.drawChart(Chart, canvas, config);
             canvas.dataset.ready = 'true';
         } catch (error) {
             canvas.hidden = true;

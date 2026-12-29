@@ -1,7 +1,7 @@
 <style>
   .event-request-panel {
     border: 1px solid var(--mdb-border-color);
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
     border-radius: .5rem;
   }
 
@@ -21,9 +21,9 @@
   }
 
   .event-request-history {
-    border: 1px solid rgba(255,255,255,.12);
+    border: 1px solid var(--business-light-line, rgba(255,255,255,.12));
     border-radius: .5rem;
-    background: rgba(255,255,255,.03);
+    background: var(--business-light-tint, rgba(255,255,255,.03));
   }
 
   .event-request-history summary {
@@ -34,7 +34,7 @@
   }
 
   .event-request-history[open] summary {
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .event-request-panel-summary {
@@ -66,7 +66,7 @@
   }
 
   .event-request-panel[open] .event-request-panel-summary {
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08));
   }
 
   .event-request-panel[open] .event-request-panel-summary .fa-chevron-down {

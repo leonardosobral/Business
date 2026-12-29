@@ -182,13 +182,13 @@ function variacaoCarga(required numeric anterior,required numeric atual) {
 }
 </cfscript>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Conferência da carga anual · Brasil que Corre Provas 2026</title>
-<link rel="stylesheet" href="/assets/css/business-ui.css">
+<link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
 <link rel="stylesheet" href="/estudos/lancamento/lancamento.css?v=anual-20261216">
 <style>
 section{margin-top:26px}
@@ -216,8 +216,10 @@ tbody tr:hover>*{background:#fffaed}
 @media(min-width:801px){.summary{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:800px){.summary{grid-template-columns:1fr;gap:10px}.summary .card{padding:16px}th,td{padding:8px 12px}.receipt{padding:16px}}
 </style>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header><div class="wrap top">
 <a href="/estudos/" class="brand">ROAD RUNNERS <small>BUSINESS</small></a>
 <a href="/estudos/lancamento/">← Central de lançamento</a>

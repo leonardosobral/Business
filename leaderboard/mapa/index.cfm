@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
   <title>Custom Route Tracker</title>
   <meta charset="utf-8" />
@@ -18,10 +18,12 @@
     }
     .stat { font-weight: bold; }
   </style>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
 
 <div id="controls">
+  <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
 
       <button id="startBtn">▶ Start</button>
       <button id="pauseBtn">⏸ Pause</button>

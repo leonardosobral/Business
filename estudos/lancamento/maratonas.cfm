@@ -1,6 +1,6 @@
 <cfinclude template="_admin.cfm"/>
 <!doctype html>
-<html lang="pt-BR">
+<cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -191,8 +191,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
 
 </style>
 <script src="/estudos/leitor/assets/chart.umd.min.js" defer></script>
+    <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
+<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header><b>ROAD RUNNERS · INTELIGÊNCIA SOBRE CORRIDA</b><a href="./#maratonas">Central de lançamento</a></header>
 <div class="hero">
 <p class="eyebrow">ESTUDO WEB · MARATONAS DO BRASIL · FONTES RENOVADAS09/11/2026</p>

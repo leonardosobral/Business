@@ -1,10 +1,10 @@
 .si-panel {
-  accent-color: var(--business-accent);
+  accent-color: var(--business-light-link, var(--business-accent));
   font-variant-numeric: tabular-nums;
 }
 
 .si-panel [hidden], #strava-inativos [hidden] { display: none !important; }
-.si-panel :focus-visible { outline: 2px solid var(--business-accent); outline-offset: 2px; }
+.si-panel :focus-visible { outline: 2px solid var(--business-light-focus, var(--business-accent)); outline-offset: 2px; }
 .si-panel .btn, #strava-inativos .btn { white-space: normal; }
 #si-fields {
   display: grid;
@@ -59,7 +59,7 @@
 }
 
 #strava-inativos input[type="checkbox"] { width: 1.1rem; height: 1.1rem; flex: none; }
-#si-selected, #si-clear, #strava-inativos .si-athlete { color: var(--business-accent); }
+#si-selected, #si-clear, #strava-inativos .si-athlete { color: var(--business-light-link, var(--business-accent)); }
 #strava-inativos .si-athlete:hover { text-decoration: underline; }
 #strava-inativos .si-scroll {
   max-height: 60vh;
@@ -77,11 +77,11 @@
 #strava-inativos td:first-child { width: 1%; white-space: nowrap; }
 #strava-inativos tr:has(.si-pick:checked) { background: rgba(244,177,32,.08); }
 #strava-inativos .si-result { width: 14%; color: var(--business-muted); }
-#strava-inativos tr[data-eligible="1"]:not([data-status]) .si-result { color: var(--business-accent); }
+#strava-inativos tr[data-eligible="1"]:not([data-status]) .si-result { color: var(--business-light-link, var(--business-accent)); }
 #strava-inativos tr[data-eligible="0"] .si-check { cursor: not-allowed; }
-#strava-inativos tr[data-status="ok"] .si-result { color: #51cf86; }
-#strava-inativos tr[data-status="skipped"] .si-result { color: var(--business-accent); }
-#strava-inativos tr:is([data-status="error"], [data-status="uncertain"]) .si-result { color: #ff8787; }
+#strava-inativos tr[data-status="ok"] .si-result { color: var(--business-light-success, #51cf86); }
+#strava-inativos tr[data-status="skipped"] .si-result { color: var(--business-light-link, var(--business-accent)); }
+#strava-inativos tr:is([data-status="error"], [data-status="uncertain"]) .si-result { color: var(--business-light-danger, #ff8787); }
 
 #si-dialog {
   width: min(42rem, 94vw);

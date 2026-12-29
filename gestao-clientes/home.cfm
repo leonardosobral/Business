@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="/assets/css/account-delegation.css"/>
+<link rel="stylesheet" href="/assets/css/account-delegation.css?v=20261229-1"/>
 <header class="business-workspace-header py-4">
   <h1 class="h2 mb-1">Carteira de clientes</h1>
   <p class="text-muted mb-3">Acompanhe clientes, equipe, convites e histórico da gestora.</p>

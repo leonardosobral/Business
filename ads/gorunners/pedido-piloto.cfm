@@ -1,7 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfsetting showdebugoutput="false" requesttimeout="90"/>
 <cfheader name="Cache-Control" value="private, no-store"/>
-<cfset VARIABLES.theme="dark"/>
 <cfset VARIABLES.template="/ads/gorunners/"/>
 <cfinclude template="../../includes/backend/backend_login.cfm"/>
 <cfinclude template="../includes/access.cfm"/>
@@ -51,9 +50,9 @@ try {
     fault="Não foi possível confirmar esta etapa. Atualize o pedido para consultar a situação antes de continuar.";
 }
 </cfscript>
-<!doctype html><html lang="pt-BR">
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/>
 <cfinclude template="../../includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<body class="business-body">
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main><div class="runpro-main-content pb-5">
     <header class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">

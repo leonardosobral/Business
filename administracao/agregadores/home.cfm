@@ -1,6 +1,6 @@
 <style>
   .aggregator-manager-list { max-height: 72vh; overflow-y: auto; }
-  .aggregator-manager-event { border-bottom: 1px solid rgba(255,255,255,.08); }
+  .aggregator-manager-event { border-bottom: 1px solid var(--business-light-line, rgba(255,255,255,.08)); }
 </style>
 
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">

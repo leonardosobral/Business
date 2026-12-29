@@ -11,12 +11,51 @@
     --business-field: #1f1f1f;
     --business-muted: #bdbdbd;
     --business-accent: var(--rh-yellow, #f4b120);
+    --business-text: #fafafa;
+    --business-nav: #101010;
+    --business-link: var(--business-accent);
+    --business-focus: var(--business-accent);
+    --business-selected: #40331b;
+    --business-control-border: #898989;
+    --business-on-accent: #151515;
+    --business-success: #97e4b5;
+    --business-success-bg: #183b28;
+    --business-danger: #ffb3b3;
+    --business-danger-bg: #491f26;
+    --business-info: #97d8ff;
+    --business-overlay: rgb(0 0 0 / 66%);
     --business-ui-border: rgba(255,255,255,.1);
     --business-ui-border-strong: rgba(255,255,255,.18);
     --business-ui-surface: rgba(255,255,255,.025);
     --business-ui-surface-strong: rgba(255,255,255,.06);
     --business-ui-muted: rgba(255,255,255,.68);
     --business-ui-muted-strong: rgba(255,255,255,.82);
+}
+
+html[data-mdb-theme="light"] {
+    --business-background: #f5f5f5;
+    --business-panel: #fff;
+    --business-field: #fff;
+    --business-nav: #fff;
+    --business-text: #151515;
+    --business-muted: #525252;
+    --business-accent: var(--rh-yellow, #f4b120);
+    --business-link: #805000;
+    --business-focus: #805000;
+    --business-selected: #fff1cd;
+    --business-control-border: #828282;
+    --business-ui-border: #dadada;
+    --business-ui-border-strong: #bdbdbd;
+    --business-ui-surface: #f7f7f7;
+    --business-ui-surface-strong: #efefef;
+    --business-ui-muted: #525252;
+    --business-ui-muted-strong: #383838;
+    --business-success: #11643b;
+    --business-success-bg: #e1f5e9;
+    --business-danger: #a11c2a;
+    --business-danger-bg: #ffe8e8;
+    --business-info: #075879;
+    --business-overlay: rgb(0 0 0 / 42%);
 }
 
 .business-page .business-page-card {
@@ -30,7 +69,7 @@
 
 .business-page .business-page-header {
     align-items: flex-start;
-    border-bottom: 1px solid rgba(255,255,255,.08);
+    border-bottom: 1px solid var(--business-ui-border);
     padding-bottom: .85rem;
 }
 
@@ -114,7 +153,7 @@
 }
 
 .business-page .business-tabs {
-    border-bottom: 1px solid rgba(255,255,255,.12);
+    border-bottom: 1px solid var(--business-ui-border);
     gap: .25rem;
 }
 
@@ -140,12 +179,12 @@
     margin-left: .4rem;
     padding: .05rem .35rem;
     border-radius: 999px;
-    background: rgba(255,255,255,.1);
+    background: var(--business-ui-surface-strong);
     font-size: .75rem;
 }
 
 .business-page .business-filterbar {
-    border: 1px solid rgba(255,255,255,.08);
+    border: 1px solid var(--business-ui-border);
     border-radius: .5rem;
     padding: .65rem;
     background: var(--business-ui-surface);
@@ -345,7 +384,7 @@
     position: sticky;
     top: 0;
     z-index: 2;
-    background: #2f2f2f;
+    background: var(--business-panel);
 }
 
 .events-list-more,

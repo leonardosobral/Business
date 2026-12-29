@@ -12,8 +12,8 @@
 }
 .rp-events {
     --rp-events-pad: clamp(14px, 2vw, 24px);
-    color: white;
-    color-scheme: dark;
+    color: var(--business-light-text, white);
+    color-scheme: inherit;
     font-family: RunProBody, Arial, sans-serif;
     overflow-wrap: anywhere;
     margin: 0 auto 2rem;
@@ -24,7 +24,7 @@
     scroll-margin-top: calc(var(--business-navbar-height, 64px) + 16px);
 }
 .rp-events :focus-visible {
-    outline: 3px solid var(--business-accent) !important;
+    outline: 3px solid var(--business-light-focus, var(--business-accent)) !important;
     outline-offset: 3px;
 }
 .rp-events-hero {
@@ -35,11 +35,11 @@
     padding: var(--rp-events-pad);
     border: 1px solid var(--business-ui-border-strong);
     border-radius: 8px;
-    background: linear-gradient(110deg, #101010 50%, #211d14);
+    background: linear-gradient(110deg, var(--business-light-panel, #101010) 50%, var(--business-light-panel, #211d14));
 }
 .rp-events-hero > div { min-width: 0; }
 .rp-events-context {
-    color: var(--business-accent);
+    color: var(--business-light-link, var(--business-accent));
     font-size: .76rem;
     font-weight: 800;
     letter-spacing: .08em;
@@ -82,9 +82,9 @@
     color: var(--business-muted);
     border-bottom: 3px solid transparent;
 }
-.rp-events-tabs a:hover { background: var(--business-ui-surface-strong); color: white; }
+.rp-events-tabs a:hover { background: var(--business-ui-surface-strong); color: var(--business-light-text, white); }
 .rp-events-tabs a[aria-selected="true"] {
-    color: var(--business-accent);
+    color: var(--business-light-link, var(--business-accent));
     border-bottom-color: currentColor;
 }
 .rp-events-count {

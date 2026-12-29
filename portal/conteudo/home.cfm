@@ -4,9 +4,9 @@
   .event-content-page .content-filter,
   .event-content-page .content-metric,
   .event-content-page .content-panel {
-    border: 1px solid rgba(255, 255, 255, .12);
+    border: 1px solid var(--business-light-line, rgba(255, 255, 255, .12));
     border-radius: 8px;
-    background: rgba(255, 255, 255, .03);
+    background: var(--business-light-tint, rgba(255, 255, 255, .03));
   }
 
   .event-content-page .content-filter,

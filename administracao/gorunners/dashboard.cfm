@@ -143,4 +143,4 @@ dashboardActivityChart = {"type":"bar", "labels":arrayMap(adminDashboard.activit
         <cfelse><p class="small text-muted mb-0">Nenhuma competição global aberta.</p></cfif>
     </section>
 </cfoutput>
-<script type="module" src="/assets/js/gorunners-charts.js?v=1"></script>
+<script type="module" src="/assets/js/gorunners-charts.js?v=20261229-1"></script>
