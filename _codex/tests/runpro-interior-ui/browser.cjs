@@ -98,7 +98,7 @@ async function fragment(page, file, selector, entry){
         if(!content.matches?.('main')){
             const source=base.querySelector('main');
             const main=source?.cloneNode(false)||doc.createElement('main');
-            if(source?.firstElementChild?.matches('.runpro-main-content')){
+            if(source?.firstElementChild?.matches('.runpro-main-content, .container-fluid')){
                 const wrapper=source.firstElementChild.cloneNode(false);
                 main.appendChild(wrapper);
                 wrapper.appendChild(content);
@@ -183,7 +183,8 @@ async function families(context,widths,js){
                 await page.setViewportSize({width,height:900});
                 const now=await snapshot(page);
                 if(phase==='current'){
-                    const layout=await page.evaluate(readLayout);
+                    const wrapper = file === 'administracao/gorunners/_animacoes-view' ? '.container-fluid' : undefined;
+                    const layout=await page.evaluate(readLayout, wrapper);
                     try {assertLayout(layout,file+' '+width); }
                     catch(e){ problems.push(e.message); }
                 }

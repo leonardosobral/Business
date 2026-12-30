@@ -51,6 +51,23 @@
         border-color: var(--business-nav);
         box-shadow: 0 0 0 1px var(--business-ui-border-strong);
     }
+    html[data-mdb-theme="light"] #main-navbar .business-meet-topbar-status {
+        background: var(--business-control-border);
+    }
+    html[data-mdb-theme="light"] #main-navbar .is-active .business-meet-topbar-status,
+    html[data-mdb-theme="light"] .business-meet-topbar-avatar-tone-2 {
+        background: var(--business-success);
+    }
+    html[data-mdb-theme="light"] #main-navbar .is-warning .business-meet-topbar-status {
+        background: var(--business-link);
+    }
+    html[data-mdb-theme="light"] #main-navbar .is-error .business-meet-topbar-status {
+        background: var(--business-danger);
+    }
+    html[data-mdb-theme="light"] #main-navbar .business-meet-topbar-link:disabled {
+        color: var(--business-muted);
+        opacity: 1;
+    }
     html[data-mdb-theme="light"] .business-meet-arrival-toast {
         background: var(--business-panel);
         color: var(--business-text);
@@ -117,6 +134,9 @@
     html[data-mdb-theme="light"] main.rp-interior :is(.btn-outline-primary,.btn-outline-warning) {
         color: var(--business-link);
     }
+    html[data-mdb-theme="light"] main.rp-interior :is(.nav-tabs,.nav-pills) .nav-link:not(.active,[aria-current=page]):is(:hover,:focus-visible) {
+        color: var(--business-link);
+    }
     html[data-mdb-theme="light"] main.rp-interior :is(.nav-tabs .nav-link.active, .ads-workspace-nav a.active),
     html[data-mdb-theme="light"] main.rp-interior :is(.btn-outline-primary,.btn-outline-warning):hover {
         color: var(--business-link);
@@ -172,8 +192,12 @@
         border-color: var(--business-link);
         background: var(--business-selected);
     }
-    html[data-mdb-theme="light"] .picker-top a:hover,
-    html[data-mdb-theme="light"] .runpro-picker .modal-footer button:hover { color: var(--business-link); }
+    html[data-mdb-theme="light"] .picker-top a:hover { color: var(--business-link); }
+    html[data-mdb-theme="light"] .runpro-picker .modal-footer button:is(:hover,:focus-visible,:active) {
+        color: var(--business-link);
+        background: var(--business-selected);
+        border-color: currentColor;
+    }
 
     /* The two dashboard stylesheets already support light mode in part.
        Use the same tokens for their headers, tabs and fixed-color details. */
@@ -231,6 +255,7 @@
     }
     html[data-mdb-theme="light"] .business-global-dashboard #businessMeetJoin:disabled {
         color: var(--business-muted) !important;
+        opacity: 1;
     }
     html[data-mdb-theme="light"] .business-global-dashboard :is(a,button,summary,[tabindex]):focus-visible {
         outline-color: var(--business-focus);
@@ -330,7 +355,11 @@
     html[data-mdb-theme="light"] .accounts-page [data-user-status="ATIVO"] { color: var(--business-success); }
     html[data-mdb-theme="light"] .accounts-page [data-user-status="CONVIDADO"] { color: var(--team-accent); }
     html[data-mdb-theme="light"] .accounts-page :is([data-user-status="BLOQUEADO"], .accounts-review .accounts-test-reset > summary,
-        .btn-outline-danger:not(:hover,:active,:focus)) { color: var(--business-danger); }
+        .btn-outline-danger) { color: var(--business-danger); }
+    html[data-mdb-theme="light"] .accounts-page .btn-outline-danger { border-color: var(--business-danger); }
+    html[data-mdb-theme="light"] .accounts-page .btn-outline-danger:is(:hover,:focus,:active) {
+        background: var(--business-danger-bg);
+    }
 
     /* Public home, login, registration, status and delegated landing page.
        The illustration keeps its own map background and yellow route. */

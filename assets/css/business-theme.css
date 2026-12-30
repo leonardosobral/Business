@@ -1,6 +1,6 @@
 @import url("business-ui.css?v=20261229-1");
-@import url("business-shell-light.css?v=20261229-2");
-@import url("business-documents.css?v=20261229-2");
+@import url("business-shell-light.css?v=20261230-2");
+@import url("business-documents.css?v=20261230-2");
 
 /* Keep the original image element, accessible name and sizing in every header. */
 html[data-mdb-theme="light"] img[src="/lib/images/runpro.svg"] {
@@ -125,10 +125,36 @@ html .business-theme-dialog button[data-business-mode] span { display:none; }
 
 /* Leave vendor files and third-party frames untouched. */
 @media screen {
+    html[data-mdb-theme=light] {
+        /* Some dashboards use the card token outside an MDB card. */
+        --mdb-card-bg:var(--business-panel);
+        --mdb-info-text-emphasis:var(--business-info);
+        --mdb-success-text-emphasis:var(--business-success);
+        --mdb-danger-text-emphasis:var(--business-danger);
+        --mdb-warning-text-emphasis:var(--business-link);
+        --mdb-code-color:var(--business-light-purple);
+        --mdb-form-control-label-color:var(--business-muted);
+        --mdb-form-control-border-color:var(--business-control-border);
+        --mdb-input-focus-label-color:var(--business-focus);
+    }
+    /* Match the legacy bare anchor selectors without overriding component links. */
+    :where(html[data-mdb-theme=light]) a { color:var(--business-link); }
+    :where(html[data-mdb-theme=light]) a:hover { color:var(--mdb-link-hover-color); }
+    html[data-mdb-theme=light] :is(p,li:not(.nav-item),.alert,.form-text) > a:not([class], [role=button]) {
+        text-decoration:underline;
+        text-underline-offset:.15em;
+    }
+    html[data-mdb-theme=light] :is(.link-light,.link-secondary,.btn-link.text-light,.btn-link.text-warning) {
+        color:var(--business-link)!important;
+    }
+    html[data-mdb-theme=light] :is(.text-secondary,.text-gray-light):not(.badge,.btn,[data-theme-preserve] *) {
+        color:var(--business-muted)!important;
+    }
     html[data-mdb-theme=light] :is(.card,.modal-content,.popover,.dropdown-menu,.offcanvas,.toast) {
         --mdb-card-bg:var(--business-panel);
         --mdb-modal-bg:var(--business-panel);
         --mdb-dropdown-bg:var(--business-panel);
+        --mdb-dropdown-header-color:var(--business-muted);
         --mdb-dropdown-link-color:var(--business-text);
         --mdb-dropdown-link-hover-bg:var(--business-ui-surface-strong);
         --mdb-dropdown-link-active-color:var(--business-link);
@@ -170,10 +196,27 @@ html .business-theme-dialog button[data-business-mode] span { display:none; }
         --mdb-table-active-color:var(--business-text);
     }
     html[data-mdb-theme=light] .table-dark { color:var(--business-text);background-color:var(--business-ui-surface-strong); }
-    html[data-mdb-theme=light] :is(.nav-tabs,.pagination) {
+    html[data-mdb-theme=light] .nav-tabs .nav-link {
+        --mdb-nav-tabs-link-color:var(--business-muted);
         --mdb-nav-tabs-link-active-color:var(--business-link);
         --mdb-nav-tabs-link-active-border-color:var(--business-link);
+    }
+    html[data-mdb-theme=light] .nav-pills .nav-link {
+        --mdb-nav-pills-link-color:var(--business-muted);
+    }
+    html[data-mdb-theme=light] .pagination {
         --mdb-pagination-active-color:var(--business-on-accent);
+        --mdb-pagination-active-bg:var(--business-accent);
+        --mdb-pagination-disabled-color:var(--business-muted);
+    }
+    html[data-mdb-theme=light] .form-check-input:disabled ~ .form-check-label {
+        opacity:1;
+        color:var(--business-muted);
+    }
+    html[data-mdb-theme=light] .form-outline {
+        --mdb-form-control-label-color:var(--business-muted);
+        --mdb-form-control-border-color:var(--business-control-border);
+        --mdb-input-focus-label-color:var(--business-focus);
     }
     html[data-mdb-theme=light] :is(.text-light,.text-white,.text-white-50):not(.badge,.btn,[class*="bg-"],[data-theme-preserve],[data-theme-preserve] *, .hero *, .badge *, .btn *) {
         color:var(--business-text)!important;
@@ -195,19 +238,58 @@ html .business-theme-dialog button[data-business-mode] span { display:none; }
     html[data-mdb-theme=light] :is(.btn-outline-light,.btn-outline-secondary) {
         --mdb-btn-color:var(--business-text);--mdb-btn-border-color:var(--business-control-border);
     }
-    html[data-mdb-theme=light] .btn-link {--mdb-btn-color:var(--business-link);--mdb-btn-hover-color:#613c00;}
-    html[data-mdb-theme=light] .btn-outline-danger { --mdb-btn-color:var(--business-danger);--mdb-btn-border-color:var(--business-danger); }
+    html[data-mdb-theme=light] .btn-link {
+        --mdb-btn-color:var(--business-link);
+        --mdb-btn-hover-color:var(--mdb-link-hover-color);
+        --mdb-btn-focus-color:var(--mdb-link-hover-color);
+        --mdb-btn-active-color:var(--mdb-link-hover-color);
+    }
+    html[data-mdb-theme=light] :is(.btn-danger,.btn-outline-danger,.badge.bg-danger,.text-bg-danger) { --business-status:var(--business-danger); }
+    html[data-mdb-theme=light] :is(.btn-success,.btn-outline-success,.badge.bg-success,.text-bg-success) { --business-status:var(--business-success); }
+    html[data-mdb-theme=light] :is(.btn-info,.btn-outline-info,.badge.bg-info,.text-bg-info) { --business-status:var(--business-info); }
+    html[data-mdb-theme=light] :is(.badge.bg-secondary,.text-bg-secondary) { --business-status:var(--business-muted); }
+    html[data-mdb-theme=light] :is(.btn-outline-info,.btn-outline-success,.btn-outline-danger) {
+        --mdb-btn-color:var(--business-status);
+        --mdb-btn-border-color:var(--business-status);
+        --mdb-btn-hover-color:var(--business-status);
+        --mdb-btn-active-color:var(--business-status);
+    }
+    html[data-mdb-theme=light] :is(.btn-outline-info,.btn-outline-success,.btn-outline-danger,
+            .btn-outline-light,.btn-outline-secondary,.btn-outline-warning,.btn-outline-primary) {
+        --mdb-btn-outline-border-color:var(--mdb-btn-border-color);
+        --mdb-btn-outline-focus-border-color:var(--mdb-btn-border-color);
+        --mdb-btn-outline-hover-border-color:var(--mdb-btn-border-color);
+        --mdb-btn-focus-color:var(--mdb-btn-color);
+    }
     html[data-mdb-theme=light] :is(.btn-primary,.btn-warning,.bg-warning,.bg-primary) {
         --mdb-btn-bg:var(--business-accent);--mdb-btn-hover-bg:#e5a319;
+        --mdb-btn-focus-bg:var(--business-accent);--mdb-btn-active-bg:var(--business-accent);
         --mdb-btn-color:var(--business-on-accent);--mdb-btn-hover-color:var(--business-on-accent);
         --mdb-btn-active-color:var(--business-on-accent);--mdb-btn-focus-color:var(--business-on-accent);
         --mdb-btn-border-color:var(--business-link);--mdb-btn-hover-border-color:var(--business-link);
     }
-    html[data-mdb-theme=light] :is(.btn-primary,.btn-warning,.badge.bg-warning,.badge.bg-primary) { color:var(--business-on-accent)!important; }
+    html[data-mdb-theme=light] .badge.bg-light { color:var(--business-text)!important; }
+    html[data-mdb-theme=light] :is(.btn-primary,.btn-warning,.badge.bg-warning,.badge.bg-primary,.text-bg-warning,.text-bg-primary) { color:var(--business-on-accent)!important; }
     html[data-mdb-theme=light] :is(.btn-primary,.btn-warning) {box-shadow:inset 0 0 0 1px var(--business-link);}
-    html[data-mdb-theme=light] :is(.btn-danger,.badge.bg-danger,.btn-success,.badge.bg-success) {color:white!important}
-    html[data-mdb-theme=light] :is(.btn-danger,.badge.bg-danger) {--mdb-btn-bg:var(--business-danger); --mdb-danger-rgb:161,28,42;}
-    html[data-mdb-theme=light] :is(.btn-success,.badge.bg-success) {--mdb-btn-bg:var(--business-success); --mdb-success-rgb:17,100,59;}
+    html[data-mdb-theme=light] :is(.btn-info,.btn-success,.btn-danger) {
+        --mdb-btn-bg:var(--business-status);
+        --mdb-btn-color:var(--business-panel);
+        --mdb-btn-hover-bg:color-mix(in srgb,var(--business-status),black 15%);
+        --mdb-btn-focus-bg:var(--mdb-btn-hover-bg);
+        --mdb-btn-active-bg:var(--mdb-btn-hover-bg);
+    }
+    html[data-mdb-theme=light] :is(.badge.bg-info,.badge.bg-secondary,.badge.bg-danger,.badge.bg-success,
+            .text-bg-info,.text-bg-secondary,.text-bg-danger,.text-bg-success) {
+        background-color:var(--business-status)!important;
+        color:var(--business-panel)!important;
+    }
+    html[data-mdb-theme=light] .btn:is(:disabled,.disabled) {
+        opacity:1;
+        color:var(--business-muted)!important;
+        background-color:var(--business-ui-surface-strong)!important;
+        border-color:var(--business-ui-border-strong);
+        box-shadow:none;
+    }
     html[data-mdb-theme=light] .business-body :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible {
         outline:3px solid var(--business-focus)!important; outline-offset:2px;
     }
@@ -221,4 +303,120 @@ html .business-theme-dialog button[data-business-mode] span { display:none; }
     }
     html[data-mdb-theme] .tox :is(.tox-tbtn,.tox-mbtn,.tox-collection__item) svg {fill:currentColor}
     html[data-mdb-theme] .tox :is(.tox-label,.tox-dialog__title,.tox-statusbar a,.tox-statusbar__wordcount) {color:var(--business-muted)}
+}
+
+/* Individual workspaces also render outside the enhanced interior layout. */
+@media screen {
+    html[data-mdb-theme=light] #zone-picker {
+        --zone-accent:var(--business-link);
+        --zone-border:var(--business-control-border);
+    }
+    html[data-mdb-theme=light] #zone-picker .zone-buy:enabled { background-color:var(--business-accent); }
+    html[data-mdb-theme=light] :is(.zone-buy,.zone-tool,.zone-link,.crm-link):disabled {
+        opacity:1;
+        color:var(--business-muted);
+        background-color:var(--business-ui-surface-strong);
+    }
+    html[data-mdb-theme=light] .team-management .teams-form :is(input,textarea,select):not(:focus),
+    html[data-mdb-theme=light] #recap-filters :is(select,input[type=date]),
+    html[data-mdb-theme=light] #rt-filters :is(input,select),
+    html[data-mdb-theme=light] .saude-event-select select:not(:focus),
+    html[data-mdb-theme=light] #map-search.search:not(:focus) {
+        border-color:var(--business-control-border);
+    }
+    html[data-mdb-theme=light] .saude-kpis { --saude-warning:var(--business-link); }
+    html[data-mdb-theme=light] .research-public-loading { color:var(--business-muted); }
+    html[data-mdb-theme=light] .agenda-step.is-disabled {
+        opacity:1;
+        color:var(--business-muted);
+        border-style:dashed;
+    }
+    html[data-mdb-theme=light] .verified-page fieldset:disabled { opacity:1; }
+    html[data-mdb-theme=light] .verified-page fieldset:disabled :is(input,select) {
+        color:var(--business-muted);
+        background-color:var(--business-ui-surface-strong);
+    }
+    html[data-mdb-theme=light] .status-page .status-json { background:var(--business-field); }
+    html[data-mdb-theme=light] .hd-message .hd-avatar {
+        color:var(--business-text);
+        background:var(--business-ui-surface-strong);
+    }
+    html[data-mdb-theme=light] .hd-message.is-team .hd-avatar {
+        color:var(--business-link);
+        background:var(--business-selected);
+    }
+    html[data-mdb-theme=light] .seo-queue .seo-status-pass { --seo-status-color:var(--business-success); }
+    html[data-mdb-theme=light] .seo-queue .seo-status-warning { --seo-status-color:var(--business-link); }
+    html[data-mdb-theme=light] .seo-queue .seo-status-error { --seo-status-color:var(--business-danger); }
+    html[data-mdb-theme=light] .seo-queue .seo-status-unknown { --seo-status-color:var(--business-muted); }
+    html[data-mdb-theme=light] .seo-domains { --sd-gold:var(--business-link); }
+    html[data-mdb-theme=light] :is(.notification-send-template-badge,.list-group-item) .small.opacity-75 {
+        color:var(--business-muted);
+        opacity:1!important;
+    }
+    html[data-mdb-theme=light] .bg-strava {
+        color:var(--business-on-accent)!important;
+        text-shadow:none;
+    }
+}
+
+@media screen {
+    /* The queue shares one gold token between text, progress and submit buttons. */
+    html[data-mdb-theme=light] #sq { --gold:var(--business-link); }
+    html[data-mdb-theme=light] #sq .sq-primary {
+        background-color:var(--business-accent);
+        color:var(--business-on-accent);
+        border-color:var(--business-link);
+    }
+    html[data-mdb-theme=light] #sq progress::-webkit-progress-bar { background:var(--business-ui-surface-strong); }
+    html[data-mdb-theme=light] #sq :is(.sq-btn,.sq-link):disabled {
+        opacity:1;
+        color:var(--business-muted);
+        background-color:var(--business-ui-surface-strong);
+    }
+    html[data-mdb-theme=light] #sq .sq-filters :is(input,select),
+    html[data-mdb-theme=light] #sq .sq-btn:not(.sq-primary):not(:hover),
+    html[data-mdb-theme=light] .communities .sg-filters .form-select:not(:focus),
+    html[data-mdb-theme=light] .vp-document-drop { border-color:var(--business-control-border); }
+
+    /* The acquisition chart and its data table use Bootstrap rather than MDB variables. */
+    html[data-mdb-theme=light] .user-manager-shell {
+        --bs-secondary-color:var(--business-muted);
+        --bs-body-bg:var(--business-panel);
+    }
+    html[data-mdb-theme=light] .user-acquisition .acq-grid { stroke:var(--business-ui-border); }
+    html[data-mdb-theme=light] .user-acquisition .acq-marker { stroke:var(--business-panel); }
+    html[data-mdb-theme=light] .user-manager-status-dot,
+    html[data-mdb-theme=light] .vp-dot.vp-on { background:var(--business-success); }
+    html[data-mdb-theme=light] .user-manager-status-dot.is-inactive,
+    html[data-mdb-theme=light] .vp-dot.vp-off { background:var(--business-danger); }
+    html[data-mdb-theme=light] .user-manager-status-dot.is-deleted { background:var(--business-muted); }
+
+    /* Keep selected states and chart bars distinct from light surfaces. */
+    html[data-mdb-theme=light] .vp-audit-user.is-selected { border-left-color:var(--business-link); }
+    html[data-mdb-theme=light] .vp-document-drop.is-dragging,
+    html[data-mdb-theme=light] .cm-type-options input:checked + span {
+        border-color:var(--business-link);
+        background-color:var(--business-selected);
+    }
+    html[data-mdb-theme=light] .chat-analytics :is(.ca-fill,.ca-day),
+    html[data-mdb-theme=light] .sg-measured .sg-meter span,
+    html[data-mdb-theme=light] .ou-chart-bar { background-color:var(--business-link); }
+    html[data-mdb-theme=light] .chat-analytics .ca-fill-secondary { background-color:var(--business-info); }
+
+    html[data-mdb-theme=light] .agenda-rsvp.is-tentative,
+    html[data-mdb-theme=light] .ou-badge.is-warning {
+        background-color:var(--business-selected);
+        color:var(--business-link);
+    }
+    html[data-mdb-theme=light] .trello-kanban-toast,
+    html[data-mdb-theme=light] .ou-badge.is-success {
+        background-color:var(--business-success-bg);
+        color:var(--business-success);
+    }
+    html[data-mdb-theme=light] .trello-kanban-toast.is-error,
+    html[data-mdb-theme=light] .ou-badge.is-danger {
+        background-color:var(--business-danger-bg);
+        color:var(--business-danger);
+    }
 }

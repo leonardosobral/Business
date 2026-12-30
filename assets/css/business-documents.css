@@ -262,8 +262,8 @@
     }
     html[data-mdb-theme="light"] body[data-annual-draft] :is(.mast-series, .draft, .reader-bar .chapter-nav a,
         .colophon p, #ed17-team, #guia-painel p) { color: var(--business-muted); }
-    html[data-mdb-theme="light"] body[data-annual-draft] :is(.team summary svg, .team a:hover, .reader-bar svg,
-        .reader-bar button, .reader-bar .chapter-nav span, .colophon .folio span, .marathon-cover em, .overline,
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(.team summary svg, .team a:hover,
+        .reader-bar .chapter-nav span, .colophon .folio span, .marathon-cover em, .overline,
         .marathon-links a:hover, #summary nav h3, #ed17-team a, .gd16-result, .chapter-turn .turn-next,
         .reading-mode:hover):not(.cover *) { color: var(--business-link); }
     html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar .chapter-nav a:is(:hover, [aria-current]) {
@@ -317,4 +317,81 @@
         border-color: var(--business-control-border);
     }
     html[data-mdb-theme] body:has(> .hero .edition-switch) :is(section, .button.secondary) { color: #242424; }
+    html[data-mdb-theme="light"] body:has(> .hero .edition-switch) > .hero .text-link {
+        color: var(--business-accent);
+    }
+
+    /* Status cards and rankings in the standalone partner dashboard. MDB's
+       background, text and opacity utilities use !important. */
+    html[data-mdb-theme="light"] .rp-bi-main :is(.card, .card-header).text-white.bg-warning {
+        background-color: var(--business-accent) !important;
+        color: var(--business-on-accent) !important;
+    }
+    html[data-mdb-theme="light"] .rp-bi-main :is(.card, .card-header).text-white.bg-secondary {
+        background-color: var(--business-muted) !important;
+    }
+    html[data-mdb-theme="light"] .rp-bi-main :is(.card, .card-header).text-white.bg-success {
+        background-color: var(--business-success) !important;
+    }
+    html[data-mdb-theme="light"] .rp-bi-main :is(.card, .card-header).text-white.bg-danger {
+        background-color: var(--business-danger) !important;
+    }
+    html[data-mdb-theme="light"] .rp-bi-main .accordion-button.bg-danger.opacity-50 {
+        opacity: 1 !important;
+        color: var(--business-danger) !important;
+        background-color: var(--business-danger-bg) !important;
+    }
+    html[data-mdb-theme="light"] .rp-bi-main .fa-triangle-exclamation.opacity-25 {
+        opacity: 1 !important;
+        color: var(--business-link);
+    }
+
+    /* Keep the yellow fills and give the plot a visible edge on paper. */
+    html[data-mdb-theme="light"] .report-shell .chart-scroll :is(.bar-chart, .stacked-chart) rect,
+    html[data-mdb-theme="light"] .report-shell .chart-scroll .line-series {
+        stroke: var(--business-link);
+    }
+    html[data-mdb-theme="light"] .report-shell .chart-scroll .axis { stroke: var(--business-control-border); }
+
+    html[data-mdb-theme="light"] .study-space { --gold: var(--business-link); }
+    html[data-mdb-theme="light"] #sh-menu a[aria-current],
+    html[data-mdb-theme="light"] #study-hub :is(.sh-tag.warn, .sh-late) {
+        color: var(--business-link);
+        background: var(--business-selected);
+    }
+    html[data-mdb-theme="light"] #study-hub select:disabled,
+    html[data-mdb-theme="light"] main:has(> .launch-intro) .step-details button:disabled {
+        opacity: 1;
+        color: var(--business-muted);
+        background: var(--business-ui-surface-strong);
+        border-color: var(--business-control-border);
+    }
+
+    /* The source note sits beside the toolbar. Reader actions are disabled
+       until the edition loads or a previous/next chapter is available. */
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar :is(button, .turn-page) { color: var(--business-link); }
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar #guia-ferramentas.gd16-active {
+        color: var(--business-on-accent);
+        background: var(--business-accent);
+    }
+    html[data-mdb-theme="light"] body[data-endpoint="dados.cfm"] > .source-context p,
+    html[data-mdb-theme="light"] body[data-endpoint="dados.cfm"] .source-bar #export-all:disabled,
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar :is(button:disabled, .turn-page:not([href])) {
+        color: var(--business-muted);
+        opacity: 1;
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar svg { color: inherit; }
+    html[data-mdb-theme="light"] body[data-annual-draft] .chapter-turn :is(a, button):hover {
+        color: var(--business-link);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar .reading-progress,
+    html[data-mdb-theme="light"] body[data-annual-draft] .reader-bar .chapter-nav a[aria-current]::after {
+        background: var(--business-link);
+    }
+    html[data-mdb-theme="light"] body[data-annual-draft] :is(.mast, .reader-bar, #summary, #guia-painel, .chapter-turn, .colophon) :focus-visible,
+    html[data-mdb-theme="light"] body[data-endpoint="dados.cfm"] > .chapter-nav a:focus-visible,
+    html[data-mdb-theme="light"] body.study-library .tabs a:focus-visible,
+    html[data-mdb-theme="light"] body:has(> main > .launch-intro) :focus-visible {
+        outline-color: var(--business-focus);
+    }
 }

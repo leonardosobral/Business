@@ -43,14 +43,24 @@ for view, selector, entry in inventory["shell"]:
     layout = s if 'estrutura/header.cfm' in s else source(view + '.cfm')
     start = layout.index('estrutura/header.cfm')
     assert '<main' in layout[start:], entry
-    setting = re.search(r'<cfset\s+VARIABLES.template\s*=\s*([^>]+)>',s,re.I)
+    # Some workspaces set their template in the access include before the layout.
+    settings = s
+    for name in includes.findall(s[:s.find('estrutura/head.cfm')]):
+        if name in ('includes/access.cfm', 'acesso.cfm'):
+            settings += source((Path(entry).parent / name).as_posix())
+    setting = re.search(r'<cfset\s+VARIABLES.template\s*=\s*([^>]+)>',settings,re.I)
+    assert setting, entry
     values = re.findall(r"""['"](/[^'"]*)['"]""",setting[1])
     assert values and not set(values).intersection(exempt), entry
     assert selector and related(entry, view+".cfm"), (entry,view)
 for entry, view in inventory["standalone"]:
     register(entry)
     assert related(entry,view), (entry,view)
-    assert 'runpro-standalone.css' in source(view), view
+    if view == 'convites/home.cfm':
+        # Invitation CSP only permits inline styles and a script-free toggle.
+        assert '#invite-light:checked + main' in source(view) and 'REQUEST.businessTheme' in source(view)
+    else:
+        assert 'runpro-standalone.css' in source(view), view
 for entry in inventory["dedicated"] + inventory["independent"]:
     register(entry)
 for entry, target in inventory["alias"]:

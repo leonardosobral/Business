@@ -20,7 +20,9 @@
     ["administracao/cron-jobs/home", "h3", "administracao/cron-jobs/index.cfm"],
     ["administracao/drive/index", "h1", "administracao/drive/index.cfm"],
     ["administracao/foco-revisao/home", "h1", "administracao/foco-revisao/index.cfm"],
+    ["administracao/fila-strava/home", "h1", "administracao/fila-strava/index.cfm"],
     ["administracao/geolocalizacao/includes/view", "h1", "administracao/geolocalizacao/index.cfm"],
+    ["administracao/gorunners/_animacoes-view", "h1", "administracao/gorunners/animacoes.cfm"],
     ["administracao/gorunners/ativacoes", "header:has(h1),h1", "administracao/gorunners/ativacoes.cfm"],
     ["administracao/gorunners/atividades", "header:has(h1),h1", "administracao/gorunners/atividades.cfm"],
     ["administracao/gorunners/auditoria", "header:has(h1),h1", "administracao/gorunners/auditoria.cfm"],
@@ -80,6 +82,8 @@
     ["desafios/includes/todosantodia_2027", "h1", "desafios/index.cfm"],
     ["documentacao/home", "h3", "documentacao/index.cfm"],
     ["emailmkt/home", "h1", "emailmkt/index.cfm"],
+    ["estudo/bases/index", "h1", "estudo/bases/index.cfm"],
+    ["estudo/central/index", "h1", "estudo/central/index.cfm"],
     ["estudo/home", "h1", "estudo/index.cfm"],
     ["faq/home", "h3", "faq/index.cfm"],
     ["fornecedores/home", "h3", "fornecedores/index.cfm"],
@@ -104,6 +108,8 @@
     ["portal/erros/home", "h3", "portal/erros/index.cfm"],
     ["portal/eventos-analytics/home", "h1", "portal/eventos-analytics/index.cfm"],
     ["portal/funil/home", "h1", "portal/funil/index.cfm"],
+    ["portal/funil/retrospectiva/index", "h1", "portal/funil/retrospectiva/index.cfm"],
+    ["portal/runtv/index", "h1", "portal/runtv/index.cfm"],
     ["portal/runner-apps/home", "h3", "portal/runner-apps/index.cfm"],
     ["portal/conteudo/seo", "h1", "portal/seo/index.cfm"],
     ["portal/verificados/home", "h1", "portal/verificados/index.cfm"],
@@ -154,7 +160,13 @@
     ["emailmkt/fila.cfm", "emailmkt/index.cfm"]
   ],
   "independent": [
-    "estudo/anual/index.cfm"
+    "administracao/relatorios/index.cfm",
+    "administracao/relatorios/ranking-cr-2026/index.cfm",
+    "administracao/relatorios/ranking-cr-2027/index.cfm",
+    "estudo/anual/index.cfm",
+    "estudo/anual/editorial/index.cfm",
+    "estudo/anual/resumo/index.cfm",
+    "estudo/anual/tendencias-2027/index.cfm"
   ],
   "sharedView": [
     ["ads/gorunners/gestao_workspace.cfm", "ads/gorunners/zonas_no_jogo.cfm"]

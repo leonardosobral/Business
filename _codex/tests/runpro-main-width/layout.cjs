@@ -2,10 +2,10 @@ const assert = require('node:assert/strict');
 
 // This function also runs inside Chromium. Use the layout viewport so scrollbars
 // and device pixel ratio have no bearing on the expected right edge.
-function readLayout() {
+function readLayout(contentSelector = '.runpro-main-content') {
     const main = document.querySelector('main');
     if (!main) return null;
-    const wrapper = main.matches('.runpro-main-content') ? main : main.querySelector(':scope > .runpro-main-content');
+    const wrapper = main.matches(contentSelector) ? main : main.querySelector(':scope > ' + contentSelector);
     const viewport = document.documentElement.clientWidth;
     const sidebar = parseFloat(getComputedStyle(main).getPropertyValue('--business-sidebar-width'));
     const expectedLeft = document.querySelector('.business-shell-header #main-sidenav') && matchMedia('(min-width: 1200px)').matches ? sidebar : 0;
