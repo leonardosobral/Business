@@ -11,14 +11,14 @@
     function read() {
         try {
             const pair = document.cookie.split(';').find(s => s.trim().startsWith(key + '='));
-            return pair?.trim() === key + '=light' ? 'light' : 'dark';
+            return pair?.trim() === key + '=dark' ? 'dark' : 'light';
         } catch {
             return null;
         }
     }
 
     // Standalone static documents also resolve the theme before rendering.
-    let theme = read() || (root.dataset.mdbTheme === 'light' ? 'light' : 'dark');
+    let theme = read() || (root.dataset.mdbTheme === 'dark' ? 'dark' : 'light');
     root.dataset.mdbTheme = theme;
     let channel;
     let temporary = false;

@@ -149,32 +149,32 @@ function checkSelection(page, mode) {
     }
 }
 
-test('dark default, invalid cookies and first paint never write a preference', () => {
-    for (const cookie of ['', 'rr_business_theme=LIGHT', 'rr_business_theme=lightx', 'other_rr_business_theme=light',
-        'theme=light; rr_business_theme=dark', 'rr_business_theme=<script>']) {
+test('light default, invalid cookies and first paint never write a preference', () => {
+    for (const cookie of ['', 'rr_business_theme=DARK', 'rr_business_theme=darkx', 'other_rr_business_theme=dark',
+        'theme=dark; rr_business_theme=light', 'rr_business_theme=<script>']) {
         const shared = profile(cookie);
         const page = openPage(shared);
-        checkSelection(page, 'dark');
+        checkSelection(page, 'light');
         assert.equal(shared.writes.length, 0);
         assert.deepEqual(page.events, []);
     }
 });
 
-test('saved light applies before DOM ready, mounting twice is safe and has no side effects', () => {
-    const shared = profile('a=1; rr_business_theme=light; b=2');
+test('saved dark applies before DOM ready, mounting twice is safe and has no side effects', () => {
+    const shared = profile('a=1; rr_business_theme=dark; b=2');
     const page = openPage(shared, {loading:true});
-    assert.equal(page.root.dataset.mdbTheme, 'light');
+    assert.equal(page.root.dataset.mdbTheme, 'dark');
     assert.equal(page.groups[0].children.length, 0);
     page.load();
     page.doc.fire('DOMContentLoaded');
-    checkSelection(page, 'light');
+    checkSelection(page, 'dark');
     assert.equal(shared.channels.length, 1);
     assert.equal(shared.writes.length, 0);
     assert.deepEqual(page.events, []);
 });
 
 test('a choice inside a form only changes appearance and synchronizes controls and tabs without echo', () => {
-    const shared = profile();
+    const shared = profile('rr_business_theme=dark');
     const first = openPage(shared), second = openPage(shared);
     const group = first.groups[1];
     const icon = new Element('svg');
@@ -197,7 +197,7 @@ test('a choice inside a form only changes appearance and synchronizes controls a
 });
 
 test('radio navigation moves focus, Tab and Escape remain available to the dialog', () => {
-    const page = openPage();
+    const page = openPage(profile('rr_business_theme=dark'));
     const group = page.groups[1];
     // MDB consumes up/down in document capture. The switch must run before it.
     assert.ok(page.env.capture.has('keydown'));
@@ -221,16 +221,16 @@ test('radio navigation moves focus, Tab and Escape remain available to the dialo
 test('visibility and page restoration read the cookie even without BroadcastChannel', () => {
     const shared = profile();
     const page = openPage(shared, {broadcast:false});
-    shared.cookie = 'rr_business_theme=light';
+    shared.cookie = 'rr_business_theme=dark';
     page.doc.hidden = true;
     page.doc.fire('visibilitychange');
-    checkSelection(page, 'dark');
+    checkSelection(page, 'light');
     page.doc.hidden = false;
     page.doc.fire('visibilitychange');
-    checkSelection(page, 'light');
+    checkSelection(page, 'dark');
     shared.cookie = '';
     page.env.fire('pageshow');
-    checkSelection(page, 'dark');
+    checkSelection(page, 'light');
     assert.deepEqual(shared.writes, []);
 });
 
@@ -240,11 +240,11 @@ test('blocked cookies keep the choice local and announce it, including silent wr
         const page = openPage(shared, {blocked});
         const peer = openPage(shared);
         const slot = page.groups[0];
-        slot.fire('click', slot.children[0]);
+        slot.fire('click', slot.children[1]);
         page.env.fire('pageshow');
         page.doc.fire('visibilitychange');
-        checkSelection(page, 'light');
-        checkSelection(peer, 'dark');
+        checkSelection(page, 'dark');
+        checkSelection(peer, 'light');
         assert.match(page.doc.querySelector('.business-theme-notice').textContent, /página/);
         assert.deepEqual(shared.writes, []);
     }

@@ -10,7 +10,6 @@
     <title>RunPro | Gestão de provas e campanhas</title>
     <meta name="description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
     <meta name="author" content="RunnerHub"/>
-    <meta name="theme-color" content="#121212"/>
     <link rel="canonical" href="https://business.roadrunners.run/"/>
     <link rel="shortcut icon" href="/favicon.ico"/>
 

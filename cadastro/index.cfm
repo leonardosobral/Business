@@ -7,7 +7,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Solicitar acesso | RunPro</title>
     <meta name="description" content="Solicite acesso ao RunPro com sua conta Google e CPF ou CNPJ. Cadastre seu negócio ou peça acesso a uma conta existente."/>
-    <meta name="theme-color" content="#101010"/>
     <link rel="canonical" href="https://business.roadrunners.run/cadastro/"/>
     <link rel="icon" href="/favicon.ico"/>
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>

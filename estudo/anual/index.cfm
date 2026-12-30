@@ -7,7 +7,6 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#101010">
   <title>O Brasil que Corre Provas · Anual 2026<cfif emRevisaoAnual> · Revisão interna</cfif></title>
   <script src="/estudo/anual/leitura.js?v=20261227-leitura1"<cfif emRevisaoAnual> data-revisao="1"</cfif>></script>
   <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin>

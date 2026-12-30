@@ -95,7 +95,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>Solicitação de acesso | RunPro</title>
     <meta name="robots" content="noindex,nofollow"/>
-    <meta name="theme-color" content="#101010"/>
     <link rel="icon" href="/favicon.ico"/>
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>

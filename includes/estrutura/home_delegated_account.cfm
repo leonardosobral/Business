@@ -15,7 +15,6 @@
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <meta name="robots" content="noindex,nofollow"/>
-  <meta name="theme-color" content="#101010"/>
   <title>Conta do cliente | RunPro</title>
   <link rel="icon" href="/favicon.ico"/>
   <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>

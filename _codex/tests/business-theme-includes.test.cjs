@@ -25,13 +25,19 @@ const oldOverride = /<body\b[^>]*(?:data-mdb-theme\s*=|\bbg-dark-subtle\b)/i;
 
 test('the normalized server preference lives on html, with a synchronous shared controller', () => {
     const opening = read('includes/estrutura/business_html.cfm');
-    assert.match(opening, /REQUEST\.businessTheme\s*=\s*"dark"/i);
-    assert.match(opening, /compare\(\s*COOKIE\.rr_business_theme\s*,\s*"light"\s*\)\s+EQ\s+0/i);
+    assert.match(opening, /REQUEST\.businessTheme\s*=\s*"light"[\s\S]*?<cfif\b/i);
+    assert.match(opening, /compare\(\s*COOKIE\.rr_business_theme\s*,\s*"dark"\s*\)\s+EQ\s+0>\s*<cfset REQUEST\.businessTheme\s*=\s*"dark"/i);
     assert.match(opening, /<html\b[^>]*data-mdb-theme="#REQUEST\.businessTheme#"/i);
     assert.doesNotMatch(opening, /<html\b[^>]*#COOKIE\./i);
     const head = read('includes/estrutura/head.cfm');
     assert.match(head, /<head>[\s\S]*theme_head\.cfm[\s\S]*business-visuals\.js[\s\S]*<\/head>/i);
     const shared = read('includes/estrutura/theme_head.cfm');
+    assert.match(shared, /<meta name="theme-color"[^>]*<cfif REQUEST\.businessTheme EQ 'dark'>#101010<cfelse>#f5f5f5<\/cfif>/i);
+    for (const [file, source] of pages) {
+        if (common.test(source) || standalone.test(source)) {
+            assert.doesNotMatch(source, /<meta\b[^>]*name=["']theme-color["']/i, file);
+        }
+    }
     assert.match(shared, /href="\/assets\/css\/business-theme\.css/);
     const script = shared.match(/<script\b[^>]*src="\/assets\/js\/business-theme\.js[^>]*>/i);
     assert.ok(script);
@@ -89,9 +95,11 @@ test('standalone layouts, permission denials and mixed routes include a reachabl
 test('the reader and collection apply the saved theme in head; the invite stays script-free', () => {
     const studies = pages.filter(([file]) => /^estudos\/(?:colecao|leitor)\/.*\.html$/.test(file));
     assert.ok(studies.length >= 13);
+    const controller = read('includes/estrutura/theme_head.cfm').match(/src="([^"]+business-theme\.js\?v=[^"]+)"/)[1];
     for (const [file, source] of studies) {
         const [head, body] = source.split(/<\/head>/i);
-        assert.match(head, /\/assets\/js\/business-theme\.js/, file);
+        assert.match(head, /<html\b[^>]*data-mdb-theme="light"/, file);
+        assert.ok(head.includes('src="' + controller + '"'), file);
         assert.match(head, /\/assets\/css\/business-theme\.css/, file);
         assert.match(body, /data-business-theme-slot/, file);
         assert.doesNotMatch(body, oldOverride, file);

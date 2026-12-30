@@ -120,7 +120,7 @@ const standard=['mdb.min','style','cores_admin','business-theme','business-shell
 function doc(fixture,enhance=true){
     const css=standard.map(f=>'/assets/css/'+f+'.css');
     const link=f=>'<link rel="stylesheet" href="'+f+'">';
-    return '<!doctype html><html lang="pt-br" data-mdb-theme="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+    return '<!doctype html><html lang="pt-br" data-mdb-theme="light"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         +css.map(link).join('')+'<script src="/assets/js/business-theme.js"></script></head><body class="business-body">'
         + (enhance ? link('/assets/css/runpro-stripes.css')+'<link class="rp-interior-style" rel="stylesheet" href="/assets/css/runpro-interior.css"><script defer src="/assets/js/runpro-interior.js"></script>' : '')
         +(fixture.links||[]).filter(f=>fs.existsSync('.'+f)).map(link).join('')+(fixture.styles||'')
@@ -308,9 +308,9 @@ async function keyboard(context,js){
     const browser=await chromium.launch({channel:'chrome'});
     try{
         let failed=false;
-        for(const [javaScriptEnabled,theme] of [[true,'dark'],[true,'light'],[false,'dark']]){
+        for(const [javaScriptEnabled,theme] of [[true,'light'],[true,'dark'],[false,'light']]){
             const context=await browser.newContext({javaScriptEnabled});
-            if(theme==='light')await context.addCookies([{name:'rr_business_theme',value:theme,url:'https://fixture.test/',secure:true}]);
+            if(theme==='dark')await context.addCookies([{name:'rr_business_theme',value:theme,url:'https://fixture.test/',secure:true}]);
             await context.route('**/*',serve);
             const problems=await families(context,widths,javaScriptEnabled);
             console.log(cases.length*widths.length+' comparisons, theme='+theme+', JavaScript='+javaScriptEnabled+', errors='+problems.length);
