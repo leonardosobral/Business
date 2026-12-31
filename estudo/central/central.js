@@ -2,7 +2,7 @@
   'use strict';
   const root = document.getElementById('study-hub');
   const $ = id => document.getElementById('sh-' + id);
-  const {menu, frames, files, plan, prices} = JSON.parse($('catalog').textContent);
+  const {menu, frames, files, plan, prices, guide} = JSON.parse($('catalog').textContent);
   const annual = 'anual-2026';
   const products = {
     [annual]:'O Brasil que Corre Provas · 2026', 'brasil-2025':'O Brasil que Corre Provas · 2025',
@@ -16,7 +16,7 @@
   const road = 'https://roadrunners.run/brasilquecorreprovas/';
   const library = '/estudos/', launch = '/estudos/lancamento/', archive = launch+'arquivo.cfm?doc=';
   const marathon = launch+'maratonas-anual.cfm?ano=2026';
-  const showroom = 'https://dev.roadrunners.run/estudos/?produto=';
+  const showroom = 'https://roadrunners.run/estudos/';
   const report = '/estudo/central/parecer.cfm', loadURL = '/estudo/anual/carga.cfm';
   const notebook = n => '/estudo/?caderno=6&secao='+encodeURIComponent(n);
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,8 +55,20 @@
       body:new URLSearchParams({csrf:root.dataset.token,operation,product,edition,packageId,...fields})
     });
     const result = normalized(await response.json().catch(()=>({})));
-    if (!response.ok || !result.ok) throw new Error(result.message || 'Não foi possível consultar a central. Confira o login e recarregue a página.');
+    if (!response.ok || !result.ok) {
+      const error=new Error(result.message || 'Não foi possível consultar a central. Confira o login e recarregue a página.');
+      if (response.status===409) error.data=result.data;
+      throw error;
+    }
     return result.data;
+  }
+  let launchView,desk,service;
+  function connect() {
+    const context={panel,esc,date,fmt,title,badge,item,actions,button,go,reader,notebook,library,archive,road,showroom,request,
+      group,search,filterRow,decision,last,link,ref,states,labels,chosen,guide,options,stats,filter};
+    desk=window.StudyDesk(context);
+    launchView=window.StudyLaunch(context);
+    service=window.StudyClients(context);
   }
   const last = id => panel.history.find(row=>row.item===id);
   function decision(id,name) {
@@ -85,12 +97,22 @@
     const form=event.currentTarget, submit=form.querySelector('[type="submit"]');
     loading=submit.disabled=true;
     try {
-      panel.history=await request('save',{...Object.fromEntries(new FormData(form)),scope:panel.scope,item:currentItem,expected:last(currentItem)?.version||'v0'});
+      panel.history=await request('save',{...Object.fromEntries(new FormData(form)),scope:panel.scope,item:currentItem,signature:panel.readiness?.signatures[currentItem]||'',expected:last(currentItem)?.version||'v0'});
       const old=root.querySelector('[data-item="'+currentItem+'"]');
       if (old) old.outerHTML=decision(currentItem,old.dataset.name);
       $('dialog').close();
       $('notice').textContent='Revisão registrada · '+currentItem.toUpperCase()+' · '+panel.scope;
-      if (tab==='inicio') render();
+      if (tab==='inicio'||tab==='publicacoes') {
+        try {
+          const fresh=await request('panel');
+          if(fresh.scope!==panel.scope){location.reload();return;}
+          panel=fresh;
+          chosen=fresh.selected;
+          connect();
+          render();
+        } catch { $('notice').textContent='Revisão salva. Recarregue para atualizar os indicadores.'; }
+      }
+      root.querySelectorAll('[data-item="'+currentItem+'"]').forEach(b=>b.outerHTML=decision(currentItem,b.dataset.name));
       root.querySelector('[data-item="'+currentItem+'"]')?.focus({preventScroll:true});
     } catch (error) { $('feedback').textContent=error.message; }
     finally {loading=submit.disabled=false;}
@@ -127,7 +149,7 @@
     const a=panel.audit,l=panel.launch,bad=panel.assets.filter(d=>ref(d)!==ref(chosen)||!d.web||!d.pdf);
     const recent=panel.history.filter(h=>last(h.item)===h);
     const due=recent.filter(r=>r.due&&r.due<panel.today&&!['conferido','ressalva'].includes(r.state));
-    return keyFigures()+title('O que precisa de atenção','A edição web acompanha as consolidações. Os arquivos diagramados e os aceites têm versões próprias.')+
+    return keyFigures()+'<div id="sh-queue">'+desk.queue(snapshot)+'</div>'+desk.readiness()+title('O que precisa de atenção','A edição web acompanha as consolidações. Os arquivos diagramados e os aceites têm versões próprias.')+
       item('Fechamento do ano',chosen.nota,go('Ver dados','dados'),badge(chosen.corte==='2026-12-31'?'Conferir fechamento':'Ano parcial','warn'))+
       item('Manutenção da base',a.missing?'Consulta indisponível.':(a.complete?'Consultas obrigatórias conferidas.':'Faltam consultas válidas para o corte atual.')+' '+a.rules.length+' regras retornadas na última manutenção.',go('Ver regras','qualidade')+button('Notebook',notebook(70)),badge(a.missing?'Indisponível':a.blocked+' com bloqueios',a.ready?'ok':'warn'))+
       '<div id="sh-checks">'+checks()+'</div>'+
@@ -205,6 +227,16 @@
       const target=$('checks');
       if (target) {
         target.innerHTML=checks();
+        if ($('queue')) {
+          const wasOpen=$('queue').querySelector('details')?.open;
+          const term=$('queue').querySelector('input')?.value||'', kind=$('queue').querySelector('select')?.value||'';
+          $('queue').innerHTML=desk.queue(snapshot);
+          $('queue').querySelector('details').open=wasOpen;
+          $('queue').querySelector('input').value=term;
+          $('queue').querySelector('select').value=kind;
+          filter($('queue').querySelector('[data-search]'));
+        }
+        if (tab==='qualidade') desk.jump();
         target.querySelectorAll('[data-search]').forEach(filter);
       }
     },400);
@@ -241,6 +273,7 @@
     const classes=['Base','Apoio','Web','Equipe'];
     return actions(button('Parecer editorial v20',report),button('Ver no leitor',reader()),go('Ver publicações','publicacoes'))+
       group('Plano de evolução · 17 etapas',track(false))+
+      desk.subitems()+
       group('Estudos complementares · 17 propostas',track(true))+
       title('Mapa editorial','A numeração de páginas corresponde ao projeto da edição 800/11. Os links dos quadros abrem a referência selecionada. As duas seções da equipe aparecem somente na revisão.')+
       stats(...classes.map(k=>[k,frames.filter(f=>f.kind===k).length,({Base:'Narrativa principal',Apoio:'Quadros de suporte',Web:'Consulta digital',Equipe:'Revisão interna'})[k]]))+
@@ -261,25 +294,18 @@
       badge(!ready?'Arquivo pendente':!review?'Anexo':match?'Mesma referência':'Outra referência',!ready||(review&&!match)?'warn':'ok'));
   }
   function publishing() {
-    return title('Web e arquivos diagramados','Revisar um arquivo não o publica. Para aprovar o anual, confira a versão web, a edição ilustrada e o resumo na mesma referência.')+
+    return desk.readiness(true)+title('Web e arquivos diagramados','Revisar um arquivo não o publica. Para aprovar o anual, confira a versão web, a edição ilustrada e o resumo na mesma referência.')+
       item('Leitura interativa',ref(chosen)+' · corte em '+date(chosen.corte),button('Ler',reader())+decision('web','Leitura interativa'),badge(auto()?'Automática':'Fixada'))+
       panel.assets.map(a=>piece(a)).join('')+
       title('Edições anteriores e complementos')+
       item('Maratonas do Brasil','O detalhamento de desempenho fica preservado no estudo específico.',button('Edição atual',marathon+'&edicao=atual')+button('Histórico',marathon))+
       group('Arquivo do terceiro trimestre',item('Janeiro a setembro de 2026','Prévia profissional disponível apenas para contas autorizadas.',button('Prévia',library+'leitor/?ano=2026')+button('Notebook',notebook(64)))+
         item('Especial de maratonas','Comparativo e encarte Brasil Gigante.',button('2025',launch+'maratonas.cfm?ano=2025')+button('2026',launch+'maratonas.cfm?ano=2026')+button('Encarte',launch+'maratonas.cfm?ano=2026#brasil-gigante')+button('Fontes',notebook(67))))+
-      item('Estudo aberto','A edição de 2025 está disponível no portal. Em 2026, a página pública acompanha a preparação do lançamento.',button('Ler 2025',road+'web/')+button('Página de 2026',road+'2026/')+button('Vitrine em DEV','https://dev.roadrunners.run/estudos/'))+
+      item('Estudo aberto','A edição de 2025 está disponível no portal. Em 2026, a página pública acompanha a preparação do lançamento.',button('Ler 2025',road+'web/')+button('Página de 2026',showroom+'?produto=brasil-2026')+button('Vitrine pública',showroom))+
       actions(go('Ver cronograma','lancamentos'),go('Documentos e arquivos','documentacao'));
   }
   function timeline() {
-    const l=panel.launch;
-    const steps=t=>l.steps.filter(s=>s.track===t).map(s=>
-      group(s.day+' · '+s.period+' · '+s.title+' · '+(s.completed?'Concluída':'Pendente'),
-        item(s.responsible||'Sem responsável',[s.description,s.notes,s.changed_at&&s.changed_at+' · '+s.author].filter(Boolean).join('\n'),button('Editar e validar',launch+'#etapa-'+s.key)))).join('');
-    return title('Cronograma de lançamento','O cronograma é compartilhado por toda a campanha. As aprovações do anual conferem a edição atual, independentemente da referência aberta aqui.')+
-      stats(['Anual',l.completed+'/'+l.total,'Etapas validadas'],['ABRACEO',l.partner_completed+'/'+l.partner_total,'Etapas validadas'],['Manutenção',panel.audit.ready?'Sem bloqueios':'Verificar','Base atual'])+
-      actions(button('Gerir cronograma',launch+'#cronograma'),go('Conferir qualidade','qualidade'),go('Comparar arquivos','publicacoes'))+
-      title('Anual de 2026')+steps('anual')+title('ABRACEO')+steps('abraceo');
+    return launchView.view()+desk.readiness();
   }
   function figures() {
     const m=panel.market;
@@ -307,26 +333,26 @@
   function commerce() {
     return title('Atendimento comercial','O portal apresenta os estudos. A empresa usa a conta Business para pedir condições e acompanhar a resposta.')+
       figures()+
-      item('Propostas de licença','Individual, empresarial ou institucional. O pedido informa o perfil do interessado e o tamanho da equipe.',button('Atender pedidos',library+'?interesse=anual#gestao')+button('Ver formulário',library+'?interesse=anual#licencas'))+
+      item('Propostas de licença','Individual, empresarial ou institucional. O pedido informa o perfil do interessado e o tamanho da equipe.',go('Atender pedidos','clientes')+button('Gestão de convites',library+'?interesse=anual#gestao')+button('Ver formulário',library+'?interesse=anual#licencas'))+
       item('Condições de venda','Preços, número de leitores, prazo de acesso e cobrança ficam pendentes de aprovação. Registrar uma proposta não gera pagamento ou licença.',go('Conferir lançamento','lancamentos'),badge('Venda fechada','warn'))+
       simulator()+
-      item('Vitrine do Road Runners','Prévia para conferência no ambiente de desenvolvimento.',button('Ver vitrine em DEV','https://dev.roadrunners.run/estudos/#empresas'));
+      item('Vitrine do Road Runners','A vitrine pública recebe consultas de empresas. Os preços e a compra continuam indisponíveis.',button('Área de empresas',showroom+'#empresas'));
   }
   function people() {
-    return title('Clientes e acessos','A biblioteca mostra os direitos da conta. Um convite para a prévia não dá acesso à edição integral.')+
+    return service.entry(false)+title('Clientes e acessos','A biblioteca mostra os direitos da conta. Um convite para a prévia não dá acesso à edição integral.')+
       panel.market.produtos.map(p=>item(p.titulo,p.codigo+' · '+fmt(p.licencas)+' propostas abertas · '+fmt(p.imprensa)+' pedidos de imprensa abertos',button('Gerir acessos',library+'?interesse=anual#gestao'),badge(fmt(p.leitores)+' contas com acesso'))).join('')+
       item('Biblioteca do cliente','Leituras, solicitações, benefícios e outros serviços do Business.',button('Meus estudos',library+'?interesse=anual#biblioteca'))+
       item('Primeiro acesso','Acompanhe convites nominais e representantes dos parceiros.',button('Vouchers',library+'primeiro-acesso/#gestao'));
   }
   function press() {
-    return title('Imprensa e parceiros','Separe a pauta de um jornalista, a divulgação aberta e os acessos de uma entidade parceira.')+
-      item('Materiais públicos','O acervo de 2025 continua no Road Runners. A divulgação de resultados de 2026 aguarda o fechamento e o aceite editorial.',button('Sala de imprensa',road+'imprensa/')+button('Prévia em DEV','https://dev.roadrunners.run/estudos/#imprensa'))+
+    return service.entry(true)+title('Imprensa e parceiros','Separe a pauta de um jornalista, a divulgação aberta e os acessos de uma entidade parceira.')+
+      item('Materiais públicos','O acervo de 2025 continua no Road Runners. A divulgação de resultados de 2026 aguarda o fechamento e o aceite editorial.',button('Sala de imprensa',road+'imprensa/')+button('Imprensa na vitrine',showroom+'#imprensa'))+
       item('Consulta de imprensa de 2025','Dados recalculados e especial dos 42 km.',button('Principal',road+'imprensa/principal/?ano=2025&fonte=atual')+button('Maratonas',road+'imprensa/maratonas/?ano=2025'))+
       item('Pautas e convites','Acompanhe o pedido e a autorização individual de leitura.',button('Pedidos de imprensa',library+'?interesse=anual#gestao')+button('Ver formulário',library+'?interesse=anual#imprensa'))+
-      item('ABRACEO','O primeiro acesso, a prévia e as condições de compra são acompanhados separadamente.',button('Parceria',launch+'#abraceo')+button('Vouchers',library+'primeiro-acesso/#gestao')+button('Prévia restrita',library+'previa-anual/'),badge(panel.partnerready?'Parceria habilitada':'Em preparação'));
+      item('ABRACEO','O primeiro acesso, a prévia e as condições de compra são acompanhados separadamente.',button('Parceria',link('lancamentos')+'#abraceo')+button('Vouchers',library+'primeiro-acesso/#gestao')+button('Prévia restrita',library+'previa-anual/'),badge(panel.partnerready?'Parceria habilitada':'Em preparação'));
   }
   function indicators() {
-    return title('Interesse e acesso','Dados atuais da operação. A mesma conta pode receber os dois avisos ou acessar mais de um produto. Acesso concedido não é venda.')+
+    return service.indicators()+title('Interesse e acesso','Dados atuais da operação. A mesma conta pode receber os dois avisos ou acessar mais de um produto. Acesso concedido não é venda.')+
       figures()+panel.market.produtos.map(p=>item(p.titulo,fmt(p.leitores)+' contas com acesso ativo · '+fmt(p.licencas)+' propostas abertas · '+fmt(p.imprensa)+' solicitações editoriais abertas','',badge(p.status))).join('')+
       item('Aquisição e conversão','Acompanhe a origem dos acessos no funil do portal. Receita e conversão paga dependem da abertura da venda.',button('Ver funil','/portal/funil/?produto=estudo'))+
       title('Dimensão da edição selecionada')+keyFigures();
@@ -336,7 +362,7 @@
       (panel.history.length?search('Buscar pessoa, evidência ou item',panel.history.map(r=>filterRow('',log([r]))).join('')):item('Nenhuma revisão registrada nesta referência'));
   }
   function docs() {
-    return title('Documentação do anual','O plano e o mapa ficam em Produção editorial. O parecer preserva o diagnóstico original. Consulte o painel para os números atuais.')+
+    return desk.docs()+title('Documentação do anual','O plano e o mapa ficam em Produção editorial. O parecer preserva o diagnóstico original. Consulte o painel para os números atuais.')+
       item('Parecer editorial · versão 20','172 páginas · uso interno · referência histórica de 19/12/2026',button('Abrir PDF',report)+go('Mapa e plano','editorial'))+
       item('Critérios e fontes','Confira as unidades, o período observado e as limitações da edição.',button('Metodologia',reader('metodologia'))+button('Fontes',reader('fontes'))+button('Notebook',notebook(69)))+
       group('Acervo de lançamento e maratonas · '+Object.keys(files).length+' arquivos',Object.entries(files).map(([id,file])=>
@@ -349,7 +375,7 @@
       product==='maratonas'?button('Estudo específico',marathon+'&edicao=atual')+button('Células',notebook(66))+button('Arquivo',archive+'maratonas-completo'):
       '';
     return title(products[product],v?.note||'Registro de acompanhamento deste estudo.')+
-      item('Ficha do projeto',v?.state|| (product==='brasil-2025'?'Edição pública':'Anexo do anual de 2026'),d+(v?button('Amostra em DEV',showroom+product):'')+decision('projeto',products[product]))+
+      item('Ficha do projeto',v?.state|| (product==='brasil-2025'?'Edição pública':'Anexo do anual de 2026'),d+(v?button('Amostra pública',showroom+'?produto='+product):'')+decision('projeto',products[product]))+
       (product==='tendencias'?piece(panel.assets.find(a=>a.slug==='tendencias-2027'),false):'')+
       (tab!=='inicio'?item(menu[tab],'Esta seção detalhada pertence ao anual de 2026.',go('Ir para o anual',tab,annual)):'')+historySection();
   }
@@ -359,6 +385,11 @@
     $('menu').innerHTML=Object.entries(menu).map(([id,name])=>`<a href="${esc(link(id))}" ${tab===id?'aria-current="page"':''}>${esc(name)}</a>`).join('');
     $('page').innerHTML=product!==annual&&tab!=='edicoes'?project():renderers[tab]();
     $('page').querySelectorAll('[data-search]').forEach(filter);
+    if (product===annual) {
+      if (tab==='lancamentos') launchView.mount($('page'));
+      else if (['clientes','imprensa','indicadores'].includes(tab)) service.mount(tab);
+      else desk.jump();
+    }
     if ($('checks')) collectChecks();
     if ($('quote')) {
       for (const id of ['quantity','with-annual']) $(id).addEventListener('change',quote);
@@ -368,6 +399,7 @@
   function setup() {
     const {index}=panel;
     chosen=panel.selected;
+    connect();
     $('product').innerHTML=options(Object.entries(products));
     $('product').value=product;
     $('product').disabled=false;
@@ -396,6 +428,7 @@
     location.assign(link(tab,product,n,v));
   });
   $('product').addEventListener('change',e=>location.assign(link('inicio',e.target.value,'','')));
+  window.addEventListener('hashchange',()=>{if(desk && tab!=='lancamentos') desk.jump();});
   const url=new URL(location.href);
   tab=url.searchParams.get('aba')||'inicio';
   product=url.searchParams.get('produto')||annual;

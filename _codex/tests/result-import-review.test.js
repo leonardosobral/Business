@@ -59,7 +59,31 @@ test("similar titles, dates and routes are partial; conflicts and absent evidenc
     assert.equal(compare({ distances:[] }).Distância, "missing");
 });
 
-test("compare technical and public references without loosening review or hiding warnings", () => {
+test("a unique verified RaceTag path and public URL take priority over incomplete metadata", () => {
+    const incoming = { ...source, name:"CORRIDA DO SOCIAL 2026", place:"CENTRO", explicitState:false,
+        url:"https://timer.example/resultados/data/1VINRA4/event.json", distances:[3000,5000] };
+    const target = { ...event, name:incoming.name, place:"Angra dos Reis/RJ", cityComparison:"different",
+        sameCity:false, distances:[], incomplete:true, hasResults:true, hasUrls:true,
+        urlMatch:true, technicalComparison:"match", publicComparison:"match" };
+    const proof = evidence(incoming, target, "review", 1);
+    assert.equal(proof.strong, true);
+    assert.equal(proof.code, "1VINRA4");
+    assert.deepEqual([...proof.alerts], ["Já tem resultados"]);
+    assert.equal(proof.checks.Cidade, "different");
+    assert.equal(proof.checks.Distância, "missing");
+    assert.equal(safe(incoming, { ...target, name:"Outro nome", sameDate:false }, "review"), true);
+    assert.equal(safe(incoming, target, "review", 2), false);
+    for (const changes of [{ authorization:"no" }, { authorization:"unknown" },
+        { url:"https://timer.example/teste/data/1VINRA4/event.json" }]) {
+        assert.equal(safe({ ...incoming, ...changes }, target, "review"), false);
+    }
+    for (const changes of [{ editionConflict:true }, { technicalComparison:"different" },
+        { publicComparison:"missing", urlMatch:false }, { publicComparison:"different", urlMatch:false }]) {
+        assert.equal(safe(incoming, { ...target, ...changes }, "review"), false);
+    }
+});
+
+test("compare technical and public references without an identifiable code or hiding warnings", () => {
     for (const [technicalComparison,publicComparison,level] of [
         ["match","match","match"], ["different","match","partial"], ["match","missing","partial"],
         ["different","different","different"], ["missing","different","different"], ["missing","missing","missing"]

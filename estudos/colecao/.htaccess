@@ -1,0 +1,9 @@
+# Somente as antigas páginas públicas. As amostras em PDF continuam acessíveis.
+RewriteEngine On
+RewriteOptions InheritBefore
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(?:inicio\.html)?$ https://roadrunners.run/estudos/ [R=302,L,QSD]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^especiais\.html$ https://roadrunners.run/estudos/?produto=colecao-2027 [R=302,L,QSD]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(brasil-2025|brasil-2026|elas|meias|interior|maratonas|longevidade|calendario|organizadores|precos)\.html$ https://roadrunners.run/estudos/?produto=$1 [R=302,L,QSD]

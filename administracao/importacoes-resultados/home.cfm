@@ -1259,6 +1259,6 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
 </script>
 <cfif VARIABLES.resultImportCanSaveLink>
   <link rel="stylesheet" href="/assets/css/result-import-review.css?v=20261229-1"/>
-  <script src="/assets/js/result-import-review.js?v=20261217-3" defer></script>
+  <script src="/assets/js/result-import-review.js?v=20261231-1" defer></script>
   <script src="/assets/js/result-import-link.js?v=20261217-1" defer></script>
 </cfif>

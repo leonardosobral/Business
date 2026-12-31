@@ -1,13 +1,17 @@
-<cfinclude template="_context.cfm"/>
-<!--- Somente os arquivos públicos do catálogo. Produtos anteriores continuam na biblioteca pessoal. --->
+<!--- Só o catálogo público mudou de domínio. Interesse e produtos da biblioteca ficam no Business. --->
 <cfset catalogoPaginas="inicio,colecao-2027,brasil-2025,brasil-2026,elas,meias,interior,maratonas,longevidade,calendario,organizadores,precos"/>
 <cfset catalogoChave=structKeyExists(url,"produto") ? listFindNoCase(catalogoPaginas,trim(url.produto)) : 1/>
 <cfif NOT structKeyExists(url,"interesse") AND catalogoChave GT 0>
   <cfset catalogoPagina=listGetAt(catalogoPaginas,catalogoChave)/>
-  <cfif catalogoPagina EQ "colecao-2027"><cfset catalogoPagina="especiais"/></cfif>
-  <cfcontent type="text/html; charset=utf-8" file="#expandPath('./colecao/' & catalogoPagina & '.html')#" reset="true" deletefile="false"/>
-  <cfabort/>
+  <cfset destinoCatalogo="https://roadrunners.run/estudos/"/>
+  <cfif catalogoPagina NEQ "inicio"><cfset destinoCatalogo &= "?produto=" & catalogoPagina/></cfif>
+  <cfheader name="Cache-Control" value="no-store"/>
+  <cfheader name="Referrer-Policy" value="no-referrer"/>
+  <cflocation url="#destinoCatalogo#" statuscode="302" addtoken="false"/>
 </cfif>
+<!--- HEAD atende somente aos redirecionamentos públicos acima. --->
+<cfif CGI.request_method NEQ "GET"><cfheader statuscode="403"/><cfabort/></cfif>
+<cfinclude template="_context.cfm"/>
 <cfscript>
 avisosEspeciais=structKeyExists(url,'interesse') && compareNoCase(url.interesse,'editorial')==0;
 loginReturn=avisosEspeciais ? '/estudos/?interesse=editorial' : '/estudos/?interesse=anual';
@@ -28,8 +32,8 @@ loginReturn=avisosEspeciais ? '/estudos/?interesse=editorial' : '/estudos/?inter
 <body class="study-library"<cfif avisosEspeciais> data-tab="especiais"</cfif>>
 <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="top">
-  <a href="/estudos/" class="brand"><img src="/estudos/leitor/assets/road-runners.png" width="154" alt="Road Runners"></a>
-  <a href="/estudos/">← Catálogo de estudos</a>
+  <a href="https://roadrunners.run/estudos/" class="brand"><img src="/estudos/leitor/assets/road-runners.png" width="154" alt="Road Runners"></a>
+  <a href="https://roadrunners.run/estudos/">← Catálogo de estudos</a>
 </header>
 <main>
   <section class="intro">
@@ -123,10 +127,16 @@ const form=document.createElement('form');form.method='POST';form.action='/';con
         <button disabled>Salvar minha preferência</button>
       </form>
       <p class="muted">Para cancelar, desmarque e salve novamente. Nenhuma compra será feita.</p>
-      <a href="/estudos/?produto=colecao-2027">Explorar as amostras gratuitas →</a>
+      <a href="https://roadrunners.run/estudos/?produto=colecao-2027">Explorar as amostras gratuitas →</a>
     </div>
   </section>
   <section id="biblioteca" hidden>
+    <section id="my-deliveries" class="card" aria-labelledby="delivery-title" hidden>
+      <h2 id="delivery-title">Leituras e licenças</h2>
+      <p class="inline-notice" id="delivery-feedback" role="status" tabindex="-1"></p>
+      <div id="delivery-list"></div>
+      <button type="button" id="delivery-retry" class="secondary" hidden>Atualizar licenças</button>
+    </section>
     <div id="archive-panel" class="card" hidden>
       <span class="tag">ARQUIVO · JANEIRO A SETEMBRO DE 2026</span>
       <h2>Brasil que Corre Provas</h2>
@@ -168,7 +178,7 @@ const form=document.createElement('form');form.method='POST';form.action='/';con
     <p class="muted" id="my-access"></p>
     <h2 class="explore-title">Explore também</h2>
     <div class="discover">
-      <a href="/estudos/?produto=colecao-2027"><strong>Estudos especiais ↗</strong>Veja as oito amostras da coleção de 2027.</a>
+      <a href="https://roadrunners.run/estudos/?produto=colecao-2027"><strong>Estudos especiais ↗</strong>Veja as oito amostras da coleção de 2027.</a>
       <a href="/ads/"><strong>Publicidade ↗</strong>Conheça os espaços para sua marca nas corridas.</a>
       <a href="/eventos/"><strong>Eventos ↗</strong>Cadastre sua primeira prova ou gerencie seus eventos.</a>
     </div>
@@ -223,7 +233,7 @@ const form=document.createElement('form');form.method='POST';form.action='/';con
     <div class="card">
       <span class="tag">ADMINISTRAÇÃO</span>
       <h2>Estudos e acessos</h2>
-      <p class="book-actions"><a class="button" href="/estudo/central/?aba=clientes">Central de estudos →</a><a class="button secondary" href="/estudos/lancamento/">Central de lançamento →</a></p>
+      <p class="book-actions"><a class="button" href="/estudo/central/?aba=clientes">Central de estudos →</a><a class="button secondary" href="/estudo/central/?aba=lancamentos">Cronograma de lançamento →</a></p>
       <div id="metrics" class="metrics"></div>
       <h3>Licenças e imprensa · anual de 2026</h3>
       <p class="muted">A resposta fica disponível ao solicitante na biblioteca. Este fluxo não envia e-mail, cria vínculos ou concede acesso.</p>
@@ -247,7 +257,7 @@ const form=document.createElement('form');form.method='POST';form.action='/';con
       </details>
     </div>
   </section>
-  <script defer src="biblioteca.js?v=biblioteca-20261227"></script>
+  <script defer src="biblioteca.js?v=biblioteca-20261228-licencas"></script>
 </cfif>
   <aside class="card partner" id="partner">
     <div>

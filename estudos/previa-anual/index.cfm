@@ -42,7 +42,7 @@ try {
 </head>
 <body class="study-library">
 <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
-<header class="top"><a href="/estudos/" class="brand">ROAD RUNNERS <span>BUSINESS</span></a><a href="/estudos/#anual">Minha biblioteca →</a></header>
+<header class="top"><a href="/estudos/?interesse=anual#biblioteca" class="brand">ROAD RUNNERS <span>BUSINESS</span></a><a href="/estudos/?interesse=anual#biblioteca">Minha biblioteca →</a></header>
 <main>
 <section class="intro"><span class="eyebrow">LEITURA ANTECIPADA · ABRACEO</span><h1>Brasil que Corre Provas 2026</h1>
 <p>Uma seleção dos destaques de janeiro a dezembro de 2026, antes da divulgação pública.</p></section>
@@ -52,6 +52,6 @@ try {
 </cfloop></cfoutput>
 </section>
 <section class="card"><span class="tag">EDIÇÃO COMPLETA</span><h2>Aprofunde a análise.</h2>
-<p>Consulte na biblioteca o benefício registrado na sua conta para a compra do estudo completo.</p><a class="button" href="/estudos/#anual">Ver meu benefício →</a></section>
+<p>Consulte na biblioteca o benefício registrado na sua conta para a compra do estudo completo.</p><a class="button" href="/estudos/?interesse=anual#anual">Ver meu benefício →</a></section>
 <footer>Road Runners Business · Brasil que Corre Provas 2026</footer>
 </main></body></html>

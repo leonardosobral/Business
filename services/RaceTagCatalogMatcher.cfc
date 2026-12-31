@@ -111,14 +111,14 @@ component output="false" {
         return arguments.matches ? "match" : "different";
     }
 
-    // Enrich the short list in one read. A different domain is only a lead
-    // when BOTH full paths, including timer directory, ID and slug, agree.
+    // Include every matching technical path (timer directory + exact RaceTag ID)
+    // before name suggestions, so a missing slug or a duplicate ID stays visible.
     public array function comparisonEvents(required array ranked, required struct source, required struct location) {
         var ids=[];
         for (var suggested in arguments.ranked) arrayAppend(ids,suggested.eventId);
         var technical=addressVariants(reviewUrl(arguments.source.url,true));
         var official=addressVariants(reReplace(reviewUrl(arguments.source.publicUrl),"/$",""));
-        if (!arrayLen(ids) AND (!arrayLen(technical) OR !arrayLen(official))) return [];
+        if (!arrayLen(ids) AND !arrayLen(technical)) return [];
 
         var rows=queryExecute("WITH input AS (
             SELECT ARRAY(SELECT CAST(value AS integer) FROM jsonb_array_elements_text(CAST(:ids AS jsonb))) ranked,
@@ -136,8 +136,8 @@ component output="false" {
                 SELECT coalesce(trim(e.url_wiclax)=ANY(i.technical),false) AS technical_match,
                     coalesce(rtrim(trim(e.url_resultado),'/')=ANY(i.official),false) AS public_match
             ) urls
-            WHERE e.ativo AND (e.id_evento=ANY(i.ranked) OR (urls.technical_match AND urls.public_match))
-            ORDER BY pair_match DESC,position_in_list,e.id_evento LIMIT 8
+            WHERE e.ativo AND (e.id_evento=ANY(i.ranked) OR urls.technical_match)
+            ORDER BY pair_match DESC,technical_match DESC,position_in_list,e.id_evento LIMIT 8
         )
         SELECT c.*, (SELECT 1 FROM public.tb_resultados r WHERE r.id_evento=c.id_evento LIMIT 1) IS NOT NULL AS has_results,
             coalesce(c.source_edition<>c.candidate_edition,false) AS edition_conflict,
@@ -155,7 +155,7 @@ component output="false" {
         FROM chosen c CROSS JOIN LATERAL (
             SELECT regexp_replace(lower(public.unaccent(coalesce(c.cidade,''))), '[^a-z0-9]', '', 'g') AS catalog_city,
                    regexp_replace(lower(public.unaccent(CAST(:city AS text))), '[^a-z0-9]', '', 'g') AS source_city
-        ) cities ORDER BY c.pair_match DESC,c.position_in_list,c.id_evento",{
+        ) cities ORDER BY c.pair_match DESC,c.technical_match DESC,c.position_in_list,c.id_evento",{
             ids={value=serializeJSON(ids),cfsqltype="cf_sql_varchar"},
             technical={value=serializeJSON(technical),cfsqltype="cf_sql_varchar"},
             official={value=serializeJSON(official),cfsqltype="cf_sql_varchar"},

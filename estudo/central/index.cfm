@@ -12,7 +12,7 @@
 <cfinclude template="../../includes/estrutura/header.cfm"/>
 <main style="margin-top:-55px"><div class="runpro-main-content">
 <link rel="stylesheet" href="/assets/css/runpro-stripes.css">
-<link rel="stylesheet" href="/estudo/central/central.css?v=20261229-1">
+<link rel="stylesheet" href="/estudo/central/central.css?v=20261228-27">
 <div id="study-hub" class="business-page" data-token="<cfoutput>#encodeForHTMLAttribute(SESSION.studyCentralToken)#</cfoutput>">
   <header class="sh-head runpro-stripes">
     <div><span class="sh-eyebrow">Administração · Road Runners</span><h1>Central de estudos</h1></div>
@@ -45,5 +45,8 @@
 </div></main>
 <cfinclude template="../../includes/estrutura/footer.cfm"/>
 <cfinclude template="catalogo.cfm"/>
-<script defer src="/estudo/central/central.js?v=20261227-2"></script>
+<script defer src="/estudo/central/lancamentos.js?v=20261228-27"></script>
+<script defer src="/estudo/central/producao.js?v=20261228-27"></script>
+<script defer src="/estudo/central/atendimento.js?v=20261228-27"></script>
+<script defer src="/estudo/central/central.js?v=20261228-27"></script>
 </body></html>

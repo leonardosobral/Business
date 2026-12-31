@@ -540,6 +540,7 @@ component output=false {
         var releaseKey=launchReleaseKey();
         var latest=db("SELECT DISTINCT ON (a.detalhes->>'step') a.id,a.detalhes->>'step' AS step,
             coalesce(a.detalhes->>'reviewed_scope','') AS reviewed_scope,
+            coalesce(a.detalhes->>'signature','') AS reviewed_signature,
             coalesce((a.detalhes->>'completed')::boolean,false) AS completed,coalesce(u.name,'Administrador') AS author,
             to_char(a.criado_em AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS changed_at
             FROM estudo.auditoria_comercial a JOIN public.tb_usuarios u ON u.id=a.ator_id
@@ -549,22 +550,22 @@ component output=false {
             ORDER BY a.detalhes->>'step',a.id DESC",{releaseKey=p(releaseKey)});
         var known={};
         var scoped=false;
-        var currentScope="";
+        var approval={};
         for(var i=1;i<=latest.recordCount;i++) {
             var valid=latest.completed[i]?true:false;
             if(valid && listFind("aprovacao-anual,antecipacao-anual,abertura-anual",latest.step[i])) {
                 // A validação permanece no histórico. Um pacote diferente
                 // precisa ser validado de novo e conserva o responsável.
                 if(!scoped) {
-                    currentScope=new estudo.includes.StudyControl().currentScope();
+                    approval=new estudo.includes.StudyControl().currentApproval();
                     scoped=true;
                 }
-                valid=len(currentScope)>0 && compare(latest.reviewed_scope[i],currentScope)==0;
+                valid=len(approval.scope)>0 && compare(latest.reviewed_scope[i],approval.scope)==0 && compare(latest.reviewed_signature[i],approval.signature)==0;
             }
-            known[latest.step[i]]={"version":toString(latest.id[i]),"completed":valid,"author":latest.author[i],"changed_at":latest.changed_at[i]};
+            known[latest.step[i]]={"version":toString(latest.id[i]),"completed":valid,"outdated":(latest.completed[i] && !valid),"author":latest.author[i],"changed_at":latest.changed_at[i]};
         }
         var details=db("SELECT DISTINCT ON (a.detalhes->>'step') a.id,a.detalhes->>'step' AS step,
-            coalesce(a.detalhes->>'responsible','') AS responsible,coalesce(a.detalhes->>'notes','') AS notes,
+            coalesce(a.detalhes->>'responsible','') AS responsible,coalesce(a.detalhes->>'due','') AS due,coalesce(a.detalhes->>'notes','') AS notes,
             coalesce(u.name,'Administrador') AS author,
             to_char(a.criado_em AT TIME ZONE 'America/Sao_Paulo','DD/MM/YYYY HH24:MI') AS changed_at
             FROM estudo.auditoria_comercial a JOIN public.tb_usuarios u ON u.id=a.ator_id
@@ -573,12 +574,12 @@ component output=false {
               AND a.detalhes->>'release'=:releaseKey
             ORDER BY a.detalhes->>'step',a.id DESC",{releaseKey=p(releaseKey)});
         var knownDetails={};
-        for(var j=1;j<=details.recordCount;j++) knownDetails[details.step[j]]={"details_version":toString(details.id[j]),"responsible":details.responsible[j],"notes":details.notes[j],"details_author":details.author[j],"details_changed_at":details.changed_at[j]};
+        for(var j=1;j<=details.recordCount;j++) knownDetails[details.step[j]]={"details_version":toString(details.id[j]),"responsible":details.responsible[j],"due":details.due[j],"notes":details.notes[j],"details_author":details.author[j],"details_changed_at":details.changed_at[j]};
         var completed=0;var total=0;var partnerCompleted=0;var partnerTotal=0;
         for(var step in steps) {
             var state=structKeyExists(known,step.key)?known[step.key]:{"version":"0","completed":false,"author":"","changed_at":""};
             structAppend(step,state,true);
-            var detailsState=structKeyExists(knownDetails,step.key)?knownDetails[step.key]:{"details_version":"0","responsible":"Leo e Carlos","notes":arrayToList(step.actions,chr(10)),"details_author":"","details_changed_at":""};
+            var detailsState=structKeyExists(knownDetails,step.key)?knownDetails[step.key]:{"details_version":"0","responsible":"Leo e Carlos","due":"","notes":arrayToList(step.actions,chr(10)),"details_author":"","details_changed_at":""};
             structAppend(step,detailsState,true);
             structDelete(step,"actions");
             if(step.track=="anual") {
@@ -610,21 +611,22 @@ component output=false {
             if(compare(prior.version,expectedVersion)!=0) throw(type="StudyAccess.Conflict",message="Outro administrador atualizou esta etapa. Confira o estado atual antes de validar novamente.");
             if(prior.completed!=completed) {
                 // The draft, earlier checks, partner track and reopening a step stay independent.
-                var reviewedScope="";
+                var reviewedScope="";var decision={signature="",manifest={}};
                 if(completed && listFind("aprovacao-anual,antecipacao-anual,abertura-anual",stepKey)) {
                     new estudo.includes.StudyMaintenance().requireClear();
-                    reviewedScope=new estudo.includes.StudyControl().requireReviewed();
+                    decision=new estudo.includes.StudyControl().requireApproval();
+                    reviewedScope=decision.scope;
                 }
                 var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='anual-2026'"));
                 audit(actorId,"LAUNCH_STEP_VALIDATION","launch_checklist",product.id,
-                    {"release":current.release,"step":stepKey,"completed":completed,"previous_version":prior.version,"reviewed_scope":reviewedScope});
+                    {"release":current.release,"step":stepKey,"completed":completed,"previous_version":prior.version,"reviewed_scope":reviewedScope,"signature":decision.signature,"manifest":decision.manifest});
             }
             var result=launchChecklistState();
         }
         return result;
     }
 
-    public struct function adminUpdateLaunchStepDetails(required any actorId,required string stepKey,required string responsible,required string notes,required string expectedVersion,required string releaseKey) {
+    public struct function adminUpdateLaunchStepDetails(required any actorId,required string stepKey,required string responsible,required string notes,required string expectedVersion,required string releaseKey,string due) {
         actor(actorId,true);
         if(compare(releaseKey,launchReleaseKey())!=0) throw(type="StudyAccess.Validation",message="O cronograma mudou. Recarregue a página.");
         limitText(responsible,120);limitText(notes,2000);
@@ -638,16 +640,38 @@ component output=false {
             var current=launchChecklistState();var prior={};
             for(var step in current.steps) if(compare(step.key,stepKey)==0) prior=step;
             if(compare(prior.details_version,expectedVersion)!=0) throw(type="StudyAccess.Conflict",message="Outro administrador alterou as informações desta etapa. Seu rascunho foi preservado; confira a versão salva abaixo.");
-            if(compare(prior.responsible,owner)!=0 || compare(prior.notes,observations)!=0) {
+            // O formulário antigo não enviava prazo. Uma edição nele preserva o prazo já salvo.
+            var deadline=structKeyExists(arguments,"due") ? trim(arguments.due) : prior.due;
+            if(len(deadline) && (!reFind("^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",deadline) || !isDate(deadline) || dateFormat(deadline,"yyyy-mm-dd")!=deadline))
+                throw(type="StudyAccess.Validation",message="Confira o prazo da etapa.");
+            if(compare(prior.responsible,owner)!=0 || compare(prior.notes,observations)!=0 || compare(prior.due,deadline)!=0) {
                 var product=one(db("SELECT id FROM estudo.produtos WHERE codigo='anual-2026'"));
                 audit(actorId,"LAUNCH_STEP_DETAILS","launch_checklist",product.id,
-                    {"release":current.release,"step":stepKey,"responsible":owner,"notes":observations,"previous_version":prior.details_version});
+                    {"release":current.release,"step":stepKey,"responsible":owner,"notes":observations,"due":deadline,"previous_version":prior.details_version});
             }
             var result=launchChecklistState();
         }
         return result;
     }
 
+    public struct function centralInquiries(required any actorId,required string kind,required string term,required string page,required string bucket) {
+        actor(actorId,true);
+        if(!listFind("all,EDITORIAL,PROFISSIONAL",kind) || !listFind("all,open,closed",bucket) || !reFind("^[1-9][0-9]{0,5}$",page) || len(term)>100)
+            throw(type="StudyAccess.Validation",message="Confira os filtros do atendimento.");
+        var filters=" WHERE p.codigo='anual-2026'";
+        var params={pageOffset:{value=(val(page)-1)*25,cfsqltype="cf_sql_integer"}};
+        if(kind!="all"){filters &= " AND s.kind=:reqKind";params.reqKind=p(kind);}
+        if(bucket!="all") filters &= (bucket=="open" ? " AND s.status='PENDING'" : " AND s.status<>'PENDING'");
+        if(len(trim(term))) {
+            filters &= " AND strpos(lower(concat_ws(' ',s.id,u.name,u.email,s.empresa)),lower(:searchText))>0";
+            params.searchText=p(trim(term));
+        }
+        var found=rows(db("SELECT " & inquiryFields() & ",u.name,u.email,reviewer.name AS reviewer, count(*) over() AS matches
+            FROM estudo.solicitacoes s JOIN public.tb_usuarios u ON u.id=s.usuario_id JOIN estudo.produtos p ON p.id=s.produto_id "
+            & inquiryJoin() & " LEFT JOIN public.tb_usuarios reviewer ON reviewer.id=last_event.ator_id " & filters &
+            " ORDER BY CASE WHEN s.status='PENDING' THEN 0 ELSE 1 END,s.id DESC LIMIT 25 OFFSET :pageOffset",params));
+        return {"requests":found,"page":val(page),"matches":arrayLen(found)?found[1].matches:0};
+    }
     public struct function adminOverview(required any actorId) {
         actor(actorId,true);
         return {"campaigns":rows(db("SELECT c.id,c.codigo,c.titulo,c.status,c.version,c.beneficio_percentual,p.codigo AS produto_codigo FROM estudo.campanhas c JOIN estudo.produtos p ON p.id=c.produto_id ORDER BY c.id")),

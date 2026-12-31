@@ -376,7 +376,7 @@
     window.InscricoesEditorial?.render(root,helpers);
     window.EditorialAnual?.render(root,helpers);
     if (!revisao) {
-      root.querySelectorAll('.ae-equipe, a[href^="/estudos/lancamento/"], a[href="#plano-anual"], a[href="#maratonas-revisao"]').forEach(element=>element.remove());
+      root.querySelectorAll('.ae-equipe, a[href^="/estudos/lancamento/"], a[href^="/estudo/central/"], a[href="#plano-anual"], a[href="#maratonas-revisao"]').forEach(element=>element.remove());
     }
     const pages = Array.from(root.children);
     const pending = new Set(pages);

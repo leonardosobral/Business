@@ -87,7 +87,9 @@ transaction {
     check(choices[1].cityComparison EQ "missing" AND choices[1].stateComparison EQ "missing" AND !choices[1].sameCity,
         "Missing geography does not mean a mismatch");
     incoming.publicUrl=replace(incoming.publicUrl,"etapa","outra");
-    check(!arrayLen(matcher.comparisonEvents([],incoming,location)),"A matching technical ID alone is insufficient");
+    choices=matcher.comparisonEvents([{eventId=42339}],incoming,location);
+    check(arrayLen(choices) EQ 2 AND choices[1].eventId EQ 42337 AND !choices[1].urlMatch
+        AND choices[1].publicComparison EQ "different","The matching timer and code precede a name-only candidate even with a different slug");
     choices=matcher.comparisonEvents([{eventId=42337}],incoming,location);
     check(choices[1].nameCandidate AND choices[1].technicalComparison EQ "match" AND choices[1].publicComparison EQ "different"
         AND !choices[1].urlMatch,"A different public slug is not hidden by a matching technical reference");
@@ -109,6 +111,26 @@ transaction {
     check(!len(matcher.reviewUrl("https://example.invalid/##/race?foo=bar")) AND !len(matcher.reviewUrl("https://user@example.invalid/##/race"))
         AND !len(matcher.reviewUrl("javascript:alert(1)")),"Private or unsafe URLs are never displayed");
 }
+
+queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax='https://www.timer.example/resultados/data/1VINRA4/event.json',
+    url_resultado='https://www.timer.example/resultados/##/corrida-do-social-2026' WHERE id_evento=42339");
+social={name="CORRIDA DO SOCIAL 2026",startDate="",endDate="",
+    url="https://timer.example/resultados/data/1VINRA4/event.json",publicUrl="https://timer.example/resultados/##/corrida-do-social-2026"};
+center={city="CENTRO",state=""};
+choices=matcher.comparisonEvents([],social,center);
+check(arrayLen(choices) EQ 1 AND choices[1].eventId EQ 42339 AND choices[1].urlMatch
+    AND choices[1].cityComparison EQ "different","www aliases match despite incorrect metadata and no name candidate");
+social.url=replace(social.url,"1VINRA4","1vinra4");
+check(!arrayLen(matcher.comparisonEvents([],social,center)),"RaceTag codes are case-sensitive");
+social.url="https://another.example/resultados/data/1VINRA4/event.json";
+check(!arrayLen(matcher.comparisonEvents([],social,center)),"The ID alone on another domain is not a candidate");
+social.url="https://timer.example/resultados/data/1VINRA4/event.json";
+queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax='https://timer.example/resultados/data/1VINRA4/event.json' WHERE id_evento=42341");
+choices=matcher.comparisonEvents([],social,center);
+check(arrayLen(choices) EQ 2 AND choices[1].urlMatch AND !choices[2].urlMatch,
+    "Do not hide a competing technical reference without a public URL");
+social.publicUrl="";
+check(arrayLen(matcher.comparisonEvents([],social,center)) EQ 2,"Technical paths still provide options when the public URL is missing");
 
 writeOutput("RACETAG_CATALOG_MATCHER_OK");
 </cfscript>

@@ -1,0 +1,112 @@
+[
+ {
+  "registros": 488,
+  "data_final": "2025-06-19",
+  "concluinte": true,
+  "geral": 10,
+  "homologado": true,
+  "status_final": 0,
+  "elegiveis": 488,
+  "id_evento": 31643,
+  "local": 10
+ },
+ {
+  "registros": 55,
+  "data_final": "2025-06-19",
+  "concluinte": false,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 4,
+  "elegiveis": 0,
+  "id_evento": 31643,
+  "local": 0
+ },
+ {
+  "registros": 351,
+  "data_final": "2026-06-14",
+  "concluinte": true,
+  "geral": 20,
+  "homologado": true,
+  "status_final": 0,
+  "elegiveis": 351,
+  "id_evento": 42457,
+  "local": 10
+ },
+ {
+  "registros": 250,
+  "data_final": "2026-06-14",
+  "concluinte": false,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 4,
+  "elegiveis": 0,
+  "id_evento": 42457,
+  "local": 0
+ },
+ {
+  "registros": 2634,
+  "data_final": "2026-12-27",
+  "concluinte": true,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 0,
+  "elegiveis": 2634,
+  "id_evento": 46179,
+  "local": 0
+ },
+ {
+  "registros": 124,
+  "data_final": "2026-12-27",
+  "concluinte": false,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 2,
+  "elegiveis": 0,
+  "id_evento": 46179,
+  "local": 0
+ },
+ {
+  "registros": 275,
+  "data_final": "2026-12-27",
+  "concluinte": false,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 4,
+  "elegiveis": 0,
+  "id_evento": 46179,
+  "local": 0
+ },
+ {
+  "registros": 676,
+  "data_final": "2026-12-27",
+  "concluinte": true,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 0,
+  "elegiveis": 676,
+  "id_evento": 60405,
+  "local": 0
+ },
+ {
+  "registros": 3,
+  "data_final": "2026-12-27",
+  "concluinte": false,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 2,
+  "elegiveis": 0,
+  "id_evento": 60405,
+  "local": 0
+ },
+ {
+  "registros": 121,
+  "data_final": "2026-12-27",
+  "concluinte": false,
+  "geral": 0,
+  "homologado": true,
+  "status_final": 4,
+  "elegiveis": 0,
+  "id_evento": 60405,
+  "local": 0
+ }
+]

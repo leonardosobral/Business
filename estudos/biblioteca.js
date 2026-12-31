@@ -94,15 +94,120 @@
     }
   });
 
+  const delivery=$('#my-deliveries'), deliveryList=$('#delivery-list');
+  const deliveryFeedback=$('#delivery-feedback'), retryLicenses=$('#delivery-retry');
+  let priorReadings=false, licensesLoaded=false, licensesBusy=false, privateReads=false;
+  function accessSummary() {
+    $('#my-access').textContent=priorReadings||privateReads
+      ?'As leituras liberadas são pessoais. Abra a aba Licenças e imprensa para ver benefícios e solicitações.'
+      :licensesLoaded?'Se recebeu um convite, confirme a vigência e o e-mail da sua conta.':'';
+  }
+  function reference(grant) {
+    const match=/^anual-2026\/(\d+)\/(\d+)$/.exec(grant.scope);
+    const date=String(grant.expiresOn).split('-').reverse().join('/');
+    return (match?'Edição '+match[1]+' · pacote '+match[2]+' · ':'')+'Válido até '+date;
+  }
+  function readingCard(grant){
+    const press=grant.kind==='PRESS';
+    const card=row('O Brasil que Corre Provas 2026', (press?'Resumo de imprensa':'Estudo completo')+' · '+reference(grant));
+    const links=el('div',undefined,'book-actions'), target='/estudos/entrega/?id='+grant.releaseId;
+    const link=(text,format)=>{
+      const a=el('a',text,format?'':'button');
+      a.href=target+(format?'&formato='+format:'');
+      if(format)a.download='';
+      links.append(a);
+    };
+    link(press?'Ler resumo':'Ler estudo');
+    if(truth(grant.canPdf))link('Baixar PDF','pdf');
+    if(!press && truth(grant.canExport)){
+      link('Indicadores em CSV','export');
+      link('Indicadores em JSON','dados');
+    }
+    card.append(links);
+    return card;
+  }
+  function teamCard(license) {
+    const card=row(license.company, 'O Brasil que Corre Provas 2026 · '+reference(license));
+    const target={accessId:license.id,expectedVersion:license.version};
+    card.append(el('p','Lugares ocupados · '+license.used+' de '+license.seats));
+    for(const person of license.members) {
+      const entry=el('details');
+      entry.append(el('summary',person.name+(person.email?' · '+person.email:'')));
+      const revoke=el('button','Retirar acesso','secondary');
+      revoke.type='submit';
+      revoke.setAttribute('aria-label','Retirar acesso de '+person.name);
+      const removeForm=el('form'), verify=el('label',undefined,'check'), check=el('input');
+      check.type='checkbox';check.required=true;
+      verify.append(check,' Confirmo a retirada deste acesso e a liberação da vaga.');
+      removeForm.append(verify,revoke);
+      removeForm.addEventListener('submit',event=>{
+        event.preventDefault();
+        check.checked=false;
+        loadLicenses('revokeSeat',{...target,code:person.id});
+      });
+      entry.append(removeForm);
+      card.append(entry);
+    }
+    if(license.used<license.seats) {
+      const form=el('form'), label=el('label','E-mail do integrante da empresa');
+      const email=el('input'), assign=el('button','Atribuir acesso');
+      email.name='email'; email.type='email'; email.required=true; email.maxLength=256;
+      email.autocomplete='off'; assign.type='submit';
+      label.append(email);
+      form.append(el('p','Use o e-mail de uma conta vinculada à empresa. Para ler, atribua um lugar também ao seu e-mail.','muted'),label,assign);
+      form.addEventListener('submit',event=>{
+        event.preventDefault();
+        loadLicenses('assignSeat',{...target,email:email.value.trim()});
+      });
+      card.append(form);
+    }
+    return card;
+  }
+  async function loadLicenses(action='myLicenses',params={}) {
+    if(licensesBusy)return;
+    licensesBusy=true;
+    const editing=action!=='myLicenses', manual=editing||!retryLicenses.hidden;
+    delivery.setAttribute('aria-busy','true');
+    delivery.querySelectorAll('input,button').forEach(n=>n.disabled=true);
+    try {
+      // Os nomes de chaves podem variar com a configuração de serialização do ColdFusion.
+      const fields={releaseid:'releaseId',expireson:'expiresOn',canpdf:'canPdf',canexport:'canExport'};
+      const normalize=value=>Array.isArray(value)?value.map(normalize):value&&typeof value==='object'
+        ?Object.fromEntries(Object.entries(value).map(([k,v])=>[fields[k.toLowerCase()]||k.toLowerCase(),normalize(v)])):value;
+      const result=normalize(await api(action,params));
+      if(!truth(result?.ready)||!Array.isArray(result.readings)||!Array.isArray(result.managed))throw Error('Indisponível');
+      const readings=result.readings.filter(g=>/^[1-9]\d{0,17}$/.test(g.releaseId)&&['PERSONAL','COMPANY','PRESS'].includes(g.kind));
+      const cards=[...readings.map(readingCard),...result.managed.map(teamCard)];
+      deliveryList.replaceChildren(...cards);
+      privateReads=readings.length>0;
+      licensesLoaded=true;
+      delivery.hidden=!cards.length&&!manual;
+      retryLicenses.hidden=true;
+      deliveryFeedback.textContent=editing?(action==='assignSeat'?'Acesso atribuído.':'Lugar liberado.'):
+        manual?(cards.length?'Licenças atualizadas.':'Não há licenças disponíveis nesta conta.'):'';
+    } catch(err) {
+      delivery.hidden=false;
+      deliveryFeedback.textContent=editing && !(err instanceof TypeError) ? err.message :
+        'Não foi possível confirmar as licenças. Atualize antes de continuar.';
+      retryLicenses.hidden=false;
+    } finally {
+      licensesBusy=false;
+      delivery.setAttribute('aria-busy','false');
+      delivery.querySelectorAll('input,button').forEach(n=>n.disabled=false);
+      accessSummary();
+      if(manual && !$('#biblioteca').hidden)deliveryFeedback.focus();
+    }
+  }
+  retryLicenses.addEventListener('click',()=>loadLicenses());
+
   function renderLibrary(current,archive,preview,granted,benefit) {
     const hasArchive=canRead(archive),hasPreview=canRead(preview);
     $('#archive-panel').hidden=!hasArchive;
     $('#my-preview').hidden=!granted&&!hasPreview;
     $('#my-preview-status').textContent=$('#preview-status').textContent;
     setReader('#my-preview-link',hasPreview,'/estudos/previa-anual/');
-    $('#my-access').textContent=hasArchive||hasPreview
-      ?'As leituras liberadas são pessoais. Abra a aba Licenças e imprensa para ver benefícios e solicitações.'
-      :'Ainda não há leituras privadas disponíveis. Se você recebeu um convite, confira se entrou com o e-mail indicado.';
+    priorReadings=hasArchive||hasPreview;
+    accessSummary();
     const rights=$('#my-entitlements');
     rights.replaceChildren();
     for(const grant of current.accesses||[]) {
@@ -184,6 +289,8 @@
       link.tabIndex=selected?0:-1;
     }
     $('#partner').hidden=active.id!=='annual-link';
+    // Uma falha nas licenças não bloqueia as prévias, o acervo nem as solicitações.
+    if(active.id==='archive-link' && !licensesLoaded)loadLicenses();
     const nav=$('.tabs');
     if(active.offsetLeft<nav.scrollLeft || active.offsetLeft+active.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=active.offsetLeft-16;
   }

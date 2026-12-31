@@ -57,27 +57,82 @@ component output=false {
          )::text AS doc",{},variables.db);
         return deserializeJSON(data.doc[1]);
     }
-    // As rotas de entrega são a referência de versão. O caminho vem apenas dos
-    // três templates locais conhecidos. Não carregar nem executar arquivos indicados pelo cliente.
-    private array function assets() {
-        var results=[];
-        for(var slug in ["editorial","resumo","tendencias-2027"]) {
-            var item={"slug":slug,"web":false,"pdf":false,"edicao":0,"pacote":0};
-            for(var file in ["index.cfm","pdf.cfm"]) {
-                var template=expandPath("/estudo/anual/" & slug & "/" & file);
-                if(!fileExists(template)) continue;
-                var source=fileRead(template,"utf-8");
-                var matches=reMatch('/(var/lib/runnerhub/business-anual|mnt/linode-dados/runnerhub-business-anual)/' & slug & '/[0-9]+-[0-9]+/[a-z0-9-]+\.(pdf|html)',source);
-                if(arrayLen(matches)!=1 || !fileExists(matches[1])) continue;
-                var ident=listLast(getDirectoryFromPath(matches[1]),"/");
-                if (item.edicao && (item.edicao!=val(listFirst(ident,"-")) || item.pacote!=val(listLast(ident,"-")))) continue;
-                item.edicao=val(listFirst(ident,"-"));
-                item.pacote=val(listLast(ident,"-"));
-                item[file=="index.cfm"?"web":"pdf"]=true;
+    private struct function materialState(required struct view) {
+        var releases=new estudo.includes.StudyRelease();
+        var assets=releases.assets();
+        var signatures={"web":"","editorial":"","resumo":"","tendencias-2027":""};
+        var manifest={"reviews":""};
+        if (structKeyExists(view.selected,"edicao")) {
+            for (var piece in assets) {
+                if (view.selected.edicao!=piece.edicao || view.selected.pacote!=piece.pacote) continue;
+                signatures[piece.slug]=piece.signature;
+                if (piece.slug!="tendencias-2027") manifest[piece.slug]=piece;
             }
-            arrayAppend(results,item);
+            try {
+                var web=releases.web(view.scope);
+                if (!structIsEmpty(web) && compare(web.cutoff,view.selected.corte)==0) {
+                    signatures.web=web.signature;
+                    manifest["web"]=web;
+                }
+            } catch (any unavailable) {
+                writeLog(file="estudo",type="error",text="Conferir assinatura da edição web na Central de estudos.");
+            }
         }
-        return results;
+        return {"assets":assets,"signatures":signatures,"manifest":manifest};
+    }
+    private void function addBlocker(required struct result,required string id,required string label,required string detail) {
+        arrayAppend(result.blockers,{"id":id,"label":label,"detail":detail});
+    }
+    // A situação operacional não altera nem substitui o histórico. Uma revisão
+    // só vale para os bytes e a referência que a equipe viu ao conferir.
+    private struct function assessRelease(required struct view,required struct materials,required struct audit) {
+        var r={"scope":view.scope,"ready":false,"signature":"","signatures":materials.signatures,
+               "approvals":[],"blockers":[],"stale":[]};
+        if (!structKeyExists(view.selected,"edicao")) return r;
+        var labels={"web":"Leitura interativa","editorial":"Edição ilustrada","resumo":"Resumo gratuito"};
+        var latest={};
+        for (var note in view.history) {
+            if (structKeyExists(latest,note.item)) continue;
+            latest[note.item]=note;
+            if (structKeyExists(r.signatures,note.item) && listFind("conferido,ressalva",note.state) &&
+                (!len(r.signatures[note.item]) || !structKeyExists(note,"signature") || compare(note.signature,r.signatures[note.item]))) {
+                note["recordedState"]=note.state;
+                note["stale"]=true;
+                note.state="revisao";
+                arrayAppend(r.stale,note.item);
+            }
+        }
+        var isCurrent=false;
+        for (var candidate in view.index.edicoes)
+            if (candidate.edicao==view.selected.edicao && candidate.pacote==view.selected.pacote && candidate.edicao==view.index.recente) isCurrent=true;
+        if (!isCurrent) addBlocker(r,"edicao","Edição atual","Confira a consolidação mais recente e o último pacote disponível.");
+        if (view.selected.corte!="2026-12-31") addBlocker(r,"corte","Fechamento","Aguarde a consolidação de janeiro a 31/12/2026.");
+        if (structKeyExists(audit,"missing")) addBlocker(r,"manutencao","Manutenção da base","Consulta indisponível. Confira o notebook.");
+        else {
+            if (!audit.complete) addBlocker(r,"manutencao","Manutenção da base","Atualize e congele as consultas obrigatórias do corte.");
+            if (audit.blocked>0) addBlocker(r,"bloqueios","Regras obrigatórias",audit.blocked & " com bloqueios. Corrija os dados na origem e execute a manutenção.");
+            if (!audit.final_cut) addBlocker(r,"periodo","Período em andamento","Repita a manutenção após 31/12.");
+            if (!audit.ready && audit.complete && !audit.blocked) addBlocker(r,"manutencao","Manutenção da base","Conclua a verificação técnica.");
+        }
+        var versions=[];
+        for (var key in ["q01","q02","q03","q04","q05","q06","q07","q08","q09","q10","web","editorial","resumo"]) {
+            var label=structKeyExists(labels,key)?labels[key]:uCase(key);
+            var strict=listFind("web,editorial,resumo,q09",key)>0;
+            if (structKeyExists(labels,key) && !len(r.signatures[key])) {
+                addBlocker(r,key,label,"A versão está ausente, incompleta ou pertence a outra referência.");
+            } else if (arrayFind(r.stale,key)) {
+                addBlocker(r,key,label,"A assinatura mudou ou a decisão é anterior ao controle de versões. Confira a peça novamente.");
+            } else if (!structKeyExists(latest,key) || !listFind("conferido,ressalva",latest[key].state) ||
+                (strict && latest[key].state!="conferido")) {
+                addBlocker(r,key,label,strict?"Registre a conferência sem ressalvas.":"Confira a evidência ou registre uma ressalva fundamentada.");
+            } else arrayAppend(versions,key & "=" & latest[key].version);
+        }
+        if (!arrayLen(r.blockers)) {
+            materials.manifest.reviews=arrayToList(versions,";");
+            r.signature=new estudo.includes.StudyRelease().signature(view.scope,materials.manifest);
+            r.ready=true;
+        }
+        return r;
     }
     public string function currentScope() {
         var view=revision("anual-2026","","");
@@ -95,11 +150,13 @@ component output=false {
             WHERE caderno_id=6 AND NOT archived ORDER BY notebook_id DESC",{},variables.db);
         view["sections"]=[];
         for(var notebook in notebooks) arrayAppend(view.sections,{"id":notebook.notebook_id,"title":notebook.notebook_title});
-        view["assets"]=assets();
+        var materials=materialState(view);
+        view["assets"]=materials.assets;
+        var audit={"missing":true};
         view["today"]=dateFormat(now(),"yyyy-mm-dd");
         view["partnerReady"]=access.partnerReady();
         try {
-            var audit=new estudo.includes.StudyMaintenance().summary();
+            audit=new estudo.includes.StudyMaintenance().summary();
             // Somente agregados de cada regra. As linhas de origem permanecem no notebook.
             var rules=[];
             for(var check in audit.checks) {
@@ -115,8 +172,11 @@ component output=false {
             view["audit"]={"rules":rules,"complete":audit.complete,"ready":audit.ready,"blocked":audit.blocked,"final":audit.final_cut};
         } catch(any unavailable) {
             writeLog(file="estudo",type="error",text="Central. Conferir manutenção da base. " & left(unavailable.message,160));
+            audit={"missing":true};
             view["audit"]={"missing":true,"rules":[]};
         }
+        view["readiness"]=assessRelease(view,materials,audit);
+        view.readiness.approvals=new estudo.includes.StudyRelease().history();
         return view;
     }
     public array function save(required numeric actor,required struct formData) {
@@ -126,7 +186,7 @@ component output=false {
         for(var field in ["product","edition","packageId","scope","item","state","owner","due","evidence","expected"]) {
             if (!structKeyExists(f,field)||!isSimpleValue(f[field])) throw(type="Study.Validation",message="Preencha os campos da revisão.");
         }
-        if (!reFind("^(q0[1-9]|q10|tema-[a-z0-9_]{1,40}|base-[a-z0-9_-]{1,24}|quadro-([1-9]|[1-9][0-9]|1[01][0-9])|editorial|resumo|tendencias-2027|projeto|web|etapa-(0[1-9]|1[0-7])|v(0[1-9]|1[0-7]))$",f.item)
+        if (!reFind("^(sub-[0-9]{2}-[0-9]{2}|operacao-(1[89]|2[0-7])|pedido-[1-9][0-9]{0,17}|q0[1-9]|q10|tema-[a-z0-9_]{1,40}|base-[a-z0-9_-]{1,24}|quadro-([1-9]|[1-9][0-9]|1[01][0-9])|editorial|resumo|tendencias-2027|projeto|web|etapa-(0[1-9]|1[0-7])|v(0[1-9]|1[0-7]))$",f.item)
             || !listFind("planejado,revisao,aguardando,ressalva,conferido",f.state)
             || !reFind("^v(0|[1-9][0-9]{0,17})$",f.expected) || len(f.owner)>100 || len(f.evidence)>2000
             || (len(f.due) && (!reFind("^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",f.due)||!isDate(f.due)||dateFormat(f.due,"yyyy-mm-dd")!=f.due)))
@@ -148,6 +208,12 @@ component output=false {
                  AND detalhes->>'scope'=:scope AND detalhes->>'item'=:item ORDER BY id DESC LIMIT 1",params,variables.db);
             if (compare(f.expected,previous.recordCount?previous.vid[1]:"v0")!=0)
                 throw(type="Study.Conflict",message="Outro administrador alterou este registro. Recarregue a central para conferir a versão mais recente.");
+            if (listFind("web,editorial,resumo,tendencias-2027",f.item) && listFind("conferido,ressalva",f.state)) {
+                var versions=materialState(view).signatures;
+                if (!structKeyExists(f,"signature") || !isSimpleValue(f.signature) || !len(versions[f.item]) || compare(f.signature,versions[f.item]))
+                    throw(type="Study.Conflict",message="Material ausente, alterado ou de outra edição. Atualize a tela antes de conferir.");
+                note["signature"]=versions[f.item];
+            }
             queryExecute("INSERT INTO estudo.auditoria_comercial(ator_id,acao,entidade,entidade_id,detalhes)
                 SELECT :actor,'STUDY_REVIEW','study_control',id,CAST(:note AS jsonb)
                 FROM estudo.produtos WHERE codigo='anual-2026' RETURNING id",
@@ -157,22 +223,28 @@ component output=false {
         }
         return result;
     }
-    // A verificação humana de uma edição não se transfere à próxima.
-    public string function requireReviewed() {
+    // A prévia de prontidão não aprova a publicação nem altera o cronograma.
+    private struct function approval(required boolean saving) {
         var view=revision("anual-2026","","");
-        if(view.selected.edicao!=view.index.recente || view.selected.corte!="2026-12-31")
-            throw(type="StudyAccess.Validation",message="Aguarde a edição consolidada até 31/12.");
-        queryExecute("SELECT pg_advisory_xact_lock(20261227,hashtext(:scope))",{scope:paramText(view.scope)},variables.db);
-        var latest={};
-        for (var note in records(view.scope)) if (!structKeyExists(latest,note.item)) latest[note.item]=note.state;
-        for (var key in ["q01","q02","q03","q04","q05","q06","q07","q08","q09","q10","web","editorial","resumo"]) {
-            if (!structKeyExists(latest,key) || !listFind("conferido,ressalva",latest[key]) ||
-                (listFind("web,editorial,resumo,q09",key) && latest[key]!="conferido"))
-                throw(type="StudyAccess.Validation",message="Conclua a conferência de " & key & " na Central de estudos para a edição " & view.selected.edicao & ".");
+        if (saving) queryExecute("SELECT pg_advisory_xact_lock(20261227,hashtext(:scope))",{scope:paramText(view.scope)},variables.db);
+        view["history"]=records(view.scope);
+        var materials=materialState(view);
+        var result=assessRelease(view,materials,new estudo.includes.StudyMaintenance().summary());
+        if (!result.ready) {
+            if (saving) throw(type="StudyAccess.Validation",message="Há " & arrayLen(result.blockers) &
+                " pendências. Confira a lista em Publicações antes de aprovar.");
+            return {"scope":"","signature":""};
         }
-        for(var item in assets()) if(item.slug!="tendencias-2027" && (!item.web||!item.pdf ||
-            item.edicao!=view.selected.edicao || item.pacote!=view.selected.pacote))
-            throw(type="StudyAccess.Validation",message="Atualize a íntegra e o resumo para a edição em aprovação.");
-        return view.scope;
+        return {"scope":view.scope,"signature":result.signature,"manifest":materials.manifest};
+    }
+    public struct function currentApproval() {
+        try {return approval(false);}
+        catch (any unavailable) {return {"scope":"","signature":""};}
+    }
+    public struct function requireApproval() {
+        return approval(true);
+    }
+    public string function requireReviewed() {
+        return requireApproval().scope;
     }
 }

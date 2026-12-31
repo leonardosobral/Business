@@ -291,7 +291,7 @@
         `<b class="ed17-kicker">Metodologia e fontes do estudo</b>`;
       insert(page,context+links(root,internal?staff:list,id,revisao?'Fontes e revisão':'Fontes e critérios')+
         (id==='plano-anual'?`<nav class="ed17-jump" aria-label="Operação da equipe"><a href="/estudo/anual/carga.cfm">Carga e importações ↗</a>
-        <a href="/estudo/">Notebook ↗</a><a href="/estudos/lancamento/">Aprovação e lançamento ↗</a></nav>`:''));
+        <a href="/estudo/">Notebook ↗</a><a href="/estudo/central/?aba=lancamentos">Aprovação e lançamento ↗</a></nav>`:''));
     }
   }
 

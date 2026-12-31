@@ -1,0 +1,23 @@
+[
+ {
+  "nasc": false,
+  "id_evento": 37631,
+  "divergentes": 0,
+  "teto": 0,
+  "n": 671
+ },
+ {
+  "nasc": false,
+  "id_evento": 37633,
+  "divergentes": 0,
+  "teto": 0,
+  "n": 1
+ },
+ {
+  "nasc": true,
+  "id_evento": 37633,
+  "divergentes": 83,
+  "teto": 83,
+  "n": 103
+ }
+]

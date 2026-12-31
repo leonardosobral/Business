@@ -39,9 +39,11 @@ em cache e consulta os percursos somente se houver uma sugestão.
 
 - A origem e o cadastro aparecem lado a lado, com nome, datas, município,
   distâncias, URLs e alertas. Dados do provedor são uma prévia, não uma
-  autorização para publicar. Dois caminhos equivalentes (técnico e público)
-  em `result` / `resultados.racetag.com.br` ou com / sem `www.` podem sugerir
-  outro cadastro para conferência. Não unificam grupos nem liberam domínios.
+  autorização para publicar. A busca prioriza o endereço técnico completo:
+  domínio, diretório do cronometrador e código exato em `/data/CÓDIGO/event.json`.
+  Aceita os aliases `result` / `resultados.racetag.com.br` e com / sem `www.`.
+  Um código isolado em outro domínio ou diretório não identifica a prova.
+  Isso não unifica grupos nem libera domínios para consulta.
 - A conferência compara **UF, cidade, nome, data, distância e URL** para a
   opção escolhida. Verde (✓) indica coincidência, laranja (≈) indica comparação
   parcial, vermelho (×) indica divergência e cinza (–), falta de dados comparáveis.
@@ -49,11 +51,15 @@ em cache e consulta os percursos somente se houver uma sugestão.
   das distâncias em comum ou só uma das URLs coincidente são parciais. A URL
   considera os endereços técnico e público. A cidade é comparada separadamente
   da UF; uma UF inferida não fica verde. As cores não aprovam vínculos.
-- Ao terminar a análise da página, **Dados coincidem** já vem marcado nas
-  sugestões visíveis sem disputa pelo mesmo destino. A seleção exige uma única
-  opção provável, nome normalizado, datas, município, UF explícita e distâncias
-  coincidentes, autorização positiva na prévia e nenhum resultado ou outra
-  origem. A pré-seleção respeita escolhas feitas durante a análise. É possível
+- Ao terminar a análise, uma sugestão visível pode vir marcada se for única,
+  sem disputa pelo destino, com autorização positiva na prévia, sem origem
+  de teste nem conflito explícito de edição. Há duas formas de identificação:
+  - **Código RaceTag**: endereços técnico e público equivalentes prevalecem
+    sobre o preenchimento do cadastro. Divergências e **Já tem resultados**
+    continuam visíveis. Se só a URL técnica coincidir, confira manualmente.
+  - **Dados coincidem**: opção provável, nome normalizado, datas, município,
+    UF explícita e distâncias coincidentes, sem resultados ou URLs cadastradas.
+- A pré-seleção respeita escolhas feitas durante a análise. É possível
   desmarcar, limpar a seleção ou usar **Marcar mais seguras** para marcar
   novamente. Alterar o candidato desmarca a linha. Nada é salvo sem confirmação.
 - Em locais como `Praça da Avenida Cascata - Marilia - SP`, a UF informada

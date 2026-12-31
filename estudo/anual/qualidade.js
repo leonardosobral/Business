@@ -331,7 +331,7 @@
         <p>${esc(check.summary)}</p>${evidence}
         <p class="cq-note">A última prova com chegada pode ser anterior ao corte. Para fechar o ano, precisamos das duas janelas de 01/01 a 31/12, das fontes conciliadas, da revisão de exceções e da aprovação da edição com seu pacote. Um novo resultado isolado não encerra a revisão.</p>
         <nav class="cq-links" aria-label="Fechamento da edição"><a href="#plano-anual">Rever os dez controles →</a>
-        <a href="/estudo/anual/carga.cfm">Conferir a carga →</a><a href="/estudos/lancamento/">Conferir aprovação e lançamento →</a></nav></div>`);
+        <a href="/estudo/anual/carga.cfm">Conferir a carga →</a><a href="/estudo/central/?aba=lancamentos">Conferir aprovação e lançamento →</a></nav></div>`);
     }
     const items=names.map((title,i)=>{
       const id='Q'+String(i+1).padStart(2,'0');

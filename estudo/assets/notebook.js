@@ -152,7 +152,7 @@ async function loadEditions(){
  const items=[
   ['BASE ANUAL · 2026','Compare os meses de 2025 e 2026 e confira a carga física.','/estudo/anual/carga.cfm','Conferir carga anual','Eventos ativos · confira o período da carga'],
   ['LEITOR · RASCUNHO INTERNO','Revisar as fontes de cada capítulo antes de fechar o ano.','/estudo/anual/?ano=2026','Revisar rascunho','Congelamento #'+(c.anual_run||'—')+' · confira o corte da base'],
-  ['LANÇAMENTO · JANEIRO','Prévia pública, venda anual, imprensa e acompanhamento separado da ABRACEO.','/estudos/lancamento/','Abrir central','Janeiro a setembro permanece no arquivo']
+  ['LANÇAMENTO · JANEIRO','Prévia pública, venda anual, imprensa e acompanhamento separado da ABRACEO.','/estudo/central/?aba=lancamentos','Abrir cronograma','Janeiro a setembro permanece no arquivo']
  ];
  for(const [title,desc,href,cta,meta] of items){const card=el('article','study-card');card.append(el('h3','h6',title),el('p','',desc),el('p','study-meta',meta));const a=el('a','btn btn-warning btn-sm',cta);a.href=href;card.append(a);box.append(card);}
  const links=el('p','study-edition-links');for(const [name,section] of [['Manutenção da base',70],['Fechamento anual',69],['Arquivo de janeiro a setembro',c.mapa],['Saída anual e pendências',c.anual_secao]]){const a=el('a','btn btn-outline-light btn-sm',name);a.href='/estudo/?caderno=6&secao='+section;links.append(a);}box.append(links);

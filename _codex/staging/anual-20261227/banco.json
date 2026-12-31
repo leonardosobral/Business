@@ -1,0 +1,28 @@
+{
+ "views": {
+  "lancamento_publico": "faa31a6ed7baaf58286c5cf3e927e21c",
+  "vwbi_perfil_br_2026": "5960d1f7eebb55b41f3211ea7e3d71c4",
+  "vw_resultados_2026": "5524665b7c60ed7455fceb7d36b56aca",
+  "vw_resultados_comparativo_2025_2026": "5d6c7b6d81cbbe774e0963e6e8ab65fb",
+  "vwbi_fat_perfil_br_2026": "fddd821daa89826c4284eb5a81b954d0"
+ },
+ "bases": {
+  "fat_perfil_br_2026_20261216_r2_audit": 49152,
+  "fat_perfil_br_2026_20261227_audit": 49152,
+  "fat_perfil_br_2026_20261217": 1201364992,
+  "fat_perfil_br_2026_20261216_r2": 1201815552,
+  "fat_perfil_br_2026_20261109": 880648192,
+  "edicoes_2025_2026_20261223": 5808128,
+  "edicoes_2025_2026_20261216_r2": 5414912,
+  "fat_perfil_br_2026_20261216_audit": 32768,
+  "fat_perfil_br_2026_20261216": 1204461568,
+  "fat_perfil_br_2026_20261227": 1244692480,
+  "edicoes_2025_2026_20261216": 5373952,
+  "edicoes_2025_2026_20261227": 5808128,
+  "edicoes_2025_2026_20261217": 5414912,
+  "fat_perfil_br_2026_20261223": 1244692480,
+  "fat_perfil_br_2026_20261217_audit": 49152,
+  "fat_perfil_br_2026_20261223_audit": 49152,
+  "fat_perfil_br_2026_20261109_audit": 49152
+ }
+}

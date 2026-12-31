@@ -59,16 +59,21 @@
             URL: compareUrls(event)
         };
         const alerts = [];
-        if (/(?:^|[./_-])test(?:e)?(?:[./_-]|$)/i.test(source.url || "")) alerts.push("Origem de teste");
+        const testSource = /(?:^|[./_-])test(?:e)?(?:[./_-]|$)/i.test(source.url || "");
+        if (testSource) alerts.push("Origem de teste");
         if (count > 1) alerts.push(count + " candidatos");
         if (event.editionConflict) alerts.push("Edição diferente");
         if (event.hasResults) alerts.push("Já tem resultados");
         if (event.hasUrls && checks.URL === "missing") alerts.push("URL não comparável");
         if (source.authorization !== "yes") alerts.push(source.authorization === "no" ? "Provedor não autorizou" : "Autorização não confirmada");
-        // Colors are advisory. Never select based on the number of green fields.
-        const strong = status === "probable" && !alerts.length && !event.hasUrls && !event.urlMatch &&
+        // The server compares the full timer path, not a globally unique bare ID.
+        const code = event.technicalComparison === "match" &&
+            source.url?.match(/\/data\/([A-Za-z0-9_-]{1,128})\/event\.json$/)?.[1];
+        const sameSource = !!code && event.urlMatch && event.publicComparison === "match" &&
+            count === 1 && source.authorization === "yes" && !testSource && !event.editionConflict;
+        const sameDetails = status === "probable" && !alerts.length && !event.hasUrls && !event.urlMatch &&
             !!sameName && !!source.explicitState && !!event.sameCity && !!event.sameDate && checks.Distância === "match";
-        return { strong, checks, alerts };
+        return { strong: sameSource || sameDetails, checks, alerts, code };
     }
 
     function canMarkStrong(row) {
@@ -147,8 +152,11 @@
             info.append(grid);
             const notes = element("div", "", "ri-alerts");
             for (const alert of proof.alerts) notes.append(element("span", alert));
-            if (proof.strong) notes.append(element("span", "Dados coincidem", "ri-strong"));
-            if (event.urlMatch) notes.append(element("span", "URLs equivalentes"));
+            if (proof.code) {
+                notes.append(element("span", "Código RaceTag: " + proof.code, proof.strong ? "ri-strong" : ""));
+            } else if (proof.strong) {
+                notes.append(element("span", "Dados coincidem", "ri-strong"));
+            }
             if (notes.childElementCount) info.append(notes);
         }
 
@@ -216,7 +224,7 @@
                 row.contested = !!event && loaded.some(r => r !== row && r.choices.some(e => String(e.eventId) === String(event.eventId)));
                 if (row.contested && row.category === "strong") {
                     row.category = "review";
-                    row.node.querySelector(".ri-strong").remove();
+                    row.node.querySelector(".ri-strong").classList.remove("ri-strong");
                 }
                 row.node.hidden = !visible(row);
                 if (!row.node.hidden) shown++;

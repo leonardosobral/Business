@@ -7,6 +7,9 @@ try {
     if(!structKeyExists(FORM,'csrf') || !isSimpleValue(FORM.csrf) || compare(FORM.csrf,SESSION.businessStudyCsrf)!=0) {cfheader(statuscode=403);writeOutput('{"ok":false,"message":"Recarregue a página para continuar."}');abort;}
     param name='FORM.action' default='dashboard';
     switch(FORM.action) {
+        case 'myLicenses':
+        case 'assignSeat':
+        case 'revokeSeat': result=new estudos.includes.StudyLicensing().personal(studyActor,FORM); break;
         case 'dashboard': result=studyService.dashboard(studyActor); break;
         case 'annualInquiry':
             param name='FORM.message' default='';

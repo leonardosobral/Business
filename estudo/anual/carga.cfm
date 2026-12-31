@@ -222,7 +222,7 @@ tbody tr:hover>*{background:#fffaed}
 <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header><div class="wrap top">
 <a href="/estudos/" class="brand">ROAD RUNNERS <small>BUSINESS</small></a>
-<a href="/estudos/lancamento/">← Central de lançamento</a>
+<a href="/estudo/central/?aba=lancamentos">← Cronograma de lançamento</a>
 </div></header>
 <main class="wrap">
 <div class="launch-intro">
@@ -357,6 +357,6 @@ tbody tr:hover>*{background:#fffaed}
 </section>
 </cfoutput>
 </cfif>
-<footer><a href="/estudos/lancamento/">Central de lançamento</a> · <a href="/estudo/?caderno=6&amp;secao=69">Notebook</a> · <a href="/estudo/anual/?ano=2026">Rascunho do leitor</a></footer>
+<footer><a href="/estudo/central/?aba=lancamentos">Cronograma de lançamento</a> · <a href="/estudo/?caderno=6&amp;secao=69">Notebook</a> · <a href="/estudo/anual/?ano=2026">Rascunho do leitor</a></footer>
 </main>
 </body></html>

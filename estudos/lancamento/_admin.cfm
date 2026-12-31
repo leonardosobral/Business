@@ -11,22 +11,10 @@ if(centralValid && centralFile=='maratonas.cfm' && structKeyExists(URL,'ano')) c
 if(!centralValid) {cfheader(statuscode=403);writeOutput('Requisição não permitida.');abort;}
 if(!studyActor) {
     cfheader(statuscode=401);
-    writeOutput('<!doctype html>');
-    include "/includes/estrutura/business_html.cfm";
-    writeOutput('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Central do lançamento</title>');
-    include "/includes/estrutura/theme_head.cfm";
-    writeOutput('</head><body class="business-body"><div class="business-theme-standalone">');
-    include "/includes/estrutura/theme_switch.cfm";
-    writeOutput('</div><main><p>Esta central reúne materiais internos da equipe. <a href="/estudos/">Entre no Business com sua conta de administrador</a> e abra Gestão de convites → Central do lançamento.</p></main></body></html>');
+    writeOutput('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Cronograma de lançamento</title><p>Material de lançamento exclusivo da equipe. <a href="/estudos/?interesse=anual##gestao">Entre no Business com sua conta de administrador</a> e abra Gestão de convites → Cronograma de lançamento.</p></html>');
     abort;
 }
 try {centralIdentity=studyService.dashboard(studyActor).user;}
 catch(any denied) {cfheader(statuscode=403);writeOutput('Entre novamente com sua conta de administrador.');abort;}
-if(!centralIdentity.is_admin) {cfheader(statuscode=403);writeOutput('<!doctype html>');
-    include "/includes/estrutura/business_html.cfm";
-    writeOutput('<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Central do lançamento</title>');
-    include "/includes/estrutura/theme_head.cfm";
-    writeOutput('</head><body class="business-body"><div class="business-theme-standalone">');
-    include "/includes/estrutura/theme_switch.cfm";
-    writeOutput('</div><main><p>Materiais internos disponíveis para administradores. <a href="/estudos/">Voltar à biblioteca</a>.</p></main></body></html>');abort;}
+if(!centralIdentity.is_admin) {cfheader(statuscode=403);writeOutput('<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Cronograma de lançamento</title><p>Materiais internos disponíveis para administradores. <a href="/estudos/?interesse=anual##biblioteca">Voltar à biblioteca</a>.</p></html>');abort;}
 </cfscript>

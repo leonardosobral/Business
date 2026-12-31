@@ -80,13 +80,13 @@
   <script defer src="/estudo/anual/exportacoes.js?v=20261219-et16"></script>
   <script defer src="/estudo/anual/guia.js?v=20261227-leitura1"></script>
   <script defer src="/estudo/anual/inscricoes-editorial.js?v=20261219-et17"></script>
-  <script defer src="/estudo/anual/editorial.js?v=20261227-leitura1"></script>
+  <script defer src="/estudo/anual/editorial.js?v=central-1827"></script>
   <cfif emRevisaoAnual>
   <script defer src="/estudo/anual/qualidade-provas.js?v=20261219-q10"></script>
   <script defer src="/estudo/anual/qualidade-publicos.js?v=20261219-q10"></script>
   </cfif>
-  <script defer src="/estudo/anual/qualidade.js?v=20261227-leitura1"></script>
-  <script defer src="/estudo/anual/anual.js?v=20261227-leitura1"></script>
+  <script defer src="/estudo/anual/qualidade.js?v=central-1827"></script>
+  <script defer src="/estudo/anual/anual.js?v=central-1827"></script>
   <script defer src="/estudos/leitor/estudo.js?v=20261219-et16"></script>
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
@@ -113,7 +113,7 @@
         <a href="/estudo/">Notebook e fontes ↗</a>
         <a href="#plano-anual">Pendências da edição</a>
         <a href="#maratonas-revisao">Auditoria dos 42 km</a>
-        <a href="/estudos/lancamento/">Controle de lançamento ↗</a>
+        <a href="/estudo/central/?aba=lancamentos">Controle de lançamento ↗</a>
       </div>
     </details>
     <cfelse>
@@ -193,7 +193,7 @@
       <p>A revisão dos resultados e as pendências permanecem disponíveis à equipe. A metodologia e as limitações de cada amostra acompanham a leitura.</p>
       <a href="/estudo/anual/carga.cfm">Carga e importações ↗</a>
       <a href="/estudo/">Notebook e execuções ↗</a>
-      <a href="/estudos/lancamento/">Aprovação e lançamento ↗</a>
+      <a href="/estudo/central/?aba=lancamentos">Aprovação e lançamento ↗</a>
       <a href="#metodologia">Conferência editorial →</a>
       <a href="#edicoes">Histórico das fontes →</a>
     </aside>
