@@ -5,6 +5,7 @@ component output="false" {
 
     public struct function scopeParams(required boolean unscoped, required numeric accountId) {
         return {unscoped={value=arguments.unscoped,cfsqltype="cf_sql_bit"},
+                partner_clients={value=arrayToList(variables.partnerClients),cfsqltype="cf_sql_varchar"},
                 account_id={value=arguments.accountId,cfsqltype="cf_sql_bigint"}};
     }
 
@@ -137,20 +138,61 @@ component output="false" {
         return outcome;
     }
 
+    // Shared by the administrator preview and the locked write. Include durable
+    // decisions outside the current page, but never a superseded test mirror.
+    private string function conflictSourcesSql() {
+        return ", competing_sources AS (
+            SELECT DISTINCT ON (event_id,event_group) * FROM (
+                SELECT suggested_event_id AS event_id,event_group,id_resultado_importacao,
+                       url_resultado,url_resultado_publica,queue_status AS reason
+                FROM representatives WHERE event_group<>:event_group AND queue_status IN ('pendente','processando')
+                  AND suggested_event_id IS NOT NULL
+                UNION ALL
+                SELECT l.id_evento,l.event_group,l.id_resultado_importacao,i.url_resultado,i.url_resultado_publica,'saved'
+                FROM public.tb_resultados_importacoes_vinculos l
+                LEFT JOIN identified_imports i ON i.id_resultado_importacao=l.id_resultado_importacao AND i.event_group=l.event_group
+                WHERE l.event_group<>:event_group AND NOT EXISTS (
+                    SELECT 1 FROM ignored_tests t WHERE t.event_group=l.event_group)
+            ) sources ORDER BY event_id,event_group,(reason='saved'),id_resultado_importacao DESC
+        )";
+    }
+
+    private array function conflictDetails(required query rows,required numeric eventId) {
+        var matcher=new services.RaceTagCatalogMatcher();
+        var details=[];
+        for (var item in arguments.rows) {
+            if (val(item.event_id ?: 0) NEQ arguments.eventId) continue;
+            var technical=matcher.reviewUrl(reReplace(trim(item.url_resultado ?: ""),"[/##]+$",""),true);
+            arrayAppend(details,{number=item.id_resultado_importacao,reason=item.reason,
+                code=len(technical) ? listGetAt(technical,listLen(technical,"/")-1,"/") : "",
+                url=technical,publicUrl=matcher.reviewUrl(item.url_resultado_publica ?: "")});
+        }
+        return details;
+    }
+
+    // One scoped-to-the-review query for all proposed destinations, not one per option.
+    public void function addReviewConflicts(required string eventGroup,required array events) {
+        if (!arrayLen(arguments.events)) return;
+        var params=scopeParams(true,0);
+        var ids=[];
+        for (var choice in arguments.events) arrayAppend(ids,int(choice.eventId));
+        params.event_group={value=arguments.eventGroup,cfsqltype="cf_sql_varchar"};
+        params.targets={value=arrayToList(ids),list=true,cfsqltype="cf_sql_integer"};
+        var rows=queryExecute(representativeSql() & conflictSourcesSql() & "
+            SELECT * FROM competing_sources WHERE event_id IN (:targets) ORDER BY id_resultado_importacao DESC",params,{timeout=10});
+        for (var candidate in arguments.events) candidate.conflicts=conflictDetails(rows,candidate.eventId);
+    }
+
     // Called under both advisory locks and the submission/event row locks.
     // Approving a suggestion can only add a link, never replace a decision
     // made in another tab. Recheck the whole queue, not just the visible page.
     private struct function insertReviewedLink(required struct params) {
-        var result=queryExecute(representativeSql() & ", reviewed AS (
+        var result=queryExecute(representativeSql() & conflictSourcesSql() & ", reviewed AS (
             SELECT r.event_group,r.id_resultado_importacao,
                 CASE WHEN r.saved_link_event_id=:event_id THEN 'unchanged'
                      WHEN r.saved_link_event_id IS NOT NULL OR r.suggested_event_id IS NOT NULL
                           OR r.event_active OR r.link_source='ambiguous' THEN 'changed'
-                     WHEN EXISTS (SELECT 1 FROM representatives other
-                                  WHERE other.event_group<>r.event_group AND other.suggested_event_id=:event_id
-                                    AND other.queue_status IN ('pendente','processando'))
-                       OR EXISTS (SELECT 1 FROM public.tb_resultados_importacoes_vinculos other
-                                  WHERE other.event_group<>r.event_group AND other.id_evento=:event_id)
+                     WHEN EXISTS (SELECT 1 FROM competing_sources WHERE event_id=:event_id)
                      THEN 'conflict' ELSE 'available' END AS decision
             FROM representatives r
             WHERE r.event_group=:event_group AND r.id_resultado_importacao=:submission_number
@@ -162,9 +204,14 @@ component output="false" {
             ON CONFLICT (event_group) DO NOTHING RETURNING event_group
         )
         SELECT CASE WHEN i.event_group IS NOT NULL THEN 'saved'
-                    WHEN r.decision='available' THEN 'changed' ELSE r.decision END AS outcome
-        FROM reviewed r LEFT JOIN inserted i USING(event_group)",arguments.params,{timeout=10});
-        return {status=result.recordcount ? result.outcome[1] : "unavailable"};
+                    WHEN r.decision='available' THEN 'changed' ELSE r.decision END AS outcome,
+               s.event_id,s.id_resultado_importacao,s.reason,s.url_resultado,s.url_resultado_publica
+        FROM reviewed r LEFT JOIN inserted i USING(event_group)
+        LEFT JOIN competing_sources s ON r.decision='conflict' AND s.event_id=:event_id
+        ORDER BY s.id_resultado_importacao DESC",arguments.params,{timeout=10});
+        var response={status=result.recordcount ? result.outcome[1] : "unavailable"};
+        if (response.status EQ "conflict") response.conflicts=conflictDetails(result,arguments.params.event_id.value);
+        return response;
     }
 
     public array function searchManualLinkEvents(required string search) {
@@ -410,10 +457,30 @@ component output="false" {
     }
 
     private string function representativeSql() {
-        return variables.contextSql & ", representatives AS (
+        // Equivalent paths share the operational row only, never locks or history.
+        return variables.contextSql & ", latest_sources AS (
             SELECT DISTINCT ON (event_group) * FROM result_import_context
             WHERE queue_status NOT IN ('cancelado','arquivado')
             ORDER BY event_group, data_recebimento DESC, id_resultado_importacao DESC
+        ), mirror_pairs AS (
+            SELECT array_agg(r.id_resultado_importacao ORDER BY r.data_recebimento DESC,r.id_resultado_importacao DESC) AS calls,
+                max(r.url_resultado) FILTER (WHERE p.timer_folder<>'mycrono') AS timer_event_url,
+                max(r.url_resultado_publica) FILTER (WHERE p.timer_folder<>'mycrono') AS timer_public_url
+            FROM latest_sources r JOIN racetag_paths p USING (event_group)
+            WHERE r.queue_status IN ('pendente','processando','falhou') AND NOT p.is_test
+            GROUP BY lower(trim(r.client_id)),nullif(trim(r.external_account_id),''),p.race_code
+            HAVING count(*) BETWEEN 2 AND 3 AND count(*) FILTER (WHERE p.timer_folder<>'mycrono')=1
+                AND count(*) FILTER (WHERE p.timer_folder='mycrono')<=1
+                AND bool_and(r.event_active AND r.queue_status<>'processando') AND count(DISTINCT r.suggested_event_id)=1
+                AND (count(*) FILTER (WHERE p.timer_folder IS NULL)=0 OR
+                    (count(*) FILTER (WHERE p.timer_folder IS NULL)=1 AND (
+                        max(r.confirmed_peer) FILTER (WHERE p.timer_folder IS NULL)=max(p.url_key) FILTER (WHERE p.timer_folder<>'mycrono')
+                        OR max(r.confirmed_peer) FILTER (WHERE p.timer_folder<>'mycrono')=max(p.url_key) FILTER (WHERE p.timer_folder IS NULL)
+                    )))
+        ), representatives AS (
+            SELECT r.*, pair.timer_event_url,pair.timer_public_url FROM latest_sources r
+            LEFT JOIN mirror_pairs pair ON pair.calls[1]=r.id_resultado_importacao
+            WHERE NOT EXISTS (SELECT 1 FROM mirror_pairs older WHERE r.id_resultado_importacao IN (older.calls[2],older.calls[3]))
         )";
     }
 
@@ -512,6 +579,50 @@ component output="false" {
         ), batch_ready AS (
             SELECT * FROM batch_checked WHERE " & validSourceSql() & "
         )";
+    }
+
+    private string function originCheckSql() {
+        return representativeSql() & ", origin_checks AS (
+            SELECT r.event_group,r.id_resultado_importacao,r.client_id,r.data_url_key,r.data_recebimento,
+                   p.id_evento,p.peer_url,p.race_code,p.proof_key
+            FROM representatives r JOIN origin_pairs p USING(event_group)
+            WHERE r.queue_status='pendente' AND r.confirmed_peer IS NULL AND r.link_source<>'ambiguous'
+              AND (r.suggested_event_id IS NULL OR r.suggested_event_id=p.id_evento)
+              AND trim(r.url_resultado)=r.data_url_key
+        )";
+    }
+
+    // At most one pair per real cron tick. No remote calls while rendering the
+    // queue, inside a transaction or during dry runs. Failed probes rotate out.
+    public boolean function confirmPendingOrigin() {
+        var params=scopeParams(true,0);
+        var sql=originCheckSql();
+        var pairs=queryExecute(sql & " SELECT * FROM origin_checks ORDER BY data_recebimento,id_resultado_importacao",params,{timeout=10});
+        for (var item in pairs) {
+            var key="business-racetag-check-" & item.proof_key;
+            try {
+                if (!isNull(cacheGet(key))) continue;
+                cachePut(key,true,createTimeSpan(0,1,0,0));
+            } catch (any noCache) {
+                // A cache outage cannot attest to the origin.
+            }
+            var engine=new services.RaceTagQueueProcessor();
+            if (!engine.confirmSourcePair(item.data_url_key,item.peer_url,item.race_code,item.client_id)) return false;
+
+            params.proof={value=item.proof_key,cfsqltype="cf_sql_varchar"};
+            params.submission_number={value=item.id_resultado_importacao,cfsqltype="cf_sql_bigint"};
+            // Derive the link from the scoped proof, not a fabricated manual
+            // decision. Changing the URL, event, account or code invalidates it.
+            var saved=queryExecute(sql & "
+                INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
+                SELECT 'result_import_origin_confirmed',proof_key,'system/racetag-cron','RH'
+                FROM origin_checks WHERE proof_key=:proof AND id_resultado_importacao=:submission_number
+                RETURNING id_log",params,{timeout=10});
+            if (saved.recordcount) writeLog(file="business_result_imports",type="information",
+                text="action=origin_confirmed submission_number=#item.id_resultado_importacao# road_event_id=#item.id_evento#");
+            return saved.recordcount GT 0;
+        }
+        return false;
     }
 
     public string function scheduledCandidate() {
@@ -620,11 +731,39 @@ component output="false" {
                 WHEN lower(btrim(cod_timer)) IS DISTINCT FROM 'racezone' THEN 'unsupported_timer'
                 WHEN competing_pending.suggested_event_id IS NOT NULL THEN 'source_conflict'
                 WHEN NOT (" & validSourceSql() & ") THEN 'invalid_source'
+                WHEN confirmed_peer IS NOT NULL AND recorded_check_reason='invalid_source' THEN 'origin_mismatch'
                 WHEN recorded_check_reason IN ('authorization_unconfirmed','invalid_event','invalid_public_url') THEN recorded_check_reason
                 WHEN NOT coalesce(" & deferredCooldownSql() & ",false) THEN 'deferred_check'
                 ELSE '' END AS manual_review_reason
             FROM review_sources r LEFT JOIN competing_pending USING(suggested_event_id)
         )";
+    }
+
+    private string function queueSearchSql(required string term) {
+        // Only an explicit address may match a host or the timer's directory.
+        if (reFindNoCase("^(https?://|([a-z0-9-]+\.)+[a-z]{2,63}/)\S+$",arguments.term)) {
+            return "(position(lower(:search) IN lower(url_resultado))>0
+                OR position(lower(:search) IN lower(url_resultado_publica))>0)";
+        }
+
+        // Without a link, the public RaceTag slug is the title shown in the grid.
+        var titles="concat_ws(chr(10),nome_evento,event_tag,tag_evento_informada,
+            CASE WHEN suggested_event_id IS NULL
+                AND nullif(trim(tag_evento_informada),'') IS NULL AND nullif(trim(external_event_id),'') IS NULL
+                THEN substring(public_url_key FROM '##/?([^/?##]+)$') END)";
+        var titleTerm=":search";
+        if (find(" ",arguments.term)) {
+            titleTerm="translate(:search,'-_','  ')";
+            titles="translate(" & titles & ",'-_','  ')";
+        }
+        var predicate="position(lower(" & titleTerm & ") IN lower(" & titles & "))>0
+            OR lower(:search) IN (submission_id,CAST(id_resultado_importacao AS text),
+                CAST(suggested_event_id AS text),CAST(id_evento_informado AS text),lower(trim(external_event_id)))";
+        // RaceTag IDs can be all letters or all digits. Match the full segment only.
+        if (reFind("^[A-Za-z0-9_-]{1,128}$",arguments.term)) {
+            predicate &= " OR lower(substring(data_url_key FROM '/data/([^/]+)/event\.json$'))=lower(:search)";
+        }
+        return "(" & predicate & ")";
     }
 
     private string function queueWhere(required struct filters, required struct params) {
@@ -638,7 +777,7 @@ component output="false" {
         }
         if(len(f.search)) {
             bindings.search={value=f.search,cfsqltype="cf_sql_varchar"};
-            whereSql &= " AND position(lower(:search) IN lower(concat_ws(' ',submission_id,CAST(id_resultado_importacao AS text),CAST(suggested_event_id AS text),CAST(id_evento_informado AS text),tag_evento_informada,external_event_id,external_account_id,url_resultado,url_resultado_publica,nome_evento,event_tag)))>0";
+            whereSql &= " AND " & queueSearchSql(f.search);
         }
         return whereSql;
     }

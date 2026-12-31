@@ -111,6 +111,31 @@ component output="false" {
         return arguments.matches ? "match" : "different";
     }
 
+    // Only a single production timer directory on RaceTag's own hosts can
+    // participate in a MyCrono mirror. A code alone is never a global key.
+    public string function officialTimer(required string eventUrl, required string eventId) {
+        var address=reReplace(trim(arguments.eventUrl),"[/##]+$","");
+        if (len(address) GT 2048 OR !reFind("^https://result(?:ados)?\.racetag\.com\.br/[A-Za-z0-9_-]+/data/[A-Za-z0-9_-]{1,128}/event\.json$",address)
+            OR reFindNoCase("(^|[./_-])test(e)?([./_-]|$)",address)
+            OR compare(listGetAt(address,5,"/"),arguments.eventId) NEQ 0) return "";
+        return listGetAt(address,3,"/");
+    }
+
+    private struct function mirrorReference(required array technical, required array official) {
+        var mirror={pattern="",publicPath=""};
+        if (!arrayLen(arguments.technical)) return mirror;
+        var code=listGetAt(arguments.technical[1],listLen(arguments.technical[1],"/")-1,"/");
+        var timer=officialTimer(arguments.technical[1],code);
+        if (!len(timer)) return mirror;
+        var host="^https://result(?:ados)?\.racetag\.com\.br/";
+        var target=compare(timer,"mycrono") EQ 0 ? "[A-Za-z0-9_-]+" : "mycrono";
+        // Both timer and code are restricted above to literal path characters.
+        mirror.pattern=host & "(" & target & ")/data/" & code & "/event\.json$";
+        if (arrayLen(arguments.official) AND reFind(host & timer & "/##",arguments.official[1]))
+            mirror.publicPath=mid(arguments.official[1],find("##",arguments.official[1]),len(arguments.official[1]));
+        return mirror;
+    }
+
     // Include every matching technical path (timer directory + exact RaceTag ID)
     // before name suggestions, so a missing slug or a duplicate ID stays visible.
     public array function comparisonEvents(required array ranked, required struct source, required struct location) {
@@ -119,11 +144,13 @@ component output="false" {
         var technical=addressVariants(reviewUrl(arguments.source.url,true));
         var official=addressVariants(reReplace(reviewUrl(arguments.source.publicUrl),"/$",""));
         if (!arrayLen(ids) AND !arrayLen(technical)) return [];
+        var mirror=mirrorReference(technical,official);
 
         var rows=queryExecute("WITH input AS (
             SELECT ARRAY(SELECT CAST(value AS integer) FROM jsonb_array_elements_text(CAST(:ids AS jsonb))) ranked,
                 ARRAY(SELECT value FROM jsonb_array_elements_text(CAST(:technical AS jsonb))) technical,
                 ARRAY(SELECT value FROM jsonb_array_elements_text(CAST(:official AS jsonb))) official,
+                CAST(:mirror_pattern AS text) mirror_pattern,CAST(:mirror_public AS text) mirror_public,
                 substring(lower(public.unaccent(CAST(:title AS text))) FROM :edition) AS source_edition
         ), chosen AS MATERIALIZED (
             SELECT e.id_evento,e.nome_evento,e.cidade,e.estado,e.data_inicial,coalesce(e.data_final,e.data_inicial) AS data_final,
@@ -133,8 +160,16 @@ component output="false" {
                 urls.technical_match,urls.public_match,urls.technical_match AND urls.public_match AS pair_match
             FROM public.tb_evento_corridas e CROSS JOIN input i
             CROSS JOIN LATERAL (
-                SELECT coalesce(trim(e.url_wiclax)=ANY(i.technical),false) AS technical_match,
-                    coalesce(rtrim(trim(e.url_resultado),'/')=ANY(i.official),false) AS public_match
+                SELECT CASE WHEN i.mirror_pattern<>'' AND length(e.url_wiclax)<=2048
+                    AND e.url_wiclax !~* '(^|[./_-])test(e)?([./_-]|$)'
+                    THEN substring(rtrim(trim(e.url_wiclax),'/##') FROM i.mirror_pattern) END AS timer
+            ) mirror
+            CROSS JOIN LATERAL (
+                SELECT coalesce(trim(e.url_wiclax)=ANY(i.technical),false) OR mirror.timer IS NOT NULL AS technical_match,
+                    coalesce(rtrim(trim(e.url_resultado),'/')=ANY(i.official)
+                        OR (i.mirror_public<>'' AND rtrim(trim(e.url_resultado),'/') IN (
+                            'https://result.racetag.com.br/' || mirror.timer || '/' || i.mirror_public,
+                            'https://resultados.racetag.com.br/' || mirror.timer || '/' || i.mirror_public)),false) AS public_match
             ) urls
             WHERE e.ativo AND (e.id_evento=ANY(i.ranked) OR urls.technical_match)
             ORDER BY pair_match DESC,technical_match DESC,position_in_list,e.id_evento LIMIT 8
@@ -159,6 +194,8 @@ component output="false" {
             ids={value=serializeJSON(ids),cfsqltype="cf_sql_varchar"},
             technical={value=serializeJSON(technical),cfsqltype="cf_sql_varchar"},
             official={value=serializeJSON(official),cfsqltype="cf_sql_varchar"},
+            mirror_pattern={value=mirror.pattern,cfsqltype="cf_sql_varchar"},
+            mirror_public={value=mirror.publicPath,cfsqltype="cf_sql_varchar"},
             title={value=arguments.source.name,cfsqltype="cf_sql_varchar"},
             edition={value=variables.editionPattern,cfsqltype="cf_sql_varchar"},
             city={value=arguments.location.city,cfsqltype="cf_sql_varchar"},
@@ -176,7 +213,7 @@ component output="false" {
             var incomplete=!arrayLen(profile) OR profile[1] LTE 0;
             if (arrayLen(profile) AND incomplete) arrayDeleteAt(profile,1);
             var catalogState=uCase(trim(item.estado ?: ""));
-            var technicalUrl=reviewUrl(item.url_wiclax ?: "",true);
+            var technicalUrl=reviewUrl(reReplace(trim(item.url_wiclax ?: ""),"[/##]+$",""),true);
             var publicUrl=reviewUrl(item.url_resultado ?: "");
             arrayAppend(options,{eventId=item.id_evento,label=label & " · ID " & item.id_evento,name=item.nome_evento,
                 startDate=start,endDate=finish,place=place,distances=profile,incomplete=incomplete,

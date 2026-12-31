@@ -113,7 +113,7 @@
                 <cfelse>
                     <cfsetting requesttimeout="35"/>
                     <cfset VARIABLES.reviewService = new services.RaceTagReviewSuggestionService()/>
-                    <cfset VARIABLES.reviewData = VARIABLES.reviewService.compareSuggestion(VARIABLES.reviewSubmission)/>
+                    <cfset VARIABLES.reviewData = VARIABLES.reviewService.compareSuggestion(VARIABLES.reviewSubmission,NOT VARIABLES.reviewConfirm)/>
                     <cfset VARIABLES.reviewMatched = false/>
                     <cfloop array="#VARIABLES.reviewData.events#" item="reviewEvent">
                         <!--- Ordered fields keep the evidence stamp stable across CF struct orderings. --->

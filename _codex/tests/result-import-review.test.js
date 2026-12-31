@@ -4,7 +4,7 @@ const { readFileSync } = require("node:fs");
 const { join } = require("node:path");
 const { runInNewContext } = require("node:vm");
 const window = {};
-runInNewContext(readFileSync(join(__dirname, "../../assets/js/result-import-review.js"), "utf8"), { window });
+runInNewContext(readFileSync(join(__dirname, "../../assets/js/result-import-review.js"), "utf8"), { window, AbortController });
 const { evidence, formatDistances, markStrong } = window.ResultImportReview;
 const source = { name: "1ª CORRIDA DO CAFÉ", explicitState: true, distances: [5000, 500], authorization: "yes" };
 const event = { name: "1ª Corrida do Cafe", sameCity: true, sameDate: true, distances: [500, 5000, 5000] };
@@ -23,6 +23,8 @@ test("preselect only visible, uncontested Dados coincidem rows and respect choic
 
 test("a single exact normalized pair with all routes is eligible, never a fuzzy suggestion", () => {
     assert.equal(safe(source, event), true);
+    assert.equal(safe(source, { ...event, conflicts: [] }), true);
+    assert.equal(safe(source, { ...event, conflicts: [{ reason: "saved" }] }), false);
     assert.equal(safe(source, event, "review"), false);
     assert.equal(safe(source, event, "probable", 2), false);
     assert.equal(formatDistances([5000, 500, 1000, 21097, 0, 5000]), "500 m · 1 km · 5 km · 21,097 km");
@@ -73,6 +75,7 @@ test("a unique verified RaceTag path and public URL take priority over incomplet
     assert.equal(proof.checks.Distância, "missing");
     assert.equal(safe(incoming, { ...target, name:"Outro nome", sameDate:false }, "review"), true);
     assert.equal(safe(incoming, target, "review", 2), false);
+    assert.equal(safe(incoming, { ...target, conflicts: [{ reason: "pendente" }] }, "review"), false);
     for (const changes of [{ authorization:"no" }, { authorization:"unknown" },
         { url:"https://timer.example/teste/data/1VINRA4/event.json" }]) {
         assert.equal(safe({ ...incoming, ...changes }, target, "review"), false);
@@ -80,6 +83,66 @@ test("a unique verified RaceTag path and public URL take priority over incomplet
     for (const changes of [{ editionConflict:true }, { technicalComparison:"different" },
         { publicComparison:"missing", urlMatch:false }, { publicComparison:"different", urlMatch:false }]) {
         assert.equal(safe(incoming, { ...target, ...changes }, "review"), false);
+    }
+});
+
+test("the review shows competing sources both on comparison and when a link changes before confirmation", async () => {
+    function node(tag) {
+        return {
+            tag, children: [], dataset: {}, options: [], classList: { toggle() {} },
+            append(...children) { this.children.push(...children); },
+            replaceChildren(...children) { this.children = children; },
+            addEventListener(name, fn) { this[name] = fn; },
+            setAttribute() {}, querySelector() { return null; },
+            set innerHTML(value) { assert.fail("Source markup must not be interpreted: " + value); }
+        };
+    }
+    const read = (item, key) => item[key] ?? item[key.toUpperCase()];
+    const other = { NUMBER: 47, CODE: "X17", URL: "https://timer.example/data/X17/event.json",
+        PUBLICURL: "https://timer.example/#/corrida", REASON: "saved" };
+    for (const initial of [true, false]) {
+        const controls = new Map();
+        function control(key) {
+            if (!controls.has(key)) controls.set(key, node(key));
+            return controls.get(key);
+        }
+        Object.assign(control("#result-import-review"), { querySelector: control, showModal() {} });
+        control("#review-filter").value = "matches";
+        const button = { dataset: { submissionNumber: "12", resultImportLinkOpen: "uuid" },
+            closest: () => node("div"), hasAttribute: () => true };
+        const calls = [];
+        const conflicts = [other, { number: 48, code: "Y18", reason: "processando", url: "<img>", publicUrl: "javascript:boom()" }];
+        window.ResultImportReview.initialize({ createElement: node, querySelector: control }, [button], {
+            read, eventId: Number, candidates: data => data.events, markSuggestion() {},
+            async post(action) {
+                calls.push(action);
+                if (action === "comparar_vinculo") return { source, status: "probable",
+                    events: [{ ...event, eventId: 9, stamp: "abc", CONFLICTS: initial ? conflicts : [] }] };
+                return { STATUS: "conflict", error: "Outra fonte usa este evento.", CONFLICTS: conflicts };
+            }
+        });
+        control("[data-review-open]").click();
+        await new Promise(resolve => setImmediate(resolve));
+        const row = control("[data-review-list]").children[0];
+        const save = control("[data-review-save]");
+        if (!initial) {
+            assert.equal(row.children[0].checked, true);
+            control("#review-filter").value = "strong";
+            await save.click();
+        }
+        assert.deepEqual(calls, initial ? ["comparar_vinculo"] : ["comparar_vinculo", "confirmar_vinculo_lote"]);
+        assert.equal(row.hidden, false);
+        assert.equal(row.children[0].checked, false);
+        assert.equal(row.children[0].disabled, true);
+        assert.equal(save.disabled, true);
+        const [known, active] = row.children[2].children.filter(child => child.tag === "details");
+        assert.equal(known.open, true);
+        assert.match(known.children[0].textContent, /#47.*X17.*Vínculo salvo/);
+        assert.equal(known.children[1].textContent, other.URL);
+        assert.equal(known.children[2].children[0].href, other.PUBLICURL);
+        assert.match(active.children[0].textContent, /#48.*Y18.*Processando/);
+        assert.equal(active.children[1].textContent, "<img>");
+        assert.equal(active.children[2].children.length, 0);
     }
 });
 

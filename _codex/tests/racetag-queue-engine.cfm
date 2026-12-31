@@ -124,6 +124,51 @@ queryExecute("UPDATE tb_resultados_importacoes SET data_atualizacao=now()-interv
 check(queue.scheduledCandidate() EQ newSubmission,"A deferred submission can be picked up once the cooldown expires");
 filters={days=0,search="",status="pendente",status_publicacao="",cod_timer="",client_id="",event_group=""};
 check(arrayToList(queue.batchCandidates(filters,false,20)) EQ newSubmission,"Batch only selects the grouped latest candidate in its scope");
+transaction {
+    searchFilters=duplicate(filters);
+    searchFilters.page=1;
+    searchFilters.link="";
+    queryExecute("UPDATE tb_resultados_importacoes SET
+        url_resultado='https://resultados.racetag.com.br/bikedracena/data/ORAAF3/event.json',
+        url_resultado_publica='https://resultados.racetag.com.br/bikedracena/##/desafio-caiua',
+        tag_evento_informada='etapa-sul',id_evento_informado=901");
+    for (miss in ["bike","BIKEDRACENA","oraaf","event.json","desafio-caiua","' OR true --"]) {
+        searchFilters.search=miss;
+        searchPage=queue.queue(searchFilters,false,20);
+        check(searchPage.total EQ 0 AND searchPage.rows.recordCount EQ 0 AND searchPage.summary.pendentes[1] EQ 0
+            AND !arrayLen(queue.batchCandidates(searchFilters,false,20)),"Text must not match hidden URLs or partial codes: " & miss);
+    }
+    for (hit in ["Corrida de Teste","corrida-teste","etapa sul","12","620","901",newSubmission,"oraaf3",
+            "https://resultados.racetag.com.br/bikedracena/data/ORAAF3/event.json",
+            "resultados.racetag.com.br/bikedracena/##/desafio-caiua"]) {
+        searchFilters.search=hit;
+        searchPage=queue.queue(searchFilters,false,20);
+        check(searchPage.total EQ 1 AND searchPage.rows.submission_id[1] EQ newSubmission
+            AND searchPage.summary.pendentes_para_lote[1] EQ 1 AND arrayToList(queue.batchCandidates(searchFilters,false,20)) EQ newSubmission,
+            "Names, tags, identifiers, full codes and explicit URLs filter both the queue and the batch: " & hit);
+    }
+    check(!queue.queue(searchFilters,false,99).total,"An explicit URL cannot escape account scoping");
+    queryExecute("UPDATE tb_evento_corridas SET nome_evento='Bike - Etapa Sul' WHERE id_evento=620");
+    searchFilters.search="bike - etapa sul";
+    check(queue.queue(searchFilters,false,20).total EQ 1,"A pasted event name keeps matching with spaces and punctuation");
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL,tag_evento_informada=NULL,
+        url_resultado_publica='https://resultados.racetag.com.br/bikedracena/##/1-nac-bike'");
+    searchFilters.link="sem";
+    for (hit in ["bike","NAC BIKE","1-nac-bike"]) {
+        searchFilters.search=hit;
+        check(queue.queue(searchFilters,false,20).total EQ 1,"An unlinked event remains searchable by its displayed title: " & hit);
+    }
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado_publica='https://resultados.racetag.com.br/bikedracena/',
+        external_account_id='bike-team',url_resultado='https://resultados.racetag.com.br/bikedracena/data/ABC/event.json'");
+    searchFilters.search="bike";
+    check(!queue.queue(searchFilters,true,0).total,"A timer directory and external account are not event tags");
+    searchFilters.search="ABC";
+    check(queue.queue(searchFilters,true,0).total EQ 1,"A code made of letters alone is a valid full code");
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado='https://timer.example/data/47116/event.json'");
+    searchFilters.search="47116";
+    check(queue.queue(searchFilters,true,0).total EQ 1,"Numeric codes are searchable on a private timer domain");
+    transaction action="rollback";
+}
 function setFixtureSource(required string sourceUrl, required numeric submissionNumber) {
     queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=:technical_url WHERE id_resultado_importacao=:submission",
         {technical_url={value=arguments.sourceUrl,cfsqltype="cf_sql_varchar"},
@@ -135,6 +180,69 @@ check(queue.scheduledCandidate() EQ "","Cron excludes an untrusted client's cust
 queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone' WHERE id_resultado_importacao IN (11,12)");
 queryExecute("UPDATE tb_conta_integracoes_resultados SET client_id='timer-racezone' WHERE id_conta=20");
 check(queue.scheduledCandidate() EQ newSubmission,"Cron selects the latest linked pending item for the trusted provider on Chip Amazônia");
+transaction {
+    // Same timer and exact code as the catalogue, without a prior import,
+    // matching public slug or a manual decision. The event already has results.
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL,
+        url_resultado='https://timer.example/resultados/data/1VINRA4/event.json',
+        url_resultado_publica='https://timer.example/resultados/##/outro-titulo'");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax='https://www.timer.example/resultados/data/1VINRA4/event.json',
+        url_resultado='https://www.timer.example/resultados/##/social' WHERE id_evento=620");
+    byCode=queue.submission(newSubmission,false,20);
+    check(byCode.suggested_event_id[1] EQ 620 AND byCode.link_source[1] EQ "url"
+        AND !val(byCode.id_evento[1] ?: "") AND !val(byCode.saved_link_event_id[1] ?: "")
+        AND queue.submission(newSubmission,false,99).recordCount EQ 0,
+        "The technical alias resolves without a GET write, forged manual decision or cross-account access");
+    check(queue.scheduledCandidate() EQ newSubmission AND arrayToList(queue.batchCandidates(filters,false,20)) EQ newSubmission,
+        "The latest update reaches cron and batch without opening the review");
+    codeFilters=duplicate(filters);
+    codeFilters.page=1;
+    codeFilters.link="sem";
+    check(queue.queue(codeFilters,false,20).total EQ 0,"The match leaves Sem vínculo");
+    codeFilters.link="com";
+    check(queue.queue(codeFilters,false,20).total EQ 1,"The match counts once in Com vínculo");
+    queue.deferProcessing(newSubmission,true,0,"O provedor desautorizou o envio dos resultados.",false,"authorization_denied");
+    check(queue.submission(newSubmission,true,0).triage_status[1] EQ "nao_importar"
+        AND queue.scheduledCandidate() EQ "" AND !arrayLen(queue.batchCandidates(filters,false,20)),
+        "A linked group still respects provider denial and the recheck delay");
+    queryExecute("UPDATE tb_resultados_importacoes SET erro_codigo=NULL,erro_detalhe=NULL");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_event_id='1vinra4' WHERE id_resultado_importacao=12");
+    check(queue.scheduledCandidate() EQ "" AND !queue.submission(newSubmission,true,0).event_active[1],
+        "An older call cannot mask a conflicting ID on the latest alias");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_event_id=NULL");
+    queryExecute("INSERT INTO tb_evento_corridas (id_evento,nome_evento,tag,data_inicial,data_final,url_wiclax)
+        SELECT 621,'Outro cadastro','outro-cadastro',data_inicial,data_final,
+            'https://timer.example/resultados/data/1VINRA4/event.json' FROM tb_evento_corridas WHERE id_evento=620");
+    check(queue.submission(newSubmission,true,0).link_source[1] EQ "ambiguous" AND queue.scheduledCandidate() EQ "",
+        "An exact and an alias match on different targets require review");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=NULL,
+        url_resultado='https://timer.example/resultados/##/outro-titulo' WHERE id_evento=621");
+    check(queue.submission(newSubmission,true,0).link_source[1] EQ "ambiguous" AND queue.scheduledCandidate() EQ "",
+        "Conflicting public and technical references do not pick an arbitrary winner");
+    queryExecute("UPDATE tb_evento_corridas SET ativo=false WHERE id_evento=621");
+    check(queue.scheduledCandidate() EQ newSubmission,"An inactive candidate is excluded");
+    queryExecute("UPDATE tb_evento_corridas SET url_resultado='https://timer.example/resultados/##/outro-titulo' WHERE id_evento=620");
+    for (differentPath in ["other.example/resultados/data/1VINRA4","www.timer.example/outro/data/1VINRA4",
+            "www.timer.example/resultados/data/1vinra4","www.timer.example/resultados/data/1VINRA42"]) {
+        queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:url WHERE id_evento=620",
+            {url={value="https://" & differentPath & "/event.json",cfsqltype="cf_sql_varchar"}});
+        check(!queue.submission(newSubmission,true,0).event_active[1] AND queue.scheduledCandidate() EQ "",
+            "A matching public slug cannot override a different technical identity: " & differentPath);
+    }
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=NULL WHERE id_evento=620");
+    check(queue.scheduledCandidate() EQ newSubmission,"Keep legacy matching when only a public reference is registered");
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado='https://www.timer.example/resultados/data/1VINRA4/event.json'");
+    queryExecute("UPDATE tb_evento_corridas SET url_resultado=NULL,
+        url_wiclax='https://timer.example/resultados/data/1VINRA4/event.json' WHERE id_evento=620");
+    check(queue.scheduledCandidate() EQ newSubmission,"The www alias works in either direction");
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado='https://resultados.racetag.com.br/crono/data/ABC/event.json'");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax='https://result.racetag.com.br/crono/data/ABC/event.json' WHERE id_evento=620");
+    check(queue.scheduledCandidate() EQ newSubmission,"The official RaceTag hosts are equivalent for the same timer and ID");
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=replace(url_resultado,'/crono/','/crono-test/')");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=replace(url_wiclax,'/crono/','/crono-test/') WHERE id_evento=620");
+    check(queue.scheduledCandidate() EQ "","Host expansion does not promote test origins");
+    transaction action="rollback";
+}
 setFixtureSource(partnerAlias,11);
 setFixtureSource(partnerAlias,12);
 check(queue.scheduledCandidate() EQ newSubmission,"Cron also selects another technical origin from that provider without a separate registration");
@@ -389,6 +497,7 @@ transaction {
         WHERE id_resultado_importacao=1662");
     queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='cancelado' WHERE id_resultado_importacao IN (11,12)");
     holdBatch=duplicate(holdFilters);
+    holdBatch.search="HoldReview";
     holdBatch.status="pendente";
     holdBatch.link="com";
     check(queue.submission(holdNewer,false,20).suggested_event_id[1] EQ 1664
@@ -577,7 +686,7 @@ transaction {
 transaction {
     suggestionFilters=duplicate(reviewFilters);
     suggestionFilters.link="sem";
-    suggestionFilters.search="fixture-suggestion-rank";
+    suggestionFilters.search="https://resultados.racetag.com.br/fixture-suggestion-rank/";
     queryExecute("INSERT INTO public.tb_resultados_importacoes (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
         SELECT 1200+n,CAST('00000000-0000-4000-8000-' || lpad(CAST(1200+n AS text),12,'0') AS uuid),
             'fixture-timer','https://resultados.racetag.com.br/fixture-suggestion-rank/data/S' || n || '/event.json',
@@ -654,7 +763,7 @@ transaction {
                 ELSE 'https://resultados.racetag.com.br/fixture-perf-history/data/HISTORY/event.json' END,
             'https://resultados.racetag.com.br/fixture-perf-history/',now()+n*interval '1 second'
         FROM generate_series(0,29) AS n");
-    perfFilters={days=1,search="fixture-perf-history",status="processado",status_publicacao="",cod_timer="",client_id="",event_group="",page=3};
+    perfFilters={days=1,search="https://resultados.racetag.com.br/fixture-perf-history/",status="processado",status_publicacao="",cod_timer="",client_id="",event_group="",page=3};
     perfGrouped=queue.queue(perfFilters,false,20);
     check(isQuery(perfGrouped.timers) AND isQuery(perfGrouped.clients)
         AND valueList(perfGrouped.timers.cod_timer) EQ "older-timer,racezone"
@@ -928,6 +1037,165 @@ publishArgs={
     eventId=620,eventPayload=eventPayload,resultsResponse=resultsResponse,sourceEvent=sourceEvent,
     eventUrl=canonical,publicUrl=publicUrl,submissionId=newSubmission,unscoped=false,accountId=20,automated=true
 };
+
+transaction {
+    testUrl="https://resultados.racetag.com.br/racezone-test/data/DFW15X/event.json";
+    liveUrl=replace(testUrl,"/racezone-test/","/cronotime/");
+    queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',id_evento=NULL, url_resultado=:u,url_resultado_publica=''",{u=testUrl});
+    check(queue.submission(newSubmission,true,0).queue_status[1] EQ "pendente","No official counterpart: do not silently hide a test");
+    check(queue.saveManualLink(newSubmission,620,0,123).status EQ "saved","Previous manual test decision");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:u WHERE id_evento=620",{u=liveUrl});
+    testRow=queue.submission(newSubmission,true,0);
+    check(testRow.ignored_test[1] AND testRow.queue_status[1] EQ "arquivado" AND testRow.status_processamento[1] EQ "pendente"
+        AND testRow.is_superseded[1] AND queue.scheduledCandidate() EQ "" AND !arrayLen(queue.batchCandidates(reviewFilters,true,0)),
+        "An official catalog entry retires the test group without deleting or processing it");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=NULL WHERE id_evento=620");
+    setFixtureSource(liveUrl,11);
+    queryExecute("UPDATE tb_resultados_importacoes SET external_account_id='foreign' WHERE id_resultado_importacao=11");
+    check(!queue.submission(newSubmission,true,0).ignored_test[1],"Another account is not evidence of an official webhook");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_account_id=NULL WHERE id_resultado_importacao=11");
+    check(queue.submission(newSubmission,true,0).ignored_test[1] AND queue.saveManualLink(oldSubmission,620,0,123,true).status EQ "saved"
+        AND queue.scheduledCandidate() EQ oldSubmission,"An older official webhook wins even with an existing manual test link");
+    queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='falhou' WHERE id_resultado_importacao=11");
+    check(queue.submission(newSubmission,true,0).ignored_test[1],"A failed real import must not activate the test");
+    transaction action="rollback";
+}
+
+for (reversePair in [false,true]) {
+    transaction {
+        rrOfficial="https://resultados.racetag.com.br/acrono/data/3IFHH8/event.json";
+        privateOrigin="https://timing.example.org/resultados/racetag/data/3IFHH8/event.json";
+        rrCurrent=reversePair ? rrOfficial : privateOrigin;
+        rrPeer=reversePair ? privateOrigin : rrOfficial;
+        rrFile=duplicate(eventPayload);
+        rrFile.id="3IFHH8";
+        rrFile.tenantId="11111111-1111-4111-8111-111111111111";
+        rrFile.cloudId="22222222-2222-4222-8222-222222222222";
+        rrFile.openResultsEnabled=true;
+        request.fixtureProvider={};
+        request.fixtureReads=[];
+        request.fixtureProvider[hash(rrCurrent,"SHA-256")]=rrFile;
+        request.fixtureProvider[hash(rrPeer,"SHA-256")]=duplicate(rrFile);
+        queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',url_resultado=:u,id_evento=NULL,url_resultado_publica=''",{u=rrCurrent});
+        queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:u WHERE id_evento=620",{u=rrPeer});
+        check(!queue.submission(newSubmission,true,0).event_active[1] AND queue.scheduledCandidate() EQ "" AND !arrayLen(request.fixtureReads),
+            "No link or downloads from a shared code alone");
+        for (missing in ["cloudId","tenantId","id","routes"]) {
+            badFile=duplicate(rrFile);
+            structDelete(badFile,missing);
+            check(!engine.sameProviderEvent(rrFile,badFile,rrFile.id),"Missing identity field: " & missing);
+        }
+        badFile=duplicate(rrFile);
+        badFile.tenantId=rrFile.cloudId;
+        check(!engine.sameProviderEvent(rrFile,badFile,rrFile.id) AND !engine.sameProviderEvent(rrFile,rrFile,"3ifhh8"),
+            "Same code on a different tenant or different code case is not equivalent");
+        check(!engine.confirmSourcePair(rrCurrent,rrPeer,rrFile.id,"untrusted") AND !arrayLen(request.fixtureReads),
+            "Unregistered client never triggers remote validation");
+        check(queue.confirmPendingOrigin() AND arrayLen(request.fixtureReads) EQ 2 AND !queue.confirmPendingOrigin(),
+            "Only one proof is recorded for two validated files");
+        linkedOrigin=queue.submission(newSubmission,true,0);
+        check(linkedOrigin.link_source[1] EQ "confirmed_origin" AND linkedOrigin.confirmed_peer[1] EQ rrPeer
+            AND queue.scheduledCandidate() EQ newSubmission AND !val(linkedOrigin.saved_link_event_id[1] ?: 0),
+            "A verified pair enables the regular cron without inventing a manual link");
+        setFixtureSource(rrPeer,11);
+        check(arrayToList(queue.batchCandidates(reviewFilters,true,0)) EQ newSubmission AND queue.scheduledCandidate() EQ newSubmission
+            AND !queue.processingCandidate(oldSubmission,true,0).recordCount,"Only the latest of the two confirmed sources competes");
+        if (!reversePair) {
+            request.fixtureProvider[hash(rrPeer,"SHA-256")].openResultsEnabled=false;
+            check(engine.processScheduled(newSubmission).reason EQ "authorization_denied","Live denial by the registered timer is decisive");
+            request.fixtureProvider[hash(rrPeer,"SHA-256")]=badFile;
+            check(engine.processScheduled(newSubmission).reason EQ "invalid_source","Changed provider identity stops a formerly confirmed link");
+            queue.deferProcessing(newSubmission,true,0,"Identidade divergente",false,"invalid_source");
+            check(queue.queue(reviewFilters,true,0).summary.pendentes_bloqueados[1] EQ 1
+                AND !arrayLen(queue.batchCandidates(reviewFilters,true,0)),"A changed identity is blocked in the UI");
+            request.fixtureProvider[hash(rrPeer,"SHA-256")]=duplicate(rrFile);
+            request.fixtureProvider[hash(replace(rrCurrent,"event.json","results.json"),"SHA-256")]=deserializeJSON(resultsResponse.fileContent);
+            check(engine.processScheduled(newSubmission).status EQ "processado" AND queue.scheduledCandidate() EQ ""
+                AND queryExecute("SELECT url_wiclax FROM tb_evento_corridas WHERE id_evento=620").url_wiclax[1] EQ rrOfficial,
+                "A current authorized update keeps the saved timer link and retires older calls");
+        } else {
+            queryExecute("UPDATE tb_evento_corridas SET url_wiclax=replace(url_wiclax,'timing.example.org','other.example.org') WHERE id_evento=620");
+            check(!queue.submission(newSubmission,true,0).event_active[1],"Changing the registered origin invalidates proof");
+        }
+        transaction action="rollback";
+    }
+}
+
+// Exercise actual publication in both directions, including a newer MyCrono
+// webhook arriving while the timer's previous submission is still pending.
+transaction {
+    platform="https://resultados.racetag.com.br/";
+    timerPath="trcrono/data/1I5RDZ5/event.json";
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:technical WHERE id_evento=620",{technical=platform & timerPath});
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL,url_resultado_publica=''");
+    for (otherSource in [platform & "mycrono-test/data/1I5RDZ5/event.json",platform & "timer2/data/1I5RDZ5/event.json",
+            platform & "mycrono/data/1i5rdz5/event.json","https://timer.example/mycrono/data/1I5RDZ5/event.json"]) {
+        queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=:technical",{technical=otherSource});
+        check(!queue.submission(newSubmission,true,0).event_active[1] AND queue.scheduledCandidate() EQ "",
+            "A different timer, code, domain or test folder is not a mirror: " & otherSource);
+    }
+    queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=:technical",
+        {technical=platform & "mycrono/data/1I5RDZ5/event.json"});
+    queryExecute("INSERT INTO tb_evento_corridas (id_evento,nome_evento,tag,data_inicial,data_final,url_wiclax)
+        SELECT 621,'Outro timer','outro-timer',data_inicial,data_final,replace(url_wiclax,'trcrono','timer2')
+        FROM tb_evento_corridas WHERE id_evento=620");
+    check(queue.submission(newSubmission,true,0).link_source[1] EQ "ambiguous" AND queue.scheduledCandidate() EQ "",
+        "A mirror code shared by two active events is ambiguous");
+    queryExecute("UPDATE tb_evento_corridas SET ativo=false WHERE id_evento=621");
+    setFixtureSource(platform & timerPath,11);
+    queryExecute("UPDATE tb_resultados_importacoes SET external_account_id='different' WHERE id_resultado_importacao=11");
+    check(queue.scheduledCandidate() EQ "" AND queue.queue(reviewFilters,true,0).summary.pendentes_bloqueados[1] EQ 2,
+        "The mirror rule does not merge external accounts");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_account_id=NULL WHERE id_resultado_importacao=11");
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax=replace(url_wiclax,'trcrono','mycrono') WHERE id_evento=620");
+    setFixtureSource(platform & "timer2/data/1I5RDZ5/event.json",12);
+    check(queue.scheduledCandidate() EQ "" AND queue.queue(reviewFilters,true,0).summary.pendentes_bloqueados[1] EQ 2,
+        "Two real timers cannot become one through a shared MyCrono entry");
+    transaction action="rollback";
+}
+
+for (mirrorCase in ["mirror","timer","both"]) {
+    transaction {
+        raceCode=mirrorCase EQ "timer" ? "DYN0TE" : "1I5RDZ5";
+        timerBase="https://resultados.racetag.com.br/trcrono/";
+        timerUrl=timerBase & "data/" & raceCode & "/event.json";
+        timerPublic=timerBase & "##/corrida-real";
+        mirrorUrl=replace(timerUrl,"/trcrono/","/mycrono/");
+        mirrorPublic=replace(timerPublic,"/trcrono/","/mycrono/");
+        queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:technical,url_resultado=:official WHERE id_evento=620",
+            {technical=mirrorCase EQ "mirror" ? timerUrl : mirrorUrl,official=mirrorCase EQ "mirror" ? timerPublic : mirrorPublic});
+        mirrorArgs=duplicate(publishArgs);
+        mirrorArgs.sourceEvent.id=raceCode;
+        mirrorArgs.eventPayload.id=raceCode;
+        mirrorArgs.eventUrl=mirrorCase EQ "timer" ? timerUrl : mirrorUrl;
+        mirrorArgs.publicUrl=mirrorCase EQ "timer" ? timerPublic : mirrorPublic;
+        queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL,url_resultado=:technical,url_resultado_publica=:official",
+            {technical=mirrorArgs.eventUrl,official=mirrorArgs.publicUrl});
+        if (mirrorCase EQ "both") {
+            queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=:technical,url_resultado_publica=:official
+                WHERE id_resultado_importacao=11",{technical=timerUrl,official=timerPublic});
+            check(queue.submission(oldSubmission,true,0).event_group[1] NEQ queue.submission(newSubmission,true,0).event_group[1],
+                "MyCrono does not rewrite the timer's audit group");
+            queryExecute("UPDATE tb_resultados_importacoes SET open_results_enabled=false WHERE id_resultado_importacao=12");
+            check(!arrayLen(queue.batchCandidates(reviewFilters,false,20)),"An older mirror must not bypass the latest provider hold");
+            queryExecute("UPDATE tb_resultados_importacoes SET open_results_enabled=true WHERE id_resultado_importacao=12");
+        }
+        mirrorFilters=duplicate(reviewFilters);
+        mirrorFilters.link="com";
+        mirrorPage=queue.queue(mirrorFilters,false,20);
+        check(mirrorPage.total EQ 1 AND mirrorPage.summary.pendentes[1] EQ 1 AND mirrorPage.summary.pendentes_bloqueados[1] EQ 0
+            AND mirrorPage.rows.suggested_event_id[1] EQ 620 AND queue.scheduledCandidate() EQ newSubmission
+            AND arrayToList(queue.batchCandidates(mirrorFilters,false,20)) EQ newSubmission
+            AND !queue.processingCandidate(oldSubmission,true,0).recordCount,"One current candidate per mirror: " & mirrorCase);
+        mirrorPublication=engine.publish(argumentCollection=mirrorArgs);
+        savedPair=queryExecute("SELECT url_wiclax,url_resultado FROM tb_evento_corridas WHERE id_evento=620");
+        check(mirrorPublication.total EQ 1 AND compare(savedPair.url_wiclax[1],timerUrl) EQ 0
+            AND compare(savedPair.url_resultado[1],timerPublic) EQ 0 AND queue.scheduledCandidate() EQ ""
+            AND queue.submission(oldSubmission,false,20).queue_status[1] EQ "arquivado",
+            "Successful publication leaves only the timer's real URLs and no repeat: " & mirrorCase);
+        transaction action="rollback";
+    }
+}
 
 transaction {
     // A sender-controlled key (or an unrelated audit row) must not identify a discovery.
@@ -1250,9 +1518,22 @@ transaction {
     check(queue.saveManualLink(expressSource,620,0,123,true).status EQ "changed","Batch never overwrites an intervening link");
     queryExecute("UPDATE public.tb_resultados_importacoes SET open_results_enabled=true WHERE id_resultado_importacao IN (70,73)");
     check(queue.saveManualLink(staleExpressSource,801,0,123,true).status EQ "unavailable","Batch rejects old webhook");
-    check(queue.saveManualLink(failedLinkSource,801,0,123,true).status EQ "conflict","Batch rejects competing sources");
+    conflictChoice=[{eventId=801},{eventId=622}];
+    queue.addReviewConflicts(queue.submission(failedLinkSource,true,0).event_group[1],conflictChoice);
+    conflictReply=queue.saveManualLink(failedLinkSource,801,0,123,true);
+    check(conflictReply.status EQ "conflict" AND arrayLen(conflictReply.conflicts) EQ 1
+        AND arrayLen(conflictChoice[1].conflicts) EQ 1 AND !arrayLen(conflictChoice[2].conflicts)
+        AND conflictChoice[1].conflicts[1].number EQ conflictReply.conflicts[1].number
+        AND conflictReply.conflicts[1].code EQ "EXPRESS" AND conflictReply.conflicts[1].url EQ trustedExpressTechnical,
+        "Batch preview and locked conflict identify the same pending source");
     check(queue.submission(expressSource,true,0).queue_status[1] EQ "pendente"
         AND queue.submission(expressSource,true,0).tentativas[1] EQ 0,"Approval never processes a result");
+    queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='processado',
+            url_resultado_publica='https://timing.example.org/?key=must-not-be-shown'
+        WHERE public_id=CAST(:submission AS uuid)",{submission=expressSource});
+    savedConflict=queue.saveManualLink(failedLinkSource,801,0,123,true);
+    check(savedConflict.status EQ "conflict" AND savedConflict.conflicts[1].reason EQ "saved"
+        AND !len(savedConflict.conflicts[1].publicUrl),"A saved decision is visible but sensitive URL parameters are not");
     transaction action="rollback";
 }
 cachePut(spRoutesKey,{routes=[]},createTimeSpan(0,0,5,0));

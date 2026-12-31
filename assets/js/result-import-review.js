@@ -46,6 +46,10 @@
         return pair.includes("different") ? "different" : "missing";
     }
 
+    function hasConflicts(event) {
+        return Array.isArray(event?.conflicts) && event.conflicts.length > 0;
+    }
+
     function evidence(source, event, status, count) {
         const a = normalized(source.name), b = normalized(event.name);
         const sameName = a && a === b;
@@ -73,7 +77,7 @@
             count === 1 && source.authorization === "yes" && !testSource && !event.editionConflict;
         const sameDetails = status === "probable" && !alerts.length && !event.hasUrls && !event.urlMatch &&
             !!sameName && !!source.explicitState && !!event.sameCity && !!event.sameDate && checks.Distância === "match";
-        return { strong: sameSource || sameDetails, checks, alerts, code };
+        return { strong: !hasConflicts(event) && (sameSource || sameDetails), checks, alerts, code };
     }
 
     function canMarkStrong(row) {
@@ -115,10 +119,36 @@
             const obj = {};
             for (const key of ["name", "startDate", "endDate", "place", "url", "publicUrl", "distances", "authorization",
                 "explicitState", "eventId", "label", "sameCity", "sameDate", "hasUrls", "hasResults", "urlMatch", "editionConflict", "stamp", "incomplete",
-                "stateComparison", "cityComparison", "nameCandidate", "technicalComparison", "publicComparison"]) {
+                "stateComparison", "cityComparison", "nameCandidate", "technicalComparison", "publicComparison", "conflicts"]) {
                 obj[key] = read(record, key);
             }
             return obj;
+        }
+
+        function drawConflicts(target, conflicts) {
+            const reasons = { saved: "Vínculo salvo", pendente: "Pendente", processando: "Processando" };
+            for (const source of conflicts) {
+                const number = read(source, "number"), code = read(source, "code");
+                const reason = reasons[read(source, "reason")];
+                const detail = element("details");
+                detail.open = true;
+                detail.append(element("summary", ["Outra fonte" + (number ? " #" + number : ""),
+                    code && "Código " + code, reason].filter(Boolean).join(" · "), "text-warning"));
+                const url = read(source, "url"), publicUrl = read(source, "publicUrl");
+                if (url) detail.append(element("div", url));
+                if (publicUrl) {
+                    const line = element("div", publicUrl);
+                    if (/^https:\/\//i.test(publicUrl)) {
+                        const link = element("a", publicUrl);
+                        link.href = publicUrl;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        line.replaceChildren(link);
+                    }
+                    detail.append(line);
+                }
+                target.append(detail);
+            }
         }
 
         function details(box, item, id) {
@@ -184,6 +214,7 @@
                 select.selectedIndex = row.index;
                 select.addEventListener("change", () => {
                     row.index = select.selectedIndex;
+                    row.error = "";
                     row.touched = true;
                     row.checked = false;
                     draw(row);
@@ -194,6 +225,7 @@
             }
             target.append(element("strong", event.name));
             details(target, event, "ID " + event.eventId);
+            if (hasConflicts(event)) drawConflicts(target, event.conflicts);
             check.setAttribute("aria-label", "Vincular " + label.textContent + " a " + event.name + " · ID " + event.eventId);
             check.addEventListener("change", () => {
                 row.touched = true;
@@ -230,7 +262,7 @@
                 if (!row.node.hidden) shown++;
                 row.node.classList.toggle("is-marked", row.checked);
                 row.check.checked = row.checked;
-                row.check.disabled = !row.choices.length || saving || !!row.done;
+                row.check.disabled = !event || hasConflicts(event) || saving || !!row.done;
                 const select = row.node.querySelector("select");
                 if (select) select.disabled = saving || !!row.done;
                 if (!row.note) continue;
@@ -238,7 +270,8 @@
                 const duplicate = row.checked && ids.indexOf(id) !== ids.lastIndexOf(id);
                 if (visible(row) && !row.checked && canMarkStrong(row)) available++;
                 row.note.className = "ri-notes " + (row.done ? "text-success" : "text-warning");
-                row.note.textContent = row.done || row.error || (duplicate ? "Desmarque o destino repetido." :
+                row.note.textContent = row.done || row.error || (hasConflicts(event) ? "Confira o vínculo individualmente na fila." :
+                    duplicate ? "Desmarque o destino repetido." :
                     row.contested ? "Também sugerida para outro envio." : "");
             }
             for (const option of filter.options) {
@@ -350,6 +383,14 @@
                         const status = read(result, "status");
                         if (result.error || !["saved", "unchanged"].includes(status)) {
                             row.error = result.error || "Não confirmado. Atualize a fila.";
+                            if (status === "conflict") {
+                                event.conflicts = read(result, "conflicts");
+                                if (hasConflicts(event)) {
+                                    row.checked = false;
+                                    draw(row);
+                                    if (filter.value === "strong") filter.value = "matches";
+                                }
+                            }
                         } else {
                             row.done = status === "saved" ? "Vínculo salvo" : "Já vinculado";
                             row.checked = false;

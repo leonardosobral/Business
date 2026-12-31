@@ -40,8 +40,12 @@ component output="false" {
         return analyzeContext(storedContext(arguments.submissionId),false);
     }
 
-    public struct function compareSuggestion(required string submissionId) {
-        var comparison=analyzeContext(storedContext(arguments.submissionId),true);
+    public struct function compareSuggestion(required string submissionId,boolean includeConflicts=true) {
+        var context=storedContext(arguments.submissionId);
+        var comparison=analyzeContext(context,true);
+        if (arguments.includeConflicts AND arrayLen(comparison.events)) {
+            new services.ResultImportQueueService().addReviewConflicts(context.eventGroup,comparison.events);
+        }
         if (!structKeyExists(comparison,"source")) comparison.source={};
         return comparison;
     }

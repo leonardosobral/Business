@@ -132,5 +132,47 @@ check(arrayLen(choices) EQ 2 AND choices[1].urlMatch AND !choices[2].urlMatch,
 social.publicUrl="";
 check(arrayLen(matcher.comparisonEvents([],social,center)) EQ 2,"Technical paths still provide options when the public URL is missing");
 
+transaction {
+    timerBase="https://resultados.racetag.com.br/trcrono/";
+    mirrorBase="https://result.racetag.com.br/mycrono/";
+    technicalPath="data/1I5RDZ5/event.json";
+    publicPath="##/corrida-da-virada";
+    mirrorSource={name="Virada",startDate="",endDate="",url=mirrorBase & technicalPath,publicUrl=mirrorBase & publicPath};
+    queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax=:technical,url_resultado=:official WHERE id_evento=42337",
+        {technical=timerBase & technicalPath,official=timerBase & publicPath});
+    choices=matcher.comparisonEvents([],mirrorSource,center);
+    check(arrayLen(choices) EQ 1 AND choices[1].eventId EQ 42337 AND choices[1].urlMatch
+        AND choices[1].url EQ timerBase & technicalPath AND choices[1].hasResults,
+        "The MyCrono mirror matches the real timer's exact code and public slug, without obscuring existing results");
+    mirrorSource.publicUrl=mirrorBase & "##/outra";
+    choices=matcher.comparisonEvents([],mirrorSource,center);
+    check(!choices[1].urlMatch AND choices[1].technicalComparison EQ "match" AND choices[1].publicComparison EQ "different",
+        "The same code does not make an unrelated public slug equivalent");
+    for (wrong in ["https://resultados.racetag.com.br/other/" & technicalPath,
+            "https://timer.example/mycrono/" & technicalPath,mirrorBase & "data/1i5rdz5/event.json",
+            mirrorBase & "data/1I5RDZ52/event.json",mirrorBase & "extra/" & technicalPath]) {
+        mirrorSource.url=wrong;
+        check(!arrayLen(matcher.comparisonEvents([],mirrorSource,center)),"No mirror across real timers, domains or different technical codes");
+    }
+    mirrorSource.url=mirrorBase & technicalPath;
+    mirrorSource.publicUrl=mirrorBase & publicPath;
+    queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax='https://resultados.racetag.com.br/other-test/data/1I5RDZ5/event.json' WHERE id_evento=42339");
+    check(arrayLen(matcher.comparisonEvents([],mirrorSource,center)) EQ 1,"Test timers are not MyCrono mirrors");
+    queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax=replace(url_wiclax,'other-test','other') WHERE id_evento=42339");
+    check(arrayLen(matcher.comparisonEvents([],mirrorSource,center)) EQ 2,"Two timers with this code stay visible for review");
+    queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax=:technical,url_resultado=:official WHERE id_evento=42337",
+        {technical=mirrorBase & technicalPath,official=mirrorBase & publicPath});
+    mirrorSource.url=timerBase & technicalPath;
+    mirrorSource.publicUrl=timerBase & publicPath;
+    choices=matcher.comparisonEvents([],mirrorSource,center);
+    check(arrayLen(choices) EQ 1 AND choices[1].eventId EQ 42337 AND choices[1].urlMatch,
+        "The real timer finds a MyCrono catalogue reference, never the unrelated real timer");
+    check(matcher.officialTimer(timerBase & technicalPath & "/","1I5RDZ5") EQ "trcrono"
+        AND !len(matcher.officialTimer(timerBase & technicalPath,"1i5rdz5"))
+        AND !len(matcher.officialTimer(replace(timerBase,"trcrono","trcrono-test") & technicalPath,"1I5RDZ5")),
+        "Official timer parsing requires the exact ID on a production RaceTag host and path");
+    transaction action="rollback";
+}
+
 writeOutput("RACETAG_CATALOG_MATCHER_OK");
 </cfscript>

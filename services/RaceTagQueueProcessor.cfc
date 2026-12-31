@@ -75,6 +75,52 @@ component output="false" {
         return eventValidation(argumentCollection=arguments).valid;
     }
 
+    // An exact path code is not enough to transfer a link across domains.
+    // Confirm the tenant and the event in both files, independently of consent.
+    public boolean function sameProviderEvent(required any first, required any second, required string code) {
+        if (!reFind("^[A-Za-z0-9_-]{1,128}$", arguments.code)
+            OR !eventMatchesSource(arguments.first, arguments.code, true)
+            OR !eventMatchesSource(arguments.second, arguments.code, true)) return false;
+        for (var key in ["tenantId","cloudId"]) {
+            if (isNull(arguments.first[key]) OR isNull(arguments.second[key])
+                OR !isSimpleValue(arguments.first[key]) OR !isSimpleValue(arguments.second[key])
+                OR !reFindNoCase("^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",arguments.first[key])
+                OR compare(arguments.first[key],"00000000-0000-0000-0000-000000000000") EQ 0
+                OR compare(arguments.first[key],arguments.second[key]) NEQ 0) return false;
+        }
+        return true;
+    }
+
+    private boolean function allowedSourcePair(required string firstUrl, required string secondUrl, required string code, required string clientId) {
+        if (!variables.queue.partnerDomainsAllowed(arguments.clientId,"racezone")
+            OR !reFind("^[A-Za-z0-9_-]{1,128}$",arguments.code)) return false;
+        var matcher = new services.RaceTagCatalogMatcher();
+        var officialCount = 0;
+        for (var address in [arguments.firstUrl,arguments.secondUrl]) {
+            if (compare(trim(address),address) NEQ 0
+                OR structIsEmpty(automaticSource(address,arguments.code,arguments.clientId,"racezone"))
+                OR reFindNoCase("(^|[./_-])(test(e)?|mycrono)([./_-]|$)",address)) return false;
+            if (len(matcher.officialTimer(address,arguments.code))) officialCount++;
+            else if (reFind("^https://(?:[a-z0-9-]+\.)*racetag\.com\.br/",address)) return false;
+        }
+        return officialCount EQ 1;
+    }
+
+    public boolean function confirmSourcePair(required string firstUrl, required string secondUrl, required string code, required string clientId) {
+        if (!allowedSourcePair(argumentCollection=arguments)) return false;
+        try {
+            var first = deserializeJSON(getProviderJson(arguments.firstUrl,4,8*1024*1024,true).fileContent);
+            var second = deserializeJSON(getProviderJson(arguments.secondUrl,4,8*1024*1024,true).fileContent);
+            return sameProviderEvent(first,second,arguments.code);
+        } catch (any unavailableSource) {
+            return false;
+        }
+    }
+
+    private string function confirmedPeerUrl(required query item) {
+        return listFindNoCase(arguments.item.columnList,"confirmed_peer") ? (arguments.item.confirmed_peer[1] ?: "") : "";
+    }
+
     public struct function eventValidation(required any eventPayload, required string eventId, boolean requireId=false) {
         var validation = {valid=false, payloadInvalid=false, idMissing=false, idMismatch=false, routesMissing=false, detail=""};
         if (NOT isStruct(arguments.eventPayload)) {
@@ -198,6 +244,32 @@ component output="false" {
         }
 
         var policy = authorization(eventPayload);
+        var peer = confirmedPeerUrl(item);
+        if (policy.state EQ "enabled" AND len(peer)) {
+            // An earlier confirmation is not permission to publish. Recheck the
+            // current identity and authorization of both endpoints before results.
+            try {
+                if (!allowedSourcePair(source.eventUrl,peer,source.eventId,item.client_id[1])) {
+                    outcome.message = "O par de origens da prova precisa de conferência.";
+                    outcome.reason = "invalid_source";
+                    outcome.defer = true;
+                    return outcome;
+                }
+                var peerEvent = deserializeJSON(getProviderJson(peer,4,8*1024*1024,true).fileContent);
+                if (!sameProviderEvent(eventPayload,peerEvent,source.eventId)) {
+                    outcome.message = "Os arquivos das duas origens não confirmam a mesma prova e o mesmo cronometrador.";
+                    outcome.reason = "invalid_source";
+                    outcome.defer = true;
+                    return outcome;
+                }
+                policy = authorization(peerEvent);
+            } catch (any peerError) {
+                outcome.message = "Não foi possível conferir a outra origem da prova agora.";
+                outcome.reason = "provider_unavailable";
+                outcome.defer = true;
+                return outcome;
+            }
+        }
         if (policy.state NEQ "enabled") {
             outcome.message = policy.state EQ "disabled" ? "O provedor desautorizou o envio dos resultados."
                 : "O provedor não confirmou a autorização no arquivo do evento.";
@@ -221,7 +293,7 @@ component output="false" {
                 sourceEvent={id=source.eventId}, eventUrl=source.eventUrl,
                 publicUrl=publicUrl,
                 submissionId=arguments.submissionId, unscoped=arguments.unscoped, accountId=arguments.accountId,
-                automated=true, retryProcedureError=arguments.retryProcedureError
+                automated=true, retryProcedureError=arguments.retryProcedureError, confirmedPeer=peer
             );
             outcome.status = "processado";
             outcome.message = "#imported.total# resultado(s) importados.";
@@ -261,6 +333,50 @@ component output="false" {
         return arguments.includeDetails ? details : "";
     }
 
+    // Choose catalogue links only after publication. Provider authorization,
+    // downloads and the original submission always use the submitted source.
+    private void function saveCatalogueUrls(required query activeEvent, required query fresh,
+        required string sourceId, required string eventUrl, required string publicUrl) {
+        var matcher = new services.RaceTagCatalogMatcher();
+        var technical = arguments.eventUrl;
+        var official = arguments.publicUrl;
+        var timer = matcher.officialTimer(technical, arguments.sourceId);
+        var savedUrl = trim(arguments.activeEvent.url_wiclax[1] ?: "");
+        var savedTimer = matcher.officialTimer(savedUrl, arguments.sourceId);
+        var peer = confirmedPeerUrl(arguments.fresh);
+        if (len(peer) OR (arguments.fresh.recordCount AND arguments.fresh.link_source[1] EQ "confirmed_origin")) {
+            var existing = reReplace(len(savedUrl) ? savedUrl : trim(arguments.activeEvent.url_resultado[1] ?: ""),"[/##]+$","");
+            if (len(existing) AND !reFindNoCase("(^|[./_-])test(e)?([./_-]|$)",existing)
+                AND (compare(existing,peer) EQ 0 OR compare(existing,technical) EQ 0)) return;
+        }
+        if (compare(timer, "mycrono") EQ 0) {
+            // Never replace the real timer's pair with its MyCrono mirror.
+            if (len(savedTimer) AND compare(savedTimer, "mycrono") NEQ 0) return;
+            if ((NOT len(savedUrl) OR compare(savedTimer, "mycrono") EQ 0)
+                AND listFindNoCase(arguments.fresh.columnList, "timer_event_url")
+                AND listFindNoCase(arguments.fresh.columnList, "timer_public_url")) {
+                var directUrl = trim(arguments.fresh.timer_event_url[1] ?: "");
+                var directPublic = matcher.reviewUrl(arguments.fresh.timer_public_url[1] ?: "");
+                var directTimer = matcher.officialTimer(directUrl, arguments.sourceId);
+                if (len(directTimer) AND compare(directTimer, "mycrono") NEQ 0
+                    AND reFind("^https://result(?:ados)?\.racetag\.com\.br/" & directTimer & "/##", directPublic)) {
+                    technical = directUrl;
+                    official = directPublic;
+                }
+            }
+        } else if (len(timer) AND compare(savedTimer, "mycrono") EQ 0
+            AND (NOT len(trim(official)) OR compare(trim(official), trim(technical)) EQ 0)) {
+            // No real public link was supplied; keep the usable public link.
+            official = arguments.activeEvent.url_resultado[1] ?: "";
+        }
+        queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax = :event_url, url_resultado = :public_url
+            WHERE id_evento = :event_id", {
+            event_id={value=arguments.activeEvent.id_evento[1], cfsqltype="cf_sql_integer"},
+            event_url={value=technical, cfsqltype="cf_sql_varchar"},
+            public_url={value=official, cfsqltype="cf_sql_varchar", null=NOT len(official)}
+        });
+    }
+
     public struct function publish(
         required numeric eventId,
         required struct eventPayload,
@@ -273,7 +389,8 @@ component output="false" {
         numeric accountId = 0,
         boolean automated = false,
         boolean includeDetails = false,
-        boolean retryProcedureError = false
+        boolean retryProcedureError = false,
+        string confirmedPeer = ""
     ) {
         var hasSubmission = len(arguments.submissionId) GT 0;
         if (arguments.automated AND (NOT hasSubmission OR authorization(arguments.eventPayload).state NEQ "enabled")) {
@@ -303,8 +420,9 @@ component output="false" {
                 }
                 queryExecute("SELECT pg_advisory_xact_lock(20260806, :event_id)", params);
 
+                var fresh = item;
                 if (hasSubmission) {
-                    var fresh = arguments.automated
+                    fresh = arguments.automated
                         ? variables.queue.processingCandidate(arguments.submissionId, arguments.unscoped, arguments.accountId, expectedQueueStatus)
                         : variables.queue.submission(arguments.submissionId, arguments.unscoped, arguments.accountId);
                     if (NOT fresh.recordCount OR compare(fresh.event_group[1], item.event_group[1]) NEQ 0) {
@@ -324,6 +442,7 @@ component output="false" {
                     if (arguments.automated OR catalogueDiscovery) {
                         var freshSource=automaticSource(fresh.url_resultado[1], fresh.external_event_id[1] ?: "", fresh.client_id[1], fresh.cod_timer[1]);
                         if (structIsEmpty(freshSource) OR fresh.suggested_event_id[1] NEQ arguments.eventId OR NOT fresh.event_active[1]
+                            OR (arguments.automated AND compare(confirmedPeerUrl(fresh),arguments.confirmedPeer) NEQ 0)
                             OR compare(freshSource.eventUrl, arguments.eventUrl) NEQ 0 OR compare(freshSource.eventId, arguments.sourceEvent.id & "") NEQ 0) {
                             throw(type="RaceTag.QueueConflict", message="A origem ou o vínculo da prova mudou durante a conferência.");
                         }
@@ -350,7 +469,7 @@ component output="false" {
                     attempted = true;
                 }
 
-                var activeEvent = queryExecute("SELECT id_evento FROM public.tb_evento_corridas
+                var activeEvent = queryExecute("SELECT id_evento, url_wiclax, url_resultado FROM public.tb_evento_corridas
                     WHERE id_evento = :event_id AND ativo=true FOR NO KEY UPDATE", params);
                 if (NOT activeEvent.recordCount) throw(type="RaceTag.QueueConflict", message="O evento vinculado não está ativo.");
 
@@ -377,12 +496,7 @@ component output="false" {
                 }
                 result.warning = newLog.erro_execucao[1];
 
-                queryExecute("UPDATE public.tb_evento_corridas SET url_wiclax = :event_url, url_resultado = :public_url
-                    WHERE id_evento = :event_id", {
-                    event_id=params.event_id,
-                    event_url={value=arguments.eventUrl, cfsqltype="cf_sql_varchar"},
-                    public_url={value=arguments.publicUrl, cfsqltype="cf_sql_varchar"}
-                });
+                saveCatalogueUrls(activeEvent, fresh, arguments.sourceEvent.id & "", arguments.eventUrl, arguments.publicUrl);
                 if (hasSubmission) {
                     queryExecute("UPDATE public.tb_resultados_importacoes SET status_processamento='processado',
                         total_resultados=:total, data_processamento=now(), data_atualizacao=now(),

@@ -28,6 +28,72 @@ Depois de analisar uma página, **Atualizar ordem** reaplica essa classificaçã
 recorte atual. A lista usa apenas as sugestões em cache, sem chamadas ao provedor;
 quando o cache expira, a sugestão volta a aparecer como ainda não analisada.
 
+### Vínculo automático pelo código RaceTag
+
+A fila, o lote e o cron reconhecem um único evento ativo do catálogo pelo
+endereço técnico em `url_wiclax` ou `url_resultado`. Para RaceTag, aceitam
+também o domínio com ou sem `www.` e a dupla `result.racetag.com.br` /
+`resultados.racetag.com.br`. O código em `/data/CÓDIGO/event.json` precisa
+coincidir exatamente, inclusive a caixa. O diretório deve ser o mesmo,
+exceto no caso da MyCrono e das origens confirmadas abaixo. Não se ampliam endereços de teste nem
+grupos com ID externo contraditório.
+
+- O vínculo vale para as pendências existentes sem abrir a revisão, mesmo
+  com dados incompletos ou outro título na URL pública. O mesmo endereço
+  público sozinho não prevalece sobre um código técnico diferente.
+  Referências que apontam para cadastros distintos exigem revisão.
+- A consulta preserva a prioridade do vínculo manual, da submissão e do
+  histórico. Não grava uma confirmação manual, não une grupos nem altera
+  URLs. O processamento bem-sucedido registra o evento na submissão.
+- O vínculo não é autorização: o cron mantém as verificações de origem,
+  conflitos e conteúdo e exige `openResultsEnabled: true` no `event.json`
+  atual. Só as pendências elegíveis entram em **Com vínculo**.
+
+### Espelho MyCrono
+
+Nos dois domínios oficiais acima, `/mycrono/data/1I5RDZ5/event.json` e
+`/trcrono/data/1I5RDZ5/event.json` identificam a mesma prova. A regra vale
+nos dois sentidos para um único diretório de cronometrador real. Não relaciona
+dois cronometradores reais entre si, nem se estende a domínios próprios.
+Se houver mais de um destino ativo para o código, a fila exige conferência.
+
+Quando os dois envios aguardam processamento, com o mesmo cliente, conta
+externa e evento ativo, somente o mais recente concorre ao lote e ao cron.
+A autorização e a leitura continuam na origem dessa chamada. Os grupos de
+auditoria e os vínculos manuais de cada origem permanecem distintos. Após
+sucesso, a publicação posterior tira o envio anterior das pendências.
+
+No cadastro, uma atualização da MyCrono preserva as URLs do cronometrador
+real do mesmo código. Uma atualização direta do cronometrador substitui as
+URLs do espelho. Se a MyCrono for a última chamada do par, o processador
+pode usar as duas URLs explícitas do envio direto para substituir as do
+espelho. A consulta da fila não altera cadastros nem fabrica endereços.
+
+### Domínio próprio confirmado e cópias de teste
+
+Em cada execução real, o cron verifica no máximo um par de URLs técnicas
+com código exato e um único destino ativo no catálogo: um cronometrador real
+em RaceTag e um domínio próprio. A credencial deve aceitar domínios parceiros.
+O código sozinho não basta: os dois `event.json` devem ser válidos, com
+percursos e valores iguais de `id`, `tenantId` e `cloudId`. Não se inclui a
+MyCrono nesta regra. Não há download ao listar a fila nem no dry run.
+
+O registro `result_import_origin_confirmed` em `tb_log` identifica o grupo
+de origem, a prova e o endereço técnico cadastrado. Não cria um vínculo
+manual nem altera URLs. A fila recalcula o vínculo a partir dessa confirmação
+e respeita decisões manuais e a separação entre contas. Na ausência de
+confirmação, o caso continua disponível para revisão; novas consultas ao
+mesmo par são espaçadas em uma hora pelo cache. Na importação automática
+via domínio equivalente, a identidade é revalidada e ambos os arquivos
+precisam de `openResultsEnabled: true`. Uma divergência impede a publicação.
+Se as duas fontes estiverem pendentes, apenas a mais recente concorre.
+
+Quando há um único cronometrador oficial com o código exato no cadastro
+ativo ou em outro envio da mesma conta e cliente, envios de teste na
+plataforma RaceTag (por exemplo `racezone-test`) pendentes ou com falha
+aparecem em **Arquivadas**. O webhook original não é alterado. Vínculos
+antigos dessas cópias não impedem a confirmação da fonte oficial.
+
 ### Revisar vínculos em lote
 
 Na fila de pendentes (inclusive **Sem vínculo**), **Revisar vínculos em lote**
@@ -42,7 +108,7 @@ em cache e consulta os percursos somente se houver uma sugestão.
   autorização para publicar. A busca prioriza o endereço técnico completo:
   domínio, diretório do cronometrador e código exato em `/data/CÓDIGO/event.json`.
   Aceita os aliases `result` / `resultados.racetag.com.br` e com / sem `www.`.
-  Um código isolado em outro domínio ou diretório não identifica a prova.
+  As equivalências automáticas confirmadas acima não precisam de revisão.
   Isso não unifica grupos nem libera domínios para consulta.
 - A conferência compara **UF, cidade, nome, data, distância e URL** para a
   opção escolhida. Verde (✓) indica coincidência, laranja (≈) indica comparação
@@ -56,7 +122,7 @@ em cache e consulta os percursos somente se houver uma sugestão.
   de teste nem conflito explícito de edição. Há duas formas de identificação:
   - **Código RaceTag**: endereços técnico e público equivalentes prevalecem
     sobre o preenchimento do cadastro. Divergências e **Já tem resultados**
-    continuam visíveis. Se só a URL técnica coincidir, confira manualmente.
+    continuam visíveis. Casos que a fila já vinculou não precisam da revisão.
   - **Dados coincidem**: opção provável, nome normalizado, datas, município,
     UF explícita e distâncias coincidentes, sem resultados ou URLs cadastradas.
 - A pré-seleção respeita escolhas feitas durante a análise. É possível
@@ -70,6 +136,10 @@ em cache e consulta os percursos somente se houver uma sugestão.
   sugerido e as evidências. A gravação sob lock revalida a pendência mais
   recente e recusa conflitos, sem substituir vínculos. Falhas de uma linha
   não desfazem as confirmações anteriores. Atualize a fila ao terminar.
+- O destino com outro vínculo salvo ou outra origem pendente/em processamento
+  fica desabilitado. A prévia e os conflitos surgidos ao confirmar exibem
+  o número do envio, código, motivo e URLs seguras da outra fonte, quando
+  disponíveis. Outros destinos podem ser selecionados normalmente.
 - Não importa resultados, não cria provas, não altera URLs e não concede
   autorização ao cron. O fluxo normal de arquivamento por importação posterior
   continua valendo após o vínculo. Para cadastro expresso, pesquisa livre ou
@@ -171,8 +241,9 @@ referência disponível entre a tag informada, o `external_event_id`, o fragment
 ou último segmento da URL pública e o ID presente em `.../data/{id}/event.json`.
 Quando há um único vínculo anterior bem-sucedido ou uma URL específica coincidente
 com `url_resultado`/`url_wiclax` de um evento ativo, esse evento aparece como
-pré-selecionado também no importador. A confirmação continua manual; ambiguidade
-não gera escolha automática nem alteração do cadastro por GET.
+pré-selecionado também no importador. A confirmação de sugestões por
+similaridade continua manual; ambiguidade não gera escolha automática nem
+alteração do cadastro por GET.
 
 O valor persistido de `open_results_enabled` é a intenção declarada pelo provedor
 no momento da submissão. Ele orienta a fila, mas não substitui a validação feita
@@ -186,15 +257,28 @@ publicação, cronometrador, cliente e período. Os indicadores respeitam perío
 publicação, cronometrador, cliente e busca; o filtro de processamento é aplicado
 somente à lista para permitir comparar os estados no mesmo recorte.
 
+Em **Busca**, informe parte do nome ou da tag, o ID da prova ou da
+submissão, ou o código externo completo. Para provas sem vínculo, a tag
+exibida a partir de `#/nome-da-prova` também é pesquisável com espaços.
+O código técnico corresponde ao segmento inteiro de `/data/CÓDIGO/event.json`,
+sem distinguir maiúsculas e minúsculas. Essa tolerância vale apenas na busca,
+não na validação da identidade para o vínculo ou a importação.
+
+Somente um endereço explícito (HTTP/HTTPS ou domínio seguido de barra)
+pesquisa nas duas URLs completas recebidas. Por exemplo, `bike` encontra
+`1-nac-bike`, mas não o diretório `/bikedracena/` ou o nome da conta externa.
+A lista, os indicadores e a seleção em lote compartilham esse filtro.
+
 ## Agrupamento e arquivamento (14/09/2026)
 
 - A identidade é isolada por `client_id`, `cod_timer` e `external_account_id`.
   A URL técnica `data/{id}/event.json` tem preferência; depois vem a URL pública
   RaceTag com fragmento de evento. Uma URL genérica não identifica uma prova:
   nesses casos usa-se o ID externo com sua origem, ou mantém-se a chamada isolada.
-- URLs são comparadas integralmente (apenas espaços e barras finais são
-  normalizados), nunca por `LIKE '%slug%'`. Eventos de outro domínio não são
-  vinculados só por terem o mesmo slug. Casos inconclusivos exigem escolha manual.
+- O agrupamento mantém a URL original sem espaços ou barras finais. A
+  equivalência entre domínios descrita em **Vínculo automático pelo código
+  RaceTag** vale só para consultar o catálogo, nunca por `LIKE '%slug%'`.
+  Casos inconclusivos exigem escolha manual.
 - A chamada representativa é escolhida antes dos filtros da visão principal;
   filtrar publicação não promove uma versão anterior como se fosse a última.
 - O corte usa `(data_recebimento, id_resultado_importacao)` da submissão que foi

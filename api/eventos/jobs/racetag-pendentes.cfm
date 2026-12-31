@@ -46,6 +46,14 @@ httpStatus=200;
 try {
     lock name="business.racetag.pending.cron.v1" type="exclusive" timeout="1" throwOnTimeout="false" {
         queue=new services.ResultImportQueueService();
+        if (!dryRun) {
+            try {
+                queue.confirmPendingOrigin();
+            } catch (any checkFailure) {
+                // Never interrupt ordinary imports because a separate identity check failed.
+                writeLog(file="business_result_imports",type="warning",text="action=origin_check_error type=" & left(reReplace(checkFailure.type,"[^A-Za-z0-9_.-]","","all"),100));
+            }
+        }
         submissionId=queue.scheduledCandidate();
         result.selected=len(submissionId) ? 1 : 0;
         result.status=dryRun ? "dry_run" : (result.selected ? "ok" : "idle");

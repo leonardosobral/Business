@@ -56,6 +56,7 @@ function resultImportReviewMeta(required string reason) {
         inactive_event = { label = "Cadastro inativo", help = "Confira o cadastro ou selecione uma prova ativa.", action = "Revisar vínculo" },
         unsupported_timer = { label = "Sem importador automático", help = "Confira a origem e encaminhe ao cronometrador.", action = "" },
         source_conflict = { label = "Fontes concorrentes", help = "Compare as chamadas e confirme qual fonte pertence à prova.", action = "Revisar origem" },
+        origin_mismatch = { label = "Identidade divergente", help = "Os dois arquivos não confirmam a mesma prova e o mesmo cronometrador.", action = "Revisar origem" },
         invalid_source = { label = "Origem fora do automático", help = "Confira se o envio aponta para o event.json da prova.", action = "Revisar origem" },
         invalid_event = { label = "Arquivo do evento inválido", help = "Confira o motivo da falha no detalhe da submissão.", action = "Revisar origem" },
         invalid_public_url = { label = "URL pública inválida", help = "Confira o endereço HTTPS que será exibido para os corredores.", action = "Revisar origem" },
@@ -551,7 +552,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                      type="search"
                      maxlength="160"
                      value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.resultImportSearch)#</cfoutput>"
-                     placeholder="Evento, ID, URL ou referência externa"/>
+                     placeholder="Nome, ID, tag, URL ou código da prova"/>
             </div>
             <div class="result-import-filter-field">
               <label class="form-label small mb-1" for="result-import-status">Processamento</label>
@@ -741,7 +742,12 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                   <cfoutput>#encodeForHTML(resultImportDetailHoldMeta.detail)#</cfoutput>
                 </div>
               </cfif>
-              <cfif qResultImportDetail.queue_status EQ "arquivado" AND qResultImportDetail.has_newer_event_import>
+              <cfif qResultImportDetail.queue_status EQ "arquivado" AND qResultImportDetail.ignored_test>
+                <div class="result-import-detail-item">
+                  <span class="result-import-detail-label">Motivo do arquivamento</span>
+                  Envio de teste ignorado: existe uma fonte oficial com o mesmo código de prova.
+                </div>
+              <cfelseif qResultImportDetail.queue_status EQ "arquivado" AND qResultImportDetail.has_newer_event_import>
                 <div class="result-import-detail-item">
                   <span class="result-import-detail-label">Motivo do arquivamento</span>
                   Já existe importação posterior para este evento<cfif val(qResultImportDetail.newer_event_import_id)> <cfoutput>(###qResultImportDetail.newer_event_import_id#)</cfoutput></cfif>.
@@ -959,6 +965,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                       <div class="result-import-row-tags">
                         <span class="badge badge-#resultImportRowProcessing.className#">#resultImportRowProcessing.label#</span>
                         <span class="badge badge-#resultImportRowPublication.className#">#resultImportRowPublication.label#</span>
+                        <cfif queue_status EQ "arquivado" AND ignored_test><span class="badge badge-secondary">Teste · há fonte oficial</span></cfif>
                         <cfif len(resultImportRowReview.label)>
                           <span class="badge badge-warning" title="#encodeForHTMLAttribute((resultImportInvalidEvent OR manual_review_reason EQ 'deferred_check') AND len(erro_detalhe ?: '') ? erro_detalhe : resultImportRowReview.help)#">#encodeForHTML(resultImportRowReview.label)#</span>
                         <cfelseif listFindNoCase("pendente,falhou",queue_status) AND NOT val(suggested_event_id)>
@@ -1259,6 +1266,6 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
 </script>
 <cfif VARIABLES.resultImportCanSaveLink>
   <link rel="stylesheet" href="/assets/css/result-import-review.css?v=20261229-1"/>
-  <script src="/assets/js/result-import-review.js?v=20261231-1" defer></script>
+  <script src="/assets/js/result-import-review.js?v=20261231-2" defer></script>
   <script src="/assets/js/result-import-link.js?v=20261217-1" defer></script>
 </cfif>
