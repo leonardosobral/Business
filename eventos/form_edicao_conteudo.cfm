@@ -21,13 +21,15 @@
             </cfif>
         </div>
 
+        <cfset VARIABLES.eventListImage = trim(qEvento.url_imagem_listagem & "")/>
         <div class="input-group mb-3">
               <div data-mdb-input-init class="form-outline">
-                <input type="text" class="form-control pt-3" maxlength="512" id="txtUrlImagemListagem" name="url_imagem_listagem" value="<cfoutput>#qEvento.url_imagem_listagem#</cfoutput>"/>
+                <input type="text" class="form-control pt-3" maxlength="512" id="txtUrlImagemListagem" name="url_imagem_listagem" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.eventListImage)#</cfoutput>"/>
                 <label class="form-label" for="txtUrlImagemListagem">Imagem de Listagem</label>
             </div>
-            <cfif len(trim(qEvento.url_imagem_listagem))>
-                <a target="_blank" href="<cfoutput>#qEvento.url_imagem_listagem#</cfoutput>" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
+            <cfif len(VARIABLES.eventListImage)>
+                <cfset VARIABLES.eventListImageHref = reFindNoCase("^https?://", VARIABLES.eventListImage) ? VARIABLES.eventListImage : "https://roadrunners.run/" & reReplace(VARIABLES.eventListImage, "^/+", "")/>
+                <a target="_blank" rel="noopener noreferrer" href="<cfoutput>#encodeForHTMLAttribute(VARIABLES.eventListImageHref)#</cfoutput>" class="btn btn-outline-secondary" type="button" data-mdb-ripple-init data-mdb-ripple-color="dark">
                     Abrir Link
                 </a>
             </cfif>

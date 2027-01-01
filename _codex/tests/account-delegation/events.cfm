@@ -27,7 +27,7 @@ function setupEvent(required struct context,required struct values){
 </cffunction>
 <cfscript>
 function testViewerCannotPostEvent(){
- setupEvent(viewer,{action='editar_evento_descricao',id_evento='701',descricao='forbidden',url_imagem='',resumo=''});
+ setupEvent(viewer,{action='editar_evento_descricao',id_evento='701',descricao='forbidden',url_imagem='',url_imagem_listagem='forbidden.png',resumo=''});
  assertThrowsType(function(){runEventHandler();},'BusinessDelegation.Forbidden','viewer');
  assertEqual(db("SELECT coalesce(descricao,'') AS value FROM tb_evento_corridas WHERE id_evento=701").value[1],'','viewer unchanged');
 }
@@ -56,8 +56,17 @@ function testRequestDoesNotSelfApprove(){
  assertThrowsType(function(){runRequestHandler();},'BusinessDelegation.Forbidden','no self approval');
 }
 function testAllOperationalWritesAndRollback(){
- setupEvent(manager,{action='editar_evento_descricao',id_evento='701',descricao='Own description',url_imagem='https://example.test/a.png',resumo='Own summary'});runEventHandler();
+ setupEvent(manager,{action='editar_evento_descricao',id_evento='701',descricao='Own description',url_imagem='https://example.test/a.png',url_imagem_listagem=' https://example.test/list.webp?w=300&h=200 ',resumo='Own summary'});runEventHandler();
  assertEqual(db('SELECT descricao FROM tb_evento_corridas WHERE id_evento=701').descricao[1],'Own description','description');
+ var pictures=db('SELECT url_imagem, url_imagem_listagem FROM tb_evento_corridas WHERE id_evento=701');
+ assertEqual(pictures.url_imagem[1],'https://example.test/a.png','header stored independently');
+ assertEqual(pictures.url_imagem_listagem[1],'https://example.test/list.webp?w=300&h=200','listing image with query string');
+ structDelete(FORM,'url_imagem_listagem');runEventHandler();
+ assertEqual(db('SELECT url_imagem_listagem FROM tb_evento_corridas WHERE id_evento=701').url_imagem_listagem[1],pictures.url_imagem_listagem[1],'legacy form preserves listing');
+ FORM.url_imagem_listagem='   ';runEventHandler();
+ assertEqual(db('SELECT url_imagem_listagem IS NULL AS cleared FROM tb_evento_corridas WHERE id_evento=701').cleared[1],true,'explicit blank clears listing');
+ FORM.url_imagem_listagem=repeatString('x',513);assertThrowsType(function(){runEventHandler();},'BusinessDelegation.Validation','listing length');
+ FORM.url_imagem_listagem=['not scalar'];assertThrowsType(function(){runEventHandler();},'BusinessDelegation.Validation','listing scalar');
  setupEvent(manager,{action='editar_evento_percursos',id_evento='701',categorias='5km,10km'});runEventHandler();
  assertEqual(db('SELECT categorias FROM tb_evento_corridas WHERE id_evento=701').categorias[1],'5km,10km','categories');
  setupEvent(manager,{action='salvar_evento_percurso',id_evento='701',id_evento_percurso='711',percurso_evento='5',unidade_de_medida='km',data_percurso='2026-12-02',hora_largada='08:30',tipo_corrida='trail'});runEventHandler();
@@ -75,11 +84,12 @@ function testAllOperationalWritesAndRollback(){
  assertEqual(db('SELECT inscricao_disponibilidade IS NOT NULL AS kept FROM tb_evento_corridas WHERE id_evento=701').kept[1],true,'same registration URL preserves existing admin confirmation');
  FORM.url_inscricao='https://example.test/new';runEventHandler();
  assertEqual(db('SELECT inscricao_disponibilidade IS NULL AS cleared FROM tb_evento_corridas WHERE id_evento=701').cleared[1],true,'new registration URL clears stale confirmation');
- var audit=db("SELECT count(*) n FROM tb_conta_gestao_auditoria WHERE resultado='SUCCESS' AND id_usuario_ator=903 AND id_conta_cliente=102 AND id_conta_gestora=101 AND id_vinculo=2001");assertEqual(audit.n[1],7,'seven real writes audited with actual actor');
- setupEvent(manager,{action='editar_evento_descricao',id_evento='701',descricao='rolled back',url_imagem='',resumo=''});
+ var audit=db("SELECT count(*) n FROM tb_conta_gestao_auditoria WHERE resultado='SUCCESS' AND id_usuario_ator=903 AND id_conta_cliente=102 AND id_conta_gestora=101 AND id_vinculo=2001");assertEqual(audit.n[1],9,'nine real writes audited with actual actor');
+ setupEvent(manager,{action='editar_evento_descricao',id_evento='701',descricao='rolled back',url_imagem='',url_imagem_listagem='/assets/list.png',resumo=''});
  db('ALTER TABLE tb_conta_gestao_auditoria RENAME COLUMN resultado TO missing_resultado');
  try{assertThrowsType(function(){runEventHandler();},'database','audit failure rolls back write');}finally{db('ALTER TABLE tb_conta_gestao_auditoria RENAME COLUMN missing_resultado TO resultado');}
  assertEqual(db('SELECT descricao FROM tb_evento_corridas WHERE id_evento=701').descricao[1],'Own description','same DSN rollback');
+ assertEqual(db('SELECT url_imagem_listagem IS NULL AS cleared FROM tb_evento_corridas WHERE id_evento=701').cleared[1],true,'audit rollback includes listing');
  db("UPDATE tb_conta_eventos SET status='INATIVO' WHERE id_conta=102 AND id_evento=701");
  assertThrowsType(function(){runEventHandler();},'BusinessDelegation.NotFound','revoked event link');
  db("UPDATE tb_conta_eventos SET status='ATIVO' WHERE id_conta=102 AND id_evento=701");

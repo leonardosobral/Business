@@ -207,10 +207,21 @@ function adminEventoResolveUniqueTag(required string requestedTag, numeric event
 
 <cfif isDefined("FORM.action") AND FORM.action EQ "editar_evento_descricao" AND isDefined("FORM.descricao")>
 
+    <!--- Formulários antigos podem omitir a imagem. Só o envio explícito em branco a remove. --->
+    <cfset local.saveListImage = structKeyExists(FORM, "url_imagem_listagem")/>
+    <cfif local.saveListImage>
+        <cfif NOT isSimpleValue(FORM.url_imagem_listagem) OR len(trim(FORM.url_imagem_listagem)) GT 512>
+            <cfthrow type="BusinessDelegation.Validation" message="Imagem de listagem inválida."/>
+        </cfif>
+        <cfset local.listImage = trim(FORM.url_imagem_listagem)/>
+    </cfif>
     <cfquery datasource="#arguments.fresh.datasource#">
         UPDATE tb_evento_corridas
         SET descricao = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.descricao#"/>,
         url_imagem = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.url_imagem#"/>,
+        <cfif local.saveListImage>
+            url_imagem_listagem = <cfqueryparam cfsqltype="cf_sql_varchar" value="#local.listImage#" null="#NOT len(local.listImage)#"/>,
+        </cfif>
         resumo = <cfqueryparam cfsqltype="cf_sql_varchar" value="#FORM.resumo#"/>
         WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#FORM.id_evento#"/>
     </cfquery>
