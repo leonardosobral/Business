@@ -33,6 +33,6 @@
     </label>
     <div class="rp-event-filter-actions">
         <button type="submit">Aplicar filtros</button>
-        <a href="/eventos/?periodo=">Limpar filtros</a>
+        <a href="/eventos/">Limpar filtros</a>
     </div>
 </form>

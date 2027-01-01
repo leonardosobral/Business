@@ -66,6 +66,8 @@ async function check(page,state,width){
         assert.equal(await period.inputValue(),expectedPeriod);
         assert.equal(await period.locator('option[value=""]').textContent(),'Todos');
         assert.equal(await period.locator('option[value="2027"]').textContent(),'2027');
+        const clearFilters=page.getByRole('link',{name:'Limpar filtros',exact:true});
+        assert.equal(await clearFilters.getAttribute('href'),'/eventos/');
         if(count){
             const editor=new URL(await get('.rp-event-name').first().getAttribute('href'),base);
             assert.equal(editor.searchParams.get('periodo'),expectedPeriod);
