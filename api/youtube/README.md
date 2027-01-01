@@ -56,6 +56,21 @@ O script `jobs/schema.sql` documenta a estrutura usada:
 O endpoint valida a estrutura antes de iniciar. O limite editorial utilizado
 para publicacao automatica e 210 segundos, alinhado ao Portal do Business.
 
+### Visibilidade dos vídeos
+
+No primeiro cadastro, o importador publica vídeos de pelo menos 210 segundos
+ou com duração ainda desconhecida. Nas sincronizações seguintes, ele atualiza
+os metadados e preserva a última duração conhecida se o YouTube não a informar.
+Uma duração confirmada entre 1 e 209 segundos oculta o vídeo e remove o destaque.
+
+Vídeos ocultos permanecem ocultos até a ação **Exibir** em `/portal/videos/`,
+inclusive quando passam a cumprir o limite de duração. A tabela não distingue
+ocultações manuais de automáticas. Para manter o vídeo fora do portal, use
+**Ocultar**. **Remover** exclui o registro e permite uma nova importação.
+
+O importador só cria novos vínculos no feed para vídeos publicados. O contador
+`vinculados` considera vínculos novos e a simulação consulta os já existentes.
+
 ## Cron
 
 O cadastro sugerido fica em

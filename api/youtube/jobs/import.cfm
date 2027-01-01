@@ -373,6 +373,10 @@
         ) AS media_columns,
         EXISTS (
             SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'public' AND table_name = 'tb_media' AND column_name = 'is_featured'
+        ) AS has_featured,
+        EXISTS (
+            SELECT 1 FROM information_schema.columns
             WHERE table_schema = 'public'
               AND table_name = 'tb_media'
               AND column_name = 'youtube_scheduled_start_at'
@@ -390,6 +394,7 @@
     }) />
 </cfif>
 <cfset VARIABLES.hasYoutubeScheduleColumn = asBoolean(qYoutubeSchemaCheck.has_schedule) />
+<cfset VARIABLES.hasYoutubeFeaturedColumn = asBoolean(qYoutubeSchemaCheck.has_featured) />
 <cfif VARIABLES.schedulesOnly AND NOT VARIABLES.hasYoutubeScheduleColumn>
     <cfset jsonAbort(500, {success=false, status="schedule_schema_required", message="A coluna youtube_scheduled_start_at ainda nao esta disponivel."}) />
 </cfif>
@@ -879,6 +884,7 @@
     <cfset var channelName = "" />
     <cfset var channelSlug = arguments.channel.code />
     <cfset var insertResult = {} />
+    <cfset var feedInsertResult = {} />
     <cfset var resolvedChannel = duplicate(arguments.channel) />
     <cfset var resolvedHandle = {} />
     <cfset var uploadsPlaylist = {} />
@@ -1012,8 +1018,15 @@
 
             <cfif VARIABLES.dryRun>
                 <cfquery name="qYoutubeDryRunExisting">
-                    SELECT id_media
-                    FROM tb_media
+                    SELECT media.id_media, media.pub_status
+                    <cfif feedConfigured>
+                        , NOT EXISTS (
+                            SELECT 1 FROM tb_paginas_feed feed
+                            WHERE feed.id_pagina = <cfqueryparam cfsqltype="cf_sql_integer" value="#arguments.channel.idPagina#" />
+                              AND feed.referencia = 'video' AND feed.id_referencia = media.id_media
+                        ) AS needs_link
+                    </cfif>
+                    FROM tb_media media
                     WHERE media_url = <cfqueryparam cfsqltype="cf_sql_varchar" value="#videoId#" />
                     LIMIT 1
                 </cfquery>
@@ -1022,24 +1035,32 @@
                 <cfelse>
                     <cfset summary.imported++ />
                 </cfif>
-                <cfif feedConfigured>
+                <cfif feedConfigured AND publishStatus AND (NOT qYoutubeDryRunExisting.recordCount
+                    OR (asBoolean(qYoutubeDryRunExisting.pub_status) AND asBoolean(qYoutubeDryRunExisting.needs_link)))>
                     <cfset summary.linked++ />
                 </cfif>
                 <cfcontinue />
             </cfif>
 
             <cftry>
+                <!--- Só o primeiro cadastro publica automaticamente. Uma atualização pode
+                      ocultar por duração, mas nunca desfazer a decisão editorial. --->
                 <cfquery>
                     UPDATE tb_media
                     SET
                         media_canal_nome = <cfqueryparam cfsqltype="cf_sql_varchar" value="#channelName#" />,
-                        media_canal_slug = <cfqueryparam cfsqltype="cf_sql_varchar" value="#channelSlug#" />,
-                        youtube_duration_iso = <cfqueryparam cfsqltype="cf_sql_varchar" value="#durationIso#" null="#NOT len(durationIso)#" />,
-                        youtube_duration_seconds = <cfqueryparam cfsqltype="cf_sql_integer" value="#durationSeconds#" null="#durationSeconds LTE 0#" />,
-                        <cfif VARIABLES.hasYoutubeScheduleColumn AND schedule.authoritative>
-                            youtube_scheduled_start_at = CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#schedule.utc#" null="#NOT len(schedule.utc)#"/> AS timestamptz),
+                        media_canal_slug = <cfqueryparam cfsqltype="cf_sql_varchar" value="#channelSlug#" />
+                        <cfif durationSeconds GT 0>
+                            , youtube_duration_iso = <cfqueryparam cfsqltype="cf_sql_varchar" value="#durationIso#" null="#NOT len(durationIso)#" />
+                            , youtube_duration_seconds = <cfqueryparam cfsqltype="cf_sql_integer" value="#durationSeconds#" />
                         </cfif>
-                        pub_status = <cfqueryparam cfsqltype="cf_sql_bit" value="#publishStatus#" />
+                        <cfif VARIABLES.hasYoutubeScheduleColumn AND schedule.authoritative>
+                            , youtube_scheduled_start_at = CAST(<cfqueryparam cfsqltype="cf_sql_varchar" value="#schedule.utc#" null="#NOT len(schedule.utc)#"/> AS timestamptz)
+                        </cfif>
+                        <cfif NOT publishStatus>
+                            , pub_status = false
+                            <cfif VARIABLES.hasYoutubeFeaturedColumn>, is_featured = false</cfif>
+                        </cfif>
                     WHERE media_url = <cfqueryparam cfsqltype="cf_sql_varchar" value="#videoId#" />
                 </cfquery>
             <cfcatch type="any">
@@ -1093,7 +1114,7 @@
 
             <cfif feedConfigured>
                 <cftry>
-                    <cfquery>
+                    <cfquery result="feedInsertResult">
                         INSERT INTO tb_paginas_feed (id_pagina, titulo, descricao, referencia, id_referencia, publico, data_atualizacao, id_usuario)
                         SELECT
                             <cfqueryparam cfsqltype="cf_sql_integer" value="#arguments.channel.idPagina#" />,
@@ -1106,10 +1127,11 @@
                             <cfqueryparam cfsqltype="cf_sql_integer" value="#arguments.channel.idUsuario#" />
                         FROM tb_media media
                         WHERE media_url = <cfqueryparam cfsqltype="cf_sql_varchar" value="#videoId#" />
+                          AND media.pub_status IS TRUE
                         ON CONFLICT (id_pagina, referencia, id_referencia)
                         DO NOTHING
                     </cfquery>
-                    <cfset summary.linked++ />
+                    <cfset summary.linked += val(feedInsertResult.recordCount) />
                 <cfcatch type="any">
                     <cfset arrayAppend(summary.errors, "Falha ao vincular " & videoId & " ao feed: " & cfcatch.message) />
                     <cfif structKeyExists(cfcatch, "detail") AND len(trim(cfcatch.detail))>
