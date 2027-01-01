@@ -29,7 +29,7 @@ try {
     recapToday=dateTimeFormat(now(),"yyyy-mm-dd","America/Sao_Paulo");
     recapEnd=recapDate(recapFilter("ate",recapToday));
     recapStart=recapDate(recapFilter("de",dateFormat(dateAdd("d",-29,recapEnd),"yyyy-mm-dd")));
-    recapYear=recapFilter("ano",left(recapToday,4));
+    recapYear=recapFilter("ano","2026");
     recapEnv=recapFilter("ambiente","prod","prod,dev,beta");
     recapBadge=recapFilter("selo","todos","todos,com,sem");
     recapInternalFilter=recapFilter("internos",recapEnv == "dev" ? "1" : "0","0,1");

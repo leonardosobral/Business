@@ -2,7 +2,7 @@
 
 No Business, abra Funil → Retrospectiva na Corrida. O painel e a consulta em `portal/funil/retrospectiva/` exigem login, administração e contexto real da plataforma. Os resultados incluem apenas agregados.
 
-O filtro inicial cobre os últimos 30 dias de produção sem internos. Selecione um intervalo de até 90 dias, ano do vídeo, ambiente e situação do selo na abertura. A opção DEV inclui internos por padrão. Os eventos seguem a retenção do inventário de audiência. Uma consulta sem eventos indica ausência de aberturas medidas com os filtros escolhidos. A instrumentação não recupera histórico de geração.
+O filtro **Ano do vídeo** abre em **2026**, inclusive em 2027. O painel e a consulta respeitam o ano informado no link. O período inicial cobre os últimos 30 dias de acessos em produção, sem internos. Selecione um intervalo de até 90 dias, ano do vídeo, ambiente e situação do selo na abertura. A opção DEV inclui internos por padrão. Os eventos seguem a retenção do inventário de audiência. Uma consulta sem eventos indica ausência de aberturas medidas com os filtros escolhidos. A instrumentação não recupera histórico de geração.
 
 ## Contagens
 

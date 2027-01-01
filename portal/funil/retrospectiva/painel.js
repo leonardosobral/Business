@@ -238,7 +238,7 @@
     const environment = query.get('ambiente') || 'prod';
     setFilters({
         hoje: today, de: query.get('de') || start.toISOString().slice(0, 10), ate: query.get('ate') || today,
-        ano: query.get('ano') || year, selo: query.get('selo') || 'todos', ambiente: environment,
+        ano: query.get('ano') || '2026', selo: query.get('selo') || 'todos', ambiente: environment,
         internos: query.get('internos') ?? (environment === 'dev' ? '1' : '0')
     });
     fields.ambiente.addEventListener('change', () => {

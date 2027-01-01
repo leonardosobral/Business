@@ -149,6 +149,6 @@
         </section>
     </div></main>
     <cfinclude template="../../../includes/estrutura/footer.cfm"/>
-    <script src="/portal/funil/retrospectiva/painel.js?v=20261214-1" defer></script>
+    <script src="/portal/funil/retrospectiva/painel.js?v=20270101-1" defer></script>
 </body>
 </html>
