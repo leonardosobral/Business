@@ -14,10 +14,10 @@
     </label>
     <label for="rp-event-period">Período
         <select id="rp-event-period" name="periodo">
-            <option value="">Todo o período</option>
+            <option value=""<cfif URL.periodo EQ ""> selected</cfif>>Todos</option>
             <option value="semana"<cfif URL.periodo EQ "semana"> selected</cfif>>Desde 7 dias atrás</option>
             <option value="mes"<cfif URL.periodo EQ "mes"> selected</cfif>>Desde 30 dias atrás</option>
-            <cfloop list="2026,2025,2024,2023" index="rpYear">
+            <cfloop list="2027,2026,2025,2024,2023" index="rpYear">
                 <cfoutput><option value="#rpYear#"<cfif URL.periodo EQ rpYear> selected</cfif>>#rpYear#</option></cfoutput>
             </cfloop>
             <option value="2022"<cfif URL.periodo EQ "2022"> selected</cfif>>Até 2022</option>

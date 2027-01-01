@@ -98,6 +98,9 @@
     <cfif len(trim(URL.periodo)) AND URL.periodo EQ "mes">
         AND data_final >= <cfqueryparam cfsqltype="cf_sql_timestamp" value="#now()-30#"/>
     </cfif>
+    <cfif URL.periodo EQ "2027">
+        AND data_final >= '2027-01-01' AND data_final < '2028-01-01'
+    </cfif>
     <cfif len(trim(URL.periodo)) AND URL.periodo EQ "2026">
         AND data_final between '2026-01-01' and '2026-12-31'
     </cfif>

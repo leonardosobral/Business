@@ -35,7 +35,9 @@
 
         conversionUrl="/eventos/?id_evento=" & conversionEventId & "&sessao=conversoes";
         for (conversionFilter in ["preset","periodo","busca","regiao","cidade","estado","id_agrega_evento","agregador_tag","mostrar"]) {
-            if (len(URL[conversionFilter] ?: "")) conversionUrl &= "&" & conversionFilter & "=" & encodeForURL(URL[conversionFilter]);
+            if (conversionFilter == "periodo" || len(URL[conversionFilter] ?: "")) {
+                conversionUrl &= "&" & conversionFilter & "=" & encodeForURL(URL[conversionFilter]);
+            }
         }
         conversionCsrfKey="ticket_sports_" & conversionAccountId & "_" & conversionEventId & "_" & REQUEST.businessIdentity.id;
 

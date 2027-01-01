@@ -26,13 +26,8 @@
 <cfparam name="URL.cidade" default=""/>
 
 <cfparam name="URL.preset" default=""/>
-<cfif NOT structKeyExists(URL, "periodo")>
-    <cfif VARIABLES.adminIsAdmin>
-        <cfset URL.periodo = "2026"/>
-    <cfelse>
-        <cfset URL.periodo = ""/>
-    </cfif>
-</cfif>
+<!--- Apenas a ausência do parâmetro usa o padrão. periodo= representa Todos. --->
+<cfparam name="URL.periodo" default="2027"/>
 <cfparam name="URL.busca" default=""/>
 <cfparam name="URL.mostrar" default=""/>
 <cfparam name="URL.sessao" default="dados"/>

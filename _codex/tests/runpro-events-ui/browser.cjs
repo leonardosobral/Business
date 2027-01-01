@@ -61,7 +61,14 @@ async function check(page,state,width){
         const count=({many:80,all:81,globalMany:150,filtered:0})[state]??2;
         assert.equal(await get("#tblEventos tbody tr").count(),count);
         assert.ok(await get(".rp-event-filters").isVisible());
+        const period=get('#rp-event-period');
+        const expectedPeriod=({all:'',filtered:'2026'})[state] ?? '2027';
+        assert.equal(await period.inputValue(),expectedPeriod);
+        assert.equal(await period.locator('option[value=""]').textContent(),'Todos');
+        assert.equal(await period.locator('option[value="2027"]').textContent(),'2027');
         if(count){
+            const editor=new URL(await get('.rp-event-name').first().getAttribute('href'),base);
+            assert.equal(editor.searchParams.get('periodo'),expectedPeriod);
             const style=await get("#tblEventos tbody tr").first().evaluate(tr=>getComputedStyle(tr).display);
             if(width<=390){
                 assert.notEqual(style,"table-row");

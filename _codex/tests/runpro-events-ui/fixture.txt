@@ -17,17 +17,19 @@ businessCurrentAccountName=accountName;
 businessPendingAccountName=businessPendingWorkspace ? accountName : "";
 businessActiveAccountName=adminIsAdmin || businessPendingWorkspace ? "" : accountName;
 businessCurrentAccountRole=listFind("viewer,firstViewer,delegated",state) ? "VISUALIZADOR" : "OWNER";
-mockUrl={regiao:"",estado:"",cidade:"",preset:listFind("future,globalMany",state) ? "futuros" : "",periodo:adminIsAdmin ? "2026" : "",busca:"",mostrar:state=="all" ? "todos" : "",sessao:"dados",id_evento:"",agregador_tag:"",id_agrega_evento:"",evento_referencia:"",id_conta_solicitacao:"",solicitacao:""};
+mockUrl={regiao:"",estado:"",cidade:"",preset:listFind("future,globalMany",state) ? "futuros" : "",busca:"",mostrar:state=="all" ? "todos" : "",sessao:"dados",id_evento:"",agregador_tag:"",id_agrega_evento:"",evento_referencia:"",id_conta_solicitacao:"",solicitacao:""};
+if(state=="all") mockUrl.periodo="";
 if(listFind("filtered,many",state)){
     mockUrl.busca='Prova & "teste"';
-    mockUrl.estado="SC"; mockUrl.regiao="Sul"; mockUrl.cidade="São José"; mockUrl.periodo="2026";
+    mockUrl.estado="SC"; mockUrl.regiao="Sul"; mockUrl.cidade="São José"; mockUrl.periodo=state=="many" ? "2027" : "2026";
     mockUrl.id_agrega_evento="7"; mockUrl.agregador_tag="circuito";
 }
 qEstados=queryNew("estado","varchar",[{estado:"RJ"},{estado:"SC"}]);
 qEventos=queryNew("data_inicial,data_final,estado,cidade,endereco,descricao,categorias,url_inscricao,id_evento,nome_evento,tag,total");
 rowCount=firstEvent || state=="filtered" ? 0 : (state=="globalMany" ? 151 : (listFind("many,all",state) ? 81 : 2));
 for(i=1;i<=rowCount;i++){
-    queryAddRow(qEventos,{data_inicial:createDate(2026,11,9),data_final:createDate(2026,11,10),estado:"SC",cidade:"São José",endereco:"Av. Brasil",
+    eventYear=state=="all" && i==1 ? 2026 : 2027;
+    queryAddRow(qEventos,{data_inicial:createDate(eventYear,11,9),data_final:createDate(eventYear,11,10),estado:"SC",cidade:"São José",endereco:"Av. Brasil",
         descricao:i==2 ? "" : "Corrida",categorias:"5 km, 10 km, 21 km",url_inscricao:i==2 ? (listFind("owner,global",state) ? "" : "javascript:unexpected()") : "https://example.test/inscricoes",
         id_evento:i,nome_evento:state=="longName" ? longLabel : ("Circuito da Orla " & i),tag:"circuito-da-orla-" & i,total:i==2 ? 0 : 1293});
 }
@@ -60,9 +62,10 @@ for(i=1;i<=eventoMinhasSolicitacoesPendentes+eventoMinhasSolicitacoesHistorico;i
 qEventoSolicitacoesPendentes=queryNew("id_solicitacao,nome_conta,nome_evento,cidade,estado,tag,usuario_solicitante,email_solicitante,url_informada,request_version,link_version");
 if(state=="global") queryAddRow(qEventoSolicitacoesPendentes,{id_solicitacao:81,nome_conta:accountName,nome_evento:"Prova da Orla",cidade:"São José",estado:"SC",tag:"prova-da-orla",usuario_solicitante:"Pessoa de teste",email_solicitante:"orcamento@example.test",url_informada:"prova-da-orla",request_version:"91",link_version:"0"});
 </cfscript>
+<cfinclude template="/eventos/includes/variaveis.cfm"/>
 <cfsavecontent variable="markup">
-<!DOCTYPE html><html lang="pt-br"><cfinclude template="/includes/estrutura/head.cfm"/>
-<body data-mdb-theme="dark" class="bg-dark-subtle">
+<!DOCTYPE html><cfinclude template="/includes/estrutura/business_html.cfm"/><cfinclude template="/includes/estrutura/head.cfm"/>
+<body class="business-body">
 <link rel="stylesheet" href="/assets/css/runpro-main-width.css">
 <link rel="stylesheet" href="/eventos/assets/events-workspace.css"/>
 <link rel="stylesheet" href="/assets/css/runpro-module-width.css">

@@ -12,8 +12,9 @@ class Render {
             System.setProperty("lucee.cli.contextRoot",web.toString());
             System.setProperty("lucee.base.dir",out.resolve("engine").toString());
             ScriptEngine engine=new lucee.runtime.script.CFMLTagEngineFactoryImpl().getScriptEngine();
-            for(String file: List.of("includes/estrutura/head.cfm","includes/parts/business_delegation_form.cfm",
-                    "eventos/home.cfm","eventos/onboarding_eventos.cfm","eventos/solicitacoes_eventos.cfm",
+            for(String file: List.of("includes/estrutura/head.cfm","includes/estrutura/theme_head.cfm",
+                    "includes/estrutura/business_html.cfm","includes/parts/business_delegation_form.cfm",
+                    "eventos/includes/variaveis.cfm","eventos/home.cfm","eventos/onboarding_eventos.cfm","eventos/solicitacoes_eventos.cfm",
                     "eventos/guia_cliente_eventos.cfm","eventos/runpro_workspace.cfm",
                     "eventos/runpro_filters.cfm","eventos/runpro_list.cfm")) {
                 String code=Files.readString(Path.of(file));
