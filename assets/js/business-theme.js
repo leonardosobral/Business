@@ -3,8 +3,6 @@
     'use strict';
     const root = document.documentElement;
     const key = 'rr_business_theme';
-    const slot = '[data-business-theme-slot]';
-    const dialogs = 'dialog, .modal, [role="dialog"][aria-modal="true"]';
     if (root.hasAttribute('data-business-theme-ready')) return;
     root.setAttribute('data-business-theme-ready', '');
 
@@ -21,6 +19,7 @@
     let theme = read() || (root.dataset.mdbTheme === 'dark' ? 'dark' : 'light');
     root.dataset.mdbTheme = theme;
     let channel;
+    let profileSwitch;
     let temporary = false;
     function sync(group) {
         for (const option of group.querySelectorAll('[data-business-mode]')) {
@@ -34,7 +33,7 @@
         const previous = theme;
         theme = next;
         if (root.dataset.mdbTheme !== theme) root.dataset.mdbTheme = theme;
-        document.querySelectorAll(slot).forEach(sync);
+        if (profileSwitch) sync(profileSwitch);
         document.querySelectorAll('meta[name="theme-color"]').forEach(meta => {
             meta.content = theme === 'dark' ? '#101010' : '#f5f5f5';
         });
@@ -76,7 +75,6 @@
     window.addEventListener('pageshow', restore);
     document.addEventListener('visibilitychange', () => { if (!document.hidden) restore(); });
 
-    // Buttons keep the selection out of every form, including method="dialog".
     function mount(group) {
         if (group.classList.contains('business-theme-switch')) return;
         group.classList.add('business-theme-switch');
@@ -104,49 +102,24 @@
             e.stopPropagation();
             choose(option.dataset.businessMode, group);
         });
+
+        // MDB handles menu arrows during document capture. Only intercept our own radio keys.
+        window.addEventListener('keydown', e => {
+            if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
+            if (e.target.closest?.('[data-business-mode]')?.closest('[data-business-theme-slot]') !== group) return;
+            e.preventDefault();
+            e.stopPropagation();
+            const next = e.key === 'Home' ? 'light' : e.key === 'End' ? 'dark' : theme === 'light' ? 'dark' : 'light';
+            choose(next, group);
+            group.querySelector('[aria-checked="true"]').focus({preventScroll:true});
+        }, true);
     }
 
-    // MDB handles menu arrows during document capture. Only intercept our own radio keys.
-    window.addEventListener('keydown', e => {
-        if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
-        const group = e.target.closest?.('[data-business-mode]')?.closest(slot);
-        if (!group) return;
-        e.preventDefault();
-        e.stopPropagation();
-        const next = e.key === 'Home' ? 'light' : e.key === 'End' ? 'dark' : theme === 'light' ? 'dark' : 'light';
-        choose(next, group);
-        group.querySelector('[aria-checked="true"]').focus({preventScroll:true});
-    }, true);
-
-    function attachDialog(dialog) {
-        if (!dialog || dialog.querySelector(slot)) return;
-        const content = dialog.querySelector('.modal-content') || dialog;
-        const header = content.querySelector(':scope > .modal-header, :scope > header, :scope > form > header');
-        const group = document.createElement('span');
-        group.setAttribute('data-business-theme-slot','');
-        group.className = 'business-theme-dialog';
-        mount(group);
-        if (header) {
-            const close = header.querySelector(':scope > .btn-close, :scope > [data-mdb-dismiss]');
-            header.insertBefore(group, close);
-        } else {
-            content.prepend(group);
-        }
-    }
     function init() {
-        document.querySelectorAll(slot).forEach(mount);
-        document.querySelectorAll(dialogs).forEach(attachDialog);
+        profileSwitch = document.querySelector('.business-theme-profile')?.querySelector(':scope > [data-business-theme-slot]');
+        if (profileSwitch) mount(profileSwitch);
         apply(theme);
     }
-    // Dynamic dialogs can be populated just before showModal or after an AJAX request.
-    document.addEventListener('toggle', e => {
-        if (e.target.matches?.('dialog[open]')) attachDialog(e.target);
-    }, true);
-    document.addEventListener('show.mdb.modal', e => attachDialog(e.target.closest('.modal')), true);
-    document.addEventListener('focusin', e => {
-        const dialog = e.target.closest?.(dialogs);
-        if (dialog) attachDialog(dialog);
-    });
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, {once:true});
     else init();
 })();

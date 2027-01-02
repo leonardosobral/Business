@@ -111,7 +111,6 @@
             <a href="/" class="brand" aria-label="Road Runners Business, voltar ao início">
                 <img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="244" height="25"/>
             </a>
-            <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             <a href="/logout.cfm" class="login-button">Sair <span aria-hidden="true">↗</span></a>
         </div>
     </header>

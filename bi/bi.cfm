@@ -100,7 +100,6 @@
 </head>
 
 <body <cfif qTema.recordcount>style="background-color:<cfoutput>#qTema.cor_fundo#</cfoutput>"</cfif>>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
     <cfif NOT isDefined("REQUEST.businessIdentity.id")>
 

@@ -71,6 +71,7 @@ test("RunPro public home", { skip: !url && "Set RUNPRO_URL to test a served page
                 locale: "pt-BR", reducedMotion: "reduce", serviceWorkers: "block"
             });
             t.after(() => context.close());
+            await context.addCookies([{name: 'rr_business_theme', value: 'light', url: new URL(url).origin + '/'}]);
             // Fresh anonymous context. Never submit registrations or credentials.
             await context.route("**/*", route =>
                 ["GET", "HEAD"].includes(route.request().method()) ? route.continue() : route.abort());
@@ -80,6 +81,9 @@ test("RunPro public home", { skip: !url && "Set RUNPRO_URL to test a served page
             page.on("pageerror", error => errors.push(error.stack || error.message));
             const response = await page.goto(url);
             assert.equal(response.status(), 200);
+            assert.equal(await page.locator('html').getAttribute('data-mdb-theme'), 'dark');
+            assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#101010');
+            assert.equal(await page.locator('script[src*="business-theme.js"],[data-business-theme-slot]').count(), 0);
             await page.evaluate(() => document.fonts.ready);
             assert.equal(await page.locator("h1").count(), 1);
             await checkWidth(page);
@@ -92,6 +96,9 @@ test("RunPro public home", { skip: !url && "Set RUNPRO_URL to test a served page
             const modal = page.locator("[data-login-modal]");
             await login.click();
             await modal.waitFor({ state: "visible" });
+            assert.equal(await page.locator('[data-business-mode]').count(), 0);
+            assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'dark');
+            assert.equal((await context.cookies(url)).find(c => c.name === 'rr_business_theme')?.value, 'light');
             assert.ok(await modal.evaluate(el => el.contains(document.activeElement)));
             if (new URL(url).hostname === "business.roadrunners.run") {
                 await page.frameLocator(".g_id_signin iframe").getByRole("button").waitFor();

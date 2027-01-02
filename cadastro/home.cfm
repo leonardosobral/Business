@@ -10,7 +10,6 @@
         </a>
         <nav aria-label="Navegação do cadastro" class="cadastro-nav">
             <a href="/" class="cadastro-back">Voltar ao site</a>
-            <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             <a href="/?login=1" class="login-button">Entrar <span aria-hidden="true">↗</span></a>
         </nav>
     </div>
@@ -78,7 +77,7 @@
                       <div class="g_id_signin"
                            data-type="standard"
                            data-size="large"
-                           data-theme="outline"
+                           data-theme="filled_black"
                            data-text="signin_with"
                            data-shape="rectangular"
                            data-logo_alignment="left"

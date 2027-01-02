@@ -219,7 +219,6 @@ tbody tr:hover>*{background:#fffaed}
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header><div class="wrap top">
 <a href="/estudos/" class="brand">ROAD RUNNERS <small>BUSINESS</small></a>
 <a href="/estudo/central/?aba=lancamentos">← Cronograma de lançamento</a>

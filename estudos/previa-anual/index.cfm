@@ -41,7 +41,6 @@ try {
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="study-library">
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="top"><a href="/estudos/?interesse=anual#biblioteca" class="brand">ROAD RUNNERS <span>BUSINESS</span></a><a href="/estudos/?interesse=anual#biblioteca">Minha biblioteca →</a></header>
 <main>
 <section class="intro"><span class="eyebrow">LEITURA ANTECIPADA · ABRACEO</span><h1>Brasil que Corre Provas 2026</h1>

@@ -33,7 +33,6 @@
 </head>
 <body data-endpoint="<cfif currentMarathon>/estudo/anual/dados.cfm<cfelse>/estudos/lancamento/maratonas-dados.cfm</cfif>" data-annual-draft="true" id="capa">
 <a class="skip-link" href="#maratonas">Ir para os resultados</a>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="folio marathon-cover">
   <div class="marathon-links">
     <a href="/estudos/lancamento/maratonas.cfm?ano=2026">← Maratonas do Brasil · Outras edições</a>

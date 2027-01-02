@@ -112,6 +112,7 @@ test("RunPro registration", { skip: !live && !fixture && "Set CADASTRO_FIXTURE o
                 hasTouch: width <= 768, serviceWorkers: "block", reducedMotion: "reduce"
             });
             t.after(() => page.close());
+            await page.context().addCookies([{name: 'rr_business_theme', value: 'light', url: new URL(url).origin + '/'}]);
             page.setDefaultTimeout(10000);
             const errors = [];
             page.on("pageerror", error => errors.push(error.message));
@@ -131,6 +132,10 @@ test("RunPro registration", { skip: !live && !fixture && "Set CADASTRO_FIXTURE o
                 const response = await page.goto(url + (live ? "" : state + ".html"));
                 assert.equal(response.status(), 200);
                 await page.evaluate(() => document.fonts.ready);
+                assert.equal(await page.locator('html').getAttribute('data-mdb-theme'), 'dark');
+                assert.equal(await page.locator('meta[name="theme-color"]').getAttribute('content'), '#101010');
+                assert.equal(await page.locator('script[src*="business-theme.js"],[data-business-theme-slot],[data-business-mode]').count(), 0);
+                assert.equal((await page.context().cookies(url)).find(c => c.name === 'rr_business_theme')?.value, 'light');
                 assert.equal(await page.locator("h1").count(), 1);
                 assert.ok(await page.locator('header a[href="/?login=1"]').isVisible());
                 assert.ok(await page.locator('footer a[href="/#faq"]').isVisible());

@@ -57,8 +57,8 @@ for entry, view in inventory["standalone"]:
     register(entry)
     assert related(entry,view), (entry,view)
     if view == 'convites/home.cfm':
-        # Invitation CSP only permits inline styles and a script-free toggle.
-        assert '#invite-light:checked + main' in source(view) and 'REQUEST.businessTheme' in source(view)
+        # Invitations use the server preference with inline styles and no scripts.
+        assert 'html[data-mdb-theme="light"] main' in source(view) and 'invite-light' not in source(view)
     else:
         assert 'runpro-standalone.css' in source(view), view
 for entry in inventory["dedicated"] + inventory["independent"]:

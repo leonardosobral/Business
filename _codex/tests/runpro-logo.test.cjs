@@ -32,12 +32,12 @@ test('Business switches without a plate, geometry changes or lost alt text', {sk
         .replace(/<cfoutput>.*?<\/cfoutput>/,read('assets/css/runpro-stripes.css'));
     const html = '<!doctype html><html data-mdb-theme="dark"><meta name="viewport" content="width=device-width">'+
         '<link rel="stylesheet" href="/assets/css/business-theme.css"><script src="/assets/js/business-theme.js"></script>'+
-        '<body class="business-body"><span data-business-theme-slot></span>'+header+
+        '<body class="business-body"><div class="business-theme-profile"><span data-business-theme-slot></span></div>'+header+
         '<div class="login-dialog">'+logo+'</div><div class="business-shell-header">'+logo+'</div>'+
         '<div class="runpro-picker">'+small+'</div><header class="reports-bar">'+logo+'</header>'+
         '<a class="report-brand">'+small+'</a><footer>'+logo+'</footer>';
-    const invite = '<!doctype html><style>'+inviteCss+'</style><body><input id="invite-light" type="checkbox">'+
-        '<main><header class="rp-access-intro runpro-stripes">'+compact+'<label for="invite-light">Tema claro</label></header></main>';
+    const invite = '<!doctype html><html data-mdb-theme="dark"><style>'+inviteCss+'</style><body>'+
+        '<main><header class="rp-access-intro runpro-stripes">'+compact+'</header></main>';
     await page.route('**/*', route => {
         const url = new URL(route.request().url());
         if (url.hostname!=='localhost') return route.abort();
@@ -78,7 +78,7 @@ test('Business switches without a plate, geometry changes or lost alt text', {sk
     await page.goto('http://localhost/convites/');
     const fill = selector => page.locator('svg [fill="'+selector+'"]').first().evaluate(el=>getComputedStyle(el).fill);
     assert.equal(await fill('#ffffff'),'rgb(255, 255, 255)');
-    await page.locator('label').click();
+    await page.evaluate(() => { document.documentElement.dataset.mdbTheme = 'light'; });
     assert.equal(await fill('#ffffff'),'rgb(51, 51, 51)');
     assert.equal(await fill('#f4b120'),'rgb(244, 177, 32)');
 });

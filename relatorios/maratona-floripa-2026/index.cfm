@@ -26,7 +26,6 @@
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
   <div class="report-shell">
     <header class="report-topbar no-print">
       <div class="report-topbar-start">

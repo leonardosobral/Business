@@ -92,7 +92,6 @@
 </head>
 <body data-endpoint="/estudo/anual/dados.cfm" data-annual-draft="true" data-guia-anual="true" id="capa">
 <a class="skip-link" href="#estudo">Pular para os capítulos</a>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="mast">
   <div class="folio">
     <a href="https://roadrunners.run/brasilquecorreprovas/" aria-label="Road Runners, página do estudo"><img src="/estudos/leitor/assets/road-runners.png" width="174" height="33" alt="Road Runners"></a>

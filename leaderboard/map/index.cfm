@@ -42,7 +42,6 @@
 <body>
 
 <div id="controls">
-  <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
   <cfif NOT VARIABLES.mapAvailable>
     <span role="status">Mapa indisponível. Configure o token público do Mapbox no Business.</span>
   <cfelse>

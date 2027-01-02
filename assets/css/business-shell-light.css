@@ -479,29 +479,16 @@
     }
 }
 
-/* Let the extra control fit without shrinking text or navigation targets.
-   The registration and login headers use a different layout from the drawer. */
+/* Keep account and public navigation usable on narrow screens. */
 @media screen {
-    .runpro-picker-page .picker-top > div:has([data-business-theme-slot]),
-    .site-header .header-inner:has([data-business-theme-slot]),
+    .runpro-picker-page .picker-top > div,
+    .site-header .header-inner,
     [data-teams-theme="business"] .teams-header nav {
         flex-wrap: wrap;
     }
-    .login-dialog .business-theme-dialog { display: flex; margin: 0 auto 18px; }
-    .runpro-picker .modal-header:has(.business-theme-dialog) { gap: 8px; }
-    .runpro-picker .modal-header .business-theme-dialog { margin-inline: auto 0; }
-    .runpro-picker .modal-header .business-theme-dialog + .btn-close { margin-inline-start: 0; }
-}
-@media screen and (max-width: 900px) {
-    .site-header nav[data-main-nav] .business-theme-switch {
-        margin-inline-start: 5%;
-        margin-block: 6px;
-    }
 }
 @media screen and (max-width: 640px) {
-    .runpro-picker .modal-header:has(.business-theme-dialog) > div { flex: 1 1 100%; }
     .runpro-picker-page .picker-top > div { gap: 4px 10px; padding-block: 8px; }
-    .runpro-picker-page .picker-top .business-theme-switch button span { display: none; }
     .runpro-picker-page .picker-top a:first-of-type:not(:last-child) {
         order: 1;
         flex-basis: 100%;

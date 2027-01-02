@@ -29,7 +29,6 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand"><img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="244" height="25"/></div>
-      <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
       <a class="login-button" href="/selecionar-conta/">Trocar conta <span aria-hidden="true">↗</span></a>
     </div>
   </header>

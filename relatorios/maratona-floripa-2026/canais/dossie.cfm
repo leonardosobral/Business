@@ -18,7 +18,6 @@
         <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
     <body>
-        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
         <main class="report-content"><section class="report-section"><h1>Canal não encontrado</h1><p>O dossiê solicitado não existe neste fechamento.</p><p><a href="./">Voltar à lista de canais</a></p></section></main>
     </body>
     </html>
@@ -45,7 +44,6 @@
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
   <div class="report-shell">
     <header class="report-topbar no-print">
       <div class="report-topbar-start">

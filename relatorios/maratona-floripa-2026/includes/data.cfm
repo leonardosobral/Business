@@ -14,7 +14,6 @@
         <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
     <body>
-        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
         <main><h1>Dados autenticados temporariamente indisponíveis</h1><p>A integridade do artefato privado não pôde ser confirmada.</p><p>Nenhuma conclusão foi exibida.</p></main>
     </body>
     </html>

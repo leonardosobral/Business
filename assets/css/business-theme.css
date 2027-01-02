@@ -1,6 +1,6 @@
 @import url("business-ui.css?v=20261229-1");
-@import url("business-shell-light.css?v=20261230-2");
-@import url("business-documents.css?v=20261230-2");
+@import url("business-shell-light.css?v=20270102-2");
+@import url("business-documents.css?v=20270102-2");
 
 /* Public and authenticated headers also use the compact mark at narrow widths. */
 :root {
@@ -19,6 +19,10 @@
 }
 .business-wordmark { content: var(--business-logo-full); height: auto; }
 .business-wordmark-compact { content: var(--business-logo-compact); height: auto; }
+
+/* Match the Google frame's native scheme so Chrome keeps its margins
+   transparent. The button itself uses Google's filled_black theme. */
+.g_id_signin[data-theme="filled_black"] iframe { color-scheme: light; }
 
 /* One root covers the shell, MDB portals attached to body and the top layer. */
 html[data-mdb-theme=dark] { color-scheme: dark; }
@@ -62,13 +66,8 @@ html[data-mdb-theme=light] {
 }
 body.business-body { background-color: var(--business-background); color: var(--business-text); }
 
-/* Keep selectors independent of module button styles, including on isolated pages. */
-[data-business-theme-slot]:empty, .business-theme-drawer { display:none; }
-.business-theme-standalone {
-    display:flex; justify-content:flex-end; align-items:center; gap:.5rem;
-    padding:8px clamp(12px, 2vw, 28px); background:var(--business-nav);
-    grid-column:1/-1; box-sizing:border-box;
-}
+/* Appearance is available only from the user profile menu. */
+[data-business-theme-slot]:empty { display:none; }
 html .business-theme-switch {
     box-sizing:border-box; display:inline-flex; align-items:center; gap:2px;
     padding:3px; flex:none; vertical-align:middle; width:max-content; max-width:100%;
@@ -109,17 +108,7 @@ html .business-theme-notice {
 #main-navbar .business-theme-profile .dropdown-header { padding-inline:0; }
 #main-navbar .dropdown-menu:has(.business-theme-profile) { min-width:min(232px,95vw); }
 #main-navbar .business-navbar-account-context { flex:1 1 auto; }
-#main-navbar .business-theme-top { display:flex; align-items:center; }
-html .business-theme-dialog { flex:none; margin:6px 8px; grid-column:1/-1; justify-self:end; }
-html :is(.modal-header,header):has(> .business-theme-dialog) { flex-wrap:wrap; }
-html :is(.modal-header,header) > .business-theme-dialog { margin-inline-start:auto; }
-html .business-theme-dialog button[data-business-mode] span { display:none; }
-@media (max-width:1199.98px) {
-    html :is(.business-theme-top,.site-header,.runpro-client-account) .business-theme-switch button span { display:none; }
-}
 @media (max-width:767.98px) {
-    #main-navbar .business-theme-top { display:none; }
-    #main-sidenav .business-theme-drawer { display:flex; justify-content:center; padding:6px 0; }
     html .business-theme-switch button[data-business-mode] { padding-inline:7px; }
 }
 @media (pointer:coarse) {
@@ -129,8 +118,7 @@ html .business-theme-dialog button[data-business-mode] span { display:none; }
     html .business-theme-switch button[data-business-mode][aria-checked=true] { outline:2px solid Highlight; }
 }
 @media print {
-    html [data-business-theme-slot], .business-theme-standalone,
-    .business-theme-profile,.business-theme-notice,.business-theme-drawer {display:none!important}
+    html [data-business-theme-slot], .business-theme-profile, .business-theme-notice {display:none!important}
 }
 
 /* Leave vendor files and third-party frames untouched. */

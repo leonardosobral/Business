@@ -10,7 +10,6 @@
 </head>
 
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
 <div class="container">
 

@@ -14,7 +14,6 @@
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="research-public-body">
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
     <main class="research-public-page" id="researchPublicApp" data-research-slug="<cfoutput>#encodeForHTMLAttribute(URL.slug)#</cfoutput>" data-research-api="/pesquisa/api.cfm">
         <div class="research-public-shell">
             <div class="research-survey-frame">

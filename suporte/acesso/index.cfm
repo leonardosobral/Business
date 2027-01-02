@@ -31,7 +31,6 @@ catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente 
 <link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261207-1">
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head><body class="rp-access">
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main><div class="rp-access-card">
 <header class="rp-access-intro runpro-stripes">
     <a href="/" aria-label="Início do Road Runners Business"><img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="116" height="17"></a>

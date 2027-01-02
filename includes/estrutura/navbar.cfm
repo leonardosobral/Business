@@ -2,7 +2,6 @@
     <nav aria-label="Conta ativa" class="business-delegated-navigation runpro-client-account">
         <img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="126" height="18">
         <span class="runpro-client-name">Acesso pela gestora<cfoutput><strong>#encodeForHTML(VARIABLES.businessActiveAccountName)#</strong></cfoutput></span>
-        <cfinclude template="theme_switch.cfm"/>
         <a href="/selecionar-conta/">Trocar conta</a> <a href="/logout.cfm">Sair</a>
     </nav>
     <cfexit method="exittemplate"/>
@@ -223,7 +222,6 @@
 
         <!-- Right links -->
         <ul class="navbar-nav ms-auto d-flex flex-row">
-            <li class="nav-item business-theme-top"><cfinclude template="theme_switch.cfm"/></li>
             <cfif isDefined("VARIABLES.businessCanShowAdminNavigation") AND VARIABLES.businessCanShowAdminNavigation>
                 <li class="nav-item business-meet-topbar-item" id="businessMeetTopbar"
                     data-status-url="/administracao/meet/status.cfm" data-poll-ms="20000">
