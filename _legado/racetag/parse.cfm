@@ -49,18 +49,7 @@
         <!---cfdump var="#VARIABLES.qCategorias#"/--->
 
 
-        <!--- PASSO 3 --->
-
-        <cfquery>
-            DELETE FROM tb_resultados_temp
-            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
-        </cfquery>
-
-        <p><icon class="fa fa-circle-check text-success"></icon> Passo 3: Removidos os dados da tabela de resultados temporários.</p>
-
-
-        <!--- PASSO 4 --->
-
+        <!--- PASSO 3: validar a publicação antes de substituir o lote anterior. --->
         <cfif isDefined("raceTagResultsPreflight")
             AND isStruct(raceTagResultsPreflight)
             AND isDefined("raceTagResultsPreflight.fileContent")>
@@ -85,6 +74,27 @@
                 <cfthrow type="RaceTag.ResultsLimit" message="O results.json ultrapassa o limite manual de 100.000 atletas."/>
             </cfif>
 
+            <!--- A lista de largada também é publicada em results.json. Chips (tl) e inscrições não são chegadas. --->
+            <cfset raceTagHasResult = false/>
+            <cfloop array="#mydoc#" item="raceTagEntry">
+                <cfif isStruct(raceTagEntry) AND (
+                    (isDefined("raceTagEntry.tn") AND isSimpleValue(raceTagEntry.tn) AND reFind("[1-9]", raceTagEntry.tn & ""))
+                    OR (isDefined("raceTagEntry.s") AND isSimpleValue(raceTagEntry.s) AND listFindNoCase("DSQ,DQ,DNF", trim(raceTagEntry.s & ""))))>
+                    <cfset raceTagHasResult = true/>
+                    <cfbreak/>
+                </cfif>
+            </cfloop>
+            <cfif NOT raceTagHasResult>
+                <cfthrow type="RaceTag.NoFinishData" message="A fonte não publicou tempos líquidos nem resultados de prova. A lista de inscritos não foi importada. Confira a publicação da cronometragem antes de tentar novamente."/>
+            </cfif>
+
+            <cfquery>
+                DELETE FROM tb_resultados_temp
+                WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_varchar" value="#raceTagParserEventId#"/>
+            </cfquery>
+            <p><icon class="fa fa-circle-check text-success"></icon> Passo 3: Removidos os dados da tabela de resultados temporários.</p>
+
+            <!--- PASSO 4 --->
             <cfloop array="#VARIABLES.arrModalidades#" item="modalidade">
                 <cfset raceTagRouteDistance = ""/>
                 <cfif isDefined("modalidade.d") AND isNumeric(modalidade.d)>
@@ -237,7 +247,7 @@
                         <tr>
                             <th>Modalidade</th>
                             <th>Gênero</th>
-                            <th>Concluintes</th>
+                            <th>Inscritos</th>
                         </tr>
                     <cfoutput query="qPanorama">
                         <tr>
@@ -281,7 +291,7 @@
                         <tr>
                             <th>Modalidade</th>
                             <th>Gênero</th>
-                            <th>Concluintes</th>
+                            <th>Inscritos</th>
                         </tr>
                     <cfoutput query="qPanorama">
                         <tr>
@@ -317,7 +327,9 @@
                     <h4>Grade em Produção</h4>
 
                     <cfquery name="qPanorama">
-                        select modalidade, sexo, count(distinct num_peito) as concluintes, max(classificacao_sexo) as classificacao_sexo
+                        select modalidade, sexo, count(distinct num_peito) as inscritos,
+                               count(distinct num_peito) filter (where homologado and concluinte and status_final = 0) as concluintes,
+                               max(classificacao_sexo) as classificacao_sexo
                         from tb_resultados
                         WHERE modalidade is not null and id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#raceTagParserEventId#"/>
                         group by modalidade, sexo;
@@ -329,12 +341,14 @@
                             <tr>
                                 <th>Modalidade</th>
                                 <th>Gênero</th>
+                                <th>Inscritos</th>
                                 <th>Concluintes</th>
                             </tr>
                         <cfoutput query="qPanorama">
                             <tr>
                                 <td <cfif qPanorama.CLASSIFICACAO_SEXO EQ qPanorama.concluintes>style="background-color: lightgreen;"</cfif> >#encodeForHTML(qPanorama.MODALIDADE)#</td>
                                 <td>#encodeForHTML(qPanorama.SEXO)#</td>
+                                <td>#qPanorama.inscritos#</td>
                                 <td>#qPanorama.concluintes#</td>
                             </tr>
                         </cfoutput>

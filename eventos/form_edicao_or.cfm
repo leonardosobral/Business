@@ -108,7 +108,7 @@
 
             <p>
                 <cfoutput>
-                    <a target="processar" class="btn btn-secondary me-2" href="/api/racezone/?id_evento=#qEvento.id_evento#">Importar Racezone</a>
+                    <a target="processar" class="btn btn-secondary me-2" href="/racetag/?id_evento=#qEvento.id_evento#">Importar RaceZone</a>
                     <a target="processar" class="btn btn-secondary me-2" href="/api/wiclax/?id_evento=#qEvento.id_evento#">Importar Wiclax</a>
                     <a target="processar" class="btn btn-secondary" href="/api/excel/?id_evento=#qEvento.id_evento#">Importar Excel</a>
                 </cfoutput>

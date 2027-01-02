@@ -181,6 +181,47 @@
     </cfif>
 </cfif>
 
+<!--- A edição de uma prova só pode iniciar a conferência avulsa. A fila e os POSTs mantêm sua própria seleção. --->
+<cfif VARIABLES.raceTagStandaloneAllowed AND NOT len(VARIABLES.raceTagSubmissionId)
+    AND CGI.request_method EQ "GET" AND structKeyExists(URL, "id_evento")>
+    <cfif NOT isSimpleValue(URL.id_evento) OR NOT reFind("^[1-9][0-9]{0,9}$", URL.id_evento) OR val(URL.id_evento) GT 2147483647>
+        <cfset VARIABLES.raceTagError = "Identificador de evento inválido."/>
+    <cfelse>
+        <cfquery name="qRaceTagEntry">
+            SELECT id_evento, nome_evento, url_wiclax, url_resultado
+            FROM public.tb_evento_corridas
+            WHERE id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#URL.id_evento#"/>
+              AND ativo = true
+        </cfquery>
+        <cfif qRaceTagEntry.recordCount EQ 1>
+            <cfset FORM.id_evento = qRaceTagEntry.id_evento[1]/>
+            <cfset VARIABLES.raceTagNotice = "Evento selecionado para conferência: " & qRaceTagEntry.nome_evento[1] & " (ID " & FORM.id_evento & ")."/>
+            <!--- Só consultar automaticamente endereços específicos de prova nos hosts oficiais. --->
+            <cfset raceTagEntryMatcher = new services.RaceTagCatalogMatcher()/>
+            <cfset VARIABLES.raceTagSavedPublicUrl = trim(qRaceTagEntry.url_resultado[1] & "")/>
+            <cfloop array="#[qRaceTagEntry.url_wiclax[1] & '', VARIABLES.raceTagSavedPublicUrl]#" item="raceTagEntryUrl">
+                <cfset raceTagEntryUrl = reReplaceNoCase(trim(raceTagEntryUrl), "^https?://resultados\.racezone\.com\.br/", "https://resultados.racetag.com.br/")/>
+                <cfif reFind("^https://result(?:ados)?\.racetag\.com\.br/", raceTagEntryUrl)>
+                    <cfif NOT len(FORM.url_resultado)>
+                        <cfset FORM.url_resultado = raceTagEntryMatcher.reviewUrl(raceTagEntryUrl, true)/>
+                    </cfif>
+                    <cfif len(raceTagEntryMatcher.reviewUrl(raceTagEntryUrl))>
+                        <cfset FORM.url_resultado_publica = raceTagEntryUrl/>
+                    </cfif>
+                </cfif>
+            </cfloop>
+            <cfif NOT len(FORM.url_resultado)>
+                <cfset FORM.url_resultado = FORM.url_resultado_publica/>
+            </cfif>
+            <cfif NOT len(FORM.url_resultado)>
+                <cfset VARIABLES.raceTagNotice &= " Informe a URL RaceTag para ler e conferir o evento."/>
+            </cfif>
+        <cfelse>
+            <cfset VARIABLES.raceTagError = "Evento não encontrado ou inativo."/>
+        </cfif>
+    </cfif>
+</cfif>
+
 <cfif NOT VARIABLES.raceTagStandaloneAllowed AND NOT VARIABLES.raceTagSubmissionReady AND NOT len(VARIABLES.raceTagError)>
     <cfset VARIABLES.raceTagError = "Selecione uma submissão autorizada na fila de resultados para iniciar o processamento."/>
 </cfif>

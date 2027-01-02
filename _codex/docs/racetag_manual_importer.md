@@ -59,6 +59,11 @@ corrige a etapa anterior:
 - reaplica o escopo da conta ao abrir e ao reservar a submissão;
 - impede que usuários externos troquem a URL validada pela API ou processem uma
   submissão de outro cliente;
+- recusa uma lista de largada sem tempos líquidos positivos ou marcações de
+  desclassificação e abandono antes de substituir os registros temporários.
+  O campo `tl` identifica chips. Um lote misto mantém as inscrições sem tempo
+  separadas dos concluintes. A grade final conta apenas os concluintes
+  homologados com situação 0;
 - reserva e atualiza o estado da submissão da fila;
 - executa carga, procedures e atualização da fila dentro de transação;
 - atualiza `url_wiclax` e `url_resultado` somente após execução válida.

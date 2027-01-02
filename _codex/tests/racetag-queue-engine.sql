@@ -85,6 +85,9 @@ CREATE TABLE public.tb_resultados (
     modalidade varchar,
     sexo varchar,
     classificacao_sexo int,
+    homologado boolean DEFAULT true,
+    concluinte boolean DEFAULT true,
+    status_final int DEFAULT 0,
     percurso numeric,
     chave_processamento uuid
 );

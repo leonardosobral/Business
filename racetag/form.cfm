@@ -192,6 +192,11 @@ function raceTagResponseHeaderValue(required any rawValue) {
 <cfset VARIABLES.raceTagCanProcess = false/>
 <cfset VARIABLES.raceTagProcessor = new services.RaceTagQueueProcessor()/>
 <cfset VARIABLES.raceTagSource = raceTagSourceInfo(FORM.url_resultado, FORM.external_event_id)/>
+<!--- Preservar a página pública do parceiro sem usá-la para consultar a fonte técnica. --->
+<cfif structKeyExists(VARIABLES, "raceTagSavedPublicUrl") AND len(VARIABLES.raceTagSavedPublicUrl)
+    AND raceTagPublicUrlValid(VARIABLES.raceTagSavedPublicUrl)>
+    <cfset FORM.url_resultado_publica = VARIABLES.raceTagSavedPublicUrl/>
+</cfif>
 <cfset VARIABLES.raceTagExternalEvents = []/>
 <cfset VARIABLES.evento = {}/>
 <cfset eventoJSON = {}/>
@@ -422,6 +427,10 @@ function raceTagResponseHeaderValue(required any rawValue) {
     <input type="hidden" name="return_url" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagReturnUrl)#</cfoutput>"/>
     <input type="hidden" name="external_event_id" value="<cfoutput>#encodeForHTMLAttribute(FORM.external_event_id)#</cfoutput>"/>
     <input type="hidden" name="result_import_csrf" value="<cfoutput>#encodeForHTMLAttribute(VARIABLES.raceTagCsrf)#</cfoutput>"/>
+    <cfif NOT VARIABLES.raceTagAnalyzed AND VARIABLES.raceTagStandaloneAllowed AND NOT len(VARIABLES.raceTagSubmissionId)
+        AND reFind("^[1-9][0-9]{0,9}$", FORM.id_evento) AND val(FORM.id_evento) LTE 2147483647>
+        <input type="hidden" name="id_evento" value="<cfoutput>#encodeForHTMLAttribute(FORM.id_evento)#</cfoutput>"/>
+    </cfif>
 
     <div class="mb-3">
         <label for="inputRaceTagUrl" class="form-label">URL técnica ou pública do resultado</label>
@@ -746,7 +755,7 @@ function raceTagResponseHeaderValue(required any rawValue) {
         </div>
     </cfif>
 
-    <cfif compareNoCase(FORM.action, "processar") EQ 0
+    <cfif CGI.request_method EQ "POST" AND compareNoCase(FORM.action, "processar") EQ 0
         AND VARIABLES.raceTagAnalyzed
         AND VARIABLES.raceTagCanProcess
         AND VARIABLES.raceTagSubmissionCanProcess

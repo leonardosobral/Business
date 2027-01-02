@@ -41,6 +41,8 @@ if (compare(body,'{"scope":"racetag.pending.v1"}') EQ 0) dryRun=false;
 else if (compare(body,'{"scope":"racetag.pending.v1","dryRun":true}') EQ 0) dryRun=true;
 else raceTagCronResponse(400,{success=false,status="invalid_request"});
 
+// Allow for transaction rollback and the scheduler's response before the request timeout.
+request.raceTagRecoveryDeadline=getTickCount()+90000;
 result={success=true,status="already_running",selected=0,processed=0,skipped=0,errors=0,results=[]};
 httpStatus=200;
 try {
@@ -55,9 +57,27 @@ try {
             }
         }
         submissionId=queue.scheduledCandidate();
-        result.selected=len(submissionId) ? 1 : 0;
+        // Keep the existing global lock, deadline and one-import budget.
+        // A backlog of provider retries must not starve previously imported rosters.
+        repair=new services.RaceTagRecoveryService();
+        recoveryId=repair.nextEvent(len(submissionId)>0);
+        result.selected=(recoveryId OR len(submissionId)) ? 1 : 0;
         result.status=dryRun ? "dry_run" : (result.selected ? "ok" : "idle");
-        if (!dryRun AND result.selected) {
+        if (recoveryId) {
+            result.recovery={eventId=recoveryId,status="dry_run"};
+            if (!dryRun) {
+                result.recovery=repair.process(recoveryId);
+                result.processed=result.recovery.status=="processed" ? 1 : 0;
+                result.errors=result.recovery.status=="error" ? 1 : 0;
+                result.skipped=1-result.processed-result.errors;
+                arrayAppend(result.results,result.recovery);
+                if (result.errors) {
+                    result.success=false;
+                    result.status="recovery_failed";
+                    httpStatus=502;
+                }
+            }
+        } else if (!dryRun AND result.selected) {
             item=new services.RaceTagQueueProcessor().processScheduled(submissionId);
             if (item.defer) queue.deferProcessing(submissionId,true,0,item.message,false,item.reason);
             result.processed=item.status EQ "processado" ? 1 : 0;

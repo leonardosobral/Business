@@ -1814,6 +1814,22 @@ check(statusRows.tempo_total[3] EQ "NÃO TERMINOU","DNF uses the database's non-
 check(statusRows.no_time[4] AND statusRows.no_time[7],"DNS and an absent time are stored as SQL null");
 check(statusRows.tempo_total[5] EQ "00:23:00" AND statusRows.tempo_total[6] EQ "00:24:00","Blank or absent status falls back to the RaceTag finish time");
 
+// A start list has chip IDs but no race results. Never replace a completed import with it.
+rosterArgs=duplicate(statusArgs);
+rosterArgs.submissionId="";
+rosterArgs.automated=false;
+rosterArgs.resultsResponse.fileContent=serializeJSON([
+    {n=401,nm="Inscrição",r="R1",c="C1",g="M",tl=["1234"],aw={}},
+    {n=402,nm="Tempo vazio",r="R1",c="C1",g="M",tn="00:00:00.000"}
+]);
+rosterBlocked=false;
+try { engine.publish(argumentCollection=rosterArgs); }
+catch(RaceTag.NoFinishData emptyRoster) { rosterBlocked=true; }
+check(rosterBlocked,"A start list cannot be published as results");
+check(queryExecute("SELECT 1 FROM tb_resultados_temp WHERE id_evento='620'").recordCount EQ 7
+    AND queryExecute("SELECT 1 FROM tb_resultados WHERE id_evento=620").recordCount EQ 7,
+    "A start list preserves both the staging area and the previous results");
+
 // Express catalog entry is a different operation from publishing results.
 expressSource="00000000-0000-4000-8000-000000000071";
 staleExpressSource="00000000-0000-4000-8000-000000000070";
@@ -2283,5 +2299,29 @@ check(triage.createExpressEvent(drafts[1].submissionId,testData,123,"127.0.0.1",
     "Only the reviewed draft is created once");
 queryExecute("UPDATE tb_evento_corridas SET url_wiclax='https://different.example/data/OTHER/event.json' WHERE id_evento=801");
 check(!triage.submission(strongId,true,0).event_active[1],"Changed catalogue identity invalidates approval");
+include "racetag-recovery-batch.cfm";
+include "racetag-recovery-source.cfm";
+include "racetag-recovery-large.cfm";
+// Use only the disposable database with the two fixture procedures.
+bulkFixture=largeRecoveryFixture(1501);
+bulkEngine=new services.RaceTagRecoveryBulk();
+bulkPlan=new services.RaceTagRecoveryBatch().prepare(bulkFixture.meta,bulkFixture.rows,queryNew("num_peito"));
+bulkPlan.blocks=bulkEngine.pack(bulkPlan,bulkFixture.rows,2026);
+bulkPlan.priorTempCount=0;
+transaction {
+    try {
+        bulkEngine.importBatch(99001,bulkPlan);
+        check(queryExecute("SELECT count(*) AS n FROM public.tb_resultados_temp WHERE id_evento='99001'").n[1]==1501
+            && queryExecute("SELECT count(*) AS n FROM public.tb_resultados WHERE id_evento=99001").n[1]==1501
+            && queryExecute("SELECT count(*) AS n FROM public.tb_resultados_processa WHERE id_evento=99001").n[1]==1,
+            "Only one processing run for all four blocks");
+    } finally {
+        transaction action="rollback";
+    }
+}
+check(!queryExecute("SELECT 1 FROM public.tb_resultados WHERE id_evento=99001").recordCount
+    && !queryExecute("SELECT 1 FROM public.tb_resultados_temp WHERE id_evento='99001'").recordCount
+    && !queryExecute("SELECT 1 FROM public.tb_resultados_processa WHERE id_evento=99001").recordCount,
+    "Rollback restores both rosters and the processing log");
 writeOutput("RACETAG_QUEUE_ENGINE_OK" & chr(10));
 </cfscript>

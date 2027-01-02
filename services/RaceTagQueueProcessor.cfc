@@ -408,9 +408,26 @@ component output="false" {
 
         try {
             var response = getProviderJson(source.resultsUrl, 20, 64 * 1024 * 1024, pinnedTransport);
+            var recovery={};
+            var raceInfo={id=source.eventId};
+            if (arguments.auditActor=="actor=system/racetag-cron") {
+                var check=new services.RaceTagRecoveryService().pending(this,item,source,eventPayload,response,peer);
+                if (check.status=="ready") {
+                    recovery=check.target;
+                    raceInfo.endDate=recovery.lastDay;
+                    eventPayload=check.meta;
+                    response=check.response;
+                } else if (check.status!="normal") {
+                    outcome.defer=true;
+                    outcome.message=check.status=="waiting" ? "Aguardando tempos da cronometragem. Nova consulta automática."
+                        : "Revisar a origem ou o vínculo antes de importar os tempos.";
+                    outcome.reason=check.reason;
+                    return outcome;
+                }
+            }
             var imported = publish(
                 eventId=item.suggested_event_id[1], eventPayload=eventPayload, resultsResponse=response,
-                sourceEvent={id=source.eventId}, eventUrl=source.eventUrl,
+                sourceEvent=raceInfo, eventUrl=source.eventUrl, recovery=recovery,
                 publicUrl=publicUrl,
                 submissionId=arguments.submissionId, unscoped=arguments.unscoped, accountId=arguments.accountId,
                 automated=true, retryProcedureError=arguments.retryProcedureError, confirmedPeer=peer, checkedPair=checkedPair
@@ -419,7 +436,16 @@ component output="false" {
             outcome.message = "#imported.total# resultado(s) importados.";
             outcome.warning = imported.warning;
             if (outcome.warning) outcome.message &= " O banco rejeitou registros individuais. Consulte os avisos no importador detalhado.";
+        } catch (RaceTag.RecoveryBusy busy) {
+            outcome.defer=true;
+            outcome.reason="capacity_retry";
+            outcome.message="Aguardando disponibilidade para importar o lote completo.";
+        } catch (RaceTag.RecoveryMismatch mismatch) {
+            outcome.defer=true;
+            outcome.message="Revisar a lista de inscritos, os percursos e os tempos. Resultados anteriores preservados.";
+            outcome.reason="batch_mismatch";
         } catch (RaceTag.QueueConflict conflict) {
+            if (isDefined("local.recovery") && !structIsEmpty(recovery)) outcome.defer=true;
             outcome.message = conflict.message;
         } catch (RaceTag.Superseded superseded) {
             outcome.message = superseded.message;
@@ -540,9 +566,16 @@ component output="false" {
         boolean includeDetails = false,
         boolean retryProcedureError = false,
         string confirmedPeer = "",
-        string checkedPair = ""
+        string checkedPair = "",
+        struct recovery = {}
     ) {
         var hasSubmission = len(arguments.submissionId) GT 0;
+        var recovering=!structIsEmpty(arguments.recovery);
+        if (recovering && (arguments.recovery.eventId!=arguments.eventId || arguments.recovery.pending!=hasSubmission
+            || compare(arguments.recovery.tech,arguments.eventUrl) || !eventMatchesSource(arguments.eventPayload,arguments.recovery.code,true)
+            || authorization(arguments.eventPayload).state!="enabled")) {
+            throw(type="RaceTag.QueueConflict",message="A origem não autorizou a recuperação.");
+        }
         if (arguments.automated AND (NOT hasSubmission OR authorization(arguments.eventPayload).state NEQ "enabled")) {
             throw(type="RaceTag.QueueConflict", message="O provedor não confirmou a autorização para processar pela fila.");
         }
@@ -583,9 +616,15 @@ component output="false" {
         var expectedQueueStatus = arguments.retryProcedureError ? "falhou" : "pendente";
         var attempted = false;
         var attemptParams = {};
+        var largeRecovery=recovering && structKeyExists(arguments.resultsResponse,"recoveryPlan");
+        if (largeRecovery) {
+            var bulk=new services.RaceTagRecoveryBulk();
+            bulk.checkCapacity();
+        }
         try {
             transaction isolation="read_committed" {
-                queryExecute("SET LOCAL lock_timeout = '8s'");
+                if (largeRecovery) queryExecute("SET LOCAL lock_timeout='1s'");
+                else queryExecute("SET LOCAL lock_timeout = '8s'");
                 if (hasSubmission) {
                     // Same lock order as the mirror confirmation: all groups
                     // lexicographically, then the destination event.
@@ -657,9 +696,16 @@ component output="false" {
                     WHERE id_evento = :event_id AND ativo=true FOR NO KEY UPDATE", params);
                 if (NOT activeEvent.recordCount) throw(type="RaceTag.QueueConflict", message="O evento vinculado não está ativo.");
 
+                if (recovering) {
+                    var batch=new services.RaceTagRecoveryService().lockBatch(arguments.recovery,arguments.eventPayload,arguments.resultsResponse);
+                }
                 var previousLog = queryExecute("SELECT CAST(chave_processamento AS text) AS run_key FROM public.tb_resultados_processa
                     WHERE id_evento = :event_id ORDER BY data_processamento_inicial DESC NULLS LAST LIMIT 1", params);
-                result.detailsHtml = renderImport(arguments.eventId, arguments.eventPayload, arguments.resultsResponse, arguments.sourceEvent, arguments.includeDetails);
+                if (largeRecovery) {
+                    bulk.importBatch(arguments.eventId,batch);
+                } else {
+                    result.detailsHtml = renderImport(arguments.eventId, arguments.eventPayload, arguments.resultsResponse, arguments.sourceEvent, arguments.includeDetails);
+                }
                 var newLog = queryExecute("SELECT CAST(chave_processamento AS text) AS run_key, erro_execucao FROM public.tb_resultados_processa
                     WHERE id_evento = :event_id AND data_processamento_inicial >= transaction_timestamp() - interval '5 seconds'
                         AND data_processamento_final IS NOT NULL AND chave_processamento IS NOT NULL
@@ -680,7 +726,14 @@ component output="false" {
                 }
                 result.warning = newLog.erro_execucao[1];
 
-                saveCatalogueUrls(activeEvent, fresh, arguments.sourceEvent.id & "", arguments.eventUrl, arguments.publicUrl);
+                if (recovering) {
+                    new services.RaceTagRecoveryAudit().verify(arguments.eventId,batch,newLog.run_key[1]);
+                    result.finish=batch.finish;
+                }
+                // A recovery never replaces the saved timer URL with a mirror.
+                if (!recovering || (hasSubmission && !len(trim(activeEvent.url_wiclax[1] ?: "")))) {
+                    saveCatalogueUrls(activeEvent, fresh, arguments.sourceEvent.id & "", arguments.eventUrl, arguments.publicUrl);
+                }
                 if (hasSubmission) {
                     queryExecute("UPDATE public.tb_resultados_importacoes SET status_processamento='processado',
                         total_resultados=:total, data_processamento=now(), data_atualizacao=now(),
@@ -693,11 +746,15 @@ component output="false" {
                     });
                     result.archivedCount = variables.queue.archivePrevious(arguments.submissionId, arguments.unscoped, arguments.accountId);
                 }
+                if (largeRecovery) bulk.reserve(2000);
             }
         } catch (any failure) {
             // The transaction rolled back the claim and all results. Record
             // the failure only if a concurrent attempt hasn't claimed it since.
-            if (attempted AND failure.type NEQ "RaceTag.QueueConflict") {
+            if (recovering && listFindNoCase("55P03,57014,40P01,40001",failure.sqlState ?: "")) {
+                throw(type="RaceTag.RecoveryBusy",message="Importação adiada sem alterar resultados.");
+            }
+            if (attempted AND !recovering AND failure.type NEQ "RaceTag.QueueConflict") {
                 attemptParams.error_code = {value=left(listLast(failure.type, "."), 64), cfsqltype="cf_sql_varchar"};
                 attemptParams.error_detail = {
                     value=findNoCase("RaceTag.", failure.type) EQ 1 ? left(failure.message, 1024) : "Falha no processamento dos resultados. Confira a execução no importador detalhado.",

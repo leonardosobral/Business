@@ -29,6 +29,11 @@ let socketServer;
 try {
     const runtimeFiles = [
         "services/RaceTagQueueProcessor.cfc",
+        "services/RaceTagRecoveryService.cfc",
+        "services/RaceTagRecoverySource.cfc",
+        "services/RaceTagRecoveryBatch.cfc",
+        "services/RaceTagRecoveryBulk.cfc",
+        "services/RaceTagRecoveryAudit.cfc",
         "services/RaceTagCatalogMatcher.cfc",
         "services/RaceTagReviewSuggestionService.cfc",
         "services/ResultImportQueueService.cfc",
@@ -49,6 +54,9 @@ try {
     // Only replace the transport inside the disposable, offline CFML root.
     await copyFile(join(root, "_codex/tests/racetag-provider-fixture.cfc"), join(testRoot, "services/RaceTagApprovedHostHttp.cfc"));
     await copyFile(join(root, "_codex/tests/racetag-queue-engine.cfm"), join(testRoot, "fixture.cfm"));
+    for (const test of ["racetag-recovery-batch.cfm", "racetag-recovery-source.cfm", "racetag-recovery-large.cfm"]) {
+        await copyFile(join(root, "_codex/tests", test), join(testRoot, test));
+    }
     database = await PGlite.create({extensions: { pg_trgm, unaccent }});
     await database.exec("CREATE EXTENSION pg_trgm WITH SCHEMA public; CREATE EXTENSION unaccent WITH SCHEMA public");
     await database.exec(await readFile(join(root, "_codex/tests/racetag-queue-engine.sql"), "utf8"));
