@@ -189,7 +189,7 @@ component output=false {
             cap='events.view';
             if(verb=='POST') {
                 if(actionKey=='evento_solicitacao_action' && action=='solicitar') cap='events.links.request';
-                else if(actionKey=='action' && listFind('editar_evento_basico,editar_evento_fornecedores,editar_evento_competition_id,editar_evento_descricao,editar_evento_percursos,salvar_evento_percurso',action)) cap='events.manage';
+                else if(actionKey=='action' && listFind('editar_evento_basico,editar_evento_fornecedores,editar_evento_competition_id,editar_evento_descricao,editar_evento_percursos,salvar_evento_percurso,salvar_comunicado_largada',action)) cap='events.manage';
                 else return denied;
             }
         } else return denied;

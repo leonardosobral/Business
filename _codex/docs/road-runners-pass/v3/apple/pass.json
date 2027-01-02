@@ -1,0 +1,69 @@
+{
+  "formatVersion": 1,
+  "passTypeIdentifier": "pass.run.roadrunners.beneficios",
+  "serialNumber": "{{serial}}",
+  "teamIdentifier": "FNZV5RW8C2",
+  "organizationName": "Road Runners",
+  "description": "Road Runners Pass",
+  "backgroundColor": "rgb(17,18,21)",
+  "foregroundColor": "rgb(255,255,255)",
+  "labelColor": "rgb(238,199,133)",
+  "posterGeneric": {
+    "primaryFields": [
+      {
+        "key": "holder",
+        "label": "TITULAR",
+        "value": "{{nome}}"
+      },
+      {
+        "key": "member",
+        "label": "ID ROAD RUNNERS",
+        "value": "{{rrId}}"
+      }
+    ],
+    "footerFields": [
+      {
+        "key": "hint",
+        "value": "Mostre ao parceiro para validar"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "help",
+        "label": "Road Runners Pass",
+        "value": "Apresente o QR ao parceiro. A disponibilidade depende das regras de cada benefício."
+      }
+    ]
+  },
+  "storeCard": {
+    "secondaryFields": [
+      {
+        "key": "holder",
+        "label": "TITULAR",
+        "value": "{{nome}}"
+      },
+      {
+        "key": "member",
+        "label": "ID ROAD RUNNERS",
+        "value": "{{rrId}}"
+      }
+    ],
+    "backFields": [
+      {
+        "key": "help",
+        "label": "Road Runners Pass",
+        "value": "Apresente o QR ao parceiro. A disponibilidade depende das regras de cada benefício."
+      }
+    ]
+  },
+  "barcodes": [
+    {
+      "format": "PKBarcodeFormatQR",
+      "message": "https://business.roadrunners.run/pass/validar#{{token}}",
+      "messageEncoding": "iso-8859-1",
+      "altText": "ID {{rrId}}"
+    }
+  ],
+  "webServiceURL": "https://roadrunners.run/pass/apple",
+  "authenticationToken": "{{appleAuthToken}}"
+}

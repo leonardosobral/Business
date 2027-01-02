@@ -1,0 +1,23 @@
+{
+  "id": "3388000000023284462.rr_loyalty_{{serial}}",
+  "classId": "3388000000023284462.rr_pass_loyalty_prod_v1",
+  "barcode": {
+    "type": "QR_CODE",
+    "value": "https://business.roadrunners.run/pass/validar#{{token}}",
+    "alternateText": "ID {{rrId}}"
+  },
+  "state": "ACTIVE",
+  "heroImage": {
+    "sourceUri": {
+      "uri": "https://gorunners.roadrunners.run/rr-pass/v3/rr-v3-lane.png"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "pt-BR",
+        "value": "Faixas douradas"
+      }
+    }
+  },
+  "accountName": "{{nome}}",
+  "accountId": "{{rrId}}"
+}

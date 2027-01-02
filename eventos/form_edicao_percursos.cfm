@@ -1,5 +1,9 @@
 <div class="tab-pane fade <cfif URL.sessao EQ "percursos">show active</cfif>" id="ex1-tabs-4" role="tabpanel" aria-labelledby="ex1-tab-4" tabindex="3">
 
+    <cfif len(VARIABLES.startNoticeError)>
+        <cfoutput><div class="alert alert-warning" role="alert">#encodeForHTML(VARIABLES.startNoticeError)#</div></cfoutput>
+    </cfif>
+
     <cfquery name="qModalidades">
         SELECT prc.* FROM tb_evento_corridas_percursos prc
         WHERE prc.id_evento = <cfqueryparam cfsqltype="cf_sql_integer" value="#qEvento.id_evento#"/>
@@ -129,6 +133,10 @@
 
                         </fieldset>
     </form>
+
+                        <cfif structKeyExists(VARIABLES.startNoticeEditor,toString(qModalidades.id_evento_percurso))>
+                            <cfinclude template="includes/event_start_notice_form.cfm"/>
+                        </cfif>
 
                     </div>
                 </div>

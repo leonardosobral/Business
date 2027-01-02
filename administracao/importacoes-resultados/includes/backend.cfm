@@ -17,6 +17,7 @@
 <cfparam name="FORM.event_id" default=""/>
 <cfparam name="FORM.previous_event_id" default=""/>
 <cfparam name="FORM.review_stamp" default=""/>
+<cfparam name="FORM.paired_number" default=""/>
 <cfparam name="FORM.uf" default=""/>
 <cfparam name="FORM.name" default=""/>
 <cfparam name="FORM.start_date" default=""/>
@@ -60,7 +61,7 @@
 <cfset VARIABLES.resultImportQueueCsrf = SESSION.resultImportQueueCsrf/>
 
 <!--- Only explicit suggestion/preview requests read provider metadata. --->
-<cfif listFindNoCase("buscar_vinculo,salvar_vinculo,sugerir_vinculo,comparar_vinculo,confirmar_vinculo_lote,inspecionar_fonte_resultado,preparar_evento_expresso,buscar_municipio_expresso,criar_evento_expresso,aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
+<cfif listFindNoCase("buscar_vinculo,salvar_vinculo,sugerir_vinculo,comparar_vinculo,confirmar_vinculo_lote,inspecionar_fonte_resultado,preparar_evento_expresso,buscar_municipio_expresso,criar_evento_expresso,aguardar_dados,retomar_dados,listar_provaveis_lote,listar_expresso_lote,criar_evento_expresso_lote", FORM.result_import_queue_action)>
     <cfset VARIABLES.resultImportLinkHttp = 200/>
     <cfset VARIABLES.resultImportLinkResponse = {status="ok"}/>
     <cfif compareNoCase(CGI.request_method, "POST") NEQ 0>
@@ -73,7 +74,11 @@
         <cfset VARIABLES.resultImportLinkResponse = {status="forbidden",error="Vínculo indisponível. Recarregue a fila e confira seu acesso."}/>
     <cfelse>
         <cftry>
-            <cfif listFindNoCase("aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
+            <cfif listFindNoCase("listar_provaveis_lote,listar_expresso_lote", FORM.result_import_queue_action)>
+                <cfset VARIABLES.resultImportLinkService = new services.ResultImportQueueService()/>
+                <cfset VARIABLES.resultImportLinkResponse.items = VARIABLES.resultImportLinkService.reviewedBatch(
+                    FORM.result_import_queue_action EQ "listar_provaveis_lote" ? "probable" : "express")/>
+            <cfelseif listFindNoCase("aguardar_dados,retomar_dados", FORM.result_import_queue_action)>
                 <cfset VARIABLES.resultImportHoldId = isSimpleValue(FORM.submission_id) ? lCase(trim(FORM.submission_id & "")) : ""/>
                 <cfset VARIABLES.resultImportAwaitingData = compareNoCase(FORM.result_import_queue_action,"aguardar_dados") EQ 0/>
                 <cfif NOT reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",VARIABLES.resultImportHoldId)>
@@ -114,11 +119,14 @@
                     <cfsetting requesttimeout="35"/>
                     <cfset VARIABLES.reviewService = new services.RaceTagReviewSuggestionService()/>
                     <cfset VARIABLES.reviewData = VARIABLES.reviewService.compareSuggestion(VARIABLES.reviewSubmission,NOT VARIABLES.reviewConfirm)/>
+                    <cfset VARIABLES.reviewPaired = VARIABLES.reviewData.pairedNumber ?: 0/>
                     <cfset VARIABLES.reviewMatched = false/>
                     <cfloop array="#VARIABLES.reviewData.events#" item="reviewEvent">
                         <!--- Ordered fields keep the evidence stamp stable across CF struct orderings. --->
                         <cfset VARIABLES.reviewSource = VARIABLES.reviewData.source/>
                         <cfset reviewEvent.stamp = hash(serializeJSON([VARIABLES.reviewSubmission,
+                            VARIABLES.reviewPaired,VARIABLES.reviewData.timerUrl ?: "",VARIABLES.reviewData.timerPublicUrl ?: "",
+                            VARIABLES.reviewData.memberNumbers ?: [],
                             VARIABLES.reviewData.status,arrayLen(VARIABLES.reviewData.events),VARIABLES.reviewSource.explicitState,
                             reviewEvent.sameCity,reviewEvent.sameDate,reviewEvent.editionConflict,reviewEvent.incomplete,VARIABLES.reviewSource.incomplete,
                             VARIABLES.reviewSource.name,VARIABLES.reviewSource.startDate,VARIABLES.reviewSource.endDate,
@@ -133,18 +141,22 @@
                     </cfloop>
                     <cfif NOT VARIABLES.reviewConfirm>
                         <cfset VARIABLES.resultImportLinkResponse = VARIABLES.reviewData/>
-                    <cfelseif NOT VARIABLES.reviewMatched>
+                    <cfelseif NOT VARIABLES.reviewMatched OR NOT isSimpleValue(FORM.paired_number)
+                        OR compare(trim(FORM.paired_number & ""),VARIABLES.reviewPaired GT 0 ? toString(VARIABLES.reviewPaired) : "") NEQ 0>
                         <cfset VARIABLES.resultImportLinkHttp = 409/>
                         <cfset VARIABLES.resultImportLinkResponse = {status="changed",error="A sugestão mudou ou não está disponível. Confira novamente."}/>
                     <cfelse>
                         <cfset VARIABLES.reviewQueue = new services.ResultImportQueueService()/>
                         <cfset VARIABLES.resultImportLinkResponse = VARIABLES.reviewQueue.saveManualLink(
-                            VARIABLES.reviewSubmission,val(FORM.event_id),0,VARIABLES.resultImportLinkActor,true)/>
+                            VARIABLES.reviewSubmission,val(FORM.event_id),0,VARIABLES.resultImportLinkActor,true,VARIABLES.reviewPaired)/>
                         <cfif NOT listFind("saved,unchanged",VARIABLES.resultImportLinkResponse.status)>
                             <cfset VARIABLES.resultImportLinkHttp = 409/>
                             <cfset VARIABLES.resultImportLinkResponse.error = VARIABLES.resultImportLinkResponse.status EQ "conflict"
                                 ? "Outra fonte usa este evento. Confira o vínculo individualmente."
                                 : "A submissão ou o cadastro mudou. Atualize a fila antes de vincular."/>
+                            <cfif VARIABLES.resultImportLinkResponse.status EQ "pair_mismatch">
+                                <cfset VARIABLES.resultImportLinkResponse.error = "Não foi possível confirmar o mesmo código, cloudId e percursos nas origens. Nenhum vínculo foi salvo."/>
+                            </cfif>
                         </cfif>
                     </cfif>
                 </cfif>
@@ -177,7 +189,7 @@
                     <cfset VARIABLES.resultImportLinkResponse.cities = VARIABLES.resultImportLinkService.expressCityChoices(
                         VARIABLES.resultImportExpressUf, VARIABLES.resultImportExpressSearch)/>
                 </cfif>
-            <cfelseif compareNoCase(FORM.result_import_queue_action, "criar_evento_expresso") EQ 0>
+            <cfelseif listFindNoCase("criar_evento_expresso,criar_evento_expresso_lote", FORM.result_import_queue_action)>
                 <cfset VARIABLES.resultImportLinkSubmissionId = isSimpleValue(FORM.submission_id) ? lCase(trim(FORM.submission_id & "")) : ""/>
                 <cfset VARIABLES.resultImportExpress = {
                     name = isSimpleValue(FORM.name) ? trim(FORM.name & "") : "",
@@ -204,8 +216,12 @@
                 <cfelse>
                     <cfset VARIABLES.resultImportExpress.cityId = val(VARIABLES.resultImportExpress.cityId)/>
                     <cfset VARIABLES.resultImportLinkService = new services.ResultImportQueueService()/>
-                    <cfset VARIABLES.resultImportLinkOutcome = VARIABLES.resultImportLinkService.createExpressEvent(
-                        VARIABLES.resultImportLinkSubmissionId, VARIABLES.resultImportExpress, VARIABLES.resultImportLinkActor, CGI.remote_addr)/>
+                    <cfset VARIABLES.expressArgs = { submissionId=VARIABLES.resultImportLinkSubmissionId,
+                        eventData=VARIABLES.resultImportExpress, actorId=VARIABLES.resultImportLinkActor, remoteAddress=CGI.remote_addr }/>
+                    <cfif FORM.result_import_queue_action EQ "criar_evento_expresso_lote">
+                        <cfset VARIABLES.expressArgs.reviewStamp = isSimpleValue(FORM.review_stamp) ? trim(FORM.review_stamp & "") : ""/>
+                    </cfif>
+                    <cfset VARIABLES.resultImportLinkOutcome = VARIABLES.resultImportLinkService.createExpressEvent(argumentCollection=VARIABLES.expressArgs)/>
                     <cfswitch expression="#VARIABLES.resultImportLinkOutcome.status#">
                         <cfcase value="created">
                             <cfset VARIABLES.resultImportLinkHttp = 201/>
@@ -289,7 +305,7 @@
     <cfabort/>
 </cfif>
 
-<cfif NOT listFindNoCase("pendente,nao_importar,aguardando_dados,processando,processado,falhou,cancelado,arquivado", VARIABLES.resultImportStatus)>
+<cfif NOT listFindNoCase("pendente,nao_importar,aguardando_dados,testes,processando,processado,falhou,cancelado,arquivado", VARIABLES.resultImportStatus)>
     <cfset VARIABLES.resultImportStatus = ""/>
 </cfif>
 <cfif NOT listFindNoCase("extraoficial,final,atualizacao", VARIABLES.resultImportPublicationStatus)>

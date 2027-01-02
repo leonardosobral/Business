@@ -1,0 +1,16 @@
+{
+  "iss": "runnerhub-wallet-issuer@runnerhub-wallet-br.iam.gserviceaccount.com",
+  "aud": "google",
+  "typ": "savetowallet",
+  "origins": [
+    "https://roadrunners.run",
+    "https://gorunners.roadrunners.run"
+  ],
+  "payload": {
+    "genericObjects": [
+      {
+        "id": "3388000000023284462.rr_generic_{{serial}}"
+      }
+    ]
+  }
+}

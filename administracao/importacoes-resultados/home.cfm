@@ -7,6 +7,7 @@ function resultImportProcessingMeta(required string statusValue) {
         pendente = { label = "Pendente", className = "warning" },
         nao_importar = { label = "Não importar", className = "danger" },
         aguardando_dados = { label = "Aguardando dados", className = "secondary" },
+        testes = { label = "Testes", className = "secondary" },
         processando = { label = "Processando", className = "info" },
         processado = { label = "Processado", className = "success" },
         falhou = { label = "Falhou", className = "danger" },
@@ -56,7 +57,9 @@ function resultImportReviewMeta(required string reason) {
         inactive_event = { label = "Cadastro inativo", help = "Confira o cadastro ou selecione uma prova ativa.", action = "Revisar vínculo" },
         unsupported_timer = { label = "Sem importador automático", help = "Confira a origem e encaminhe ao cronometrador.", action = "" },
         source_conflict = { label = "Fontes concorrentes", help = "Compare as chamadas e confirme qual fonte pertence à prova.", action = "Revisar origem" },
-        origin_mismatch = { label = "Identidade divergente", help = "Os dois arquivos não confirmam a mesma prova e o mesmo cronometrador.", action = "Revisar origem" },
+        split_distances = { label = "Distâncias em fontes distintas", help = "A prova tem resultados divididos. Confira os percursos antes de substituir os resultados do evento.", action = "Revisar origem" },
+        origin_pending = { label = "Aguardando validação da origem", help = "O cron precisa confirmar que os dois domínios pertencem à mesma prova antes de importar.", action = "Conferir origem" },
+        origin_mismatch = { label = "Revisar origens", help = "Confira o código da prova, o cloudId e os percursos em cada origem.", action = "Revisar origem" },
         invalid_source = { label = "Origem fora do automático", help = "Confira se o envio aponta para o event.json da prova.", action = "Revisar origem" },
         invalid_event = { label = "Arquivo do evento inválido", help = "Confira o motivo da falha no detalhe da submissão.", action = "Revisar origem" },
         invalid_public_url = { label = "URL pública inválida", help = "Confira o endereço HTTPS que será exibido para os corredores.", action = "Revisar origem" },
@@ -395,6 +398,8 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
   .result-import-page [data-result-import-resume-data][hidden],
   .result-import-page [data-result-import-suggestions-page][hidden],
   .result-import-page [data-review-open][hidden],
+  .result-import-page [data-probable-open][hidden],
+  .result-import-page [data-express-batch-open][hidden],
   .result-import-page [data-result-import-link-feedback][hidden] {
     display: none !important;
   }
@@ -558,7 +563,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
               <label class="form-label small mb-1" for="result-import-status">Processamento</label>
               <select class="form-select form-select-sm" id="result-import-status" name="status">
                 <option value="">Todos</option>
-                <cfloop list="pendente,nao_importar,aguardando_dados,processando,processado,falhou,cancelado,arquivado" index="resultImportStatusOption">
+                <cfloop list="pendente,nao_importar,aguardando_dados,testes,processando,processado,falhou,cancelado,arquivado" index="resultImportStatusOption">
                   <cfset resultImportStatusMeta = resultImportProcessingMeta(resultImportStatusOption)/>
                   <cfoutput><option value="#resultImportStatusOption#" <cfif VARIABLES.resultImportStatus EQ resultImportStatusOption>selected</cfif>>#resultImportStatusMeta.label#</option></cfoutput>
                 </cfloop>
@@ -616,7 +621,8 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
         <cfset resultImportAwaitingView = VARIABLES.resultImportStatus EQ "aguardando_dados" AND NOT len(VARIABLES.resultImportGroup)/>
         <cfset resultImportNoImportView = VARIABLES.resultImportStatus EQ "nao_importar" AND NOT len(VARIABLES.resultImportGroup)/>
         <cfset resultImportPendingView = VARIABLES.resultImportStatus EQ "pendente" AND NOT len(VARIABLES.resultImportGroup)/>
-        <cfif resultImportPendingView OR resultImportAwaitingView OR resultImportNoImportView>
+        <cfset resultImportTestView = VARIABLES.resultImportStatus EQ "testes" AND NOT len(VARIABLES.resultImportGroup)/>
+        <cfif resultImportPendingView OR resultImportAwaitingView OR resultImportNoImportView OR resultImportTestView>
           <cfset resultImportPendingTabs = [
               {key="", label="Todas pendentes", total=qResultImportSummary.pendentes},
               {key="com", label="Com vínculo", total=qResultImportSummary.pendentes_para_lote},
@@ -647,10 +653,19 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                  <cfif resultImportAwaitingView>aria-current="page"</cfif>>
                 Aguardando dados <span class="ms-1 fw-bold">#LSNumberFormat(qResultImportSummary.aguardando_dados, "9,999")#</span>
               </a>
+              <cfif listFindNoCase(qResultImportSummary.columnList, "testes")>
+                <a class="btn btn-sm #resultImportTestView ? 'btn-warning' : 'btn-outline-warning'#"
+                   href="#encodeForHTMLAttribute(resultImportQueueUrl({status='testes',vinculo='',pagina=1,id=''}))#"
+                   <cfif resultImportTestView>aria-current="page"</cfif>>
+                  Testes <span class="ms-1 fw-bold">#LSNumberFormat(qResultImportSummary.testes, "9,999")#</span>
+                </a>
+              </cfif>
             </cfoutput>
           </nav>
           <cfif resultImportAwaitingView>
             <p class="small text-muted mb-3">Os envios ficam preservados fora das pendências enquanto a prova aguarda pesquisa ou retorno do cronometrador.<cfif VARIABLES.resultImportCanSaveLink> Quando tiver os dados, use <strong>Voltar para pendências</strong>.</cfif></p>
+          <cfelseif resultImportTestView>
+            <p class="small text-muted mb-3">Fontes de teste ficam fora do processamento automático. Os envios e o histórico foram preservados.</p>
           <cfelseif resultImportNoImportView>
             <p class="small text-muted mb-3">Estes envios ficam fora das pendências e do lote. O cron pode voltar a conferir as fontes elegíveis e só importa se o <code>event.json</code> atual informar <code>openResultsEnabled: true</code>.</p>
           </cfif>
@@ -870,8 +885,18 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
               <cfoutput>#LSNumberFormat(VARIABLES.resultImportTotal, "9,999")# <cfif len(VARIABLES.resultImportGroup) OR listFindNoCase("cancelado,arquivado",VARIABLES.resultImportStatus)>chamada(s)<cfelse>evento(s)</cfif> · página #VARIABLES.resultImportPage# de #VARIABLES.resultImportTotalPages#</cfoutput>
             </div>
           </div>
-          <cfif VARIABLES.resultImportCanSaveLink AND VARIABLES.resultImportStatus EQ "pendente" AND NOT len(VARIABLES.resultImportGroup) AND VARIABLES.resultImportLinkFilter NEQ "bloqueios" AND qResultImports.recordcount>
+          <cfif VARIABLES.resultImportCanSaveLink AND resultImportPendingView AND VARIABLES.resultImportLinkFilter NEQ "bloqueios">
             <div class="d-flex flex-wrap align-items-center gap-2">
+              <cfif NOT len(VARIABLES.resultImportLinkFilter) OR VARIABLES.resultImportLinkFilter EQ "sem">
+                <button class="btn btn-outline-warning btn-sm" type="button" data-probable-open aria-haspopup="dialog" aria-controls="result-import-review" hidden
+                        title="Revisar as sugestões da simulação, independentemente da página e dos filtros">
+                  <i class="fa-solid fa-link me-1" aria-hidden="true"></i>Vínculos prováveis
+                </button>
+                <button class="btn btn-outline-warning btn-sm" type="button" data-express-batch-open aria-haspopup="dialog" aria-controls="result-import-express-batch" hidden
+                        title="Revisar os novos eventos da simulação, independentemente da página e dos filtros">
+                  <i class="fa-solid fa-plus me-1" aria-hidden="true"></i>Cadastro expresso em lote
+                </button>
+              </cfif>
               <span class="text-muted small" role="status" data-result-import-suggestions-progress></span>
               <button class="btn btn-outline-warning btn-sm" type="button" data-result-import-suggestions-page hidden>
                 <i class="fa-solid fa-magnifying-glass me-1" aria-hidden="true"></i>Analisar sugestões desta página
@@ -948,7 +973,14 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                           <span class="badge badge-#resultImportSuggestionView.color#" data-result-import-link-suggestion-badge>#resultImportSuggestionView.label#</span>
                           </span>
                         </cfif>
-                        <cfif NOT len(VARIABLES.resultImportGroup) AND val(group_total) GT 1>
+                        <cfif NOT len(VARIABLES.resultImportGroup) AND len(paired_members ?: "")>
+                          <cfset mirrorRows=deserializeJSON(paired_members)/>
+                          <span class="badge badge-info" title="Mesmo código, cloudId e percursos. Um vínculo vale para todo o grupo.">#arrayLen(mirrorRows)# origens</span>
+                          <cfloop array="#mirrorRows#" item="mirrorRow">
+                            <a class="small" href="#encodeForHTMLAttribute(resultImportQueueUrl({grupo=mirrorRow.g,status='',publicacao='',busca='',periodo=0,pagina=1,id=''}))#"
+                               title="Histórico desta origem">###val(mirrorRow.n)#</a>
+                          </cfloop>
+                        <cfelseif NOT len(VARIABLES.resultImportGroup) AND val(group_total) GT 1>
                           <a class="small" href="#encodeForHTMLAttribute(resultImportQueueUrl({grupo=event_group,status='',publicacao='',busca='',periodo=0,pagina=1,id=''}))#"
                              aria-label="Histórico de #group_total# chamadas">Histórico · #group_total#</a>
                         </cfif>
@@ -982,7 +1014,13 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                     </td>
                     <td role="cell" class="result-import-actions-cell">
                       <div class="result-import-actions">
-                      <cfif resultImportLinkAvailable>
+                      <cfif resultImportLinkAvailable AND val(paired_number ?: 0)>
+                        <button type="button" class="btn btn-warning btn-sm" hidden
+                                data-review-pair="#encodeForHTMLAttribute(submission_id)#" data-submission-number="#id_resultado_importacao#"
+                                aria-haspopup="dialog" aria-controls="result-import-review">
+                          <i class="fa-solid fa-link me-1" aria-hidden="true"></i>Revisar par
+                        </button>
+                      <cfelseif resultImportLinkAvailable>
                         <cfset resultImportSavedLink = val(saved_link_event_id ?: 0)/>
                         <button type="button" class="btn <cfif resultImportLinkPrimary>btn-warning<cfelse>btn-outline-warning</cfif> btn-sm"
                                 data-result-import-link-open="#encodeForHTMLAttribute(submission_id)#"
@@ -1025,7 +1063,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
                         </form>
                       </cfif>
                       <cfif VARIABLES.resultImportCanProcess AND compareNoCase(cod_timer, "racezone") EQ 0 AND listFindNoCase("pendente,falhou", queue_status)>
-                        <cfset resultImportDirectAvailable = NOT resultImportRowHold AND NOT len(VARIABLES.resultImportGroup) AND NOT len(resultImportRowReview.label)
+                        <cfset resultImportDirectAvailable = resultImportRowStatus NEQ "testes" AND NOT resultImportRowHold AND NOT len(VARIABLES.resultImportGroup) AND NOT len(resultImportRowReview.label)
                             AND ((queue_status EQ "pendente" AND event_active) OR can_retry_procedure_error)/>
                         <cfif resultImportDirectAvailable>
                           <cfset resultImportDirectLabel = can_retry_procedure_error ? "Tentar novamente"
@@ -1118,6 +1156,7 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
     </dialog>
   </cfif>
   <cfif VARIABLES.resultImportCanSaveLink AND NOT len(VARIABLES.resultImportError)>
+    <cfinclude template="includes/express-batch.cfm"/>
     <dialog class="ri-review" id="result-import-review" aria-labelledby="review-title">
       <header class="ri-review-top">
         <div class="ri-review-line">
@@ -1266,6 +1305,8 @@ resultImportPeriodLabel = VARIABLES.resultImportPeriodDays GT 0
 </script>
 <cfif VARIABLES.resultImportCanSaveLink>
   <link rel="stylesheet" href="/assets/css/result-import-review.css?v=20261229-1"/>
-  <script src="/assets/js/result-import-review.js?v=20261231-2" defer></script>
-  <script src="/assets/js/result-import-link.js?v=20261217-1" defer></script>
+  <link rel="stylesheet" href="/assets/css/result-import-express-batch.css?v=20261231-3"/>
+  <script src="/assets/js/result-import-review.js?v=20261231-5" defer></script>
+  <script src="/assets/js/result-import-express-batch.js?v=20261231-3" defer></script>
+  <script src="/assets/js/result-import-link.js?v=20261231-3" defer></script>
 </cfif>

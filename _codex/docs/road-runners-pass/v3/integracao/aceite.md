@@ -1,0 +1,9 @@
+# Aceite • preencher data, versão, aparelho, responsável e evidência sem dados pessoais
+- [ ] Confirmar domínio HTTPS real do leitor, fontes de inscrição, elegibilidade, retenção, orçamento, operadores, aprovação Google e certificado Apple válido.
+- [ ] Lote piloto, interrupção, retomada, segunda execução e criação simultânea. Um registro por ID. Conta nova recebe QR. Revogado permanece bloqueado. Conferir total por lote.
+- [ ] No Android, apenas o botão do Google. No iPhone, apenas o da Apple. Instalar no próprio celular sem QR, câmera ou importação manual. Depois de salvar, conferir o QR no cartão e validar com o leitor do parceiro. Web, PWA e navegadores móveis não exibem carteira. Testar acesso direto sem sessão nativa e tentativa de troca de ID.
+- [ ] Instalar, cancelar, reinstalar e atualizar em Android, iOS 27 e anterior. Verificar ícone original, titular, ID, leitura com outra câmera, ausência de conteúdo de teste, revogação e atualização por push. Preservar histórico após troca de aparelho.
+- [ ] Parceiro sem permissão ou de outra empresa não consulta nem consome. Cliente web comum não acessa o leitor autorizado. Abertura sem confirmação consome zero. Validar início e fim, mudança de dia, estoque e elegibilidade.
+- [ ] Uso único, limite 3, quarta tentativa recusada, ilimitado, duas confirmações simultâneas do último item, duplo toque e repetição após timeout. Guardar recibo de teste.
+- [ ] RP e ticket com vínculo correto, sem vínculo, falha após crédito e repetição. Conferir uma entrega por recibo e conciliar saldo, orçamento e quantidade. Exercitar interrupção do leitor e recuperação.
+- [ ] Publicar gradualmente só após Leo e operação registrarem aceite. Em falha, pausar campanha, bloquear novas confirmações, preservar recibos e reconciliar pendências. Voltar à versão de mídia anterior por PATCH e reemissão Apple com o mesmo serial. Nunca voltar para IP local ou arte temporária.

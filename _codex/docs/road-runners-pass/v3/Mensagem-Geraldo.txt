@@ -1,0 +1,5 @@
+Geraldo, definimos o fluxo do Road Runners Pass. O atleta abre Meu Pass no app e vê apenas o botão do seu celular. No Android, “Adicionar à Carteira do Google”. No iPhone, “Adicionar à Carteira da Apple”. Ele toca e confirma no próprio aparelho, sem escanear nada nem importar arquivos. A carteira do atleta fica oculta no navegador.
+
+O QR Code serve só para validar benefícios. O atleta mostra o cartão salvo e o parceiro lê o código e confirma o benefício no Run PRO. Só ler não consome um uso.
+
+As artes já estão hospedadas. Antes de divulgar, precisamos concluir a integração com o Leo e testar nos dois sistemas. Pode confirmar a liberação do Google e definir o parceiro piloto, o benefício, o período, o público, os limites, o estoque, os operadores e o orçamento? Segue o guia para o piloto.

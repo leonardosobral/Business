@@ -1,0 +1,28 @@
+// Executar em base de teste vazia com PGDATABASE e PGUSER definidos.
+const {Client}=require('pg'),assert=require('node:assert/strict')
+const fs=require('node:fs'),crypto=require('node:crypto')
+const {ensure,action,backfill,loadForIssuer}=require('./credenciais.cjs')
+;(async()=>{
+ const db=new Client()
+ await db.connect()
+ try {
+  await db.query('BEGIN')
+  await db.query('SET LOCAL search_path TO pg_temp')
+  await db.query(fs.readFileSync(__dirname+'/credenciais.sql','utf8').replace('CREATE TABLE','CREATE TEMP TABLE'))
+  await db.query('CREATE TEMP TABLE rr_pass_eligible AS SELECT generate_series(1,251)::bigint AS rr_id')
+  const key=crypto.randomBytes(32)
+  assert.equal((await backfill(db,key,'t')).created,251)
+  assert.equal((await backfill(db,key,'t')).created,0)
+  assert.equal(action({platform:'android',rrId:1}),null)
+  assert.equal(action({nativeVerified:true,platform:'web',rrId:1}),null)
+  const open=(platform,rrId)=>loadForIssuer(db,{nativeVerified:true,rrId,platform},async()=>key)
+  const a=await open('android',1), b=await open('ios',1), c=await open('android',2)
+  assert.equal(a.provider,'google');assert.equal(b.provider,'apple')
+  assert.equal(a.qr,b.qr);assert.notEqual(a.token,c.token)
+  assert.equal(Buffer.from(a.qr,'base64').subarray(1,4).toString(),'PNG')
+  await db.query('UPDATE rr_pass_member SET revoked_at=now() WHERE rr_id=1')
+  assert.equal(await ensure(db,1,key,'t'),false)
+  await assert.rejects(open('android',1))
+  console.log('OK: lote, repetição, sessão, plataformas, QR individual e revogação')
+ } finally {await db.query('ROLLBACK');await db.end()}
+})().catch(err=>{console.error(err.code||err.name);process.exitCode=1})

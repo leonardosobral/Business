@@ -1,0 +1,33 @@
+<cfset REQUEST.query={id_evento="101",sessao="percursos"}/>
+<cfset REQUEST.businessIdentity={id=1}/>
+<cfset qPerfil=queryNew("id")/>
+<cfset qEventosContaOperacao=queryNew("id_evento")/>
+<cfset businessActiveAccountId="42"/>
+<cfset businessAccountSimulationActive=false/>
+<cfset eventDelegated=false/>
+<cfinclude template="/eventos/includes/backend/event_delegation.cfm"/>
+<cfinclude template="/eventos/includes/backend/event_start_notice.cfm"/>
+<cfscript>
+checkNotice(structIsEmpty(startNoticeAccess),"no account permission");
+policy=new services.accountDelegation.Policy();
+checkNotice(policy.routePolicy("/eventos/","POST",{}, {action="salvar_comunicado_largada"}).capability=="events.manage","delegation policy");
+checkNotice(!policy.routePolicy("/eventos/","GET",{}, {action="salvar_comunicado_largada"}).allowed,"no GET write");
+checkNotice(!policy.routePolicy("/eventos/","POST",{}, {action="salvar_comunicado_largada",conversion_action="configure"}).allowed,"no mixed actions");
+startNoticeService=svc;
+startNoticeAccess={accountId="42",actorId="1",eventId="101",delegated=false};
+qModalidades={id_evento_percurso=1011};
+base={id_evento=101,published=true,saved=item,stamp=repeatString("a",64),currentTime="2027-01-01 12:00",canPublish=true,host="corrida.example",listed_time="07:00"};
+</cfscript>
+<cfloop list="confirmed,pending,draft,expired,blocked" index="state">
+    <cfset viewData=duplicate(base)/>
+    <cfif state EQ "pending"><cfset viewData.saved=pending/></cfif>
+    <cfif state EQ "draft"><cfset viewData.saved={}/><cfset viewData.published=false/></cfif>
+    <cfif state EQ "expired"><cfset viewData.currentTime="2027-01-09 12:00"/></cfif>
+    <cfif state EQ "blocked"><cfset viewData.canPublish=false/></cfif>
+    <cfset startNoticeEditor={"1011"=viewData}/>
+    <cfsavecontent variable="markup"><cfinclude template="/eventos/includes/event_start_notice_form.cfm"/></cfsavecontent>
+    <cfset checkNotice(find("Publicar comunicado",markup) GT 0 EQ (state NEQ "blocked"),"publication " & state)/>
+    <cfset checkNotice(find("Confirmar retirada",markup) GT 0 EQ (state NEQ "draft"),"withdrawal " & state)/>
+    <cfset VARIABLES[state & "Markup"]=markup/>
+</cfloop>
+<cfset result=result & " / " & checks & " with form and access checks"/>

@@ -24,6 +24,8 @@
     <cfset VARIABLES.adminEventosContaIds = ValueList(qEventosConta.id_evento)/>
 </cfif>
 
+<cfinclude template="event_start_notice.cfm"/>
+
 <cfif structKeyExists(FORM,"action") AND listFind("editar_evento_basico,editar_evento_fornecedores,editar_evento_competition_id,editar_evento_descricao,editar_evento_percursos,salvar_evento_percurso",FORM.action)>
     <cfset eventDelegationMutation(FORM,"events.manage",{type="EVENT",id=FORM.id_evento},eventMutationEdit,VARIABLES)/>
     <cfif FORM.action EQ "editar_evento_basico" AND FORM.id_evento EQ 0 AND structKeyExists(VARIABLES,"qInsert")>

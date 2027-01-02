@@ -57,11 +57,62 @@ nos dois sentidos para um único diretório de cronometrador real. Não relacion
 dois cronometradores reais entre si, nem se estende a domínios próprios.
 Se houver mais de um destino ativo para o código, a fila exige conferência.
 
-Quando os dois envios aguardam processamento, com o mesmo cliente, conta
-externa e evento ativo, somente o mais recente concorre ao lote e ao cron.
-A autorização e a leitura continuam na origem dessa chamada. Os grupos de
-auditoria e os vínculos manuais de cada origem permanecem distintos. Após
-sucesso, a publicação posterior tira o envio anterior das pendências.
+### Agrupamento automático de fontes pendentes
+
+O cron real compara até **10 duplas** de arquivos por execução. Após 20 s de
+comparações não inicia outra dupla, reservando tempo para revalidar as decisões
+em uma única consulta e para a importação normal de, no máximo, uma prova.
+Tentativas indisponíveis e divergências consomem vaga; pares em intervalo de
+retentativa não. A checagem avulsa de domínio do catálogo só roda quando nenhuma
+dupla é consultada. A fila e o dry run não baixam nada.
+O agrupamento independe da triagem histórica, da página, da data, da tag
+pública e de haver um evento RR sugerido. Só são candidatas fontes RaceTag
+não experimentais de clientes habilitados, da mesma conta externa e cliente,
+com o mesmo código técnico (incluindo caixa). Fontes hospedadas, MyCrono
+e domínios próprios passam pela mesma validação.
+
+- O cron compara cada cópia com o envio mais recente (data e ID).
+  O código deve coincidir com o `id` nos JSONs e o `cloudId` deve ser o
+  mesmo UUID válido, não zerado. Comparam-se os percursos por identificador,
+  nome normalizado e distância positiva, não pela ordem. Só para espelhos,
+  se o mesmo percurso se chamar **Kids**, **Corrida Kids** ou **Caminhada**,
+  a distância pode faltar nas duas fontes (campo ausente, nulo ou em branco).
+  Não se ignora o percurso: distância unilateral, zero, valor inválido ou
+  qualquer outra divergência mantém a revisão manual. Nesse agrupamento de
+  envios, o `tenantId` do arquivo não é critério. Isso não altera o
+  isolamento por cliente e conta externa nem a conferência avulsa de uma
+  URL do catálogo. O vínculo e a publicação revalidam a mesma regra.
+- `tb_log` guarda o parecer do cron (`result_import_mirror_ok`,
+  `result_import_mirror_mismatch` ou `result_import_mirror_retry`) com chave
+  que inclui os dois grupos e as duas submissões atuais. Novo envio invalida
+  o parecer anterior. Falha de rede tem nova tentativa após uma hora. JSON
+  válido sem `id`, `cloudId` ou campos obrigatórios de percurso exige
+  revisão; não é falha de rede.
+- Para reanalisar uma divergência antiga, a operação interna
+  `confirmPendingMirror(reviewProofs=...)` recebe até dez chaves de
+  `mirror_checks` selecionadas no servidor. Inclua todas as duplas de cada
+  prova, mesmo as já aprovadas. Só grava novos pareceres para um grupo em
+  revisão ainda atual e conferido por inteiro. Preserva o histórico e não
+  chama o importador. Não há parâmetro novo no webhook ou no endpoint do cron.
+- Só se agrupam duas ou três fontes verificadas. Quatro ou mais requerem
+  revisão para limitar as leituras síncronas. Fontes divergentes, destinos
+  incompatíveis, divisões de distâncias e identidades não confirmadas permanecem
+  separados. Não se publica por lote ou cron enquanto há dúvida.
+- **Aguardando dados** permite comparar fontes, não importar. Com a equivalência
+  confirmada, uma única origem em espera mantém a prova agrupada nessa aba,
+  mesmo quando o envio mais recente está vinculado. Se a última chamada não
+  está pendente, não se oculta a origem em espera. **Aguardar dados** e
+  **Voltar para pendências** registram a decisão para todas as origens
+  confirmadas, em uma transação e apenas pelo representante atual.
+- O grupo pode aproveitar um único destino ativo inequívoco. Sem destino,
+  basta um vínculo manual, confirmação ou cadastro expresso. A gravação
+  valida novamente as fontes e trava os grupos em ordem estável.
+- Só a última chamada pode ser processada. Antes de publicar, revalidam-se
+  identidade, percursos e autorização explícita de todas as fontes.
+  O domínio próprio tem preferência sobre a hospedagem e os agregadores.
+  Uma página oficial independente é preservada. Só o sucesso arquiva as
+  anteriores na mesma transação. Uma origem arquivada por substituição
+  continua servindo de referência, sem voltar a concorrer ao processamento.
 
 No cadastro, uma atualização da MyCrono preserva as URLs do cronometrador
 real do mesmo código. Uma atualização direta do cronometrador substitui as
@@ -71,7 +122,7 @@ espelho. A consulta da fila não altera cadastros nem fabrica endereços.
 
 ### Domínio próprio confirmado e cópias de teste
 
-Em cada execução real, o cron verifica no máximo um par de URLs técnicas
+Quando não há comparação de espelhos, o cron verifica no máximo um par de URLs técnicas
 com código exato e um único destino ativo no catálogo: um cronometrador real
 em RaceTag e um domínio próprio. A credencial deve aceitar domínios parceiros.
 O código sozinho não basta: os dois `event.json` devem ser válidos, com
@@ -144,6 +195,54 @@ em cache e consulta os percursos somente se houver uma sugestão.
   autorização ao cron. O fluxo normal de arquivamento por importação posterior
   continua valendo após o vínculo. Para cadastro expresso, pesquisa livre ou
   alteração de vínculo, use **Vincular** na linha da fila.
+
+### Triagem da simulação de 31/12/2026
+
+Em **Todas pendentes** ou **Sem vínculo**, os dois atalhos de simulação são
+globais para o administrador com permissão de processamento. Não são recortes
+da página, da busca ou do período selecionado. Só aparecem na prévia os envios
+ainda pendentes, sem vínculo e atuais no grupo.
+
+- **Vínculos prováveis**: a quantidade de escolhas depende das confirmações
+  de origem e dos vínculos já realizados. **Revisar par** permite uma única
+  decisão, desmarcada por padrão, quando a sugestão tiver duas fontes
+  verificadas. Um mesmo destino, sozinho, nunca autoriza o agrupamento.
+  Quatro dos sete pares iniciais passaram para vínculos fortes. Releitura das duas origens
+  (RaceTag e catálogo interno), sem marcação automática. Se a prova não estiver
+  disponível ou houver outro vínculo, confira o motivo e use a revisão individual.
+  A busca ampliada considera datas coincidentes sem UF, ou até sete dias de
+  diferença para nomes fortes com município e UF. É só uma sugestão; a correção
+  de `resultados.html/data/` da Runway também vale somente para a consulta.
+  Se o ID não consta no índice disponível, só o par proposto no servidor pode ser
+  exibido pelo código e pela tag pública idênticos ao cadastro, com percurso
+  validado no arquivo da prova. ID duplicado no índice continua bloqueado.
+- **Cadastro expresso em lote**: 50 rascunhos (26 anteriores e 24 adicionais) sem duplicar a cópia
+  MyCrono. Confira os municípios sugeridos, edite os dados, marque as provas e
+  use **Revisar seleção**. Só **Criar e vincular** envia as confirmações, uma
+  de cada vez. MTB e travessia aquática são visíveis, mas exigem cadastro completo.
+  Cada gravação confere novamente assinatura da prévia, estado da fila, origem,
+  município e possíveis duplicatas. Uma recusa não desfaz cadastros já concluídos.
+- **Aguardando dados**: os 21 envios incompletos iniciais vão para pesquisa.
+  **Voltar para pendências** prevalece sobre essa classificação. Um envio novo
+  não herda a pendência de pesquisa inicial, ao contrário de uma decisão manual.
+- **Testes**: origens de teste não entram no lote nem no cron. Continua valendo
+  a regra de arquivar uma cópia de teste quando a oficial estiver disponível.
+
+O arquivo protegido `services/queries/racetag_triage.cfm` contém o recorte
+revisado, não um conjunto de regras por nome. Os 23 vínculos fortes (10 anteriores
+e 13 adicionais) são
+resolvidos pela consulta compartilhada, sem fabricar confirmação de operador,
+gravar resultados ou reescrever as URLs. Exigem o grupo da conta e cliente,
+o envio original, o código exato, cadastro ativo com as mesmas referências
+e ausência de concorrente de catálogo para o código. Vínculos manuais têm
+precedência. Espelhos e distâncias divididas não substituem resultados de
+outra fonte; pares entre domínios ainda passam pela confirmação do cron.
+Não remova as decisões fortes do arquivo ao preparar novos lotes: elas são
+reavaliadas a cada consulta. Para a Runway, confira também a unicidade do código
+em `resultados.html?e=CODIGO` nos dois campos de URL antes de incluir uma decisão.
+O vínculo não corrige o endereço recebido nem libera importação sem autorização.
+A retirada de um rascunho não apaga um cadastro
+nem um vínculo já confirmado. Não há mudança de esquema ou da API pública.
 
 Com acesso de processamento, use **Processar** ou **Reprocessar** na própria
 lista. A contagem de **Com vínculo** usa os mesmos critérios da seleção em lote,

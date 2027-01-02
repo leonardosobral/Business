@@ -1,0 +1,62 @@
+{
+  "id": "3388000000023284462.rr_generic_{{serial}}",
+  "classId": "3388000000023284462.rr_pass_generic_prod_v1",
+  "barcode": {
+    "type": "QR_CODE",
+    "value": "https://business.roadrunners.run/pass/validar#{{token}}",
+    "alternateText": "ID {{rrId}}"
+  },
+  "state": "ACTIVE",
+  "heroImage": {
+    "sourceUri": {
+      "uri": "https://gorunners.roadrunners.run/rr-pass/v3/rr-v3-lane.png"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "pt-BR",
+        "value": "Faixas douradas"
+      }
+    }
+  },
+  "cardTitle": {
+    "defaultValue": {
+      "language": "pt-BR",
+      "value": "Road Runners Pass"
+    }
+  },
+  "header": {
+    "defaultValue": {
+      "language": "pt-BR",
+      "value": "{{nome}}"
+    }
+  },
+  "subheader": {
+    "defaultValue": {
+      "language": "pt-BR",
+      "value": "Titular"
+    }
+  },
+  "logo": {
+    "sourceUri": {
+      "uri": "https://gorunners.roadrunners.run/rr-pass/v3/rr_icon.jpg"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "pt-BR",
+        "value": "Road Runners"
+      }
+    }
+  },
+  "wideLogo": {
+    "sourceUri": {
+      "uri": "https://gorunners.roadrunners.run/rr-pass/v3/rr-v3-brand.png"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "pt-BR",
+        "value": "Road Runners Pass"
+      }
+    }
+  },
+  "hexBackgroundColor": "#111215"
+}

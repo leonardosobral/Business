@@ -4,16 +4,18 @@ component output="false" {
     // These are suggestions only. This component never updates the queue or
     // creates links; callers must still use the explicit confirmation flow.
     public struct function match(required string name, required string city, required string state,
-        required date eventStart, required date eventEnd) {
+        required date eventStart, required date eventEnd, boolean expanded=false) {
         var title=left(trim(arguments.name),256);
         var location=left(trim(arguments.city),128);
         var uf=uCase(trim(arguments.state));
-        if (NOT len(title) OR NOT len(location)
-            OR NOT listFind(variables.stateCodes,uf)
+        if (NOT len(title) OR (!arguments.expanded AND (!len(location) OR !len(uf)))
+            OR (len(uf) AND NOT listFind(variables.stateCodes,uf))
             OR dateCompare(arguments.eventStart,arguments.eventEnd,"d") GT 0
             OR dateDiff("d",arguments.eventStart,arguments.eventEnd) GT 14) return {status="insufficient",events=[]};
 
         var queryParams={
+            expanded={value=arguments.expanded,cfsqltype="cf_sql_bit"},
+            radius={value=arguments.expanded ? (len(location) AND len(uf) ? 7 : 0) : 1,cfsqltype="cf_sql_integer"},
             title={value=title,cfsqltype="cf_sql_varchar"},
             location={value=location,cfsqltype="cf_sql_varchar"},
             uf={value=uf,cfsqltype="cf_sql_varchar"},
@@ -22,8 +24,9 @@ component output="false" {
             common_words={value="\m(corridas?|caminhadas?|provas?|pedestre|street|race|run|running|[0-9]+(a|o|km|k)?|km|milhas?|de|da|das|do|dos|e)\M",cfsqltype="cf_sql_varchar"},
             edition={value=variables.editionPattern,cfsqltype="cf_sql_varchar"}
         };
-        // Bound the catalogue by active dates and UF before normalization/similarity.
-        // A near-day result can be reviewed, but not promoted to a probable link.
+        // Only after a failed narrow search: a nationwide lookup requires
+        // overlapping dates; a date offset requires both city and UF.
+        // Neither fallback is evidence for a preselected or automatic link.
         // Short names have too few trigrams for fuzzy matching: require the
         // exact normalized title, municipality and dates instead.
         var matches=queryExecute("WITH terms AS (
@@ -38,16 +41,17 @@ component output="false" {
             FROM terms
         ), source AS (
             SELECT *, char_length(source_title)>=2 AND source_title ~ '[a-z]'
-                AND char_length(source_city)>=2 AS metadata_ready
+                AND (char_length(source_city)>=2 OR :expanded) AS metadata_ready
             FROM source_terms
         ), candidates AS MATERIALIZED (
             SELECT e.id_evento,e.nome_evento,e.cidade,e.estado,e.data_inicial,coalesce(e.data_final,e.data_inicial) AS data_final
             FROM public.tb_evento_corridas e
-            WHERE e.ativo AND upper(btrim(e.estado))=:uf
-                AND coalesce(e.data_final,e.data_inicial)>=CAST(:start_date AS date)-1 AND e.data_inicial<=CAST(:end_date AS date)+1
+            WHERE e.ativo AND (:uf='' OR upper(btrim(e.estado))=:uf)
+                AND coalesce(e.data_final,e.data_inicial)>=CAST(:start_date AS date)-:radius
+                AND e.data_inicial<=CAST(:end_date AS date)+:radius
         ), normalized AS (
             SELECT c.*, s.source_title,s.source_edition,
-                regexp_replace(lower(public.unaccent(coalesce(c.cidade,''))), '[^a-z0-9]', '', 'g')=s.source_city AS same_city,
+                char_length(s.source_city)>=2 AND regexp_replace(lower(public.unaccent(coalesce(c.cidade,''))), '[^a-z0-9]', '', 'g')=s.source_city AS same_city,
                 c.data_inicial<=CAST(:end_date AS date) AND c.data_final>=CAST(:start_date AS date) AS same_date,
                 btrim(regexp_replace(regexp_replace(regexp_replace(lower(public.unaccent(c.nome_evento)), '[^a-z0-9]+', ' ', 'g'), s.generic_words, '', 'g'), ' +', ' ', 'g')) AS candidate_title,
                 substring(lower(public.unaccent(c.nome_evento)) FROM s.edition_pattern) AS candidate_edition
@@ -63,6 +67,13 @@ component output="false" {
             SELECT s.*, s.same_city AND s.same_date AND s.score>=0.80
                 AND (s.source_edition IS NULL OR s.candidate_edition IS NULL OR s.source_edition=s.candidate_edition) AS strong
             FROM scores s WHERE s.score>=0.42
+                AND (NOT :expanded OR (
+                    (s.source_edition IS NULL OR s.candidate_edition IS NULL OR s.source_edition=s.candidate_edition)
+                    AND char_length(s.source_title)>=5
+                    AND ((s.same_date AND (s.same_city OR s.score>=0.70
+                            OR s.candidate_title LIKE s.source_title || ' %' OR s.source_title LIKE s.candidate_title || ' %'))
+                         OR (s.same_city AND s.score>=0.80))
+                ))
         ), choices AS (
             SELECT p.*, EXISTS (SELECT 1 FROM plausible q
                 WHERE q.id_evento<>p.id_evento AND q.same_city AND q.score>=p.score-0.12) AS has_challenger
@@ -83,7 +94,7 @@ component output="false" {
             arrayAppend(events,{eventId=item.id_evento,label=label & " · ID " & item.id_evento});
         }
         if (NOT arrayLen(events)) return {status="no_match",events=[]};
-        return {status=matches.strong[1] AND NOT matches.has_challenger[1] ? "probable" : "review",events=events};
+        return {status=!arguments.expanded AND matches.strong[1] AND NOT matches.has_challenger[1] ? "probable" : "review",events=events};
     }
 
     // Only display provider references with a specific event path. Never
@@ -97,7 +108,7 @@ component output="false" {
 
     // Alias expansion is local to the comparison. It never changes the
     // submission identity, authorizes a host for fetches or selects a link.
-    private array function addressVariants(required string address) {
+    public array function addressVariants(required string address) {
         if (!len(arguments.address)) return [];
         var host=listGetAt(arguments.address,2,"/");
         var alternate=left(host,4) EQ "www." ? removeChars(host,1,4) : "www." & host;
@@ -138,9 +149,15 @@ component output="false" {
 
     // Include every matching technical path (timer directory + exact RaceTag ID)
     // before name suggestions, so a missing slug or a duplicate ID stays visible.
-    public array function comparisonEvents(required array ranked, required struct source, required struct location) {
+    public array function comparisonEvents(required array ranked, required struct source, required struct location,
+        numeric reviewTarget=0) {
         var ids=[];
-        for (var suggested in arguments.ranked) arrayAppend(ids,suggested.eventId);
+        // A server-side simulation may identify a specific event for manual
+        // review. Re-read the live, active event and keep competing URLs visible.
+        // Adobe CF can serialize a numeric argument as 51067.0. Keep the
+        // JSON list integral for PostgreSQL's text -> integer conversion.
+        if (arguments.reviewTarget GT 0) arrayAppend(ids,javaCast("int",arguments.reviewTarget));
+        for (var suggested in arguments.ranked) arrayAppend(ids,javaCast("int",suggested.eventId));
         var technical=addressVariants(reviewUrl(arguments.source.url,true));
         var official=addressVariants(reReplace(reviewUrl(arguments.source.publicUrl),"/$",""));
         if (!arrayLen(ids) AND !arrayLen(technical)) return [];
@@ -172,7 +189,7 @@ component output="false" {
                             'https://resultados.racetag.com.br/' || mirror.timer || '/' || i.mirror_public)),false) AS public_match
             ) urls
             WHERE e.ativo AND (e.id_evento=ANY(i.ranked) OR urls.technical_match)
-            ORDER BY pair_match DESC,technical_match DESC,position_in_list,e.id_evento LIMIT 8
+            ORDER BY (e.id_evento=:review_target) DESC,pair_match DESC,technical_match DESC,position_in_list,e.id_evento LIMIT 8
         )
         SELECT c.*, (SELECT 1 FROM public.tb_resultados r WHERE r.id_evento=c.id_evento LIMIT 1) IS NOT NULL AS has_results,
             coalesce(c.source_edition<>c.candidate_edition,false) AS edition_conflict,
@@ -190,7 +207,8 @@ component output="false" {
         FROM chosen c CROSS JOIN LATERAL (
             SELECT regexp_replace(lower(public.unaccent(coalesce(c.cidade,''))), '[^a-z0-9]', '', 'g') AS catalog_city,
                    regexp_replace(lower(public.unaccent(CAST(:city AS text))), '[^a-z0-9]', '', 'g') AS source_city
-        ) cities ORDER BY c.pair_match DESC,c.technical_match DESC,c.position_in_list,c.id_evento",{
+        ) cities ORDER BY (c.id_evento=:review_target) DESC,c.pair_match DESC,c.technical_match DESC,c.position_in_list,c.id_evento",{
+            review_target={value=arguments.reviewTarget,cfsqltype="cf_sql_integer"},
             ids={value=serializeJSON(ids),cfsqltype="cf_sql_varchar"},
             technical={value=serializeJSON(technical),cfsqltype="cf_sql_varchar"},
             official={value=serializeJSON(official),cfsqltype="cf_sql_varchar"},

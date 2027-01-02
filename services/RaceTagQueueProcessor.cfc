@@ -75,50 +75,171 @@ component output="false" {
         return eventValidation(argumentCollection=arguments).valid;
     }
 
-    // An exact path code is not enough to transfer a link across domains.
-    // Confirm the tenant and the event in both files, independently of consent.
-    public boolean function sameProviderEvent(required any first, required any second, required string code) {
+    // A webhook mirror can be published by another tenant. Only relax tenant
+    // equality for these scoped pairs, never for a standalone catalogue URL.
+    public boolean function sameProviderEvent(required any first, required any second, required string code,
+        boolean requireSameRoutes=false, boolean mirror=false) {
         if (!reFind("^[A-Za-z0-9_-]{1,128}$", arguments.code)
             OR !eventMatchesSource(arguments.first, arguments.code, true)
             OR !eventMatchesSource(arguments.second, arguments.code, true)) return false;
-        for (var key in ["tenantId","cloudId"]) {
+        var identityKeys=arguments.mirror ? ["cloudId"] : ["tenantId","cloudId"];
+        for (var key in identityKeys) {
+            // Adobe CF can throw when isNull evaluates a missing dynamic key.
+            // Missing identity is a mismatch, not a failed HTTP request.
+            if (!structKeyExists(arguments.first,key) OR !structKeyExists(arguments.second,key)) return false;
             if (isNull(arguments.first[key]) OR isNull(arguments.second[key])
                 OR !isSimpleValue(arguments.first[key]) OR !isSimpleValue(arguments.second[key])
                 OR !reFindNoCase("^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$",arguments.first[key])
                 OR compare(arguments.first[key],"00000000-0000-0000-0000-000000000000") EQ 0
                 OR compare(arguments.first[key],arguments.second[key]) NEQ 0) return false;
         }
-        return true;
+        if (!arguments.mirror AND !arguments.requireSameRoutes) return true;
+        if (arrayLen(arguments.first.routes) NEQ arrayLen(arguments.second.routes)) return false;
+        var firstCourses = courseKey(arguments.first.routes,arguments.mirror);
+        return len(firstCourses) GT 0 AND compare(firstCourses,courseKey(arguments.second.routes,arguments.mirror)) EQ 0;
     }
 
-    private boolean function allowedSourcePair(required string firstUrl, required string secondUrl, required string code, required string clientId) {
+    // These are the fields the importer uses to join results (i), identify
+    // the modality (n) and publish distance (d). JSON key and route order
+    // are not evidence that two publications describe different courses.
+    private string function courseKey(required array routes, required boolean mirror) {
+        if (!arrayLen(arguments.routes) OR arrayLen(arguments.routes) GT 1000) return "";
+        var courses=[];
+        var seen={};
+        for (var index=1; index LTE arrayLen(arguments.routes); index++) {
+            if (!arrayIsDefined(arguments.routes,index)) return "";
+            if (isNull(arguments.routes[index]) OR !isStruct(arguments.routes[index])) return "";
+            var route=arguments.routes[index];
+            for (var key in ["i","n"]) {
+                if (!structKeyExists(route,key)) return "";
+                if (isNull(route[key]) OR !isSimpleValue(route[key]) OR !len(trim(route[key]))
+                    OR len(route[key]) GT 512) return "";
+            }
+            var routeId=trim(route.i);
+            if (structKeyExists(seen,routeId)) return "";
+            seen[routeId]=true;
+            var routeName=lCase(reReplace(trim(route.n),"\s+"," ","all"));
+            var meters="";
+            if (structKeyExists(route,"d") AND !isNull(route.d)) {
+                if (!isSimpleValue(route.d) OR len(route.d) GT 512) return "";
+                meters=trim(route.d);
+            }
+            // Keep the route and its empty distance in the key. This matches only
+            // another omission for the same route, never a measured or invalid d.
+            var distance="";
+            if (len(meters)) {
+                distance=formatRouteDistance(meters);
+                if (!len(distance)) return "";
+            } else if (!arguments.mirror OR !reFind("^(kids|corrida kids|caminhada)$",routeName)) {
+                return "";
+            }
+            arrayAppend(courses,serializeJSON([routeId,routeName,distance]));
+        }
+        arraySort(courses,"text");
+        return serializeJSON(courses);
+    }
+
+    private boolean function allowedSourcePair(required string firstUrl, required string secondUrl, required string code,
+        required string clientId, boolean mirror=false) {
         if (!variables.queue.partnerDomainsAllowed(arguments.clientId,"racezone")
+            OR compare(arguments.firstUrl,arguments.secondUrl) EQ 0
             OR !reFind("^[A-Za-z0-9_-]{1,128}$",arguments.code)) return false;
         var matcher = new services.RaceTagCatalogMatcher();
         var officialCount = 0;
         for (var address in [arguments.firstUrl,arguments.secondUrl]) {
             if (compare(trim(address),address) NEQ 0
                 OR structIsEmpty(automaticSource(address,arguments.code,arguments.clientId,"racezone"))
-                OR reFindNoCase("(^|[./_-])(test(e)?|mycrono)([./_-]|$)",address)) return false;
+                OR reFindNoCase("(^|[./_-])teste?s?([./_-]|$)",address)
+                OR (!arguments.mirror AND reFindNoCase("(^|[./_-])mycrono([./_-]|$)",address))) return false;
             if (len(matcher.officialTimer(address,arguments.code))) officialCount++;
             else if (reFind("^https://(?:[a-z0-9-]+\.)*racetag\.com\.br/",address)) return false;
         }
-        return officialCount EQ 1;
+        // The catalogue lookup still compares a hosted timer with one
+        // private domain. Webhook mirrors can both be hosted or private.
+        return arguments.mirror OR officialCount EQ 1;
     }
 
-    public boolean function confirmSourcePair(required string firstUrl, required string secondUrl, required string code, required string clientId) {
-        if (!allowedSourcePair(argumentCollection=arguments)) return false;
+    public string function checkMirror(required string firstUrl, required string secondUrl, required string code, required string clientId) {
+        return checkSourcePair(arguments.firstUrl,arguments.secondUrl,arguments.code,arguments.clientId,true);
+    }
+
+    public boolean function confirmSourcePair(required string firstUrl, required string secondUrl, required string code, required string clientId,
+        boolean requireSameRoutes=false) {
+        return checkSourcePair(arguments.firstUrl,arguments.secondUrl,arguments.code,arguments.clientId,arguments.requireSameRoutes) EQ "confirmed";
+    }
+
+    private string function checkSourcePair(required string firstUrl, required string secondUrl, required string code, required string clientId,
+        required boolean mirror) {
+        if (!allowedSourcePair(argumentCollection=arguments)) return "mismatch";
         try {
             var first = deserializeJSON(getProviderJson(arguments.firstUrl,4,8*1024*1024,true).fileContent);
             var second = deserializeJSON(getProviderJson(arguments.secondUrl,4,8*1024*1024,true).fileContent);
-            return sameProviderEvent(first,second,arguments.code);
+            if (isNull(first) OR isNull(second)) return "mismatch";
+            return sameProviderEvent(first,second,arguments.code,true,arguments.mirror) ? "confirmed" : "mismatch";
         } catch (any unavailableSource) {
-            return false;
+            return "unavailable";
         }
     }
 
+    private string function pairedPeerUrl(required query item) {
+        return listFindNoCase(arguments.item.columnList,"paired_peer_url") ? (arguments.item.paired_peer_url[1] ?: "") : "";
+    }
+
     private string function confirmedPeerUrl(required query item) {
+        var paired = pairedPeerUrl(arguments.item);
+        if (len(paired)) return paired;
         return listFindNoCase(arguments.item.columnList,"confirmed_peer") ? (arguments.item.confirmed_peer[1] ?: "") : "";
+    }
+
+    private array function mirrorMembers(required query item) {
+        // During deployment the previous query still returns exactly one peer.
+        if (!listFindNoCase(arguments.item.columnList,"paired_members")) {
+            return [{g=arguments.item.event_group[1],url=trim(arguments.item.url_resultado[1])},
+                    {g=arguments.item.paired_group[1],url=pairedPeerUrl(arguments.item)}];
+        }
+        var members=deserializeJSON(arguments.item.paired_members[1]);
+        if (!isArray(members) OR arrayLen(members) LT 2 OR arrayLen(members) GT 3) {
+            throw(type="RaceTag.QueueConflict",message="Confira as origens agrupadas antes de importar.");
+        }
+        return members;
+    }
+
+    // The locked query must still identify exactly the same sources,
+    // representative, submission numbers and catalogue URLs.
+    private string function pairSnapshot(required query item) {
+        var peer = pairedPeerUrl(arguments.item);
+        if (!len(peer)) return "";
+        var members = listFindNoCase(arguments.item.columnList,"paired_members") ? arguments.item.paired_members[1] : "";
+        return serializeJSON([members,peer,arguments.item.paired_group[1],arguments.item.paired_timer_url[1],
+            arguments.item.paired_public_url[1] ?: "",arguments.item.paired_target[1],
+            arguments.item.paired_linked[1],arguments.item.paired_busy[1],arguments.item.paired_older[1]]);
+    }
+
+    private struct function peerAuthorization(required query item, required struct eventPayload, required string eventUrl, required string eventId) {
+        var mirror = len(pairedPeerUrl(arguments.item)) GT 0;
+        var invalid = {state=mirror ? "origin_mismatch" : "invalid_source",
+            message=mirror ? "Não foi possível confirmar o mesmo código, cloudId e percursos nas origens. Confira os envios individualmente."
+                : "Não foi possível confirmar a prova e o cronometrador na URL do catálogo."};
+        var members = mirror ? mirrorMembers(arguments.item) : [{url=confirmedPeerUrl(arguments.item)}];
+        var peers = 0;
+        try {
+            for (var member in members) {
+                if (mirror AND compare(member.g,arguments.item.event_group[1]) EQ 0) {
+                    if (compare(member.url,arguments.eventUrl) NEQ 0) return invalid;
+                    continue;
+                }
+                if (!allowedSourcePair(arguments.eventUrl,member.url,arguments.eventId,arguments.item.client_id[1],mirror)) return invalid;
+                var peerEvent = deserializeJSON(getProviderJson(member.url,4,8*1024*1024,true).fileContent);
+                if (isNull(peerEvent) OR !sameProviderEvent(arguments.eventPayload,peerEvent,arguments.eventId,true,mirror)) return invalid;
+                var policy=authorization(peerEvent);
+                if (policy.state NEQ "enabled") return policy;
+                peers++;
+            }
+            if (mirror AND peers NEQ arrayLen(members)-1) return invalid;
+            return {state="enabled"};
+        } catch (any peerError) {
+            return {state="provider_unavailable",message="Não foi possível conferir todas as origens da prova agora."};
+        }
     }
 
     public struct function eventValidation(required any eventPayload, required string eventId, boolean requireId=false) {
@@ -220,17 +341,30 @@ component output="false" {
             return outcome;
         }
 
+        var checkedPair = pairSnapshot(item);
+        if (len(checkedPair) AND (!item.paired_linked[1] OR item.paired_busy[1] OR item.paired_older[1]
+            OR item.suggested_event_id[1] NEQ item.paired_target[1])) {
+            outcome.message = "Confira o vínculo do par e processe somente a chamada mais recente.";
+            return outcome;
+        }
+        var pinnedTransport = source.approvedAlias OR len(checkedPair) GT 0;
         var eventPayload = {};
         try {
-            eventPayload = deserializeJSON(getProviderJson(source.eventUrl, 8, 8 * 1024 * 1024, source.approvedAlias).fileContent);
+            eventPayload = deserializeJSON(getProviderJson(source.eventUrl, 8, 8 * 1024 * 1024, pinnedTransport).fileContent);
         } catch (any sourceError) {
             outcome.message = "Não foi possível confirmar a autorização no RaceTag agora.";
             outcome.reason = "provider_unavailable";
             outcome.defer = true;
             return outcome;
         }
-        var eventCheck = eventValidation(eventPayload,source.eventId,source.approvedAlias);
+        var eventCheck = eventValidation(eventPayload,source.eventId,pinnedTransport);
         if (NOT eventCheck.valid) {
+            if (len(checkedPair)) {
+                outcome.message = eventCheck.detail;
+                outcome.reason = "origin_mismatch";
+                outcome.defer = true;
+                return outcome;
+            }
             if (!variables.queue.failInvalidEvent(arguments.submissionId, arguments.unscoped, arguments.accountId,
                 item.tentativas[1], arguments.retryProcedureError, eventCheck.detail)) {
                 outcome.message = "A chamada já mudou de estado, de vínculo ou de posição no histórico. Atualize a fila.";
@@ -247,25 +381,11 @@ component output="false" {
         var peer = confirmedPeerUrl(item);
         if (policy.state EQ "enabled" AND len(peer)) {
             // An earlier confirmation is not permission to publish. Recheck the
-            // current identity and authorization of both endpoints before results.
-            try {
-                if (!allowedSourcePair(source.eventUrl,peer,source.eventId,item.client_id[1])) {
-                    outcome.message = "O par de origens da prova precisa de conferência.";
-                    outcome.reason = "invalid_source";
-                    outcome.defer = true;
-                    return outcome;
-                }
-                var peerEvent = deserializeJSON(getProviderJson(peer,4,8*1024*1024,true).fileContent);
-                if (!sameProviderEvent(eventPayload,peerEvent,source.eventId)) {
-                    outcome.message = "Os arquivos das duas origens não confirmam a mesma prova e o mesmo cronometrador.";
-                    outcome.reason = "invalid_source";
-                    outcome.defer = true;
-                    return outcome;
-                }
-                policy = authorization(peerEvent);
-            } catch (any peerError) {
-                outcome.message = "Não foi possível conferir a outra origem da prova agora.";
-                outcome.reason = "provider_unavailable";
+            // current identity and authorization of every endpoint before results.
+            policy = peerAuthorization(item,eventPayload,source.eventUrl,source.eventId);
+            if (listFind("invalid_source,origin_mismatch,provider_unavailable",policy.state)) {
+                outcome.message = policy.message;
+                outcome.reason = policy.state;
                 outcome.defer = true;
                 return outcome;
             }
@@ -287,13 +407,13 @@ component output="false" {
         }
 
         try {
-            var response = getProviderJson(source.resultsUrl, 20, 64 * 1024 * 1024, source.approvedAlias);
+            var response = getProviderJson(source.resultsUrl, 20, 64 * 1024 * 1024, pinnedTransport);
             var imported = publish(
                 eventId=item.suggested_event_id[1], eventPayload=eventPayload, resultsResponse=response,
                 sourceEvent={id=source.eventId}, eventUrl=source.eventUrl,
                 publicUrl=publicUrl,
                 submissionId=arguments.submissionId, unscoped=arguments.unscoped, accountId=arguments.accountId,
-                automated=true, retryProcedureError=arguments.retryProcedureError, confirmedPeer=peer
+                automated=true, retryProcedureError=arguments.retryProcedureError, confirmedPeer=peer, checkedPair=checkedPair
             );
             outcome.status = "processado";
             outcome.message = "#imported.total# resultado(s) importados.";
@@ -344,12 +464,41 @@ component output="false" {
         var savedUrl = trim(arguments.activeEvent.url_wiclax[1] ?: "");
         var savedTimer = matcher.officialTimer(savedUrl, arguments.sourceId);
         var peer = confirmedPeerUrl(arguments.fresh);
-        if (len(peer) OR (arguments.fresh.recordCount AND arguments.fresh.link_source[1] EQ "confirmed_origin")) {
+        var mirror = len(pairedPeerUrl(arguments.fresh)) GT 0;
+        if (mirror) {
+            // The queue picks the timer independently of which call won.
+            // Only persist a URL belonging to the sources we just verified.
+            var direct = arguments.fresh.paired_timer_url[1] ?: "";
+            var submittedPublic = matcher.reviewUrl(arguments.fresh.paired_public_url[1] ?: "");
+            var timerBase = reReplace(direct,"data/[A-Za-z0-9_-]+/event\.json$","");
+            var savedKey = reReplace(savedUrl,"[/##]+$","");
+            var savedPublic = trim(arguments.activeEvent.url_resultado[1] ?: "");
+            var knownTimer=false;
+            var knownTechnical=!len(savedKey) OR reFindNoCase("(^|[./_-])teste?s?([./_-]|$)",listFirst(savedKey,"##")) GT 0;
+            var replacePublic=!len(savedPublic);
+            for (var member in mirrorMembers(arguments.fresh)) {
+                if (compare(member.url,direct) EQ 0) knownTimer=true;
+                if (arrayFind(matcher.addressVariants(member.url),savedKey)) knownTechnical=true;
+                // Keep an independent official page. Replace only a technical
+                // placeholder or the same slug under a verified mirror.
+                var base=reReplace(member.url,"data/[A-Za-z0-9_-]+/event\.json$","");
+                if (compare(member.url,savedPublic) EQ 0 OR (find(base & "##",savedPublic) EQ 1
+                    AND compare(listLast(savedPublic,"##"),listLast(submittedPublic,"##")) EQ 0)) replacePublic=true;
+            }
+            if (!knownTimer OR (len(submittedPublic) AND find(timerBase & "##",submittedPublic) NEQ 1)) {
+                throw(type="RaceTag.QueueConflict", message="Confira as URLs do cronometrador antes de publicar as origens agrupadas.");
+            }
+            if (!knownTechnical) {
+                throw(type="RaceTag.QueueConflict", message="Outra URL técnica foi cadastrada para esta prova. Confira o vínculo.");
+            }
+            technical = direct;
+            official = replacePublic AND len(submittedPublic) ? submittedPublic : savedPublic;
+        } else if (len(peer) OR (arguments.fresh.recordCount AND arguments.fresh.link_source[1] EQ "confirmed_origin")) {
             var existing = reReplace(len(savedUrl) ? savedUrl : trim(arguments.activeEvent.url_resultado[1] ?: ""),"[/##]+$","");
             if (len(existing) AND !reFindNoCase("(^|[./_-])test(e)?([./_-]|$)",existing)
                 AND (compare(existing,peer) EQ 0 OR compare(existing,technical) EQ 0)) return;
         }
-        if (compare(timer, "mycrono") EQ 0) {
+        if (!mirror AND compare(timer, "mycrono") EQ 0) {
             // Never replace the real timer's pair with its MyCrono mirror.
             if (len(savedTimer) AND compare(savedTimer, "mycrono") NEQ 0) return;
             if ((NOT len(savedUrl) OR compare(savedTimer, "mycrono") EQ 0)
@@ -364,7 +513,7 @@ component output="false" {
                     official = directPublic;
                 }
             }
-        } else if (len(timer) AND compare(savedTimer, "mycrono") EQ 0
+        } else if (!mirror AND len(timer) AND compare(savedTimer, "mycrono") EQ 0
             AND (NOT len(trim(official)) OR compare(trim(official), trim(technical)) EQ 0)) {
             // No real public link was supplied; keep the usable public link.
             official = arguments.activeEvent.url_resultado[1] ?: "";
@@ -390,7 +539,8 @@ component output="false" {
         boolean automated = false,
         boolean includeDetails = false,
         boolean retryProcedureError = false,
-        string confirmedPeer = ""
+        string confirmedPeer = "",
+        string checkedPair = ""
     ) {
         var hasSubmission = len(arguments.submissionId) GT 0;
         if (arguments.automated AND (NOT hasSubmission OR authorization(arguments.eventPayload).state NEQ "enabled")) {
@@ -399,6 +549,29 @@ component output="false" {
         var item = hasSubmission ? variables.queue.submission(arguments.submissionId, arguments.unscoped, arguments.accountId) : queryNew("");
         if (hasSubmission AND NOT item.recordCount) {
             throw(type="RaceTag.QueueConflict", message="A submissão não está mais no escopo autorizado da conta.");
+        }
+        var pair = pairSnapshot(item);
+        if (arguments.automated AND compare(pair,arguments.checkedPair) NEQ 0) {
+            throw(type="RaceTag.QueueConflict", message="O par de origens mudou durante a conferência. Atualize a fila.");
+        }
+        if (len(pair)) {
+            if (!item.paired_linked[1] OR item.paired_target[1] NEQ arguments.eventId OR item.paired_busy[1]) {
+                throw(type="RaceTag.QueueConflict", message="Confirme o vínculo das origens e aguarde qualquer processamento em andamento.");
+            }
+            if (item.paired_older[1] OR !len(item.paired_group[1])) {
+                throw(type="RaceTag.QueueConflict", message="Processe apenas a chamada mais recente deste grupo de origens.");
+            }
+            if (!arguments.automated) {
+                // The detailed importer supplies the current event file. A
+                // manual override must not silently retire an unverified peer.
+                if (authorization(arguments.eventPayload).state NEQ "enabled" OR compare(trim(item.url_resultado[1]),arguments.eventUrl) NEQ 0) {
+                    throw(type="RaceTag.QueueConflict", message="Use a origem mais recente com autorização explícita do provedor.");
+                }
+                var peerCheck = peerAuthorization(item,arguments.eventPayload,arguments.eventUrl,arguments.sourceEvent.id & "");
+                if (peerCheck.state NEQ "enabled") {
+                    throw(type="RaceTag.QueueConflict", message=peerCheck.message ?: "A outra origem não confirmou a autorização no event.json.");
+                }
+            }
         }
         var catalogueDiscovery = hasSubmission AND item.catalogue_discovery[1];
         if (catalogueDiscovery AND NOT authorization(eventPayload=arguments.eventPayload,requireProviderAuthorization=true).processingAllowed) {
@@ -414,9 +587,19 @@ component output="false" {
             transaction isolation="read_committed" {
                 queryExecute("SET LOCAL lock_timeout = '8s'");
                 if (hasSubmission) {
-                    // Keep the lock namespace and order shared by the manual path.
-                    queryExecute("SELECT pg_advisory_xact_lock(20260914, hashtext(:event_group))",
-                        {event_group={value=item.event_group[1], cfsqltype="cf_sql_varchar"}});
+                    // Same lock order as the mirror confirmation: all groups
+                    // lexicographically, then the destination event.
+                    var groups = [item.event_group[1]];
+                    if (len(pair)) {
+                        for (var member in mirrorMembers(item)) {
+                            if (compare(member.g,item.event_group[1]) NEQ 0) arrayAppend(groups,member.g);
+                        }
+                        arraySort(groups,"text");
+                    }
+                    for (var groupKey in groups) {
+                        queryExecute("SELECT pg_advisory_xact_lock(20260914, hashtext(:event_group))",
+                            {event_group={value=groupKey, cfsqltype="cf_sql_varchar"}});
+                    }
                 }
                 queryExecute("SELECT pg_advisory_xact_lock(20260806, :event_id)", params);
 
@@ -425,7 +608,8 @@ component output="false" {
                     fresh = arguments.automated
                         ? variables.queue.processingCandidate(arguments.submissionId, arguments.unscoped, arguments.accountId, expectedQueueStatus)
                         : variables.queue.submission(arguments.submissionId, arguments.unscoped, arguments.accountId);
-                    if (NOT fresh.recordCount OR compare(fresh.event_group[1], item.event_group[1]) NEQ 0) {
+                    if (NOT fresh.recordCount OR compare(fresh.event_group[1], item.event_group[1]) NEQ 0
+                        OR compare(pairSnapshot(fresh),pair) NEQ 0) {
                         throw(type="RaceTag.QueueConflict", message="A chamada deixou de ser elegível. Atualize a fila.");
                     }
                     if (fresh.is_superseded[1]) {
@@ -439,7 +623,7 @@ component output="false" {
                     if (savedEventId GT 0 AND savedEventId NEQ arguments.eventId) {
                         throw(type="RaceTag.QueueConflict",message="O evento selecionado difere do vínculo salvo. Revise o vínculo antes de processar.");
                     }
-                    if (arguments.automated OR catalogueDiscovery) {
+                    if (arguments.automated OR catalogueDiscovery OR len(pair)) {
                         var freshSource=automaticSource(fresh.url_resultado[1], fresh.external_event_id[1] ?: "", fresh.client_id[1], fresh.cod_timer[1]);
                         if (structIsEmpty(freshSource) OR fresh.suggested_event_id[1] NEQ arguments.eventId OR NOT fresh.event_active[1]
                             OR (arguments.automated AND compare(confirmedPeerUrl(fresh),arguments.confirmedPeer) NEQ 0)

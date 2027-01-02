@@ -1,0 +1,31 @@
+{
+  "id": "3388000000023284462.rr_pass_loyalty_prod_v1",
+  "issuerName": "RunnerHub",
+  "programName": "Road Runners Pass",
+  "programLogo": {
+    "sourceUri": {
+      "uri": "https://gorunners.roadrunners.run/rr-pass/v3/rr_icon.jpg"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "pt-BR",
+        "value": "Road Runners"
+      }
+    }
+  },
+  "wideProgramLogo": {
+    "sourceUri": {
+      "uri": "https://gorunners.roadrunners.run/rr-pass/v3/rr-v3-brand.png"
+    },
+    "contentDescription": {
+      "defaultValue": {
+        "language": "pt-BR",
+        "value": "Road Runners Pass"
+      }
+    }
+  },
+  "hexBackgroundColor": "#111215",
+  "reviewStatus": "UNDER_REVIEW",
+  "accountNameLabel": "Titular",
+  "accountIdLabel": "ID Road Runners"
+}

@@ -59,6 +59,34 @@ queryExecute("CREATE TABLE public.tb_resultados (id_evento integer)");
 queryExecute("CREATE TABLE public.tb_evento_corridas_percursos (id_evento integer, percurso_evento numeric, unidade_de_medida text)");
 queryExecute("INSERT INTO public.tb_evento_corridas_percursos VALUES (42337,5,'Km'),(42337,5000,'m'),(42337,400,'m'),(42337,10.5,'km'),(42337,0,'km')");
 queryExecute("INSERT INTO public.tb_resultados VALUES (42337)");
+transaction {
+    queryExecute("INSERT INTO public.tb_evento_corridas(id_evento,nome_evento,cidade,estado,data_inicial,ativo) VALUES
+        (51067,'CORRIDA E CAMINHADA CORRIDA E CAMINHADA UFSCAR 2026','Sorocaba','SP','2026-12-06',true),
+        (51068,'CORRIDA UFSCAR 2026','Araras','SP','2026-11-29',true),
+        (47403,'ALEGRIA RUNNERS 5KM ...OU QUASE ISSO!!','São Paulo','SP','2026-12-12',true),
+        (50641,'5ª CORRIDA DO NATAL RUN BEATS BADALADOS','Campo Grande','MS','2026-12-12',true),
+        (47724,'2º CORRE - MOVFIT','Cabo Frio','RJ','2026-12-13',true)");
+    for (example in [
+        {name="Corrida UFSCAR 2026 - 20 Anos",city="UFSCAR",day=6,id=51067},
+        {name="ALEGRIA RUNNERS 5KM",city="Pq. Estadual do Belém",day=12,id=47403},
+        {name="5ª CORRIDA DO NATAL RUN BEATS BADALADOS",city="CAMPO GRANDE",day=12,id=50641},
+        {name="2º CORRE - MOVFIT",city="Unamar",day=13,id=47724}
+    ]) {
+        eventDay=createDate(2026,12,example.day);
+        expanded=matcher.match(example.name,example.city,"",eventDay,eventDay,true);
+        check(expanded.status EQ "review" AND arrayLen(expanded.events) EQ 1 AND expanded.events[1].eventId EQ example.id,
+            "Incomplete geography only yields an explicit review candidate: " & example.name);
+    }
+    check(matcher.match(name,"Curvelo","MG",dateAdd("d",7,day),dateAdd("d",7,day),true).status EQ "review",
+        "Seven days plus the exact location and title is review only");
+    check(matcher.match(name,"Curvelo","MG",dateAdd("d",8,day),dateAdd("d",8,day),true).status EQ "no_match"
+        AND matcher.match(name,"Pirapora","MG",dateAdd("d",7,day),dateAdd("d",7,day),true).status EQ "no_match"
+        AND matcher.match(name,"Curvelo","SP",day,day,true).status EQ "no_match"
+        AND matcher.match("6ª Corrida Rústica No Limite","Curvelo","",day,day,true).status EQ "no_match"
+        AND matcher.match("Hope Run","","",day,day,true).status EQ "no_match",
+        "Expanded suggestions do not cross UF, edition, short name or calendar boundaries");
+    transaction action="rollback";
+}
 queryExecute("UPDATE public.tb_evento_corridas SET data_final=NULL,
     url_resultado='https://result.racetag.com.br/fixture/##/etapa/',
     url_wiclax='https://result.racetag.com.br/fixture/data/ABC/event.json' WHERE id_evento=42337");
@@ -90,6 +118,11 @@ transaction {
     choices=matcher.comparisonEvents([{eventId=42339}],incoming,location);
     check(arrayLen(choices) EQ 2 AND choices[1].eventId EQ 42337 AND !choices[1].urlMatch
         AND choices[1].publicComparison EQ "different","The matching timer and code precede a name-only candidate even with a different slug");
+    choices=matcher.comparisonEvents([],incoming,location,42339);
+    check(arrayLen(choices) EQ 2 AND choices[1].eventId EQ 42339 AND choices[2].eventId EQ 42337,
+        "An explicit review target is first but does not hide URL matches");
+    choices=matcher.comparisonEvents([],incoming,location,42338);
+    check(arrayLen(choices) EQ 1 AND choices[1].eventId EQ 42337,"Inactive review targets are excluded");
     choices=matcher.comparisonEvents([{eventId=42337}],incoming,location);
     check(choices[1].nameCandidate AND choices[1].technicalComparison EQ "match" AND choices[1].publicComparison EQ "different"
         AND !choices[1].urlMatch,"A different public slug is not hidden by a matching technical reference");
@@ -118,6 +151,8 @@ social={name="CORRIDA DO SOCIAL 2026",startDate="",endDate="",
     url="https://timer.example/resultados/data/1VINRA4/event.json",publicUrl="https://timer.example/resultados/##/corrida-do-social-2026"};
 center={city="CENTRO",state=""};
 choices=matcher.comparisonEvents([],social,center);
+numericReview=matcher.comparisonEvents([],social,center,javaCast("double",choices[1].eventId));
+check(numericReview[1].eventId EQ choices[1].eventId,"An integral Double review ID must reach PostgreSQL as an integer");
 check(arrayLen(choices) EQ 1 AND choices[1].eventId EQ 42339 AND choices[1].urlMatch
     AND choices[1].cityComparison EQ "different","www aliases match despite incorrect metadata and no name candidate");
 social.url=replace(social.url,"1VINRA4","1vinra4");

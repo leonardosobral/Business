@@ -1083,14 +1083,23 @@ for (reversePair in [false,true]) {
         for (missing in ["cloudId","tenantId","id","routes"]) {
             badFile=duplicate(rrFile);
             structDelete(badFile,missing);
-            check(!engine.sameProviderEvent(rrFile,badFile,rrFile.id),"Missing identity field: " & missing);
+            check(!engine.sameProviderEvent(rrFile,badFile,rrFile.id,true)
+                AND !engine.sameProviderEvent(badFile,rrFile,rrFile.id,true),
+                "A missing field on either side is an identity mismatch: " & missing);
         }
-        badFile=duplicate(rrFile);
-        badFile.tenantId=rrFile.cloudId;
-        check(!engine.sameProviderEvent(rrFile,badFile,rrFile.id) AND !engine.sameProviderEvent(rrFile,rrFile,"3ifhh8"),
-            "Same code on a different tenant or different code case is not equivalent");
+        otherTenant=duplicate(rrFile);
+        otherTenant.tenantId="33333333-3333-4333-8333-333333333333";
+        check(!engine.sameProviderEvent(rrFile,otherTenant,rrFile.id,true) AND !engine.sameProviderEvent(rrFile,rrFile,"3ifhh8"),
+            "Standalone catalogue checks still require matching tenants and exact event codes");
         check(!engine.confirmSourcePair(rrCurrent,rrPeer,rrFile.id,"untrusted") AND !arrayLen(request.fixtureReads),
             "Unregistered client never triggers remote validation");
+        request.fixtureProvider[hash(rrPeer,"SHA-256")]=duplicate(otherTenant);
+        check(!engine.confirmSourcePair(rrCurrent,rrPeer,rrFile.id,"timer-racezone",false)
+            AND engine.confirmSourcePair(rrCurrent,rrPeer,rrFile.id,"timer-racezone",true)
+            AND engine.checkMirror(rrCurrent,rrPeer,rrFile.id,"timer-racezone") EQ "confirmed",
+            "Only scoped webhook mirrors may share a cloud identity across tenants");
+        request.fixtureProvider[hash(rrPeer,"SHA-256")]=duplicate(rrFile);
+        request.fixtureReads=[];
         check(queue.confirmPendingOrigin() AND arrayLen(request.fixtureReads) EQ 2 AND !queue.confirmPendingOrigin(),
             "Only one proof is recorded for two validated files");
         linkedOrigin=queue.submission(newSubmission,true,0);
@@ -1098,27 +1107,410 @@ for (reversePair in [false,true]) {
             AND queue.scheduledCandidate() EQ newSubmission AND !val(linkedOrigin.saved_link_event_id[1] ?: 0),
             "A verified pair enables the regular cron without inventing a manual link");
         setFixtureSource(rrPeer,11);
+        check(queue.scheduledCandidate() EQ "" AND queue.confirmPendingMirror(),
+            "A catalogue proof cannot replace the course check of two live submissions");
         check(arrayToList(queue.batchCandidates(reviewFilters,true,0)) EQ newSubmission AND queue.scheduledCandidate() EQ newSubmission
             AND !queue.processingCandidate(oldSubmission,true,0).recordCount,"Only the latest of the two confirmed sources competes");
         if (!reversePair) {
             request.fixtureProvider[hash(rrPeer,"SHA-256")].openResultsEnabled=false;
             check(engine.processScheduled(newSubmission).reason EQ "authorization_denied","Live denial by the registered timer is decisive");
-            request.fixtureProvider[hash(rrPeer,"SHA-256")]=badFile;
-            check(engine.processScheduled(newSubmission).reason EQ "invalid_source","Changed provider identity stops a formerly confirmed link");
-            queue.deferProcessing(newSubmission,true,0,"Identidade divergente",false,"invalid_source");
-            check(queue.queue(reviewFilters,true,0).summary.pendentes_bloqueados[1] EQ 1
+            request.fixtureProvider[hash(rrPeer,"SHA-256")]=duplicate(rrFile);
+            request.fixtureProvider[hash(rrPeer,"SHA-256")].cloudId=rrFile.tenantId;
+            check(engine.processScheduled(newSubmission).reason EQ "origin_mismatch","Changed cloud identity stops a formerly confirmed link");
+            queue.deferProcessing(newSubmission,true,0,"Identidade divergente",false,"origin_mismatch");
+            check(queue.queue(reviewFilters,true,0).summary.pendentes_bloqueados[1] GT 0
                 AND !arrayLen(queue.batchCandidates(reviewFilters,true,0)),"A changed identity is blocked in the UI");
+            queryExecute("UPDATE tb_resultados_importacoes SET erro_codigo=NULL,erro_detalhe=NULL WHERE id_resultado_importacao=12");
             request.fixtureProvider[hash(rrPeer,"SHA-256")]=duplicate(rrFile);
             request.fixtureProvider[hash(replace(rrCurrent,"event.json","results.json"),"SHA-256")]=deserializeJSON(resultsResponse.fileContent);
             check(engine.processScheduled(newSubmission).status EQ "processado" AND queue.scheduledCandidate() EQ ""
-                AND queryExecute("SELECT url_wiclax FROM tb_evento_corridas WHERE id_evento=620").url_wiclax[1] EQ rrOfficial,
-                "A current authorized update keeps the saved timer link and retires older calls");
+                AND queryExecute("SELECT url_wiclax FROM tb_evento_corridas WHERE id_evento=620").url_wiclax[1] EQ privateOrigin,
+                "A current authorized update retains the timer's domain and retires older calls");
         } else {
             queryExecute("UPDATE tb_evento_corridas SET url_wiclax=replace(url_wiclax,'timing.example.org','other.example.org') WHERE id_evento=620");
             check(!queue.submission(newSubmission,true,0).event_active[1],"Changing the registered origin invalidates proof");
         }
         transaction action="rollback";
     }
+}
+
+// Use only synthetic, scoped reviewer decisions inside the disposable test root.
+triagePath=testRoot & "services/queries/racetag_triage.cfm";
+check(!fileExists(triagePath),"Expected a disposable test root");
+pairedFilters=duplicate(reviewFilters);
+pairedFilters.link="com";
+for (newerIsHosted in [true,false]) {
+    transaction {
+        hostedBase="https://resultados.racetag.com.br/acrono/";
+        directBase="https://timing.example.org/resultados/racetag/";
+        directNumber=newerIsHosted ? 11 : 12;
+        pairSeeds=[];
+        request.fixtureProvider={};
+        request.fixtureReads=[];
+        priorPublic=newerIsHosted ? "" : "https://outro.example/resultado/oficial";
+        queryExecute("UPDATE tb_evento_corridas SET url_resultado=:prior,url_wiclax=NULL WHERE id_evento=620",{prior=priorPublic});
+        for (number in [11,12]) {
+            pairBase=number EQ directNumber ? directBase : hostedBase;
+            pairUrl=pairBase & "data/3IFHH8/event.json";
+            pairPublic=pairBase & "##/corrida-real";
+            request.fixtureProvider[hash(pairUrl,"SHA-256")]=duplicate(number EQ directNumber ? rrFile : otherTenant);
+            queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',id_evento=NULL,
+                url_resultado=:u,url_resultado_publica=:p WHERE id_resultado_importacao=:n",
+                {u=pairUrl,p=pairPublic,n={value=number,cfsqltype="cf_sql_bigint"}});
+            groupKey=queue.submission(number EQ 11 ? oldSubmission : newSubmission,true,0).event_group[1];
+            pairSeed={"n":number,"g":groupKey,"code":"3IFHH8","kind":"probable","target":620};
+            arrayAppend(pairSeeds,pairSeed);
+        }
+        fileWrite(triagePath,"<cfabort/>" & chr(10) & serializeJSON(pairSeeds),"utf-8");
+        pairedQueue=new services.ResultImportQueueService();
+        pairedEngine=new services.RaceTagQueueProcessor();
+        check(pairedQueue.confirmPendingMirror() AND arrayLen(request.fixtureReads) EQ 2,
+            "The cron verifies both originals even if both have the same recommendation");
+        request.fixtureReads=[];
+        pairedReview=pairedQueue.reviewedBatch("probable");
+        check(arrayLen(pairedReview) EQ 1 AND pairedReview[1].number EQ 12 AND pairedReview[1].pairedNumber EQ 11
+            AND pairedReview[1].submissionId EQ newSubmission AND pairedReview[1].timerUrl EQ privateOrigin
+            AND pairedReview[1].timerPublicUrl EQ (directBase & "##/corrida-real")
+            AND pairedQueue.submission(newSubmission,true,0).review_target[1] EQ 620
+            AND pairedQueue.scheduledCandidate() EQ "" AND !arrayLen(request.fixtureReads),
+            "A reviewed pair is one latest proposal, not an automatic decision or an upstream read");
+        if (newerIsHosted) {
+            check(pairedQueue.saveManualLink(newSubmission,620,0,123,true,99).status NEQ "saved"
+                AND pairedQueue.saveManualLink(newSubmission,620,0,123).status NEQ "saved"
+                AND pairedQueue.saveManualLink(newSubmission,620,0,123,true).status NEQ "saved"
+                AND pairedQueue.saveManualLink(oldSubmission,620,0,123,true,12).status NEQ "saved",
+                "A fabricated, omitted or reversed peer cannot approve any part of the pair");
+            request.fixtureProvider[hash(privateOrigin,"SHA-256")].routes[1].d=10000;
+            check(pairedQueue.saveManualLink(newSubmission,620,0,123,true,11).status EQ "pair_mismatch",
+                "Different distances cannot replace each other even when cloud identity and code match");
+            request.fixtureProvider[hash(privateOrigin,"SHA-256")]=duplicate(rrFile);
+            queryExecute("INSERT INTO tb_resultados_importacoes
+                (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+                SELECT 13,'00000000-0000-4000-8000-000000000013',client_id,url_resultado,url_resultado_publica,
+                    data_recebimento + interval '1 hour' FROM tb_resultados_importacoes WHERE id_resultado_importacao=11");
+            check(pairedQueue.saveManualLink(newSubmission,620,0,123,true,11).status NEQ "saved",
+                "A newer webhook on the older side invalidates a stale pair proposal");
+            queryExecute("UPDATE tb_resultados_importacoes SET id_evento=620,
+                url_resultado='https://resultados.racetag.com.br/other/data/OTHER/event.json',
+                url_resultado_publica='' WHERE id_resultado_importacao=13");
+            check(pairedQueue.saveManualLink(newSubmission,620,0,123,true,11).status EQ "conflict"
+                AND !queryExecute("SELECT 1 FROM tb_resultados_importacoes_vinculos WHERE id_evento=620").recordCount,
+                "A third source still blocks approval; none of the rejected requests left a half-link");
+            queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='cancelado' WHERE id_resultado_importacao=13");
+        }
+        check(pairedQueue.saveManualLink(newSubmission,620,0,123,true,11).status EQ "saved"
+            AND queryExecute("SELECT 1 FROM tb_resultados_importacoes_vinculos WHERE id_evento=620
+                AND vinculado_por=123 AND id_resultado_importacao IN (11,12)").recordCount EQ 2
+            AND !arrayLen(pairedQueue.reviewedBatch("probable")),"One confirmation saves both scoped links");
+        pairedOld=pairedQueue.submission(oldSubmission,true,0);
+        pairedCurrent=pairedQueue.processingCandidate(newSubmission,true,0);
+        check(pairedOld.status_processamento[1] EQ "pendente" AND pairedOld.paired_older[1] EQ 1
+            AND pairedCurrent.recordCount AND pairedCurrent.paired_peer_url[1] EQ pairedOld.url_resultado[1]
+            AND pairedCurrent.paired_timer_url[1] EQ privateOrigin AND !pairedCurrent.paired_older[1]
+            AND !pairedQueue.processingCandidate(oldSubmission,true,0).recordCount
+            AND arrayToList(pairedQueue.batchCandidates(pairedFilters,true,0)) EQ newSubmission
+            AND pairedQueue.scheduledCandidate() EQ newSubmission AND pairedQueue.queue(pairedFilters,true,0).total EQ 1,
+            "Only the newest linked call is visible and eligible; saving a link never archives the peer");
+        manualOldBlocked=false;
+        try {
+            pairedEngine.publish(620,rrFile,resultsResponse,{id="3IFHH8"},pairedOld.url_resultado[1],
+                pairedOld.url_resultado_publica[1],oldSubmission);
+        } catch (RaceTag.QueueConflict expectedOld) {
+            manualOldBlocked=true;
+        }
+        check(manualOldBlocked,"The detailed importer cannot publish the older half of a linked pair");
+        for (blockedState in ["processando","falhou"]) {
+            queryExecute("UPDATE tb_resultados_importacoes SET status_processamento=:state WHERE id_resultado_importacao=12",
+                {state=blockedState});
+            check(!pairedQueue.archivePrevious(newSubmission,true,0) AND pairedQueue.scheduledCandidate() EQ ""
+                AND pairedQueue.submission(oldSubmission,true,0).status_processamento[1] EQ "pendente",
+                "No archive and no fallback to older data when the latest call is " & blockedState);
+        }
+        queryExecute("UPDATE tb_resultados_importacoes SET status_processamento='pendente' WHERE id_resultado_importacao=12");
+        otherFile=hash(pairedOld.url_resultado[1],"SHA-256");
+        request.fixtureProvider[otherFile].openResultsEnabled=false;
+        check(pairedEngine.processScheduled(newSubmission).reason EQ "authorization_denied"
+            AND pairedQueue.submission(oldSubmission,true,0).status_processamento[1] EQ "pendente",
+            "The paired origin must still authorize publication; denial archives nothing");
+        request.fixtureProvider[otherFile].openResultsEnabled=true;
+        newestResults=replace(pairedCurrent.url_resultado[1],"event.json","results.json");
+        request.fixtureProvider[hash(newestResults,"SHA-256")]=deserializeJSON(resultsResponse.fileContent);
+        pairedResult=pairedEngine.processScheduled(newSubmission);
+        pairedArchive=pairedQueue.submission(oldSubmission,true,0);
+        pairedCatalogue=queryExecute("SELECT url_wiclax,url_resultado FROM tb_evento_corridas WHERE id_evento=620");
+        check(pairedResult.status EQ "processado" AND pairedArchive.queue_status[1] EQ "arquivado"
+            AND pairedArchive.status_processamento[1] EQ "cancelado" AND pairedArchive.erro_codigo[1] EQ "superseded"
+            AND pairedCatalogue.url_wiclax[1] EQ privateOrigin AND pairedCatalogue.url_resultado[1] EQ (len(priorPublic) ? priorPublic : directBase & "##/corrida-real")
+            AND pairedQueue.scheduledCandidate() EQ "","Publication of the newest data archives the peer and keeps both timer URLs: " & pairedResult.message);
+        queryExecute("INSERT INTO tb_resultados_importacoes
+            (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+            SELECT 14,'00000000-0000-4000-8000-000000000014',client_id,url_resultado,url_resultado_publica,
+                data_recebimento + interval '1 day' FROM tb_resultados_importacoes WHERE id_resultado_importacao=:hosted",
+            {hosted={value=newerIsHosted ? 12 : 11,cfsqltype="cf_sql_bigint"}});
+        check(!len(pairedQueue.scheduledCandidate()) AND pairedQueue.confirmPendingMirror()
+            AND pairedQueue.scheduledCandidate() EQ "00000000-0000-4000-8000-000000000014",
+            "New hosted calls continue to verify the real timer after the first successful publication");
+        transaction action="rollback";
+    }
+}
+
+fileDelete(triagePath);
+
+// Completely new sources: no triage file, no catalogue URL and no hard-coded partner folder.
+discoveredCode="NEXT74";
+discoveredTimer="https://resultados.racetag.com.br/novotimer/data/NEXT74/event.json";
+discoveredCopy="https://resultados.racetag.com.br/racezone/data/NEXT74/event.json";
+discoveredFile=duplicate(rrFile);
+discoveredFile.id=discoveredCode;
+twoCourses=duplicate(discoveredFile);
+arrayAppend(twoCourses.routes,{i="R2",n="10 km",d=10000});
+reordered=duplicate(discoveredFile);
+arrayPrepend(reordered.routes,{n="10 KM",d="10000",i="R2"});
+check(engine.sameProviderEvent(twoCourses,reordered,discoveredCode,true),
+    "The same route set is independent of JSON key order, array order and name case");
+reordered.routes[1].i="R1";
+check(!engine.sameProviderEvent(twoCourses,reordered,discoveredCode,true)
+    AND !engine.sameProviderEvent(twoCourses,discoveredFile,discoveredCode,true),
+    "Duplicated identifiers and missing courses never identify a mirror");
+for (missing in ["i","n","d"]) {
+    incompleteCourse=duplicate(discoveredFile);
+    structDelete(incompleteCourse.routes[1],missing);
+    check(!engine.sameProviderEvent(incompleteCourse,discoveredFile,discoveredCode,true)
+        AND !engine.sameProviderEvent(discoveredFile,incompleteCourse,discoveredCode,true),
+        "Incomplete course data requires review, not a transport retry: " & missing);
+}
+for (untimedName in ["KIDS","Corrida Kids","Caminhada"]) {
+    mixedCourses=duplicate(discoveredFile);
+    arrayAppend(mixedCourses.routes,{i="R2",n=untimedName});
+    mixedPeer=duplicate(discoveredFile);
+    arrayPrepend(mixedPeer.routes,{i="R2",n=" " & lCase(untimedName) & " "});
+    check(engine.sameProviderEvent(mixedCourses,mixedPeer,discoveredCode,true,true)
+        AND !engine.sameProviderEvent(mixedCourses,mixedPeer,discoveredCode,true),
+        "Only webhook mirrors accept the same unmeasured course alongside the 5 km: " & untimedName);
+    mixedPeer.tenantId=otherTenant.tenantId;
+    check(engine.sameProviderEvent(mixedCourses,mixedPeer,discoveredCode,true,true),
+        "A matching unmeasured course also works across publishing tenants: " & untimedName);
+    mixedPeer.routes[1].d=" ";
+    check(engine.sameProviderEvent(mixedCourses,mixedPeer,discoveredCode,true,true),
+        "A blank distance matches an omitted distance for " & untimedName);
+    mixedPeer.routes[1].d=500;
+    check(!engine.sameProviderEvent(mixedCourses,mixedPeer,discoveredCode,true,true)
+        AND !engine.sameProviderEvent(mixedPeer,mixedCourses,discoveredCode,true,true),
+        "A distance on only one side must not be ignored: " & untimedName);
+    for (invalidDistance in [0,-1,"unknown",{}]) {
+        invalidCourses=duplicate(mixedCourses);
+        invalidCourses.routes[2].d=invalidDistance;
+        check(!engine.sameProviderEvent(invalidCourses,duplicate(invalidCourses),discoveredCode,true,true),
+            "Two invalid distances are not two omitted distances: " & untimedName);
+    }
+}
+mixedCourses=duplicate(discoveredFile);
+arrayAppend(mixedCourses.routes,{i="R2",n="Caminhada"});
+for (otherCourse in [{i="R3",n="Caminhada"},{i="R2",n="Kids"}]) {
+    changedCourses=duplicate(mixedCourses);
+    changedCourses.routes[2]=otherCourse;
+    check(!engine.sameProviderEvent(mixedCourses,changedCourses,discoveredCode,true,true),
+        "Unmeasured courses must match on both identifier and name");
+}
+changedCourses=duplicate(mixedCourses);
+changedCourses.routes[1].d=10000;
+check(!engine.sameProviderEvent(mixedCourses,changedCourses,discoveredCode,true,true),
+    "A shared unmeasured walk cannot group separate 5 km and 10 km races");
+structDelete(changedCourses.routes[1],"d");
+check(!engine.sameProviderEvent(changedCourses,duplicate(changedCourses),discoveredCode,true,true),
+    "An ordinary race still requires distance on both mirrors even alongside an unmeasured walk");
+mixedCourses.routes[2].n="Corrida e Caminhada";
+check(!engine.sameProviderEvent(mixedCourses,duplicate(mixedCourses),discoveredCode,true,true),
+    "A mixed course name is not enough to waive its distance");
+unlinkedFilters=duplicate(reviewFilters);
+unlinkedFilters.link="sem";
+transaction {
+    request.fixtureReads=[];
+    request.fixtureProvider={};
+    timerKey=hash(discoveredTimer,"SHA-256");
+    copyKey=hash(discoveredCopy,"SHA-256");
+    request.fixtureProvider[timerKey]=duplicate(discoveredFile);
+    request.fixtureProvider[copyKey]=duplicate(discoveredFile);
+    queryExecute("UPDATE tb_evento_corridas SET url_resultado=NULL,url_wiclax=NULL WHERE id_evento=620");
+    queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',id_evento=NULL,url_resultado_publica=''");
+    setFixtureSource(discoveredTimer,11);
+    setFixtureSource(discoveredCopy,12);
+    check(queue.queue(unlinkedFilters,true,0).total EQ 2 AND !arrayLen(request.fixtureReads),
+        "Before discovery the queue never merges by code alone or downloads provider data");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_account_id='other' WHERE id_resultado_importacao=11");
+    check(!queue.confirmPendingMirror() AND !arrayLen(request.fixtureReads),"A shared code never bridges external accounts");
+    queryExecute("UPDATE tb_resultados_importacoes SET external_account_id=NULL,client_id='fixture-timer'");
+    check(!queue.confirmPendingMirror() AND !arrayLen(request.fixtureReads),"Only trusted API clients participate in mirror discovery");
+    queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone'");
+    setFixtureSource(replace(discoveredCopy,"/racezone/","/racezone-test/"),12);
+    check(!queue.confirmPendingMirror() AND !arrayLen(request.fixtureReads),"Never treat a test deployment as an official source");
+    setFixtureSource(discoveredCopy,12);
+    check(queue.confirmPendingMirror() AND !queue.confirmPendingMirror() AND arrayLen(request.fixtureReads) EQ 2,
+        "A confirmed pair is reusable without repeated file reads");
+    discoveredPage=queue.queue(unlinkedFilters,true,0);
+    check(discoveredPage.total EQ 1 AND discoveredPage.rows.submission_id[1] EQ newSubmission
+        AND discoveredPage.rows.paired_timer_url[1] EQ discoveredTimer AND queue.scheduledCandidate() EQ "",
+        "Two verified sources without a catalogue suggestion need only one manual choice");
+    check(queue.saveManualLink(newSubmission,620,0,123).status EQ "saved"
+        AND queryExecute("SELECT 1 FROM tb_resultados_importacoes_vinculos WHERE id_evento=620").recordCount EQ 2
+        AND queue.scheduledCandidate() EQ newSubmission,"Linking the representative saves every verified source");
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 13,'00000000-0000-4000-8000-000000000013',client_id,url_resultado,url_resultado_publica,
+            data_recebimento + interval '1 hour' FROM tb_resultados_importacoes WHERE id_resultado_importacao=11");
+    check(queue.scheduledCandidate() EQ "" AND !arrayLen(queue.batchCandidates(pairedFilters,true,0)),
+        "A new webhook on either side requires a new proof before automation");
+    request.fixtureProvider[timerKey].routes[1].d=21097;
+    check(!queue.confirmPendingMirror() AND queue.submission(newSubmission,true,0).mirror_block[1] EQ "origin_mismatch"
+        AND queue.queue(reviewFilters,true,0).summary.pendentes_bloqueados[1] EQ 2
+        AND queue.scheduledCandidate() EQ "" AND !arrayLen(queue.batchCandidates(pairedFilters,true,0)),
+        "Changed courses leave separate rows for manual review even with a common saved destination");
+    request.fixtureProvider[timerKey]=duplicate(discoveredFile);
+    structDelete(request.fixtureProvider[timerKey],"cloudId");
+    check(engine.checkMirror(discoveredCopy,discoveredTimer,discoveredCode,"timer-racezone") EQ "mismatch"
+        AND engine.checkMirror(discoveredTimer,discoveredCopy,discoveredCode,"timer-racezone") EQ "mismatch",
+        "A matching code and distances cannot compensate for a missing cloud identity");
+    for (invalidCloud in ["","00000000-0000-0000-0000-000000000000","invalid"]) {
+        request.fixtureProvider[timerKey].cloudId=invalidCloud;
+        request.fixtureProvider[copyKey].cloudId=invalidCloud;
+        check(engine.checkMirror(discoveredCopy,discoveredTimer,discoveredCode,"timer-racezone") EQ "mismatch",
+            "Matching but invalid cloud IDs cannot authorize a mirror");
+    }
+    request.fixtureProvider[copyKey]=duplicate(discoveredFile);
+    request.fixtureProvider[timerKey]=duplicate(discoveredFile);
+    request.fixtureProvider[timerKey].cloudId=discoveredFile.tenantId;
+    check(engine.checkMirror(discoveredCopy,discoveredTimer,discoveredCode,"timer-racezone") EQ "mismatch",
+        "Equal tenant IDs do not bridge different provider event identities");
+    transaction action="rollback";
+}
+
+// A suspended source must not re-enter automation via a newer, otherwise eligible copy.
+for (bothHeld in [false,true]) {
+    transaction {
+        request.fixtureReads=[];
+        request.fixtureProvider={};
+        request.fixtureProvider[timerKey]=duplicate(discoveredFile);
+        request.fixtureProvider[copyKey]=duplicate(discoveredFile);
+        queryExecute("UPDATE tb_evento_corridas SET url_resultado=NULL,url_wiclax=NULL WHERE id_evento=620");
+        queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',id_evento=NULL,url_resultado_publica=''");
+        setFixtureSource(discoveredTimer,11);
+        setFixtureSource(discoveredCopy,12);
+        check(queue.setAwaitingData(oldSubmission,123,true)
+            AND (!bothHeld OR queue.setAwaitingData(newSubmission,123,true)),
+            "The operator held one or both origins before the cron knew they were mirrors");
+        queryExecute("UPDATE tb_evento_corridas SET url_wiclax=:u WHERE id_evento=620",{u=discoveredTimer});
+        heldMirrors=duplicate(reviewFilters);
+        heldMirrors.status="aguardando_dados";
+        heldMirrors.link="";
+        check(queue.confirmPendingOrigin() AND arrayLen(request.fixtureReads) EQ 2,
+            "A data hold does not prevent the cron from comparing the event files");
+        heldView=queue.queue(heldMirrors,true,0);
+        check(heldView.total EQ 1 AND heldView.summary.aguardando_dados[1] EQ 1
+            AND heldView.summary.pendentes[1] EQ 0 AND heldView.rows.submission_id[1] EQ newSubmission
+            AND heldView.rows.paired_timer_url[1] EQ discoveredTimer
+            AND queue.scheduledCandidate() EQ "" AND !arrayLen(queue.batchCandidates(pairedFilters,true,0))
+            AND !queue.processingCandidate(newSubmission,true,0).recordCount
+            AND queryExecute("SELECT 1 FROM tb_resultados_importacoes WHERE status_processamento='pendente'").recordCount EQ 2,
+            "Verified copies share one held row without importing or archiving either call");
+        check(!queue.setAwaitingData(oldSubmission,123,false) AND queue.setAwaitingData(newSubmission,123,false)
+            AND queue.queue(heldMirrors,true,0).total EQ 0
+            AND queue.submission(oldSubmission,true,0).queue_status[1] EQ "pendente"
+            AND queue.scheduledCandidate() EQ newSubmission,
+            "Only the latest representative can release the held pair, including its older source");
+        transaction action="rollback";
+    }
+}
+
+transaction {
+    // A third source must clear its own live check and can veto publication.
+    thirdSubmission="00000000-0000-4000-8000-000000000013";
+    thirdTimer="https://timing.example.org/novotimer/data/NEXT74/event.json";
+    request.fixtureReads=[];
+    request.fixtureProvider={};
+    for (address in [discoveredTimer,discoveredCopy,thirdTimer])
+        request.fixtureProvider[hash(address,"SHA-256")]=duplicate(discoveredFile);
+    queryExecute("UPDATE tb_evento_corridas SET url_resultado=NULL,url_wiclax=NULL WHERE id_evento=620");
+    queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone',id_evento=NULL,url_resultado_publica=''");
+    setFixtureSource(thirdTimer,11);
+    setFixtureSource(discoveredTimer,12);
+    queryExecute("UPDATE tb_resultados_importacoes SET id_evento=620 WHERE id_resultado_importacao=11");
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 13,CAST(:sid AS uuid),client_id,:u,'',data_recebimento FROM tb_resultados_importacoes WHERE id_resultado_importacao=12",
+        {sid=thirdSubmission,u=discoveredCopy});
+    thirdKey=hash(thirdTimer,"SHA-256");
+    structDelete(request.fixtureProvider,thirdKey);
+    check(queue.confirmPendingMirror() AND queue.scheduledCandidate() EQ "",
+        "A partial proof cannot release any of three distinct submissions");
+    thirdRetry=queryExecute("SELECT log_item_id FROM tb_log WHERE log_item='result_import_mirror_retry'");
+    check(thirdRetry.recordCount EQ 1,"Only the temporarily unavailable source should be retried");
+    cacheRemove("business-racetag-mirror-" & thirdRetry.log_item_id[1]);
+    request.fixtureProvider[thirdKey]=duplicate(discoveredFile);
+    request.fixtureReads=[];
+    check(queue.confirmPendingMirror() AND arrayLen(request.fixtureReads) EQ 2 AND !queue.confirmPendingMirror()
+        AND queue.scheduledCandidate() EQ thirdSubmission AND queue.queue(pairedFilters,true,0).total EQ 1,
+        "The newest call inherits a unique destination only after both independent checks");
+    // A historical tenant mismatch must not be combined with a stale positive
+    // result for the third source. A full review only appends fresh evidence.
+    oldProofs=queryExecute("SELECT log_item_id FROM tb_log WHERE log_item='result_import_mirror_ok' ORDER BY id_log");
+    queryExecute("INSERT INTO tb_log (log_item,log_item_id,log_user,site)
+        VALUES ('result_import_mirror_mismatch',:k,'system/racetag-cron','RH')",{k=oldProofs.log_item_id[1]});
+    request.fixtureProvider[thirdKey].tenantId="aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+    check(!queue.confirmPendingMirror() AND queue.scheduledCandidate() EQ ""
+        AND !queue.confirmPendingMirror({},[oldProofs.log_item_id[1]]) AND queue.scheduledCandidate() EQ "",
+        "A partial recheck must never rescue a rejected triple");
+    allProofs=[oldProofs.log_item_id[1],oldProofs.log_item_id[2]];
+    check(queue.confirmPendingMirror({},allProofs) AND queue.scheduledCandidate() EQ thirdSubmission
+        AND !queue.confirmPendingMirror({},allProofs)
+        AND queryExecute("SELECT 1 FROM tb_log WHERE log_item='result_import_mirror_mismatch'").recordCount EQ 1,
+        "A complete review accepts equal cloud identities while retaining the original rejection");
+    request.fixtureProvider[thirdKey].openResultsEnabled=false;
+    check(engine.processScheduled(thirdSubmission).reason EQ "authorization_denied"
+        AND queryExecute("SELECT 1 FROM tb_resultados_importacoes WHERE status_processamento='pendente'").recordCount EQ 3,
+        "The third source can deny publication without retiring any submission");
+    request.fixtureProvider[thirdKey].openResultsEnabled=true;
+    request.fixtureProvider[hash(replace(discoveredCopy,"event.json","results.json"),"SHA-256")]=deserializeJSON(resultsResponse.fileContent);
+    check(engine.processScheduled(thirdSubmission).status EQ "processado"
+        AND queryExecute("SELECT 1 FROM tb_resultados_importacoes WHERE status_processamento='cancelado' AND erro_codigo='superseded'").recordCount EQ 2
+        AND queryExecute("SELECT url_wiclax FROM tb_evento_corridas WHERE id_evento=620").url_wiclax[1] EQ thirdTimer,
+        "Only successful processing of the newest call archives both peers and keeps the timer's domain");
+    transaction action="rollback";
+}
+
+transaction {
+    // Eleven independent pairs: the first timer is unavailable, the second lacks
+    // a cloud ID, and every later pair matches. The budget counts attempts.
+    request.fixtureReads=[];
+    request.fixtureProvider={};
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 20000+2*n+k,CAST('00000000-0000-4000-8000-'||lpad(CAST(20000+2*n+k AS text),12,'0') AS uuid),
+            'timer-racezone','https://resultados.racetag.com.br/'||folder||'/data/PAIR'||n||'/event.json','','2031-01-01'
+        FROM generate_series(1,11) n CROSS JOIN (VALUES (0,'novotimer'),(1,'racezone')) AS mirror(k,folder)");
+    for (pairIndex=1;pairIndex LTE 11;pairIndex++) {
+        batchFile=duplicate(discoveredFile);
+        batchFile.id="PAIR" & pairIndex;
+        request.fixtureProvider[hash(replace(discoveredCopy,discoveredCode,batchFile.id),"SHA-256")]=duplicate(batchFile);
+        if (pairIndex EQ 1) continue;
+        if (pairIndex EQ 2) structDelete(batchFile,"cloudId");
+        request.fixtureProvider[hash(replace(discoveredTimer,discoveredCode,batchFile.id),"SHA-256")]=batchFile;
+    }
+    check(queue.confirmPendingOrigin(),"A retry and a mismatch do not interrupt the following checks");
+    firstRound=queryExecute("SELECT count(*) AS attempts,
+        count(*) FILTER (WHERE log_item='result_import_mirror_ok') AS confirmed,
+        count(*) FILTER (WHERE log_item='result_import_mirror_mismatch') AS mismatched,
+        count(*) FILTER (WHERE log_item='result_import_mirror_retry') AS deferred
+        FROM tb_log WHERE log_user='system/racetag-cron' AND log_item LIKE 'result_import_mirror_%'");
+    check(firstRound.attempts[1] EQ 10 AND firstRound.confirmed[1] EQ 8
+        AND firstRound.mismatched[1] EQ 1 AND firstRound.deferred[1] EQ 1
+        AND arrayLen(request.fixtureReads) EQ 19,
+        "The first cron tick stops at ten pairs including unavailable and divergent origins");
+    request.fixtureReads=[];
+    check(queue.confirmPendingOrigin() AND arrayLen(request.fixtureReads) EQ 2
+        AND find("/PAIR11/",request.fixtureReads[1]) AND !queue.confirmPendingOrigin()
+        AND arrayLen(request.fixtureReads) EQ 2,
+        "The next round checks only the eleventh pair and respects the retry cooldown");
+    transaction action="rollback";
 }
 
 // Exercise actual publication in both directions, including a newer MyCrono
@@ -1172,10 +1564,22 @@ for (mirrorCase in ["mirror","timer","both"]) {
         queryExecute("UPDATE tb_resultados_importacoes SET id_evento=NULL,url_resultado=:technical,url_resultado_publica=:official",
             {technical=mirrorArgs.eventUrl,official=mirrorArgs.publicUrl});
         if (mirrorCase EQ "both") {
+            queryExecute("UPDATE tb_resultados_importacoes SET client_id='timer-racezone'");
+            queryExecute("UPDATE tb_conta_integracoes_resultados SET client_id='timer-racezone' WHERE id_conta=20");
             queryExecute("UPDATE tb_resultados_importacoes SET url_resultado=:technical,url_resultado_publica=:official
                 WHERE id_resultado_importacao=11",{technical=timerUrl,official=timerPublic});
             check(queue.submission(oldSubmission,true,0).event_group[1] NEQ queue.submission(newSubmission,true,0).event_group[1],
                 "MyCrono does not rewrite the timer's audit group");
+            request.fixtureProvider={};
+            request.fixtureReads=[];
+            mirrorIdentity=duplicate(rrFile);
+            mirrorIdentity.id=raceCode;
+            request.fixtureProvider[hash(timerUrl,"SHA-256")]=mirrorIdentity;
+            request.fixtureProvider[hash(mirrorUrl,"SHA-256")]=duplicate(mirrorIdentity);
+            request.fixtureProvider[hash(replace(mirrorUrl,"event.json","results.json"),"SHA-256")]=deserializeJSON(resultsResponse.fileContent);
+            check(queue.scheduledCandidate() EQ "" AND !arrayLen(queue.batchCandidates(reviewFilters,false,20))
+                AND !arrayLen(request.fixtureReads) AND queue.confirmPendingMirror(),
+                "The MyCrono hostname alone cannot collapse two calls until the cron checks their files");
             queryExecute("UPDATE tb_resultados_importacoes SET open_results_enabled=false WHERE id_resultado_importacao=12");
             check(!arrayLen(queue.batchCandidates(reviewFilters,false,20)),"An older mirror must not bypass the latest provider hold");
             queryExecute("UPDATE tb_resultados_importacoes SET open_results_enabled=true WHERE id_resultado_importacao=12");
@@ -1187,9 +1591,10 @@ for (mirrorCase in ["mirror","timer","both"]) {
             AND mirrorPage.rows.suggested_event_id[1] EQ 620 AND queue.scheduledCandidate() EQ newSubmission
             AND arrayToList(queue.batchCandidates(mirrorFilters,false,20)) EQ newSubmission
             AND !queue.processingCandidate(oldSubmission,true,0).recordCount,"One current candidate per mirror: " & mirrorCase);
-        mirrorPublication=engine.publish(argumentCollection=mirrorArgs);
+        mirrorPublished=mirrorCase EQ "both" ? engine.processScheduled(newSubmission).status EQ "processado"
+            : engine.publish(argumentCollection=mirrorArgs).total EQ 1;
         savedPair=queryExecute("SELECT url_wiclax,url_resultado FROM tb_evento_corridas WHERE id_evento=620");
-        check(mirrorPublication.total EQ 1 AND compare(savedPair.url_wiclax[1],timerUrl) EQ 0
+        check(mirrorPublished AND compare(savedPair.url_wiclax[1],timerUrl) EQ 0
             AND compare(savedPair.url_resultado[1],timerPublic) EQ 0 AND queue.scheduledCandidate() EQ ""
             AND queue.submission(oldSubmission,false,20).queue_status[1] EQ "arquivado",
             "Successful publication leaves only the timer's real URLs and no repeat: " & mirrorCase);
@@ -1469,12 +1874,19 @@ cachePut(spRoutesKey,{routes=[]},createTimeSpan(0,0,5,0));
 spPreviewService=new services.RaceTagReviewSuggestionService();
 transaction {
     queryExecute("INSERT INTO public.tb_cidades VALUES (9910001,'Marília','SP'),(9910002,'Parauapebas','PA'),
-        (9910003,'Conceição do Pará','MG')");
+        (9910003,'Conceição do Pará','MG'),(9910004,'Iúna','ES')");
+    splitCatalogue={ok=true,items={}};
+    splitCatalogue.items[hash("EXPRESS","SHA-256")]={name="Corrida da Serra",place="IÚNA E/S",startDate="2026-12-20"};
+    cachePut(spCatalogueKey,splitCatalogue,createTimeSpan(0,0,5,0));
+    splitDraft=spPreviewService.prepareExpressEvent(expressSource).draft;
+    check(splitDraft.uf EQ "ES" AND splitDraft.cityId EQ 9910004,"The separated E/S belongs to the verified city Iúna/ES");
     queryExecute("INSERT INTO public.tb_evento_corridas (id_evento,nome_evento,tag,cidade,estado,data_inicial,data_final)
         VALUES (991001,'UNIMED RUN','fixture-marilia','Marília','SP','2026-12-19','2026-12-19'),
                (991002,'CORRIDA BIO-CARAJÁS 2025','fixture-carajas','Parauapebas','PA','2025-10-05','2025-10-05')");
     for (reviewPlace in [
         {place="PRAÇA DA AVENIDA CASCATA - MARILIA - SP",explicit=true,id=991001},
+        {place="MARILIA - SP - ESTÁDIO",explicit=true,id=991001},
+        {place="MARILIA (ESTÁDIO)",explicit=false,id=991001},
         {place="SERRA DOS CARAJÁS - PARAUAPEBAS - PA",explicit=true,id=991002},
         {place="SERRA DOS CARAJÁS — PARAUAPEBAS — PARÁ",explicit=true,id=991002},
         {place="PRAÇA DA AVENIDA CASCATA - MARILIA",explicit=false,id=991001},
@@ -1501,6 +1913,34 @@ transaction {
     transaction action="rollback";
 }
 transaction {
+    // Runway's HTML prefix may be removed only while previewing, and only
+    // for the trusted partner client and the unchanged external ID.
+    runwayAddress="https://runwaycrono.com.br/resultados.html/data/EXPRESS/event.json";
+    runwayData="https://runwaycrono.com.br/data/";
+    runwayCatalogueKey=spPreviewCachePrefix & "catalogue-" & hash(runwayData & "events.json","SHA-256");
+    runwayRoutesKey=spPreviewCachePrefix & "express-routes-" & hash(runwayData & "EXPRESS/event.json","SHA-256");
+    runwayCatalogue={ok=true,items={}};
+    runwayCatalogue.items[hash("EXPRESS","SHA-256")]={name="Trilha Pedra de Rubi",place="Curitiba - PR",startDate="2031-04-08",endDate="2031-04-09"};
+    cachePut(runwayCatalogueKey,runwayCatalogue,createTimeSpan(0,0,5,0));
+    cachePut(runwayRoutesKey,{routes=[],distances=[5000],authorization="yes"},createTimeSpan(0,0,5,0));
+    queryExecute("UPDATE public.tb_resultados_importacoes SET url_resultado=:address WHERE public_id=CAST(:id AS uuid)",
+        {address=runwayAddress,id=expressSource});
+    check(spPreviewService.compareSuggestion(expressSource,false).status EQ "unsupported",
+        "Preview normalization never authorizes an unapproved partner client");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET client_id='timer-racezone' WHERE public_id=CAST(:id AS uuid)",{id=expressSource});
+    runwayPreview=spPreviewService.compareSuggestion(expressSource,false);
+    check(runwayPreview.reviewOnly AND runwayPreview.status EQ "review" AND runwayPreview.events[1].eventId EQ 801
+        AND runwayPreview.source.url EQ runwayData & "EXPRESS/event.json" AND runwayPreview.source.distances[1] EQ 5000
+        AND queue.submission(expressSource,true,0).url_resultado[1] EQ runwayAddress
+        AND structIsEmpty(new services.RaceTagQueueProcessor().automaticSource(runwayAddress,"EXPRESS","timer-racezone","racezone")),
+        "Runway HTML prefix normalization supports read-only review, not automatic processing or a stored URL change");
+    queryExecute("UPDATE public.tb_resultados_importacoes SET external_event_id='OTHER' WHERE public_id=CAST(:id AS uuid)",{id=expressSource});
+    check(spPreviewService.compareSuggestion(expressSource,false).status EQ "unsupported","A different external ID is still rejected");
+    cacheRemove(runwayCatalogueKey);
+    cacheRemove(runwayRoutesKey);
+    transaction action="rollback";
+}
+transaction {
     reviewCatalogue={ok=true,items={}};
     reviewCatalogue.items[hash("EXPRESS","SHA-256")]={name="Trilha Pedra de Rubi",place="Curitiba - PR",startDate="2031-04-08",endDate="2031-04-09"};
     cachePut(spCatalogueKey,reviewCatalogue,createTimeSpan(0,0,5,0));
@@ -1512,6 +1952,21 @@ transaction {
     check(preview.status EQ "probable" AND preview.source.explicitState AND preview.source.authorization EQ "yes"
         AND preview.events[1].eventId EQ 801 AND preview.events[1].sameCity AND preview.events[1].sameDate
         AND arrayToList(preview.events[1].distances) EQ "500,5000","Batch review matches route evidence in meters with one exact event");
+    explicitReview=spPreviewService.compareSuggestion(expressSource,false,801);
+    check(explicitReview.reviewOnly AND explicitReview.status EQ "review" AND explicitReview.events[1].eventId EQ 801
+        AND arrayToList(explicitReview.events[1].distances) EQ "500,5000","Simulated recommendations require explicit review even for a perfect match");
+    staleReview=spPreviewService.compareSuggestion(expressSource,false,802);
+    check(staleReview.reviewOnly AND len(staleReview.error) AND !arrayLen(staleReview.events),
+        "An inactive suggested event never falls through to a different target");
+    cachePut(spCatalogueKey,{ok=true,items={}},createTimeSpan(0,0,5,0));
+    missingReview=spPreviewService.compareSuggestion(expressSource,false,801);
+    check(missingReview.reviewOnly AND len(missingReview.error) AND !arrayLen(missingReview.events),
+        "A simulation cannot replace missing live source metadata");
+    reviewCatalogue.items[hash("EXPRESS","SHA-256")].place="Arena de largada";
+    cachePut(spCatalogueKey,reviewCatalogue,createTimeSpan(0,0,5,0));
+    widenedReview=spPreviewService.compareSuggestion(expressSource,false);
+    check(widenedReview.reviewOnly AND widenedReview.status EQ "review" AND widenedReview.events[1].eventId EQ 801
+        AND !widenedReview.source.explicitState,"A matching title and date with no UF may be reviewed, never preselected");
     check(!val(queue.submission(expressSource,true,0).saved_link_event_id[1] ?: ""),"Comparison must not save");
     check(queue.saveManualLink(expressSource,801,0,123,true).status EQ "saved","Batch accepts reviewed unlinked submission");
     check(queue.saveManualLink(expressSource,801,0,123,true).status EQ "unchanged","Batch duplicate is idempotent");
@@ -1718,5 +2173,115 @@ check(unsafePublicEvent.recordcount EQ 1 AND unsafePublicEvent.no_public_url[1]
 check(queryExecute("SELECT count(*) AS n FROM public.tb_resultados").n[1] EQ existingResultCount
     AND queryExecute("SELECT count(*) AS n FROM public.tb_resultados_processa").n[1] EQ existingRunCount,
     "Express creation does not process or publish results");
+transaction {
+    request.fixtureReads=[];
+    request.fixtureProvider={};
+    request.fixtureProvider[hash(discoveredTimer,"SHA-256")]=duplicate(discoveredFile);
+    request.fixtureProvider[hash(discoveredCopy,"SHA-256")]=duplicate(discoveredFile);
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        VALUES (78,'00000000-0000-4000-8000-000000000078','timer-racezone',:timer,'https://resultados.racetag.com.br/novotimer/##/prova','2031-01-01'),
+               (79,'00000000-0000-4000-8000-000000000079','timer-racezone',:copy,'https://resultados.racetag.com.br/racezone/##/prova','2031-01-02')",
+               {timer=discoveredTimer,copy=discoveredCopy});
+    check(queue.confirmPendingMirror(),"A new timer and aggregator can also be grouped before express creation");
+    groupedDraft=duplicate(expressData);
+    groupedDraft.name="Circuito especial do lago espelhado";
+    groupedDraft.startDate="2031-01-02";
+    groupedDraft.endDate="2031-01-02";
+    groupedResult=queue.createExpressEvent("00000000-0000-4000-8000-000000000079",groupedDraft,123,"127.0.0.1");
+    check(groupedResult.status EQ "created" AND queryExecute("SELECT 1 FROM tb_resultados_importacoes_vinculos l
+        JOIN tb_evento_corridas e USING(id_evento) WHERE l.id_resultado_importacao IN (78,79) AND e.url_wiclax=:timer
+        AND e.url_resultado='https://resultados.racetag.com.br/novotimer/##/prova'",{timer=discoveredTimer}).recordCount EQ 2,
+        "Express creation uses the timer's URLs and links all verified sources atomically");
+    transaction action="rollback";
+}
+// Generate a small cohort in the disposable test root only. The production
+// registry and any real approvals are deliberately not copied into this test.
+queryExecute("INSERT INTO tb_resultados_importacoes
+    (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+    SELECT n,CAST('00000000-0000-4000-8000-0000000000'||n AS uuid),'timer-racezone',
+        'https://resultados.racetag.com.br/fixture/data/TRIAGE'||n||'/event.json',
+        'https://resultados.racetag.com.br/fixture/##/triage-'||n,'2032-06-01'
+    FROM generate_series(81,86) n");
+testRef=queryExecute("SELECT md5(CAST(jsonb_build_array(trim(url_wiclax),trim(url_resultado),data_inicial,nome_evento) AS text)) AS signature
+    FROM tb_evento_corridas WHERE id_evento=801").signature[1];
+seeds=[];
+for (num in [81,82,83,84,85,86]) {
+    seedId="00000000-0000-4000-8000-0000000000" & num;
+    seedGroup=queue.submission(seedId,true,0).event_group[1];
+    kind=num EQ 81 ? "strong" : num EQ 82 ? "probable" : num EQ 83 ? "await" : "express";
+    arrayAppend(seeds,'{"n":' & num & ',"g":"' & seedGroup & '","code":"TRIAGE' & num & '","kind":"' & kind
+        & '","target":801,"guard":"split","ref":"' & testRef & '","name":"Desafio das Nuvens","start":"2032-06-01",'
+        & '"finish":"2032-06-01","place":"CURITIBA","city":"Curitiba","uf":"PR","type":"rua","distances":[5000],'
+        & '"warning":"","blocked":' & (num EQ 85 ? "true" : "false") & '}');
+}
+fileWrite(triagePath,"<cfabort/>" & chr(10) & "[" & arrayToList(seeds,",") & "]","utf-8");
+triage=new services.ResultImportQueueService();
+strongId="00000000-0000-4000-8000-000000000081";
+strongRow=triage.submission(strongId,true,0);
+check(strongRow.link_source[1] EQ "reviewed_origin" AND strongRow.suggested_event_id[1] EQ 801
+    AND !triage.processingCandidate(strongId,true,0).recordCount,"A split source links but cannot replace the entire event");
+transaction {
+    request.fixtureReads=[];
+    queryExecute("INSERT INTO tb_resultados_importacoes
+        (id_resultado_importacao,public_id,client_id,url_resultado,url_resultado_publica,data_recebimento)
+        SELECT 87,'00000000-0000-4000-8000-000000000087',client_id,replace(url_resultado,'/fixture/','/mycrono/'),
+            '',data_recebimento+interval '1 minute' FROM tb_resultados_importacoes WHERE id_resultado_importacao=81");
+    check(!triage.confirmPendingMirror() AND !arrayLen(request.fixtureReads)
+        AND triage.submission(strongId,true,0).mirror_block[1] EQ "source_conflict"
+        AND !triage.processingCandidate("00000000-0000-4000-8000-000000000087",true,0).recordCount,
+        "The same code on an aggregator cannot bypass the split-distance guard");
+    transaction action="rollback";
+}
+check(!triage.submission(strongId,false,99).recordCount,"The batch does not bypass account scope");
+probableRows=triage.reviewedBatch("probable");
+check(arrayLen(probableRows) EQ 1 AND probableRows[1].number EQ 82
+    AND triage.submission(probableRows[1].submissionId,true,0).review_target[1] EQ 801
+    AND !triage.submission(probableRows[1].submissionId,true,0).event_active[1],"Probable is review-only");
+transaction {
+    missingId=probableRows[1].submissionId;
+    hiddenRoutesKey=spPreviewCachePrefix & "express-routes-" & hash("https://resultados.racetag.com.br/fixture/data/TRIAGE82/event.json","SHA-256");
+    cachePut(spCatalogueKey,{ok=true,items={}},createTimeSpan(0,0,5,0));
+    cachePut(hiddenRoutesKey,{routes=[],distances=[5000],authorization="yes",incomplete=false},createTimeSpan(0,0,5,0));
+    queryExecute("UPDATE tb_evento_corridas SET url_wiclax='https://resultados.racetag.com.br/other/data/TRIAGE82/event.json',
+        url_resultado='https://resultados.racetag.com.br/other/##/triage-82' WHERE id_evento=801");
+    unlistedPreview=spPreviewService.compareSuggestion(missingId,false);
+    check(unlistedPreview.reviewOnly AND unlistedPreview.status EQ "review" AND arrayLen(unlistedPreview.events) EQ 1
+        AND unlistedPreview.events[1].eventId EQ 801 AND !len(unlistedPreview.source.startDate)
+        AND find("TRIAGE82",unlistedPreview.source.name),"A reviewed pair missing from the index needs exact code, public tag and verified routes");
+    duplicateCatalogue={ok=true,items={}};
+    duplicateCatalogue.items[hash("TRIAGE82","SHA-256")]={};
+    cachePut(spCatalogueKey,duplicateCatalogue,createTimeSpan(0,0,5,0));
+    check(!arrayLen(spPreviewService.compareSuggestion(missingId,false).events),"Duplicate external IDs cannot use the unlisted review");
+    cachePut(spCatalogueKey,{ok=true,items={}},createTimeSpan(0,0,5,0));
+    queryExecute("UPDATE tb_evento_corridas SET url_resultado='https://resultados.racetag.com.br/other/##/wrong' WHERE id_evento=801");
+    check(!arrayLen(spPreviewService.compareSuggestion(missingId,false).events),"A different public tag blocks unlisted review");
+    queryExecute("UPDATE tb_evento_corridas SET url_resultado='https://resultados.racetag.com.br/other/##/triage-82',
+        url_wiclax='https://resultados.racetag.com.br/other/data/triage82/event.json' WHERE id_evento=801");
+    check(!arrayLen(spPreviewService.compareSuggestion(missingId,false).events),"A changed technical code blocks unlisted review");
+    cacheRemove(hiddenRoutesKey);
+    cacheRemove(spCatalogueKey);
+    transaction action="rollback";
+}
+waitingId="00000000-0000-4000-8000-000000000083";
+check(triage.submission(waitingId,true,0).triage_status[1] EQ "aguardando_dados"
+    AND triage.setAwaitingData(waitingId,123,false)
+    AND triage.submission(waitingId,true,0).triage_status[1] EQ "pendente","Explicit resume overrides the initial hold");
+drafts=triage.reviewedBatch("express");
+check(arrayLen(drafts) EQ 3 AND drafts[1].cityId EQ 4106902 AND !drafts[1].blocked AND drafts[2].blocked,
+    "Preview includes blocked modalities and resolves the municipality in the selected state");
+testData={name=drafts[1].name,startDate=drafts[1].startDate,endDate=drafts[1].endDate,cityId=drafts[1].cityId,uf="PR",type="rua"};
+check(triage.createExpressEvent(drafts[2].submissionId,testData,123,"127.0.0.1",drafts[2].stamp).status EQ "unavailable"
+    AND triage.createExpressEvent(drafts[1].submissionId,testData,123,"127.0.0.1",drafts[3].stamp).status EQ "unavailable"
+    AND triage.createExpressEvent(drafts[1].submissionId,testData,123,"127.0.0.1","").status EQ "unavailable",
+    "Blocked modes and missing or swapped evidence cannot create a catalogue entry");
+queryExecute("UPDATE tb_resultados_importacoes SET url_resultado_publica='https://fixture.example/changed' WHERE id_resultado_importacao=86");
+check(triage.createExpressEvent(drafts[3].submissionId,testData,123,"127.0.0.1",drafts[3].stamp).status EQ "unavailable","A changed public URL invalidates review");
+check(triage.createExpressEvent(drafts[1].submissionId,testData,123,"127.0.0.1",drafts[1].stamp).status EQ "created"
+    AND arrayLen(triage.reviewedBatch("express")) EQ 2
+    AND triage.createExpressEvent(drafts[1].submissionId,testData,123,"127.0.0.1",drafts[1].stamp).status EQ "unavailable",
+    "Only the reviewed draft is created once");
+queryExecute("UPDATE tb_evento_corridas SET url_wiclax='https://different.example/data/OTHER/event.json' WHERE id_evento=801");
+check(!triage.submission(strongId,true,0).event_active[1],"Changed catalogue identity invalidates approval");
 writeOutput("RACETAG_QUEUE_ENGINE_OK" & chr(10));
 </cfscript>

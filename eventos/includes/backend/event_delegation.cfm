@@ -2,7 +2,7 @@
 <cfscript>
 function eventDelegationActive(){return structKeyExists(REQUEST,'businessAccessContext') AND REQUEST.businessAccessContext.accessMode=='DELEGATED';}
 function eventDelegationAssertAction(required any action){
- if(!isSimpleValue(action) OR !listFind('editar_evento_basico,editar_evento_fornecedores,editar_evento_competition_id,editar_evento_descricao,editar_evento_percursos,salvar_evento_percurso',action))
+ if(!isSimpleValue(action) OR !listFind('editar_evento_basico,editar_evento_fornecedores,editar_evento_competition_id,editar_evento_descricao,editar_evento_percursos,salvar_evento_percurso,salvar_comunicado_largada',action))
   throw(type='BusinessDelegation.Forbidden',message='Event action unavailable');
 }
 function eventDelegationEvents(){

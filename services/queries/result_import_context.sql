@@ -71,7 +71,7 @@ WITH scoped_imports AS MATERIALIZED (
     SELECT paths.*, substring(url_key FROM '/data/([^/]+)/event\.json$') COLLATE "C" AS race_code,
            CASE WHEN url_key ~ '^https://result(ados)?\.racetag\.com\.br/[A-Za-z0-9_-]+/data/[^/]+/event\.json$'
                 THEN split_part(url_key,'/',4) COLLATE "C" END AS timer_folder,
-           split_part(url_key,'/data/',1) ~* '(^|[./_-])test(e)?([./_-]|$)' AS is_test
+           split_part(url_key,'/data/',1) ~* '(^|[./_-])test(es?)?([./_-]|$)' AS is_test
     FROM (
         SELECT event_group, NULL AS id_evento, data_url_key AS url_key, api_client, account_key, live_source
         FROM technical_sources WHERE racetag AND consistent_id
@@ -109,6 +109,71 @@ WITH scoped_imports AS MATERIALIZED (
       AND coalesce(s.timer_folder,c.peer_timer)<>'mycrono'
       AND (CASE WHEN s.timer_folder IS NULL THEN s.url_key ELSE c.peer_url END)
           !~* '(^https://([a-z0-9-]+\.)*racetag\.com\.br/|/mycrono/)'
+), reviewed_sources AS MATERIALIZED (
+    -- Bind decisions to the original scoped group and immutable provider code.
+    -- A new webhook can inherit a strong link, never an old creation proposal.
+    SELECT s.event_group, batch.*
+    FROM jsonb_to_recordset(CAST(:reviewed_sources AS jsonb))
+        AS batch(n bigint,g text,code text,kind text,target integer,ref text,guard text)
+    JOIN technical_sources s ON s.event_group=batch.g AND s.racetag AND s.consistent_id
+        AND s.api_client=ANY(string_to_array(:partner_clients,','))
+        AND substring(s.data_url_key FROM '/data/([^/]+)/event\.json$') COLLATE "C"=batch.code
+    JOIN identified_imports original ON original.event_group=s.event_group AND original.id_resultado_importacao=batch.n
+    WHERE split_part(s.data_url_key,'/data/',1) !~* '(^|[./_-])test(e)?([./_-]|$)'
+), mirror_heads AS MATERIALIZED (
+    -- Rank before filtering. A failed, held or in-flight head must never
+    -- make an older copy eligible. Keep the winner during the archive UPDATE.
+    SELECT head.*, row_number() OVER (PARTITION BY api_client,account_key,race_code
+        ORDER BY data_recebimento DESC,n DESC) AS pos
+    FROM (
+        SELECT DISTINCT ON (p.event_group) p.event_group AS g,p.api_client,p.account_key,p.race_code,
+            p.url_key AS url,i.id_resultado_importacao AS n,i.data_recebimento,i.status_processamento AS state,
+            CASE WHEN left(i.public_url_key,length(split_part(p.url_key,'/data/',1))+2)
+                      =split_part(p.url_key,'/data/',1)||'/#' AND i.public_url_key ~ '/#/?[^/?#]+$'
+                 THEN i.public_url_key END AS pub,
+            CASE WHEN p.timer_folder IS NULL THEN 0 WHEN lower(p.timer_folder)='mycrono' THEN 3
+                 WHEN lower(p.timer_folder)='racezone' THEN 2 ELSE 1 END AS priority
+        FROM racetag_paths p JOIN identified_imports i USING(event_group)
+        WHERE NOT p.is_test AND p.api_client=ANY(string_to_array(:partner_clients,','))
+          AND split_part(p.url_key,'/data/',1) !~* '(^|[./_-])test(es?)?([./_-]|$)'
+          -- Keep a successful timer or its superseded copy as a reference
+          -- for the next webhook. Never revive a manually discarded source.
+          AND (i.status_processamento IN ('pendente','falhou','processando','processado')
+               OR (i.status_processamento='cancelado' AND i.erro_codigo='superseded'))
+        ORDER BY p.event_group,i.data_recebimento DESC,i.id_resultado_importacao DESC
+    ) head
+), mirror_sets AS MATERIALIZED (
+    SELECT api_client,race_code, (array_agg(n ORDER BY pos))[1] AS leader,
+           array_agg(g ORDER BY pos) AS groups, array_agg(n ORDER BY pos) AS numbers,
+           array_agg(url ORDER BY pos) AS urls,
+           (array_agg(url ORDER BY priority,pos))[1] AS timer_url,
+           (array_agg(pub ORDER BY priority,pos))[1] AS timer_public,
+           bool_or(state='processando') AS busy,bool_or(state='processado' AND pos=1) AS published,
+           CAST(jsonb_agg(jsonb_build_object('g',g,'n',n,'url',url) ORDER BY pos) AS text) AS members
+    FROM mirror_heads
+    GROUP BY api_client,account_key,race_code
+    HAVING count(*)>1 AND bool_or(state IN ('pendente','processando','falhou'))
+      AND NOT bool_or(pos=1 AND state='cancelado')
+), mirror_edges AS MATERIALIZED (
+    SELECT s.leader,s.api_client,s.race_code,s.urls[1] AS first_url,s.urls[k] AS second_url,
+        md5(CAST(jsonb_build_array(s.groups[1],s.numbers[1],s.groups[k],s.numbers[k]) AS text)) AS proof_key
+    FROM mirror_sets s CROSS JOIN LATERAL generate_subscripts(s.numbers,1) k
+    WHERE k>1 AND cardinality(s.groups)<=3
+), mirror_checks AS MATERIALIZED (
+    SELECT edge.*, proof.log_item AS verdict
+    FROM mirror_edges edge LEFT JOIN (
+        SELECT DISTINCT ON (log_item_id) log_item_id,log_item FROM public.tb_log
+        WHERE site='RH' AND log_user='system/racetag-cron'
+          AND log_item IN ('result_import_mirror_ok','result_import_mirror_mismatch','result_import_mirror_retry')
+        ORDER BY log_item_id,id_log DESC
+    ) proof ON proof.log_item_id=edge.proof_key
+), reviewed_origins AS (
+    SELECT r.event_group,r.target AS id_evento,r.guard
+    FROM reviewed_sources r JOIN public.tb_evento_corridas e ON e.id_evento=r.target AND e.ativo
+    WHERE r.kind='strong' AND r.ref=md5(CAST(jsonb_build_array(
+        trim(e.url_wiclax),trim(e.url_resultado),e.data_inicial,e.nome_evento) AS text))
+      AND NOT EXISTS (SELECT 1 FROM racetag_paths other WHERE other.race_code=r.code
+          AND other.id_evento<>r.target AND NOT other.is_test)
 ), confirmed_origins AS (
     SELECT p.* FROM origin_pairs p WHERE EXISTS (
         SELECT 1 FROM public.tb_log proof WHERE proof.site='RH' AND proof.log_item='result_import_origin_confirmed'
@@ -124,6 +189,8 @@ WITH scoped_imports AS MATERIALIZED (
       AND (s.timer_folder='mycrono') <> (c.timer_folder='mycrono')
     UNION ALL
     SELECT event_group,id_evento,true,false FROM confirmed_origins
+    UNION ALL
+    SELECT event_group,id_evento,true,false FROM reviewed_origins
 ), url_links AS (
     SELECT s.event_group, count(DISTINCT s.id_evento) AS matches, min(s.id_evento) AS id_evento
     FROM url_matches s
@@ -143,9 +210,14 @@ WITH scoped_imports AS MATERIALIZED (
     WHERE l.site='RH' AND l.log_item IN ('result_import_awaiting_data','result_import_resume_data')
       AND l.log_item_id ~ '^[0-9a-f]{32}$'
     ORDER BY l.log_item_id, l.id_log DESC
-), resolved_imports AS (
+), raw_resolved AS MATERIALIZED (
     SELECT i.*, CAST(i.public_id AS text) AS submission_id, c.superseding_id, c.superseding_submission_id,
            ignored.event_group IS NOT NULL AS ignored_test, origin.peer_url AS confirmed_peer,
+           coalesce(test_source.is_test,false) AS test_source,
+           CASE WHEN approved.guard='split' THEN 'split_distances'
+                WHEN approved.guard='mirror' THEN 'source_conflict'
+                WHEN approved.guard='pair' AND origin.event_group IS NULL THEN 'origin_pending'
+                ELSE '' END AS local_block,
            c.last_processed_at, c.superseding_received, g.group_total, saved.id_evento AS saved_link_event_id,
            coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false) AS is_source_superseded,
            CASE WHEN i.erro_codigo='queue_check_deferred' THEN CASE i.erro_detalhe
@@ -161,22 +233,25 @@ WITH scoped_imports AS MATERIALIZED (
                 WHEN i.status_processamento IN ('pendente','falhou')
                      AND (i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id)
                      THEN 'arquivado'
-                WHEN i.status_processamento='pendente' AND review.awaiting_data THEN 'aguardando_dados'
+                WHEN i.status_processamento='pendente' AND (review.awaiting_data OR
+                    (review.event_group IS NULL AND incomplete.n IS NOT NULL AND saved.id_evento IS NULL
+                     AND i.id_evento IS NULL AND h.matches IS NULL AND u.matches IS NULL)) THEN 'aguardando_dados'
                 ELSE i.status_processamento END AS base_queue_status,
            CASE WHEN saved.id_evento IS NOT NULL AND i.status_processamento IN ('pendente','falhou')
                     AND NOT coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false)
                     THEN saved.id_evento
                 WHEN i.id_evento IS NOT NULL THEN i.id_evento
                 WHEN h.matches=1 THEN h.id_evento
-                WHEN coalesce(h.matches,0)=0 AND u.matches=1 THEN u.id_evento END AS suggested_event_id,
+                WHEN coalesce(h.matches,0)=0 AND u.matches=1 THEN u.id_evento END AS local_target,
            CASE WHEN saved.id_evento IS NOT NULL AND i.status_processamento IN ('pendente','falhou')
                     AND NOT coalesce((i.data_recebimento,i.id_resultado_importacao) < (c.superseding_received,c.superseding_id),false)
                     THEN 'manual'
                 WHEN i.id_evento IS NOT NULL THEN 'submission'
                 WHEN h.matches=1 THEN 'history'
                 WHEN coalesce(h.matches,0)=0 AND u.matches=1 AND origin.event_group IS NOT NULL THEN 'confirmed_origin'
+                WHEN coalesce(h.matches,0)=0 AND u.matches=1 AND approved.event_group IS NOT NULL THEN 'reviewed_origin'
                 WHEN coalesce(h.matches,0)=0 AND u.matches=1 THEN 'url'
-                WHEN h.matches>1 OR u.matches>1 THEN 'ambiguous' ELSE '' END AS link_source
+                WHEN h.matches>1 OR u.matches>1 THEN 'ambiguous' ELSE '' END AS local_source
     FROM identified_imports i
     LEFT JOIN completed_imports c USING(event_group)
     LEFT JOIN historical_links h USING(event_group)
@@ -185,16 +260,77 @@ WITH scoped_imports AS MATERIALIZED (
     LEFT JOIN public.tb_resultados_importacoes_vinculos saved USING(event_group)
     LEFT JOIN group_data_review review USING(event_group)
     JOIN group_counts g USING(event_group)
+    LEFT JOIN racetag_paths test_source ON test_source.event_group=i.event_group AND test_source.is_test
+    LEFT JOIN reviewed_sources incomplete ON incomplete.event_group=i.event_group
+        AND incomplete.kind='await' AND incomplete.n=i.id_resultado_importacao
+    LEFT JOIN reviewed_origins approved ON approved.event_group=i.event_group
+        AND approved.id_evento=coalesce(saved.id_evento,i.id_evento,h.id_evento,u.id_evento)
     LEFT JOIN confirmed_origins origin ON origin.event_group=i.event_group
         AND origin.id_evento=coalesce(saved.id_evento,i.id_evento,h.id_evento,u.id_evento)
+), mirror_outcomes AS (
+    SELECT leader,
+        bool_and(coalesce(verdict='result_import_mirror_ok',false)) AS verified,
+        bool_or(verdict='result_import_mirror_mismatch') AS mismatch
+    FROM mirror_checks GROUP BY leader
+), mirror_targets AS (
+    SELECT s.leader, min(coalesce(r.local_target,r.saved_link_event_id)) AS target, min(t.target) AS proposal,
+        bool_or(r.base_queue_status='aguardando_dados') AS held,
+        bool_or(r.id_resultado_importacao=s.leader AND r.status_processamento='pendente') AS pending_leader,
+        count(DISTINCT coalesce(r.local_target,r.saved_link_event_id,t.target))>1
+            OR bool_or(r.local_source='ambiguous'
+                OR r.local_block='split_distances' OR (r.local_target IS NOT NULL AND NOT coalesce(e.ativo,false))
+                OR (nullif(trim(e.url_wiclax),'') IS NOT NULL
+                    AND split_part(trim(e.url_wiclax),'/data/',1) !~* '(^|[./_-])test(es?)?([./_-]|$)'
+                    AND NOT EXISTS (SELECT 1 FROM source_urls alias_url WHERE alias_url.technical
+                        AND alias_url.event_group=ANY(s.groups)
+                        AND alias_url.url_key COLLATE "C"=regexp_replace(trim(e.url_wiclax),'[/#]+$','')))
+                OR (r.saved_link_event_id IS NOT NULL AND (r.saved_link_event_id<>r.local_target OR NOT coalesce(e.ativo,false)))) AS conflict,
+        bool_or(r.id_resultado_importacao=s.leader AND r.recorded_check_reason='origin_mismatch') AS invalidated
+    FROM mirror_sets s CROSS JOIN LATERAL unnest(s.numbers) n
+    JOIN raw_resolved r ON r.id_resultado_importacao=n
+    LEFT JOIN public.tb_evento_corridas e ON e.id_evento=coalesce(r.local_target,r.saved_link_event_id)
+    LEFT JOIN reviewed_sources t ON t.n=r.id_resultado_importacao AND t.kind='probable'
+    GROUP BY s.leader
+), mirror_decisions AS MATERIALIZED (
+    SELECT s.*, t.target,t.proposal,t.held,
+        CASE WHEN t.conflict OR cardinality(s.groups)>3 OR (t.held AND NOT t.pending_leader) THEN 'source_conflict'
+             WHEN o.mismatch OR t.invalidated THEN 'origin_mismatch'
+             WHEN o.verified THEN '' ELSE 'origin_pending' END AS blocked
+    FROM mirror_sets s JOIN mirror_targets t USING(leader) LEFT JOIN mirror_outcomes o USING(leader)
+    WHERE NOT s.published OR o.verified
+), mirror_members AS (
+    SELECT d.*,g AS member_group, CASE WHEN g=d.groups[1] THEN 2 ELSE 1 END AS peer
+    FROM mirror_decisions d CROSS JOIN LATERAL unnest(d.groups) g
+), resolved_imports AS (
+    SELECT raw.*,coalesce(m.blocked,'') AS mirror_block,
+        -- A verified copy must never bypass a hold on another origin.
+        coalesce(m.blocked='' AND m.held,false) AS paired_held,
+        CASE WHEN m.blocked='' THEN m.groups[m.peer] END AS paired_group,
+        CASE WHEN m.blocked='' THEN m.members END AS paired_members,
+        CASE WHEN m.blocked='' THEN coalesce(m.target,m.proposal) END AS paired_target,
+        CASE WHEN m.blocked='' THEN m.race_code END AS paired_code,
+        CASE WHEN m.blocked='' THEN m.urls[m.peer] END AS paired_peer_url,
+        CASE WHEN m.blocked='' THEN m.timer_url END AS paired_timer_url,
+        CASE WHEN m.blocked='' THEN m.timer_public END AS paired_public_url,
+        m.blocked='' AND m.target IS NOT NULL AS paired_linked, m.busy AS paired_busy,
+        CASE WHEN m.blocked='' AND m.target IS NULL AND m.proposal IS NOT NULL
+                 AND raw.id_resultado_importacao=m.leader AND cardinality(m.groups)=2 THEN m.numbers[2] END AS paired_number,
+        CASE WHEN m.blocked='' AND raw.id_resultado_importacao<>m.leader THEN 1 ELSE 0 END AS paired_older,
+        CASE WHEN m.blocked='' AND raw.local_block IN ('source_conflict','origin_pending') THEN '' ELSE raw.local_block END AS reviewed_block,
+        coalesce(raw.local_target,CASE WHEN m.blocked='' AND raw.status_processamento IN ('pendente','falhou')
+                 THEN m.target END) AS suggested_event_id,
+        CASE WHEN m.blocked='' AND raw.local_target IS NULL AND m.target IS NOT NULL
+               AND raw.status_processamento IN ('pendente','falhou') THEN 'confirmed_mirror' ELSE raw.local_source END AS link_source
+    FROM raw_resolved raw LEFT JOIN mirror_members m ON m.member_group=raw.event_group
 ), queue_context AS (
     SELECT r.*, e.nome_evento, e.tag AS event_tag, e.cidade AS event_city,
            e.estado AS event_state, e.data_inicial AS event_date, coalesce(e.ativo, false) AS event_active,
            published.id_resultado_importacao IS NOT NULL AS has_newer_event_import,
            CASE WHEN :unscoped THEN published.id_resultado_importacao END AS newer_event_import_id,
            r.is_source_superseded OR (r.ignored_test AND r.base_queue_status='arquivado')
-               OR (r.base_queue_status='pendente' AND published.id_resultado_importacao IS NOT NULL) AS is_superseded,
-           CASE WHEN r.base_queue_status='pendente' AND published.id_resultado_importacao IS NOT NULL
+               OR (r.base_queue_status='pendente' AND NOT r.paired_held AND published.id_resultado_importacao IS NOT NULL) AS is_superseded,
+           CASE WHEN r.base_queue_status='pendente' AND r.paired_held THEN 'aguardando_dados'
+                WHEN r.base_queue_status='pendente' AND published.id_resultado_importacao IS NOT NULL
                 THEN 'arquivado' ELSE r.base_queue_status END AS queue_status
     FROM resolved_imports r LEFT JOIN public.tb_evento_corridas e ON e.id_evento=r.suggested_event_id
     -- The last publication replaces older pending calls for the same linked
@@ -211,7 +347,7 @@ WITH scoped_imports AS MATERIALIZED (
         AND e.ativo AND lower(trim(r.cod_timer))='racezone'
         AND (r.base_queue_status='pendente' OR (r.base_queue_status='falhou' AND r.erro_codigo='ProcedureError'))
         AND (published.data_recebimento,published.id_resultado_importacao) > (r.data_recebimento,r.id_resultado_importacao)
-), import_triage AS (
+), import_triage AS NOT MATERIALIZED (
     SELECT q.*, CASE
         WHEN q.queue_status<>'pendente' THEN ''
         WHEN q.recorded_check_reason='authorization_denied' THEN 'provider_denied'
@@ -221,7 +357,8 @@ WITH scoped_imports AS MATERIALIZED (
         ELSE '' END AS import_hold_reason
     FROM queue_context q
 ), result_import_context AS (
-    -- Triage state does not change processing, manual review or the submission API status.
-    SELECT t.*, CASE WHEN t.import_hold_reason<>'' THEN 'nao_importar' ELSE t.queue_status END AS triage_status
+    SELECT t.*, CASE WHEN t.import_hold_reason<>'' THEN 'nao_importar'
+        WHEN t.queue_status='pendente' AND t.test_source THEN 'testes'
+        ELSE t.queue_status END AS triage_status
     FROM import_triage t
 )

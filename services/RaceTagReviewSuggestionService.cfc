@@ -40,9 +40,25 @@ component output="false" {
         return analyzeContext(storedContext(arguments.submissionId),false);
     }
 
-    public struct function compareSuggestion(required string submissionId,boolean includeConflicts=true) {
+    public struct function compareSuggestion(required string submissionId,boolean includeConflicts=true,numeric reviewTarget=0) {
         var context=storedContext(arguments.submissionId);
-        var comparison=analyzeContext(context,true);
+        if (!arguments.reviewTarget) arguments.reviewTarget=context.reviewTarget ?: 0;
+        var comparison=analyzeContext(context,true,arguments.reviewTarget);
+        if (len(context.mirrorBlock ?: "")) comparison.reviewOnly=true;
+        if (structKeyExists(context,"memberNumbers")) {
+            comparison.memberNumbers=context.memberNumbers;
+            comparison.reviewOnly=true;
+        }
+        if (structKeyExists(context,"pairedNumber")) {
+            comparison.pairedNumber=context.pairedNumber;
+            comparison.timerUrl=context.timerUrl;
+            comparison.timerPublicUrl=context.timerPublicUrl;
+            comparison.reviewOnly=true;
+        }
+        if (arguments.reviewTarget GT 0 AND !arrayLen(comparison.events)) {
+            comparison.reviewOnly=true;
+            comparison.error=comparison.error ?: "A origem não está disponível para conferir a sugestão. Atualize a fila.";
+        }
         if (arguments.includeConflicts AND arrayLen(comparison.events)) {
             new services.ResultImportQueueService().addReviewConflicts(context.eventGroup,comparison.events);
         }
@@ -50,7 +66,7 @@ component output="false" {
         return comparison;
     }
 
-    private struct function analyzeContext(required struct context, required boolean comparing) {
+    private struct function analyzeContext(required struct context, required boolean comparing,numeric reviewTarget=0) {
         if (structIsEmpty(context)) return emptySuggestion("unsupported");
         var group=context.eventGroup;
         if (structIsEmpty(context.source)) {
@@ -77,10 +93,27 @@ component output="false" {
         var lookup=hash(context.source.eventId,"SHA-256");
         var event=structKeyExists(catalogue.items,lookup) ? catalogue.items[lookup] : {};
         var metadata=eventMetadata(event);
-        result=matchMetadata(metadata);
-        result.metadataRevision=variables.metadataRevision;
-        remember(variables.groupPrefix & group,result,createTimeSpan(0,3,0,0));
-        if (!arguments.comparing) return result;
+        // An aggregator may still serve event.json after dropping the entry
+        // from its index. A duplicate ID is stored as {} and must stay blocked.
+        var unlisted=arguments.reviewTarget GT 0 AND (context.reviewTarget ?: 0) EQ arguments.reviewTarget
+            AND !structKeyExists(catalogue.items,lookup);
+        if (arguments.reviewTarget GT 0) {
+            if (!unlisted AND (!len(metadata.title) OR !isDate(metadata.start) OR !isDate(metadata.finish)
+                OR dateDiff("d",metadata.start,metadata.finish) LT 0 OR dateDiff("d",metadata.start,metadata.finish) GT 14)) {
+                return {status="insufficient",events=[],externalLabel=metadata.label,
+                    error="O catálogo não confirmou uma prova única com nome e data. Confira o envio individualmente."};
+            }
+            result=emptySuggestion("review",metadata.label);
+        } else {
+            result=matchMetadata(metadata);
+            if (context.normalizedPreview) {
+                result.reviewOnly=true;
+                if (arrayLen(result.events)) result.status="review";
+            }
+            result.metadataRevision=variables.metadataRevision;
+            remember(variables.groupPrefix & group,result,createTimeSpan(0,3,0,0));
+            if (!arguments.comparing) return result;
+        }
 
         var matcher=new services.RaceTagCatalogMatcher();
         var source={name=metadata.title,place=metadata.place,
@@ -88,20 +121,71 @@ component output="false" {
             endDate=isDate(metadata.finish) ? dateFormat(metadata.finish,"yyyy-mm-dd") : "",
             url=matcher.reviewUrl(context.source.eventUrl,true),publicUrl=matcher.reviewUrl(context.publicUrl),
             explicitState=metadata.location.explicitState,distances=[],authorization="unknown"};
-        var choices=matcher.comparisonEvents(result.events,source,metadata.location);
+        var reviewOnly=arguments.reviewTarget GT 0 OR (result.reviewOnly ?: false);
+        var choices=matcher.comparisonEvents(result.events,source,metadata.location,arguments.reviewTarget);
+        if (arguments.reviewTarget GT 0 AND (!arrayLen(choices) OR choices[1].eventId NEQ arguments.reviewTarget
+            OR !len(trim(choices[1].name)) OR !len(choices[1].startDate) OR !len(choices[1].endDate))) {
+            return {status="unavailable",events=[],source=source,externalLabel=result.externalLabel,
+                error="A prova sugerida não está mais disponível no catálogo. Confira o vínculo individualmente."};
+        }
         var status=result.status;
         if (arrayLen(choices)) {
             // Even a perfect URL pair is a suggestion for a human, not a
             // replacement for an existing result or proof of authorization.
-            if (choices[1].urlMatch OR status NEQ "probable") status="review";
+            if (reviewOnly OR choices[1].urlMatch OR status NEQ "probable") status="review";
             var preview=routePreview(context.source);
+            if (unlisted) {
+                // Only a server-reviewed target with the same technical code,
+                // public tag and a validated live route can be shown for approval.
+                var tag=listLast(source.publicUrl,"/");
+                var code=context.source.eventId;
+                var suffix="/data/" & code & "/event.json";
+                if (!arrayLen(preview.distances ?: []) OR !len(source.url)
+                    OR !find("##/",source.publicUrl) OR !find("##/",choices[1].publicUrl)
+                    OR compare(tag,listLast(choices[1].publicUrl,"/")) NEQ 0
+                    OR compare(right(choices[1].url,len(suffix)),suffix) NEQ 0) {
+                    return {status="insufficient",events=[],source=source,
+                        error="Não foi possível confirmar código, referência pública e percursos. Confira o envio individualmente."};
+                }
+                source.name="Código " & code & " · " & tag & " (fora do events.json)";
+                choices=[choices[1]];
+            }
             source.distances=preview.distances ?: [];
             source.incomplete=!structKeyExists(preview,"incomplete") OR preview.incomplete;
             source.authorization=preview.authorization ?: "unknown";
+            if (reviewOnly AND arguments.reviewTarget EQ 0 AND arrayLen(source.distances)) {
+                choices=preferSharedDistances(choices,source.distances);
+            }
         } else if (arrayLen(result.events)) {
             status="no_match";
         }
-        return {status=status,events=choices,source=source,externalLabel=result.externalLabel};
+        return {status=status,events=choices,source=source,externalLabel=result.externalLabel,reviewOnly=reviewOnly};
+    }
+
+    // A route in common breaks ties in a human review only. It cannot create a
+    // candidate, outrank a matching URL or promote a fuzzy match to probable.
+    private array function preferSharedDistances(required array choices,required array distances) {
+        var first=[];
+        var shared=[];
+        var other=[];
+        for (var candidate in arguments.choices) {
+            if (candidate.technicalComparison EQ "match" OR (candidate.sameDate AND candidate.sameCity)) {
+                arrayAppend(first,candidate);
+                continue;
+            }
+            var overlaps=false;
+            for (var meters in candidate.distances) {
+                if (arrayFind(arguments.distances,meters)) {
+                    overlaps=true;
+                    break;
+                }
+            }
+            if (overlaps) arrayAppend(shared,candidate);
+            else arrayAppend(other,candidate);
+        }
+        arrayAppend(first,shared,true);
+        arrayAppend(first,other,true);
+        return first;
     }
 
     // Preview only. URL and identity always come from the same stored submission.
@@ -201,11 +285,29 @@ component output="false" {
         if (!item.recordcount OR item.queue_status[1] NEQ "pendente" OR (!arguments.allowLinked AND item.event_active[1])
             OR compareNoCase(trim(item.cod_timer[1]),"racezone") NEQ 0) return {};
 
-        var source=new services.RaceTagQueueProcessor().automaticSource(item.url_resultado[1],item.external_event_id[1] ?: "",item.client_id[1],item.cod_timer[1]);
-        if (structIsEmpty(source)) return {eventGroup=item.event_group[1],source={}};
-        return {eventGroup=item.event_group[1],source=source,
+        var processor=new services.RaceTagQueueProcessor();
+        var address=trim(item.url_resultado[1]);
+        var normalizedPreview=reFind("^https://runwaycrono\.com\.br/resultados\.html/data/[A-Za-z0-9_-]{1,128}/event\.json$",address) GT 0;
+        // Runway sometimes puts the HTML page in the data path. Only adjust
+        // this read-only preview and still enforce partner, host and ID checks.
+        if (normalizedPreview) address=replace(address,"/resultados.html/data/","/data/");
+        var source=processor.automaticSource(address,item.external_event_id[1] ?: "",item.client_id[1],item.cod_timer[1]);
+        var target=listFindNoCase(item.columnList,"review_target") ? val(item.review_target[1] ?: 0) : 0;
+        if (structIsEmpty(source)) return {eventGroup=item.event_group[1],source={},reviewTarget=target};
+        var context={eventGroup=item.event_group[1],source=source,normalizedPreview=normalizedPreview,reviewTarget=target,
             catalogueUrl=reReplace(source.eventUrl,"/data/[A-Za-z0-9_-]+/event\.json$","/data/events.json"),
             publicUrl=publicReference(item.url_resultado_publica[1] ?: "")};
+        if (listFindNoCase(item.columnList,"mirror_block")) context.mirrorBlock=item.mirror_block[1] ?: "";
+        if (listFindNoCase(item.columnList,"paired_members") AND len(item.paired_members[1] ?: "")) {
+            context.memberNumbers=[];
+            for (var member in deserializeJSON(item.paired_members[1])) arrayAppend(context.memberNumbers,member.n);
+        }
+        if (target AND listFindNoCase(item.columnList,"paired_number") AND val(item.paired_number[1] ?: 0)) {
+            context.pairedNumber=item.paired_number[1];
+            context.timerUrl=item.paired_timer_url[1];
+            context.timerPublicUrl=item.paired_public_url[1] ?: "";
+        }
+        return context;
     }
 
     private string function publicReference(required string value) {
@@ -318,9 +420,16 @@ component output="false" {
 
     private struct function matchMetadata(required struct metadata) {
         var event=arguments.metadata;
-        if (!len(event.title) OR !len(event.location.city) OR !len(event.location.state)
-            OR !isDate(event.start) OR !isDate(event.finish)) return emptySuggestion("insufficient",event.label);
-        var result=new services.RaceTagCatalogMatcher().match(event.title,event.location.city,event.location.state,event.start,event.finish);
+        if (!len(event.title) OR !isDate(event.start) OR !isDate(event.finish)) return emptySuggestion("insufficient",event.label);
+        var matcher=new services.RaceTagCatalogMatcher();
+        var result=matcher.match(event.title,event.location.city,event.location.state,event.start,event.finish);
+        if (!arrayLen(result.events)) {
+            var alternate=matcher.match(event.title,event.location.city,event.location.state,event.start,event.finish,true);
+            if (arrayLen(alternate.events)) {
+                result=alternate;
+                result.reviewOnly=true;
+            }
+        }
         result.externalLabel=event.label;
         return result;
     }
@@ -390,6 +499,11 @@ component output="false" {
         var city=createObject("java","java.lang.String").init(arguments.place).replaceAll("[\p{Z}\s]+"," ");
         city=trim(createObject("java","java.lang.String").init(city).replaceAll("[\p{Pd}\u2212]","-"));
         if (!len(city)) return {city="",cityId=0,state="",explicitState=false};
+        // Some providers split the two-letter state (e.g. "IÚNA E/S").
+        // Never concatenate arbitrary words or infer a UF from a venue.
+        if (reFindNoCase(" [a-z]/[a-z]$",city) AND listFindNoCase(variables.placeStateCodes,replace(right(city,3),"/",""))) {
+            city=left(city,len(city)-3) & replace(right(city,3),"/","");
+        }
         var suffix=placeStateSuffix(city);
         var state=structIsEmpty(suffix) ? "" : suffix.state;
 
@@ -414,6 +528,19 @@ component output="false" {
             if (related.recordcount EQ 1 AND related.city_key[1] EQ replace(foldedPlace(last)," ","","all")
                 AND (!len(state) OR state EQ related.uf[1])) {
                 return exactPlace(related.nome_cidade[1],related,arguments.resolveId,state);
+            }
+            // A venue can also follow the city: "Cidade - UF - Estádio" or
+            // "Cidade (Arena)". Require exactly one known municipality and
+            // never treat a venue or a city lookup as evidence for the UF.
+            if (!len(state) AND related.recordcount EQ 1
+                AND related.city_key[1] EQ replace(foldedPlace(pieces[1])," ","","all")) {
+                if (arrayLen(pieces) EQ 3 AND trim(pieces[2]) EQ related.uf[1]) {
+                    return exactPlace(related.nome_cidade[1],related,arguments.resolveId,related.uf[1]);
+                }
+                if (arrayLen(pieces) EQ 2 AND reFind("^[^()]+\([^()]+\)$",city)
+                    AND !listFindNoCase(variables.placeStateCodes,trim(pieces[2]))) {
+                    return exactPlace(related.nome_cidade[1],related,arguments.resolveId);
+                }
             }
         }
         return {city=city,cityId=0,state=state,explicitState=len(state) GT 0};

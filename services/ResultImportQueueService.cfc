@@ -2,9 +2,14 @@ component output="false" {
     variables.sqlRoot = getDirectoryFromPath(getCurrentTemplatePath()) & "queries/";
     variables.contextSql = fileRead(variables.sqlRoot & "result_import_context.sql", "utf-8");
     variables.partnerClients = loadPartnerClients();
+    // The reviewed batch is server-side input, never a list supplied by the browser.
+    variables.reviewedFile=variables.sqlRoot & "racetag_triage.cfm";
+    variables.reviewedJson=fileExists(variables.reviewedFile)
+        ? trim(replace(fileRead(variables.reviewedFile,"utf-8"),"<cfabort/>","")) : "[]";
 
     public struct function scopeParams(required boolean unscoped, required numeric accountId) {
         return {unscoped={value=arguments.unscoped,cfsqltype="cf_sql_bit"},
+                reviewed_sources={value=variables.reviewedJson,cfsqltype="cf_sql_varchar"},
                 partner_clients={value=arrayToList(variables.partnerClients),cfsqltype="cf_sql_varchar"},
                 account_id={value=arguments.accountId,cfsqltype="cf_sql_bigint"}};
     }
@@ -29,7 +34,11 @@ component output="false" {
     public query function submission(required string submissionId, required boolean unscoped, required numeric accountId) {
         var params=scopeParams(arguments.unscoped,arguments.accountId);
         params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
-        return queryExecute(variables.contextSql & " SELECT item.*, " & catalogueDiscoverySql("item")
+        return queryExecute(variables.contextSql & " SELECT item.*,
+            CASE WHEN item.paired_number IS NOT NULL THEN item.paired_target ELSE
+              (SELECT target FROM reviewed_sources WHERE kind='probable' AND n=item.id_resultado_importacao
+                AND event_group=item.event_group AND item.triage_status='pendente' AND item.suggested_event_id IS NULL) END AS review_target,
+            " & catalogueDiscoverySql("item")
             & " AS catalogue_discovery FROM result_import_context item WHERE public_id=CAST(:submission_id AS uuid)",params);
     }
 
@@ -46,10 +55,15 @@ component output="false" {
 
         var expectedStatus=arguments.awaiting ? "pendente" : "aguardando_dados";
         var initial=submission(arguments.submissionId,true,0);
-        if (!initial.recordcount OR initial.queue_status[1] NEQ expectedStatus
+        if (!initial.recordcount OR initial.queue_status[1] NEQ expectedStatus OR initial.paired_older[1]
             OR compareNoCase(trim(initial.cod_timer[1]),"racezone") NEQ 0) return false;
 
+        // Holding or resuming does not import anything. Use only the already
+        // verified group, and refuse changes to its membership under the lock.
+        var snapshot=initial.paired_members[1] ?: "";
+        var members=len(snapshot) ? deserializeJSON(snapshot) : [{g=initial.event_group[1]}];
         var params=scopeParams(true,0);
+        params.snapshot={value=snapshot,cfsqltype="cf_sql_varchar"};
         params.event_group={value=initial.event_group[1],cfsqltype="cf_sql_varchar"};
         params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
         params.expected_status={value=expectedStatus,cfsqltype="cf_sql_varchar"};
@@ -59,23 +73,52 @@ component output="false" {
         var changed=false;
         transaction isolation="read_committed" {
             queryExecute("SET LOCAL lock_timeout='3s'");
-            queryExecute("SELECT pg_advisory_xact_lock(20260914,hashtext(:event_group))",{event_group=params.event_group});
+            lockGroups(members);
             // Recheck the latest visible submission and its state after locking.
             // Concurrent link, import and discard actions use the same lock.
             var decision=queryExecute(representativeSql() & " INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
-                SELECT :log_item,event_group,:actor,'RH' FROM representatives
+                SELECT :log_item,m.g,:actor,'RH' FROM representatives r
+                CROSS JOIN LATERAL jsonb_to_recordset(coalesce(CAST(r.paired_members AS jsonb),
+                    jsonb_build_array(jsonb_build_object('g',r.event_group)))) m(g text)
                 WHERE event_group=:event_group AND public_id=CAST(:submission_id AS uuid)
+                    AND coalesce(r.paired_members,'')=:snapshot
                     AND queue_status=:expected_status AND lower(trim(cod_timer))='racezone'
                     AND (NOT :awaiting OR (NOT event_active AND saved_link_event_id IS NULL AND suggested_event_id IS NULL))
                 RETURNING id_log",params,{timeout=10});
-            changed=decision.recordcount EQ 1;
+            changed=decision.recordcount EQ arrayLen(members);
         }
         return changed;
     }
 
     // This method is only called by the internal-admin, CSRF-protected POST handlers.
+    // Only a server-derived snapshot can extend one operator action to
+    // multiple groups. Recheck both the remote evidence and the database.
+    private array function verifiedMembers(required query item) {
+        if (arguments.item.paired_older[1]) return [];
+        var members=arguments.item.paired_members[1] ?: "";
+        if (!len(members)) return [{"g"=arguments.item.event_group[1],"n"=arguments.item.id_resultado_importacao[1]}];
+        var entries=deserializeJSON(members);
+        var engine=new services.RaceTagQueueProcessor();
+        for (var member in entries) {
+            if (member.g EQ arguments.item.event_group[1]) continue;
+            if (!engine.confirmSourcePair(arguments.item.url_resultado[1],member.url,
+                    arguments.item.paired_code[1],arguments.item.client_id[1],true)) return [];
+        }
+        return entries;
+    }
+
+    private void function lockGroups(required array members) {
+        var groups=[];
+        for (var member in arguments.members) arrayAppend(groups,member.g);
+        arraySort(groups,"text");
+        for (var groupKey in groups) {
+            queryExecute("SELECT pg_advisory_xact_lock(20260914, hashtext(:event_group))",
+                {event_group={value=groupKey,cfsqltype="cf_sql_varchar"}});
+        }
+    }
+
     public struct function saveManualLink(required string submissionId, required numeric eventId, required numeric previousEventId, required numeric actorId,
-        boolean batchReview=false) {
+        boolean batchReview=false,numeric pairedNumber=0) {
         if (!reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)
             OR arguments.actorId LTE 0 OR arguments.actorId NEQ int(arguments.actorId)) return {status="unavailable"};
         if (arguments.eventId LTE 0 OR arguments.eventId GT 2147483647 OR arguments.eventId NEQ int(arguments.eventId)
@@ -86,35 +129,48 @@ component output="false" {
         if (!original.recordcount OR original.queue_status[1] NEQ "pendente" OR compareNoCase(trim(original.cod_timer[1]),"racezone") NEQ 0) {
             return {status="unavailable"};
         }
+        var paired=arguments.pairedNumber GT 0;
+        if (!paired AND val(original.paired_number[1] ?: 0)) return {status="changed"};
+        if (paired AND (!arguments.batchReview OR arguments.pairedNumber NEQ val(original.paired_number[1] ?: 0)
+            OR arguments.eventId NEQ val(original.paired_target[1] ?: 0))) return {status="changed"};
+        var members=verifiedMembers(original);
+        if (!arrayLen(members)) return {status="pair_mismatch"};
+        var snapshot=original.paired_members[1] ?: "";
         var params=scopeParams(true,0);
         params.event_group={value=original.event_group[1],cfsqltype="cf_sql_varchar"};
         var eventParam={value=arguments.eventId,cfsqltype="cf_sql_integer"};
         var outcome={status="unavailable"};
         transaction isolation="read_committed" {
             queryExecute("SET LOCAL lock_timeout = '3s'");
-            queryExecute("SELECT pg_advisory_xact_lock(20260914, hashtext(:event_group))", {event_group=params.event_group});
+            lockGroups(members);
             queryExecute("SELECT pg_advisory_xact_lock(20260806, :event_id)", {event_id=eventParam});
             var currentEventId=0;
             var canSave=arguments.batchReview;
             if (!arguments.batchReview) {
-                var latest=queryExecute(representativeSql() & " SELECT submission_id, queue_status, cod_timer, saved_link_event_id
+                var latest=queryExecute(representativeSql() & " SELECT submission_id, queue_status, cod_timer, saved_link_event_id,paired_members,paired_number
                     FROM representatives WHERE event_group=:event_group",params,{timeout=10});
                 canSave=latest.recordcount AND compareNoCase(latest.submission_id[1],arguments.submissionId) EQ 0
+                    AND !val(latest.paired_number[1] ?: 0) AND compare(latest.paired_members[1] ?: "",snapshot) EQ 0
                     AND latest.queue_status[1] EQ "pendente" AND compareNoCase(trim(latest.cod_timer[1]),"racezone") EQ 0;
                 if (canSave) currentEventId=val(latest.saved_link_event_id[1] ?: "");
             }
             if (canSave) {
                 var rowParam={value=original.id_resultado_importacao[1],cfsqltype="cf_sql_bigint"};
-                var pending=queryExecute("SELECT 1 FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=:number
-                    AND status_processamento='pendente' FOR UPDATE",{number=rowParam});
+                var peerParam={value=arguments.pairedNumber,cfsqltype="cf_sql_bigint"};
+                var memberParam={value=len(snapshot) ? snapshot : '[{"g":"' & original.event_group[1] & '","n":' & original.id_resultado_importacao[1] & '}]',cfsqltype="cf_sql_varchar"};
+                var pending=queryExecute("SELECT 1 FROM public.tb_resultados_importacoes
+                    WHERE id_resultado_importacao IN (SELECT n FROM jsonb_to_recordset(CAST(:members AS jsonb)) m(n bigint))
+                    AND status_processamento IN ('pendente','falhou') ORDER BY id_resultado_importacao FOR UPDATE",{members=memberParam});
                 var active=queryExecute("SELECT id_evento FROM public.tb_evento_corridas WHERE id_evento=:event_id AND ativo FOR NO KEY UPDATE",{event_id=eventParam});
-                if (!pending.recordcount) {
+                if (pending.recordcount NEQ arrayLen(members)) {
                     outcome.status="unavailable";
                 } else if (!active.recordcount) {
                     outcome.status="invalid_event";
                 } else if (arguments.batchReview) {
                     params.event_id=eventParam;
                     params.submission_number=rowParam;
+                    params.paired_number=peerParam;
+                    params.snapshot={value=snapshot,cfsqltype="cf_sql_varchar"};
                     params.submission_id={value=arguments.submissionId,cfsqltype="cf_sql_varchar"};
                     params.actor_id={value=arguments.actorId,cfsqltype="cf_sql_bigint"};
                     outcome=insertReviewedLink(params);
@@ -124,11 +180,10 @@ component output="false" {
                     outcome.status="changed";
                 } else {
                     queryExecute("INSERT INTO public.tb_resultados_importacoes_vinculos (event_group,id_evento,id_resultado_importacao,vinculado_por)
-                        VALUES (:event_group,:event_id,:submission_number,:actor_id)
+                        SELECT g,:event_id,n,:actor_id FROM jsonb_to_recordset(CAST(:members AS jsonb)) m(g text,n bigint)
                         ON CONFLICT (event_group) DO UPDATE SET id_evento=excluded.id_evento,
                             id_resultado_importacao=excluded.id_resultado_importacao,vinculado_por=excluded.vinculado_por,data_vinculo=now()", {
-                        event_group=params.event_group, event_id=eventParam,
-                        submission_number=rowParam,
+                        members=memberParam,event_id=eventParam,
                         actor_id={value=arguments.actorId,cfsqltype="cf_sql_bigint"}
                     });
                     outcome.status="saved";
@@ -188,7 +243,7 @@ component output="false" {
     // made in another tab. Recheck the whole queue, not just the visible page.
     private struct function insertReviewedLink(required struct params) {
         var result=queryExecute(representativeSql() & conflictSourcesSql() & ", reviewed AS (
-            SELECT r.event_group,r.id_resultado_importacao,
+            SELECT r.event_group,r.id_resultado_importacao,r.paired_members,
                 CASE WHEN r.saved_link_event_id=:event_id THEN 'unchanged'
                      WHEN r.saved_link_event_id IS NOT NULL OR r.suggested_event_id IS NOT NULL
                           OR r.event_active OR r.link_source='ambiguous' THEN 'changed'
@@ -198,10 +253,17 @@ component output="false" {
             WHERE r.event_group=:event_group AND r.id_resultado_importacao=:submission_number
               AND r.public_id=CAST(:submission_id AS uuid)
               AND r.triage_status='pendente' AND lower(trim(r.cod_timer))='racezone'
+              AND coalesce(r.paired_number,0)=:paired_number
+              AND coalesce(r.paired_members,'')=:snapshot
+              AND (:paired_number=0 OR r.paired_target=:event_id)
         ), inserted AS (
             INSERT INTO public.tb_resultados_importacoes_vinculos (event_group,id_evento,id_resultado_importacao,vinculado_por)
-            SELECT event_group,:event_id,id_resultado_importacao,:actor_id FROM reviewed WHERE decision='available'
-            ON CONFLICT (event_group) DO NOTHING RETURNING event_group
+            SELECT m.g,:event_id,m.n,:actor_id FROM reviewed r
+            CROSS JOIN LATERAL jsonb_to_recordset(coalesce(CAST(r.paired_members AS jsonb),
+                jsonb_build_array(jsonb_build_object('g',r.event_group,'n',r.id_resultado_importacao)))) m(g text,n bigint)
+            WHERE decision='available'
+            " & (len(arguments.params.snapshot.value) ? "" : "ON CONFLICT (event_group) DO NOTHING") & "
+            RETURNING event_group
         )
         SELECT CASE WHEN i.event_group IS NOT NULL THEN 'saved'
                     WHEN r.decision='available' THEN 'changed' ELSE r.decision END AS outcome,
@@ -269,6 +331,99 @@ component output="false" {
         return choices;
     }
 
+    // Preview the reviewed cohort, independent of page and filter. Neither
+    // provider calls nor the original data alone can authorize a catalogue write.
+    public array function reviewedBatch(required string kind) {
+        if (!listFind("probable,express",arguments.kind)) return [];
+        var params=scopeParams(true,0);
+        params.kind={value=arguments.kind,cfsqltype="cf_sql_varchar"};
+        var rows=queryExecute(representativeSql() & "
+            SELECT r.submission_id,r.id_resultado_importacao,r.event_group,r.url_resultado,r.url_resultado_publica,
+                   r.external_event_id,r.client_id,r.cod_timer,t.target,e.nome_evento,
+                   r.paired_number,r.paired_timer_url,r.paired_public_url,r.paired_members
+            FROM representatives r JOIN reviewed_sources t ON t.event_group=r.event_group AND t.n=r.id_resultado_importacao
+            LEFT JOIN public.tb_evento_corridas e ON e.id_evento=t.target AND e.ativo
+            WHERE t.kind=:kind AND r.triage_status='pendente' AND r.saved_link_event_id IS NULL
+              AND r.suggested_event_id IS NULL AND r.link_source=''
+              AND (t.kind='express' OR e.id_evento IS NOT NULL)
+            ORDER BY t.n",params,{timeout=10});
+        var items=[];
+        var proposals={};
+        for (var entry in deserializeJSON(variables.reviewedJson)) proposals[toString(entry.n)]=entry;
+        for (var rec in rows) {
+            var item={submissionId=rec.submission_id,number=rec.id_resultado_importacao,name=rec.nome_evento ?: ""};
+            if (val(rec.paired_number ?: 0)) {
+                item.pairedNumber=rec.paired_number;
+                item.timerUrl=rec.paired_timer_url;
+                item.timerPublicUrl=rec.paired_public_url ?: "";
+            }
+            if (arguments.kind EQ "express") {
+                var draft=proposals[toString(rec.id_resultado_importacao)];
+                var refs=expressSourceReferences(rec.url_resultado,rec.url_resultado_publica ?: "",
+                    rec.external_event_id ?: "",rec.client_id,rec.cod_timer);
+                if (len(rec.paired_members ?: "")) {
+                    refs=expressSourceReferences(rec.paired_timer_url,rec.paired_public_url ?: "",
+                        rec.external_event_id ?: "",rec.client_id,rec.cod_timer);
+                }
+                item.name=draft.name;
+                item.startDate=draft.start;
+                item.endDate=draft.finish;
+                item.place=draft.place;
+                item.city=draft.city;
+                item.uf=draft.uf;
+                item.cityId=0;
+                item.type=draft.type;
+                item.distances=draft.distances;
+                item.blocked=draft.blocked;
+                item.warning=draft.warning;
+                item.url=refs.technicalUrl ?: "";
+                item.publicUrl=new services.RaceTagCatalogMatcher().reviewUrl(refs.publicUrl ?: "");
+                item.stamp=expressReviewStamp(draft,rec.submission_id,rec.url_resultado,rec.url_resultado_publica ?: "",rec.paired_members ?: "");
+                if (structIsEmpty(refs)) {
+                    item.blocked=true;
+                    item.warning="Confira a URL da origem no cadastro individual.";
+                }
+            }
+            arrayAppend(items,item);
+        }
+        if (arguments.kind EQ "express" AND arrayLen(items)) fillReviewedCities(items);
+        return items;
+    }
+
+    private void function fillReviewedCities(required array items) {
+        var cities=queryExecute("WITH requested AS (
+            SELECT n,uf,city FROM jsonb_to_recordset(CAST(:drafts AS jsonb)) AS d(n bigint,kind text,uf text,city text)
+            WHERE kind='express'
+        ) SELECT r.n,min(c.cod_cidade) AS city_id FROM requested r
+          JOIN public.tb_cidades c ON c.uf=r.uf AND c.cod_cidade>0
+            AND regexp_replace(lower(public.unaccent(c.nome_cidade)),'[^a-z0-9]','','g')=
+                regexp_replace(lower(public.unaccent(r.city)),'[^a-z0-9]','','g')
+          GROUP BY r.n HAVING count(DISTINCT c.cod_cidade)=1",
+            {drafts={value=variables.reviewedJson,cfsqltype="cf_sql_varchar"}},{timeout=5});
+        var matched={};
+        for (var city in cities) matched[toString(city.n)]=city.city_id;
+        for (var item in arguments.items) item.cityId=matched[toString(item.number)] ?: 0;
+    }
+
+    private string function expressReviewStamp(required struct draft,required string submissionId,required string url,required string publicUrl,required string members) {
+        var row=arguments.draft;
+        return hash(serializeJSON([row.n,row.g,row.code,row.name,row.start,row.finish,row.place,row.city,row.uf,
+            row.type,row.distances,row.blocked,row.warning,lCase(arguments.submissionId),arguments.url,arguments.publicUrl,arguments.members]),"SHA-256");
+    }
+
+    private boolean function currentExpressReview(required query latest,required query pending,required string stamp) {
+        if (!reFindNoCase("^[a-f0-9]{64}$",arguments.stamp) OR arguments.latest.triage_status[1] NEQ "pendente"
+            OR len(arguments.latest.link_source[1]) OR arguments.latest.review_kind[1] NEQ "express") return false;
+        for (var draft in deserializeJSON(variables.reviewedJson)) {
+            if (draft.kind EQ "express" AND !draft.blocked AND draft.n EQ arguments.latest.id_resultado_importacao[1]
+                AND compare(draft.g,arguments.latest.event_group[1]) EQ 0) {
+                return compare(arguments.stamp,expressReviewStamp(draft,arguments.latest.submission_id[1],
+                    arguments.pending.url_resultado[1],arguments.pending.url_resultado_publica[1] ?: "",arguments.latest.paired_members[1] ?: "")) EQ 0;
+            }
+        }
+        return false;
+    }
+
     private any function expressDay(required string value) {
         if (!reFind("^20[0-9]{2}-[0-9]{2}-[0-9]{2}$",arguments.value)) return "";
         try {
@@ -302,7 +457,8 @@ component output="false" {
 
     // Catalog-only creation: the event and verified source link commit together.
     // There is no provider I/O, result authorization override or queue claim here.
-    public struct function createExpressEvent(required string submissionId, required struct eventData, required numeric actorId, required string remoteAddress) {
+    public struct function createExpressEvent(required string submissionId, required struct eventData, required numeric actorId, required string remoteAddress,
+        string reviewStamp) {
         if (arguments.actorId LTE 0 OR arguments.actorId NEQ int(arguments.actorId)
             OR !reFindNoCase("^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",arguments.submissionId)) return {status="unavailable"};
         var invalid={status="invalid",message="Confira o nome, as datas, o município e a modalidade da prova."};
@@ -329,6 +485,9 @@ component output="false" {
             OR val(original.saved_link_event_id[1] ?: 0) GT 0 OR compareNoCase(trim(original.cod_timer[1]),"racezone") NEQ 0) {
             return {status="unavailable"};
         }
+        var members=verifiedMembers(original);
+        if (!arrayLen(members)) return {status="unavailable",message="Confira as origens antes de cadastrar a prova."};
+        var snapshot=original.paired_members[1] ?: "";
         var scopeParamsForLink=scopeParams(true,0);
         var groupParam={value=original.event_group[1],cfsqltype="cf_sql_varchar"};
         scopeParamsForLink.event_group=groupParam;
@@ -341,24 +500,42 @@ component output="false" {
         var result={status="unavailable"};
         transaction isolation="read_committed" {
             queryExecute("SET LOCAL lock_timeout='3s'");
-            queryExecute("SELECT pg_advisory_xact_lock(20260914,hashtext(:event_group))",{event_group=groupParam});
+            lockGroups(members);
             // Serialize duplicate checking for the same municipality across different source groups.
             queryExecute("SELECT pg_advisory_xact_lock(20261128,:city_id)",{city_id=eventParams.city_id});
-            var latest=queryExecute(representativeSql() & " SELECT submission_id,id_resultado_importacao,queue_status,event_active,saved_link_event_id
-                FROM representatives WHERE event_group=:event_group",scopeParamsForLink,{timeout=10});
+            var latest=queryExecute(representativeSql() & " SELECT r.submission_id,r.id_resultado_importacao,r.queue_status,r.event_active,
+                r.saved_link_event_id,r.triage_status,r.event_group,r.link_source,t.kind AS review_kind,r.paired_members
+                FROM representatives r LEFT JOIN reviewed_sources t ON t.n=r.id_resultado_importacao AND t.event_group=r.event_group
+                WHERE r.event_group=:event_group",scopeParamsForLink,{timeout=10});
             if (latest.recordcount AND compareNoCase(latest.submission_id[1],arguments.submissionId) EQ 0
+                AND compare(latest.paired_members[1] ?: "",snapshot) EQ 0
                 AND latest.queue_status[1] EQ "pendente" AND !latest.event_active[1] AND val(latest.saved_link_event_id[1] ?: 0) EQ 0) {
                 var numberParam={value=latest.id_resultado_importacao[1],cfsqltype="cf_sql_bigint"};
                 var pending=queryExecute("SELECT url_resultado,url_resultado_publica,external_event_id,client_id,cod_timer
                     FROM public.tb_resultados_importacoes WHERE id_resultado_importacao=:number
                     AND status_processamento='pendente' FOR UPDATE",{number=numberParam});
-                if (pending.recordcount) {
+                if (pending.recordcount AND (!structKeyExists(arguments,"reviewStamp")
+                    OR currentExpressReview(latest,pending,arguments.reviewStamp))) {
                     var sourceRefs=expressSourceReferences(pending.url_resultado[1],pending.url_resultado_publica[1] ?: "",
                         pending.external_event_id[1] ?: "",pending.client_id[1],pending.cod_timer[1]);
+                    if (len(snapshot)) {
+                        sourceRefs=expressSourceReferences(original.paired_timer_url[1],original.paired_public_url[1] ?: "",
+                            original.paired_code[1],pending.client_id[1],pending.cod_timer[1]);
+                    }
                     if (!structIsEmpty(sourceRefs)) {
                         eventParams.technical_url={value=sourceRefs.technicalUrl,cfsqltype="cf_sql_varchar"};
                         eventParams.public_url={value=sourceRefs.publicUrl,cfsqltype="cf_sql_varchar",null=!len(sourceRefs.publicUrl)};
-                        result=insertExpressCatalogEvent(eventParams,finish,groupParam,numberParam,arguments.actorId,arguments.remoteAddress);
+                        result=insertExpressCatalogEvent(eventParams,finish,groupParam,numberParam,arguments.actorId,arguments.remoteAddress,
+                            structKeyExists(arguments,"reviewStamp"));
+                        if (result.status EQ "created" AND len(snapshot)) {
+                            queryExecute("INSERT INTO public.tb_resultados_importacoes_vinculos
+                                (event_group,id_evento,id_resultado_importacao,vinculado_por)
+                                SELECT g,:target,n,:actor FROM jsonb_to_recordset(CAST(:members AS jsonb)) m(g text,n bigint)
+                                WHERE g<>:primary_group",{
+                                primary_group=groupParam,members={value=snapshot,cfsqltype="cf_sql_varchar"},
+                                actor={value=arguments.actorId,cfsqltype="cf_sql_bigint"},
+                                target={value=result.eventId,cfsqltype="cf_sql_integer"}});
+                        }
                     }
                 }
             }
@@ -367,19 +544,24 @@ component output="false" {
     }
 
     private struct function insertExpressCatalogEvent(required struct params, required date finish, required struct groupParam, required struct numberParam,
-        required numeric actorId, required string remoteAddress) {
+            required numeric actorId, required string remoteAddress, required boolean batch) {
         var p=arguments.params;
         // Also catch exact inactive records, which are hidden from the suggestion matcher.
         var existing=queryExecute("SELECT id_evento,ativo FROM public.tb_evento_corridas
-            WHERE estado=:uf AND data_inicial<=:end_day AND data_final>=:start_day
+            WHERE estado=:uf AND data_inicial<=CAST(:end_day AS date)+:radius
+              AND coalesce(data_final,data_inicial)>=CAST(:start_day AS date)-:radius
               AND (cod_cidade=:city_id OR regexp_replace(lower(public.unaccent(coalesce(cidade,''))),'[^a-z0-9]','','g')=
                   regexp_replace(lower(public.unaccent(CAST(:city AS text))),'[^a-z0-9]','','g'))
               AND regexp_replace(lower(public.unaccent(nome_evento)),'[^a-z0-9]','','g')=
                   regexp_replace(lower(public.unaccent(CAST(:title AS text))),'[^a-z0-9]','','g')
-            ORDER BY ativo DESC,id_evento LIMIT 1",{uf=p.uf,end_day=p.end_day,start_day=p.start_day,city_id=p.city_id,city=p.city,title=p.title},{timeout=5});
+            ORDER BY ativo DESC,id_evento LIMIT 1",{uf=p.uf,end_day=p.end_day,start_day=p.start_day,city_id=p.city_id,city=p.city,title=p.title,
+                radius={value=arguments.batch ? 7 : 0,cfsqltype="cf_sql_integer"}},{timeout=5});
         if (existing.recordcount AND !existing.ativo[1]) return {status="duplicate",events=[],
             message="Já existe um cadastro inativo com os mesmos dados (ID " & existing.id_evento[1] & "). Confira no cadastro completo."};
         var suggestion=new services.RaceTagCatalogMatcher().match(p.title.value,p.city.value,p.uf.value,p.start_day.value,p.end_day.value);
+        if (arguments.batch AND suggestion.status EQ "no_match") {
+            suggestion=new services.RaceTagCatalogMatcher().match(p.title.value,p.city.value,p.uf.value,p.start_day.value,p.end_day.value,true);
+        }
         if (existing.recordcount OR listFind("probable,review",suggestion.status)) {
             return {status="duplicate",events=suggestion.events,message="Há uma prova parecida no catálogo. Confira antes de criar outra."};
         }
@@ -457,30 +639,12 @@ component output="false" {
     }
 
     private string function representativeSql() {
-        // Equivalent paths share the operational row only, never locks or history.
-        return variables.contextSql & ", latest_sources AS (
-            SELECT DISTINCT ON (event_group) * FROM result_import_context
-            WHERE queue_status NOT IN ('cancelado','arquivado')
+        // Only verified peers may share an operational row. Never infer
+        // equivalence from a shared RR event or a MyCrono path alone.
+        return variables.contextSql & ", representatives AS (
+            SELECT DISTINCT ON (event_group) r.*,paired_timer_url AS timer_event_url,paired_public_url AS timer_public_url
+            FROM result_import_context r WHERE queue_status NOT IN ('cancelado','arquivado') AND paired_older=0
             ORDER BY event_group, data_recebimento DESC, id_resultado_importacao DESC
-        ), mirror_pairs AS (
-            SELECT array_agg(r.id_resultado_importacao ORDER BY r.data_recebimento DESC,r.id_resultado_importacao DESC) AS calls,
-                max(r.url_resultado) FILTER (WHERE p.timer_folder<>'mycrono') AS timer_event_url,
-                max(r.url_resultado_publica) FILTER (WHERE p.timer_folder<>'mycrono') AS timer_public_url
-            FROM latest_sources r JOIN racetag_paths p USING (event_group)
-            WHERE r.queue_status IN ('pendente','processando','falhou') AND NOT p.is_test
-            GROUP BY lower(trim(r.client_id)),nullif(trim(r.external_account_id),''),p.race_code
-            HAVING count(*) BETWEEN 2 AND 3 AND count(*) FILTER (WHERE p.timer_folder<>'mycrono')=1
-                AND count(*) FILTER (WHERE p.timer_folder='mycrono')<=1
-                AND bool_and(r.event_active AND r.queue_status<>'processando') AND count(DISTINCT r.suggested_event_id)=1
-                AND (count(*) FILTER (WHERE p.timer_folder IS NULL)=0 OR
-                    (count(*) FILTER (WHERE p.timer_folder IS NULL)=1 AND (
-                        max(r.confirmed_peer) FILTER (WHERE p.timer_folder IS NULL)=max(p.url_key) FILTER (WHERE p.timer_folder<>'mycrono')
-                        OR max(r.confirmed_peer) FILTER (WHERE p.timer_folder<>'mycrono')=max(p.url_key) FILTER (WHERE p.timer_folder IS NULL)
-                    )))
-        ), representatives AS (
-            SELECT r.*, pair.timer_event_url,pair.timer_public_url FROM latest_sources r
-            LEFT JOIN mirror_pairs pair ON pair.calls[1]=r.id_resultado_importacao
-            WHERE NOT EXISTS (SELECT 1 FROM mirror_pairs older WHERE r.id_resultado_importacao IN (older.calls[2],older.calls[3]))
         )";
     }
 
@@ -489,6 +653,7 @@ component output="false" {
             SELECT r.* FROM representatives r
             WHERE (r.queue_status='pendente' OR (r.queue_status='falhou' AND r.erro_codigo='ProcedureError'))
               AND r.event_active AND lower(trim(r.cod_timer))='racezone'
+              AND NOT r.test_source AND r.reviewed_block='' AND r.mirror_block='' AND NOT coalesce(r.paired_busy,false)
               AND NOT EXISTS (
                   SELECT 1 FROM representatives competing
                   WHERE competing.suggested_event_id=r.suggested_event_id AND competing.event_group<>r.event_group
@@ -587,14 +752,96 @@ component output="false" {
                    p.id_evento,p.peer_url,p.race_code,p.proof_key
             FROM representatives r JOIN origin_pairs p USING(event_group)
             WHERE r.queue_status='pendente' AND r.confirmed_peer IS NULL AND r.link_source<>'ambiguous'
+              AND r.mirror_block='' AND r.paired_members IS NULL
               AND (r.suggested_event_id IS NULL OR r.suggested_event_id=p.id_evento)
               AND trim(r.url_resultado)=r.data_url_key
         )";
     }
 
-    // At most one pair per real cron tick. No remote calls while rendering the
-    // queue, inside a transaction or during dry runs. Failed probes rotate out.
+    private string function pendingMirrorsSql(boolean recheck=false) {
+        // Explicit operator rechecks use the original proof keys, never URLs
+        // supplied by a caller. Exclude split races and live import vetoes.
+        if (arguments.recheck) return variables.contextSql & ", pending_mirrors AS (
+            SELECT c.*,d.proposal FROM mirror_checks c JOIN mirror_decisions d USING(leader)
+            JOIN mirror_targets t USING(leader)
+            WHERE d.blocked='origin_mismatch' AND NOT t.invalidated AND NOT d.busy AND NOT d.published
+              AND c.proof_key=ANY(string_to_array(:review_proofs,','))
+        )";
+        return variables.contextSql & ", pending_mirrors AS (
+            SELECT c.*,d.proposal FROM mirror_checks c JOIN mirror_decisions d USING(leader)
+            WHERE d.blocked='origin_pending' AND NOT d.busy AND NOT d.published
+              AND (c.verdict IS NULL OR c.verdict='result_import_mirror_retry')
+        )";
+    }
+
+    // The proof includes both source groups and their current submission IDs.
+    // A new webhook invalidates it even if it reuses exactly the same URLs.
+    public boolean function confirmPendingMirror(struct attempt={},array reviewProofs=[]) {
+        var recheck=arrayLen(arguments.reviewProofs) GT 0;
+        var sql=pendingMirrorsSql(recheck);
+        var params=scopeParams(true,0);
+        if (recheck) {
+            if (arrayLen(arguments.reviewProofs) GT 10) return false;
+            for (var proof in arguments.reviewProofs) {
+                if (!reFind("^[a-f0-9]{32}$",proof)) return false;
+            }
+            params.review_proofs={value=arrayToList(arguments.reviewProofs),cfsqltype="cf_sql_varchar"};
+        }
+        var checks=queryExecute(sql & " SELECT * FROM pending_mirrors
+            ORDER BY verdict NULLS FIRST,proposal IS NULL,leader,proof_key",params,{timeout=10});
+        if (!checks.recordCount) return false;
+        var engine=new services.RaceTagQueueProcessor();
+        var decisions=[];
+        var attempts=0;
+        var started=getTickCount();
+        for (var item in checks) {
+            // Leave room in the 105s job for the final SQL check and one import.
+            // Slow sources, mismatches and retries all consume a slot.
+            if (attempts GTE 10 OR getTickCount()-started GTE 20000) break;
+            var key="business-racetag-mirror-" & item.proof_key;
+            if (!recheck AND len(item.verdict ?: "")) {
+                try { if (!isNull(cacheGet(key))) continue; } catch (any noCache) {}
+            }
+            arguments.attempt.checked=true;
+            attempts++;
+            var verdict=engine.checkMirror(item.first_url,item.second_url,item.race_code,item.api_client);
+            var decision="result_import_mirror_ok";
+            if (verdict EQ "mismatch") decision="result_import_mirror_mismatch";
+            else if (verdict NEQ "confirmed") {
+                if (recheck) continue;
+                try { cachePut(key,true,createTimeSpan(0,1,0,0)); } catch (any noCache) {}
+                if (len(item.verdict ?: "")) continue;
+                decision="result_import_mirror_retry";
+            }
+            arrayAppend(decisions,[item.proof_key,decision]);
+        }
+        if (!arrayLen(decisions)) return false;
+        // Recheck the live queue once, after all HTTP calls. A newer webhook,
+        // conflicting link or concurrent import invalidates only its own pair.
+        params.decisions={value=serializeJSON(decisions),cfsqltype="cf_sql_varchar"};
+        // A reviewed triple must be rechecked in full. Never release it using
+        // a stale positive verdict if the other provider file is unavailable.
+        var completeReview=recheck ? "
+            WHERE NOT EXISTS (
+                SELECT 1 FROM mirror_checks peer WHERE peer.leader=p.leader
+                  AND NOT EXISTS (SELECT 1 FROM checked v WHERE v.proof_key=peer.proof_key)
+            )" : "";
+        var saved=queryExecute(sql & ", checked AS (
+            SELECT entry->>0 AS proof_key,entry->>1 AS decision
+            FROM jsonb_array_elements(CAST(:decisions AS jsonb)) AS batch(entry)
+        )
+            INSERT INTO public.tb_log (log_item,log_item_id,log_user,site)
+            SELECT v.decision,p.proof_key,'system/racetag-cron','RH'
+            FROM pending_mirrors p JOIN checked v USING(proof_key)" & completeReview & "
+            RETURNING log_item",params,{timeout=10});
+        return listFind(valueList(saved.log_item),"result_import_mirror_ok") GT 0;
+    }
+
+    // Only fall back to a catalogue check when no mirror used the HTTP budget.
     public boolean function confirmPendingOrigin() {
+        var attempt={checked=false};
+        var confirmed=confirmPendingMirror(attempt);
+        if (attempt.checked) return confirmed;
         var params=scopeParams(true,0);
         var sql=originCheckSql();
         var pairs=queryExecute(sql & " SELECT * FROM origin_checks ORDER BY data_recebimento,id_resultado_importacao",params,{timeout=10});
@@ -693,7 +940,7 @@ component output="false" {
         }
         params.message={value=left(arguments.message,1024),cfsqltype="cf_sql_varchar"};
         var code="queue_check_deferred";
-        if (listFind("invalid_source,provider_unavailable,authorization_denied,authorization_unconfirmed,invalid_public_url,results_unavailable,import_error",arguments.reason)) {
+        if (listFind("invalid_source,origin_mismatch,provider_unavailable,authorization_denied,authorization_unconfirmed,invalid_public_url,results_unavailable,import_error",arguments.reason)) {
             code &= ":" & arguments.reason;
         }
         params.code={value=code,cfsqltype="cf_sql_varchar"};
@@ -709,7 +956,7 @@ component output="false" {
     }
 
     private string function missingLinkReasonSql() {
-        return "CASE WHEN link_source='ambiguous' THEN 'ambiguous_link'
+        return "CASE WHEN mirror_block<>'' THEN mirror_block WHEN link_source='ambiguous' THEN 'ambiguous_link'
             WHEN suggested_event_id IS NULL THEN 'no_link' ELSE 'inactive_event' END";
     }
 
@@ -727,9 +974,12 @@ component output="false" {
         ), queue_review AS (
             SELECT r.public_id, r.submission_id, r.event_active, r.erro_codigo,
                    r.data_atualizacao, r.data_recebimento, r.id_resultado_importacao, CASE
+                WHEN r.mirror_block='origin_mismatch' THEN r.mirror_block
                 WHEN NOT event_active THEN " & missingLinkReasonSql() & "
                 WHEN lower(btrim(cod_timer)) IS DISTINCT FROM 'racezone' THEN 'unsupported_timer'
-                WHEN competing_pending.suggested_event_id IS NOT NULL THEN 'source_conflict'
+                WHEN competing_pending.suggested_event_id IS NOT NULL OR r.paired_busy THEN 'source_conflict'
+                WHEN r.mirror_block<>'' THEN r.mirror_block
+                WHEN reviewed_block<>'' THEN reviewed_block
                 WHEN NOT (" & validSourceSql() & ") THEN 'invalid_source'
                 WHEN confirmed_peer IS NOT NULL AND recorded_check_reason='invalid_source' THEN 'origin_mismatch'
                 WHEN recorded_check_reason IN ('authorization_unconfirmed','invalid_event','invalid_public_url') THEN recorded_check_reason
@@ -827,6 +1077,7 @@ component output="false" {
         var result={};
         result.summary=queryExecute(summaryBase & " SELECT count(*) AS total, count(*) FILTER(WHERE triage_status='pendente') AS pendentes,
             count(*) FILTER(WHERE queue_status='aguardando_dados') AS aguardando_dados,
+            count(*) FILTER(WHERE triage_status='testes') AS testes,
             count(*) FILTER(WHERE triage_status='nao_importar') AS nao_importar,
             count(*) FILTER(WHERE triage_status='pendente' AND event_active) AS pendentes_com_vinculo, " & retryCountSql & " AS falhas_reprocessaveis,
             " & pendingBatchCountSql & " AS pendentes_para_lote, " & reviewCountSql & " AS pendentes_revisao, " & blockedCountSql & " AS pendentes_bloqueados,

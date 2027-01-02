@@ -730,6 +730,9 @@
             post, read, candidates, eventId, markSuggestion, reloadWithFeedback, suggestionStates
         });
     }
+    if (host.ResultImportExpressBatch) {
+        host.ResultImportExpressBatch.initialize(page, { post, read, eventId, candidates, reloadWithFeedback });
+    }
     if (batch && batchProgress && pageCandidates.length) {
         batch.hidden = false;
         batch.addEventListener("click", async function () {

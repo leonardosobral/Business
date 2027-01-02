@@ -77,11 +77,11 @@
             count === 1 && source.authorization === "yes" && !testSource && !event.editionConflict;
         const sameDetails = status === "probable" && !alerts.length && !event.hasUrls && !event.urlMatch &&
             !!sameName && !!source.explicitState && !!event.sameCity && !!event.sameDate && checks.Distância === "match";
-        return { strong: !hasConflicts(event) && (sameSource || sameDetails), checks, alerts, code };
+        return { strong: !event.reviewOnly && !hasConflicts(event) && (sameSource || sameDetails), checks, alerts, code };
     }
 
     function canMarkStrong(row) {
-        return row.category === "strong" && !row.contested && !row.done && !row.error;
+        return row.category === "strong" && !row.reviewOnly && !row.contested && !row.done && !row.error;
     }
 
     function markStrong(rows, visible, initial = false) {
@@ -93,19 +93,23 @@
 
     function initialize(page, buttons, helpers) {
         const open = page.querySelector("[data-review-open]");
+        const probable = page.querySelector("[data-probable-open]");
         const dialog = page.querySelector("#result-import-review");
         const eligible = buttons.filter(b => b.hasAttribute("data-review-eligible"));
-        if (!open || !dialog || !eligible.length) return;
+        const pairs = Array.from(page.querySelectorAll?.("[data-review-pair]") || []);
+        if (!dialog || (!pairs.length && !probable && (!open || !eligible.length))) return;
         const { post, read, candidates, eventId, markSuggestion, reloadWithFeedback, suggestionStates } = helpers;
         const find = key => dialog.querySelector("[data-review-" + key + "]");
         const list = find("list"), filter = dialog.querySelector("#review-filter");
         const close = find("close"), save = find("save"), clear = find("clear"), strong = find("strong");
         const progress = find("progress"), summary = find("summary"), empty = find("empty");
-        const rows = eligible.map(button => ({
-            button, id: button.dataset.resultImportLinkOpen, number: button.dataset.submissionNumber,
+        const title = dialog.querySelector("#review-title");
+        const pageRows = [...pairs, ...eligible].map(button => ({
+            button, id: button.dataset.reviewPair || button.dataset.resultImportLinkOpen, number: button.dataset.submissionNumber,
             title: button.closest("[data-result-import-row]").querySelector(".result-import-event-title")?.textContent.trim(),
             checked: false, touched: false, ready: false, choices: [], index: 0
         }));
+        let rows = [], probableMode = false, listError = "";
         let saving = false, scanning = false, controller, saved = 0, checked = 0;
 
         function element(tag, text, className) {
@@ -119,10 +123,23 @@
             const obj = {};
             for (const key of ["name", "startDate", "endDate", "place", "url", "publicUrl", "distances", "authorization",
                 "explicitState", "eventId", "label", "sameCity", "sameDate", "hasUrls", "hasResults", "urlMatch", "editionConflict", "stamp", "incomplete",
-                "stateComparison", "cityComparison", "nameCandidate", "technicalComparison", "publicComparison", "conflicts"]) {
+                "stateComparison", "cityComparison", "nameCandidate", "technicalComparison", "publicComparison", "conflicts", "reviewOnly"]) {
                 obj[key] = read(record, key);
             }
             return obj;
+        }
+
+        // Only the server can identify a confirmed pair. A shared destination alone isn't enough.
+        function pairFrom(record) {
+            const number = Number(read(record, "pairedNumber"));
+            if (!Number.isSafeInteger(number) || number <= 0) return null;
+            return { number, url: read(record, "timerUrl"), publicUrl: read(record, "timerPublicUrl") };
+        }
+
+        function submissionParams(row) {
+            const params = { submission_id: row.id };
+            if (row.pair) params.paired_number = row.pair.number;
+            return params;
         }
 
         function drawConflicts(target, conflicts) {
@@ -199,6 +216,19 @@
             label.htmlFor = check.id;
             origin.append(label);
             details(origin, row.source, "#" + row.number);
+            if (row.pair) {
+                origin.append(element("div", "Um vínculo para os envios #" + row.number + " e #" + row.pair.number, "fw-bold"));
+                origin.append(element("small", "O envio #" + row.pair.number + " só será arquivado após importar #" + row.number + " com sucesso."));
+                const urls = element("details");
+                urls.open = true;
+                urls.append(element("summary", "URLs mantidas do cronometrador"));
+                if (row.pair.url) urls.append(element("div", row.pair.url));
+                if (row.pair.publicUrl) urls.append(element("div", row.pair.publicUrl));
+                origin.append(urls);
+            } else if (row.members) {
+                origin.append(element("div", "Um vínculo para os envios #" + row.members.join(", #"), "fw-bold"));
+                origin.append(element("small", "Só o envio mais recente será processado. Os anteriores serão arquivados após sucesso."));
+            }
             node.replaceChildren(check, origin, target, info);
             row.check = check;
             row.category = "none";
@@ -226,13 +256,16 @@
             target.append(element("strong", event.name));
             details(target, event, "ID " + event.eventId);
             if (hasConflicts(event)) drawConflicts(target, event.conflicts);
-            check.setAttribute("aria-label", "Vincular " + label.textContent + " a " + event.name + " · ID " + event.eventId);
+            const scope = row.pair ? " (envios #" + row.number + " e #" + row.pair.number + ")" :
+                row.members ? " (envios #" + row.members.join(", #") + ")" : "";
+            check.setAttribute("aria-label", "Vincular " + label.textContent + scope + " a " + event.name + " · ID " + event.eventId);
             check.addEventListener("change", () => {
                 row.touched = true;
                 row.checked = check.checked;
                 update();
             });
             const proof = evidence(row.source, event, row.status, row.choices.length);
+            if (row.reviewOnly) proof.strong = false;
             row.category = proof.strong ? "strong" : "review";
             drawChecks(info, proof, event);
             row.note = element("div", "", "ri-notes");
@@ -276,12 +309,15 @@
             }
             for (const option of filter.options) {
                 if (!option.dataset.label) option.dataset.label = option.textContent;
+                const label = probableMode && option.value === "all" ? "Todas as prováveis" : option.dataset.label;
+                option.hidden = probableMode && option.value === "strong";
                 const n = loaded.filter(r => option.value === "all" || option.value === r.category ||
                     (option.value === "matches" && r.category !== "none")).length;
-                option.textContent = option.dataset.label + " (" + n + ")";
+                option.textContent = label + " (" + n + ")";
             }
             empty.hidden = shown > 0;
-            empty.textContent = scanning ? "Buscando sugestões desta página…" : "Nenhuma prova neste filtro.";
+            empty.textContent = listError || (scanning ? "Buscando sugestões…" :
+                probableMode && !rows.length ? "Nenhum vínculo provável aguardando revisão." : "Nenhuma prova neste filtro.");
             const hidden = selected.filter(r => !visible(r)).length;
             summary.textContent = hasDuplicates ? "Mesmo evento selecionado em mais de um envio." :
                 "Selecionadas: " + selected.length + (hidden ? " · " + hidden + " fora do filtro. Exiba todas para confirmar." : "") +
@@ -302,17 +338,21 @@
                     const row = pending.shift();
                     let data;
                     try {
-                        data = await post("comparar_vinculo", { submission_id: row.id }, signal);
+                        data = await post("comparar_vinculo", submissionParams(row), signal);
                     } catch (error) {
                         data = { error: "Falha ao consultar a prova." };
                     }
                     if (signal.aborted) return;
-                    row.error = data.error;
-                    row.source = fields(read(data, "source"));
+                    row.error = read(data, "error");
+                    row.pair = row.pair || pairFrom(data);
+                    const numbers = read(data, "memberNumbers");
+                    row.members = Array.isArray(numbers) && numbers.length > 1 ? numbers : null;
+                    row.reviewOnly = probableMode || !!row.pair || !!row.members || !!read(data, "reviewOnly");
+                    row.source = fields(read(data, "source") || {});
                     row.status = read(data, "status");
-                    if (!data.error) {
+                    if (!row.error) {
                         row.choices = candidates(data).map(fields).filter(e => eventId(String(e.eventId)) && e.stamp);
-                        markSuggestion(row.button, data);
+                        if (row.button && !row.button.dataset.reviewPair) markSuggestion(row.button, data);
                     }
                     row.ready = true;
                     draw(row);
@@ -333,23 +373,72 @@
             }
         }
 
-        open.hidden = false;
-        open.addEventListener("click", () => {
-            if (dialog.open || saving) return;
+        async function show(globalReview, single) {
+            if (dialog.open || saving || saved) return;
+            controller?.abort();
             controller = new AbortController();
+            const { signal } = controller;
+            probableMode = globalReview;
+            rows = single ? [single] : probableMode ? [] : pageRows;
+            listError = "";
+            scanning = true;
+            list.replaceChildren();
+            filter.value = probableMode || single ? "all" : "matches";
+            strong.hidden = probableMode || !!single;
+            if (title) title.textContent = single ? "Revisar par de envios" : probableMode ? "Revisar vínculos prováveis" : "Revisar vínculos em lote";
+            progress.textContent = probableMode ? "Buscando provas da simulação…" : "";
+            update();
+            dialog.showModal();
+            if (probableMode) {
+                let result;
+                try {
+                    result = await post("listar_provaveis_lote", {}, signal);
+                } catch (error) {
+                    result = {};
+                }
+                if (signal.aborted) return;
+                const items = read(result, "items");
+                if (read(result, "error") || read(result, "status") !== "ok" || !Array.isArray(items)) {
+                    listError = read(result, "error") || "Não foi possível carregar as provas. Feche e tente novamente.";
+                    scanning = false;
+                    progress.textContent = "";
+                    update();
+                    return;
+                }
+                const seen = new Set();
+                for (const item of items) {
+                    const id = read(item, "submissionId");
+                    if (!id || seen.has(id)) continue;
+                    seen.add(id);
+                    rows.push({ id, number: read(item, "number"), title: read(item, "name"), pair: pairFrom(item),
+                        checked: false, touched: false, ready: false, choices: [], index: 0 });
+                }
+            }
             for (const row of rows) {
                 if (!row.node) {
                     row.node = element("div", "", "ri-review-row");
                     row.node.hidden = true;
-                    list.append(row.node);
                 }
+                list.append(row.node);
             }
-            scanning = true;
+            checked = rows.filter(row => row.ready).length;
             progress.textContent = "Analisadas " + checked + " de " + rows.length;
-            dialog.showModal();
             update();
-            scan(controller.signal);
-        });
+            await scan(signal);
+        }
+        for (const row of pageRows) {
+            if (!row.button.dataset.reviewPair) continue;
+            row.button.hidden = false;
+            row.button.addEventListener("click", () => show(false, row));
+        }
+        if (open && pageRows.length) {
+            open.hidden = false;
+            open.addEventListener("click", () => show(false));
+        }
+        if (probable) {
+            probable.hidden = false;
+            probable.addEventListener("click", () => show(true));
+        }
         filter.addEventListener("change", update);
         strong.addEventListener("click", () => {
             markStrong(rows, visible);
@@ -362,6 +451,7 @@
         close.addEventListener("click", () => { if (!saving) dialog.close(); });
         dialog.addEventListener("cancel", e => { if (saving) e.preventDefault(); });
         dialog.addEventListener("close", () => {
+            if (dialog.open) return;
             controller.abort();
             rows.forEach(r => { r.checked = false; r.touched = false; });
             if (saved) reloadWithFeedback(saved + " vínculo(s) confirmado(s) sem importar resultados.");
@@ -378,7 +468,7 @@
                     progress.textContent = "Confirmando " + (index + 1) + " de " + batch.length;
                     try {
                         const result = await post("confirmar_vinculo_lote", {
-                            submission_id: row.id, event_id: event.eventId, review_stamp: event.stamp
+                            ...submissionParams(row), event_id: event.eventId, review_stamp: event.stamp
                         });
                         const status = read(result, "status");
                         if (result.error || !["saved", "unchanged"].includes(status)) {
