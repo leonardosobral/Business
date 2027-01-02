@@ -7,7 +7,10 @@ WITH dates AS (
     FROM dates
 ), measured_events AS MATERIALIZED (
     SELECT visitor_id, session_id, page_view_id, page_path, event_kind, content_id, occurred_at,
-           CASE WHEN source = 'referral' THEN coalesce(nullif(referrer_host,''),'referral')
+           CASE WHEN lower(source) IN ('ig','instagram','instagram.com','l.instagram.com','www.instagram.com')
+                     OR (source = 'referral' AND lower(referrer_host) IN ('instagram.com','l.instagram.com','www.instagram.com'))
+                    THEN 'Instagram'
+                WHEN source = 'referral' THEN coalesce(nullif(referrer_host,''),'referral')
                 ELSE coalesce(nullif(source,''),'unknown') END AS channel,
            coalesce(campaign,'') AS campaign
     FROM audience.events e CROSS JOIN bounds b
@@ -33,26 +36,36 @@ WITH dates AS (
     FROM events WHERE event_kind = 'page_view' AND content_id IN ('visit_logged','visit_guest')
     ORDER BY visitor_id, occurred_at, page_view_id
 ), handoff_sources AS (
-    SELECT page_view_id, visitor_id, min(occurred_at) FILTER (WHERE content_id = 'handoff_offer') AS offered_at,
+    -- Each signed origin page has one offer key. Its campaign is independent of other visits.
+    SELECT page_view_id, visitor_id, page_path, min(occurred_at) FILTER (WHERE content_id = 'handoff_offer') AS offered_at,
+           max(channel) FILTER (WHERE content_id = 'handoff_offer') AS channel,
+           max(campaign) FILTER (WHERE content_id = 'handoff_offer') AS campaign,
            min(occurred_at) FILTER (WHERE content_id IN ('handoff_open','handoff_copy')) AS first_action_at,
            bool_or(content_id = 'handoff_open') AS opened, bool_or(content_id = 'handoff_copy') AS copied
     FROM measured_events
-    WHERE page_path = '/login/' AND event_kind = 'content_open'
+    WHERE page_path IN ('/login/','/desafio/todosantodia/') AND event_kind = 'content_open'
       AND content_id IN ('handoff_offer','handoff_open','handoff_copy')
-    GROUP BY page_view_id, visitor_id
+    GROUP BY page_view_id, visitor_id, page_path
     HAVING bool_or(content_id = 'handoff_offer')
-), handoff_matches AS (
-    SELECT s.page_view_id, s.first_action_at, s.opened, s.copied,
-           count(r.occurred_at) > 0 AS resumed, bool_or(r.occurred_at >= s.first_action_at) AS resumed_after_action
+), handoff_resumes AS MATERIALIZED (
+    SELECT s.page_view_id AS origin_page, s.channel, s.campaign, s.offered_at,
+           r.visitor_id, r.session_id, r.page_view_id, r.occurred_at AS resumed_at
     FROM handoff_sources s
-    LEFT JOIN first_visit f ON f.visitor_id = s.visitor_id AND f.occurred_at <= s.offered_at
-    LEFT JOIN measured_events r ON r.event_kind = 'content_open'
+    JOIN measured_events r ON r.event_kind = 'content_open'
+      AND r.page_path IN ('/login/','/desafio/todosantodia/inscricao/')
       AND r.content_id = 'handoff_resume.' || s.page_view_id::text
       AND r.occurred_at BETWEEN s.offered_at AND s.offered_at + interval '24 hours'
+), handoff_matches AS (
+    SELECT s.page_view_id, s.visitor_id, s.page_path, s.first_action_at, s.opened, s.copied,
+           count(r.resumed_at) > 0 AS resumed, bool_or(r.resumed_at >= s.first_action_at) AS resumed_after_action
+    FROM handoff_sources s
+    LEFT JOIN first_visit f ON f.visitor_id = s.visitor_id AND f.occurred_at <= s.offered_at
+    LEFT JOIN handoff_resumes r ON r.origin_page = s.page_view_id
     WHERE :entry = 'all' OR :entry = CASE f.content_id WHEN 'visit_logged' THEN 'logged' WHEN 'visit_guest' THEN 'guest' ELSE 'direct' END
-    GROUP BY s.page_view_id, s.first_action_at, s.opened, s.copied
+    GROUP BY s.page_view_id, s.visitor_id, s.page_path, s.first_action_at, s.opened, s.copied
 ), handoff_summary AS (
     SELECT count(*) AS offered, count(*) FILTER (WHERE opened) AS opened, count(*) FILTER (WHERE copied) AS copied,
+           count(DISTINCT visitor_id) FILTER (WHERE page_path = '/desafio/todosantodia/') AS hotsite_browsers,
            count(first_action_at) AS attempted, count(*) FILTER (WHERE resumed_after_action) AS resumed,
            count(*) FILTER (WHERE resumed AND NOT coalesce(resumed_after_action,false)) AS resumed_without_action
     FROM handoff_matches
@@ -83,7 +96,7 @@ WITH dates AS (
     WHERE f.occurred_at IS NULL OR e.occurred_at >= f.occurred_at
     GROUP BY e.visitor_id, f.content_id, f.channel, f.campaign, d.channel, d.campaign
 ), order_context AS (
-    SELECT DISTINCT ON (page_view_id) page_view_id::text AS page_key, visitor_id, occurred_at
+    SELECT DISTINCT ON (page_view_id) page_view_id::text AS page_key, visitor_id, session_id, occurred_at, channel, campaign
     FROM events
     WHERE (event_kind = 'page_view' AND content_id IN ('payment_ready','payment_ready_app')) OR content_id = 'payment_click'
     ORDER BY page_view_id, (event_kind = 'page_view') DESC, occurred_at, visitor_id
@@ -114,7 +127,7 @@ WITH dates AS (
            o.paid_at,
            o.paid_at BETWEEN b.from_at AND b.until_at AS paid_in_period,
            nullif(o.receipt->>'linkId','') IS NOT NULL AS has_link,
-           v.visitor_id
+           v.visitor_id, v.page_key, v.session_id, v.occurred_at AS checkout_at, v.channel, v.campaign
     FROM current_orders o CROSS JOIN bounds b
     LEFT JOIN order_context v ON v.page_key = o.receipt->>'audience_page_view_id'
     WHERE o.created_at BETWEEN b.from_at AND b.until_at OR o.paid_at BETWEEN b.from_at AND b.until_at
@@ -151,13 +164,45 @@ WITH dates AS (
            count(*) FILTER (WHERE last_step='provider') AS stopped_provider,
            count(*) FILTER (WHERE last_step='already_enrolled') AS already_enrolled
     FROM people GROUP BY GROUPING SETS ((),(entry))
-), acquisition AS (
-    SELECT p.channel, p.campaign, count(*) FILTER (WHERE views>0) AS visitors,
-           count(*) FILTER (WHERE started) AS started, count(*) FILTER (WHERE last_step='paid') AS paid
+), first_payment AS (
+    -- The funnel counts one paid browser, even when several receipts share it.
+    SELECT DISTINCT ON (visitor_id) visitor_id, page_key, session_id, checkout_at, created_at, paid_at, channel, campaign
+    FROM orders
+    WHERE visitor_id IS NOT NULL AND created_in_period AND paid_in_period
+    ORDER BY visitor_id, paid_at, created_at, page_key
+), payment_routes AS (
+    SELECT o.visitor_id, r.channel, r.campaign,
+           r.page_view_id::text = o.page_key OR r.session_id = o.session_id AS same_checkout,
+           o.channel IN ('direct','unknown') AND o.campaign = '' AS unattributed_checkout,
+           rank() OVER (PARTITION BY o.visitor_id ORDER BY (r.page_view_id::text = o.page_key) DESC, r.resumed_at DESC) AS priority,
+           count(*) OVER (PARTITION BY o.visitor_id) AS candidates
+    FROM first_payment o
+    JOIN handoff_resumes r ON r.visitor_id = o.visitor_id
+      -- The resume event can follow its own page view. A later page cannot claim an earlier order.
+      AND (r.page_view_id::text = o.page_key OR r.resumed_at <= o.checkout_at)
+      AND r.resumed_at < o.created_at + interval '1 second' AND r.resumed_at <= o.paid_at
+      AND o.created_at <= r.offered_at + interval '24 hours'
+), paid_origin AS (
+    -- After a session change accept only one possible route and no competing checkout source.
+    SELECT visitor_id, min(channel) AS channel, min(campaign) AS campaign
+    FROM payment_routes
+    WHERE priority = 1 AND (same_checkout OR (unattributed_checkout AND candidates = 1))
+    GROUP BY visitor_id HAVING count(*) = 1
+), channel_counts AS (
+    -- Visits and starts belong to each measured browser. Move only the sale, never duplicate it.
+    SELECT p.channel, p.campaign, (p.views > 0)::integer AS visitors, p.started::integer AS started, 0 AS paid, 0 AS resumed_paid
     FROM people p
     WHERE :entry = 'all' OR p.entry = :entry
-    GROUP BY p.channel,p.campaign
-    ORDER BY visitors DESC,started DESC,p.channel,p.campaign LIMIT 15
+    UNION ALL
+    SELECT coalesce(h.channel,p.channel), coalesce(h.campaign,p.campaign), 0, 0, 1, (h.visitor_id IS NOT NULL)::integer
+    FROM people p
+    LEFT JOIN paid_origin h ON h.visitor_id = p.visitor_id
+    WHERE p.last_step = 'paid' AND (:entry = 'all' OR p.entry = :entry)
+), acquisition AS (
+    SELECT channel, campaign, sum(visitors) AS visitors, sum(started) AS started, sum(paid) AS paid, sum(resumed_paid) AS resumed_paid
+    FROM channel_counts
+    GROUP BY channel, campaign
+    ORDER BY visitors DESC, started DESC, channel, campaign LIMIT 15
 ), daily_visits AS (
     SELECT CAST(e.occurred_at AT TIME ZONE 'America/Sao_Paulo' AS date) AS day,
            count(DISTINCT e.visitor_id) FILTER (WHERE e.content_id IN ('visit_logged','visit_guest')) AS visitors,

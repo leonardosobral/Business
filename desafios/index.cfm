@@ -24,7 +24,11 @@
 <cfset VARIABLES.isTsd2027Dashboard = VARIABLES.challengeAccessTag EQ "todosantodia2027"/>
 <cfif VARIABLES.isTsd2027Dashboard>
     <cfheader name="Cache-Control" value="private, no-store"/>
-    <cfif (URL.tela ?: "") NEQ "funil">
+    <cfset VARIABLES.tsdBase = "/desafios/todosantodia/2027/"/>
+    <cfset VARIABLES.tsdDistances = (URL.tela ?: "") EQ "distancias"/>
+    <cfif VARIABLES.tsdDistances>
+        <cfinclude template="includes/todosantodia_distancias_backend.cfm"/>
+    <cfelseif (URL.tela ?: "") NEQ "funil">
         <cfinclude template="includes/todosantodia_2027_backend.cfm"/>
     </cfif>
 </cfif>
@@ -53,6 +57,8 @@
         <cfelse>
             <cfif VARIABLES.challengeAccessTag EQ "todosantodia">
                 <a class="btn btn-sm btn-outline-warning mb-3" href="/desafios/todosantodia/2027/">Painel da edição 2027</a>
+                <a class="btn btn-sm btn-outline-secondary mb-3" href="/desafios/todosantodia/2027/?tela=distancias">Revisar distâncias da Missão Lua</a>
+                <a class="btn btn-sm btn-outline-secondary mb-3" href="/portal/funil/campanhas/?campanha=missao-lua-2026">Funil da Missão Lua</a>
             </cfif>
             <cfinclude template="home.cfm"/>
         </cfif>

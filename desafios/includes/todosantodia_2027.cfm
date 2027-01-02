@@ -4,10 +4,10 @@
     <cfabort/>
 </cfif>
 
-<cfset VARIABLES.tsdBase = "/desafios/todosantodia/2027/"/>
 <cfset VARIABLES.tsdList = VARIABLES.tsdBase & "?tela=inscricoes"/>
 <cfset VARIABLES.tsdFunnel = (URL.tela ?: "") EQ "funil"/>
 <cfset VARIABLES.tsdRegistrations = (URL.tela ?: "") EQ "inscricoes"/>
+<cfset VARIABLES.tsdSummary = NOT (VARIABLES.tsdRegistrations OR VARIABLES.tsdFunnel OR VARIABLES.tsdDistances)/>
 <cfif VARIABLES.tsdRegistrations>
     <cfset VARIABLES.tsdPageLink = VARIABLES.tsdList & "&status=" & urlEncodedFormat(VARIABLES.tsdStatus) & "&busca=" & urlEncodedFormat(VARIABLES.tsdSearch)/>
 </cfif>
@@ -19,8 +19,10 @@
 <section class="pb-4" aria-labelledby="tsd-2027-title">
     <header class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3">
         <div>
-            <h1 class="h3 mb-1" id="tsd-2027-title">Todo Santo Dia 2027</h1>
-            <p class="text-muted mb-0">Audiência do hotsite, inscrições e pagamentos da edição virtual.</p>
+            <h1 class="h3 mb-1" id="tsd-2027-title">Todo Santo Dia<cfif NOT VARIABLES.tsdDistances> 2027</cfif></h1>
+            <cfif NOT VARIABLES.tsdDistances>
+                <p class="text-muted mb-0">Audiência do hotsite, inscrições e pagamentos da edição virtual.</p>
+            </cfif>
         </div>
         <a class="btn btn-sm btn-outline-secondary" href="/desafios/todosantodia/">
             <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i> Painel 2026
@@ -28,15 +30,20 @@
     </header>
 
     <nav class="d-flex flex-wrap gap-2 mb-3" aria-label="Painel Todo Santo Dia 2027">
-        <a class="btn btn-sm #(VARIABLES.tsdRegistrations OR VARIABLES.tsdFunnel) ? 'btn-outline-secondary' : 'btn-warning'#"
-           href="#VARIABLES.tsdBase#"<cfif NOT VARIABLES.tsdRegistrations AND NOT VARIABLES.tsdFunnel> aria-current="page"</cfif>>Resumo</a>
+        <a class="btn btn-sm #VARIABLES.tsdSummary ? 'btn-warning' : 'btn-outline-secondary'#"
+           href="#VARIABLES.tsdBase#"<cfif VARIABLES.tsdSummary> aria-current="page"</cfif>>Resumo</a>
         <a class="btn btn-sm #VARIABLES.tsdFunnel ? 'btn-warning' : 'btn-outline-secondary'#"
            href="#VARIABLES.tsdBase#?tela=funil"<cfif VARIABLES.tsdFunnel> aria-current="page"</cfif>>Funil do hotsite</a>
         <a class="btn btn-sm #VARIABLES.tsdRegistrations ? 'btn-warning' : 'btn-outline-secondary'#"
            href="#VARIABLES.tsdList#"<cfif VARIABLES.tsdRegistrations> aria-current="page"</cfif>>Inscrições</a>
+        <a class="btn btn-sm #VARIABLES.tsdDistances ? 'btn-warning' : 'btn-outline-secondary'#"
+           href="#VARIABLES.tsdBase#?tela=distancias"<cfif VARIABLES.tsdDistances> aria-current="page"</cfif>>Revisão de distâncias</a>
+        <a class="btn btn-sm btn-outline-secondary" href="/portal/funil/campanhas/?campanha=missao-lua-2026">Funil da Missão Lua</a>
     </nav>
 
-    <cfif VARIABLES.tsdFunnel>
+    <cfif VARIABLES.tsdDistances>
+        <cfinclude template="todosantodia_distancias.cfm"/>
+    <cfelseif VARIABLES.tsdFunnel>
         <cfinclude template="todosantodia_2027_funil.cfm"/>
     <cfelseif NOT VARIABLES.tsdRegistrations>
         <cfset VARIABLES.tsdMetrics = [

@@ -1,0 +1,132 @@
+#story-funnel {
+    container-type: inline-size;
+    color: var(--business-text);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+}
+#story-funnel :is(h1,h2,p,dl,dd) { margin: 0; }
+#story-funnel :is(h1,h2) { font-weight: 700; }
+#story-funnel h2 { font-size: 1.08rem; line-height: 1.35; }
+#story-funnel a { color: var(--business-link); }
+#story-funnel a:hover { text-decoration: underline; }
+#story-funnel :focus-visible { outline: 2px solid var(--business-focus); outline-offset: 3px; }
+#story-funnel :is(p,.story-period,.story-back,label) { font-size: .86rem; }
+#story-funnel :is(p,.story-period,label) { color: var(--business-ui-muted); }
+#story-funnel .business-panel { padding: 1.1rem; min-width: 0; }
+#story-funnel header, #story-funnel form, #story-funnel .story-period {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .55rem;
+}
+#story-funnel header { margin: .6rem 0 1rem; justify-content: space-between; }
+#story-funnel form { max-width: 100%; }
+#story-funnel select {
+    width: 18rem;
+    max-width: 100%;
+    min-width: 0;
+    height: 2.6rem;
+    color: var(--business-text);
+    background: var(--business-field);
+    border: 1px solid var(--business-control-border);
+    border-radius: .35rem;
+    font: inherit;
+    font-size: .9rem;
+    padding: 0 .5rem;
+}
+#story-funnel .btn {
+    min-height: 2.6rem;
+    background: var(--business-accent);
+    color: var(--business-on-accent);
+    font-weight: 700;
+    font-size: .86rem;
+    padding: .45rem 1rem;
+    text-transform: none;
+    box-shadow: none;
+}
+#story-funnel .btn:hover { filter: brightness(1.08); }
+#story-funnel .story-period { gap: .4rem 1rem; margin: .3rem 0 1rem; }
+#story-funnel .story-period strong { color: var(--business-text); overflow-wrap: anywhere; }
+#story-funnel :is(.story-kpis,.story-panels) { display: grid; gap: .9rem; }
+#story-funnel .story-kpis { grid-template-columns: repeat(5,minmax(0,1fr)); }
+#story-funnel .story-kpis article { display: flex; flex-direction: column; }
+#story-funnel .story-kpis article p { min-height: 2.9em; }
+#story-funnel .story-kpis h2 {
+    margin-bottom: auto;
+    font-size: .95rem;
+    font-weight: 500;
+    display: flex;
+    align-items: baseline;
+    gap: .5rem;
+}
+#story-funnel :is(.story-kpis i,.story-value span,.story-cross span) { color: var(--business-link); }
+#story-funnel .story-value, #story-funnel dd {
+    display: flex;
+    gap: .2rem .7rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+#story-funnel .story-value { margin: .55rem 0 .2rem; }
+#story-funnel .story-value strong { font-size: 2rem; line-height: 1.15; }
+#story-funnel .story-value span, #story-funnel .story-cross span { font-weight: 500; }
+#story-funnel .story-base { margin: .7rem 0 1.15rem; }
+#story-funnel .story-reach { display: flex; align-items: center; gap: .8rem; justify-content: space-between; flex-wrap: wrap; }
+#story-funnel .story-reach h2 { margin-bottom: .3rem; }
+#story-funnel .story-reach > strong { color: var(--business-link); font-size: 1.65rem; }
+#story-funnel .story-bell { margin-bottom: 1rem; }
+#story-funnel .story-bell p { margin-top: .45rem; }
+#story-funnel .story-bell p strong, #story-funnel .story-bell i { color: var(--business-link); }
+#story-funnel .story-bell table { width: 100%; table-layout: fixed; margin: .9rem 0; color: inherit; }
+#story-funnel .story-bell :is(td,th) { text-align: right; padding: .5rem 0; border-bottom: 1px solid var(--business-ui-border); }
+#story-funnel .story-bell th:first-child { width: 44%; text-align: left; }
+#story-funnel .story-bell thead th { color: var(--business-ui-muted); font-size: .84rem; font-weight: 500; }
+#story-funnel .story-bell tbody th { font-weight: 500; font-size: .92rem; }
+#story-funnel .story-bell td { font-weight: 700; font-size: 1.12rem; }
+#story-funnel .story-bell td:last-child { color: var(--business-link); }
+#story-funnel .story-panels { grid-template-columns: 1.55fr 1fr; }
+#story-funnel .story-panels h2 { margin-bottom: .3rem; }
+#story-funnel .story-panels dl { margin-top: 1rem; }
+#story-funnel dt { font-weight: 500; font-size: .92rem; }
+#story-funnel .story-actions div {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) auto;
+    gap: .25rem .7rem;
+    align-items: baseline;
+}
+#story-funnel .story-actions div + div { margin-top: .75rem; }
+#story-funnel .story-actions span { width: 4rem; text-align: right; color: var(--business-ui-muted); font-size: .88rem; }
+#story-funnel progress {
+    grid-column: 1 / -1;
+    appearance: none;
+    width: 100%;
+    height: .35rem;
+    background-color: var(--business-ui-border);
+    color: var(--business-accent);
+    border: none;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+#story-funnel progress::-webkit-progress-bar { background: transparent; }
+#story-funnel progress::-webkit-progress-value { background: var(--business-accent); }
+#story-funnel progress::-moz-progress-bar { background: var(--business-accent); }
+#story-funnel .story-cross div { padding: .9rem 0; border-top: 1px solid var(--business-ui-border); }
+#story-funnel .story-cross strong { font-size: 1.65rem; }
+#story-funnel .story-note { margin-top: 1rem; }
+@container (max-width: 945px) {
+    #story-funnel .story-kpis { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #story-funnel .story-kpis article:first-child { grid-column: 1/-1; }
+    #story-funnel .story-panels { grid-template-columns: minmax(0,1fr); }
+}
+@container (max-width: 520px) {
+    #story-funnel .story-reach { flex-direction: column-reverse; align-items: flex-start; gap: .3rem; }
+    #story-funnel form, #story-funnel select, #story-funnel .btn { width: 100%; }
+    #story-funnel .story-kpis { gap: .6rem; }
+    #story-funnel .business-panel { padding: .85rem; }
+    #story-funnel .story-kpis h2 { display: block; }
+    #story-funnel .story-kpis i { margin-right: .35rem; }
+    #story-funnel .story-value strong { font-size: 1.6rem; }
+    #story-funnel .story-period { display: grid; }
+}
+@container (max-width: 315px) {
+    #story-funnel .story-kpis, #story-funnel .story-actions div { grid-template-columns: minmax(0,1fr); }
+}

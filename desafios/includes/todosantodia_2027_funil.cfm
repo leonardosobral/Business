@@ -68,6 +68,7 @@
             <h3 class="h6">Do aplicativo ao navegador</h3>
             <dl class="mb-2">
                 <div class="d-flex justify-content-between gap-2"><dt>Telas com a opção de continuar no navegador</dt><dd>#lsNumberFormat(tsdHandoff.offered)#</dd></div>
+                <div class="d-flex justify-content-between gap-2"><dt>Navegadores que viram a orientação no hotsite</dt><dd>#lsNumberFormat(tsdHandoff.hotsite_browsers ?: 0)#</dd></div>
                 <div class="d-flex justify-content-between gap-2"><dt>Toques em abrir no navegador</dt><dd>#lsNumberFormat(tsdHandoff.opened)#</dd></div>
                 <div class="d-flex justify-content-between gap-2"><dt>Cópias pelo botão</dt><dd>#lsNumberFormat(tsdHandoff.copied)#</dd></div>
                 <div class="d-flex justify-content-between gap-2"><dt>Tentativas pelos botões</dt><dd>#lsNumberFormat(tsdHandoff.attempted)#</dd></div>
@@ -78,7 +79,7 @@
             <p class="small text-muted mb-2">Cada botão é contado uma vez por tela. Abrir e copiar na mesma tela contam como uma tentativa. O filtro considera a entrada no aplicativo. A retomada pode ocorrer nas 24 horas seguintes, inclusive em outro navegador.</p>
             <details class="small"><summary>Histórico por navegador</summary>
                 <ul class="mt-2 mb-1">
-                    <li>#lsNumberFormat(tsdSelected.in_app ?: 0)# viram as orientações no aplicativo</li>
+                    <li>#lsNumberFormat(tsdSelected.in_app ?: 0)# viram a orientação na tela de login do aplicativo</li>
                     <li>#lsNumberFormat(tsdSelected.copied ?: 0)# copiaram pelo botão</li>
                     <li>#lsNumberFormat(tsdSelected.resumed ?: 0)# abriram o link de retomada</li>
                     <li>#lsNumberFormat(tsdSelected.resumed_price ?: 0)# viram seu preço após retomar</li>
@@ -163,11 +164,14 @@
             <h3 class="h6 mb-1">Principais canais e campanhas</h3>
             <cfif arrayLen(tsdChannels)>
                 <div class="table-responsive"><table class="table table-sm align-middle mb-0">
-                    <thead><tr><th scope="col">Canal</th><th scope="col">Campanha</th><th scope="col" class="text-end">Visitou</th><th scope="col" class="text-end">Iniciou</th><th scope="col" class="text-end">Pagou com vínculo</th></tr></thead>
+                    <thead><tr><th scope="col">Canal</th><th scope="col">Campanha</th><th scope="col" class="text-end">Visitou</th><th scope="col" class="text-end">Iniciou</th><th scope="col" class="text-end">Pagou com vínculo</th><th scope="col" class="text-end">Desses, após retomada</th></tr></thead>
                     <tbody><cfloop array="#tsdChannels#" item="channel">
-                        <tr><th scope="row">#encodeForHTML(channel.channel EQ 'direct' ? 'Direto' : (channel.channel EQ 'unknown' ? 'Sem origem' : channel.channel))#</th><td>#encodeForHTML(channel.campaign ?: '—')#</td><td class="text-end">#lsNumberFormat(channel.visitors)#</td><td class="text-end">#lsNumberFormat(channel.started)#</td><td class="text-end">#lsNumberFormat(channel.paid)#</td></tr>
+                        <tr><th scope="row">#encodeForHTML(channel.channel EQ 'direct' ? 'Direto' : (channel.channel EQ 'unknown' ? 'Sem origem' : channel.channel))#</th><td>#encodeForHTML(channel.campaign ?: '—')#</td><td class="text-end">#lsNumberFormat(channel.visitors)#</td><td class="text-end">#lsNumberFormat(channel.started)#</td><td class="text-end">#lsNumberFormat(channel.paid)#</td><td class="text-end">#lsNumberFormat(channel.resumed_paid ?: 0)#</td></tr>
                     </cfloop></tbody>
                 </table></div>
+                <p class="small text-muted mt-2 mb-1">Instagram reúne as origens ig, instagram, instagram.com, l.instagram.com e www.instagram.com. As campanhas aparecem em linhas separadas.</p>
+                <p class="small text-muted mb-1">Visitas e inícios contam navegadores. Quem entra direto na inscrição ou troca de navegador pode iniciar sem visitar o hotsite naquele navegador.</p>
+                <p class="small text-muted mb-0">Quando o link identifica a retomada e o pedido é criado em até 24 horas após a orientação, o pagamento conta uma vez no canal e na campanha de origem. A última coluna mostra quantos desses pagamentos já estão no total. O filtro de entrada considera o navegador do pagamento.</p>
             <cfelse><p class="small text-muted mb-0">Nenhum canal com visitas ou inscrições registradas neste recorte.</p></cfif>
         </div></div>
         <p class="small text-muted mb-0">A medição usa identificadores de navegador e exclui tráfego interno identificado. Login é a situação na primeira visita ao hotsite no recorte. As preferências de privacidade e o uso de outros navegadores limitam a vinculação. Pedidos e pagamentos fora do funil continuam disponíveis em Inscrições.</p>
