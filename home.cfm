@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<cfset REQUEST.businessFixedDark = true/>
 <cfinclude template="/includes/estrutura/business_html.cfm"/>
 
 <cfprocessingdirective pageencoding="utf-8"/>
@@ -48,7 +49,6 @@
                 <a href="#como-comecar">Como começar</a>
                 <a href="#ecossistema">Ecossistema</a>
                 <a href="#faq">Dúvidas</a>
-                <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             </nav>
             <button type="button" class="login-button" data-login-open>Entrar <span aria-hidden="true">↗</span></button>
         </div>
@@ -294,7 +294,7 @@
                 <div class="g_id_signin"
                      data-type="standard"
                      data-size="large"
-                     data-theme="outline"
+                     data-theme="filled_black"
                      data-text="signin_with"
                      data-shape="rectangular"
                      data-logo_alignment="left"

@@ -1360,7 +1360,6 @@
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
     <h1>Importador YouTube</h1>
     <cfoutput>
         <p class="meta">

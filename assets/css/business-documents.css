@@ -26,7 +26,6 @@
         border-bottom: 1px solid var(--business-ui-border);
     }
     html[data-mdb-theme] .reports-bar-inner { row-gap: 4px; padding-block: 5px; }
-    html[data-mdb-theme] .reports-bar [data-business-theme-slot] { margin-left: auto; }
     html[data-mdb-theme] .reports-bar a[aria-current] { color: var(--business-link); }
     html[data-mdb-theme] .reports-bar a:hover { background: var(--business-ui-surface-strong); }
     html[data-mdb-theme] .reports-bar + main :is(#reports, .metrics, section) {

@@ -1,5 +1,6 @@
 <cfprocessingdirective pageencoding="utf-8"/>
 <cfset VARIABLES.template = "/cadastro/"/>
+<cfset REQUEST.businessFixedDark = true/>
 <!DOCTYPE html>
 <cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>

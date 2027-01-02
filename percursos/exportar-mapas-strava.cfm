@@ -109,7 +109,6 @@ function stravaMapBoolean(required any value) {
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main>
   <header>
     <div class="eyebrow">Road Runners Business</div>

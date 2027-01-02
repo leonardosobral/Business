@@ -64,7 +64,6 @@
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body style="margin:0; min-height:100vh; display:flex; flex-direction:column; gap:16px; align-items:center; justify-content:center; font-family:Arial,sans-serif; background:var(--business-light-panel, rgb(18,18,18)); color:var(--business-light-text, white);">
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
     <div style="text-align:center;">
         <strong>Saindo...</strong>
         <div style="font-size:13px; opacity:.75; margin-top:8px;">Limpando sua sessão local.</div>

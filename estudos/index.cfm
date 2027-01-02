@@ -18,6 +18,7 @@ loginReturn=avisosEspeciais ? '/estudos/?interesse=editorial' : '/estudos/?inter
 </cfscript>
 <!--- The Google sign-in frame needs the site origin. Never include the path, query or study URLs. --->
 <cfif NOT studyActor><cfheader name="Referrer-Policy" value="strict-origin"/></cfif>
+<cfset REQUEST.businessFixedDark = NOT studyActor/>
 <!doctype html>
 <cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
@@ -30,7 +31,6 @@ loginReturn=avisosEspeciais ? '/estudos/?interesse=editorial' : '/estudos/?inter
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body class="study-library"<cfif avisosEspeciais> data-tab="especiais"</cfif>>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header class="top">
   <a href="https://roadrunners.run/estudos/" class="brand"><img src="/estudos/leitor/assets/road-runners.png" width="154" alt="Road Runners"></a>
   <a href="https://roadrunners.run/estudos/">← Catálogo de estudos</a>
@@ -55,7 +55,7 @@ loginReturn=avisosEspeciais ? '/estudos/?interesse=editorial' : '/estudos/?inter
       </cfif>
       <p class="muted">O cadastro é gratuito. Você escolhe se quer receber o aviso por e-mail.</p>
     </div>
-    <div class="login-box"><div id="g_id_onload" data-client_id="921450846888-qa9a1alk06v6i0ao4jbiihdfrn8j7528.apps.googleusercontent.com" data-callback="studyGoogleLogin" data-nonce="<cfoutput>#encodeForHTMLAttribute(SESSION.businessLoginNonce)#</cfoutput>" data-auto_select="false" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-size="large" data-theme="outline" data-text="continue_with" data-shape="rectangular"></div></div>
+    <div class="login-box"><div id="g_id_onload" data-client_id="921450846888-qa9a1alk06v6i0ao4jbiihdfrn8j7528.apps.googleusercontent.com" data-callback="studyGoogleLogin" data-nonce="<cfoutput>#encodeForHTMLAttribute(SESSION.businessLoginNonce)#</cfoutput>" data-auto_select="false" data-auto_prompt="false"></div><div class="g_id_signin" data-type="standard" data-size="large" data-theme="filled_black" data-text="continue_with" data-shape="rectangular"></div></div>
   </section>
 <script>
 // O retorno do login aceita apenas as rotas já permitidas pelo Business.

@@ -4,12 +4,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite de acesso | Road Runners Business</title>
 <!--- The invite CSP blocks all scripts, external stylesheets, fonts and images.
-      Use the saved preference on entry and a local control outside the decision form. --->
+      Use the saved preference rendered on the html element. --->
 <style>
 <cfoutput>#fileRead(expandPath('../assets/css/runpro-stripes.css'), 'utf-8')#</cfoutput>
 * { box-sizing: border-box; }
 body { margin: 0; font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
-#invite-light { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
 main {
     --business-background: #222; --business-panel: #262626; --business-text: #fff;
     --business-muted: #bdbdbd; --business-link: #f4b120; --business-ui-border-strong: #777;
@@ -18,7 +17,7 @@ main {
     min-height: 100vh; padding: clamp(12px, 4vh, 44px) 12px;
     background: var(--business-background); color: var(--business-text);
 }
-#invite-light:checked + main {
+html[data-mdb-theme="light"] main {
     --business-background: #f5f5f5; --business-panel: #fff; --business-text: #191919;
     --business-muted: #565656; --business-link: #704900; --business-ui-border-strong: #858585;
     color-scheme: light;
@@ -27,15 +26,12 @@ main {
 .rp-access-body, .rp-access-intro { padding: clamp(16px, 4vw, 28px); }
 .rp-access-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: #101010; color: white; border-radius: 7px 7px 0 0; }
 .rp-access-intro svg { width: 116px; height: auto; display: block; }
-#invite-light:checked + main .rp-access-intro { background: var(--business-panel); color: var(--business-text); }
-#invite-light:checked + main .rp-access-intro svg [fill="#ffffff"] { fill: #333333; }
+html[data-mdb-theme="light"] main .rp-access-intro { background: var(--business-panel); color: var(--business-text); }
+html[data-mdb-theme="light"] main .rp-access-intro svg [fill="#ffffff"] { fill: #333333; }
 @media print {
     .rp-access-intro { background: transparent; color: #151515; }
     .rp-access-intro svg [fill="#ffffff"] { fill: #333333; }
 }
-.rp-access-intro label { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 0 12px; }
-.rp-access-intro label::before { content: ""; width: 14px; height: 14px; border: 2px solid; border-radius: 50%; margin-right: 14px; }
-#invite-light:checked + main .rp-access-intro label::before { background: currentColor; transform: translateX(14px); }
 .rp-access-intro h1 { margin: 0; flex-basis: 100%; font: 800 clamp(1.5rem, 4vw, 2.5rem)/1.1 system-ui, sans-serif; text-transform: uppercase; }
 .rp-access-body a { color: var(--business-link); text-underline-offset: 3px; }
 .rp-access-body p { margin: 0 0 1rem; }
@@ -43,22 +39,16 @@ main {
 .rp-access-body :is([role="alert"],[role="note"]) { border-left: 4px solid var(--business-accent); padding: .6rem .8rem; }
 .muted { color: var(--business-muted); }
 form { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
-button, .rp-access-intro label { font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--business-accent); min-height: 44px; border-radius: 6px; }
+button { font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--business-accent); min-height: 44px; border-radius: 6px; }
 button { flex: 1 1 15rem; padding: .7rem 1rem; background: var(--business-accent); color: #111; }
 button[value="reject"] { background: transparent; color: inherit; border-color: var(--business-ui-border-strong); }
-#invite-light:checked + main .rp-access-intro label { color: #111; background: var(--business-accent); }
-:focus-visible, #invite-light:focus-visible + main .rp-access-intro label { outline: 3px solid currentColor; outline-offset: 4px; }
-#invite-light:focus-visible + main .rp-access-intro label { outline-color: var(--business-text); }
-.rp-access-intro small { flex-basis: 100%; text-align: right; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 </style>
 </head>
 <body class="rp-access">
-<input type="checkbox" role="switch" id="invite-light" aria-describedby="invite-theme-note"<cfif REQUEST.businessTheme EQ 'light'> checked</cfif>>
 <main><div class="rp-access-card">
 <header class="rp-access-intro runpro-stripes">
     <a href="/" aria-label="Início do Road Runners Business"><cfoutput>#fileRead(expandPath('../lib/images/business-compact.svg'), 'utf-8')#</cfoutput></a>
-    <label for="invite-light">Tema claro</label>
-    <small id="invite-theme-note">A mudança de tema vale apenas nesta tela.</small>
     <h1>Convite de acesso</h1>
 </header>
 <div class="rp-access-body">

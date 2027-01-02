@@ -108,7 +108,6 @@
 </head>
 
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 
     <cfif NOT isDefined("REQUEST.businessIdentity.id")>
 

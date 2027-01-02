@@ -31,7 +31,6 @@
         <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
     <body class="business-body">
-        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
         <main class="container py-5">
             <div class="card shadow-0">
                 <div class="card-body">

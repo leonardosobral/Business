@@ -9,7 +9,8 @@ public class RunProCadastroPreview {
             Path dir = Path.of(args[0]).toAbsolutePath();
             Path fixture = dir.resolve("fixture");
             Files.createDirectories(dir.resolve("public"));
-            for (String path : new String[]{"cadastro/index.cfm", "cadastro/home.cfm", "cadastro/includes/form.cfm"}) {
+            for (String path : new String[]{"cadastro/index.cfm", "cadastro/home.cfm", "cadastro/includes/form.cfm",
+                    "includes/estrutura/business_html.cfm", "includes/estrutura/theme_head.cfm"}) {
                 Files.createDirectories(fixture.resolve(path).getParent());
                 Files.copy(Path.of(path), fixture.resolve(path), StandardCopyOption.REPLACE_EXISTING);
             }

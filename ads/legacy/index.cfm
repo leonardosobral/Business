@@ -19,7 +19,6 @@
         <cfinclude template="/includes/estrutura/theme_head.cfm"/>
     </head>
     <body class="business-body">
-        <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
         <main class="runpro-main-content px-3 py-5">
             <div class="card shadow-0 mx-auto" style="max-width: 42rem;">
                 <div class="card-body">

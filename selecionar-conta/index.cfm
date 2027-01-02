@@ -39,7 +39,6 @@
             <cfif NOT REQUEST.businessAccessInvalid AND NOT structIsEmpty(VARIABLES.pickerContext)>
                 <a href="/">Voltar ao painel</a>
             </cfif>
-            <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             <a href="/logout.cfm">Sair</a>
         </div>
     </header>

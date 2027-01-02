@@ -194,7 +194,6 @@ a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <header><b>ROAD RUNNERS · INTELIGÊNCIA SOBRE CORRIDA</b><a href="/estudo/central/?aba=lancamentos#maratonas">Central de lançamento</a></header>
 <div class="hero">
 <p class="eyebrow">ESTUDO WEB · MARATONAS DO BRASIL · FONTES RENOVADAS09/11/2026</p>

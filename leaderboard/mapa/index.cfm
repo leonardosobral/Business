@@ -23,7 +23,6 @@
 <body>
 
 <div id="controls">
-  <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
 
       <button id="startBtn">▶ Start</button>
       <button id="pauseBtn">⏸ Pause</button>

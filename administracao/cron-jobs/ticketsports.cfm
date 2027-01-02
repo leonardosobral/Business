@@ -86,7 +86,6 @@ try {
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main>
   <header><img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="116" height="17"><a href="/administracao/cron-jobs/">Cron jobs</a></header>
   <small>MARATONA INTERNACIONAL DE FLORIPA 2027 · 88278</small>

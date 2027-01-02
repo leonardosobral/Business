@@ -95,7 +95,6 @@
 </head>
 
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <cfif NOT VARIABLES.saudeSchemaReady OR NOT qSaudeEvento.recordcount>
     <main class="saude-unavailable">
         <div class="saude-unavailable__card runpro-stripes">

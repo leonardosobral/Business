@@ -189,7 +189,6 @@
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
 <body>
-<div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main class="saude-access-page">
     <section class="saude-access-card runpro-stripes">
         <div class="saude-brand-mark"><i class="fa-solid fa-kit-medical"></i></div>
