@@ -9,7 +9,6 @@
     <title>Solicitar acesso | Road Runners Business</title>
     <meta name="description" content="Solicite acesso ao Business com sua conta Google e CPF ou CNPJ. Cadastre seu negócio ou peça acesso a uma conta existente."/>
     <link rel="canonical" href="https://business.roadrunners.run/cadastro/"/>
-    <link rel="icon" href="/favicon.ico"/>
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1"/>

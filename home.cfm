@@ -12,7 +12,6 @@
     <meta name="description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o Road Runners Business, a plataforma de negócios do RunnerHub."/>
     <meta name="author" content="RunnerHub"/>
     <link rel="canonical" href="https://business.roadrunners.run/"/>
-    <link rel="shortcut icon" href="/favicon.ico"/>
 
     <meta property="og:type" content="website"/>
     <meta property="og:locale" content="pt_BR"/>
