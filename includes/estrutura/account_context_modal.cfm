@@ -32,7 +32,7 @@
     <div class="modal-content">
       <div class="modal-header picker-intro">
         <div>
-          <img src="/lib/images/runpro.svg" alt="RunPro" width="100" height="29">
+          <img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="100" height="14">
           <h2 class="modal-title" id="businessAccountContextModalLabel"><cfif VARIABLES.businessAccountModalRequired>Escolha uma conta<cfelse>Trocar conta</cfif></h2>
         </div>
         <cfif NOT VARIABLES.businessAccountModalRequired>
@@ -79,9 +79,10 @@
                 <input type="hidden" name="business_account_context_redirect" value="#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#"/>
                 <button class="business-account-option-button <cfif VARIABLES.businessAccountOptionActive>is-active</cfif>" type="submit" <cfif NOT VARIABLES.businessAccountOptionEnabled>disabled</cfif>>
                   <span class="business-account-option-icon picker-mark" aria-hidden="true">
+                    <i class="fa-solid fa-building"></i>
                     <cfif len(VARIABLES.businessAccountOptionLogo)>
-                      <img src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
-                    <cfelse><i class="fa-solid fa-building"></i></cfif>
+                      <img class="business-account-option-logo" src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                    </cfif>
                   </span>
                   <span class="business-account-option-copy">
                     <span class="business-account-option-name">#encodeForHTML(qBusinessAccountContextOptions.nome_conta)#</span>
@@ -110,9 +111,10 @@
                 <input type="hidden" name="business_account_context_redirect" value="#encodeForHTMLAttribute(VARIABLES.businessAccountModalRedirect)#"/>
                 <button class="business-account-option-button <cfif VARIABLES.businessAccountOptionActive>is-active</cfif>" type="submit">
                   <span class="business-account-option-icon picker-mark" aria-hidden="true">
+                    <i class="fa-solid fa-building"></i>
                     <cfif len(VARIABLES.businessAccountOptionLogo)>
-                      <img src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
-                    <cfelse><i class="fa-solid fa-building"></i></cfif>
+                      <img class="business-account-option-logo" src="#encodeForHTMLAttribute(VARIABLES.businessAccountOptionLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
+                    </cfif>
                   </span>
                   <span class="business-account-option-copy">
                     <span class="business-account-option-name">#encodeForHTML(qBusinessAccountContextAccounts.nome_conta)#</span>

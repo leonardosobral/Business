@@ -189,7 +189,7 @@ body > .business-shell-header:has(> .runpro-client-account) ~ main { --business-
         gap: 0 4px;
         padding: 4px 8px 0;
     }
-    #main-navbar .runpro-navbar-brand { width: min(104px,100%); height: auto; }
+    #main-navbar .runpro-navbar-brand { width: min(126px,100%); height: auto; }
     #main-navbar .navbar-nav { grid-row: 1; grid-column: 3; gap: 0; }
     #main-navbar .business-navbar-account-context {
         grid-area: 2 / 1 / 3 / -1;
@@ -210,6 +210,9 @@ body > .business-shell-header:has(> .runpro-client-account) ~ main { --business-
     .runpro-client-account img { width: 98px; height: auto; margin-right: auto; }
     .business-shell-header .runpro-client-account a { padding-inline: 8px; }
     .business-shell-header .business-delegated-navigation + nav { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 360px) {
+    #main-navbar .runpro-navbar-brand { width: min(104px,100%); }
 }
 @media (max-width: 359.98px) {
     #main-navbar :is(.runpro-toggle,.nav-link) { min-width: 40px; }

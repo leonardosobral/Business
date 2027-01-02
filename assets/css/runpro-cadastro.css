@@ -232,7 +232,7 @@ body.runpro-registration-body main.cadastro-shell {
   border-right: 1px solid var(--cadastro-line);
   background:
     linear-gradient(to bottom, rgba(18, 18, 18, .14), rgba(18, 18, 18, .96)),
-    url("/assets/img/runpro-og.png") 62% center / cover;
+    url("/assets/img/runpro-public/orla.svg") 62% center / cover;
   flex-direction: column;
 }
 

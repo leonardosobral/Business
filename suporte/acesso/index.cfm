@@ -26,7 +26,7 @@ try {
 }catch(BusinessSupport.Forbidden e){supportError=e.message;cfheader(statuscode=403);}
 catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente novamente.';cfheader(statuscode=503);writeLog(file='business_auth',type='error',text='Business support transition rejected: ' & e.type);}
 </cfscript>
-<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acesso de suporte | RunPro</title>
+<!doctype html><cfinclude template="/includes/estrutura/business_html.cfm"/><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Acesso de suporte | Road Runners Business</title>
 <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
 <link rel="stylesheet" media="screen" href="/assets/css/runpro-standalone.css?v=20261207-1">
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
@@ -34,7 +34,7 @@ catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente 
 <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main><div class="rp-access-card">
 <header class="rp-access-intro runpro-stripes">
-    <a href="/" aria-label="Início do RunPro"><img src="/lib/images/runpro.svg" alt="RunPro" width="116" height="34"></a>
+    <a href="/" aria-label="Início do Road Runners Business"><img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="116" height="17"></a>
     <h1>Acesso de suporte</h1>
 </header>
 <div class="rp-access-body">
@@ -42,8 +42,8 @@ catch(any e){supportError='Não foi possível abrir a sessão de suporte. Tente 
 <cfelseif supportActive><p>A sessão de suporte já está ativa. Use o botão abaixo para voltar ao administrador.</p>
 <cfelse><cfoutput>
 <p>Você vai acessar como <strong>#encodeForHTML(supportTarget.name)#</strong><br>#encodeForHTML(supportTarget.email)#</p>
-<p>Durante 30 minutos, o RunPro usará somente as permissões desse usuário. Suas ações serão registradas como suporte realizado pelo seu administrador.</p>
-<p role="note">A troca vale para todas as abas do RunPro neste perfil do navegador. Alterações afetam os dados reais do usuário.</p>
+<p>Durante 30 minutos, o Business usará somente as permissões desse usuário. Suas ações serão registradas como suporte realizado pelo seu administrador.</p>
+<p role="note">A troca vale para todas as abas do Business neste perfil do navegador. Alterações afetam os dados reais do usuário.</p>
 <form method="post" action="/suporte/acesso/"><input type="hidden" name="action" value="start"><input type="hidden" name="csrf" value="#encodeForHTMLAttribute(supportToken)#"><input type="hidden" name="user_id" value="#supportTarget.id#">
 <label><input type="checkbox" name="confirmed" value="1" required>Confirmo o acesso de suporte a este usuário.</label><button type="submit">Entrar como #encodeForHTML(supportTarget.name)#</button></form>
 <p><a href="/administracao/usuarios/?user_id=#supportTarget.id#">Cancelar e voltar</a></p>

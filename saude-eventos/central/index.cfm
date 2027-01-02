@@ -84,7 +84,7 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="robots" content="noindex,nofollow"/>
-    <title>Central de Saúde · RunPro</title>
+    <title>Central de Saúde · Road Runners Business</title>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -100,12 +100,12 @@
     <main class="saude-unavailable">
         <div class="saude-unavailable__card runpro-stripes">
             <div class="saude-brand-mark"><i class="fa-solid fa-kit-medical"></i></div>
-            <span class="saude-eyebrow">RunPro · Saúde</span>
+            <span class="saude-eyebrow">Business · Saúde</span>
             <h1>Nenhuma operação disponível</h1>
             <p><cfif VARIABLES.saudeSchemaReady>Nenhuma operação de saúde ativa está vinculada à conta selecionada. Configure um evento em <strong>Gestão do evento → Operação de saúde</strong>.<cfelse>A configuração da central de saúde ainda não foi concluída no servidor.</cfif></p>
             <div class="saude-unavailable__actions">
                 <cfif NOT VARIABLES.saudeIsMedical><a href="/saude-eventos/"><i class="fa-solid fa-sliders"></i>Gerenciar operações</a></cfif>
-                <a href="/" class="is-secondary"><i class="fa-solid fa-arrow-left"></i>Voltar ao RunPro</a>
+                <a href="/" class="is-secondary"><i class="fa-solid fa-arrow-left"></i>Voltar ao Business</a>
             </div>
         </div>
     </main>
@@ -115,7 +115,7 @@
         <div class="saude-brand">
             <div class="saude-brand-mark"><i class="fa-solid fa-kit-medical"></i></div>
             <div>
-                <span>RunPro</span>
+                <span>Business</span>
                 <strong>Central de Saúde</strong>
             </div>
         </div>

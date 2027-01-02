@@ -29,7 +29,7 @@
     place-items: center;
     min-height: 44px;
 }
-#main-sidenav .business-sidenav-logo img { display: block; width: 142px; height: auto; }
+#main-sidenav .business-sidenav-logo img { display: block; width: 188px; height: auto; }
 #main-sidenav .business-sidenav-close {
     display: none;
     width: 44px;
@@ -164,7 +164,7 @@
 @media (max-width: 1199.98px) {
     #main-sidenav { --brand-height: 60px; height: 100dvh; }
     #main-sidenav .business-sidenav-brand { justify-content: space-between; padding: 0 8px 0 14px; }
-    #main-sidenav .business-sidenav-logo img { width: 124px; }
+    #main-sidenav .business-sidenav-logo img { width: 138px; content: var(--business-logo-compact); }
     #main-sidenav .business-sidenav-close { display: block; }
     #main-sidenav :is(.sidenav-link,.business-sidenav-section-toggle) { min-height: 44px; }
     #main-sidenav .business-sidenav-search input { min-height: 44px; font-size: 1rem; }

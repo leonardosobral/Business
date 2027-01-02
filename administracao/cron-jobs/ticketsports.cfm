@@ -88,7 +88,7 @@ try {
 <body>
 <div class="business-theme-standalone"><cfinclude template="/includes/estrutura/theme_switch.cfm"/></div>
 <main>
-  <header><img src="/lib/images/runpro.svg" alt="RunPro" width="116"><a href="/administracao/cron-jobs/">Cron jobs</a></header>
+  <header><img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="116" height="17"><a href="/administracao/cron-jobs/">Cron jobs</a></header>
   <small>MARATONA INTERNACIONAL DE FLORIPA 2027 · 88278</small>
   <h1>Webhook da Ticket Sports</h1>
   <section>

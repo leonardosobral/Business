@@ -7,7 +7,7 @@
 
 <cfset VARIABLES.businessHomeDashboardReady = VARIABLES.businessHomeAccountIds NEQ "0"/>
 <cfset VARIABLES.businessHomeDashboardError = ""/>
-<cfset VARIABLES.businessHomeAccountTitle = "Conta RunPro"/>
+<cfset VARIABLES.businessHomeAccountTitle = "Conta Business"/>
 <cfset VARIABLES.businessHomeAccountSubtitle = "Resumo da operação da conta"/>
 <cfset VARIABLES.businessHomeSaldoAds = 0/>
 <cfset VARIABLES.businessHomeVouchersResgatados = 0/>
@@ -38,7 +38,7 @@
             <cfset VARIABLES.businessHomeAccountTitle = qBusinessHomeAccounts.nome_conta/>
             <cfset VARIABLES.businessHomeAccountSubtitle = "Conta " & lCase(qBusinessHomeAccounts.status)/>
         <cfelseif qBusinessHomeAccounts.recordcount GT 1>
-            <cfset VARIABLES.businessHomeAccountTitle = qBusinessHomeAccounts.recordcount & " contas RunPro"/>
+            <cfset VARIABLES.businessHomeAccountTitle = qBusinessHomeAccounts.recordcount & " contas Business"/>
             <cfset VARIABLES.businessHomeAccountSubtitle = "Resumo consolidado das contas vinculadas"/>
         </cfif>
 
@@ -246,7 +246,7 @@
     <section class="business-account-dashboard business-page" aria-labelledby="account-title">
         <header class="account-hero">
             <div>
-                <span class="account-kicker">RunPro <b aria-hidden="true">/</b>
+                <span class="account-kicker">Business <b aria-hidden="true">/</b>
                     <cfif structKeyExists(VARIABLES,"businessAccountSimulationActive") AND VARIABLES.businessAccountSimulationActive>Simulação de conta<cfelse>Painel da conta</cfif>
                 </span>
                 <cfoutput>

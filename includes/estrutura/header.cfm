@@ -6,8 +6,8 @@
 </cfif>
 
 <link rel="stylesheet" href="/assets/css/business-shell.css?v=20261024-1"/>
-<link rel="stylesheet" href="/assets/css/runpro-navbar.css?v=20261207-1"/>
-<link rel="stylesheet" href="/assets/css/runpro-sidenav.css?v=20261206"/>
+<link rel="stylesheet" href="/assets/css/runpro-navbar.css?v=20270102-1"/>
+<link rel="stylesheet" href="/assets/css/runpro-sidenav.css?v=20270102-1"/>
 <link rel="stylesheet" href="/assets/css/runpro-main-width.css?v=20261207-1"/>
 <link rel="stylesheet" href="/assets/css/runpro-module-width.css?v=20261207-1"/>
 <!--- Dedicated workspaces have their own layout. Limit the shared styling to

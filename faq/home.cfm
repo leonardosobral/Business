@@ -71,7 +71,7 @@
           <div class="faq-kicker mb-2">Perguntas frequentes</div>
           <h3 class="mb-2">FAQ</h3>
           <p class="faq-intro mb-3">
-            Respostas rápidas para empresas, organizadores e equipes que usam o Run Pro para cuidar dos seus eventos, campanhas e cupons no RoadRunners.
+            Respostas rápidas para empresas, organizadores e equipes que usam o Business para cuidar dos seus eventos, campanhas e cupons no RoadRunners.
           </p>
           <div class="mb-4">
             <span class="faq-tag">Acesso</span>
@@ -89,12 +89,12 @@
             <div class="accordion-item">
               <h2 class="accordion-header" id="faqHeadingOne">
                 <button class="accordion-button" type="button" data-mdb-collapse-init data-mdb-target="#faqCollapseOne" aria-expanded="true" aria-controls="faqCollapseOne">
-                  O que é o Run Pro?
+                  O que é o Road Runners Business?
                 </button>
               </h2>
               <div id="faqCollapseOne" class="accordion-collapse collapse show" aria-labelledby="faqHeadingOne" data-mdb-parent="#faqBusinessAccordion">
                 <div class="accordion-body">
-                  É a área Business do RunnerHub para empresas que organizam, divulgam ou operam eventos. Por aqui você acompanha provas vinculadas à sua conta, completa informações importantes, ativa créditos de divulgação, cria campanhas de destaque e consulta cupons.
+                  É a plataforma do RunnerHub para empresas que organizam, divulgam ou operam eventos. Por aqui você acompanha provas vinculadas à sua conta, completa informações importantes, ativa créditos de divulgação, cria campanhas de destaque e consulta cupons.
                 </div>
               </div>
             </div>
@@ -141,7 +141,7 @@
             <div class="accordion-item">
               <h2 class="accordion-header" id="faqHeadingFive">
                 <button class="accordion-button collapsed" type="button" data-mdb-collapse-init data-mdb-target="#faqCollapseFive" aria-expanded="false" aria-controls="faqCollapseFive">
-                  Como faço login no Run Pro?
+                  Como faço login no Business?
                 </button>
               </h2>
               <div id="faqCollapseFive" class="accordion-collapse collapse" aria-labelledby="faqHeadingFive" data-mdb-parent="#faqBusinessAccordion">

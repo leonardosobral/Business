@@ -93,13 +93,13 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>Solicitação de acesso | RunPro</title>
+    <title>Solicitação de acesso | Road Runners Business</title>
     <meta name="robots" content="noindex,nofollow"/>
     <link rel="icon" href="/favicon.ico"/>
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1"/>
-    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261207-1"/>
+    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20270102-1"/>
     <link rel="stylesheet" href="/assets/css/runpro-registration.css?v=20261207-1"/>
     <link rel="stylesheet" href="/assets/css/runpro-status.css?v=20261207-1"/>
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
@@ -108,8 +108,8 @@
     <a href="#solicitacao" class="skip-link">Ir para a solicitação</a>
     <header class="site-header">
         <div class="container header-inner">
-            <a href="/" class="brand" aria-label="RunPro, voltar ao início">
-                <img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/>
+            <a href="/" class="brand" aria-label="Road Runners Business, voltar ao início">
+                <img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="244" height="25"/>
             </a>
             <cfinclude template="/includes/estrutura/theme_switch.cfm"/>
             <a href="/logout.cfm" class="login-button">Sair <span aria-hidden="true">↗</span></a>
@@ -124,7 +124,7 @@
         <main id="solicitacao" tabindex="-1" class="hero cadastro-main business-pending-page">
             <div class="container cadastro-layout">
                 <div class="cadastro-intro">
-                    <span class="kicker">RunPro <b aria-hidden="true">/</b> Solicitação de acesso</span>
+                    <span class="kicker">Business <b aria-hidden="true">/</b> Solicitação de acesso</span>
                     <cfoutput>
                         <h1>#encodeForHTML(VARIABLES.pendingRegistrationTitle)# <em>#encodeForHTML(VARIABLES.pendingRegistrationState)#.</em></h1>
                         <p>#encodeForHTML(VARIABLES.pendingRegistrationMessage)#</p>

@@ -23,7 +23,7 @@
       <cfset VARIABLES.knowledgeStoreHttp=val(vickyKnowledgeStoreResponse.statusCode&"")/>
       <cfif VARIABLES.knowledgeStoreHttp EQ 404>
         <cfset VARIABLES.vickyKnowledgeIndexState="missing"/>
-        <cfset VARIABLES.vickyKnowledgeIndexMessage="O projeto OpenAI usado pelo RunPro não encontrou o índice configurado."/>
+        <cfset VARIABLES.vickyKnowledgeIndexMessage="O projeto OpenAI usado pelo Business não encontrou o índice configurado."/>
       <cfelseif VARIABLES.knowledgeStoreHttp EQ 200 AND isJSON(vickyKnowledgeStoreResponse.fileContent)>
         <cfset VARIABLES.knowledgeStorePayload=deserializeJSON(vickyKnowledgeStoreResponse.fileContent)/>
         <cfif isStruct(VARIABLES.knowledgeStorePayload)

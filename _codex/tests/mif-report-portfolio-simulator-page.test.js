@@ -174,7 +174,7 @@ test('simulator preserves repeated channel parameters through the authenticated 
 
 test('simulator header exposes global navigation and highlights simulator', () => {
   assert.match(page, /class=["']report-brand["']/i);
-  assert.match(page, /src=["']\/lib\/images\/runpro\.svg["']/i);
+  assert.match(page, /src=["']\/lib\/images\/business-compact\.svg["']/i);
   assert.match(page, /href=["']\/relatorios\/maratona-floripa-2026\/["'][^>]*>Visão geral</i);
   assert.match(page, /href=["']\/relatorios\/maratona-floripa-2026\/canais\/["'][^>]*>Canais</i);
   assert.match(page, /href=["']\/relatorios\/maratona-floripa-2026\/portfolio\/["'][^>]*>Portfólio 2027</i);

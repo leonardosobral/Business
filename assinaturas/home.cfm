@@ -48,7 +48,7 @@
             <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
               <div>
                 <div class="business-label mb-1">Plano atual</div>
-                <h4 class="mb-1">Run Pro</h4>
+                <h4 class="mb-1">Business</h4>
                 <p class="text-muted mb-0">
                   Base operacional para gerenciar eventos, inscrições, campanhas, cupons e usuários da empresa.
                 </p>
@@ -124,7 +124,7 @@
               <div class="business-panel p-3 h-100">
                 <div class="d-flex justify-content-between align-items-start gap-3 mb-3">
                   <div>
-                    <h5 class="mb-1">Incluído no Run Pro</h5>
+                    <h5 class="mb-1">Incluído no Business</h5>
                     <p class="text-muted small mb-0">Recursos operacionais já considerados no fluxo principal do Business.</p>
                   </div>
                 </div>

@@ -1,6 +1,6 @@
 <cfif structKeyExists(REQUEST,"businessAccessContext") AND REQUEST.businessAccessContext.accessMode EQ "DELEGATED">
     <nav aria-label="Conta ativa" class="business-delegated-navigation runpro-client-account">
-        <img src="/lib/images/runpro.svg" alt="RunPro" width="126" height="36">
+        <img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="126" height="18">
         <span class="runpro-client-name">Acesso pela gestora<cfoutput><strong>#encodeForHTML(VARIABLES.businessActiveAccountName)#</strong></cfoutput></span>
         <cfinclude template="theme_switch.cfm"/>
         <a href="/selecionar-conta/">Trocar conta</a> <a href="/logout.cfm">Sair</a>
@@ -191,10 +191,10 @@
             <i class="fas fa-bars" aria-hidden="true"></i>
         </button>
 
-        <img class="runpro-navbar-brand d-xl-none" src="/lib/images/runpro.svg" width="100" height="29" alt="RunPro">
+        <img class="business-wordmark-compact runpro-navbar-brand d-xl-none" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="126" height="18">
 
         <!-- Account context -->
-        <cfset VARIABLES.businessNavbarAccountName = "RunPro"/>
+        <cfset VARIABLES.businessNavbarAccountName = "Business"/>
         <cfif isDefined("VARIABLES.businessActiveAccountName") AND len(trim(VARIABLES.businessActiveAccountName))>
             <cfset VARIABLES.businessNavbarAccountName = VARIABLES.businessActiveAccountName/>
         <cfelseif isDefined("VARIABLES.businessPendingAccountName") AND len(trim(VARIABLES.businessPendingAccountName))>

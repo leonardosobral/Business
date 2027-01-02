@@ -2,7 +2,7 @@
 <!doctype html>
 <cfinclude template="/includes/estrutura/business_html.cfm"/>
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite de acesso | RunPro</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite de acesso | Road Runners Business</title>
 <!--- The invite CSP blocks all scripts, external stylesheets, fonts and images.
       Use the saved preference on entry and a local control outside the decision form. --->
 <style>
@@ -28,10 +28,10 @@ main {
 .rp-access-intro { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; background: #101010; color: white; border-radius: 7px 7px 0 0; }
 .rp-access-intro svg { width: 116px; height: auto; display: block; }
 #invite-light:checked + main .rp-access-intro { background: var(--business-panel); color: var(--business-text); }
-#invite-light:checked + main .rp-access-intro svg [fill="#ffffff"] { fill: #151515; }
+#invite-light:checked + main .rp-access-intro svg [fill="#ffffff"] { fill: #333333; }
 @media print {
     .rp-access-intro { background: transparent; color: #151515; }
-    .rp-access-intro svg [fill="#ffffff"] { fill: #151515; }
+    .rp-access-intro svg [fill="#ffffff"] { fill: #333333; }
 }
 .rp-access-intro label { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 0 12px; }
 .rp-access-intro label::before { content: ""; width: 14px; height: 14px; border: 2px solid; border-radius: 50%; margin-right: 14px; }
@@ -56,7 +56,7 @@ button[value="reject"] { background: transparent; color: inherit; border-color: 
 <input type="checkbox" role="switch" id="invite-light" aria-describedby="invite-theme-note"<cfif REQUEST.businessTheme EQ 'light'> checked</cfif>>
 <main><div class="rp-access-card">
 <header class="rp-access-intro runpro-stripes">
-    <a href="/" aria-label="Início do RunPro"><cfoutput>#fileRead(expandPath('../lib/images/runpro.svg'), 'utf-8')#</cfoutput></a>
+    <a href="/" aria-label="Início do Road Runners Business"><cfoutput>#fileRead(expandPath('../lib/images/business-compact.svg'), 'utf-8')#</cfoutput></a>
     <label for="invite-light">Tema claro</label>
     <small id="invite-theme-note">A mudança de tema vale apenas nesta tela.</small>
     <h1>Convite de acesso</h1>

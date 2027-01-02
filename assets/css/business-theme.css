@@ -2,13 +2,23 @@
 @import url("business-shell-light.css?v=20261230-2");
 @import url("business-documents.css?v=20261230-2");
 
-/* Keep the original image element, accessible name and sizing in every header. */
-html[data-mdb-theme="light"] img[src="/lib/images/runpro.svg"] {
-    content: url("/lib/images/runpro-light.svg");
+/* Public and authenticated headers also use the compact mark at narrow widths. */
+:root {
+    --business-logo-full: url("/lib/images/business.svg");
+    --business-logo-compact: url("/lib/images/business-compact.svg");
+}
+:root[data-mdb-theme="light"] {
+    --business-logo-full: url("/lib/images/business-light.svg");
+    --business-logo-compact: url("/lib/images/business-compact-light.svg");
 }
 @media print {
-    img[src="/lib/images/runpro.svg"] { content: url("/lib/images/runpro-light.svg"); }
+    :root {
+        --business-logo-full: url("/lib/images/business-light.svg");
+        --business-logo-compact: url("/lib/images/business-compact-light.svg");
+    }
 }
+.business-wordmark { content: var(--business-logo-full); height: auto; }
+.business-wordmark-compact { content: var(--business-logo-compact); height: auto; }
 
 /* One root covers the shell, MDB portals attached to body and the top layer. */
 html[data-mdb-theme=dark] { color-scheme: dark; }

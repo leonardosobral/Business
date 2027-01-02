@@ -65,7 +65,7 @@
 
           <div class="d-flex flex-column flex-lg-row justify-content-between gap-3 mb-4">
             <div>
-              <div class="doc-kicker mb-2">RunnerHub Business</div>
+              <div class="doc-kicker mb-2">Road Runners Business</div>
               <h3 class="mb-2">Documentação operacional</h3>
               <p class="doc-muted mb-0">
                 Guia inicial para entender as principais áreas do painel, quem pode ver cada informação e onde cada fluxo costuma ser operado.

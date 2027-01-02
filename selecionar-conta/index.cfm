@@ -26,7 +26,7 @@
     <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Escolher conta · RunPro</title>
+    <title>Escolher conta · Road Runners Business</title>
     <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1">
     <link rel="stylesheet" href="/assets/css/runpro-account-picker.css?v=20261207-1">
     <script src="/assets/js/runpro-account-picker.js?v=20261206" defer></script>
@@ -35,7 +35,7 @@
     <body class="runpro-picker-page">
     <header class="picker-top">
         <div>
-            <img src="/lib/images/runpro.svg" alt="RunPro" width="132" height="38">
+            <img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="132" height="19">
             <cfif NOT REQUEST.businessAccessInvalid AND NOT structIsEmpty(VARIABLES.pickerContext)>
                 <a href="/">Voltar ao painel</a>
             </cfif>
@@ -79,10 +79,9 @@
             <cfloop collection="#businessSelectionOption.selection#" item="businessSelectionKey"><input type="hidden" name="#encodeForHTMLAttribute(businessSelectionKey)#" value="#encodeForHTMLAttribute(businessSelectionOption.selection[businessSelectionKey])#"></cfloop>
             <button class="account-access-card<cfif VARIABLES.pickerCurrent> is-active</cfif>" type="submit">
                 <span class="picker-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l12-2v19M10 21v-4h4v4M10 8h.1M14 8h.1M10 12h.1M14 12h.1"/></svg>
                     <cfif len(VARIABLES.pickerLogo)>
-                        <img src="#encodeForHTMLAttribute(VARIABLES.pickerLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
-                    <cfelse>
-                        <svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V4l12-2v19M10 21v-4h4v4M10 8h.1M14 8h.1M10 12h.1M14 12h.1"/></svg>
+                        <img class="account-access-logo" src="#encodeForHTMLAttribute(VARIABLES.pickerLogo)#" alt="" width="44" height="44" loading="lazy" referrerpolicy="no-referrer">
                     </cfif>
                 </span>
                 <span class="account-access-copy">

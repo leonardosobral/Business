@@ -57,7 +57,7 @@ test('static portfolio header exposes the global navigation and highlights portf
   const page = fs.readFileSync(pagePath, 'utf8');
 
   assert.match(page, /class=["']report-brand["']/i);
-  assert.match(page, /src=["']\/lib\/images\/runpro\.svg["']/i);
+  assert.match(page, /src=["']\/lib\/images\/business-compact\.svg["']/i);
   assert.match(page, /href=["']\/relatorios\/maratona-floripa-2026\/["'][^>]*>Visão geral</i);
   assert.match(page, /href=["']\/relatorios\/maratona-floripa-2026\/canais\/["'][^>]*>Canais</i);
   assert.match(page, /href=["']\/relatorios\/maratona-floripa-2026\/portfolio\/simulador\.cfm["'][^>]*>Simulador</i);

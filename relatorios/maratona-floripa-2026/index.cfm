@@ -30,7 +30,7 @@
   <div class="report-shell">
     <header class="report-topbar no-print">
       <div class="report-topbar-start">
-        <a class="report-brand" href="/" aria-label="Run Pro Business"><img src="/lib/images/runpro.svg" alt="Run Pro"/></a>
+        <a class="report-brand" href="/" aria-label="Road Runners Business, início"><img class="business-wordmark-compact" src="/lib/images/business-compact.svg" alt="Road Runners Business" width="132" height="19"/></a>
       </div>
       <nav class="report-actions" aria-label="Áreas do estudo">
         <a class="button button-current" aria-current="page" href="/relatorios/maratona-floripa-2026/">Visão geral</a>

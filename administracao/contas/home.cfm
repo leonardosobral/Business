@@ -858,7 +858,7 @@
           <cfif VARIABLES.businessAccountsCanAdminAll>
             <div class="business-page-header d-flex flex-column flex-lg-row justify-content-between gap-3 mb-3">
               <div>
-                <div class="team-kicker">RunPro / Administração</div>
+                <div class="team-kicker">Business / Administração</div>
                 <h1 class="business-page-title mb-1">Administração de contas</h1>
                 <p class="text-muted mb-0">
                     Cadastre empresas, aprove solicitações de acesso e gerencie usuários e eventos vinculados.
@@ -966,7 +966,7 @@
               <div class="business-panel accounts-client-overview p-3 mb-3">
                 <div class="accounts-client-hero mb-3">
                   <div>
-                    <div class="team-kicker">RunPro / Equipe da conta</div>
+                    <div class="team-kicker">Business / Equipe da conta</div>
                     <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
                       <h1 class="mb-0"><cfoutput>#encodeForHTML(VARIABLES.accountsClientName)#</cfoutput></h1>
                       <span class="accounts-status"><cfoutput>#encodeForHTML(VARIABLES.accountsClientStatus)#</cfoutput></span>

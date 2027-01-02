@@ -5,8 +5,8 @@
 <a href="#solicitacao" class="skip-link">Ir para a solicitação</a>
 <header class="site-header">
     <div class="container header-inner">
-        <a class="brand" href="/" aria-label="RunPro, voltar ao início">
-            <img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/>
+        <a class="brand" href="/" aria-label="Road Runners Business, voltar ao início">
+            <img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="244" height="25"/>
         </a>
         <nav aria-label="Navegação do cadastro" class="cadastro-nav">
             <a href="/" class="cadastro-back">Voltar ao site</a>
@@ -19,12 +19,12 @@
 <main class="hero cadastro-main">
     <div class="container cadastro-layout<cfif VARIABLES.registrationStep EQ 2> has-form</cfif>">
         <div class="cadastro-intro">
-            <span class="kicker">RunPro <b aria-hidden="true">/</b> Plataforma RunnerHub</span>
+            <span class="kicker">Road Runners Business</span>
             <cfif VARIABLES.registrationStep EQ 3>
                 <h1>Pedido <em>em análise.</em></h1>
                 <p>Acompanhe a solicitação com a mesma conta Google usada no cadastro.</p>
             <cfelse>
-                <h1>Solicite acesso <em>ao RunPro.</em></h1>
+                <h1>Solicite acesso <em>ao Business.</em></h1>
                 <p>Use seu CPF ou CNPJ para cadastrar um negócio ou pedir acesso a uma conta existente. A solicitação é gratuita e passa por análise.</p>
             </cfif>
             <ol class="cadastro-journey" aria-label="Etapas da solicitação">
@@ -50,7 +50,7 @@
                     <div class="cadastro-alert alert-success" role="status">
                         <cfoutput>#encodeForHTML(VARIABLES.cadastroSucesso)#</cfoutput>
                     </div>
-                    <a href="/" class="button button-primary">Voltar ao RunPro <span aria-hidden="true">↗</span></a>
+                    <a href="/" class="button button-primary">Voltar ao Business <span aria-hidden="true">↗</span></a>
                     <a class="text-link" href="/cadastro/">Enviar outra solicitação</a>
                 </div>
             <cfelseif VARIABLES.registrationStep EQ 1>
@@ -66,7 +66,7 @@
                         <path d="m108 76 5 5 9-10" fill="none" stroke="#101010" stroke-width="3"/>
                     </svg>
                     <h2 id="cadastro-form-title">Confirme sua identidade.</h2>
-                    <p>Escolha a conta Google que usará no RunPro. O nome e o e-mail dessa conta ficarão fixos no formulário.</p>
+                    <p>Escolha a conta Google que usará no Business. O nome e o e-mail dessa conta ficarão fixos no formulário.</p>
                     <div class="cadastro-google-signin">
                       <div id="g_id_onload"
                            data-nonce="<cfoutput>#encodeForHTMLAttribute(SESSION.businessLoginNonce)#</cfoutput>"
@@ -110,7 +110,7 @@
                     <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                         <rect x="4" y="10" width="16" height="12" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v4"/>
                     </svg>
-                    <cfif VARIABLES.registrationStep EQ 1>O Google não compartilha sua senha com o RunPro.<cfelse>Usamos seus dados para analisar o pedido e administrar o acesso.</cfif>
+                    <cfif VARIABLES.registrationStep EQ 1>O Google não compartilha sua senha com o Business.<cfelse>Usamos seus dados para analisar o pedido e administrar o acesso.</cfif>
                 </p>
             </cfif>
         </section>

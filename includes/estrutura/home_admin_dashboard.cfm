@@ -1010,7 +1010,7 @@ if (!VARIABLES.businessAdminHomeContentLoaded) {
         <div class="admin-suite-heading">
             <div class="admin-suite-heading-copy">
                 <div class="admin-suite-kicker">Administração global</div>
-                <h1 class="admin-suite-title">Visão geral <span>do RunPro</span></h1>
+                <h1 class="admin-suite-title">Visão geral <span>do Business</span></h1>
                 <nav class="runpro-admin-jumps" aria-label="Atalhos do painel">
                     <a href="#business-admin-pending">Pendências <span aria-hidden="true">↓</span></a>
                     <a href="#business-admin-areas">Resumos por área <span aria-hidden="true">↓</span></a>

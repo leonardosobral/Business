@@ -7,31 +7,33 @@
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
-    <title>RunPro | Gestão de provas e campanhas</title>
-    <meta name="description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
+    <title>Road Runners Business | Gestão de provas e campanhas</title>
+    <meta name="description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o Road Runners Business, a plataforma de negócios do RunnerHub."/>
     <meta name="author" content="RunnerHub"/>
     <link rel="canonical" href="https://business.roadrunners.run/"/>
     <link rel="shortcut icon" href="/favicon.ico"/>
 
     <meta property="og:type" content="website"/>
     <meta property="og:locale" content="pt_BR"/>
-    <meta property="og:title" content="RunPro | Gestão de provas e campanhas"/>
-    <meta property="og:description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
+    <meta property="og:title" content="Road Runners Business | Gestão de provas e campanhas"/>
+    <meta property="og:description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o Road Runners Business, a plataforma de negócios do RunnerHub."/>
     <meta property="og:url" content="https://business.roadrunners.run/"/>
-    <meta property="og:image" content="https://business.roadrunners.run/assets/img/runpro-public/social.jpg"/>
+    <meta property="og:image" content="https://business.roadrunners.run/assets/img/business-social.png"/>
     <meta property="og:image:width" content="1200"/>
     <meta property="og:image:height" content="630"/>
-    <meta property="og:image:alt" content="RunPro — Gestão de provas e campanhas."/>
+    <meta property="og:image:alt" content="Road Runners Business — Gestão de provas e campanhas."/>
 
     <meta name="twitter:card" content="summary_large_image"/>
-    <meta name="twitter:title" content="RunPro | Gestão de provas e campanhas"/>
-    <meta name="twitter:description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o RunPro, a plataforma de negócios do RunnerHub."/>
-    <meta name="twitter:image" content="https://business.roadrunners.run/assets/img/runpro-public/social.jpg"/>
+    <meta name="twitter:title" content="Road Runners Business | Gestão de provas e campanhas"/>
+    <meta name="twitter:description" content="Gerencie provas e percursos, divulgue eventos no Road Runners e acompanhe campanhas com o Road Runners Business, a plataforma de negócios do RunnerHub."/>
+    <meta name="twitter:image" content="https://business.roadrunners.run/assets/img/business-social.png"/>
+
+    <meta name="twitter:image:alt" content="Road Runners Business — Gestão de provas e campanhas."/>
 
     <link rel="preload" href="/assets/fonts/runpro-public/display.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="preload" href="/assets/fonts/runpro-public/body.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="/assets/css/business-ui.css?v=20261229-1"/>
-    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20261207-1"/>
+    <link rel="stylesheet" href="/assets/css/runpro-public.css?v=20270102-1"/>
     <script src="/assets/js/runpro-public.js?v=20261206" defer></script>
     <cfinclude template="/includes/estrutura/theme_head.cfm"/>
 </head>
@@ -39,7 +41,7 @@
     <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
     <header class="site-header" data-site-header>
         <div class="container header-inner">
-            <a href="#inicio" class="brand" aria-label="RunPro, início"><img src="/lib/images/runpro.svg" alt="RunPro" width="142" height="41"/></a>
+            <a href="#inicio" class="brand" aria-label="Road Runners Business, início"><img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="244" height="25"/></a>
             <button class="menu-toggle" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" data-menu-toggle><span></span></button>
             <nav id="menu" aria-label="Navegação principal" data-main-nav>
                 <a href="#solucoes">Soluções</a>
@@ -56,7 +58,7 @@
         <section id="inicio" class="hero">
             <div class="container hero-grid">
                 <div class="hero-copy">
-                    <span class="kicker">RunPro <b aria-hidden="true">/</b> Plataforma RunnerHub</span>
+                    <span class="kicker"><span class="hero-audience">Para organizadores e marcas</span><span class="hero-signature">Road Runners Business</span></span>
                     <h1>Gerencie provas<br/>e campanhas em<br/><em>um só lugar.</em></h1>
                     <p>Organize percursos, divulgue eventos no Road Runners e acompanhe o desempenho das suas campanhas.</p>
                     <div class="actions">
@@ -120,7 +122,7 @@
                     </div>
                     <figure class="screen">
                         <img src="/assets/img/runpro-public/evento.webp" srcset="/assets/img/runpro-public/evento-sm.webp 480w, /assets/img/runpro-public/evento.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Busca da Corrida da Orla com a opção de solicitar o vínculo."/>
-                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                        <figcaption>Painel do Business · Dados de demonstração</figcaption>
                     </figure>
                 </div>
                 <div class="profile" role="tabpanel" tabindex="0" id="midia" aria-labelledby="tab-midia">
@@ -132,7 +134,7 @@
                     </div>
                     <figure class="screen">
                         <img src="/assets/img/runpro-public/midia.webp" srcset="/assets/img/runpro-public/midia-sm.webp 480w, /assets/img/runpro-public/midia.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Campanha com 44.950 impressões, 899 cliques e taxa de cliques de 2%."/>
-                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                        <figcaption>Painel do Business · Dados de demonstração</figcaption>
                     </figure>
                 </div>
                 <div class="profile" role="tabpanel" tabindex="0" id="canais" aria-labelledby="tab-conteudo">
@@ -144,7 +146,7 @@
                     </div>
                     <figure class="screen">
                         <img src="/assets/img/runpro-public/conteudo.webp" srcset="/assets/img/runpro-public/conteudo-sm.webp 480w, /assets/img/runpro-public/conteudo.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Prévia de uma agenda com duas provas, locais, datas e distâncias."/>
-                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                        <figcaption>Painel do Business · Dados de demonstração</figcaption>
                     </figure>
                 </div>
                 <div class="profile" role="tabpanel" tabindex="0" id="conta" aria-labelledby="tab-conta">
@@ -156,7 +158,7 @@
                     </div>
                     <figure class="screen">
                         <img src="/assets/img/runpro-public/conta.webp" srcset="/assets/img/runpro-public/conta-sm.webp 480w, /assets/img/runpro-public/conta.webp 960w" sizes="(max-width: 500px) 92vw, (max-width: 800px) 90vw, 540px" width="960" height="720" loading="lazy" decoding="async" alt="Painel com o protocolo da solicitação e o status de conta em análise."/>
-                        <figcaption>Painel RunPro · Dados de demonstração</figcaption>
+                        <figcaption>Painel do Business · Dados de demonstração</figcaption>
                     </figure>
                 </div>
             </div>
@@ -207,16 +209,16 @@
                         <p>Se a nova conta tiver acesso provisório, você já pode pedir o vínculo e, em seguida, preparar uma campanha em rascunho. O pedido depende de aprovação. Quem solicita acesso a uma conta existente precisa aguardar a liberação.</p>
                     </details>
                     <details id="inteligencia"><summary>Quais indicadores posso consultar? E o Run BI?</summary>
-                        <p>Quem gerencia campanhas pode consultar impressões e cliques. Organizadores com acesso a percursos podem conferir distância e elevação. A integração do Run BI ao RunPro está em desenvolvimento, com liberação gradual.</p>
+                        <p>Quem gerencia campanhas pode consultar impressões e cliques. Organizadores com acesso a percursos podem conferir distância e elevação. A integração do Run BI ao Business está em desenvolvimento, com liberação gradual.</p>
                     </details>
                     <details><summary>Já tenho acesso. Como peço ajuda?</summary>
-                        <p><a href="/?login=1&amp;redirect=%2Fsuporte%2F">Entre para acessar o suporte</a> com a conta Google que você usa no RunPro. Se não conseguir entrar, fale com a equipe pelo WhatsApp.</p>
+                        <p><a href="/?login=1&amp;redirect=%2Fsuporte%2F">Entre para acessar o suporte</a> com a conta Google que você usa no Business. Se não conseguir entrar, fale com a equipe pelo WhatsApp.</p>
                     </details>
                 </div>
             </div>
         </section>
         <section class="section closing">
-            <div class="container"><h2>Comece a usar o RunPro.</h2>
+            <div class="container"><h2>Comece a usar o Business.</h2>
                 <div class="actions"><a class="button button-primary" href="/cadastro/">Solicitar acesso <span aria-hidden="true">↗</span></a>
                     <button type="button" class="text-link" data-login-open>Já tenho acesso <span aria-hidden="true">↗</span></button>
                 </div>
@@ -225,7 +227,7 @@
     </main>
     <footer>
         <div class="container">
-            <div><a href="#inicio" class="brand" aria-label="RunPro, voltar ao início"><img src="/lib/images/runpro.svg" alt="RunPro" width="123" height="35"/></a>
+            <div><a href="#inicio" class="brand" aria-label="Road Runners Business, voltar ao início"><img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="218" height="22"/></a>
                 <span>© <cfoutput>#year(now())#</cfoutput> <a href="https://runnerhub.run/">RunnerHub</a></span>
             </div>
             <nav aria-label="Ajuda"><a href="#faq">Dúvidas</a><a href="/?login=1&amp;redirect=%2Fsuporte%2F">Entrar para acessar o suporte</a></nav>
@@ -259,7 +261,7 @@
             <button class="modal-close" type="button" aria-label="Fechar" data-login-close>
                 <span aria-hidden="true">×</span>
             </button>
-            <img class="login-logo" src="/lib/images/runpro.svg" alt="RunPro"/>
+            <img class="business-wordmark login-logo" src="/lib/images/business.svg" alt="Road Runners Business" width="218" height="22"/>
             <cfif VARIABLES.loginResearchRedirect>
                 <span class="login-kicker">Conta Road Runners</span>
                 <h2 id="login-title">Entre para continuar a entrevista.</h2>
@@ -269,11 +271,11 @@
                 <h2 id="login-title">Entre para acessar a operação médica.</h2>
                 <p>Depois do login, você voltará a esta Central. Se ainda não possuir permissão, poderá solicitar o perfil Médico.</p>
             <cfelseif structKeyExists(URL,"redirect") AND URL.redirect EQ "/suporte/">
-                <span class="login-kicker">Suporte RunPro</span>
+                <span class="login-kicker">Suporte do Business</span>
                 <h2 id="login-title">Entre para pedir ajuda.</h2>
                 <p>Use a conta Google autorizada a acessar o painel. Se não conseguir entrar, <a href="https://wa.me/message/6ZP5S5ZDJNGWE1" target="_blank" rel="noopener noreferrer">fale com a equipe do RunnerHub pelo WhatsApp</a>.</p>
             <cfelse>
-                <span class="login-kicker">Acesso RunPro</span>
+                <span class="login-kicker">Acesso ao Business</span>
                 <h2 id="login-title">Bem-vindo de volta.</h2>
                 <p>Use a mesma conta Google da sua solicitação de acesso.</p>
             </cfif>

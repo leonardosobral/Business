@@ -69,8 +69,8 @@
 </cfif>
 
     <div class="business-sidenav-brand">
-        <a class="business-sidenav-logo" href="/" aria-label="RunPro, início">
-            <img src="/lib/images/runpro.svg" width="142" height="41" alt="RunPro"/>
+        <a class="business-sidenav-logo" href="/" aria-label="Road Runners Business, início">
+            <img class="business-wordmark" src="/lib/images/business.svg" alt="Road Runners Business" width="188" height="19"/>
         </a>
         <button type="button" class="business-sidenav-close" data-runpro-menu-close aria-label="Fechar menu">
             <span aria-hidden="true">×</span>

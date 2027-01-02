@@ -73,7 +73,7 @@ test('general page embeds escaped JSON and limits remote assets to public brand 
   assert.ok(remoteAssets.every((url) => /^https:\/\/fonts\.(?:googleapis|gstatic)\.com(?:\/|$)/i.test(url)));
 });
 
-test('report pages render the public Run Pro brand system', () => {
+test('report pages render the Road Runners Business brand system', () => {
   const css = fs.readFileSync(path.join(reportRoot, 'assets', 'report.css'), 'utf8');
   const pages = [
     pagePath,
@@ -84,7 +84,7 @@ test('report pages render the public Run Pro brand system', () => {
 
   for (const page of pages) {
     assert.match(page, /class=["']report-brand["']/i);
-    assert.match(page, /src=["']\/lib\/images\/runpro\.svg["']/i);
+    assert.match(page, /src=["']\/lib\/images\/business-compact\.svg["']/i);
   }
   assert.match(css, /--ink:\s*#121212/i);
   assert.match(css, /--paper:\s*#f5f1e8/i);

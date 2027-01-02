@@ -62,7 +62,7 @@ if(teamReady&&!structIsEmpty(teamUser)&&teamId>0&&structIsEmpty(teamWorkspace)){
 teamMembersAction=teamOwnerUrl(teamId,'equipe');teamMemberBase='/teams/';teamMemberFilters={team=teamId,tab='equipe',q=teamSearch,page=teamPage};
 </cfscript>
 <cfinclude template="includes/header.cfm">
-<cfif structIsEmpty(teamUser)><section class="teams-hero"><span class="teams-eyebrow">RunnerHub Business</span><h1>Um espaço para o seu time.</h1><p>Gerencie seu Team, compartilhe o link de adesão e acompanhe os atletas que escolheram representar sua comunidade.</p></section><cfinclude template="includes/login.cfm">
+<cfif structIsEmpty(teamUser)><section class="teams-hero"><span class="teams-eyebrow">Road Runners Business</span><h1>Um espaço para o seu time.</h1><p>Gerencie seu Team, compartilhe o link de adesão e acompanhe os atletas que escolheram representar sua comunidade.</p></section><cfinclude template="includes/login.cfm">
 <cfelseif teamId EQ 0>
 <section class="teams-hero"><span class="teams-eyebrow">Seus acessos</span><h1>Road Runners Teams</h1><p>Uma comunidade, muitos corredores. Selecione um Team para continuar.</p><a class="teams-button" href="/teams/cadastro/">Cadastrar um Team</a></section>
 <form class="teams-toolbar" method="get"><label>Buscar Team<input name="q" maxlength="100" value="<cfoutput>#encodeForHTMLAttribute(teamSearch)#</cfoutput>" placeholder="Nome ou cidade"></label><button>Buscar</button></form>

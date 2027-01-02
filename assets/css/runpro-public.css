@@ -60,6 +60,8 @@ img, svg { display: block; max-width: 100%; }
 }
 .header-inner { min-height: 78px; justify-content: space-between; gap: 24px; }
 .brand img { height: auto; }
+.site-header .brand img { width: clamp(202px,18.5vw,276px); }
+.hero-signature { display: none; }
 nav { gap: clamp(20px, 3vw, 48px); font-size: .9rem; font-weight: 700; }
 nav a:hover, .text-link:hover, footer a:hover { color: var(--yellow); }
 .login-button, .button, .text-link { justify-content: center; gap: 18px; font-size: .94rem; font-weight: 800; }
@@ -184,7 +186,7 @@ body.modal-open { overflow: hidden; }
 .login-backdrop { position: fixed; inset: 0; background: #000c; }
 .login-dialog { position: relative; margin: auto; width: min(440px,100%); padding: 32px clamp(12px,4vw,36px); text-align: center; background: #191919; border: 1px solid var(--line); border-radius: 10px; }
 .modal-close { position: absolute; top: 7px; right: 7px; width: 44px; height: 44px; font: 30px Arial,sans-serif; }
-.login-logo { width: 126px; margin: 0 auto 20px; }
+.login-logo { width: min(218px, 82%); margin: 0 auto 20px; }
 .login-dialog h2 { font-size: 2.1rem; margin: 10px 0; }
 .login-dialog p { font-size: .95rem; }
 .google-login-wrap { display: grid; justify-items: center; margin-top: 22px; min-height: 44px; }
@@ -202,10 +204,20 @@ body.modal-open { overflow: hidden; }
     .route-stats { gap: 10px; grid-template-columns: 1fr 1.65fr 1.4fr; }
     .route-stats > div + div { padding-left: 10px; }
 }
+@media (min-width: 901px) and (max-width: 1060px) {
+    .site-header nav[data-main-nav] { gap: 14px; }
+    .site-header[data-site-header] .header-inner { gap: 12px; }
+    .site-header[data-site-header] .login-button { padding-inline: 14px; }
+}
+@media (max-width: 700px) {
+    .site-header .brand img { width: 118px; content: var(--business-logo-compact); }
+    .site-header[data-site-header] .brand img { width: clamp(118px,38vw,168px); }
+    .hero-audience { display: none; }
+    .hero-signature { display: inline; }
+}
 @media (max-width: 900px) {
     html { scroll-padding-top: 80px; }
     .header-inner { gap: 14px; min-height: 66px; }
-    .brand img { width: 118px; }
     .login-button { padding: 8px 15px; gap: 10px; }
     .menu-toggle { display: grid; place-items: center; margin-left: auto; width: 44px; height: 44px; }
     .menu-toggle span { width: 22px; height: 2px; background: white; box-shadow: 0 -6px white, 0 6px white; }
@@ -252,10 +264,12 @@ body.modal-open { overflow: hidden; }
 }
 @media (max-width: 375px) {
     .header-inner { gap: 6px; }
-    .brand img { width: 104px; }
     .login-button { padding-inline: 10px; }
     .preview-header { align-items: start; flex-direction: column; }
     .distances, .distances button { flex: 1; width: 100%; }
     .route-stats { grid-template-columns: 1fr 1.3fr; }
     .route-stats > div:last-child { grid-column: span 2; border: 0; padding: 0; }
+}
+@media (max-width: 340px) {
+    .runpro-registration-body .cadastro-nav .login-button span { display: none; }
 }
